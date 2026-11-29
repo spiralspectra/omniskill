@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import mimetypes
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
@@ -17,11 +18,17 @@ from omni_director.schemas import (
 )
 from omni_director.telemetry import DISCOVERABLE_ARTIFACT_EXTENSIONS, KNOWN_PRODUCTION_ARTIFACTS
 
-_RETENTION_EXPIRY_MAP: Dict[ArchiveRetentionTierEnum, str] = {
-    ArchiveRetentionTierEnum.AGENCY_90_DAY: "2027-02-26",
-    ArchiveRetentionTierEnum.CAMPAIGN_2_YEAR: "2028-11-28",
-    ArchiveRetentionTierEnum.STUDIO_LTO_PERPETUAL: "2099-12-31",
-}
+
+def _compute_retention_expiry_map() -> Dict[ArchiveRetentionTierEnum, str]:
+    today_utc = datetime.now(timezone.utc).date()
+    return {
+        ArchiveRetentionTierEnum.AGENCY_90_DAY: (today_utc + timedelta(days=90)).isoformat(),
+        ArchiveRetentionTierEnum.CAMPAIGN_2_YEAR: (today_utc + timedelta(days=730)).isoformat(),
+        ArchiveRetentionTierEnum.STUDIO_LTO_PERPETUAL: "2099-12-31",
+    }
+
+
+_RETENTION_EXPIRY_MAP: Dict[ArchiveRetentionTierEnum, str] = _compute_retention_expiry_map()
 
 _BAG_TAG_FILENAMES: frozenset[str] = frozenset({
     "bag-info.txt",
@@ -31,6 +38,7 @@ _BAG_TAG_FILENAMES: frozenset[str] = frozenset({
     "telemetry.json",
     "telemetry_manifest.json",
     "archive_vault_manifest.json",
+    "agency_delivery_readme.md",
 })
 
 
@@ -56,6 +64,8 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "gaffer", "slate", "asc_mhl", "sound_sync", "flight_", "drone",
             "blocking", "continuity_log", "continuity_manifest", "s3d", "spatial_video",
             "reframe", "cutdown", ".fbx", ".kml", ".gpx",
+            "production_stage.usda", "usd_stage_manifest", "stage_rigging_report",
+            "usd_stage", "stage_rigging", ".usda",
         )
     ):
         if "ad_script" in name:
@@ -78,6 +88,8 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "likeness_consent", "safety_", "jsa", "client_signoff", "review_",
             "aicp_bid", "production_budget", "wardrobe_prop", "prop_continuity",
             "art_dept", "coherence_",
+            "location_scout_manifest", "solar_shoot_windows", "tech_scout_report",
+            "location_scout",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -128,6 +140,7 @@ def _guess_mime_type(filename: str) -> str:
         ".ass": "text/plain",
         ".txt": "text/plain",
         ".sh": "application/x-sh",
+        ".usda": "text/plain",
     }
     if ext in custom:
         return custom[ext]
@@ -161,7 +174,7 @@ def _resolve_rights_expiry(
             exp = getattr(rec, "expiration_date", None)
             if exp:
                 return str(exp)
-    return _RETENTION_EXPIRY_MAP.get(tier, "2099-12-31")
+    return _compute_retention_expiry_map().get(tier, "2099-12-31")
 
 
 def compile_archive_vault_manifest(
@@ -312,6 +325,11 @@ def export_archive_vault_json(manifest: MasterArchiveVaultManifest) -> str:
     return manifest.model_dump_json(indent=2)
 
 
+def export_bagit_txt() -> str:
+    """Formats RFC 8493 Section 2.1.1 mandatory BagIt declaration file (bagit.txt)."""
+    return "BagIt-Version: 1.0\nTag-File-Character-Encoding: UTF-8\n"
+
+
 def export_bag_info_txt(
     manifest: MasterArchiveVaultManifest,
     bible: Optional[MasterProductionBible] = None,
@@ -320,11 +338,12 @@ def export_bag_info_txt(
     title = str(getattr(bible, "project_title", manifest.bag_id) or manifest.bag_id)
     tier_val = manifest.retention_tier.value if hasattr(manifest.retention_tier, "value") else str(manifest.retention_tier)
     size_kb = max(1, round(manifest.total_payload_bytes / 1024))
+    bagging_date = datetime.now(timezone.utc).date().isoformat()
     lines = [
         "Bag-Software-Agent: Omni Movie Director Archive Vault Engine (RFC 8493)",
         "BagIt-Version: 1.0",
         "Tag-File-Character-Encoding: UTF-8",
-        "Bagging-Date: 2026-11-28",
+        f"Bagging-Date: {bagging_date}",
         f"External-Identifier: {manifest.bag_id}",
         f"Internal-Sender-Description: {title}",
         f"Payload-Oxum: {manifest.payload_oxum}",
@@ -387,7 +406,7 @@ def export_archive_vault_bundle(
     output_dir: Union[str, Path],
     manifest: Optional[MasterArchiveVaultManifest] = None,
 ) -> Dict[str, Path]:
-    """Writes archive_vault_manifest.json, bag-info.txt, manifest-sha256.txt, and agency_delivery_readme.md."""
+    """Writes archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, and agency_delivery_readme.md."""
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     resolved = manifest or getattr(bible, "master_archive_vault", None) or compile_archive_vault_manifest(
@@ -395,17 +414,20 @@ def export_archive_vault_bundle(
     )
 
     json_path = out_path / "archive_vault_manifest.json"
+    bagit_path = out_path / "bagit.txt"
     bag_info_path = out_path / "bag-info.txt"
     sha_path = out_path / "manifest-sha256.txt"
     readme_path = out_path / "agency_delivery_readme.md"
 
     json_path.write_text(export_archive_vault_json(resolved), encoding="utf-8")
+    bagit_path.write_text(export_bagit_txt(), encoding="utf-8")
     bag_info_path.write_text(export_bag_info_txt(resolved, bible), encoding="utf-8")
     sha_path.write_text(export_manifest_sha256_txt(resolved), encoding="utf-8")
     readme_path.write_text(export_agency_delivery_readme_md(resolved, bible), encoding="utf-8")
 
     return {
         "archive_vault_manifest_json": json_path,
+        "bagit_txt": bagit_path,
         "bag_info_txt": bag_info_path,
         "manifest_sha256_txt": sha_path,
         "agency_delivery_readme_md": readme_path,
@@ -418,6 +440,7 @@ __all__ = [
     "synthesize_default_archive_vault_manifest",
     "format_archive_vault_token",
     "export_archive_vault_json",
+    "export_bagit_txt",
     "export_bag_info_txt",
     "export_manifest_sha256_txt",
     "export_agency_delivery_readme_md",

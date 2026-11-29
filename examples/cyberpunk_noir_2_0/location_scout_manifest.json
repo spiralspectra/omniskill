@@ -1,0 +1,166 @@
+{
+  "location_name": "Automotive Robotics Sanctuary",
+  "environment_class": "exterior_natural",
+  "latitude": 35.0392,
+  "longitude": -117.7848,
+  "shoot_date_iso": "2026-06-15",
+  "hourly_solar_arc": [
+    {
+      "hour_local": 6.0,
+      "solar_elevation_deg": 14.81,
+      "solar_azimuth_deg": 71.67,
+      "shadow_length_ratio": 3.78,
+      "estimated_cct_kelvin": 3694,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 7.0,
+      "solar_elevation_deg": 26.69,
+      "solar_azimuth_deg": 79.14,
+      "shadow_length_ratio": 1.99,
+      "estimated_cct_kelvin": 4726,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 8.0,
+      "solar_elevation_deg": 38.86,
+      "solar_azimuth_deg": 86.82,
+      "shadow_length_ratio": 1.24,
+      "estimated_cct_kelvin": 5182,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 9.0,
+      "solar_elevation_deg": 51.13,
+      "solar_azimuth_deg": 95.74,
+      "shadow_length_ratio": 0.81,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 10.0,
+      "solar_elevation_deg": 63.14,
+      "solar_azimuth_deg": 108.37,
+      "shadow_length_ratio": 0.51,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 11.0,
+      "solar_elevation_deg": 73.8,
+      "solar_azimuth_deg": 133.0,
+      "shadow_length_ratio": 0.29,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 12.0,
+      "solar_elevation_deg": 78.11,
+      "solar_azimuth_deg": 189.71,
+      "shadow_length_ratio": 0.21,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 13.0,
+      "solar_elevation_deg": 71.01,
+      "solar_azimuth_deg": 236.43,
+      "shadow_length_ratio": 0.34,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 14.0,
+      "solar_elevation_deg": 59.73,
+      "solar_azimuth_deg": 255.94,
+      "shadow_length_ratio": 0.58,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 15.0,
+      "solar_elevation_deg": 47.59,
+      "solar_azimuth_deg": 267.06,
+      "shadow_length_ratio": 0.91,
+      "estimated_cct_kelvin": 5510,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 16.0,
+      "solar_elevation_deg": 35.33,
+      "solar_azimuth_deg": 275.47,
+      "shadow_length_ratio": 1.41,
+      "estimated_cct_kelvin": 5050,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 17.0,
+      "solar_elevation_deg": 23.21,
+      "solar_azimuth_deg": 283.0,
+      "shadow_length_ratio": 2.33,
+      "estimated_cct_kelvin": 4595,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 18.0,
+      "solar_elevation_deg": 11.46,
+      "solar_azimuth_deg": 290.54,
+      "shadow_length_ratio": 4.93,
+      "estimated_cct_kelvin": 3582,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 19.0,
+      "solar_elevation_deg": 0.3,
+      "solar_azimuth_deg": 298.66,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 3210,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 20.0,
+      "solar_elevation_deg": -9.97,
+      "solar_azimuth_deg": 307.87,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 9200,
+      "suitability": "controlled_stage_anytime"
+    }
+  ],
+  "optimal_golden_window": "18:00 - 20:00",
+  "peak_power_kw": 123.93,
+  "recommended_generator_kva": 178.15,
+  "max_ambient_noise_dba": 46.8,
+  "acoustic_ceiling_dba": 58.0,
+  "permit_tier": "lane_closure_15day",
+  "permit_lead_days": 15,
+  "basecamp_truck_stalls": 14,
+  "weather_cover_set_ready": true,
+  "scene_feasibilities": [
+    {
+      "scene_index": 1,
+      "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
+      "int_ext_tag": "EXT",
+      "recommended_call_window": "18:00 - 20:00",
+      "target_solar_kelvin": 3582,
+      "ambient_noise_dba": 46.0,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 123.93,
+      "recommended_breaker_amps_3ph": 382.22,
+      "cover_set_contingency": "Mojave Hangar Bay 4 (enclosed 40x60m concrete stage with 400A tie-in)"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
+      "int_ext_tag": "EXT",
+      "recommended_call_window": "18:00 - 20:00",
+      "target_solar_kelvin": 3582,
+      "ambient_noise_dba": 46.8,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 123.93,
+      "recommended_breaker_amps_3ph": 382.22,
+      "cover_set_contingency": "Mojave Hangar Bay 4 (enclosed 40x60m concrete stage with 400A tie-in)"
+    }
+  ],
+  "location_scout_token": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
+  "all_locations_feasible": true
+}

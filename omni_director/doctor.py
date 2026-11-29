@@ -36,7 +36,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.20.0"
+    DEFAULT_DOCTOR_VERSION = "2.21.0"
 
 
 class CheckStatus(str, Enum):
@@ -132,11 +132,17 @@ def run_doctor(
     missing_packages = []
     missing_optional = []
     for pkg in required_packages:
-        spec = importlib.util.find_spec(pkg)
+        try:
+            spec = importlib.util.find_spec(pkg)
+        except (ImportError, ModuleNotFoundError, ValueError):
+            spec = None
         if spec is None:
             missing_packages.append(pkg)
     for pkg in optional_packages:
-        spec = importlib.util.find_spec(pkg)
+        try:
+            spec = importlib.util.find_spec(pkg)
+        except (ImportError, ModuleNotFoundError, ValueError):
+            spec = None
         if spec is None:
             missing_optional.append(pkg)
 

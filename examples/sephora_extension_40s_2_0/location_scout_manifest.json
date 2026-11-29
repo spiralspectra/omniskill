@@ -1,0 +1,190 @@
+{
+  "location_name": "Midnight Soho to SEPHORA Flagship",
+  "environment_class": "exterior_urban",
+  "latitude": 51.5136,
+  "longitude": -0.1365,
+  "shoot_date_iso": "2026-09-20",
+  "hourly_solar_arc": [
+    {
+      "hour_local": 6.0,
+      "solar_elevation_deg": 1.22,
+      "solar_azimuth_deg": 91.21,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 3241,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 7.0,
+      "solar_elevation_deg": 10.46,
+      "solar_azimuth_deg": 103.09,
+      "shadow_length_ratio": 5.42,
+      "estimated_cct_kelvin": 3549,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 8.0,
+      "solar_elevation_deg": 19.25,
+      "solar_azimuth_deg": 115.68,
+      "shadow_length_ratio": 2.86,
+      "estimated_cct_kelvin": 4447,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 9.0,
+      "solar_elevation_deg": 27.11,
+      "solar_azimuth_deg": 129.61,
+      "shadow_length_ratio": 1.95,
+      "estimated_cct_kelvin": 4742,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 10.0,
+      "solar_elevation_deg": 33.42,
+      "solar_azimuth_deg": 145.39,
+      "shadow_length_ratio": 1.52,
+      "estimated_cct_kelvin": 4978,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 11.0,
+      "solar_elevation_deg": 37.47,
+      "solar_azimuth_deg": 163.15,
+      "shadow_length_ratio": 1.3,
+      "estimated_cct_kelvin": 5130,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 12.0,
+      "solar_elevation_deg": 38.67,
+      "solar_azimuth_deg": 182.18,
+      "shadow_length_ratio": 1.25,
+      "estimated_cct_kelvin": 5175,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 13.0,
+      "solar_elevation_deg": 36.79,
+      "solar_azimuth_deg": 201.03,
+      "shadow_length_ratio": 1.34,
+      "estimated_cct_kelvin": 5104,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 14.0,
+      "solar_elevation_deg": 32.16,
+      "solar_azimuth_deg": 218.37,
+      "shadow_length_ratio": 1.59,
+      "estimated_cct_kelvin": 4931,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 15.0,
+      "solar_elevation_deg": 25.44,
+      "solar_azimuth_deg": 233.7,
+      "shadow_length_ratio": 2.1,
+      "estimated_cct_kelvin": 4679,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 16.0,
+      "solar_elevation_deg": 17.32,
+      "solar_azimuth_deg": 247.27,
+      "shadow_length_ratio": 3.21,
+      "estimated_cct_kelvin": 3777,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 17.0,
+      "solar_elevation_deg": 8.39,
+      "solar_azimuth_deg": 259.64,
+      "shadow_length_ratio": 6.78,
+      "estimated_cct_kelvin": 3480,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 18.0,
+      "solar_elevation_deg": -0.9,
+      "solar_azimuth_deg": 271.46,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 7703,
+      "suitability": "optimal_blue_hour"
+    },
+    {
+      "hour_local": 19.0,
+      "solar_elevation_deg": -10.14,
+      "solar_azimuth_deg": 283.34,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 9200,
+      "suitability": "controlled_stage_anytime"
+    },
+    {
+      "hour_local": 20.0,
+      "solar_elevation_deg": -18.92,
+      "solar_azimuth_deg": 295.92,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 9200,
+      "suitability": "controlled_stage_anytime"
+    }
+  ],
+  "optimal_golden_window": "16:00 - 18:00",
+  "peak_power_kw": 121.93,
+  "recommended_generator_kva": 175.27,
+  "max_ambient_noise_dba": 44.1,
+  "acoustic_ceiling_dba": 48.0,
+  "permit_tier": "standard_municipal_5day",
+  "permit_lead_days": 5,
+  "basecamp_truck_stalls": 8,
+  "weather_cover_set_ready": true,
+  "scene_feasibilities": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Soho Approach",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "18:00 - 19:00 (Blue/Night)",
+      "target_solar_kelvin": 7703,
+      "ambient_noise_dba": 42.5,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 121.93,
+      "recommended_breaker_amps_3ph": 376.05,
+      "cover_set_contingency": "Westminster Flagship Limestone Atrium (covered rain-safe glass colonnade)"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Store Transition",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "18:00 - 19:00 (Blue/Night)",
+      "target_solar_kelvin": 7703,
+      "ambient_noise_dba": 43.3,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 121.93,
+      "recommended_breaker_amps_3ph": 376.05,
+      "cover_set_contingency": "Westminster Flagship Limestone Atrium (covered rain-safe glass colonnade)"
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "The Product Flourish",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "16:00 - 18:00",
+      "target_solar_kelvin": 3777,
+      "ambient_noise_dba": 44.1,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 121.93,
+      "recommended_breaker_amps_3ph": 376.05,
+      "cover_set_contingency": "Westminster Flagship Limestone Atrium (covered rain-safe glass colonnade)"
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Climactic Hero Lock",
+      "int_ext_tag": "EXT",
+      "recommended_call_window": "16:00 - 18:00",
+      "target_solar_kelvin": 3777,
+      "ambient_noise_dba": 42.5,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 121.93,
+      "recommended_breaker_amps_3ph": 376.05,
+      "cover_set_contingency": "Westminster Flagship Limestone Atrium (covered rain-safe glass colonnade)"
+    }
+  ],
+  "location_scout_token": "[LOCATION-SCOUT: env=exterior_urban | SC01 | window=18:00 - 19:00 (Blue/Night) | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]",
+  "all_locations_feasible": true
+}

@@ -59,6 +59,9 @@ def _build_departmental_toolbar_html() -> str:
                 """            <button type="button" class="btn-dof" id="btn-s3d-animatic" onclick="toggleS3dHUD()" aria-label="S3D Stereoscopy []]" aria-expanded="false" aria-controls="modal-s3d-stereography" title="S3D Stereoscopy []]">
               👓 S3D Stereoscopy []]
             </button>""",
+                """            <button type="button" class="btn-dof" id="btn-usd-stage" onclick="toggleUsdStageHUD()" aria-label="OpenUSD 3D Stage and Collision Gate [~]" aria-expanded="false" aria-controls="usdStageModal" title="OpenUSD 3D Stage &amp; Collision Gate [~]">
+              🧊 OpenUSD Stage [~]
+            </button>""",
             ],
         ),
         (
@@ -136,6 +139,9 @@ def _build_departmental_toolbar_html() -> str:
                 """            <button type="button" class="btn-dit-lut" id="btn-render-jobs-animatic" onclick="toggleRenderJobsHUD()" aria-label="Live-Render Jobs and QA HUD [`]" aria-expanded="false" aria-controls="modal-render-jobs" title="Live-Render Jobs &amp; QA [`]">
               🎬 Render Jobs [`]
             </button>""",
+                """            <button type="button" class="btn-dit-lut" id="btn-location-scout" onclick="toggleLocationScoutHUD()" aria-label="Location Scout and Solar Planner [@]" aria-expanded="false" aria-controls="locationScoutModal" title="Location Scout &amp; Solar Planner [@]">
+              📍 Location Scout [@]
+            </button>""",
             ],
         ),
         (
@@ -210,7 +216,7 @@ def _build_departmental_toolbar_html() -> str:
         </button>
       </div>
       <span class="hud-hotkeys" aria-label="Keyboard shortcuts guide">
-        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
+        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
       </span>
     </div>"""
 
@@ -670,8 +676,8 @@ def build_v212_hud_bundle(
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       border-radius: 4px;
-      width: 32px;
-      height: 32px;
+      min-width: 44px;
+      min-height: 44px;
       font-size: 16px;
       cursor: pointer;
       display: flex;
@@ -1393,17 +1399,22 @@ def build_v212_hud_bundle(
     let activeBlockingSceneIdx = BLOCKING_SCENES.length ? BLOCKING_SCENES[0].scene_index : 1;
     let _lastBlockingSceneIdx = null;
 
-    function toggleBlockingHUD() {{
-      isBlockingHUDOpen = !isBlockingHUDOpen;
+    function toggleBlockingHUD(forceState) {{
       const modal = document.getElementById('animatic-blocking-hud');
       const btn = document.getElementById('btn-blocking-animatic');
+      const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isBlockingHUDOpen;
+      if (!shouldOpen && !isBlockingHUDOpen) return;
+      if (shouldOpen && isBlockingHUDOpen) return;
+      const openerEl = document.activeElement;
+      if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('blocking');
+      isBlockingHUDOpen = shouldOpen;
       if (modal) modal.style.display = isBlockingHUDOpen ? 'flex' : 'none';
       if (btn) {{
         btn.classList.toggle('active', isBlockingHUDOpen);
         btn.setAttribute('aria-expanded', isBlockingHUDOpen ? 'true' : 'false');
       }}
       if (isBlockingHUDOpen) {{
-        lastBlockingOpener = document.activeElement;
+        lastBlockingOpener = openerEl;
         _lastBlockingSceneIdx = null;
         updateBlockingFromTimeline(currentFrame / (FPS || 24));
         const closeBtn = modal ? modal.querySelector('.btn-blocking-close') : null;
@@ -1412,6 +1423,8 @@ def build_v212_hud_bundle(
       }} else {{
         if (lastBlockingOpener && typeof lastBlockingOpener.focus === 'function') {{
           lastBlockingOpener.focus();
+        }} else if (btn && typeof btn.focus === 'function') {{
+          btn.focus();
         }}
       }}
     }}
@@ -1516,17 +1529,22 @@ def build_v212_hud_bundle(
       MAGENTA: '#FF4FD8'
     }};
 
-    function toggleReviewHUD() {{
-      isReviewHUDOpen = !isReviewHUDOpen;
+    function toggleReviewHUD(forceState) {{
       const modal = document.getElementById('animatic-review-hud');
       const btn = document.getElementById('btn-review-animatic');
+      const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isReviewHUDOpen;
+      if (!shouldOpen && !isReviewHUDOpen) return;
+      if (shouldOpen && isReviewHUDOpen) return;
+      const openerEl = document.activeElement;
+      if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('review');
+      isReviewHUDOpen = shouldOpen;
       if (modal) modal.style.display = isReviewHUDOpen ? 'flex' : 'none';
       if (btn) {{
         btn.classList.toggle('active', isReviewHUDOpen);
         btn.setAttribute('aria-expanded', isReviewHUDOpen ? 'true' : 'false');
       }}
       if (isReviewHUDOpen) {{
-        lastReviewOpener = document.activeElement;
+        lastReviewOpener = openerEl;
         updateReviewFromTimeline(currentFrame / (FPS || 24));
         renderReviewHUD();
         const closeBtn = modal ? modal.querySelector('.btn-review-close') : null;
@@ -1535,6 +1553,8 @@ def build_v212_hud_bundle(
       }} else {{
         if (lastReviewOpener && typeof lastReviewOpener.focus === 'function') {{
           lastReviewOpener.focus();
+        }} else if (btn && typeof btn.focus === 'function') {{
+          btn.focus();
         }}
       }}
     }}

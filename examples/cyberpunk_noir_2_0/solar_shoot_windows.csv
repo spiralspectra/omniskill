@@ -1,0 +1,16 @@
+hour_local,solar_elevation_deg,solar_azimuth_deg,shadow_length_ratio,estimated_cct_kelvin,suitability
+06:00,14.81,71.67,3.78,3694,optimal_golden_hour
+07:00,26.69,79.14,1.99,4726,daylight_diffused
+08:00,38.86,86.82,1.24,5182,daylight_diffused
+09:00,51.13,95.74,0.81,5600,harsh_overhead_flag
+10:00,63.14,108.37,0.51,5600,harsh_overhead_flag
+11:00,73.80,133.00,0.29,5600,harsh_overhead_flag
+12:00,78.11,189.71,0.21,5600,harsh_overhead_flag
+13:00,71.01,236.43,0.34,5600,harsh_overhead_flag
+14:00,59.73,255.94,0.58,5600,harsh_overhead_flag
+15:00,47.59,267.06,0.91,5510,daylight_diffused
+16:00,35.33,275.47,1.41,5050,daylight_diffused
+17:00,23.21,283.00,2.33,4595,daylight_diffused
+18:00,11.46,290.54,4.93,3582,optimal_golden_hour
+19:00,0.30,298.66,10.00,3210,optimal_golden_hour
+20:00,-9.97,307.87,10.00,9200,controlled_stage_anytime

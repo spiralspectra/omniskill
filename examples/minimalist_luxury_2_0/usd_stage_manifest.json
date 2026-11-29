@@ -1,0 +1,748 @@
+{
+  "usd_version": "1.0",
+  "up_axis": "Y",
+  "meters_per_unit": 1.0,
+  "fps": 24.0,
+  "total_prims_count": 27,
+  "led_volume_included": true,
+  "min_stage_clearance_m": 1.885,
+  "collision_violations_count": 0,
+  "spatial_gate_passed": true,
+  "scene_stages": [
+    {
+      "scene_index": 1,
+      "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
+      "camera_prim_path": "/World/Scenes/SC01/Camera_Main",
+      "focal_length_mm": 50.0,
+      "horizontal_aperture_mm": 36.7,
+      "f_stop": 1.8,
+      "focus_distance_m": 1.885,
+      "moco_keyframe_count": 5,
+      "light_prim_count": 5,
+      "actor_prim_count": 2,
+      "min_subject_distance_m": 1.885,
+      "clearance_status": "clear",
+      "usd_stage_token": "[USD-STAGE: SC01 | prims=8 | f=50.0mm | min_dist=1.89m | clearance=clear]"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
+      "camera_prim_path": "/World/Scenes/SC02/Camera_Main",
+      "focal_length_mm": 50.0,
+      "horizontal_aperture_mm": 36.7,
+      "f_stop": 1.8,
+      "focus_distance_m": 1.885,
+      "moco_keyframe_count": 5,
+      "light_prim_count": 5,
+      "actor_prim_count": 2,
+      "min_subject_distance_m": 1.885,
+      "clearance_status": "clear",
+      "usd_stage_token": "[USD-STAGE: SC02 | prims=8 | f=50.0mm | min_dist=1.89m | clearance=clear]"
+    }
+  ],
+  "prims": [
+    {
+      "prim_path": "/World",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Environment",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Environment/LED_Volume_Wall",
+      "prim_type": "Mesh",
+      "translate_xyz": [
+        0.0,
+        3.25,
+        8.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 12.0
+    },
+    {
+      "prim_path": "/World/Environment/LED_Volume_Ceiling",
+      "prim_type": "Mesh",
+      "translate_xyz": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 10.2
+    },
+    {
+      "prim_path": "/World/Scenes/SC01",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_type": "Camera",
+      "translate_xyz": [
+        0.0,
+        1.2,
+        -2.0
+      ],
+      "rotate_xyz_deg": [
+        -5.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.35
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Subjects",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Subjects/luxury_fashion_primary_s1",
+      "prim_type": "Capsule",
+      "translate_xyz": [
+        0.0,
+        0.85,
+        0.2
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.45
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Subjects/luxury_fashion_anchor_s1",
+      "prim_type": "Capsule",
+      "translate_xyz": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.35
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Lights",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Lights/KEY_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        2.0075,
+        2.8,
+        -2.867
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Lights/FILL_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        -2.6765,
+        2.4,
+        -2.9726
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Lights/RIM_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        1.0565,
+        3.0,
+        2.2658
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Lights/KICKER_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        -1.5,
+        3.0,
+        2.5981
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC01/Lights/AMBIENT_01",
+      "prim_type": "DomeLight",
+      "translate_xyz": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC02",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_type": "Camera",
+      "translate_xyz": [
+        0.0,
+        1.2,
+        -2.0
+      ],
+      "rotate_xyz_deg": [
+        -5.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.35
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Subjects",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Subjects/luxury_fashion_primary_s2",
+      "prim_type": "Capsule",
+      "translate_xyz": [
+        0.0,
+        0.85,
+        0.2
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.45
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Subjects/luxury_fashion_anchor_s2",
+      "prim_type": "Capsule",
+      "translate_xyz": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.35
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Lights",
+      "prim_type": "Xform",
+      "translate_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.0
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Lights/KEY_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        2.0075,
+        2.8,
+        -2.867
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Lights/FILL_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        -2.6765,
+        2.4,
+        -2.9726
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Lights/RIM_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        1.0565,
+        3.0,
+        2.2658
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Lights/KICKER_01",
+      "prim_type": "RectLight",
+      "translate_xyz": [
+        -1.5,
+        3.0,
+        2.5981
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    },
+    {
+      "prim_path": "/World/Scenes/SC02/Lights/AMBIENT_01",
+      "prim_type": "DomeLight",
+      "translate_xyz": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "rotate_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounding_radius_m": 0.4
+    }
+  ],
+  "collision_checks": [
+    {
+      "check_id": "CHK_01_001",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Subjects/luxury_fashion_primary_s1",
+      "min_clearance_m": 1.885,
+      "required_clearance_m": 1.2,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_002",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Subjects/luxury_fashion_anchor_s1",
+      "min_clearance_m": 1.942,
+      "required_clearance_m": 1.2,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_003",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Environment/LED_Volume_Wall",
+      "min_clearance_m": 5.609,
+      "required_clearance_m": 2.5,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_004",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Lights/KEY_01",
+      "min_clearance_m": 2.548,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_005",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Lights/FILL_01",
+      "min_clearance_m": 3.09,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_006",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Lights/RIM_01",
+      "min_clearance_m": 3.324,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_007",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Lights/KICKER_01",
+      "min_clearance_m": 4.807,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_01_008",
+      "scene_index": 1,
+      "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC01/Lights/AMBIENT_01",
+      "min_clearance_m": 3.536,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_009",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Subjects/luxury_fashion_primary_s2",
+      "min_clearance_m": 1.885,
+      "required_clearance_m": 1.2,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_010",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Subjects/luxury_fashion_anchor_s2",
+      "min_clearance_m": 1.942,
+      "required_clearance_m": 1.2,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_011",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Environment/LED_Volume_Wall",
+      "min_clearance_m": 5.609,
+      "required_clearance_m": 2.5,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_012",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Lights/KEY_01",
+      "min_clearance_m": 2.548,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_013",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Lights/FILL_01",
+      "min_clearance_m": 3.09,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_014",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Lights/RIM_01",
+      "min_clearance_m": 3.324,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_015",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Lights/KICKER_01",
+      "min_clearance_m": 4.807,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    },
+    {
+      "check_id": "CHK_02_016",
+      "scene_index": 2,
+      "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+      "prim_b_path": "/World/Scenes/SC02/Lights/AMBIENT_01",
+      "min_clearance_m": 3.536,
+      "required_clearance_m": 1.0,
+      "status": "clear",
+      "remediation": ""
+    }
+  ],
+  "stage_sha256": "5e344bc1363297de74b208e8db4fd3bb8fb9acd89bbb000b487c34f630b2c235"
+}

@@ -1,0 +1,184 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "Omni Movie Director OpenUSD Pre-Vis Stage — Solarpunk Architectural Sanctuary Featur"
+    endTimeCode = 240
+    framesPerSecond = 24
+    metersPerUnit = 1.0
+    startTimeCode = 0
+    timeCodesPerSecond = 24
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Environment"
+    {
+        def Mesh "LED_Volume_Wall"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [(-12.0, -3.25, 0), (12.0, -3.25, 0), (12.0, 3.25, 0), (-12.0, 3.25, 0)]
+            double3 xformOp:translate = (0.0, 3.25, 8.0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Mesh "LED_Volume_Ceiling"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [(-10, 0, -10), (10, 0, -10), (10, 0, 10), (-10, 0, 10)]
+            double3 xformOp:translate = (0.0, 6.5, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Scenes"
+    {
+        def Xform "SC01"
+        {
+            def Camera "Camera_Main"
+            {
+                float focalLength = 24.0
+                float horizontalAperture = 36.7
+                float fStop = 4.0
+                float focusDistance = 2.371
+                double3 xformOp:translate.timeSamples = { 0: (0.0, 1.2, -2.0), 48: (1.5, 1.4, -0.8), 120: (3.5, 1.6, 0.5), 192: (5.0, 1.5, 1.8), 240: (6.0, 1.4, 2.2) }
+                float3 xformOp:rotateXYZ.timeSamples = { 0: (-5.0, 0.0, 0.0), 48: (-2.0, 15.0, 0.0), 120: (0.0, 30.0, 0.0), 192: (5.0, 45.0, 0.0), 240: (2.0, 50.0, 0.0) }
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Xform "Subjects"
+            {
+                def Capsule "architectural_sanctuary_primary_s1"
+                {
+                    double height = 0.6
+                    double radius = 0.35
+                    double3 xformOp:translate = (0.0, 0.5, 0.8)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def Capsule "architectural_sanctuary_anchor_s1"
+                {
+                    double height = 0.6
+                    double radius = 0.35
+                    double3 xformOp:translate = (-1.0, 0.5, 0.2)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+            def Xform "Lights"
+            {
+                def RectLight "KEY_01"
+                {
+                    float inputs:colorTemperature = 5600
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 35.0
+                    double3 xformOp:translate = (2.0075, 2.8, -2.867)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def RectLight "FILL_01"
+                {
+                    float inputs:colorTemperature = 5200
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 8.75
+                    double3 xformOp:translate = (-2.6765, 2.4, -2.9726)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def RectLight "RIM_01"
+                {
+                    float inputs:colorTemperature = 6000
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 17.5
+                    double3 xformOp:translate = (1.0565, 3.0, 2.2658)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def RectLight "KICKER_01"
+                {
+                    float inputs:colorTemperature = 5600
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 12.0
+                    double3 xformOp:translate = (-1.5, 3.0, 2.5981)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def DomeLight "AMBIENT_01"
+                {
+                    float inputs:colorTemperature = 5600
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 5.0
+                    double3 xformOp:translate = (0.0, 4.5, 0.0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+        }
+        def Xform "SC02"
+        {
+            def Camera "Camera_Main"
+            {
+                float focalLength = 24.0
+                float horizontalAperture = 36.7
+                float fStop = 4.0
+                float focusDistance = 2.371
+                double3 xformOp:translate.timeSamples = { 0: (0.0, 1.2, -2.0), 48: (1.5, 1.4, -0.8), 120: (3.5, 1.6, 0.5), 192: (5.0, 1.5, 1.8), 240: (6.0, 1.4, 2.2) }
+                float3 xformOp:rotateXYZ.timeSamples = { 0: (-5.0, 0.0, 0.0), 48: (-2.0, 15.0, 0.0), 120: (0.0, 30.0, 0.0), 192: (5.0, 45.0, 0.0), 240: (2.0, 50.0, 0.0) }
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Xform "Subjects"
+            {
+                def Capsule "architectural_sanctuary_primary_s2"
+                {
+                    double height = 0.6
+                    double radius = 0.35
+                    double3 xformOp:translate = (0.0, 0.5, 0.8)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def Capsule "architectural_sanctuary_anchor_s2"
+                {
+                    double height = 0.6
+                    double radius = 0.35
+                    double3 xformOp:translate = (-1.0, 0.5, 0.2)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+            def Xform "Lights"
+            {
+                def RectLight "KEY_01"
+                {
+                    float inputs:colorTemperature = 5600
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 35.0
+                    double3 xformOp:translate = (2.0075, 2.8, -2.867)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def RectLight "FILL_01"
+                {
+                    float inputs:colorTemperature = 5200
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 8.75
+                    double3 xformOp:translate = (-2.6765, 2.4, -2.9726)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def RectLight "RIM_01"
+                {
+                    float inputs:colorTemperature = 6000
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 17.5
+                    double3 xformOp:translate = (1.0565, 3.0, 2.2658)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def RectLight "KICKER_01"
+                {
+                    float inputs:colorTemperature = 5600
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 12.0
+                    double3 xformOp:translate = (-1.5, 3.0, 2.5981)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+                def DomeLight "AMBIENT_01"
+                {
+                    float inputs:colorTemperature = 5600
+                    bool inputs:enableColorTemperature = 1
+                    float inputs:intensity = 5.0
+                    double3 xformOp:translate = (0.0, 4.5, 0.0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+        }
+    }
+}

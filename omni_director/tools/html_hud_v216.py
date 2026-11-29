@@ -1210,7 +1210,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'art', name: 'Art & Wardrobe Continuity Locker', dept: 'Prep', key: '\\\\', fn: 'toggleArtWardrobeHUD' },
       { id: 'econ', name: 'Compute Economics & Take-Variant Inspector', dept: 'Budget', key: ';', fn: 'toggleRenderEconomicsHUD' },
       { id: 'motiongfx', name: 'Motion Graphics, Supers & End-Card Studio', dept: 'Color', key: '=', fn: 'toggleMotionGfxHUD' },
-      { id: 'otiocoherence', name: 'OpenTimelineIO (.otio) & Cross-Dept Coherence Matrix', dept: 'Delivery', key: "'", fn: 'toggleOtioCoherenceHUD' }
+      { id: 'otiocoherence', name: 'OpenTimelineIO (.otio) & Cross-Dept Coherence Matrix', dept: 'Delivery', key: "'", fn: 'toggleOtioCoherenceHUD' },
+      { id: 'locationscout', name: 'Location Scout, Solar Ephemeris & Permit Planner', dept: 'Prep', key: '@', fn: 'toggleLocationScoutHUD', openArg: true },
+      { id: 'usdstage', name: 'OpenUSD (.usda) 3D Stage & Collision Gate', dept: 'Camera', key: '~', fn: 'toggleUsdStageHUD', openArg: true }
     ];
 
     function _v216ShowToast(msg) {
@@ -1281,7 +1283,8 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       toggleHudCommandPalette(false);
       const fn = window[cmd.fn];
       if (typeof fn === 'function') {
-        fn();
+        if (cmd.openArg !== undefined) fn(cmd.openArg);
+        else fn();
       } else {
         _v216ShowToast('HUD unavailable: ' + cmd.name);
       }
@@ -1346,6 +1349,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       if (!modal) return;
       const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !isHudCommandPaletteOpen;
       if (!shouldOpen && !isHudCommandPaletteOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('cmd');
       isHudCommandPaletteOpen = shouldOpen;
       if (btn) {
@@ -1353,7 +1357,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastCmdPaletteOpener = document.activeElement;
+        lastCmdPaletteOpener = openerEl;
         modal.style.display = 'flex';
         _cmdPaletteSelectedIdx = 0;
         const searchEl = document.getElementById('cmd-palette-search');
@@ -1378,6 +1382,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       if (!modal) return;
       const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !isArtWardrobeHUDOpen;
       if (!shouldOpen && !isArtWardrobeHUDOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('art');
       isArtWardrobeHUDOpen = shouldOpen;
       if (btn) {
@@ -1385,7 +1390,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastArtWardrobeOpener = document.activeElement;
+        lastArtWardrobeOpener = openerEl;
         modal.style.display = 'flex';
         const closeBtn = document.getElementById('btn-art-wardrobe-close');
         if (closeBtn) closeBtn.focus();
@@ -1403,6 +1408,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       if (!modal) return;
       const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !isRenderEconomicsHUDOpen;
       if (!shouldOpen && !isRenderEconomicsHUDOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('econ');
       isRenderEconomicsHUDOpen = shouldOpen;
       if (btn) {
@@ -1410,7 +1416,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastRenderEconomicsOpener = document.activeElement;
+        lastRenderEconomicsOpener = openerEl;
         modal.style.display = 'flex';
         const closeBtn = document.getElementById('btn-render-economics-close');
         if (closeBtn) closeBtn.focus();

@@ -4778,6 +4778,251 @@ def hydrate_color_scopes_and_archive_vault_specs(
             )
 
 
+# ==============================================================================
+# PM-FEAT-041: Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk
+# ==============================================================================
+
+_DOMAIN_LOCATION_SCOUT_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "location_name": "Mojave Dry Lakebed & Precision Proving Ground",
+        "environment_class": "exterior_natural",
+        "latitude": 35.0392,
+        "longitude": -117.7848,
+        "shoot_date_iso": "2026-06-15",
+        "acoustic_ceiling_dba": 58.0,
+        "ambient_base_dba": 46.0,
+        "permit_tier": "lane_closure_15day",
+        "permit_lead_days": 15,
+        "basecamp_truck_stalls": 14,
+        "base_power_kw": 24.0,
+        "cover_set_contingency": "Mojave Hangar Bay 4 (enclosed 40x60m concrete stage with 400A tie-in)",
+    },
+    "culinary_asmr": {
+        "location_name": "Acoustically Isolated Culinary Test Stage B",
+        "environment_class": "soundstage_controlled",
+        "latitude": 34.0928,
+        "longitude": -118.3287,
+        "shoot_date_iso": "2026-05-12",
+        "acoustic_ceiling_dba": 28.0,
+        "ambient_base_dba": 21.5,
+        "permit_tier": "exempt_private_stage",
+        "permit_lead_days": 0,
+        "basecamp_truck_stalls": 4,
+        "base_power_kw": 16.0,
+        "cover_set_contingency": "Stage B Isolation Booth (NC-15 HVAC bypass active, 100% weatherproof)",
+    },
+    "luxury_fashion": {
+        "location_name": "Soho & Neo-Brutalist Limestone Atrium",
+        "environment_class": "exterior_urban",
+        "latitude": 51.5136,
+        "longitude": -0.1365,
+        "shoot_date_iso": "2026-09-20",
+        "acoustic_ceiling_dba": 48.0,
+        "ambient_base_dba": 42.5,
+        "permit_tier": "standard_municipal_5day",
+        "permit_lead_days": 5,
+        "basecamp_truck_stalls": 8,
+        "base_power_kw": 22.0,
+        "cover_set_contingency": "Westminster Flagship Limestone Atrium (covered rain-safe glass colonnade)",
+    },
+    "kinetic_action": {
+        "location_name": "Downtown Industrial Viaduct & LED Volume Stage",
+        "environment_class": "led_volume_hybrid",
+        "latitude": 34.0407,
+        "longitude": -118.2351,
+        "shoot_date_iso": "2026-07-10",
+        "acoustic_ceiling_dba": 54.0,
+        "ambient_base_dba": 45.0,
+        "permit_tier": "special_pyro_aerial_21day",
+        "permit_lead_days": 21,
+        "basecamp_truck_stalls": 16,
+        "base_power_kw": 32.0,
+        "cover_set_contingency": "StageCraft Volume Alpha (24m curved LED wall + overhead rain truss)",
+    },
+    "tech_hardware": {
+        "location_name": "Precision Cleanroom Macro Soundstage",
+        "environment_class": "soundstage_controlled",
+        "latitude": 37.3346,
+        "longitude": -122.0090,
+        "shoot_date_iso": "2026-04-22",
+        "acoustic_ceiling_dba": 34.0,
+        "ambient_base_dba": 26.5,
+        "permit_tier": "exempt_private_stage",
+        "permit_lead_days": 0,
+        "basecamp_truck_stalls": 5,
+        "base_power_kw": 18.0,
+        "cover_set_contingency": "Cupertino Macro Bay 2 (climate-locked, zero-wind cleanroom stage)",
+    },
+    "architectural_sanctuary": {
+        "location_name": "Sunlit Nordic Ash Loft (Practical Residence)",
+        "environment_class": "interior_practical",
+        "latitude": 59.3293,
+        "longitude": 18.0686,
+        "shoot_date_iso": "2026-05-18",
+        "acoustic_ceiling_dba": 36.0,
+        "ambient_base_dba": 29.0,
+        "permit_tier": "standard_municipal_5day",
+        "permit_lead_days": 5,
+        "basecamp_truck_stalls": 6,
+        "base_power_kw": 18.0,
+        "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C",
+    },
+}
+
+
+def get_domain_location_scout_profile(
+    bible_or_domain: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated physical location scout, acoustic ceiling, and permit profile for a domain (PM-FEAT-041)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_LOCATION_SCOUT_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-042: OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate
+# ==============================================================================
+
+_DOMAIN_USD_STAGE_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "up_axis": "Y",
+        "min_camera_subject_m": 1.5,
+        "min_camera_led_m": 2.5,
+        "min_moco_light_m": 1.0,
+        "default_camera_distance_m": 4.5,
+        "default_focal_length_mm": 35.0,
+        "default_f_stop": 2.8,
+        "default_sensor_width_mm": 36.70,
+    },
+    "culinary_asmr": {
+        "up_axis": "Y",
+        "min_camera_subject_m": 0.35,
+        "min_camera_led_m": 2.0,
+        "min_moco_light_m": 0.75,
+        "default_camera_distance_m": 1.6,
+        "default_focal_length_mm": 85.0,
+        "default_f_stop": 2.8,
+        "default_sensor_width_mm": 36.00,
+    },
+    "luxury_fashion": {
+        "up_axis": "Y",
+        "min_camera_subject_m": 1.2,
+        "min_camera_led_m": 2.5,
+        "min_moco_light_m": 1.0,
+        "default_camera_distance_m": 3.2,
+        "default_focal_length_mm": 50.0,
+        "default_f_stop": 2.0,
+        "default_sensor_width_mm": 36.00,
+    },
+    "kinetic_action": {
+        "up_axis": "Y",
+        "min_camera_subject_m": 1.5,
+        "min_camera_led_m": 2.5,
+        "min_moco_light_m": 1.0,
+        "default_camera_distance_m": 3.8,
+        "default_focal_length_mm": 28.0,
+        "default_f_stop": 2.8,
+        "default_sensor_width_mm": 24.89,
+    },
+    "tech_hardware": {
+        "up_axis": "Y",
+        "min_camera_subject_m": 0.45,
+        "min_camera_led_m": 2.0,
+        "min_moco_light_m": 0.85,
+        "default_camera_distance_m": 2.0,
+        "default_focal_length_mm": 65.0,
+        "default_f_stop": 4.0,
+        "default_sensor_width_mm": 36.00,
+    },
+    "architectural_sanctuary": {
+        "up_axis": "Y",
+        "min_camera_subject_m": 1.5,
+        "min_camera_led_m": 2.5,
+        "min_moco_light_m": 1.0,
+        "default_camera_distance_m": 4.0,
+        "default_focal_length_mm": 24.0,
+        "default_f_stop": 4.0,
+        "default_sensor_width_mm": 36.70,
+    },
+}
+
+
+def get_domain_usd_stage_profile(
+    bible_or_domain: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated OpenUSD 3D stage clearance & optical defaults for a domain (PM-FEAT-042)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_USD_STAGE_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_location_scout_and_usd_specs(
+    bible: MasterProductionBible,
+    fps: float = 24.0,
+    loc_profile: Optional[Dict[str, Any]] = None,
+    usd_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Location Scout (PM-FEAT-041) and OpenUSD Stage (PM-FEAT-042) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_loc = loc_profile or get_domain_location_scout_profile(arch)
+    resolved_usd = usd_profile or get_domain_usd_stage_profile(arch)
+
+    if not getattr(bible, "master_location_scout", None):
+        from omni_director.tools.location_scout import compile_location_scout_manifest
+
+        bible.master_location_scout = compile_location_scout_manifest(
+            bible, domain_profile=resolved_loc
+        )
+
+    if not getattr(bible, "master_usd_stage", None):
+        from omni_director.tools.usd_stage_export import compile_usd_stage_manifest
+
+        bible.master_usd_stage = compile_usd_stage_manifest(
+            bible, fps=fps, domain_profile=resolved_usd
+        )
+
+    master_loc = getattr(bible, "master_location_scout", None)
+    master_usd = getattr(bible, "master_usd_stage", None)
+
+    loc_by_sc = {
+        int(getattr(sp, "scene_index", 0) or 0): sp
+        for sp in list(getattr(master_loc, "scene_feasibilities", None) or [])
+    } if master_loc is not None else {}
+
+    usd_by_sc = {
+        int(getattr(sp, "scene_index", 0) or 0): sp
+        for sp in list(getattr(master_usd, "scene_stages", None) or [])
+    } if master_usd is not None else {}
+
+    for idx, scene in enumerate(getattr(bible, "scenes", None) or [], 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "location_feasibility", None) and master_loc is not None:
+            matched_loc = loc_by_sc.get(sc_idx)
+            if matched_loc is None:
+                loc_list = list(getattr(master_loc, "scene_feasibilities", None) or [])
+                if len(loc_list) >= idx:
+                    matched_loc = loc_list[idx - 1]
+            if matched_loc is not None:
+                scene.location_feasibility = matched_loc.model_copy(deep=True)
+
+        if not getattr(scene, "usd_stage_spec", None) and master_usd is not None:
+            matched_usd = usd_by_sc.get(sc_idx)
+            if matched_usd is None:
+                usd_list = list(getattr(master_usd, "scene_stages", None) or [])
+                if len(usd_list) >= idx:
+                    matched_usd = usd_list[idx - 1]
+            if matched_usd is not None:
+                scene.usd_stage_spec = matched_usd.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -5484,6 +5729,12 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         get_domain_color_scopes_profile(arch),
         get_domain_archive_vault_profile(arch),
     )
+    hydrate_location_scout_and_usd_specs(
+        bible,
+        fps=24.0,
+        loc_profile=get_domain_location_scout_profile(arch),
+        usd_profile=get_domain_usd_stage_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -5746,6 +5997,8 @@ def create_bible(
         bible.master_voice_ducking = None
         bible.master_color_scopes = None
         bible.master_archive_vault = None
+        bible.master_location_scout = None
+        bible.master_usd_stage = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -5761,6 +6014,8 @@ def create_bible(
             sc.voice_ducking_spec = None
             sc.color_scopes_spec = None
             sc.archive_vault_token = None
+            sc.location_feasibility = None
+            sc.usd_stage_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

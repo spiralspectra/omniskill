@@ -1,0 +1,166 @@
+{
+  "location_name": "Tech Hardware Sanctuary",
+  "environment_class": "soundstage_controlled",
+  "latitude": 37.3346,
+  "longitude": -122.009,
+  "shoot_date_iso": "2026-04-22",
+  "hourly_solar_arc": [
+    {
+      "hour_local": 6.0,
+      "solar_elevation_deg": 5.9,
+      "solar_azimuth_deg": 79.49,
+      "shadow_length_ratio": 9.68,
+      "estimated_cct_kelvin": 3397,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 7.0,
+      "solar_elevation_deg": 17.75,
+      "solar_azimuth_deg": 88.35,
+      "shadow_length_ratio": 3.12,
+      "estimated_cct_kelvin": 3792,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 8.0,
+      "solar_elevation_deg": 29.64,
+      "solar_azimuth_deg": 97.76,
+      "shadow_length_ratio": 1.76,
+      "estimated_cct_kelvin": 4837,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 9.0,
+      "solar_elevation_deg": 41.24,
+      "solar_azimuth_deg": 108.85,
+      "shadow_length_ratio": 1.14,
+      "estimated_cct_kelvin": 5272,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 10.0,
+      "solar_elevation_deg": 51.95,
+      "solar_azimuth_deg": 123.57,
+      "shadow_length_ratio": 0.78,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 11.0,
+      "solar_elevation_deg": 60.53,
+      "solar_azimuth_deg": 145.24,
+      "shadow_length_ratio": 0.57,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 12.0,
+      "solar_elevation_deg": 64.55,
+      "solar_azimuth_deg": 176.22,
+      "shadow_length_ratio": 0.48,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 13.0,
+      "solar_elevation_deg": 61.92,
+      "solar_azimuth_deg": 208.66,
+      "shadow_length_ratio": 0.53,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 14.0,
+      "solar_elevation_deg": 54.1,
+      "solar_azimuth_deg": 232.38,
+      "shadow_length_ratio": 0.72,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 15.0,
+      "solar_elevation_deg": 43.72,
+      "solar_azimuth_deg": 248.3,
+      "shadow_length_ratio": 1.05,
+      "estimated_cct_kelvin": 5364,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 16.0,
+      "solar_elevation_deg": 32.25,
+      "solar_azimuth_deg": 259.98,
+      "shadow_length_ratio": 1.58,
+      "estimated_cct_kelvin": 4934,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 17.0,
+      "solar_elevation_deg": 20.38,
+      "solar_azimuth_deg": 269.64,
+      "shadow_length_ratio": 2.69,
+      "estimated_cct_kelvin": 4489,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 18.0,
+      "solar_elevation_deg": 8.5,
+      "solar_azimuth_deg": 278.55,
+      "shadow_length_ratio": 6.69,
+      "estimated_cct_kelvin": 3483,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 19.0,
+      "solar_elevation_deg": -3.11,
+      "solar_azimuth_deg": 287.56,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 8199,
+      "suitability": "optimal_blue_hour"
+    },
+    {
+      "hour_local": 20.0,
+      "solar_elevation_deg": -14.12,
+      "solar_azimuth_deg": 297.38,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 9200,
+      "suitability": "controlled_stage_anytime"
+    }
+  ],
+  "optimal_golden_window": "18:00 - 19:00",
+  "peak_power_kw": 117.93,
+  "recommended_generator_kva": 169.52,
+  "max_ambient_noise_dba": 27.3,
+  "acoustic_ceiling_dba": 34.0,
+  "permit_tier": "exempt_private_stage",
+  "permit_lead_days": 0,
+  "basecamp_truck_stalls": 5,
+  "weather_cover_set_ready": true,
+  "scene_feasibilities": [
+    {
+      "scene_index": 1,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "08:00 - 18:00 (Stage Lock)",
+      "target_solar_kelvin": 5600,
+      "ambient_noise_dba": 26.5,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 117.93,
+      "recommended_breaker_amps_3ph": 363.71,
+      "cover_set_contingency": "Cupertino Macro Bay 2 (climate-locked, zero-wind cleanroom stage)"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "08:00 - 18:00 (Stage Lock)",
+      "target_solar_kelvin": 5600,
+      "ambient_noise_dba": 27.3,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 117.93,
+      "recommended_breaker_amps_3ph": 363.71,
+      "cover_set_contingency": "Cupertino Macro Bay 2 (climate-locked, zero-wind cleanroom stage)"
+    }
+  ],
+  "location_scout_token": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=26.5dBA | load=117.9kW | permit=exempt_private_stage]",
+  "all_locations_feasible": true
+}

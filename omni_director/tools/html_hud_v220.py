@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from html import escape as html_escape
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -347,14 +348,17 @@ def synthesize_v220_archive_vault_state(
 
     bag_hash = _sha256_hex(f"bagit:{project_title}:{runtime_sec}")[:10].upper()
     bag_id = str(plain_existing.get("bag_id") or f"OMNI-BAG-{bag_hash}")
-    retention_tier = str(plain_existing.get("retention_tier") or "ENTERPRISE_WORM_7YR")
+    retention_tier = str(plain_existing.get("retention_tier") or "studio_lto_perpetual")
     rights_expiry_iso = str(
         plain_existing.get("rights_expiry_iso")
         or qc_spec.get("rights_expiry_iso")
         or c2pa_spec.get("rights_expiry_iso")
         or "2029-11-28"
     )
-    bagging_date_iso = str(plain_existing.get("bagging_date_iso") or "2026-11-28")
+    bagging_date_iso = str(
+        plain_existing.get("bagging_date_iso")
+        or datetime.now(timezone.utc).date().isoformat()
+    )
 
     raw_depts = (
         plain_existing.get("vault_summaries")
@@ -503,6 +507,11 @@ def synthesize_v220_archive_vault_state(
         "bagging_date_iso": bagging_date_iso,
         "retention_tier": retention_tier,
         "payload_oxum": payload_oxum,
+        "total_payload_bytes": int(
+            plain_existing.get("total_payload_bytes")
+            if plain_existing.get("total_payload_bytes") is not None
+            else total_bytes
+        ),
         "estimated_media_footprint_gb": estimated_media_footprint_gb,
         "rights_expiry_iso": rights_expiry_iso,
         "archive_ready": archive_ready,
@@ -1310,9 +1319,14 @@ def build_v220_hud_bundle(
     }
 
     function _cloneSceneArtworkForWipe(sc, filterCss) {
-      const domPlate = document.querySelector('#scene-' + sc.scene_index + ' .plate-svg-container svg');
+      const domPlate =
+        document.querySelector('#scene-' + sc.scene_index + ' .scene-visual-frame > svg:not(.scene-reframe-overlay)') ||
+        document.querySelector('#scene-' + sc.scene_index + ' .plate-svg-container svg') ||
+        document.querySelector('.plate-svg-container svg');
       if (domPlate) {
         const cloned = domPlate.cloneNode(true);
+        if (cloned.hasAttribute('id')) cloned.removeAttribute('id');
+        cloned.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
         if (filterCss) cloned.style.filter = filterCss;
         return cloned;
       }
@@ -1352,7 +1366,10 @@ def build_v220_hud_bundle(
       while (layerB.firstChild) layerB.removeChild(layerB.firstChild);
 
       if (mode === 'cdl_vs_neutral') {
-        const activePreset = (typeof currentLook !== 'undefined' && currentLook) ? currentLook : (scA.look_preset || 'kodak_5219_vision3');
+        const activePreset =
+          (typeof currentLook !== 'undefined' && currentLook && currentLook !== 'rec709_neutral')
+            ? currentLook
+            : ((scA.look_preset && scA.look_preset !== 'rec709_neutral') ? scA.look_preset : 'kodak_5219_vision3');
         layerA.appendChild(_cloneSceneArtworkForWipe(scA, 'url(#cdl-filter-' + activePreset + ')'));
         layerB.appendChild(_cloneSceneArtworkForWipe(scA, 'url(#cdl-filter-rec709_neutral)'));
         if (tagA) tagA.textContent = 'A: S' + String(scA.scene_index).padStart(2, '0') + ' (' + activePreset + ')';
@@ -1406,6 +1423,7 @@ def build_v220_hud_bundle(
       if (!modal) return;
       const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isColorScopesHUDOpen;
       if (!shouldOpen && !isColorScopesHUDOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen) {
         if (typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('colorscopes');
         if (isArchiveVaultHUDOpen) window.toggleArchiveVaultHUD(false);
@@ -1417,7 +1435,7 @@ def build_v220_hud_bundle(
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastColorScopesOpener = document.activeElement;
+        lastColorScopesOpener = openerEl;
         modal.style.display = 'flex';
         renderV220ScopesSvg();
         window.updateV220AbWipe();
@@ -1437,6 +1455,7 @@ def build_v220_hud_bundle(
       if (!modal) return;
       const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isArchiveVaultHUDOpen;
       if (!shouldOpen && !isArchiveVaultHUDOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen) {
         if (typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('archivevault');
         if (isColorScopesHUDOpen) window.toggleColorScopesHUD(false);
@@ -1448,7 +1467,7 @@ def build_v220_hud_bundle(
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastArchiveVaultOpener = document.activeElement;
+        lastArchiveVaultOpener = openerEl;
         modal.style.display = 'flex';
         renderV220VaultSvg();
         const closeBtn = document.getElementById('archiveVaultCloseBtn');
@@ -1515,16 +1534,23 @@ def build_v220_hud_bundle(
 
     window.downloadBagInfoTXT = function() {
       const v = V220_ARCHIVE_VAULT_STATE;
+      const artifactBytes = (v.artifacts || []).reduce((acc, a) => acc + Number(a.size_bytes || 0), 0);
+      const payloadBytes = Number(v.total_payload_bytes != null ? v.total_payload_bytes : artifactBytes);
+      const sizeKb = Math.max(1, Math.round(payloadBytes / 1024));
+      const todayIso = new Date().toISOString().slice(0, 10);
       const lines = [
-        'Source-Organization: Omni Movie Director Studio',
-        'Bag-Software-Agent: Omni-Director RFC 8493 Packager v2.20.0',
-        'Bagging-Date: ' + String(v.bagging_date_iso || '2026-11-28'),
+        'Bag-Software-Agent: Omni Movie Director Archive Vault Engine (RFC 8493)',
+        'BagIt-Version: 1.0',
+        'Tag-File-Character-Encoding: UTF-8',
+        'Bagging-Date: ' + String(v.bagging_date_iso || todayIso),
         'External-Identifier: ' + String(v.bag_id || ''),
-        'External-Description: Agency Production Archive for ' + String(v.project_title || 'Omni Production'),
+        'Internal-Sender-Description: ' + String(v.project_title || 'Omni Production'),
         'Payload-Oxum: ' + String(v.payload_oxum || ''),
-        'Bag-Size: ' + Number(v.estimated_media_footprint_gb || 0).toFixed(2) + ' GB',
-        'Retention-Tier: ' + String(v.retention_tier || 'ENTERPRISE_WORM_7YR'),
-        'Rights-Expiry-Date: ' + String(v.rights_expiry_iso || '2029-11-28'),
+        'Bag-Size: ' + sizeKb + ' KB',
+        'Retention-Tier: ' + String(v.retention_tier || 'studio_lto_perpetual'),
+        'Rights-Expiry-ISO: ' + String(v.rights_expiry_iso || '2029-11-28'),
+        'Total-Artifacts: ' + Number((v.artifacts || []).length),
+        'Estimated-Mezzanine-Footprint-GB: ' + Number(v.estimated_media_footprint_gb || 0).toFixed(3),
         'Archive-Ready: ' + (v.archive_ready ? 'true' : 'false')
       ];
       _v220DownloadBlob(lines.join('\\n') + '\\n', 'text/plain;charset=utf-8;', 'bag-info.txt', 'Downloaded bag-info.txt');

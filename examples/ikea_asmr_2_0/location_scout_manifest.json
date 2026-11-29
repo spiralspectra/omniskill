@@ -1,0 +1,190 @@
+{
+  "location_name": "Minimalist Stockholm Loft",
+  "environment_class": "interior_practical",
+  "latitude": 59.3293,
+  "longitude": 18.0686,
+  "shoot_date_iso": "2026-05-18",
+  "hourly_solar_arc": [
+    {
+      "hour_local": 6.0,
+      "solar_elevation_deg": 18.68,
+      "solar_azimuth_deg": 83.11,
+      "shadow_length_ratio": 2.96,
+      "estimated_cct_kelvin": 4426,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 7.0,
+      "solar_elevation_deg": 26.32,
+      "solar_azimuth_deg": 96.0,
+      "shadow_length_ratio": 2.02,
+      "estimated_cct_kelvin": 4712,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 8.0,
+      "solar_elevation_deg": 33.76,
+      "solar_azimuth_deg": 109.92,
+      "shadow_length_ratio": 1.5,
+      "estimated_cct_kelvin": 4991,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 9.0,
+      "solar_elevation_deg": 40.52,
+      "solar_azimuth_deg": 125.53,
+      "shadow_length_ratio": 1.17,
+      "estimated_cct_kelvin": 5245,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 10.0,
+      "solar_elevation_deg": 45.98,
+      "solar_azimuth_deg": 143.5,
+      "shadow_length_ratio": 0.97,
+      "estimated_cct_kelvin": 5449,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 11.0,
+      "solar_elevation_deg": 49.37,
+      "solar_azimuth_deg": 163.95,
+      "shadow_length_ratio": 0.86,
+      "estimated_cct_kelvin": 5576,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 12.0,
+      "solar_elevation_deg": 50.05,
+      "solar_azimuth_deg": 185.86,
+      "shadow_length_ratio": 0.84,
+      "estimated_cct_kelvin": 5600,
+      "suitability": "harsh_overhead_flag"
+    },
+    {
+      "hour_local": 13.0,
+      "solar_elevation_deg": 47.87,
+      "solar_azimuth_deg": 207.21,
+      "shadow_length_ratio": 0.9,
+      "estimated_cct_kelvin": 5520,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 14.0,
+      "solar_elevation_deg": 43.28,
+      "solar_azimuth_deg": 226.38,
+      "shadow_length_ratio": 1.06,
+      "estimated_cct_kelvin": 5348,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 15.0,
+      "solar_elevation_deg": 37.04,
+      "solar_azimuth_deg": 243.03,
+      "shadow_length_ratio": 1.32,
+      "estimated_cct_kelvin": 5114,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 16.0,
+      "solar_elevation_deg": 29.85,
+      "solar_azimuth_deg": 257.65,
+      "shadow_length_ratio": 1.74,
+      "estimated_cct_kelvin": 4844,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 17.0,
+      "solar_elevation_deg": 22.25,
+      "solar_azimuth_deg": 270.95,
+      "shadow_length_ratio": 2.44,
+      "estimated_cct_kelvin": 4559,
+      "suitability": "daylight_diffused"
+    },
+    {
+      "hour_local": 18.0,
+      "solar_elevation_deg": 14.68,
+      "solar_azimuth_deg": 283.54,
+      "shadow_length_ratio": 3.82,
+      "estimated_cct_kelvin": 3689,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 19.0,
+      "solar_elevation_deg": 7.49,
+      "solar_azimuth_deg": 295.96,
+      "shadow_length_ratio": 7.6,
+      "estimated_cct_kelvin": 3450,
+      "suitability": "optimal_golden_hour"
+    },
+    {
+      "hour_local": 20.0,
+      "solar_elevation_deg": 1.03,
+      "solar_azimuth_deg": 308.58,
+      "shadow_length_ratio": 10.0,
+      "estimated_cct_kelvin": 3234,
+      "suitability": "optimal_golden_hour"
+    }
+  ],
+  "optimal_golden_window": "18:00 - 21:00",
+  "peak_power_kw": 117.93,
+  "recommended_generator_kva": 169.52,
+  "max_ambient_noise_dba": 30.6,
+  "acoustic_ceiling_dba": 36.0,
+  "permit_tier": "standard_municipal_5day",
+  "permit_lead_days": 5,
+  "basecamp_truck_stalls": 6,
+  "weather_cover_set_ready": true,
+  "scene_feasibilities": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Awakening Box",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "06:00 - 08:00",
+      "target_solar_kelvin": 4426,
+      "ambient_noise_dba": 29.0,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 117.93,
+      "recommended_breaker_amps_3ph": 363.71,
+      "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Hyper-Kinetic Self-Assembly",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "18:00 - 21:00",
+      "target_solar_kelvin": 3689,
+      "ambient_noise_dba": 29.8,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 117.93,
+      "recommended_breaker_amps_3ph": 363.71,
+      "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "Upholstery & Soft Architecture",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "06:00 - 08:00",
+      "target_solar_kelvin": 4426,
+      "ambient_noise_dba": 30.6,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 117.93,
+      "recommended_breaker_amps_3ph": 363.71,
+      "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Final Flourish & The ASMR Stillness",
+      "int_ext_tag": "INT",
+      "recommended_call_window": "06:00 - 08:00",
+      "target_solar_kelvin": 4426,
+      "ambient_noise_dba": 29.0,
+      "acoustic_status": "quiet_certified",
+      "estimated_power_kw": 117.93,
+      "recommended_breaker_amps_3ph": 363.71,
+      "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+    }
+  ],
+  "location_scout_token": "[LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]",
+  "all_locations_feasible": true
+}

@@ -576,13 +576,13 @@ def export_all_nle_artifacts(
 
     try:
         from omni_director.tools.stereoscopic_3d import export_s3d_bundle
-        res.update(export_s3d_bundle(bible, out_path))
+        res.update({k: str(v) for k, v in export_s3d_bundle(bible, out_path).items()})
     except Exception as exc:
         logger.warning("S3D bundle export skipped: %s", exc)
 
     try:
         from omni_director.tools.accessibility_ad import export_accessibility_bundle
-        res.update(export_accessibility_bundle(bible, out_path))
+        res.update({k: str(v) for k, v in export_accessibility_bundle(bible, out_path).items()})
     except Exception as exc:
         logger.warning("Accessibility bundle export skipped: %s", exc)
 
@@ -639,6 +639,18 @@ def export_all_nle_artifacts(
         res.update({k: str(v) for k, v in export_color_scopes_bundle(bible, out_path).items()})
     except Exception as exc:
         logger.warning("Color scopes bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.location_scout import export_location_scout_bundle
+        res.update({k: str(v) for k, v in export_location_scout_bundle(bible, out_path).items()})
+    except Exception as exc:
+        logger.warning("Location scout bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.usd_stage_export import export_usd_stage_bundle
+        res.update({k: str(v) for k, v in export_usd_stage_bundle(bible, out_path, fps=fps).items()})
+    except Exception as exc:
+        logger.warning("OpenUSD stage bundle export skipped: %s", exc)
 
     try:
         from omni_director.tools.archive_vault import (

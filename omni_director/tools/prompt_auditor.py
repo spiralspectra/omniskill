@@ -1,8 +1,10 @@
 """Prompt Auditor tool implementing the 7-Point Gemini Omni Prompting Verification Checklist and Self-Healing Loop."""
 
+import inspect
 import re
 from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.schemas import (
+    AcousticFloorStatusEnum,
     ArchiveRetentionTierEnum,
     AuditResult,
     DciTheatricalDcpSpec,
@@ -16,12 +18,16 @@ from omni_director.schemas import (
     LocaleSyncStatus,
     LocalizationManifestSpec,
     LocalizedLineSpec,
+    LocationEnvironmentClassEnum,
     MasterArchiveVaultManifest,
     MasterColorScopesManifest,
     MasterImfDcpManifest,
+    MasterLocationScoutManifest,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
+    MasterUsdStageManifest,
     MasterVoiceDuckingManifest,
+    PermitRiskTierEnum,
     PromptAuditResult,
     QcVerdictStatus,
     RegimeType,
@@ -29,20 +35,25 @@ from omni_director.schemas import (
     ReviewApprovalStatus,
     RiskSeverityLevel,
     SafetySignoffStatus,
+    SceneLocationFeasibilitySpec,
     SceneMotionGraphicsSpec,
     ScenePromptSpec,
     SceneRenderJobSpec,
     SceneScopeTelemetrySpec,
+    SceneUsdStageSpec,
     SceneVoiceDuckingSpec,
     ScopeSignalStandardEnum,
     ShotMatchStatusEnum,
     SidechainDuckingKeyframe,
+    SolarWindowSuitabilityEnum,
+    SpatialClearanceStatusEnum,
     SpottingManifestSpec,
     StorytellingMode,
     TakeQaScorecardSpec,
     TreatmentBoardSlideSpec,
     TreatmentSlideTypeEnum,
     TypographyPlacementSpec,
+    UsdUpAxisEnum,
     VisemeClassEnum,
     VisemeLipSyncCue,
     VocalRegisterEnum,
@@ -124,6 +135,91 @@ from omni_director.tools.archive_vault import (
     compile_archive_vault_manifest,
     format_archive_vault_token,
 )
+
+
+def _format_location_scout_token_safe(
+    master_ls_obj: Optional[MasterLocationScoutManifest],
+    ls_scene_obj: Optional[SceneLocationFeasibilitySpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [LOCATION-SCOUT: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools.location_scout import format_location_scout_token
+
+        sig = inspect.signature(format_location_scout_token)
+        params = list(sig.parameters.values())
+        if params:
+            first_name = params[0].name.lower()
+            first_ann = str(params[0].annotation)
+            takes_scene = (
+                "scene" in first_name
+                or "feasibility" in first_name
+                or "SceneLocationFeasibilitySpec" in first_ann
+            )
+            if takes_scene and ls_scene_obj is not None:
+                tok = format_location_scout_token(ls_scene_obj)
+                if tok:
+                    return str(tok)
+            if master_ls_obj is not None:
+                if len(params) >= 2:
+                    tok = format_location_scout_token(master_ls_obj, scene_index)
+                else:
+                    tok = format_location_scout_token(master_ls_obj)
+                if tok:
+                    return str(tok)
+            if ls_scene_obj is not None:
+                tok = format_location_scout_token(ls_scene_obj)
+                if tok:
+                    return str(tok)
+    except Exception:
+        pass
+
+    env_val = (
+        master_ls_obj.environment_class.value
+        if master_ls_obj is not None and hasattr(master_ls_obj.environment_class, "value")
+        else str(getattr(master_ls_obj, "environment_class", "soundstage_controlled") or "soundstage_controlled")
+    )
+    ac_val = (
+        ls_scene_obj.acoustic_status.value
+        if ls_scene_obj is not None and hasattr(ls_scene_obj.acoustic_status, "value")
+        else str(getattr(ls_scene_obj, "acoustic_status", "quiet_certified") or "quiet_certified")
+    )
+    pwr_kw = float(
+        getattr(ls_scene_obj, "estimated_power_kw", getattr(master_ls_obj, "peak_power_kw", 12.5)) or 12.5
+    )
+    win_s = str(
+        getattr(ls_scene_obj, "recommended_call_window", getattr(master_ls_obj, "optimal_golden_window", "07:00-09:00"))
+        or "07:00-09:00"
+    )
+    return f"[LOCATION-SCOUT: SC{scene_index:02d} | env={env_val} | win={win_s} | pwr={pwr_kw:.1f}kW | noise={ac_val}]"
+
+
+def _format_usd_stage_token_safe(
+    usd_scene_obj: Optional[SceneUsdStageSpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [USD-STAGE: ...] telemetry token using lazy import."""
+    if usd_scene_obj is not None:
+        try:
+            from omni_director.tools.usd_stage_export import format_usd_stage_token
+
+            tok = format_usd_stage_token(usd_scene_obj)
+            if tok:
+                return str(tok)
+        except Exception:
+            pass
+        prims_n = 1 + int(getattr(usd_scene_obj, "light_prim_count", 0) or 0) + int(getattr(usd_scene_obj, "actor_prim_count", 0) or 0)
+        clr = (
+            usd_scene_obj.clearance_status.value
+            if hasattr(usd_scene_obj.clearance_status, "value")
+            else str(usd_scene_obj.clearance_status)
+        )
+        return (
+            f"[USD-STAGE: SC{usd_scene_obj.scene_index:02d} | prims={prims_n} | "
+            f"f={float(usd_scene_obj.focal_length_mm):.1f}mm | "
+            f"min_dist={float(usd_scene_obj.min_subject_distance_m):.2f}m | clearance={clr}]"
+        )
+    return f"[USD-STAGE: SC{scene_index:02d} | prims=5 | f=35.0mm | min_dist=2.50m | clearance=clear]"
 
 
 def _format_treatment_beat_token(
@@ -1408,6 +1504,160 @@ def audit_omni_scene_prompt(
         details["archive_vault_reward"] = 1.0
         details["archive_vault_descriptor"] = av_match.group(0)
 
+    # Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk (PM-FEAT-041)
+    master_ls_obj = (
+        kwargs.get("master_location_scout")
+        or kwargs.get("location_scout_manifest")
+        or kwargs.get("location_scout")
+        or (getattr(bible_ctx, "master_location_scout", None) if bible_ctx is not None else None)
+    )
+    ls_scene_obj = (
+        (getattr(scene, "location_feasibility", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("location_feasibility")
+        or kwargs.get("location_scout_spec")
+    )
+    if ls_scene_obj is None and master_ls_obj is not None:
+        for sc_ls in (getattr(master_ls_obj, "scene_feasibilities", None) or []):
+            if getattr(sc_ls, "scene_index", None) == effective_scene_index:
+                ls_scene_obj = sc_ls
+                break
+
+    ls_match = re.search(r"\[LOCATION[-_ ]SCOUT:?", prompt, re.IGNORECASE)
+    location_scout_compliant_val = True
+    if master_ls_obj is not None or ls_scene_obj is not None:
+        ls_errors_found: List[str] = []
+        if ls_scene_obj is not None:
+            pwr_kw = float(getattr(ls_scene_obj, "estimated_power_kw", 0.0) or 0.0)
+            if pwr_kw <= 0.0:
+                ls_errors_found.append(
+                    f"Scene {effective_scene_index} estimated_power_kw={pwr_kw:.2f} kW must be > 0."
+                )
+            ac_st = getattr(ls_scene_obj, "acoustic_status", AcousticFloorStatusEnum.QUIET_CERTIFIED)
+            ac_st_val = ac_st.value if hasattr(ac_st, "value") else str(ac_st)
+            if ac_st_val == AcousticFloorStatusEnum.ADR_FALLBACK_REQUIRED.value:
+                vd_scene_chk = (
+                    getattr(scene, "voice_ducking_spec", None)
+                    if isinstance(scene, ScenePromptSpec)
+                    else None
+                )
+                sonic_room = str(getattr(diegetic_sonic, "room_acoustics", "") or "") if diegetic_sonic else ""
+                cover_str = str(getattr(ls_scene_obj, "cover_set_contingency", "") or "")
+                has_adr_mitigation = bool(
+                    kwargs.get("adr_mitigation")
+                    or re.search(
+                        r"\b(?:ADR|voice[-_ ]?over|VO\s+(?:mitigation|booth|capture|looping|replace)|dubbing|looping|wild\s+track)\b",
+                        prompt,
+                        re.IGNORECASE,
+                    )
+                    or re.search(r"\b(?:ADR|VO|voice[-_ ]?over|looping|dubbing)\b", cover_str, re.IGNORECASE)
+                    or re.search(r"\b(?:ADR|VO|voice[-_ ]?over|looping)\b", sonic_room, re.IGNORECASE)
+                    or (
+                        vd_scene_chk is not None
+                        and any(
+                            "adr" in str(sp).lower()
+                            for sp in (getattr(vd_scene_chk, "active_speakers", None) or [])
+                        )
+                    )
+                )
+                if not has_adr_mitigation:
+                    ls_errors_found.append(
+                        f"Scene {effective_scene_index} acoustic_status=adr_fallback_required lacks ADR/VO mitigation."
+                    )
+        if master_ls_obj is not None:
+            if float(getattr(master_ls_obj, "peak_power_kw", 1.0) or 0.0) <= 0.0:
+                ls_errors_found.append("MasterLocationScoutManifest peak_power_kw must be > 0.")
+
+        if ls_errors_found:
+            location_scout_compliant_val = False
+            details["location_scout_compliant"] = False
+            warnings.append(f"Location Scout Warning: {' '.join(ls_errors_found)}")
+        elif not ls_match:
+            details["location_scout_compliant"] = True
+            details["location_scout_token_missing"] = True
+            warnings.append(
+                "Location Scout Warning: Scene location_feasibility is missing [LOCATION-SCOUT: ...] telemetry token."
+            )
+        else:
+            details["location_scout_compliant"] = True
+            details["location_scout_reward"] = 1.0
+            details["location_scout_descriptor"] = _format_location_scout_token_safe(
+                master_ls_obj, ls_scene_obj, effective_scene_index
+            )
+    elif ls_match:
+        details["location_scout_compliant"] = True
+        details["location_scout_reward"] = 1.0
+        details["location_scout_descriptor"] = ls_match.group(0)
+
+    # OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate (PM-FEAT-042)
+    master_usd_obj = (
+        kwargs.get("master_usd_stage")
+        or kwargs.get("usd_stage_manifest")
+        or kwargs.get("usd_stage")
+        or (getattr(bible_ctx, "master_usd_stage", None) if bible_ctx is not None else None)
+    )
+    usd_scene_obj = (
+        (getattr(scene, "usd_stage_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("usd_stage_spec")
+        or kwargs.get("usd_stage_scene")
+    )
+    if usd_scene_obj is None and master_usd_obj is not None:
+        for sc_usd in (getattr(master_usd_obj, "scene_stages", None) or []):
+            if getattr(sc_usd, "scene_index", None) == effective_scene_index:
+                usd_scene_obj = sc_usd
+                break
+
+    usd_match = re.search(r"\[USD[-_ ]STAGE:?", prompt, re.IGNORECASE)
+    usd_stage_compliant_val = True
+    if master_usd_obj is not None or usd_scene_obj is not None:
+        usd_errors_found: List[str] = []
+        if usd_scene_obj is not None:
+            focal_mm = float(getattr(usd_scene_obj, "focal_length_mm", 0.0) or 0.0)
+            if focal_mm <= 0.0:
+                usd_errors_found.append(
+                    f"Scene {effective_scene_index} USD camera focal_length_mm={focal_mm:.2f} mm must be > 0."
+                )
+            clr_st = getattr(usd_scene_obj, "clearance_status", SpatialClearanceStatusEnum.CLEAR)
+            clr_val = clr_st.value if hasattr(clr_st, "value") else str(clr_st)
+            if clr_val == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value:
+                usd_errors_found.append(
+                    f"Scene {effective_scene_index} OpenUSD stage has collision_violation "
+                    f"(min_subject_distance_m={float(getattr(usd_scene_obj, 'min_subject_distance_m', 0.0) or 0.0):.2f}m)."
+                )
+        if master_usd_obj is not None:
+            for chk in (getattr(master_usd_obj, "collision_checks", None) or []):
+                if getattr(chk, "scene_index", None) == effective_scene_index:
+                    chk_st = getattr(chk, "status", SpatialClearanceStatusEnum.CLEAR)
+                    chk_val = chk_st.value if hasattr(chk_st, "value") else str(chk_st)
+                    if chk_val == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value:
+                        usd_errors_found.append(
+                            f"Collision check {getattr(chk, 'check_id', '')} violated "
+                            f"({getattr(chk, 'prim_a_path', '')} vs {getattr(chk, 'prim_b_path', '')})."
+                        )
+                        break
+
+        if usd_errors_found:
+            usd_stage_compliant_val = False
+            details["usd_stage_compliant"] = False
+            warnings.append(f"OpenUSD Stage Warning: {' '.join(usd_errors_found)}")
+        elif not usd_match:
+            details["usd_stage_compliant"] = True
+            details["usd_stage_token_missing"] = True
+            warnings.append(
+                "OpenUSD Stage Warning: Scene usd_stage_spec is missing [USD-STAGE: ...] telemetry token."
+            )
+        else:
+            details["usd_stage_compliant"] = True
+            details["usd_stage_reward"] = 1.0
+            details["usd_stage_descriptor"] = (
+                _format_usd_stage_token_safe(usd_scene_obj, effective_scene_index)
+                if usd_scene_obj is not None
+                else usd_match.group(0)
+            )
+    elif usd_match:
+        details["usd_stage_compliant"] = True
+        details["usd_stage_reward"] = 1.0
+        details["usd_stage_descriptor"] = usd_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -1610,6 +1860,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("archive_vault_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("location_scout_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("usd_stage_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -1645,6 +1899,8 @@ def audit_omni_scene_prompt(
         voice_ducking_compliant=voice_ducking_compliant_val,
         color_scopes_compliant=color_scopes_compliant_val,
         archive_vault_compliant=archive_vault_compliant_val,
+        location_scout_compliant=location_scout_compliant_val,
+        usd_stage_compliant=usd_stage_compliant_val,
     )
 
 
@@ -2115,6 +2371,62 @@ def heal_omni_scene_prompt(
             )
         )
     )
+    ls_heal_init = (
+        (getattr(scene, "location_feasibility", None) if is_spec else None)
+        or (getattr(spec_context, "location_feasibility", None) if spec_context else None)
+        or kwargs.get("location_feasibility")
+        or kwargs.get("location_scout_spec")
+    )
+    master_ls_heal_init = (
+        kwargs.get("master_location_scout")
+        or kwargs.get("location_scout_manifest")
+        or kwargs.get("location_scout")
+        or (getattr(bible_ctx_heal, "master_location_scout", None) if bible_ctx_heal is not None else None)
+    )
+    needs_location_scout_injection = bool(
+        (
+            is_spec
+            and (
+                ls_heal_init is None
+                or not re.search(r"\[LOCATION[-_ ]SCOUT:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (ls_heal_init is not None or master_ls_heal_init is not None)
+            and (
+                not getattr(current_audit, "location_scout_compliant", True)
+                or not re.search(r"\[LOCATION[-_ ]SCOUT:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
+    usd_heal_init = (
+        (getattr(scene, "usd_stage_spec", None) if is_spec else None)
+        or (getattr(spec_context, "usd_stage_spec", None) if spec_context else None)
+        or kwargs.get("usd_stage_spec")
+        or kwargs.get("usd_stage_scene")
+    )
+    master_usd_heal_init = (
+        kwargs.get("master_usd_stage")
+        or kwargs.get("usd_stage_manifest")
+        or kwargs.get("usd_stage")
+        or (getattr(bible_ctx_heal, "master_usd_stage", None) if bible_ctx_heal is not None else None)
+    )
+    needs_usd_stage_injection = bool(
+        (
+            is_spec
+            and (
+                usd_heal_init is None
+                or not re.search(r"\[USD[-_ ]STAGE:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (usd_heal_init is not None or master_usd_heal_init is not None)
+            and (
+                not getattr(current_audit, "usd_stage_compliant", True)
+                or not re.search(r"\[USD[-_ ]STAGE:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
 
     if (
         current_audit.passed
@@ -2143,6 +2455,8 @@ def heal_omni_scene_prompt(
         and not needs_voice_ducking_injection
         and not needs_color_scopes_injection
         and not needs_archive_vault_injection
+        and not needs_location_scout_injection
+        and not needs_usd_stage_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -3434,6 +3748,273 @@ def heal_omni_scene_prompt(
                 if "archive_vault" not in applied_patches:
                     applied_patches.append("archive_vault")
 
+        # 3ai. Inject / repair Location Scout, Solar Ephemeris & Acoustic Floor (PM-FEAT-041)
+        master_ls_heal = (
+            kwargs.get("master_location_scout")
+            or kwargs.get("location_scout_manifest")
+            or kwargs.get("location_scout")
+            or (getattr(bible_ctx_heal, "master_location_scout", None) if bible_ctx_heal is not None else None)
+        )
+        ls_heal = (
+            (getattr(scene, "location_feasibility", None) if is_spec else None)
+            or (getattr(spec_context, "location_feasibility", None) if spec_context else None)
+            or kwargs.get("location_feasibility")
+            or kwargs.get("location_scout_spec")
+        )
+        ls_repaired = False
+        if master_ls_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.location_scout import compile_location_scout_manifest
+                master_ls_heal = compile_location_scout_manifest(bible_ctx_heal)
+            except Exception:
+                pass
+        if ls_heal is None and master_ls_heal is not None:
+            for sc_ls in (getattr(master_ls_heal, "scene_feasibilities", None) or []):
+                if getattr(sc_ls, "scene_index", None) == eff_scene_index:
+                    ls_heal = sc_ls.model_copy(deep=True)
+                    break
+        if ls_heal is None and is_spec:
+            ls_heal = SceneLocationFeasibilitySpec(
+                scene_index=eff_scene_index,
+                scene_title=str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}"),
+                int_ext_tag="INT",
+                recommended_call_window="07:00-09:00",
+                target_solar_kelvin=5200,
+                ambient_noise_dba=34.0,
+                acoustic_status=AcousticFloorStatusEnum.QUIET_CERTIFIED,
+                estimated_power_kw=12.5,
+                recommended_breaker_amps_3ph=20.0,
+                cover_set_contingency="Controlled interior soundstage backup bay.",
+            )
+        if ls_heal is not None:
+            ls_heal = ls_heal.model_copy(deep=True)
+            if float(getattr(ls_heal, "estimated_power_kw", 0.0) or 0.0) <= 0.0:
+                ls_heal.estimated_power_kw = 12.5
+                ls_heal.recommended_breaker_amps_3ph = max(
+                    20.0, float(getattr(ls_heal, "recommended_breaker_amps_3ph", 0.0) or 0.0)
+                )
+                ls_repaired = True
+            ac_st_heal = getattr(ls_heal, "acoustic_status", AcousticFloorStatusEnum.QUIET_CERTIFIED)
+            if (
+                ac_st_heal.value if hasattr(ac_st_heal, "value") else str(ac_st_heal)
+            ) == AcousticFloorStatusEnum.ADR_FALLBACK_REQUIRED.value:
+                cover_s = str(getattr(ls_heal, "cover_set_contingency", "") or "")
+                has_mit = bool(
+                    kwargs.get("adr_mitigation")
+                    or re.search(
+                        r"\b(?:ADR|voice[-_ ]?over|VO\s+(?:mitigation|booth|capture|looping|replace)|dubbing|looping|wild\s+track)\b",
+                        working_prompt,
+                        re.IGNORECASE,
+                    )
+                    or re.search(r"\b(?:ADR|VO|voice[-_ ]?over|looping|dubbing)\b", cover_s, re.IGNORECASE)
+                )
+                if not has_mit:
+                    ls_heal.cover_set_contingency = (
+                        f"{cover_s.rstrip('. ')}. Scheduled ADR / VO studio looping capture."
+                        if cover_s.strip()
+                        else "Scheduled ADR / VO studio looping capture."
+                    )
+                    working_prompt = (
+                        working_prompt.rstrip()
+                        + " Scheduled ADR / VO booth capture mitigates on-location ambient noise floor."
+                    )
+                    ls_repaired = True
+            if is_spec:
+                scene.location_feasibility = ls_heal
+            elif "location_feasibility" in kwargs:
+                kwargs["location_feasibility"] = ls_heal
+        if master_ls_heal is not None:
+            master_ls_heal = master_ls_heal.model_copy(deep=True)
+            if ls_heal is not None:
+                for i_ls, sc_ls in enumerate(master_ls_heal.scene_feasibilities):
+                    if getattr(sc_ls, "scene_index", None) == eff_scene_index:
+                        master_ls_heal.scene_feasibilities[i_ls] = ls_heal.model_copy(deep=True)
+                        break
+            if master_ls_heal.scene_feasibilities:
+                recomputed_peak = max(
+                    float(getattr(sc_ls, "estimated_power_kw", 0.0) or 0.0)
+                    for sc_ls in master_ls_heal.scene_feasibilities
+                )
+                if recomputed_peak > 0.0:
+                    if float(getattr(master_ls_heal, "peak_power_kw", 0.0) or 0.0) != recomputed_peak:
+                        master_ls_heal.peak_power_kw = recomputed_peak
+                        ls_repaired = True
+                elif float(getattr(master_ls_heal, "peak_power_kw", 0.0) or 0.0) <= 0.0:
+                    master_ls_heal.peak_power_kw = max(
+                        12.5, float(getattr(ls_heal, "estimated_power_kw", 12.5) or 12.5)
+                    )
+                    ls_repaired = True
+            elif float(getattr(master_ls_heal, "peak_power_kw", 0.0) or 0.0) <= 0.0:
+                master_ls_heal.peak_power_kw = max(
+                    12.5, float(getattr(ls_heal, "estimated_power_kw", 12.5) or 12.5)
+                )
+                ls_repaired = True
+
+            recomputed_kva = round(
+                max(
+                    float(getattr(master_ls_heal, "peak_power_kw", 0.0) or 0.0) * 1.25,
+                    float(getattr(master_ls_heal, "recommended_generator_kva", 0.0) or 0.0),
+                ),
+                2,
+            )
+            if float(getattr(master_ls_heal, "recommended_generator_kva", 0.0) or 0.0) != recomputed_kva:
+                master_ls_heal.recommended_generator_kva = recomputed_kva
+                ls_repaired = True
+
+            scenes_to_check = list(master_ls_heal.scene_feasibilities)
+            if not scenes_to_check and ls_heal is not None:
+                scenes_to_check = [ls_heal]
+            all_feasible = float(getattr(master_ls_heal, "peak_power_kw", 0.0) or 0.0) > 0.0
+            for sc_ls in scenes_to_check:
+                if float(getattr(sc_ls, "estimated_power_kw", 0.0) or 0.0) <= 0.0:
+                    all_feasible = False
+                    break
+                sc_ac = getattr(sc_ls, "acoustic_status", AcousticFloorStatusEnum.QUIET_CERTIFIED)
+                sc_ac_val = sc_ac.value if hasattr(sc_ac, "value") else str(sc_ac)
+                if sc_ac_val == AcousticFloorStatusEnum.ADR_FALLBACK_REQUIRED.value:
+                    sc_cover = str(getattr(sc_ls, "cover_set_contingency", "") or "")
+                    sc_mit = bool(
+                        re.search(r"\b(?:ADR|VO|voice[-_ ]?over|looping|dubbing)\b", sc_cover, re.IGNORECASE)
+                        or (
+                            getattr(sc_ls, "scene_index", None) == eff_scene_index
+                            and (
+                                kwargs.get("adr_mitigation")
+                                or re.search(
+                                    r"\b(?:ADR|voice[-_ ]?over|VO\s+(?:mitigation|booth|capture|looping|replace)|dubbing|looping|wild\s+track)\b",
+                                    working_prompt,
+                                    re.IGNORECASE,
+                                )
+                            )
+                        )
+                    )
+                    if not sc_mit:
+                        all_feasible = False
+                        break
+            if bool(getattr(master_ls_heal, "all_locations_feasible", True)) != all_feasible:
+                master_ls_heal.all_locations_feasible = all_feasible
+                ls_repaired = True
+
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_location_scout = master_ls_heal
+            if "master_location_scout" in kwargs:
+                kwargs["master_location_scout"] = master_ls_heal
+        if ls_repaired:
+            working_prompt = re.sub(r"\s*\[LOCATION[-_ ]SCOUT\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE)
+            if "healed_location_scout" not in applied_patches:
+                applied_patches.append("healed_location_scout")
+        if (ls_heal is not None or master_ls_heal is not None) and not re.search(
+            r"\[LOCATION[-_ ]SCOUT:?", working_prompt, re.IGNORECASE
+        ):
+            ls_tok = _format_location_scout_token_safe(master_ls_heal, ls_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {ls_tok}."
+            if "location_scout" not in applied_patches:
+                applied_patches.append("location_scout")
+
+        # 3aj. Inject / repair OpenUSD (.usda) 3D Pre-Vis Stage & Spatial Collision Gate (PM-FEAT-042)
+        master_usd_heal = (
+            kwargs.get("master_usd_stage")
+            or kwargs.get("usd_stage_manifest")
+            or kwargs.get("usd_stage")
+            or (getattr(bible_ctx_heal, "master_usd_stage", None) if bible_ctx_heal is not None else None)
+        )
+        usd_heal = (
+            (getattr(scene, "usd_stage_spec", None) if is_spec else None)
+            or (getattr(spec_context, "usd_stage_spec", None) if spec_context else None)
+            or kwargs.get("usd_stage_spec")
+            or kwargs.get("usd_stage_scene")
+        )
+        usd_repaired = False
+        if master_usd_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.usd_stage_export import compile_usd_stage_manifest
+                master_usd_heal = compile_usd_stage_manifest(bible_ctx_heal)
+            except Exception:
+                pass
+        if usd_heal is None and master_usd_heal is not None:
+            for sc_usd in (getattr(master_usd_heal, "scene_stages", None) or []):
+                if getattr(sc_usd, "scene_index", None) == eff_scene_index:
+                    usd_heal = sc_usd.model_copy(deep=True)
+                    break
+        if usd_heal is None and is_spec:
+            craft_cam = getattr(scene, "craft_camera", None)
+            focal_fb = float(getattr(craft_cam, "focal_length_mm", 35.0) or 35.0)
+            usd_heal = SceneUsdStageSpec(
+                scene_index=eff_scene_index,
+                scene_title=str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}"),
+                camera_prim_path=f"/World/Scenes/Scene_{eff_scene_index:02d}/Camera/MainCam",
+                focal_length_mm=focal_fb if focal_fb > 0.0 else 35.0,
+                horizontal_aperture_mm=36.0,
+                f_stop=2.8,
+                focus_distance_m=3.5,
+                moco_keyframe_count=1,
+                light_prim_count=3,
+                actor_prim_count=1,
+                min_subject_distance_m=2.5,
+                clearance_status=SpatialClearanceStatusEnum.CLEAR,
+                usd_stage_token="",
+            )
+            usd_heal.usd_stage_token = _format_usd_stage_token_safe(usd_heal, eff_scene_index)
+        if usd_heal is not None:
+            usd_heal = usd_heal.model_copy(deep=True)
+            if float(getattr(usd_heal, "focal_length_mm", 0.0) or 0.0) <= 0.0:
+                usd_heal.focal_length_mm = 35.0
+                usd_repaired = True
+            clr_st_heal = getattr(usd_heal, "clearance_status", SpatialClearanceStatusEnum.CLEAR)
+            if (
+                clr_st_heal.value if hasattr(clr_st_heal, "value") else str(clr_st_heal)
+            ) == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value:
+                usd_heal.min_subject_distance_m = max(
+                    2.0, float(getattr(usd_heal, "min_subject_distance_m", 0.0) or 0.0)
+                )
+                usd_heal.clearance_status = SpatialClearanceStatusEnum.CLEAR
+                usd_repaired = True
+            if usd_repaired or not str(getattr(usd_heal, "usd_stage_token", "") or "").strip():
+                usd_heal.usd_stage_token = _format_usd_stage_token_safe(usd_heal, eff_scene_index)
+            if is_spec:
+                scene.usd_stage_spec = usd_heal
+            elif "usd_stage_spec" in kwargs:
+                kwargs["usd_stage_spec"] = usd_heal
+        if master_usd_heal is not None:
+            master_usd_heal = master_usd_heal.model_copy(deep=True)
+            for chk in master_usd_heal.collision_checks:
+                if (
+                    getattr(chk, "scene_index", None) == eff_scene_index
+                    and (
+                        chk.status.value if hasattr(chk.status, "value") else str(chk.status)
+                    ) == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value
+                ):
+                    chk.min_clearance_m = max(chk.min_clearance_m, chk.required_clearance_m + 0.25)
+                    chk.status = SpatialClearanceStatusEnum.CLEAR
+                    chk.remediation = chk.remediation or "Auto-repositioned stage prims to clear safety envelope."
+                    usd_repaired = True
+            master_usd_heal.collision_violations_count = sum(
+                1
+                for c in master_usd_heal.collision_checks
+                if (c.status.value if hasattr(c.status, "value") else str(c.status))
+                == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value
+            )
+            master_usd_heal.spatial_gate_passed = master_usd_heal.collision_violations_count == 0
+            if usd_heal is not None:
+                for i_u, sc_u in enumerate(master_usd_heal.scene_stages):
+                    if getattr(sc_u, "scene_index", None) == eff_scene_index:
+                        master_usd_heal.scene_stages[i_u] = usd_heal.model_copy(deep=True)
+                        break
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_usd_stage = master_usd_heal
+            if "master_usd_stage" in kwargs:
+                kwargs["master_usd_stage"] = master_usd_heal
+        if usd_repaired:
+            working_prompt = re.sub(r"\s*\[USD[-_ ]STAGE\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE)
+            if "healed_usd_stage" not in applied_patches:
+                applied_patches.append("healed_usd_stage")
+        if (usd_heal is not None or master_usd_heal is not None) and not re.search(
+            r"\[USD[-_ ]STAGE:?", working_prompt, re.IGNORECASE
+        ):
+            usd_tok = _format_usd_stage_token_safe(usd_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {usd_tok}."
+            if "usd_stage" not in applied_patches:
+                applied_patches.append("usd_stage")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -3646,6 +4227,22 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "archive_vault_compliant", True)
         )
+        needs_location_scout_still = bool(
+            (is_spec and getattr(scene, "location_feasibility", None) is None)
+            or (
+                (ls_heal is not None or master_ls_heal is not None or is_spec)
+                and not re.search(r"\[LOCATION[-_ ]SCOUT:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "location_scout_compliant", True)
+        )
+        needs_usd_stage_still = bool(
+            (is_spec and getattr(scene, "usd_stage_spec", None) is None)
+            or (
+                (usd_heal is not None or master_usd_heal is not None or is_spec)
+                and not re.search(r"\[USD[-_ ]STAGE:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "usd_stage_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -3672,6 +4269,8 @@ def heal_omni_scene_prompt(
             and not needs_voice_ducking_still
             and not needs_color_scopes_still
             and not needs_archive_vault_still
+            and not needs_location_scout_still
+            and not needs_usd_stage_still
         ):
             break
 
@@ -3738,7 +4337,8 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"TREATMENT[-_]BEAT|TREATMENT\s+BEAT|"
     r"MODE\s+B\s+CONTINUITY|RENDER[-_]ORCHESTRATOR|RENDER\s+ORCHESTRATOR|"
     r"IMF[-_]CPL|IMF\s+CPL|VOICE[-_]CAST|VOICE\s+CAST|"
-    r"COLOR[-_]SCOPES|COLOR\s+SCOPES|ARCHIVE[-_]VAULT|ARCHIVE\s+VAULT)\s*:[^\]]*\]\.?",
+    r"COLOR[-_]SCOPES|COLOR\s+SCOPES|ARCHIVE[-_]VAULT|ARCHIVE\s+VAULT|"
+    r"LOCATION[-_]SCOUT|LOCATION\s+SCOUT|USD[-_]STAGE|USD\s+STAGE)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

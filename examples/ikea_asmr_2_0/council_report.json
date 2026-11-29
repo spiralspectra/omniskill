@@ -1,7 +1,7 @@
 {
-  "version": "2.20.0",
+  "version": "2.21.0",
   "project_title": "IKEA: The Living Room Unfolds",
-  "timestamp": "2026-11-28T15:00:56.566661+00:00",
+  "timestamp": "2026-11-29T09:48:04.327348+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -443,15 +443,44 @@
         {
           "severity": "info",
           "category": "archive_vault_delivery",
-          "message": "RFC 8493 BagIt Archive Vault deliverables (bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: archive_vault_manifest.json, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md.",
+          "message": "RFC 8493 BagIt Archive Vault deliverables (bagit.txt, bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md.",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "archive_vault_artifacts": [
               "archive_vault_manifest.json",
+              "bagit.txt",
               "bag-info.txt",
               "manifest-sha256.txt",
               "agency_delivery_readme.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "location_scout_delivery",
+          "message": "Location Scout deliverables (manifest JSON, 15-hr solar CSV, tech scout MD) verified on disk: location_scout_manifest.json, solar_shoot_windows.csv, tech_scout_report.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "location_scout_artifacts": [
+              "location_scout_manifest.json",
+              "solar_shoot_windows.csv",
+              "tech_scout_report.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "usd_stage_delivery",
+          "message": "ASWF OpenUSD deliverables (#usda 1.0, stage manifest JSON, rigging report MD) verified on disk: production_stage.usda, usd_stage_manifest.json, stage_rigging_report.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "usd_stage_artifacts": [
+              "production_stage.usda",
+              "usd_stage_manifest.json",
+              "stage_rigging_report.md"
             ]
           }
         },
@@ -584,13 +613,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=9616c9aa8636..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=061f5fe4a5c2..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "9616c9aa8636"
+            "otio_sha256_prefix": "061f5fe4a5c2"
           }
         },
         {
@@ -657,17 +686,42 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-b7ee1c11, oxum=509315.147, entries=147 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-ea0a9acf, oxum=534127.154, entries=154 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-b7ee1c11",
-            "payload_oxum": "509315.147",
-            "entries_count": 147
+            "bag_id": "bag-ea0a9acf",
+            "payload_oxum": "534127.154",
+            "entries_count": 154
+          }
+        },
+        {
+          "severity": "info",
+          "category": "location_scout_schema",
+          "message": "MasterLocationScoutManifest verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "location_name": "Minimalist Stockholm Loft",
+            "solar_points": 15,
+            "peak_power_kw": 117.93,
+            "recommended_generator_kva": 169.52
+          }
+        },
+        {
+          "severity": "info",
+          "category": "usd_stage_schema",
+          "message": "MasterUsdStageManifest verified (up_axis=Y, prims=45, min_clearance=1.79m, spatial_gate_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "total_prims_count": 45,
+            "spatial_gate_passed": true,
+            "collision_violations_count": 0
           }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 49 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 53 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -933,7 +987,23 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-b7ee1c11, oxum=509315.147, artifacts=147).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-ea0a9acf, oxum=534127.154, artifacts=154).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "location_scout_schema_compliance",
+          "message": "Location Scout contract verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=30.6<=36.0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "usd_stage_schema_compliance",
+          "message": "ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -998,6 +1068,14 @@
           "severity": "info",
           "category": "audit_report_scopes_and_vault_compliance",
           "message": "Bundle audit_reports verified color_scopes_compliant=True and archive_vault_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_location_and_usd_compliance",
+          "message": "Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1465,6 +1543,31 @@
         },
         {
           "severity": "info",
+          "category": "domain_location_scout_calibration",
+          "message": "Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "environment_class": "interior_practical",
+            "permit_tier": "standard_municipal_5day",
+            "acoustic_ceiling_dba": 36.0
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_usd_stage_calibration",
+          "message": "OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=1.79m >= 1.00m).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "up_axis": "Y",
+            "min_stage_clearance_m": 1.787
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.",
           "remediation": null,
@@ -1757,6 +1860,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_location_scout_hud",
+          "message": "Location Scout & Solar Ephemeris HUD verified (#btn-location-scout / #locationScoutModal / #v221-solar-svg / Command Palette 'locationscout').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_usd_stage_hud",
+          "message": "ASWF OpenUSD 3D Stage & Collision Gate HUD verified (#btn-usd-stage / #usdStageModal / #v221-usd-stage-svg / Command Palette 'usdstage').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_departmental_toolbar",
           "message": "Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).",
           "remediation": null,
@@ -1774,7 +1893,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 70 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 72 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2524,6 +2643,52 @@
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v212.py",
         "omni_director/tools/html_hud_v220.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-041",
+      "title": "Location Scouting, Hourly Solar-Window Planner, Acoustic Noise-Floor & Unit Power/Permit Engine",
+      "problem_statement": "Line producers, gaffers, and sound mixers prepping commercial shoots for 'IKEA: The Living Room Unfolds' lack an integrated physical tech-scout engine combining 15-hour solar ephemeris windows, ambient dBA acoustic floor compliance, 3-phase generator kVA sizing, and municipal permit lead times.",
+      "proposed_solution": "Implement LocationEnvironmentClassEnum, SolarWindowSuitabilityEnum, AcousticFloorStatusEnum, PermitRiskTierEnum, SolarShootWindowSpec, SceneLocationFeasibilitySpec, and MasterLocationScoutManifest schemas; omni_director.tools.location_scout (compute_hourly_solar_arc, estimate_rig_power_load_kw, evaluate_acoustic_noise_floor, format_location_scout_token, compile_location_scout_manifest, synthesize_default_location_scout_manifest, export_location_scout_json, export_solar_windows_csv, export_tech_scout_report_md, export_location_scout_bundle); 6-domain calibration via get_domain_location_scout_profile() & hydrate_location_scout_and_usd_specs(); [LOCATION-SCOUT: ...] telemetry token stripping; and the Location Scout & Solar Planner HUD [@] (#btn-location-scout, #locationScoutModal, #v221-solar-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/location_scout.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v221.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-042",
+      "title": "ASWF OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate",
+      "problem_statement": "Pre-vis supervisors, MoCo programmers, and LED volume virtual-production engineers for 'IKEA: The Living Room Unfolds' lack an ASWF OpenUSD (#usda 1.0) 3D stage export with camera optical frustums, 6-DOF MoCo keyframes, and deterministic 3D Euclidean spatial clearance collision checks.",
+      "proposed_solution": "Implement UsdUpAxisEnum, SpatialClearanceStatusEnum, UsdPrimTransformSpec, SpatialCollisionCheckSpec, SceneUsdStageSpec, and MasterUsdStageManifest schemas; omni_director.tools.usd_stage_export (compile_usd_stage_manifest, synthesize_default_usd_stage_manifest, format_usd_stage_token, export_usda_ascii, export_usd_manifest_json, export_stage_rigging_md, export_usd_stage_bundle); 6-domain calibration via get_domain_usd_stage_profile() & hydrate_location_scout_and_usd_specs(); [USD-STAGE: ...] telemetry token stripping; and the OpenUSD 3D Stage & Collision Gate HUD [~] (#btn-usd-stage, #usdStageModal, #v221-usd-stage-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/usd_stage_export.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v221.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

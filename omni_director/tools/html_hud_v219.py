@@ -1337,6 +1337,7 @@ def build_v219_hud_bundle(
       if (!modal) return;
       const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isImfDcpHUDOpen;
       if (!shouldOpen && !isImfDcpHUDOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen) {
         if (typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('imfdcp');
         if (isVoiceDuckingHUDOpen) window.toggleVoiceDuckingHUD(false);
@@ -1348,7 +1349,7 @@ def build_v219_hud_bundle(
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastImfDcpOpener = document.activeElement;
+        lastImfDcpOpener = openerEl;
         modal.style.display = 'flex';
         const closeBtn = document.getElementById('imfDcpCloseBtn');
         if (closeBtn) closeBtn.focus();
@@ -1366,6 +1367,7 @@ def build_v219_hud_bundle(
       if (!modal) return;
       const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isVoiceDuckingHUDOpen;
       if (!shouldOpen && !isVoiceDuckingHUDOpen) return;
+      const openerEl = document.activeElement;
       if (shouldOpen) {
         if (typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('voiceducking');
         if (isImfDcpHUDOpen) window.toggleImfDcpHUD(false);
@@ -1377,7 +1379,7 @@ def build_v219_hud_bundle(
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
       if (shouldOpen) {
-        lastVoiceDuckingOpener = document.activeElement;
+        lastVoiceDuckingOpener = openerEl;
         modal.style.display = 'flex';
         renderDuckingEnvelopeSvg();
         const closeBtn = document.getElementById('voiceDuckingCloseBtn');

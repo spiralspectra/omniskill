@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.20.0"
+__version__ = "2.21.0"
 
 
 class RegimeType(str, Enum):
@@ -3811,6 +3811,163 @@ class MasterArchiveVaultManifest(BaseModel):
     archive_token: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-041: Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk
+# ==============================================================================
+
+
+class LocationEnvironmentClassEnum(str, Enum):
+    """Physical production environment classification for location scouting (PM-FEAT-041)."""
+    SOUNDSTAGE_CONTROLLED = "soundstage_controlled"
+    INTERIOR_PRACTICAL = "interior_practical"
+    EXTERIOR_URBAN = "exterior_urban"
+    EXTERIOR_NATURAL = "exterior_natural"
+    LED_VOLUME_HYBRID = "led_volume_hybrid"
+
+
+class SolarWindowSuitabilityEnum(str, Enum):
+    """Solar elevation and color-temperature suitability rating for shoot windows (PM-FEAT-041)."""
+    OPTIMAL_GOLDEN_HOUR = "optimal_golden_hour"
+    OPTIMAL_BLUE_HOUR = "optimal_blue_hour"
+    DAYLIGHT_DIFFUSED = "daylight_diffused"
+    HARSH_OVERHEAD_FLAG = "harsh_overhead_flag"
+    CONTROLLED_STAGE_ANYTIME = "controlled_stage_anytime"
+
+
+class AcousticFloorStatusEnum(str, Enum):
+    """On-location ambient noise floor compliance status (PM-FEAT-041)."""
+    QUIET_CERTIFIED = "quiet_certified"
+    BLANKET_MITIGATION_NEEDED = "blanket_mitigation_needed"
+    ADR_FALLBACK_REQUIRED = "adr_fallback_required"
+
+
+class PermitRiskTierEnum(str, Enum):
+    """Municipal filming permit complexity and lead-time classification (PM-FEAT-041)."""
+    EXEMPT_PRIVATE_STAGE = "exempt_private_stage"
+    STANDARD_MUNICIPAL_5DAY = "standard_municipal_5day"
+    LANE_CLOSURE_15DAY = "lane_closure_15day"
+    SPECIAL_PYRO_AERIAL_21DAY = "special_pyro_aerial_21day"
+
+
+class SolarShootWindowSpec(BaseModel):
+    """Hourly solar ephemeris, shadow ratio, and CCT forecast window (PM-FEAT-041)."""
+    hour_local: float
+    solar_elevation_deg: float
+    solar_azimuth_deg: float
+    shadow_length_ratio: float
+    estimated_cct_kelvin: int
+    suitability: SolarWindowSuitabilityEnum
+
+
+class SceneLocationFeasibilitySpec(BaseModel):
+    """Per-scene location scout feasibility, acoustic floor, power draw, and cover set spec (PM-FEAT-041)."""
+    scene_index: int
+    scene_title: str
+    int_ext_tag: str
+    recommended_call_window: str
+    target_solar_kelvin: int
+    ambient_noise_dba: float
+    acoustic_status: AcousticFloorStatusEnum
+    estimated_power_kw: float
+    recommended_breaker_amps_3ph: float
+    cover_set_contingency: str
+
+
+class MasterLocationScoutManifest(BaseModel):
+    """Master Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk Manifest (PM-FEAT-041)."""
+    location_name: str
+    environment_class: LocationEnvironmentClassEnum
+    latitude: float
+    longitude: float
+    shoot_date_iso: str
+    hourly_solar_arc: List[SolarShootWindowSpec] = Field(default_factory=list)
+    optimal_golden_window: str
+    peak_power_kw: float
+    recommended_generator_kva: float
+    max_ambient_noise_dba: float
+    acoustic_ceiling_dba: float
+    permit_tier: PermitRiskTierEnum
+    permit_lead_days: int
+    basecamp_truck_stalls: int
+    weather_cover_set_ready: bool = True
+    scene_feasibilities: List[SceneLocationFeasibilitySpec] = Field(default_factory=list)
+    location_scout_token: str = ""
+    all_locations_feasible: bool = True
+
+
+# ==============================================================================
+# PM-FEAT-042: OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate
+# ==============================================================================
+
+
+class UsdUpAxisEnum(str, Enum):
+    """ASWF OpenUSD stage coordinate up-axis convention (PM-FEAT-042)."""
+    Y = "Y"
+    Z = "Z"
+
+
+class SpatialClearanceStatusEnum(str, Enum):
+    """3D stage spatial clearance & physical collision gate status (PM-FEAT-042)."""
+    CLEAR = "clear"
+    TIGHT_FOCUS_MARGIN = "tight_focus_margin"
+    COLLISION_VIOLATION = "collision_violation"
+
+
+class UsdPrimTransformSpec(BaseModel):
+    """OpenUSD Xform/Camera/Light/Mesh prim spatial transform and bounding radius (PM-FEAT-042)."""
+    prim_path: str
+    prim_type: str
+    translate_xyz: Tuple[float, float, float]
+    rotate_xyz_deg: Tuple[float, float, float] = (0.0, 0.0, 0.0)
+    scale_xyz: Tuple[float, float, float] = (1.0, 1.0, 1.0)
+    bounding_radius_m: float = 0.5
+
+
+class SpatialCollisionCheckSpec(BaseModel):
+    """Pairwise 3D Euclidean clearance check between stage prims (PM-FEAT-042)."""
+    check_id: str
+    scene_index: int
+    prim_a_path: str
+    prim_b_path: str
+    min_clearance_m: float
+    required_clearance_m: float
+    status: SpatialClearanceStatusEnum
+    remediation: str = ""
+
+
+class SceneUsdStageSpec(BaseModel):
+    """Per-scene OpenUSD camera optics, prim counts, and spatial clearance summary (PM-FEAT-042)."""
+    scene_index: int
+    scene_title: str
+    camera_prim_path: str
+    focal_length_mm: float
+    horizontal_aperture_mm: float
+    f_stop: float
+    focus_distance_m: float
+    moco_keyframe_count: int
+    light_prim_count: int
+    actor_prim_count: int
+    min_subject_distance_m: float
+    clearance_status: SpatialClearanceStatusEnum
+    usd_stage_token: str = ""
+
+
+class MasterUsdStageManifest(BaseModel):
+    """Master OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate Manifest (PM-FEAT-042)."""
+    usd_version: str = "1.0"
+    up_axis: UsdUpAxisEnum = UsdUpAxisEnum.Y
+    meters_per_unit: float = 1.0
+    fps: float = 24.0
+    total_prims_count: int = 0
+    led_volume_included: bool = False
+    min_stage_clearance_m: float = 0.0
+    collision_violations_count: int = 0
+    spatial_gate_passed: bool = True
+    scene_stages: List[SceneUsdStageSpec] = Field(default_factory=list)
+    prims: List[UsdPrimTransformSpec] = Field(default_factory=list)
+    collision_checks: List[SpatialCollisionCheckSpec] = Field(default_factory=list)
+    stage_sha256: str = ""
+
 
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
@@ -3999,6 +4156,16 @@ class ScenePromptSpec(BaseModel):
     archive_vault_token: Optional[str] = Field(
         default=None,
         description="RFC 8493 BagIt archive vault & asset checksum token (PM-FEAT-040)"
+    )
+    location_feasibility: Optional[SceneLocationFeasibilitySpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("location_feasibility", "location_scout"),
+        description="Scene location scout feasibility, solar window, acoustic floor, and power draw (PM-FEAT-041)"
+    )
+    usd_stage_spec: Optional[SceneUsdStageSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("usd_stage_spec", "usd_stage"),
+        description="Scene OpenUSD 3D pre-vis stage graph & spatial collision gate spec (PM-FEAT-042)"
     )
 
     @model_validator(mode="before")
@@ -4662,6 +4829,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_archive_vault", "archive_vault_manifest", "archive_vault"),
         description="Master RFC 8493 BagIt Archive Vault & Agency Delivery Packaging Manifest (PM-FEAT-040)"
     )
+    master_location_scout: Optional[MasterLocationScoutManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_location_scout", "location_scout_manifest", "location_scout"),
+        description="Master Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk Manifest (PM-FEAT-041)"
+    )
+    master_usd_stage: Optional[MasterUsdStageManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_usd_stage", "usd_stage_manifest", "usd_stage"),
+        description="Master OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate Manifest (PM-FEAT-042)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -4866,6 +5043,10 @@ class MasterProductionBible(BaseModel):
             "color_scopes": "master_color_scopes",
             "archive_vault_manifest": "master_archive_vault",
             "archive_vault": "master_archive_vault",
+            "location_scout_manifest": "master_location_scout",
+            "location_scout": "master_location_scout",
+            "usd_stage_manifest": "master_usd_stage",
+            "usd_stage": "master_usd_stage",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -5037,6 +5218,38 @@ class MasterProductionBible(BaseModel):
     def archive_vault(self, value: Optional[MasterArchiveVaultManifest]) -> None:
         super().__setattr__("master_archive_vault", value)
 
+    @property
+    def location_scout_manifest(self) -> Optional[MasterLocationScoutManifest]:
+        return self.master_location_scout
+
+    @location_scout_manifest.setter
+    def location_scout_manifest(self, value: Optional[MasterLocationScoutManifest]) -> None:
+        super().__setattr__("master_location_scout", value)
+
+    @property
+    def location_scout(self) -> Optional[MasterLocationScoutManifest]:
+        return self.master_location_scout
+
+    @location_scout.setter
+    def location_scout(self, value: Optional[MasterLocationScoutManifest]) -> None:
+        super().__setattr__("master_location_scout", value)
+
+    @property
+    def usd_stage_manifest(self) -> Optional[MasterUsdStageManifest]:
+        return self.master_usd_stage
+
+    @usd_stage_manifest.setter
+    def usd_stage_manifest(self, value: Optional[MasterUsdStageManifest]) -> None:
+        super().__setattr__("master_usd_stage", value)
+
+    @property
+    def usd_stage(self) -> Optional[MasterUsdStageManifest]:
+        return self.master_usd_stage
+
+    @usd_stage.setter
+    def usd_stage(self, value: Optional[MasterUsdStageManifest]) -> None:
+        super().__setattr__("master_usd_stage", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -5084,6 +5297,8 @@ class AuditResult(BaseModel):
     voice_ducking_compliant: bool = True
     color_scopes_compliant: bool = True
     archive_vault_compliant: bool = True
+    location_scout_compliant: bool = True
+    usd_stage_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -5198,7 +5413,7 @@ class PersonaReviewResult(BaseModel):
 
 class ProductCouncilReport(BaseModel):
     """Unified 100-point 4-persona Product Council evaluation report with Senior PM roadmap."""
-    version: str = "2.20.0"
+    version: str = "2.21.0"
     project_title: str = ""
     timestamp: str = ""
     overall_score: float = Field(default=100.0, ge=0.0, le=100.0)
@@ -5573,6 +5788,21 @@ __all__ = [
     "ArchiveVaultEntrySpec",
     "DepartmentVaultSummarySpec",
     "MasterArchiveVaultManifest",
+    # PM-FEAT-041: Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk
+    "LocationEnvironmentClassEnum",
+    "SolarWindowSuitabilityEnum",
+    "AcousticFloorStatusEnum",
+    "PermitRiskTierEnum",
+    "SolarShootWindowSpec",
+    "SceneLocationFeasibilitySpec",
+    "MasterLocationScoutManifest",
+    # PM-FEAT-042: OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate
+    "UsdUpAxisEnum",
+    "SpatialClearanceStatusEnum",
+    "UsdPrimTransformSpec",
+    "SpatialCollisionCheckSpec",
+    "SceneUsdStageSpec",
+    "MasterUsdStageManifest",
     "load_bible_from_json",
 ]
 

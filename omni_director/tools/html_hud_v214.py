@@ -1147,8 +1147,8 @@ def build_v214_hud_bundle(
       background: transparent;
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      width: 32px;
-      height: 32px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 4px;
       cursor: pointer;
       font-size: 15px;
@@ -1737,23 +1737,30 @@ def build_v214_hud_bundle(
       }
     }
 
-    function toggleLocalizationHUD() {
-      isLocalizationHUDOpen = !isLocalizationHUDOpen;
+    function toggleLocalizationHUD(forceState) {
       const modal = document.getElementById('animatic-localization-hud');
       const btn = document.getElementById('btn-localization-animatic');
+      const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isLocalizationHUDOpen;
+      if (!shouldOpen && !isLocalizationHUDOpen) return;
+      if (shouldOpen && isLocalizationHUDOpen) return;
+      const openerEl = document.activeElement;
+      if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('localization');
+      isLocalizationHUDOpen = shouldOpen;
       if (modal) modal.style.display = isLocalizationHUDOpen ? 'flex' : 'none';
       if (btn) {
         btn.classList.toggle('active', isLocalizationHUDOpen);
         btn.setAttribute('aria-expanded', isLocalizationHUDOpen ? 'true' : 'false');
       }
       if (isLocalizationHUDOpen) {
-        lastLocalizationOpener = document.activeElement;
+        lastLocalizationOpener = openerEl;
         selectLocalizationLocale(activeLocalizationLocale);
         const closeBtn = modal ? modal.querySelector('.btn-localization-close') : null;
         if (closeBtn) closeBtn.focus();
         showToast('🌐 Localization & ADR Dubbing HUD: ACTIVE [I]');
       } else if (lastLocalizationOpener && typeof lastLocalizationOpener.focus === 'function') {
         lastLocalizationOpener.focus();
+      } else if (btn && typeof btn.focus === 'function') {
+        btn.focus();
       }
     }
 
@@ -1978,17 +1985,22 @@ def build_v214_hud_bundle(
       highlightSpottingBridge(activeSpottingBridgeIdx, tSec);
     }
 
-    function toggleSpottingHUD() {
-      isSpottingHUDOpen = !isSpottingHUDOpen;
+    function toggleSpottingHUD(forceState) {
       const modal = document.getElementById('animatic-spotting-hud');
       const btn = document.getElementById('btn-spotting-animatic');
+      const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isSpottingHUDOpen;
+      if (!shouldOpen && !isSpottingHUDOpen) return;
+      if (shouldOpen && isSpottingHUDOpen) return;
+      const openerEl = document.activeElement;
+      if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('spotting');
+      isSpottingHUDOpen = shouldOpen;
       if (modal) modal.style.display = isSpottingHUDOpen ? 'flex' : 'none';
       if (btn) {
         btn.classList.toggle('active', isSpottingHUDOpen);
         btn.setAttribute('aria-expanded', isSpottingHUDOpen ? 'true' : 'false');
       }
       if (isSpottingHUDOpen) {
-        lastSpottingOpener = document.activeElement;
+        lastSpottingOpener = openerEl;
         const fps = Number(SPOTTING_STATE.fps || (typeof FPS !== 'undefined' ? FPS : 24) || 24);
         const currSec = (typeof currentFrame === 'number' ? currentFrame : 0) / fps;
         highlightSpottingBridge(activeSpottingBridgeIdx, currSec);
@@ -1997,6 +2009,8 @@ def build_v214_hud_bundle(
         showToast('🎚️ Editorial J-Cut / L-Cut Spotting HUD: ACTIVE [J]');
       } else if (lastSpottingOpener && typeof lastSpottingOpener.focus === 'function') {
         lastSpottingOpener.focus();
+      } else if (btn && typeof btn.focus === 'function') {
+        btn.focus();
       }
     }
 

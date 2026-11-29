@@ -1,0 +1,16 @@
+hour_local,solar_elevation_deg,solar_azimuth_deg,shadow_length_ratio,estimated_cct_kelvin,suitability
+06:00,1.22,91.21,10.00,3241,optimal_golden_hour
+07:00,10.46,103.09,5.42,3549,optimal_golden_hour
+08:00,19.25,115.68,2.86,4447,daylight_diffused
+09:00,27.11,129.61,1.95,4742,daylight_diffused
+10:00,33.42,145.39,1.52,4978,daylight_diffused
+11:00,37.47,163.15,1.30,5130,daylight_diffused
+12:00,38.67,182.18,1.25,5175,daylight_diffused
+13:00,36.79,201.03,1.34,5104,daylight_diffused
+14:00,32.16,218.37,1.59,4931,daylight_diffused
+15:00,25.44,233.70,2.10,4679,daylight_diffused
+16:00,17.32,247.27,3.21,3777,optimal_golden_hour
+17:00,8.39,259.64,6.78,3480,optimal_golden_hour
+18:00,-0.90,271.46,10.00,7703,optimal_blue_hour
+19:00,-10.14,283.34,10.00,9200,controlled_stage_anytime
+20:00,-18.92,295.92,10.00,9200,controlled_stage_anytime

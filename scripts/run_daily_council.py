@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.20.0).
+"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.21.0).
 
 Executes the automated daily product management, feature verification, quality assurance, and release routine:
 1. Preflight environment & 2026 Model Matrix health diagnostics (run_doctor).
@@ -136,7 +136,7 @@ CANONICAL_SHOWCASES = [
 
 def bump_project_version(bump_type: str) -> str:
     """Bumps semantic version across pyproject.toml, omni_director/__init__.py, doctor.py, schemas.py, and CHANGELOG.md using targeted regexes."""
-    current = getattr(omni_director, "__version__", "2.20.0")
+    current = getattr(omni_director, "__version__", "2.21.0")
     parts = [int(x) for x in current.split(".")[:3]]
     while len(parts) < 3:
         parts.append(0)
@@ -168,6 +168,17 @@ def bump_project_version(bump_type: str) -> str:
         REPO_ROOT / "omni_director" / "tools" / "drone_flight.py": [
             (re.compile(rf'^(\s*_OMNI_VERSION\s*=\s*"){escaped_cur}(")', re.MULTILINE), rf"\g<1>{new_ver}\g<2>"),
             (re.compile(rf'(creator="OmniDirector-v){escaped_cur}(")'), rf"\g<1>{new_ver}\g<2>"),
+        ],
+        REPO_ROOT / "omni_director" / "tools" / "imf_dcp_packager.py": [
+            (re.compile(rf'(OmniMovieDirector/){escaped_cur}\b'), rf"\g<1>{new_ver}"),
+        ],
+        REPO_ROOT / "README.md": [
+            (re.compile(rf'(Omni Movie Director v){escaped_cur}\b'), rf"\g<1>{new_ver}"),
+            (re.compile(rf'(\*\*v){escaped_cur}(\*\*)'), rf"\g<1>{new_ver}\g<2>"),
+            (re.compile(rf'(Executive Overview & v){escaped_cur}(\s+Evolution)'), rf"\g<1>{new_ver}\g<2>"),
+            (re.compile(rf'(Key Architectural Pillars in v){escaped_cur}\b'), rf"\g<1>{new_ver}"),
+            (re.compile(rf'(Release history through v){escaped_cur}\b'), rf"\g<1>{new_ver}"),
+            (re.compile(rf'(#\s*v){escaped_cur}(\s+documentation)'), rf"\g<1>{new_ver}\g<2>"),
         ],
         REPO_ROOT / "scripts" / "run_daily_council.py": [
             (re.compile(rf'(Omni Movie Director \(v){escaped_cur}(\))'), rf"\g<1>{new_ver}\g<2>"),
@@ -213,7 +224,7 @@ def run_daily_council(
         active_version = bump_project_version(bump_version)
         print(f"🔖 Bumped project version to v{active_version}")
     else:
-        active_version = getattr(omni_director, "__version__", "2.20.0")
+        active_version = getattr(omni_director, "__version__", "2.21.0")
 
     start_time = datetime.datetime.now(datetime.timezone.utc)
     print("=" * 70)
@@ -303,11 +314,37 @@ def run_daily_council(
                 else (out_path / "production_bundle.json")
             )
             bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
+
+            try:
+                from omni_director.presets import get_domain_archive_vault_profile
+                from omni_director.tools.archive_vault import (
+                    compile_archive_vault_manifest,
+                    export_archive_vault_bundle,
+                )
+                try:
+                    av_profile = get_domain_archive_vault_profile(bundle.bible)
+                except Exception as av_prof_exc:
+                    print(f"     ⚠️ Archive vault profile lookup skipped: {av_prof_exc}")
+                    av_profile = None
+                fresh_vault_manifest = compile_archive_vault_manifest(
+                    bundle.bible, output_dir=out_path, domain_profile=av_profile
+                )
+                bundle.bible.master_archive_vault = fresh_vault_manifest
+                exported_artifacts.update({
+                    k: str(v)
+                    for k, v in export_archive_vault_bundle(
+                        bundle.bible, out_path, manifest=fresh_vault_manifest
+                    ).items()
+                })
+            except Exception as av_exc:
+                print(f"     ⚠️ Archive vault refresh skipped: {av_exc}")
+
             telemetry_obj.write_manifest(out_path)
             bundle.telemetry = telemetry_obj.to_dict()
 
             overall_score = float(getattr(council_rep, "overall_score", 90.0))
             passed = bool(getattr(council_rep, "passed", True))
+            critical_findings_count = int(getattr(council_rep, "critical_findings_count", 0))
             council_scores.append(overall_score)
 
             # Scene audit scores
@@ -325,6 +362,7 @@ def run_daily_council(
                 "domain_archetype": domain_arch,
                 "council_score": overall_score,
                 "passed": passed,
+                "critical_findings_count": critical_findings_count,
                 "scene_scores": scene_scores,
                 "scene_count": len(bundle.bible.scenes),
                 "total_runtime_seconds": bundle.bible.total_runtime_seconds,
@@ -355,7 +393,13 @@ def run_daily_council(
     print(f"  • Bundle Artifact Checksums: {'PASS' if checksums_valid else 'FAIL'} (Gate: all valid)")
     print(f"  • Senior PM Feature Proposals Verified: {len(pm_proposals)} features active")
 
-    gates_passed = (avg_council_score >= 90.0) and (min_scene_score >= 90.0) and checksums_valid
+    gates_passed = (
+        (avg_council_score >= 90.0)
+        and (min_scene_score >= 90.0)
+        and checksums_valid
+        and all(b["passed"] for b in bundle_results)
+        and all(b.get("critical_findings_count", 0) == 0 for b in bundle_results)
+    )
 
     # 5. Generate Reports & PM Feature Roadmap Artifacts
     print("\n[Stage 5/5] Writing Council & Senior PM Reports...")

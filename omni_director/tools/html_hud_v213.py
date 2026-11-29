@@ -789,8 +789,8 @@ def build_v213_hud_bundle(
       background: transparent;
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      width: 32px;
-      height: 32px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 4px;
       cursor: pointer;
       font-size: 15px;
@@ -1248,23 +1248,30 @@ def build_v213_hud_bundle(
       if (match && match.scene_index !== activeC2paSceneIdx) highlightC2paScene(match.scene_index);
     }}
 
-    function toggleC2paHUD() {{
-      isC2paHUDOpen = !isC2paHUDOpen;
+    function toggleC2paHUD(forceState) {{
       const modal = document.getElementById('animatic-c2pa-hud');
       const btn = document.getElementById('btn-c2pa-animatic');
+      const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isC2paHUDOpen;
+      if (!shouldOpen && !isC2paHUDOpen) return;
+      if (shouldOpen && isC2paHUDOpen) return;
+      const openerEl = document.activeElement;
+      if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('c2pa');
+      isC2paHUDOpen = shouldOpen;
       if (modal) modal.style.display = isC2paHUDOpen ? 'flex' : 'none';
       if (btn) {{
         btn.classList.toggle('active', isC2paHUDOpen);
         btn.setAttribute('aria-expanded', isC2paHUDOpen ? 'true' : 'false');
       }}
       if (isC2paHUDOpen) {{
-        lastC2paOpener = document.activeElement;
+        lastC2paOpener = openerEl;
         highlightC2paScene(activeC2paSceneIdx);
         const closeBtn = modal ? modal.querySelector('.btn-c2pa-close') : null;
         if (closeBtn) closeBtn.focus();
         showToast('🛡️ C2PA Content Credentials HUD: ACTIVE [Y]');
       }} else if (lastC2paOpener && typeof lastC2paOpener.focus === 'function') {{
         lastC2paOpener.focus();
+      }} else if (btn && typeof btn.focus === 'function') {{
+        btn.focus();
       }}
     }}
 
@@ -1367,23 +1374,30 @@ def build_v213_hud_bundle(
       if (match && match.scene_index !== activeSafetySceneIdx) highlightSafetyScene(match.scene_index);
     }}
 
-    function toggleSafetyHUD() {{
-      isSafetyHUDOpen = !isSafetyHUDOpen;
+    function toggleSafetyHUD(forceState) {{
       const modal = document.getElementById('animatic-safety-hud');
       const btn = document.getElementById('btn-safety-animatic');
+      const shouldOpen = forceState !== undefined ? Boolean(forceState) : !isSafetyHUDOpen;
+      if (!shouldOpen && !isSafetyHUDOpen) return;
+      if (shouldOpen && isSafetyHUDOpen) return;
+      const openerEl = document.activeElement;
+      if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('safety');
+      isSafetyHUDOpen = shouldOpen;
       if (modal) modal.style.display = isSafetyHUDOpen ? 'flex' : 'none';
       if (btn) {{
         btn.classList.toggle('active', isSafetyHUDOpen);
         btn.setAttribute('aria-expanded', isSafetyHUDOpen ? 'true' : 'false');
       }}
       if (isSafetyHUDOpen) {{
-        lastSafetyOpener = document.activeElement;
+        lastSafetyOpener = openerEl;
         highlightSafetyScene(activeSafetySceneIdx);
         const closeBtn = modal ? modal.querySelector('.btn-safety-close') : null;
         if (closeBtn) closeBtn.focus();
         showToast('🦺 On-Set Safety JSA HUD: ACTIVE [Z]');
       }} else if (lastSafetyOpener && typeof lastSafetyOpener.focus === 'function') {{
         lastSafetyOpener.focus();
+      }} else if (btn && typeof btn.focus === 'function') {{
+        btn.focus();
       }}
     }}
 

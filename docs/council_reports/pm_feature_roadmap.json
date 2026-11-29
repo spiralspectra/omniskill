@@ -1,6 +1,6 @@
 {
-  "version": "2.20.0",
-  "timestamp": "2026-11-28T15:00:56.130451+00:00",
+  "version": "2.21.0",
+  "timestamp": "2026-11-29T09:48:03.839093+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -678,6 +678,52 @@
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v212.py",
         "omni_director/tools/html_hud_v220.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-041",
+      "title": "Location Scouting, Hourly Solar-Window Planner, Acoustic Noise-Floor & Unit Power/Permit Engine",
+      "problem_statement": "Line producers, gaffers, and sound mixers prepping commercial shoots lack an integrated physical tech-scout engine combining 15-hour solar ephemeris windows, ambient dBA acoustic floor compliance, 3-phase generator kVA sizing, and municipal permit lead times.",
+      "proposed_solution": "Implement LocationEnvironmentClassEnum, SolarWindowSuitabilityEnum, AcousticFloorStatusEnum, PermitRiskTierEnum, SolarShootWindowSpec, SceneLocationFeasibilitySpec, and MasterLocationScoutManifest schemas; omni_director.tools.location_scout (compute_hourly_solar_arc, estimate_rig_power_load_kw, evaluate_acoustic_noise_floor, format_location_scout_token, compile_location_scout_manifest, synthesize_default_location_scout_manifest, export_location_scout_json, export_solar_windows_csv, export_tech_scout_report_md, export_location_scout_bundle); 6-domain calibration via get_domain_location_scout_profile() & hydrate_location_scout_and_usd_specs(); [LOCATION-SCOUT: ...] telemetry token stripping; and the Location Scout & Solar Planner HUD [@] (#btn-location-scout, #locationScoutModal, #v221-solar-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/location_scout.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v221.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-042",
+      "title": "ASWF OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate",
+      "problem_statement": "Pre-vis supervisors, MoCo programmers, and LED volume virtual-production engineers lack an ASWF OpenUSD (#usda 1.0) 3D stage export with camera optical frustums, 6-DOF MoCo keyframes, and deterministic 3D Euclidean spatial clearance collision checks.",
+      "proposed_solution": "Implement UsdUpAxisEnum, SpatialClearanceStatusEnum, UsdPrimTransformSpec, SpatialCollisionCheckSpec, SceneUsdStageSpec, and MasterUsdStageManifest schemas; omni_director.tools.usd_stage_export (compile_usd_stage_manifest, synthesize_default_usd_stage_manifest, format_usd_stage_token, export_usda_ascii, export_usd_manifest_json, export_stage_rigging_md, export_usd_stage_bundle); 6-domain calibration via get_domain_usd_stage_profile() & hydrate_location_scout_and_usd_specs(); [USD-STAGE: ...] telemetry token stripping; and the OpenUSD 3D Stage & Collision Gate HUD [~] (#btn-usd-stage, #usdStageModal, #v221-usd-stage-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/usd_stage_export.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v221.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

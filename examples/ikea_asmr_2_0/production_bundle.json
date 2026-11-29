@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.20.0",
+    "version": "2.21.0",
     "project_title": "IKEA: The Living Room Unfolds",
     "logline": "In an empty sunlit Scandinavian apartment, an iconic flat-pack IKEA box violently trembles, then mechanically unpacks and self-assembles into a pristine, serene living sanctuary with hyper-tactile ASMR foley.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -113,7 +113,7 @@
         "kinetic_contact_chain": "Stillness -> Micro-oscillation of box edges against ash floorboards -> High-tension seam split -> Cardboard flaps spring open 15 degrees -> Settles into open posture.",
         "craft_camera": null,
         "diegetic_sonic": null,
-        "omni_prose_prompt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matching the design in <image_1>. All action occurs at natural, real-time 1.0x playback speed with unyielding physical gravity. For the first three seconds, the box sits in dead stillness under warm morning sunlight streaming through the tall left windows. At second 03, the box begins to tremble and vibrate with intense, tactile micro-tremors, rattling crisply against the rigid hardwood floor without shifting location. At second 07, the center packing tape violently splits open, releasing a small puff of kraft dust as the top cardboard flaps spring slightly upward. The camera remains completely fixed on its tripod with zero movement, zero drift, and tack-sharp deep focus. Synchronized diegetic audio begins with dead-silent empty room tone, followed by the dry resonant woody rattling of cardboard against ash flooring, culminating in a sharp, hyper-tactile cardboard POP and tearing tape sound. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=3f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"The Awakening Box: Cool concrete\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=weathered@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=400322655 | qa=93.9 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC01 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=21.2 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC01 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true].",
+        "omni_prose_prompt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matching the design in <image_1>. All action occurs at natural, real-time 1.0x playback speed with unyielding physical gravity. For the first three seconds, the box sits in dead stillness under warm morning sunlight streaming through the tall left windows. At second 03, the box begins to tremble and vibrate with intense, tactile micro-tremors, rattling crisply against the rigid hardwood floor without shifting location. At second 07, the center packing tape violently splits open, releasing a small puff of kraft dust as the top cardboard flaps spring slightly upward. The camera remains completely fixed on its tripod with zero movement, zero drift, and tack-sharp deep focus. Synchronized diegetic audio begins with dead-silent empty room tone, followed by the dry resonant woody rattling of cardboard against ash flooring, culminating in a sharp, hyper-tactile cardboard POP and tearing tape sound. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=3f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"The Awakening Box: Cool concrete\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=weathered@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=400322655 | qa=93.9 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC01 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=21.2 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-ea0a9acf | SC01 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -1053,13 +1053,13 @@
           "scene_title": "The Awakening Box",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1072,7 +1072,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1085,7 +1085,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1098,7 +1098,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1381,7 +1381,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-22655",
           "scene_index": 1,
@@ -1600,7 +1600,34 @@
           ],
           "dominant_hex": "#1E293B"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC01 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]"
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC01 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_feasibility": {
+          "scene_index": 1,
+          "scene_title": "The Awakening Box",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "06:00 - 08:00",
+          "target_solar_kelvin": 4426,
+          "ambient_noise_dba": 29.0,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        "usd_stage_spec": {
+          "scene_index": 1,
+          "scene_title": "The Awakening Box",
+          "camera_prim_path": "/World/Scenes/SC01/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC01 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        }
       },
       {
         "scene_index": 2,
@@ -1615,7 +1642,7 @@
         "kinetic_contact_chain": "Flaps burst outward -> Wooden pieces slide on air trajectories -> Dovetail joints collide and snap together -> Base legs strike the hardwood floor with solid acoustic thuds -> Stable resting lock.",
         "craft_camera": null,
         "diegetic_sonic": null,
-        "omni_prose_prompt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-satisfying burst of choreographed kinetic assembly, flat-pack components derived from <image_3> erupt in crisp sequence: precision-cut solid oak table legs shoot outward and lock with rigid mechanical authority into an oval coffee table tabletop, while white-lacquered shelf panels slide and click into a vertical bookcase against the rear wall. Every wooden dowel, joint, and cam-lock snaps into place with zero elastic warping or rubbery bending, obeying rigid solid-state geometry. The camera holds perfectly static on its tripod, framing the explosive self-building choreography in tack-sharp focus. Synchronized diegetic ASMR audio features a rapid cascade of hyper-detailed mechanical sounds: high-speed sliding wood panels, sharp rhythmic CLICK-CLACK dowel snaps, metallic fastener clicks, and the deep, solid THUD of oak table legs planting firmly onto the hardwood floorboards, accompanied by playful acoustic cello pizzicato from the master score. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=3f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"The Hyper-Kinetic Self-Assembly:\" @ 8.10-11.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=in_hand_right@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T2 | seed=509971797 | qa=94.3 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC02 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=21.8 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC02 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true].",
+        "omni_prose_prompt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-satisfying burst of choreographed kinetic assembly, flat-pack components derived from <image_3> erupt in crisp sequence: precision-cut solid oak table legs shoot outward and lock with rigid mechanical authority into an oval coffee table tabletop, while white-lacquered shelf panels slide and click into a vertical bookcase against the rear wall. Every wooden dowel, joint, and cam-lock snaps into place with zero elastic warping or rubbery bending, obeying rigid solid-state geometry. The camera holds perfectly static on its tripod, framing the explosive self-building choreography in tack-sharp focus. Synchronized diegetic ASMR audio features a rapid cascade of hyper-detailed mechanical sounds: high-speed sliding wood panels, sharp rhythmic CLICK-CLACK dowel snaps, metallic fastener clicks, and the deep, solid THUD of oak table legs planting firmly onto the hardwood floorboards, accompanied by playful acoustic cello pizzicato from the master score. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=3f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"The Hyper-Kinetic Self-Assembly:\" @ 8.10-11.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=in_hand_right@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T2 | seed=509971797 | qa=94.3 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC02 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=21.8 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-ea0a9acf | SC02 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC02 | window=18:00 - 21:00 | noise=29.8dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -2558,13 +2585,13 @@
           "scene_title": "The Hyper-Kinetic Self-Assembly",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -2577,7 +2604,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -2590,7 +2617,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -2603,7 +2630,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -2887,7 +2914,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-71797",
           "scene_index": 2,
@@ -3106,7 +3133,34 @@
           ],
           "dominant_hex": "#212B3A"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC02 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]"
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC02 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_feasibility": {
+          "scene_index": 2,
+          "scene_title": "The Hyper-Kinetic Self-Assembly",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "18:00 - 21:00",
+          "target_solar_kelvin": 3689,
+          "ambient_noise_dba": 29.8,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        "usd_stage_spec": {
+          "scene_index": 2,
+          "scene_title": "The Hyper-Kinetic Self-Assembly",
+          "camera_prim_path": "/World/Scenes/SC02/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC02 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        }
       },
       {
         "scene_index": 3,
@@ -3141,7 +3195,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage"
         },
-        "omni_prose_prompt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its dense foam cushions plumping and expanding into taut upholstery. Simultaneously, a dense woven natural wool area rug unrolls rapidly across the ash floorboards from right to left, coming to a dead stop beneath the sofa legs with crisp surface friction. In the background, a white ceramic table lamp with a pleated paper shade and a potted fiddle-leaf plant glide smoothly into position onto the finished oak coffee table and bookcase surfaces, their bases landing with micro-second precision. Maintain rigid prop geometry and lighting continuity from the low morning sun. Synchronized diegetic audio layers the satisfying heavy unrolling friction of thick wool rug against hardwood, the deep, muffled FWUMP of heavy sofa cushions settling, the delicate ceramic tink of the lamp touching wood, and the subtle rustle of green plant leaves coming to rest. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=7f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"Upholstery & Soft Architecture: \" @ 16.10-19.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=damaged@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC03 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC03 | take=SC03_T2 | seed=666730357 | qa=94.2 | status=qa_passed]. [TREATMENT-BEAT: SC03 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC03 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC03 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC03 | std=rec709_24 | avg_ire=21.5 | dE2000=1.94 | ev_delta=-0.02EV | status=matched]. [ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC03 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) motorized_dolly rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Ambisonic B Format, RT60=1.85s (Hardwood Concrete), Objects: obj_reflecting_pool_trickle (az:-40°, el:-15°, 6.0m); obj_cathedral_stone_reverb (az:+60°, el:+0°, 4.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.2m-80.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 980 nits, MaxFALL: 360 nits]. [1st AD Breakdown: INT. DAY (White Strip), 6/8 pgs, Location: UPHOLSTERY & SOFT ARCHITECTURE, Cast: 1]. [FILM_STOCK: Kodak Vision3 250D (5207), 65mm 15-perf IMAX negative, ISO 250 5500K Daylight, RMS granularity 2.6 (5.0μm dye clouds), halation glow r=5.0px intensity=0.32 (rem-jet 90%), gate weave ±0.3μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 3, Take 1, Roll A03/SR03, Cam A 24.0fps, INT DAY, Filter Ultra Pol / ND 0.3, 180.0° Shutter, TC 01:00:20:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=22-45m PROFILE=monolithic_orbital_reveal GIMBAL_PITCH=-20° SPEED=4.0mps WIND=7kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.46) | pillarbox_safe | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MS axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=ef92c1be]. [SAFETY_JSA: risk=moderate exclusion=4.0m hazards=2 status=MITIGATED].",
+        "omni_prose_prompt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its dense foam cushions plumping and expanding into taut upholstery. Simultaneously, a dense woven natural wool area rug unrolls rapidly across the ash floorboards from right to left, coming to a dead stop beneath the sofa legs with crisp surface friction. In the background, a white ceramic table lamp with a pleated paper shade and a potted fiddle-leaf plant glide smoothly into position onto the finished oak coffee table and bookcase surfaces, their bases landing with micro-second precision. Maintain rigid prop geometry and lighting continuity from the low morning sun. Synchronized diegetic audio layers the satisfying heavy unrolling friction of thick wool rug against hardwood, the deep, muffled FWUMP of heavy sofa cushions settling, the delicate ceramic tink of the lamp touching wood, and the subtle rustle of green plant leaves coming to rest. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=7f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"Upholstery & Soft Architecture: \" @ 16.10-19.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=damaged@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC03 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC03 | take=SC03_T2 | seed=666730357 | qa=94.2 | status=qa_passed]. [TREATMENT-BEAT: SC03 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC03 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC03 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC03 | std=rec709_24 | avg_ire=21.5 | dE2000=1.94 | ev_delta=-0.02EV | status=matched]. [ARCHIVE-VAULT: bag=bag-ea0a9acf | SC03 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC03 | window=06:00 - 08:00 | noise=30.6dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC03 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) motorized_dolly rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Ambisonic B Format, RT60=1.85s (Hardwood Concrete), Objects: obj_reflecting_pool_trickle (az:-40°, el:-15°, 6.0m); obj_cathedral_stone_reverb (az:+60°, el:+0°, 4.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.2m-80.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 980 nits, MaxFALL: 360 nits]. [1st AD Breakdown: INT. DAY (White Strip), 6/8 pgs, Location: UPHOLSTERY & SOFT ARCHITECTURE, Cast: 1]. [FILM_STOCK: Kodak Vision3 250D (5207), 65mm 15-perf IMAX negative, ISO 250 5500K Daylight, RMS granularity 2.6 (5.0μm dye clouds), halation glow r=5.0px intensity=0.32 (rem-jet 90%), gate weave ±0.3μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 3, Take 1, Roll A03/SR03, Cam A 24.0fps, INT DAY, Filter Ultra Pol / ND 0.3, 180.0° Shutter, TC 01:00:20:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=22-45m PROFILE=monolithic_orbital_reveal GIMBAL_PITCH=-20° SPEED=4.0mps WIND=7kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.46) | pillarbox_safe | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MS axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=ef92c1be]. [SAFETY_JSA: risk=moderate exclusion=4.0m hazards=2 status=MITIGATED].",
         "s3d_spec": {
           "scene_number": 3,
           "camera_spec": {
@@ -4078,13 +4132,13 @@
           "scene_title": "Upholstery & Soft Architecture",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4097,7 +4151,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4110,7 +4164,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4123,7 +4177,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4407,7 +4461,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc03-30357",
           "scene_index": 3,
@@ -4626,7 +4680,34 @@
           ],
           "dominant_hex": "#1E2A3D"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC03 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]"
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC03 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_feasibility": {
+          "scene_index": 3,
+          "scene_title": "Upholstery & Soft Architecture",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "06:00 - 08:00",
+          "target_solar_kelvin": 4426,
+          "ambient_noise_dba": 30.6,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        "usd_stage_spec": {
+          "scene_index": 3,
+          "scene_title": "Upholstery & Soft Architecture",
+          "camera_prim_path": "/World/Scenes/SC03/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC03 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        }
       },
       {
         "scene_index": 4,
@@ -4661,7 +4742,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage"
         },
-        "omni_prose_prompt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smoothly through the sunlit air in a gentle, gravity-bound arc. At second 28, the blanket lands gracefully across the right armrest of the textured grey sofa, its soft wool folds settling with natural fabric weight and creating a momentary gentle compression in the seat cushion before coming to complete rest. As the blanket touches down, every moving element in the room reaches absolute, motionless stillness: the plants are static, the furniture is pristine, and warm sunlight bathes the peaceful sanctuary. The camera holds unbroken static discipline with no jump cuts and no morphing. Synchronized diegetic audio captures the gentle, airy fwoosh of the descending wool, followed by a singular, supremely soft and satisfying fwoomp as it cushions onto the sofa fabric. Instantly, all musical and mechanical sounds cut out, leaving only pristine, hushed Scandinavian room tone and the faint, distant chirp of morning birds outside. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=-7f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"The Final Flourish & The ASMR St\" @ 24.10-27.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=damaged@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC04 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:29:05 | cta=IKEA: The Living Room]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC04 | take=SC04_T1 | seed=199226469 | qa=94.1 | status=qa_passed]. [TREATMENT-BEAT: SC04 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC04 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC04 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC04 | std=rec709_24 | avg_ire=22.2 | dE2000=0.82 | ev_delta=+0.05EV | status=matched]. [ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC04 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) motorized_dolly rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Ambisonic B Format, RT60=1.85s (Hardwood Concrete), Objects: obj_reflecting_pool_trickle (az:-40°, el:-15°, 6.0m); obj_cathedral_stone_reverb (az:+60°, el:+0°, 4.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.2m-80.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 980 nits, MaxFALL: 360 nits]. [1st AD Breakdown: INT. DAY (White Strip), 7/8 pgs, Location: GENTLE, Cast: 1, Props: camera]. [FILM_STOCK: Kodak Vision3 250D (5207), 65mm 15-perf IMAX negative, ISO 250 5500K Daylight, RMS granularity 2.6 (5.0μm dye clouds), halation glow r=5.0px intensity=0.32 (rem-jet 90%), gate weave ±0.3μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 4, Take 1, Roll A04/SR04, Cam A 24.0fps, INT DAY, Filter Ultra Pol / ND 0.3, 180.0° Shutter, TC 01:00:30:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=22-45m PROFILE=monolithic_orbital_reveal GIMBAL_PITCH=-20° SPEED=4.0mps WIND=7kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.46) | pillarbox_safe | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=acb1940a]. [SAFETY_JSA: risk=moderate exclusion=4.0m hazards=2 status=MITIGATED].",
+        "omni_prose_prompt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smoothly through the sunlit air in a gentle, gravity-bound arc. At second 28, the blanket lands gracefully across the right armrest of the textured grey sofa, its soft wool folds settling with natural fabric weight and creating a momentary gentle compression in the seat cushion before coming to complete rest. As the blanket touches down, every moving element in the room reaches absolute, motionless stillness: the plants are static, the furniture is pristine, and warm sunlight bathes the peaceful sanctuary. The camera holds unbroken static discipline with no jump cuts and no morphing. Synchronized diegetic audio captures the gentle, airy fwoosh of the descending wool, followed by a singular, supremely soft and satisfying fwoomp as it cushions onto the sofa fabric. Instantly, all musical and mechanical sounds cut out, leaving only pristine, hushed Scandinavian room tone and the faint, distant chirp of morning birds outside. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=84 bridge=l_cut jcut=0f lcut=30f beat_offset=-7f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"The Final Flourish & The ASMR St\" @ 24.10-27.30s | CVAA=True]. [WARDROBE-LOCK: HERO_SUBJECT:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=damaged@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC04 | mode_a_4step | takes=2 | dur=8s | est=$4.13]. [GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:29:05 | cta=IKEA: The Living Room]. [OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC04 | take=SC04_T1 | seed=199226469 | qa=94.1 | status=qa_passed]. [TREATMENT-BEAT: SC04 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: 8d2c04ab-650 | SC04 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC04 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC04 | std=rec709_24 | avg_ire=22.2 | dE2000=0.82 | ev_delta=+0.05EV | status=matched]. [ARCHIVE-VAULT: bag=bag-ea0a9acf | SC04 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC04 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC04 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) motorized_dolly rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Ambisonic B Format, RT60=1.85s (Hardwood Concrete), Objects: obj_reflecting_pool_trickle (az:-40°, el:-15°, 6.0m); obj_cathedral_stone_reverb (az:+60°, el:+0°, 4.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.2m-80.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 980 nits, MaxFALL: 360 nits]. [1st AD Breakdown: INT. DAY (White Strip), 7/8 pgs, Location: GENTLE, Cast: 1, Props: camera]. [FILM_STOCK: Kodak Vision3 250D (5207), 65mm 15-perf IMAX negative, ISO 250 5500K Daylight, RMS granularity 2.6 (5.0μm dye clouds), halation glow r=5.0px intensity=0.32 (rem-jet 90%), gate weave ±0.3μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 4, Take 1, Roll A04/SR04, Cam A 24.0fps, INT DAY, Filter Ultra Pol / ND 0.3, 180.0° Shutter, TC 01:00:30:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=22-45m PROFILE=monolithic_orbital_reveal GIMBAL_PITCH=-20° SPEED=4.0mps WIND=7kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.46) | pillarbox_safe | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=acb1940a]. [SAFETY_JSA: risk=moderate exclusion=4.0m hazards=2 status=MITIGATED].",
         "s3d_spec": {
           "scene_number": 4,
           "camera_spec": {
@@ -5604,13 +5685,13 @@
           "scene_title": "The Final Flourish & The ASMR Stillness",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -5623,7 +5704,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -5636,7 +5717,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -5649,7 +5730,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -5933,7 +6014,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:29:05 | cta=IKEA: The Living Room]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc04-26469",
           "scene_index": 4,
@@ -6152,7 +6233,34 @@
           ],
           "dominant_hex": "#212C3E"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC04 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]"
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC04 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_feasibility": {
+          "scene_index": 4,
+          "scene_title": "The Final Flourish & The ASMR Stillness",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "06:00 - 08:00",
+          "target_solar_kelvin": 4426,
+          "ambient_noise_dba": 29.0,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        "usd_stage_spec": {
+          "scene_index": 4,
+          "scene_title": "The Final Flourish & The ASMR Stillness",
+          "camera_prim_path": "/World/Scenes/SC04/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC04 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        }
       }
     ],
     "domain_archetype": "architectural_sanctuary",
@@ -7072,7 +7180,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "IKEA: The Living Room Unfolds",
-        "creation_date": "2026-11-28T15:00:55.631609+00:00",
+        "creation_date": "2026-11-29T09:48:03.263127+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -7080,7 +7188,7 @@
             "xxhash64": "116de09e405ac0a7",
             "sha1": "0420f0191db0eca96fb4174d7dd36763efe8ed71",
             "md5": "189ee4916e3ce3795f3af3f8ad7beb3e",
-            "hash_timestamp": "2026-11-28T15:00:55.631261+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263096+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -7088,7 +7196,7 @@
             "xxhash64": "65da3e9659353f79",
             "sha1": "5b699bf53f60773432d1739ca6b6618aca2016b7",
             "md5": "fddbd29da0b614c19452c22c9b1fd0aa",
-            "hash_timestamp": "2026-11-28T15:00:55.631597+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263112+00:00"
           },
           {
             "file_path": "A03_03_take01.mov",
@@ -7096,7 +7204,7 @@
             "xxhash64": "80e9d5736f05de08",
             "sha1": "ff09d786bfefe0fb787dccff133ca0c7412179ed",
             "md5": "51c36097246233a267d718f5bb190687",
-            "hash_timestamp": "2026-11-28T15:00:55.631602+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263118+00:00"
           },
           {
             "file_path": "A04_04_take01.mov",
@@ -7104,7 +7212,7 @@
             "xxhash64": "fa964778483c3aee",
             "sha1": "64e1d72cbcd997f78f96d5337053d52cad31a894",
             "md5": "9de0463a02f54d28c17bddd56c0ec916",
-            "hash_timestamp": "2026-11-28T15:00:55.631606+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263124+00:00"
           }
         ]
       }
@@ -7202,7 +7310,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "IKEA: The Living Room Unfolds",
-        "creation_date": "2026-11-28T15:00:55.631609+00:00",
+        "creation_date": "2026-11-29T09:48:03.263127+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -7210,7 +7318,7 @@
             "xxhash64": "116de09e405ac0a7",
             "sha1": "0420f0191db0eca96fb4174d7dd36763efe8ed71",
             "md5": "189ee4916e3ce3795f3af3f8ad7beb3e",
-            "hash_timestamp": "2026-11-28T15:00:55.631261+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263096+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -7218,7 +7326,7 @@
             "xxhash64": "65da3e9659353f79",
             "sha1": "5b699bf53f60773432d1739ca6b6618aca2016b7",
             "md5": "fddbd29da0b614c19452c22c9b1fd0aa",
-            "hash_timestamp": "2026-11-28T15:00:55.631597+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263112+00:00"
           },
           {
             "file_path": "A03_03_take01.mov",
@@ -7226,7 +7334,7 @@
             "xxhash64": "80e9d5736f05de08",
             "sha1": "ff09d786bfefe0fb787dccff133ca0c7412179ed",
             "md5": "51c36097246233a267d718f5bb190687",
-            "hash_timestamp": "2026-11-28T15:00:55.631602+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263118+00:00"
           },
           {
             "file_path": "A04_04_take01.mov",
@@ -7234,7 +7342,7 @@
             "xxhash64": "fa964778483c3aee",
             "sha1": "64e1d72cbcd997f78f96d5337053d52cad31a894",
             "md5": "9de0463a02f54d28c17bddd56c0ec916",
-            "hash_timestamp": "2026-11-28T15:00:55.631606+00:00"
+            "hash_timestamp": "2026-11-29T09:48:03.263124+00:00"
           }
         ]
       }
@@ -13897,7 +14005,7 @@
     "master_c2pa_provenance": {
       "project_title": "IKEA: The Living Room Unfolds",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.20.0",
+      "claim_generator": "OmniMovieDirector/2.21.0",
       "manifest_id": "urn:c2pa:omni-director:2026:681051cbecf6",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -13906,7 +14014,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13919,7 +14027,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13932,7 +14040,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13945,7 +14053,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14017,13 +14125,13 @@
           "scene_title": "The Awakening Box",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14036,7 +14144,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14049,7 +14157,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14062,7 +14170,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14111,13 +14219,13 @@
           "scene_title": "The Hyper-Kinetic Self-Assembly",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14130,7 +14238,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14143,7 +14251,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14156,7 +14264,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14193,13 +14301,13 @@
           "scene_title": "Upholstery & Soft Architecture",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14212,7 +14320,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14225,7 +14333,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14238,7 +14346,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14275,13 +14383,13 @@
           "scene_title": "The Final Flourish & The ASMR Stillness",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14294,7 +14402,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14307,7 +14415,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14320,7 +14428,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14365,7 +14473,7 @@
     "c2pa_provenance": {
       "project_title": "IKEA: The Living Room Unfolds",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.20.0",
+      "claim_generator": "OmniMovieDirector/2.21.0",
       "manifest_id": "urn:c2pa:omni-director:2026:681051cbecf6",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -14374,7 +14482,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14387,7 +14495,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14400,7 +14508,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14413,7 +14521,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14485,13 +14593,13 @@
           "scene_title": "The Awakening Box",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14504,7 +14612,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14517,7 +14625,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14530,7 +14638,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14579,13 +14687,13 @@
           "scene_title": "The Hyper-Kinetic Self-Assembly",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14598,7 +14706,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14611,7 +14719,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14624,7 +14732,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14661,13 +14769,13 @@
           "scene_title": "Upholstery & Soft Architecture",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14680,7 +14788,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14693,7 +14801,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14706,7 +14814,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14743,13 +14851,13 @@
           "scene_title": "The Final Flourish & The ASMR Stillness",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14762,7 +14870,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14775,7 +14883,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14788,7 +14896,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14833,7 +14941,7 @@
     "content_credentials": {
       "project_title": "IKEA: The Living Room Unfolds",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.20.0",
+      "claim_generator": "OmniMovieDirector/2.21.0",
       "manifest_id": "urn:c2pa:omni-director:2026:681051cbecf6",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -14842,7 +14950,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14855,7 +14963,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14868,7 +14976,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14881,7 +14989,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -14953,13 +15061,13 @@
           "scene_title": "The Awakening Box",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14972,7 +15080,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14985,7 +15093,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14998,7 +15106,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15047,13 +15155,13 @@
           "scene_title": "The Hyper-Kinetic Self-Assembly",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15066,7 +15174,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15079,7 +15187,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15092,7 +15200,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15129,13 +15237,13 @@
           "scene_title": "Upholstery & Soft Architecture",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15148,7 +15256,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15161,7 +15269,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15174,7 +15282,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15211,13 +15319,13 @@
           "scene_title": "The Final Flourish & The ASMR Stillness",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15230,7 +15338,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15243,7 +15351,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15256,7 +15364,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15301,7 +15409,7 @@
     "provenance_manifest": {
       "project_title": "IKEA: The Living Room Unfolds",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.20.0",
+      "claim_generator": "OmniMovieDirector/2.21.0",
       "manifest_id": "urn:c2pa:omni-director:2026:681051cbecf6",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -15310,7 +15418,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -15323,7 +15431,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -15336,7 +15444,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -15349,7 +15457,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -15421,13 +15529,13 @@
           "scene_title": "The Awakening Box",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15440,7 +15548,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15453,7 +15561,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15466,7 +15574,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15515,13 +15623,13 @@
           "scene_title": "The Hyper-Kinetic Self-Assembly",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15534,7 +15642,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15547,7 +15655,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15560,7 +15668,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15597,13 +15705,13 @@
           "scene_title": "Upholstery & Soft Architecture",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15616,7 +15724,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15629,7 +15737,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15642,7 +15750,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15679,13 +15787,13 @@
           "scene_title": "The Final Flourish & The ASMR Stillness",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.20.0",
+          "claim_generator": "OmniMovieDirector/2.21.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15698,7 +15806,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15711,7 +15819,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15724,7 +15832,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.20.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.21.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -18694,9 +18802,9 @@
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "9616c9aa8636567fadaeca4eba4987dde2ba67c467b8f615261338bede46eb32",
+      "otio_sha256": "061f5fe4a5c24326290a330b37deb605dbbcd37bae4f3887d5335e4f10efad67",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-4642a4d7db",
@@ -20067,14 +20175,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=21.2 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-b7ee1c11",
+      "bag_id": "bag-ea0a9acf",
       "bagit_version": "1.0",
-      "payload_oxum": "509315.147",
+      "payload_oxum": "534127.154",
       "retention_tier": "campaign_2_year",
-      "total_artifacts": 147,
-      "verified_artifacts": 147,
+      "total_artifacts": 154,
+      "verified_artifacts": 154,
       "missing_artifacts": 0,
-      "total_payload_bytes": 509315,
+      "total_payload_bytes": 534127,
       "estimated_media_footprint_gb": 5.76,
       "rights_expiry_iso": "2028-11-28",
       "vault_summaries": [
@@ -20088,9 +20196,9 @@
         {
           "department": "02_Camera_Optics_VP",
           "folder_name": "02_Camera_Optics_VP",
-          "artifact_count": 38,
-          "verified_count": 38,
-          "total_bytes": 135192
+          "artifact_count": 41,
+          "verified_count": 41,
+          "total_bytes": 145408
         },
         {
           "department": "03_Color_VFX_HDR",
@@ -20109,16 +20217,16 @@
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
-          "artifact_count": 20,
-          "verified_count": 20,
-          "total_bytes": 71197
+          "artifact_count": 23,
+          "verified_count": 23,
+          "total_bytes": 82732
         },
         {
           "department": "06_Mastering_IMF_Pitch",
           "folder_name": "06_Mastering_IMF_Pitch",
-          "artifact_count": 18,
-          "verified_count": 18,
-          "total_bytes": 67002
+          "artifact_count": 19,
+          "verified_count": 19,
+          "total_bytes": 70063
         }
       ],
       "entries": [
@@ -21275,6 +21383,14 @@
           "mime_type": "application/json"
         },
         {
+          "filename": "bagit.txt",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "e0e27de435b288f4775ba16f298d4e0a2f999f77356de371223fac47fc1e6659",
+          "size_bytes": 3061,
+          "present_on_disk": false,
+          "mime_type": "text/plain"
+        },
+        {
           "filename": "bag-info.txt",
           "vault_department": "06_Mastering_IMF_Pitch",
           "sha256_digest": "e3cb8d6238952e4959d866bf13f0e260140c3fc3ccc8289ae59dcd8591cd6e65",
@@ -21297,10 +21413,1506 @@
           "size_bytes": 3853,
           "present_on_disk": false,
           "mime_type": "text/markdown"
+        },
+        {
+          "filename": "location_scout_manifest.json",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "8a8489c781a2c5f690cd5d9026d2c209f902456a0b1b093a85ce6f23212e0955",
+          "size_bytes": 1595,
+          "present_on_disk": false,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "solar_shoot_windows.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "2579ac59394aa107c3ecddcd691925f4079adc372686438e552df281deddef02",
+          "size_bytes": 4765,
+          "present_on_disk": false,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "tech_scout_report.md",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "a4281e45493cdffea12461b840653d42c7c4c9e4c8e41cb64bc57b4a8eda10f2",
+          "size_bytes": 5175,
+          "present_on_disk": false,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "production_stage.usda",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "d94f7c8a6318f90c40d4434e89cf261d44a6dd8664b0770093c05c0ee3e46ac4",
+          "size_bytes": 3956,
+          "present_on_disk": false,
+          "mime_type": "text/plain"
+        },
+        {
+          "filename": "usd_stage_manifest.json",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "9b927723c86735d6bb1f9402c7d870359d7889a43a56e45a087a1ba10627ac47",
+          "size_bytes": 3675,
+          "present_on_disk": false,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "stage_rigging_report.md",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "0f103bb9adddb150df6627ca3facbef38353a1e587ba7ba253120aaed6ae511d",
+          "size_bytes": 2585,
+          "present_on_disk": false,
+          "mime_type": "text/markdown"
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC01 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC01 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]"
+    },
+    "master_location_scout": {
+      "location_name": "Minimalist Stockholm Loft",
+      "environment_class": "interior_practical",
+      "latitude": 59.3293,
+      "longitude": 18.0686,
+      "shoot_date_iso": "2026-05-18",
+      "hourly_solar_arc": [
+        {
+          "hour_local": 6.0,
+          "solar_elevation_deg": 18.68,
+          "solar_azimuth_deg": 83.11,
+          "shadow_length_ratio": 2.96,
+          "estimated_cct_kelvin": 4426,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 7.0,
+          "solar_elevation_deg": 26.32,
+          "solar_azimuth_deg": 96.0,
+          "shadow_length_ratio": 2.02,
+          "estimated_cct_kelvin": 4712,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 8.0,
+          "solar_elevation_deg": 33.76,
+          "solar_azimuth_deg": 109.92,
+          "shadow_length_ratio": 1.5,
+          "estimated_cct_kelvin": 4991,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 9.0,
+          "solar_elevation_deg": 40.52,
+          "solar_azimuth_deg": 125.53,
+          "shadow_length_ratio": 1.17,
+          "estimated_cct_kelvin": 5245,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 10.0,
+          "solar_elevation_deg": 45.98,
+          "solar_azimuth_deg": 143.5,
+          "shadow_length_ratio": 0.97,
+          "estimated_cct_kelvin": 5449,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 11.0,
+          "solar_elevation_deg": 49.37,
+          "solar_azimuth_deg": 163.95,
+          "shadow_length_ratio": 0.86,
+          "estimated_cct_kelvin": 5576,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 12.0,
+          "solar_elevation_deg": 50.05,
+          "solar_azimuth_deg": 185.86,
+          "shadow_length_ratio": 0.84,
+          "estimated_cct_kelvin": 5600,
+          "suitability": "harsh_overhead_flag"
+        },
+        {
+          "hour_local": 13.0,
+          "solar_elevation_deg": 47.87,
+          "solar_azimuth_deg": 207.21,
+          "shadow_length_ratio": 0.9,
+          "estimated_cct_kelvin": 5520,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 14.0,
+          "solar_elevation_deg": 43.28,
+          "solar_azimuth_deg": 226.38,
+          "shadow_length_ratio": 1.06,
+          "estimated_cct_kelvin": 5348,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 15.0,
+          "solar_elevation_deg": 37.04,
+          "solar_azimuth_deg": 243.03,
+          "shadow_length_ratio": 1.32,
+          "estimated_cct_kelvin": 5114,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 16.0,
+          "solar_elevation_deg": 29.85,
+          "solar_azimuth_deg": 257.65,
+          "shadow_length_ratio": 1.74,
+          "estimated_cct_kelvin": 4844,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 17.0,
+          "solar_elevation_deg": 22.25,
+          "solar_azimuth_deg": 270.95,
+          "shadow_length_ratio": 2.44,
+          "estimated_cct_kelvin": 4559,
+          "suitability": "daylight_diffused"
+        },
+        {
+          "hour_local": 18.0,
+          "solar_elevation_deg": 14.68,
+          "solar_azimuth_deg": 283.54,
+          "shadow_length_ratio": 3.82,
+          "estimated_cct_kelvin": 3689,
+          "suitability": "optimal_golden_hour"
+        },
+        {
+          "hour_local": 19.0,
+          "solar_elevation_deg": 7.49,
+          "solar_azimuth_deg": 295.96,
+          "shadow_length_ratio": 7.6,
+          "estimated_cct_kelvin": 3450,
+          "suitability": "optimal_golden_hour"
+        },
+        {
+          "hour_local": 20.0,
+          "solar_elevation_deg": 1.03,
+          "solar_azimuth_deg": 308.58,
+          "shadow_length_ratio": 10.0,
+          "estimated_cct_kelvin": 3234,
+          "suitability": "optimal_golden_hour"
+        }
+      ],
+      "optimal_golden_window": "18:00 - 21:00",
+      "peak_power_kw": 117.93,
+      "recommended_generator_kva": 169.52,
+      "max_ambient_noise_dba": 30.6,
+      "acoustic_ceiling_dba": 36.0,
+      "permit_tier": "standard_municipal_5day",
+      "permit_lead_days": 5,
+      "basecamp_truck_stalls": 6,
+      "weather_cover_set_ready": true,
+      "scene_feasibilities": [
+        {
+          "scene_index": 1,
+          "scene_title": "The Awakening Box",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "06:00 - 08:00",
+          "target_solar_kelvin": 4426,
+          "ambient_noise_dba": 29.0,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        {
+          "scene_index": 2,
+          "scene_title": "The Hyper-Kinetic Self-Assembly",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "18:00 - 21:00",
+          "target_solar_kelvin": 3689,
+          "ambient_noise_dba": 29.8,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        {
+          "scene_index": 3,
+          "scene_title": "Upholstery & Soft Architecture",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "06:00 - 08:00",
+          "target_solar_kelvin": 4426,
+          "ambient_noise_dba": 30.6,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        },
+        {
+          "scene_index": 4,
+          "scene_title": "The Final Flourish & The ASMR Stillness",
+          "int_ext_tag": "INT",
+          "recommended_call_window": "06:00 - 08:00",
+          "target_solar_kelvin": 4426,
+          "ambient_noise_dba": 29.0,
+          "acoustic_status": "quiet_certified",
+          "estimated_power_kw": 117.93,
+          "recommended_breaker_amps_3ph": 363.71,
+          "cover_set_contingency": "Daylight-matched 18K HMI / SkyPanel window rig on Soundstage C"
+        }
+      ],
+      "location_scout_token": "[LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]",
+      "all_locations_feasible": true
+    },
+    "master_usd_stage": {
+      "usd_version": "1.0",
+      "up_axis": "Y",
+      "meters_per_unit": 1.0,
+      "fps": 24.0,
+      "total_prims_count": 45,
+      "led_volume_included": true,
+      "min_stage_clearance_m": 1.787,
+      "collision_violations_count": 0,
+      "spatial_gate_passed": true,
+      "scene_stages": [
+        {
+          "scene_index": 1,
+          "scene_title": "The Awakening Box",
+          "camera_prim_path": "/World/Scenes/SC01/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC01 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        },
+        {
+          "scene_index": 2,
+          "scene_title": "The Hyper-Kinetic Self-Assembly",
+          "camera_prim_path": "/World/Scenes/SC02/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC02 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        },
+        {
+          "scene_index": 3,
+          "scene_title": "Upholstery & Soft Architecture",
+          "camera_prim_path": "/World/Scenes/SC03/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC03 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        },
+        {
+          "scene_index": 4,
+          "scene_title": "The Final Flourish & The ASMR Stillness",
+          "camera_prim_path": "/World/Scenes/SC04/Camera_Main",
+          "focal_length_mm": 24.0,
+          "horizontal_aperture_mm": 36.7,
+          "f_stop": 4.0,
+          "focus_distance_m": 1.787,
+          "moco_keyframe_count": 5,
+          "light_prim_count": 5,
+          "actor_prim_count": 1,
+          "min_subject_distance_m": 1.787,
+          "clearance_status": "clear",
+          "usd_stage_token": "[USD-STAGE: SC04 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]"
+        }
+      ],
+      "prims": [
+        {
+          "prim_path": "/World",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Environment",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Environment/LED_Volume_Wall",
+          "prim_type": "Mesh",
+          "translate_xyz": [
+            0.0,
+            3.25,
+            8.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 12.0
+        },
+        {
+          "prim_path": "/World/Environment/LED_Volume_Ceiling",
+          "prim_type": "Mesh",
+          "translate_xyz": [
+            0.0,
+            6.5,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 10.2
+        },
+        {
+          "prim_path": "/World/Scenes/SC01",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_type": "Camera",
+          "translate_xyz": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "rotate_xyz_deg": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.35
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Subjects",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Subjects/Hero_Subject",
+          "prim_type": "Capsule",
+          "translate_xyz": [
+            0.0,
+            0.85,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.45
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Lights",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Lights/KEY_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            2.0075,
+            2.8,
+            -2.867
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Lights/FILL_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -2.6765,
+            2.4,
+            -2.9726
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Lights/RIM_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            1.0565,
+            3.0,
+            2.2658
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Lights/KICKER_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -1.5,
+            3.0,
+            2.5981
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC01/Lights/AMBIENT_01",
+          "prim_type": "DomeLight",
+          "translate_xyz": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC02",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_type": "Camera",
+          "translate_xyz": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "rotate_xyz_deg": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.35
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Subjects",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Subjects/Hero_Subject",
+          "prim_type": "Capsule",
+          "translate_xyz": [
+            0.0,
+            0.85,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.45
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Lights",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Lights/KEY_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            2.0075,
+            2.8,
+            -2.867
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Lights/FILL_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -2.6765,
+            2.4,
+            -2.9726
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Lights/RIM_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            1.0565,
+            3.0,
+            2.2658
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Lights/KICKER_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -1.5,
+            3.0,
+            2.5981
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC02/Lights/AMBIENT_01",
+          "prim_type": "DomeLight",
+          "translate_xyz": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC03",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_type": "Camera",
+          "translate_xyz": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "rotate_xyz_deg": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.35
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Subjects",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Subjects/Hero_Subject",
+          "prim_type": "Capsule",
+          "translate_xyz": [
+            0.0,
+            0.85,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.45
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Lights",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Lights/KEY_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            2.0075,
+            2.8,
+            -2.867
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Lights/FILL_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -2.6765,
+            2.4,
+            -2.9726
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Lights/RIM_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            1.0565,
+            3.0,
+            2.2658
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Lights/KICKER_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -1.5,
+            3.0,
+            2.5981
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC03/Lights/AMBIENT_01",
+          "prim_type": "DomeLight",
+          "translate_xyz": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC04",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_type": "Camera",
+          "translate_xyz": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "rotate_xyz_deg": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.35
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Subjects",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Subjects/Hero_Subject",
+          "prim_type": "Capsule",
+          "translate_xyz": [
+            0.0,
+            0.85,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.45
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Lights",
+          "prim_type": "Xform",
+          "translate_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.0
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Lights/KEY_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            2.0075,
+            2.8,
+            -2.867
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Lights/FILL_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -2.6765,
+            2.4,
+            -2.9726
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Lights/RIM_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            1.0565,
+            3.0,
+            2.2658
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Lights/KICKER_01",
+          "prim_type": "RectLight",
+          "translate_xyz": [
+            -1.5,
+            3.0,
+            2.5981
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        },
+        {
+          "prim_path": "/World/Scenes/SC04/Lights/AMBIENT_01",
+          "prim_type": "DomeLight",
+          "translate_xyz": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "rotate_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounding_radius_m": 0.4
+        }
+      ],
+      "collision_checks": [
+        {
+          "check_id": "CHK_01_001",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC01/Subjects/Hero_Subject",
+          "min_clearance_m": 1.787,
+          "required_clearance_m": 1.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_01_002",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Environment/LED_Volume_Wall",
+          "min_clearance_m": 5.609,
+          "required_clearance_m": 2.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_01_003",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC01/Lights/KEY_01",
+          "min_clearance_m": 2.548,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_01_004",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC01/Lights/FILL_01",
+          "min_clearance_m": 3.09,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_01_005",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC01/Lights/RIM_01",
+          "min_clearance_m": 3.324,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_01_006",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC01/Lights/KICKER_01",
+          "min_clearance_m": 4.807,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_01_007",
+          "scene_index": 1,
+          "prim_a_path": "/World/Scenes/SC01/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC01/Lights/AMBIENT_01",
+          "min_clearance_m": 3.536,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_008",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC02/Subjects/Hero_Subject",
+          "min_clearance_m": 1.787,
+          "required_clearance_m": 1.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_009",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Environment/LED_Volume_Wall",
+          "min_clearance_m": 5.609,
+          "required_clearance_m": 2.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_010",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC02/Lights/KEY_01",
+          "min_clearance_m": 2.548,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_011",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC02/Lights/FILL_01",
+          "min_clearance_m": 3.09,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_012",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC02/Lights/RIM_01",
+          "min_clearance_m": 3.324,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_013",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC02/Lights/KICKER_01",
+          "min_clearance_m": 4.807,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_02_014",
+          "scene_index": 2,
+          "prim_a_path": "/World/Scenes/SC02/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC02/Lights/AMBIENT_01",
+          "min_clearance_m": 3.536,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_015",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC03/Subjects/Hero_Subject",
+          "min_clearance_m": 1.787,
+          "required_clearance_m": 1.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_016",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Environment/LED_Volume_Wall",
+          "min_clearance_m": 5.609,
+          "required_clearance_m": 2.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_017",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC03/Lights/KEY_01",
+          "min_clearance_m": 2.548,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_018",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC03/Lights/FILL_01",
+          "min_clearance_m": 3.09,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_019",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC03/Lights/RIM_01",
+          "min_clearance_m": 3.324,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_020",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC03/Lights/KICKER_01",
+          "min_clearance_m": 4.807,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_03_021",
+          "scene_index": 3,
+          "prim_a_path": "/World/Scenes/SC03/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC03/Lights/AMBIENT_01",
+          "min_clearance_m": 3.536,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_022",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC04/Subjects/Hero_Subject",
+          "min_clearance_m": 1.787,
+          "required_clearance_m": 1.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_023",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Environment/LED_Volume_Wall",
+          "min_clearance_m": 5.609,
+          "required_clearance_m": 2.5,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_024",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC04/Lights/KEY_01",
+          "min_clearance_m": 2.548,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_025",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC04/Lights/FILL_01",
+          "min_clearance_m": 3.09,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_026",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC04/Lights/RIM_01",
+          "min_clearance_m": 3.324,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_027",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC04/Lights/KICKER_01",
+          "min_clearance_m": 4.807,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        },
+        {
+          "check_id": "CHK_04_028",
+          "scene_index": 4,
+          "prim_a_path": "/World/Scenes/SC04/Camera_Main",
+          "prim_b_path": "/World/Scenes/SC04/Lights/AMBIENT_01",
+          "min_clearance_m": 3.536,
+          "required_clearance_m": 1.0,
+          "status": "clear",
+          "remediation": ""
+        }
+      ],
+      "stage_sha256": "53e841890adc10b5eaaeec304c6331abd11bf11f48b7a9a5b7b4086f0a056a25"
     }
   },
   "storyboard_html_path": "examples/ikea_asmr_2_0/storyboard_preview.html",
@@ -21423,7 +23035,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC01 | take=SC01_T1 | seed=400322655 | qa=93.9 | status=qa_passed]",
@@ -21441,7 +23053,13 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=21.2 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC01 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC01 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_scout_compliant": true,
+        "location_scout_reward": 1.0,
+        "location_scout_descriptor": "[LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]",
+        "usd_stage_compliant": true,
+        "usd_stage_reward": 1.0,
+        "usd_stage_descriptor": "[USD-STAGE: SC01 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]",
         "craft_camera_inferred": true,
         "image_refs_detected": [
           "<image_2>",
@@ -21468,7 +23086,9 @@
       "imf_dcp_compliant": true,
       "voice_ducking_compliant": true,
       "color_scopes_compliant": true,
-      "archive_vault_compliant": true
+      "archive_vault_compliant": true,
+      "location_scout_compliant": true,
+      "usd_stage_compliant": true
     },
     {
       "scene_index": 2,
@@ -21552,7 +23172,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC02 | take=SC02_T2 | seed=509971797 | qa=94.3 | status=qa_passed]",
@@ -21570,7 +23190,13 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=21.8 | dE2000=1.67 | ev_delta=+0.04EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC02 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC02 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_scout_compliant": true,
+        "location_scout_reward": 1.0,
+        "location_scout_descriptor": "[LOCATION-SCOUT: env=interior_practical | SC02 | window=18:00 - 21:00 | noise=29.8dBA | load=117.9kW | permit=standard_municipal_5day]",
+        "usd_stage_compliant": true,
+        "usd_stage_reward": 1.0,
+        "usd_stage_descriptor": "[USD-STAGE: SC02 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]",
         "craft_camera_inferred": true,
         "image_refs_detected": [
           "<image_3>"
@@ -21596,7 +23222,9 @@
       "imf_dcp_compliant": true,
       "voice_ducking_compliant": true,
       "color_scopes_compliant": true,
-      "archive_vault_compliant": true
+      "archive_vault_compliant": true,
+      "location_scout_compliant": true,
+      "usd_stage_compliant": true
     },
     {
       "scene_index": 3,
@@ -21686,7 +23314,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC03 | take=SC03_T2 | seed=666730357 | qa=94.2 | status=qa_passed]",
@@ -21704,7 +23332,13 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC03 | std=rec709_24 | avg_ire=21.5 | dE2000=1.94 | ev_delta=-0.02EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC03 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC03 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_scout_compliant": true,
+        "location_scout_reward": 1.0,
+        "location_scout_descriptor": "[LOCATION-SCOUT: env=interior_practical | SC03 | window=06:00 - 08:00 | noise=30.6dBA | load=117.9kW | permit=standard_municipal_5day]",
+        "usd_stage_compliant": true,
+        "usd_stage_reward": 1.0,
+        "usd_stage_descriptor": "[USD-STAGE: SC03 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -21779,7 +23413,9 @@
       "imf_dcp_compliant": true,
       "voice_ducking_compliant": true,
       "color_scopes_compliant": true,
-      "archive_vault_compliant": true
+      "archive_vault_compliant": true,
+      "location_scout_compliant": true,
+      "usd_stage_compliant": true
     },
     {
       "scene_index": 4,
@@ -21869,7 +23505,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:29:05 | cta=IKEA: The Living Room]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=9616c9aa8636][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=061f5fe4a5c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC04 | take=SC04_T1 | seed=199226469 | qa=94.1 | status=qa_passed]",
@@ -21887,7 +23523,13 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC04 | std=rec709_24 | avg_ire=22.2 | dE2000=0.82 | ev_delta=+0.05EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC04 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC04 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+        "location_scout_compliant": true,
+        "location_scout_reward": 1.0,
+        "location_scout_descriptor": "[LOCATION-SCOUT: env=interior_practical | SC04 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]",
+        "usd_stage_compliant": true,
+        "usd_stage_reward": 1.0,
+        "usd_stage_descriptor": "[USD-STAGE: SC04 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -21962,14 +23604,16 @@
       "imf_dcp_compliant": true,
       "voice_ducking_compliant": true,
       "color_scopes_compliant": true,
-      "archive_vault_compliant": true
+      "archive_vault_compliant": true,
+      "location_scout_compliant": true,
+      "usd_stage_compliant": true
     }
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "0d1c0c21-4fb8-452e-a4a8-368bd24836cf",
+    "session_id": "288d1228-0ddd-4bb5-b354-aae9c0b2865c",
     "project_title": "IKEA: The Living Room Unfolds",
-    "timestamp": "2026-11-28T15:00:56.132112+00:00",
+    "timestamp": "2026-11-29T09:48:03.840755+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -21979,62 +23623,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-11-28T15:00:56.132122+00:00",
-        "end_time": "2026-11-28T15:00:56.132133+00:00",
+        "start_time": "2026-11-29T09:48:03.840764+00:00",
+        "end_time": "2026-11-29T09:48:03.840775+00:00",
         "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-11-28T15:00:56.132149+00:00",
-        "end_time": "2026-11-28T15:00:56.136781+00:00",
-        "duration_ms": 4.63,
+        "start_time": "2026-11-29T09:48:03.840790+00:00",
+        "end_time": "2026-11-29T09:48:03.845405+00:00",
+        "duration_ms": 4.61,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-11-28T15:00:56.136845+00:00",
-        "end_time": "2026-11-28T15:00:56.138887+00:00",
-        "duration_ms": 2.04,
+        "start_time": "2026-11-29T09:48:03.845475+00:00",
+        "end_time": "2026-11-29T09:48:03.847270+00:00",
+        "duration_ms": 1.79,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-11-28T15:00:56.138900+00:00",
-        "end_time": "2026-11-28T15:00:56.139955+00:00",
-        "duration_ms": 1.06,
+        "start_time": "2026-11-29T09:48:03.847283+00:00",
+        "end_time": "2026-11-29T09:48:03.848436+00:00",
+        "duration_ms": 1.15,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-11-28T15:00:56.139967+00:00",
-        "end_time": "2026-11-28T15:00:56.178914+00:00",
-        "duration_ms": 38.95,
+        "start_time": "2026-11-29T09:48:03.848447+00:00",
+        "end_time": "2026-11-29T09:48:03.891182+00:00",
+        "duration_ms": 42.73,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-11-28T15:00:56.178928+00:00",
-        "end_time": "2026-11-28T15:00:56.178933+00:00",
-        "duration_ms": 0.01,
+        "start_time": "2026-11-29T09:48:03.891196+00:00",
+        "end_time": "2026-11-29T09:48:03.891200+00:00",
+        "duration_ms": 0.0,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-11-28T15:00:56.178940+00:00",
-        "end_time": "2026-11-28T15:00:56.223712+00:00",
-        "duration_ms": 44.77,
+        "start_time": "2026-11-29T09:48:03.891207+00:00",
+        "end_time": "2026-11-29T09:48:03.941099+00:00",
+        "duration_ms": 49.89,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-11-28T15:00:56.415203+00:00",
-        "end_time": "2026-11-28T15:00:56.570281+00:00",
-        "duration_ms": 155.08,
+        "start_time": "2026-11-29T09:48:04.151303+00:00",
+        "end_time": "2026-11-29T09:48:04.331210+00:00",
+        "duration_ms": 179.91,
         "details": {}
       }
     ],
-    "total_duration_ms": 246.55,
+    "total_duration_ms": 280.09,
     "audit_summary": {
       "estimated_total_compute_usd": 16.5012,
       "render_budget_ceiling_usd": 50.0,
@@ -22060,11 +23704,20 @@
       "mean_delta_e_2000": 1.48,
       "max_exposure_jump_stops": 0.05,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC01 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]",
-      "archive_bag_id": "bag-b7ee1c11",
-      "archive_verified_count": 147,
-      "archive_payload_bytes": 509315,
-      "archive_footprint_gb": 5.76
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC01 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+      "archive_bag_id": "bag-ea0a9acf",
+      "archive_verified_count": 154,
+      "archive_payload_bytes": 534127,
+      "archive_footprint_gb": 5.76,
+      "location_scout_token": "[LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]",
+      "location_peak_power_kw": 117.93,
+      "location_generator_kva": 169.52,
+      "location_max_noise_dba": 30.6,
+      "location_permit_lead_days": 5,
+      "usd_stage_token": "[USD-STAGE: SC01 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]",
+      "usd_total_prims_count": 45,
+      "usd_min_clearance_m": 1.787,
+      "usd_collision_violations_count": 0
     },
     "metadata": {
       "estimated_total_compute_usd": 16.5012,
@@ -22091,17 +23744,26 @@
       "mean_delta_e_2000": 1.48,
       "max_exposure_jump_stops": 0.05,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-b7ee1c11 | SC01 | tier=campaign_2_year | assets=147 | oxum=509315.147 | ready=true]",
-      "archive_bag_id": "bag-b7ee1c11",
-      "archive_verified_count": 147,
-      "archive_payload_bytes": 509315,
-      "archive_footprint_gb": 5.76
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ea0a9acf | SC01 | tier=campaign_2_year | assets=154 | oxum=534127.154 | ready=true]",
+      "archive_bag_id": "bag-ea0a9acf",
+      "archive_verified_count": 154,
+      "archive_payload_bytes": 534127,
+      "archive_footprint_gb": 5.76,
+      "location_scout_token": "[LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]",
+      "location_peak_power_kw": 117.93,
+      "location_generator_kva": 169.52,
+      "location_max_noise_dba": 30.6,
+      "location_permit_lead_days": 5,
+      "usd_stage_token": "[USD-STAGE: SC01 | prims=7 | f=24.0mm | min_dist=1.79m | clearance=clear]",
+      "usd_total_prims_count": 45,
+      "usd_min_clearance_m": 1.787,
+      "usd_collision_violations_count": 0
     },
     "artifact_checksums": {
-      "production_bundle.json": "4ade3640fe4c2c03048554cffd16ddfb914ace8ef7de1bcd857fa383c54197c8",
-      "storyboard_preview.html": "0af0c99b41889e35c0491c39bb3f3ce7a12abfca93e2867dcae4f4ad2456b412",
-      "council_report.json": "9e9a6aadfc82399a772af727e3017d30a299a4b602acb5d013bda361ee918192",
-      "council_report.md": "497f933bdaa0a8e6b9c7cf1f85868c9d99e87b7afd5d5ea7c37922fe2f816db3",
+      "production_bundle.json": "9deacee94c96563d134dae7da8eaa1580a4b054b68440c9bbc943c4d8ffd3055",
+      "storyboard_preview.html": "d228348d96e82df549a9c15dc3326730b57a6308dbdc742ef76f1ca61e447d13",
+      "council_report.json": "98ebbbe1a0998721fe6d0d2cdf381a3344fcae447972e2912eead757dc24803a",
+      "council_report.md": "7748b51de68c332ae7711a989bb30c879c18229a3ce705f8fb201f5287f931ac",
       "timeline.edl": "d32a85d3ebb1113b50d317056912d137aee523714caff0648a87c4b2676ef662",
       "sequence.fcpxml": "3208ff8a038dd96dcd83b655a19a15a57879d049d49bef32545b36b0a850c1e8",
       "shot_list.csv": "baf86fc3da0c154680bd67674d14a0558b8c23c3189882fe957b66800cb3536e",
@@ -22153,12 +23815,12 @@
       "film_emulation_spec.json": "efa4d4949ea3a61ac7fe6afbed25da2c1e4a074573284b607c79d6731b2c8467",
       "film_stock_shader.dctl": "255ff7cb535010d280ebb1368d92450844b9f34a28bcdbbdf9848a2dbdb93ee2",
       "film_stock.ale": "1f9ad6476c44b835f70de6c3b8d92c7f18a680fa9558e2ddcf4d72d7d4b8f745",
-      "slate_manifest.json": "7cf731a4952b996bcb1c2a457f4227eba3fa24b9d9331600c3f9a3d00f57bfc0",
-      "asc_mhl_manifest.xml": "27f4919004588e73086d06d9010637e70627ee35d30cc6c0ff6091d237d68fd7",
+      "slate_manifest.json": "8f703e2bd2f7937341084692a44312c4bc35b1221c30f3e7f13a306f667cdfb7",
+      "asc_mhl_manifest.xml": "6fb75884df9a43c436bcc131e39b39b01b9cb8248f5f4384172c480fa083cd6b",
       "clapper_slate_log.csv": "5db2aee8731f18cfb12ee6f6331954b9e8aec3fb293a6400dc7c572221655ff7",
       "sound_sync.ale": "97ad30ce0cce7d8092b909e52ef287661a3ea54ecb3a45a214fd4b8876ddb4a6",
       "flight_path.kml": "d5903f892a4ad24fce5c2fdd8cd91d46986210f8c026ead05b570ba866f76c8b",
-      "flight_waypoints.gpx": "3bb9866f164b69173d54e802693bf265ea9084d9018bc1d40f268bd725c9c2b9",
+      "flight_waypoints.gpx": "5993319fe4d04c4a8c12fd26d36ee749be9f4d9895a01140ca9481ae491740a8",
       "drone_flight_sheet.csv": "80e1aa963046da59227bd76bcd19e27257c94c9d92c3ce4f74b686fc10c93882",
       "drone_flight_sheet.md": "509b53b45f0e1ae808d0f9550e3b4bd5ec6b8460ac347e4f4184ffed7ce9eb7e",
       "drone_flight_manifest.json": "3ea1839d2a6435c324237d99c291c52adc22d41ce8bd9489a493604156d5229a",
@@ -22182,8 +23844,8 @@
       "review_notes_frameio.json": "190680e4d589eb615ca45826d12dca7618bc8825da39d67e64abe6f1c0146ae7",
       "review_notes.csv": "37f6ec7b6622f5ab87e1fe426ab3622782946b3ab0ccf893f3ac230df6395c35",
       "client_signoff_report.md": "29c8b1fa90593255d37b541ae4f0a38b00959b81f5a0ea8acf379d2385d1ebb9",
-      "c2pa_manifest.json": "35dfbb25dbca3baf5a5677173cd6c6cd9e696cd695683e6de3a99a3fdf1e5928",
-      "ai_disclosure_certificate.md": "9b3599b6266d1cc76a0c5b11c7fca8a4b488e58b81dd0590b18aeb2eaf51c01e",
+      "c2pa_manifest.json": "13524a22ae95bfcad48b6024315167c7afb1092c616297ac7b8819209fcdf5df",
+      "ai_disclosure_certificate.md": "ad3ed4d5a64f211f38a8e24318265d599cff03c9eae09d4aedefcdf0f1af110d",
       "likeness_consent_ledger.csv": "b653e4bfcd906cbdfda2ec9e33019fef5ed16d595b42d90794c3b37b0e5bbccd",
       "safety_bulletin.md": "5496e7bdfd4777127c76db4cee9652470c079e46fdd5e25e0381c6b8507b3c29",
       "safety_jsa_matrix.csv": "789b69ef21813b13e0da4d2b810c6190ae7ad52e1c674c40ae64bbffdb9a3ef5",
@@ -22209,18 +23871,18 @@
       "motion_graphics_mogrt.json": "4a0ef15f9f0b6c031b7cbaab65abbf3c1710bfe24ea8cf0ca7b1a9a5beaef12f",
       "broadcast_supers.ass": "aa830c5109320b9f8e0aa0588420a7bbade4340a078b516538354b1709e6e87e",
       "brand_endcard_spec.md": "8108489aa697250df8e09823c6106b6d079f104f566e5714730b5af46b91c1b2",
-      "production_timeline.otio": "d3b2b3fdfc46f47af69218a4714f6d9d30c070f10f0de719d79f242ae679ddbe",
-      "coherence_matrix.json": "24bb4ff9ecf3e1c8c7e2644d41a62741a7ab9c19e45d25fb24990124ffff6598",
-      "coherence_readiness_report.md": "e1a84441e06e8d98c93f874c60fefddfdf1f2968f0eeb47ff145139ad44b396b",
+      "production_timeline.otio": "7e704bf9f2398c32bdceea790fbbe28abde6f22e90a197aa23169ff91feb9f37",
+      "coherence_matrix.json": "2f70d3a49a2af7ecb53665e3eb37f2208574955ff11374bc2db7ba903369a73b",
+      "coherence_readiness_report.md": "ec723cc6559948a2e219ce088b16ddec3855f7a396c6c0cc4951427ec5391666",
       "render_job_manifest.json": "f1a418729a50482d86a2b5bb5adc70fb7337ed84929a54ab232ae8a15d924d59",
       "take_qa_scorecard.csv": "1a8410964610433e94ceaecc110192e849100c106d86c87384a7a40de7f1bc98",
       "rough_cut_assembly.sh": "304ccc4883898ab36735ef951c27a05449b79b309522b3f7346909244f21db53",
       "director_treatment_lookbook.html": "78584915f01b5bc5e3bd639f858a3616c771c36b9be757a44b9b9945d1c2b6cd",
       "director_treatment_brief.md": "82cf113cd90cd5c7ec46a70203598957d76c2e537190b8b12e237b12d20b616a",
       "pitch_treatment_manifest.json": "a39a490ecf0ed3855ad71334f8fbe07e4c224ff0336267fd362d6cac59e62d85",
-      "ASSETMAP.xml": "726d9a1794eb5dbbe6c6b0983a58aa9b048ad1c89b8108368f4e74a13a40546d",
-      "PKL.xml": "b40e99a1ee0fae37c66a410d073cd2c83b90fc5bb324ab14e32b81d893dbca31",
-      "CPL_master.xml": "ca26555b5d27e25c2a95cf56221273902c7cf2492197540e073516c69218ada3",
+      "ASSETMAP.xml": "e60b2d2bbbad57816426d5740d6da3b370f292756b863190c6cf56ce28ae0cf5",
+      "PKL.xml": "6f8c39a96d9c5ce565e7bf01cf4421d879aba6edec5272df23c020bbe1e44fc4",
+      "CPL_master.xml": "517e43bae1b461e1942c8d5f046fdc54d70d0ea281ca433cbca2041b94309981",
       "imf_dcp_manifest.json": "0e447c084fa6a2efead104958023a87fa013499b5e1781c59f8bdf2d9a7731b1",
       "dcp_cpl_spec.md": "7b8c8edf704e052c83abdd2270e4cd6c240436c3493cece4e5427b9003577651",
       "voice_casting_script.json": "583b5419d2a9d64049bfabb975452a4c8474c1c3c322696baf761a325029bc60",
@@ -22229,11 +23891,18 @@
       "color_continuity_scopes.json": "59617f6a54c27212927b0b7839f54e88631480ef210cfba1416397ba1c9f72a2",
       "shot_match_cdl_deltas.csv": "d75577479966ca1ad663c6c9f7a18b43866e21f0cdbd906be7f6ef68c79a724a",
       "finishing_scopes_qc.md": "fc954ca161fb223645ed3162dcad70b4718c771f62e4e31033d5ab3c7bc03668",
-      "archive_vault_manifest.json": "ba11ddea3cc682db5549c4f8f75b3a12c5816b224a942691f7d0cf27ea2ee994",
-      "bag-info.txt": "465a70d3bfc07f28cf1354510b67869f2d34d4c4ff1542cf566a7ab63785423c",
-      "manifest-sha256.txt": "fc1b284fb13898aaea9ba39fa21994a26dbd5275f356221610633fc6ec331621",
-      "agency_delivery_readme.md": "2f4a690ad1dd1c4f65215ce4139e5c05767712441b2c7d488740633c27e97f83",
-      "council_audit_report.json": "9e9a6aadfc82399a772af727e3017d30a299a4b602acb5d013bda361ee918192",
+      "archive_vault_manifest.json": "a35b1e1fb8775f996cbb2b8e67e5349502c3725e5d77019cc6bdc0e998bba2e7",
+      "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
+      "bag-info.txt": "b8fb3b882721994ecb98cb9ffa2d7ac5cfffa16777afe6adca2bc55b22afc9e7",
+      "manifest-sha256.txt": "a1b9561d699080b3e25744f36d2013fe76dbdd3e02968170c19a8e15db3e1c2e",
+      "agency_delivery_readme.md": "0691fe32289ebb5eb86bbb8ab44c5242f4cef867a47a1e7d8f0f0e27a51f79d8",
+      "location_scout_manifest.json": "56f7a651e5eb051d2706faa56b7bc00bd34fd78afadcddd93020b1a6e25fd88a",
+      "solar_shoot_windows.csv": "56a9518ed4357bac7656b9ef3c1a216dc54683ef46b6f54cc12e960655ae2e04",
+      "tech_scout_report.md": "06e07a4e48d30ebc06f19530a090c1ab983ae2e002858a39df739a5d2fcd5b9e",
+      "production_stage.usda": "53e841890adc10b5eaaeec304c6331abd11bf11f48b7a9a5b7b4086f0a056a25",
+      "usd_stage_manifest.json": "81e62758516d384005558d4d5d6e900b48082eb213dbdd65abd52573facc803f",
+      "stage_rigging_report.md": "47eb4ffd62dc3fe4f0792242694240e9b0566db9b4c4102cf661edec88ea028e",
+      "council_audit_report.json": "98ebbbe1a0998721fe6d0d2cdf381a3344fcae447972e2912eead757dc24803a",
       "storyboards/anchor1_character_turnaround.svg": "5f6252244617ed1fe3fcd4ce1f2c1e1fed58ca68f5ea07557f49c1366284e0a1",
       "storyboards/anchor2_environment_master.svg": "07d8aa410a42776c1c3aa6988b99273ce9f041429bf3a4d278f533006138ad64",
       "storyboards/anchor3_scene_1_keyframe.svg": "658d1a10d70d4cf55ef249059d58d905831c5575ce2862fab4a39fb3c43c1886",
@@ -22253,9 +23922,9 @@
     }
   },
   "council_report": {
-    "version": "2.20.0",
+    "version": "2.21.0",
     "project_title": "IKEA: The Living Room Unfolds",
-    "timestamp": "2026-11-28T15:00:56.566661+00:00",
+    "timestamp": "2026-11-29T09:48:04.327348+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -22697,15 +24366,44 @@
           {
             "severity": "info",
             "category": "archive_vault_delivery",
-            "message": "RFC 8493 BagIt Archive Vault deliverables (bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: archive_vault_manifest.json, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md.",
+            "message": "RFC 8493 BagIt Archive Vault deliverables (bagit.txt, bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md.",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "archive_vault_artifacts": [
                 "archive_vault_manifest.json",
+                "bagit.txt",
                 "bag-info.txt",
                 "manifest-sha256.txt",
                 "agency_delivery_readme.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "location_scout_delivery",
+            "message": "Location Scout deliverables (manifest JSON, 15-hr solar CSV, tech scout MD) verified on disk: location_scout_manifest.json, solar_shoot_windows.csv, tech_scout_report.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "location_scout_artifacts": [
+                "location_scout_manifest.json",
+                "solar_shoot_windows.csv",
+                "tech_scout_report.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "usd_stage_delivery",
+            "message": "ASWF OpenUSD deliverables (#usda 1.0, stage manifest JSON, rigging report MD) verified on disk: production_stage.usda, usd_stage_manifest.json, stage_rigging_report.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "usd_stage_artifacts": [
+                "production_stage.usda",
+                "usd_stage_manifest.json",
+                "stage_rigging_report.md"
               ]
             }
           },
@@ -22838,13 +24536,13 @@
           {
             "severity": "info",
             "category": "otio_coherence_schema",
-            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=9616c9aa8636..., coherence_score=100.0, shoot_day_ready=True).",
+            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=061f5fe4a5c2..., coherence_score=100.0, shoot_day_ready=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "schema_version": "OTIO_0.16_COMPAT",
               "track_count": 7,
-              "otio_sha256_prefix": "9616c9aa8636"
+              "otio_sha256_prefix": "061f5fe4a5c2"
             }
           },
           {
@@ -22911,17 +24609,42 @@
           {
             "severity": "info",
             "category": "archive_vault_schema",
-            "message": "MasterArchiveVaultManifest verified (bag_id=bag-b7ee1c11, oxum=509315.147, entries=147 across 6 departments).",
+            "message": "MasterArchiveVaultManifest verified (bag_id=bag-ea0a9acf, oxum=534127.154, entries=154 across 6 departments).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
-              "bag_id": "bag-b7ee1c11",
-              "payload_oxum": "509315.147",
-              "entries_count": 147
+              "bag_id": "bag-ea0a9acf",
+              "payload_oxum": "534127.154",
+              "entries_count": 154
+            }
+          },
+          {
+            "severity": "info",
+            "category": "location_scout_schema",
+            "message": "MasterLocationScoutManifest verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "location_name": "Minimalist Stockholm Loft",
+              "solar_points": 15,
+              "peak_power_kw": 117.93,
+              "recommended_generator_kva": 169.52
+            }
+          },
+          {
+            "severity": "info",
+            "category": "usd_stage_schema",
+            "message": "MasterUsdStageManifest verified (up_axis=Y, prims=45, min_clearance=1.79m, spatial_gate_passed=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "total_prims_count": 45,
+              "spatial_gate_passed": true,
+              "collision_violations_count": 0
             }
           }
         ],
-        "summary": "FDE review completed with score 25.0/25.0. 49 findings."
+        "summary": "FDE review completed with score 25.0/25.0. 53 findings."
       },
       {
         "persona": "council-agent-engineer",
@@ -23187,7 +24910,23 @@
           {
             "severity": "info",
             "category": "archive_vault_schema_compliance",
-            "message": "RFC 8493 Archive Vault contract verified (bag=bag-b7ee1c11, oxum=509315.147, artifacts=147).",
+            "message": "RFC 8493 Archive Vault contract verified (bag=bag-ea0a9acf, oxum=534127.154, artifacts=154).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "location_scout_schema_compliance",
+            "message": "Location Scout contract verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=30.6<=36.0).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "usd_stage_schema_compliance",
+            "message": "ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -23252,6 +24991,14 @@
             "severity": "info",
             "category": "audit_report_scopes_and_vault_compliance",
             "message": "Bundle audit_reports verified color_scopes_compliant=True and archive_vault_compliant=True across 4 scene(s).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "audit_report_location_and_usd_compliance",
+            "message": "Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across 4 scene(s).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -23719,6 +25466,31 @@
           },
           {
             "severity": "info",
+            "category": "domain_location_scout_calibration",
+            "message": "Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "architectural_sanctuary",
+              "environment_class": "interior_practical",
+              "permit_tier": "standard_municipal_5day",
+              "acoustic_ceiling_dba": 36.0
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_usd_stage_calibration",
+            "message": "OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=1.79m >= 1.00m).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "architectural_sanctuary",
+              "up_axis": "Y",
+              "min_stage_clearance_m": 1.787
+            }
+          },
+          {
+            "severity": "info",
             "category": "domain_cross_alignment",
             "message": "Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.",
             "remediation": null,
@@ -24011,6 +25783,22 @@
           },
           {
             "severity": "info",
+            "category": "animatic_location_scout_hud",
+            "message": "Location Scout & Solar Ephemeris HUD verified (#btn-location-scout / #locationScoutModal / #v221-solar-svg / Command Palette 'locationscout').",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_usd_stage_hud",
+            "message": "ASWF OpenUSD 3D Stage & Collision Gate HUD verified (#btn-usd-stage / #usdStageModal / #v221-usd-stage-svg / Command Palette 'usdstage').",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_departmental_toolbar",
             "message": "Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).",
             "remediation": null,
@@ -24028,7 +25816,7 @@
           {
             "severity": "info",
             "category": "animatic_hotkey_collision",
-            "message": "Zero duplicate JS keydown hotkey bindings verified across 70 key checks.",
+            "message": "Zero duplicate JS keydown hotkey bindings verified across 72 key checks.",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -24778,6 +26566,52 @@
           "omni_director/tools/html_compiler.py",
           "omni_director/tools/html_hud_v212.py",
           "omni_director/tools/html_hud_v220.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-041",
+        "title": "Location Scouting, Hourly Solar-Window Planner, Acoustic Noise-Floor & Unit Power/Permit Engine",
+        "problem_statement": "Line producers, gaffers, and sound mixers prepping commercial shoots for 'IKEA: The Living Room Unfolds' lack an integrated physical tech-scout engine combining 15-hour solar ephemeris windows, ambient dBA acoustic floor compliance, 3-phase generator kVA sizing, and municipal permit lead times.",
+        "proposed_solution": "Implement LocationEnvironmentClassEnum, SolarWindowSuitabilityEnum, AcousticFloorStatusEnum, PermitRiskTierEnum, SolarShootWindowSpec, SceneLocationFeasibilitySpec, and MasterLocationScoutManifest schemas; omni_director.tools.location_scout (compute_hourly_solar_arc, estimate_rig_power_load_kw, evaluate_acoustic_noise_floor, format_location_scout_token, compile_location_scout_manifest, synthesize_default_location_scout_manifest, export_location_scout_json, export_solar_windows_csv, export_tech_scout_report_md, export_location_scout_bundle); 6-domain calibration via get_domain_location_scout_profile() & hydrate_location_scout_and_usd_specs(); [LOCATION-SCOUT: ...] telemetry token stripping; and the Location Scout & Solar Planner HUD [@] (#btn-location-scout, #locationScoutModal, #v221-solar-svg).",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/location_scout.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v212.py",
+          "omni_director/tools/html_hud_v216.py",
+          "omni_director/tools/html_hud_v221.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-042",
+        "title": "ASWF OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate",
+        "problem_statement": "Pre-vis supervisors, MoCo programmers, and LED volume virtual-production engineers for 'IKEA: The Living Room Unfolds' lack an ASWF OpenUSD (#usda 1.0) 3D stage export with camera optical frustums, 6-DOF MoCo keyframes, and deterministic 3D Euclidean spatial clearance collision checks.",
+        "proposed_solution": "Implement UsdUpAxisEnum, SpatialClearanceStatusEnum, UsdPrimTransformSpec, SpatialCollisionCheckSpec, SceneUsdStageSpec, and MasterUsdStageManifest schemas; omni_director.tools.usd_stage_export (compile_usd_stage_manifest, synthesize_default_usd_stage_manifest, format_usd_stage_token, export_usda_ascii, export_usd_manifest_json, export_stage_rigging_md, export_usd_stage_bundle); 6-domain calibration via get_domain_usd_stage_profile() & hydrate_location_scout_and_usd_specs(); [USD-STAGE: ...] telemetry token stripping; and the OpenUSD 3D Stage & Collision Gate HUD [~] (#btn-usd-stage, #usdStageModal, #v221-usd-stage-svg).",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/usd_stage_export.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v212.py",
+          "omni_director/tools/html_hud_v216.py",
+          "omni_director/tools/html_hud_v221.py",
           "omni_director/agents/agent.py",
           "omni_director/agents/council.py",
           "omni_director/tools/nle_export.py",

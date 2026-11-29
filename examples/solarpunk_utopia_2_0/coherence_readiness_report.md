@@ -6,7 +6,7 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `f2a389727a688adc9d5a92713e06418c7bd3fea68e9acc04495861425590be27`
+- **OTIO SHA-256**: `a74652d5ab613111ca0215be85c212440e0fa86dadee5428605b28017529a495`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |

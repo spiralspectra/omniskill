@@ -42,18 +42,24 @@ from omni_director.presets import (
     get_domain_voice_ducking_profile,
     get_domain_color_scopes_profile,
     get_domain_archive_vault_profile,
+    get_domain_location_scout_profile,
+    get_domain_usd_stage_profile,
 )
 from omni_director.schemas import (
     StorytellingMode,
     CouncilFinding,
     CouncilFindingSeverity,
     CouncilPersona,
+    MasterLocationScoutManifest,
     MasterProductionBible,
+    MasterUsdStageManifest,
     PersonaReviewResult,
     ProductCouncilReport,
     ProductFeatureProposal,
     ProductionBundle,
     SENIOR_PM_PERSONA_PROMPT,
+    SolarWindowSuitabilityEnum,
+    SpatialClearanceStatusEnum,
     load_bible_from_json,
     __version__,
 )
@@ -1127,6 +1133,80 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v212.py",
                     "omni_director/tools/html_hud_v220.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-041",
+                title="Location Scouting, Hourly Solar-Window Planner, Acoustic Noise-Floor & Unit Power/Permit Engine",
+                problem_statement=(
+                    f"Line producers, gaffers, and sound mixers prepping commercial shoots{project_ctx} "
+                    "lack an integrated physical tech-scout engine combining 15-hour solar ephemeris windows, "
+                    "ambient dBA acoustic floor compliance, 3-phase generator kVA sizing, and municipal permit lead times."
+                ),
+                proposed_solution=(
+                    "Implement LocationEnvironmentClassEnum, SolarWindowSuitabilityEnum, AcousticFloorStatusEnum, "
+                    "PermitRiskTierEnum, SolarShootWindowSpec, SceneLocationFeasibilitySpec, and "
+                    "MasterLocationScoutManifest schemas; omni_director.tools.location_scout "
+                    "(compute_hourly_solar_arc, estimate_rig_power_load_kw, evaluate_acoustic_noise_floor, "
+                    "format_location_scout_token, compile_location_scout_manifest, "
+                    "synthesize_default_location_scout_manifest, export_location_scout_json, "
+                    "export_solar_windows_csv, export_tech_scout_report_md, export_location_scout_bundle); "
+                    "6-domain calibration via get_domain_location_scout_profile() & hydrate_location_scout_and_usd_specs(); "
+                    "[LOCATION-SCOUT: ...] telemetry token stripping; and the Location Scout & Solar Planner HUD [@] "
+                    "(#btn-location-scout, #locationScoutModal, #v221-solar-svg)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/location_scout.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v212.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v221.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-042",
+                title="ASWF OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate",
+                problem_statement=(
+                    f"Pre-vis supervisors, MoCo programmers, and LED volume virtual-production engineers{project_ctx} "
+                    "lack an ASWF OpenUSD (#usda 1.0) 3D stage export with camera optical frustums, 6-DOF MoCo "
+                    "keyframes, and deterministic 3D Euclidean spatial clearance collision checks."
+                ),
+                proposed_solution=(
+                    "Implement UsdUpAxisEnum, SpatialClearanceStatusEnum, UsdPrimTransformSpec, "
+                    "SpatialCollisionCheckSpec, SceneUsdStageSpec, and MasterUsdStageManifest schemas; "
+                    "omni_director.tools.usd_stage_export (compile_usd_stage_manifest, "
+                    "synthesize_default_usd_stage_manifest, format_usd_stage_token, export_usda_ascii, "
+                    "export_usd_manifest_json, export_stage_rigging_md, export_usd_stage_bundle); "
+                    "6-domain calibration via get_domain_usd_stage_profile() & hydrate_location_scout_and_usd_specs(); "
+                    "[USD-STAGE: ...] telemetry token stripping; and the OpenUSD 3D Stage & Collision Gate HUD [~] "
+                    "(#btn-usd-stage, #usdStageModal, #v221-usd-stage-svg)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/usd_stage_export.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v212.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v221.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -2417,6 +2497,7 @@ class ProductCouncilOrchestrator(BaseAgent):
             # Verify RFC 8493 BagIt Production Archive Vault deliverables (PM-FEAT-040)
             av_candidates = [
                 "archive_vault_manifest.json",
+                "bagit.txt",
                 "bag-info.txt",
                 "manifest-sha256.txt",
                 "agency_delivery_readme.md",
@@ -2439,6 +2520,15 @@ class ProductCouncilOrchestrator(BaseAgent):
                             av_invalid_reasons.append("archive_vault_manifest.json missing 'bag_id', valid 'payload_oxum', or non-empty 'entries'.")
                     except Exception as exc:
                         av_invalid_reasons.append(f"Invalid JSON in archive_vault_manifest.json: {exc}")
+                if (eval_dir / "bagit.txt").is_file():
+                    try:
+                        bagit_txt = (eval_dir / "bagit.txt").read_text(encoding="utf-8")
+                        for req_hdr in ("BagIt-Version:", "Tag-File-Character-Encoding:"):
+                            if req_hdr not in bagit_txt:
+                                av_invalid_reasons.append(f"bagit.txt missing '{req_hdr}' RFC 8493 declaration.")
+                                break
+                    except Exception as exc:
+                        av_invalid_reasons.append(f"Failed reading bagit.txt: {exc}")
                 if (eval_dir / "bag-info.txt").is_file():
                     try:
                         bag_txt = (eval_dir / "bag-info.txt").read_text(encoding="utf-8")
@@ -2485,16 +2575,175 @@ class ProductCouncilOrchestrator(BaseAgent):
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.INFO,
                         category="archive_vault_delivery",
-                        message=f"RFC 8493 BagIt Archive Vault deliverables (bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: {', '.join(av_items)}.",
+                        message=f"RFC 8493 BagIt Archive Vault deliverables (bagit.txt, bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: {', '.join(av_items)}.",
                         details={"archive_vault_artifacts": av_items},
                     ))
             elif has_full_nle_exports:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.MEDIUM,
                     category="archive_vault_delivery",
-                    message="NLE exports present on disk without PM-FEAT-040 Archive Vault deliverables (archive_vault_manifest.json, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md).",
+                    message="NLE exports present on disk without PM-FEAT-040 Archive Vault deliverables (archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md).",
                     suggested_fix="Run export_archive_vault_bundle() or export_all_nle_artifacts().",
                     details={"missing_artifacts": av_candidates},
+                ))
+                score -= 1.0
+
+            # Verify Location Scouting, Solar Ephemeris, Acoustic Floor & Power/Permit deliverables (PM-FEAT-041)
+            ls_candidates = [
+                "location_scout_manifest.json",
+                "solar_shoot_windows.csv",
+                "tech_scout_report.md",
+            ]
+            ls_items = [name for name in ls_candidates if (eval_dir / name).is_file()]
+            if ls_items:
+                missing_ls = [name for name in ls_candidates if name not in ls_items]
+                ls_invalid_reasons: List[str] = []
+                if (eval_dir / "location_scout_manifest.json").is_file():
+                    try:
+                        ls_doc = json.loads((eval_dir / "location_scout_manifest.json").read_text(encoding="utf-8"))
+                        arc = ls_doc.get("hourly_solar_arc") if isinstance(ls_doc, dict) else None
+                        peak_kw_doc = float((ls_doc or {}).get("peak_power_kw", 0.0) or 0.0) if isinstance(ls_doc, dict) else 0.0
+                        gen_kva_doc = float((ls_doc or {}).get("recommended_generator_kva", 0.0) or 0.0) if isinstance(ls_doc, dict) else 0.0
+                        if (
+                            not isinstance(ls_doc, dict)
+                            or not ls_doc.get("location_name")
+                            or not isinstance(arc, list)
+                            or len(arc) != 15
+                            or peak_kw_doc <= 0.0
+                            or gen_kva_doc < peak_kw_doc * 1.25 - 0.05
+                        ):
+                            ls_invalid_reasons.append(
+                                "location_scout_manifest.json missing 'location_name', 15-hour 'hourly_solar_arc', or valid 1.25x generator kVA sizing."
+                            )
+                    except Exception as exc:
+                        ls_invalid_reasons.append(f"Invalid JSON in location_scout_manifest.json: {exc}")
+                if (eval_dir / "solar_shoot_windows.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "solar_shoot_windows.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 16 or "solar_elevation_deg" not in csv_lines[0]:
+                            ls_invalid_reasons.append("solar_shoot_windows.csv missing header or 15 hourly solar rows.")
+                    except Exception as exc:
+                        ls_invalid_reasons.append(f"Failed reading solar_shoot_windows.csv: {exc}")
+                if (eval_dir / "tech_scout_report.md").is_file():
+                    try:
+                        md_txt = (eval_dir / "tech_scout_report.md").read_text(encoding="utf-8").strip()
+                        if not md_txt or len(md_txt) < 32:
+                            ls_invalid_reasons.append("tech_scout_report.md is empty or truncated.")
+                    except Exception as exc:
+                        ls_invalid_reasons.append(f"Failed reading tech_scout_report.md: {exc}")
+                if ls_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="location_scout_delivery",
+                        message=" ".join(ls_invalid_reasons),
+                        suggested_fix="Regenerate Location Scout deliverables via export_location_scout_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_ls and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="location_scout_delivery",
+                        message=(
+                            f"Partial Location Scout deliverables on disk ({', '.join(ls_items)}); "
+                            f"missing: {', '.join(missing_ls)}."
+                        ),
+                        suggested_fix="Run export_location_scout_bundle() or export_all_nle_artifacts() to export all PM-FEAT-041 artifacts.",
+                        details={"location_scout_artifacts": ls_items, "missing_artifacts": missing_ls},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="location_scout_delivery",
+                        message=f"Location Scout deliverables (manifest JSON, 15-hr solar CSV, tech scout MD) verified on disk: {', '.join(ls_items)}.",
+                        details={"location_scout_artifacts": ls_items},
+                    ))
+            elif has_full_nle_exports:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="location_scout_delivery",
+                    message="NLE exports present on disk without PM-FEAT-041 Location Scout deliverables (location_scout_manifest.json, solar_shoot_windows.csv, tech_scout_report.md).",
+                    suggested_fix="Run export_location_scout_bundle() or export_all_nle_artifacts().",
+                    details={"missing_artifacts": ls_candidates},
+                ))
+                score -= 1.0
+
+            # Verify ASWF OpenUSD (.usda) 3D Pre-Vis Stage & Spatial Collision Gate deliverables (PM-FEAT-042)
+            usd_candidates = [
+                "production_stage.usda",
+                "usd_stage_manifest.json",
+                "stage_rigging_report.md",
+            ]
+            usd_items = [name for name in usd_candidates if (eval_dir / name).is_file()]
+            if usd_items:
+                missing_usd = [name for name in usd_candidates if name not in usd_items]
+                usd_invalid_reasons: List[str] = []
+                if (eval_dir / "production_stage.usda").is_file():
+                    try:
+                        usda_txt = (eval_dir / "production_stage.usda").read_text(encoding="utf-8")
+                        if "#usda 1.0" not in usda_txt or ("def Xform" not in usda_txt and "def Camera" not in usda_txt):
+                            usd_invalid_reasons.append("production_stage.usda missing '#usda 1.0' header or valid OpenUSD prim definitions.")
+                    except Exception as exc:
+                        usd_invalid_reasons.append(f"Failed reading production_stage.usda: {exc}")
+                if (eval_dir / "usd_stage_manifest.json").is_file():
+                    try:
+                        usd_doc = json.loads((eval_dir / "usd_stage_manifest.json").read_text(encoding="utf-8"))
+                        sha_doc = str((usd_doc or {}).get("stage_sha256", "") or "") if isinstance(usd_doc, dict) else ""
+                        if (
+                            not isinstance(usd_doc, dict)
+                            or int(usd_doc.get("total_prims_count", 0) or 0) <= 0
+                            or not isinstance(usd_doc.get("scene_stages"), list)
+                            or not usd_doc.get("scene_stages")
+                            or (sha_doc and not re.fullmatch(r"[0-9a-fA-F]{64}", sha_doc))
+                        ):
+                            usd_invalid_reasons.append("usd_stage_manifest.json missing positive 'total_prims_count', 'scene_stages', or valid 'stage_sha256'.")
+                    except Exception as exc:
+                        usd_invalid_reasons.append(f"Invalid JSON in usd_stage_manifest.json: {exc}")
+                if (eval_dir / "stage_rigging_report.md").is_file():
+                    try:
+                        rig_txt = (eval_dir / "stage_rigging_report.md").read_text(encoding="utf-8").strip()
+                        if not rig_txt or len(rig_txt) < 32:
+                            usd_invalid_reasons.append("stage_rigging_report.md is empty or truncated.")
+                    except Exception as exc:
+                        usd_invalid_reasons.append(f"Failed reading stage_rigging_report.md: {exc}")
+                if usd_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="usd_stage_delivery",
+                        message=" ".join(usd_invalid_reasons),
+                        suggested_fix="Regenerate OpenUSD stage deliverables via export_usd_stage_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_usd and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="usd_stage_delivery",
+                        message=(
+                            f"Partial OpenUSD stage deliverables on disk ({', '.join(usd_items)}); "
+                            f"missing: {', '.join(missing_usd)}."
+                        ),
+                        suggested_fix="Run export_usd_stage_bundle() or export_all_nle_artifacts() to export all PM-FEAT-042 artifacts.",
+                        details={"usd_stage_artifacts": usd_items, "missing_artifacts": missing_usd},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="usd_stage_delivery",
+                        message=f"ASWF OpenUSD deliverables (#usda 1.0, stage manifest JSON, rigging report MD) verified on disk: {', '.join(usd_items)}.",
+                        details={"usd_stage_artifacts": usd_items},
+                    ))
+            elif has_full_nle_exports:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="usd_stage_delivery",
+                    message="NLE exports present on disk without PM-FEAT-042 OpenUSD stage deliverables (production_stage.usda, usd_stage_manifest.json, stage_rigging_report.md).",
+                    suggested_fix="Run export_usd_stage_bundle() or export_all_nle_artifacts().",
+                    details={"missing_artifacts": usd_candidates},
                 ))
                 score -= 1.0
 
@@ -3024,6 +3273,73 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify PM-FEAT-041 (Location Scout) & PM-FEAT-042 (OpenUSD Stage) schemas
+        ls_spec = getattr(bible, "master_location_scout", None)
+        if ls_spec is not None:
+            ls_solar = list(getattr(ls_spec, "hourly_solar_arc", None) or [])
+            ls_peak_kw = float(getattr(ls_spec, "peak_power_kw", 0.0) or 0.0)
+            ls_gen_kva = float(getattr(ls_spec, "recommended_generator_kva", 0.0) or 0.0)
+            ls_feasible = bool(getattr(ls_spec, "all_locations_feasible", False))
+            if len(ls_solar) != 15 or ls_peak_kw <= 0.0 or ls_gen_kva < ls_peak_kw * 1.25 - 0.01 or not ls_feasible:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="location_scout_schema",
+                    message=(
+                        f"MasterLocationScoutManifest invalid (solar_points={len(ls_solar)}, "
+                        f"peak_power_kw={ls_peak_kw:.2f}, recommended_generator_kva={ls_gen_kva:.2f}, "
+                        f"all_locations_feasible={ls_feasible})."
+                    ),
+                    suggested_fix="Hydrate master_location_scout via compile_location_scout_manifest() with 15 hourly solar points and >= 1.25x kVA sizing.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="location_scout_schema",
+                    message=(
+                        f"MasterLocationScoutManifest verified (location={getattr(ls_spec, 'location_name', '')}, "
+                        f"solar_points={len(ls_solar)}, peak={ls_peak_kw:.1f}kW, gen={ls_gen_kva:.1f}kVA, feasible={ls_feasible})."
+                    ),
+                    details={
+                        "location_name": str(getattr(ls_spec, "location_name", "")),
+                        "solar_points": len(ls_solar),
+                        "peak_power_kw": ls_peak_kw,
+                        "recommended_generator_kva": ls_gen_kva,
+                    },
+                ))
+
+        usd_spec = getattr(bible, "master_usd_stage", None)
+        if usd_spec is not None:
+            usd_prims = int(getattr(usd_spec, "total_prims_count", 0) or 0)
+            usd_gate = bool(getattr(usd_spec, "spatial_gate_passed", False))
+            usd_violations = int(getattr(usd_spec, "collision_violations_count", 0) or 0)
+            if usd_prims <= 0 or not usd_gate or usd_violations != 0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="usd_stage_schema",
+                    message=(
+                        f"MasterUsdStageManifest invalid (total_prims_count={usd_prims}, "
+                        f"spatial_gate_passed={usd_gate}, collision_violations_count={usd_violations})."
+                    ),
+                    suggested_fix="Hydrate master_usd_stage via compile_usd_stage_manifest() with >0 prims and 0 spatial collision violations.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="usd_stage_schema",
+                    message=(
+                        f"MasterUsdStageManifest verified (up_axis={getattr(getattr(usd_spec, 'up_axis', None), 'value', getattr(usd_spec, 'up_axis', 'Y'))}, "
+                        f"prims={usd_prims}, min_clearance={float(getattr(usd_spec, 'min_stage_clearance_m', 0.0) or 0.0):.2f}m, "
+                        f"spatial_gate_passed={usd_gate})."
+                    ),
+                    details={
+                        "total_prims_count": usd_prims,
+                        "spatial_gate_passed": usd_gate,
+                        "collision_violations_count": usd_violations,
+                    },
+                ))
+
         score = max(0.0, min(25.0, round(score, 2)))
         summary = f"FDE review completed with score {score}/25.0. {len(findings)} findings."
         return PersonaReviewResult(
@@ -3057,8 +3373,12 @@ class ProductCouncilOrchestrator(BaseAgent):
                 summary="Agent Engineer review failed: no scenes."
             )
 
-        # Check for forbidden 3.1 models in bible metadata
-        bible_str = bible.model_dump_json()
+        # Check for forbidden 3.1 models in bible metadata (ignore unquoted JSON numeric literals like :-3.11)
+        bible_str = re.sub(
+            r"(?<=[:\[,])\s*-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?=\s*[,\]\}])",
+            " 0",
+            bible.model_dump_json(),
+        )
         for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS:
             match = pat.search(bible_str)
             if match:
@@ -4218,6 +4538,127 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify PM-FEAT-041 (Location Scout) & PM-FEAT-042 (OpenUSD Stage) token stripping & contracts
+        v221_strip_failed: List[int] = []
+        v221_tokens = ("[LOCATION-SCOUT:", "[USD-STAGE:")
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v221_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v221_tokens):
+                    v221_strip_failed.append(sc.scene_index)
+        if v221_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="location_scout_usd_prompt_strip_failed",
+                message=(
+                    f"Scene(s) {v221_strip_failed} failed to cleanly strip "
+                    "[LOCATION-SCOUT:]/[USD-STAGE:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.21 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE.",
+            ))
+            penalty_points += 2.0
+
+        ls_spec = getattr(bible, "master_location_scout", None)
+        if ls_spec is not None:
+            ls_solar = list(getattr(ls_spec, "hourly_solar_arc", None) or [])
+            ls_peak = float(getattr(ls_spec, "peak_power_kw", 0.0) or 0.0)
+            ls_kva = float(getattr(ls_spec, "recommended_generator_kva", 0.0) or 0.0)
+            ls_feasible = bool(getattr(ls_spec, "all_locations_feasible", False))
+            ls_max_dba = float(getattr(ls_spec, "max_ambient_noise_dba", 0.0) or 0.0)
+            ls_ceil_dba = float(getattr(ls_spec, "acoustic_ceiling_dba", 0.0) or 0.0)
+            bad_solar_suits = [
+                getattr(w, "hour_local", -1)
+                for w in ls_solar
+                if str(getattr(getattr(w, "suitability", None), "value", getattr(w, "suitability", "")))
+                not in {e.value for e in SolarWindowSuitabilityEnum}
+            ]
+            bad_power_scenes = [
+                int(getattr(sf, "scene_index", 0) or 0)
+                for sf in (getattr(ls_spec, "scene_feasibilities", None) or [])
+                if float(getattr(sf, "estimated_power_kw", 0.0) or 0.0) <= 0.0
+            ]
+            if (
+                not isinstance(ls_spec, MasterLocationScoutManifest)
+                or len(ls_solar) != 15
+                or bad_solar_suits
+                or ls_peak <= 0.0
+                or ls_kva < ls_peak * 1.25 - 0.01
+                or not ls_feasible
+                or ls_max_dba > ls_ceil_dba + 0.05
+                or bad_power_scenes
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="location_scout_compliance_failed",
+                    message=(
+                        f"MasterLocationScoutManifest failed contract invariants "
+                        f"(solar_points={len(ls_solar)}, peak={ls_peak:.2f}kW, gen={ls_kva:.2f}kVA, "
+                        f"max_dBA={ls_max_dba:.1f}/{ls_ceil_dba:.1f}, feasible={ls_feasible}, "
+                        f"bad_power_scenes={bad_power_scenes})."
+                    ),
+                    suggested_fix="Compile MasterLocationScoutManifest with 15 valid solar points, >=1.25x generator kVA, acoustic ceiling compliance, and >0 kW per scene.",
+                ))
+                penalty_points += 2.0
+            elif not v221_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="location_scout_schema_compliance",
+                    message=(
+                        f"Location Scout contract verified (location={getattr(ls_spec, 'location_name', '')}, "
+                        f"solar_points={len(ls_solar)}, peak={ls_peak:.1f}kW, gen={ls_kva:.1f}kVA, "
+                        f"max_dBA={ls_max_dba:.1f}<={ls_ceil_dba:.1f})."
+                    ),
+                ))
+
+        usd_spec = getattr(bible, "master_usd_stage", None)
+        if usd_spec is not None:
+            usd_prims = int(getattr(usd_spec, "total_prims_count", 0) or 0)
+            usd_gate = bool(getattr(usd_spec, "spatial_gate_passed", False))
+            usd_violations = int(getattr(usd_spec, "collision_violations_count", 0) or 0)
+            bad_usd_checks = [
+                str(getattr(chk, "check_id", "") or "")
+                for chk in (getattr(usd_spec, "collision_checks", None) or [])
+                if str(getattr(getattr(chk, "status", None), "value", getattr(chk, "status", "")))
+                == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value
+            ]
+            bad_usd_scenes = [
+                int(getattr(sc_u, "scene_index", 0) or 0)
+                for sc_u in (getattr(usd_spec, "scene_stages", None) or [])
+                if float(getattr(sc_u, "focal_length_mm", 0.0) or 0.0) <= 0.0
+                or str(getattr(getattr(sc_u, "clearance_status", None), "value", getattr(sc_u, "clearance_status", "")))
+                == SpatialClearanceStatusEnum.COLLISION_VIOLATION.value
+            ]
+            if (
+                not isinstance(usd_spec, MasterUsdStageManifest)
+                or usd_prims <= 0
+                or not usd_gate
+                or usd_violations != 0
+                or bad_usd_checks
+                or bad_usd_scenes
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="usd_stage_compliance_failed",
+                    message=(
+                        f"MasterUsdStageManifest failed spatial collision gate invariants "
+                        f"(prims={usd_prims}, gate_passed={usd_gate}, violations={usd_violations}, "
+                        f"bad_checks={bad_usd_checks[:3]}, bad_scenes={bad_usd_scenes})."
+                    ),
+                    suggested_fix="Resolve OpenUSD 3D stage spatial collision violations and ensure >0 prims and positive focal lengths.",
+                ))
+                penalty_points += 2.0
+            elif not v221_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="usd_stage_schema_compliance",
+                    message=(
+                        f"ASWF OpenUSD Stage contract verified (prims={usd_prims}, "
+                        f"min_clearance={float(getattr(usd_spec, 'min_stage_clearance_m', 0.0) or 0.0):.2f}m, "
+                        f"spatial_gate_passed={usd_gate}, violations={usd_violations})."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -4299,6 +4740,16 @@ class ProductCouncilOrchestrator(BaseAgent):
                 getattr(rep, "scene_index", idx)
                 for idx, rep in enumerate(bundle.audit_reports, 1)
                 if not getattr(rep, "archive_vault_compliant", True)
+            ]
+            non_ls_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "location_scout_compliant", True)
+            ]
+            non_usd_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "usd_stage_compliant", True)
             ]
             if non_cont_scenes:
                 findings.append(CouncilFinding(
@@ -4502,6 +4953,28 @@ class ProductCouncilOrchestrator(BaseAgent):
                     category="audit_report_scopes_and_vault_compliance",
                     message=f"Bundle audit_reports verified color_scopes_compliant=True and archive_vault_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
+            if non_ls_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_location_scout_non_compliant",
+                    message=f"Bundle audit_reports flagged location_scout_compliant=False on scene(s): {non_ls_scenes}.",
+                    suggested_fix="Ensure >0 kW power draw, ADR mitigation for noisy scenes, and [LOCATION-SCOUT:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_usd_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_usd_stage_non_compliant",
+                    message=f"Bundle audit_reports flagged usd_stage_compliant=False on scene(s): {non_usd_scenes}.",
+                    suggested_fix="Resolve OpenUSD spatial collision violations and ensure positive focal_length_mm on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_ls_scenes and not non_usd_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_location_and_usd_compliance",
+                    message=f"Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
         score = 25.0 * (avg_audit_score / 100.0)
@@ -4555,21 +5028,34 @@ class ProductCouncilOrchestrator(BaseAgent):
                     score -= 1.0
 
         # Mode B Continuous Narrative Verification
-        if getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN and len(bible.scenes) > 1:
-            for scene in bible.scenes[1:]:
-                prompt_str = getattr(scene, "scene_prompt", getattr(scene, "omni_prose_prompt", "")).lower()
-                has_continuity_anchor = any(
-                    kw in prompt_str
-                    for kw in ("continue", "continuous", "unbroken", "maintains", "extending", "momentum", "anchor")
-                )
-                if not has_continuity_anchor:
-                    findings.append(CouncilFinding(
-                        severity=CouncilFindingSeverity.MEDIUM,
-                        category="narrative_continuity",
-                        message=f"Mode B scene {scene.scene_index} lacks clear temporal/camera continuity anchor.",
-                        suggested_fix=f"Add continuous camera momentum or anchor marker to scene {scene.scene_index}."
-                    ))
-                    score -= 1.0
+        if getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+            runtime_sec = int(getattr(bible, "total_runtime_seconds", 0) or 0)
+            if runtime_sec > 40:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="mode_b_runtime_ceiling",
+                    message=(
+                        f"Mode B continuous chain total_runtime_seconds={runtime_sec}s exceeds the 40s ceiling "
+                        "(8s base + max 4x8s extensions)."
+                    ),
+                    suggested_fix="Reduce Mode B total_runtime_seconds to <= 40s or switch to Mode A Parallel Cut.",
+                ))
+                score -= 2.0
+            if len(bible.scenes) > 1:
+                for scene in bible.scenes[1:]:
+                    prompt_str = getattr(scene, "scene_prompt", getattr(scene, "omni_prose_prompt", "")).lower()
+                    has_continuity_anchor = any(
+                        kw in prompt_str
+                        for kw in ("continue", "continuous", "unbroken", "maintains", "extending", "momentum", "anchor")
+                    )
+                    if not has_continuity_anchor:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.MEDIUM,
+                            category="narrative_continuity",
+                            message=f"Mode B scene {scene.scene_index} lacks clear temporal/camera continuity anchor.",
+                            suggested_fix=f"Add continuous camera momentum or anchor marker to scene {scene.scene_index}.",
+                        ))
+                        score -= 1.0
 
         # Check sonic identity presence
         bgm_desc = ""
@@ -5850,6 +6336,93 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Location Scout, Acoustic Ceiling & Permit Domain Calibration (PM-FEAT-041)
+        ls_spec = getattr(bible, "master_location_scout", None)
+        if ls_spec is not None:
+            expected_ls = get_domain_location_scout_profile(bible)
+            expected_env = str(expected_ls.get("environment_class", "") or "").lower()
+            expected_permit = str(expected_ls.get("permit_tier", "") or "").lower()
+            expected_dba = float(expected_ls.get("acoustic_ceiling_dba", 40.0) or 40.0)
+            actual_env = str(
+                getattr(getattr(ls_spec, "environment_class", None), "value", getattr(ls_spec, "environment_class", ""))
+            ).lower()
+            actual_permit = str(
+                getattr(getattr(ls_spec, "permit_tier", None), "value", getattr(ls_spec, "permit_tier", ""))
+            ).lower()
+            actual_dba = float(getattr(ls_spec, "acoustic_ceiling_dba", 40.0) or 40.0)
+            if (
+                (expected_env and actual_env != expected_env)
+                or (expected_permit and actual_permit != expected_permit)
+                or abs(actual_dba - expected_dba) > 0.5
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_location_scout_calibration",
+                    message=(
+                        f"MasterLocationScoutManifest misaligned for domain '{detected_domain}' "
+                        f"(env={actual_env} vs {expected_env}, permit={actual_permit} vs {expected_permit}, "
+                        f"acoustic_ceiling={actual_dba:.1f} vs {expected_dba:.1f} dBA)."
+                    ),
+                    suggested_fix="Calibrate master_location_scout via get_domain_location_scout_profile().",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_location_scout_calibration",
+                    message=(
+                        f"Location Scout calibrated for '{detected_domain}' "
+                        f"(env={actual_env}, permit={actual_permit}, ceiling={actual_dba:.1f}dBA)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "environment_class": actual_env,
+                        "permit_tier": actual_permit,
+                        "acoustic_ceiling_dba": actual_dba,
+                    },
+                ))
+
+        # Verify OpenUSD 3D Pre-Vis Stage & Spatial Clearance Domain Calibration (PM-FEAT-042)
+        usd_spec = getattr(bible, "master_usd_stage", None)
+        if usd_spec is not None:
+            expected_usd = get_domain_usd_stage_profile(bible)
+            expected_axis = str(expected_usd.get("up_axis", "Y") or "Y").upper()
+            expected_min_clear = min(
+                float(expected_usd.get("min_camera_subject_m", 0.35) or 0.35),
+                float(expected_usd.get("min_camera_led_m", 2.0) or 2.0),
+                float(expected_usd.get("min_moco_light_m", 0.75) or 0.75),
+            )
+            actual_axis = str(
+                getattr(getattr(usd_spec, "up_axis", None), "value", getattr(usd_spec, "up_axis", "Y"))
+            ).upper()
+            actual_min_clear = float(getattr(usd_spec, "min_stage_clearance_m", 0.0) or 0.0)
+            if (expected_axis and actual_axis != expected_axis) or actual_min_clear < expected_min_clear - 0.01:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_usd_stage_calibration",
+                    message=(
+                        f"MasterUsdStageManifest misaligned for domain '{detected_domain}' "
+                        f"(up_axis={actual_axis} vs {expected_axis}, "
+                        f"min_stage_clearance_m={actual_min_clear:.2f}m < {expected_min_clear:.2f}m)."
+                    ),
+                    suggested_fix="Calibrate master_usd_stage via get_domain_usd_stage_profile().",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_usd_stage_calibration",
+                    message=(
+                        f"OpenUSD 3D Stage calibrated for '{detected_domain}' "
+                        f"(up_axis={actual_axis}, min_stage_clearance_m={actual_min_clear:.2f}m >= {expected_min_clear:.2f}m)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "up_axis": actual_axis,
+                        "min_stage_clearance_m": actual_min_clear,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -6688,6 +7261,56 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="RFC 8493 Archive Vault HUD verified (#btn-archive-vault / #archiveVaultModal / #v220-vault-svg / Command Palette 'archivevault').",
                         ))
 
+                    # PM-FEAT-041 Location Scout, Solar Ephemeris & Power/Permit HUD [@] & Command Palette [/] check
+                    missing_ls_ids = [
+                        el_id
+                        for el_id in ("locationScoutModal", "btn-location-scout", "v221-solar-svg")
+                        if f'id="{el_id}"' not in html_content
+                    ]
+                    has_ls_palette = ("'locationscout'" in html_content or '"locationscout"' in html_content) and "toggleLocationScoutHUD" in html_content
+                    if missing_ls_ids or not has_ls_palette:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.LOW,
+                            category="animatic_location_scout_hud",
+                            message=(
+                                f"Compiled storyboard HTML lacks Location Scout HUD element(s): "
+                                f"{', '.join('#' + i for i in missing_ls_ids) or 'Command Palette locationscout entry'}."
+                            ),
+                            suggested_fix="Ensure compile_storyboard_html renders #locationScoutModal, #btn-location-scout [@], #v221-solar-svg, and Command Palette 'locationscout' entry.",
+                        ))
+                        score -= 1.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_location_scout_hud",
+                            message="Location Scout & Solar Ephemeris HUD verified (#btn-location-scout / #locationScoutModal / #v221-solar-svg / Command Palette 'locationscout').",
+                        ))
+
+                    # PM-FEAT-042 ASWF OpenUSD (.usda) 3D Stage & Collision Gate HUD [~] & Command Palette [/] check
+                    missing_usd_ids = [
+                        el_id
+                        for el_id in ("usdStageModal", "btn-usd-stage", "v221-usd-stage-svg")
+                        if f'id="{el_id}"' not in html_content
+                    ]
+                    has_usd_palette = ("'usdstage'" in html_content or '"usdstage"' in html_content) and "toggleUsdStageHUD" in html_content
+                    if missing_usd_ids or not has_usd_palette:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.LOW,
+                            category="animatic_usd_stage_hud",
+                            message=(
+                                f"Compiled storyboard HTML lacks OpenUSD Stage HUD element(s): "
+                                f"{', '.join('#' + i for i in missing_usd_ids) or 'Command Palette usdstage entry'}."
+                            ),
+                            suggested_fix="Ensure compile_storyboard_html renders #usdStageModal, #btn-usd-stage [~], #v221-usd-stage-svg, and Command Palette 'usdstage' entry.",
+                        ))
+                        score -= 1.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_usd_stage_hud",
+                            message="ASWF OpenUSD 3D Stage & Collision Gate HUD verified (#btn-usd-stage / #usdStageModal / #v221-usd-stage-svg / Command Palette 'usdstage').",
+                        ))
+
                     # Departmental toolbar grouping check (#dept-group-camera, #dept-group-delivery)
                     missing_dept_groups = [
                         grp_id
@@ -6945,6 +7568,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("voiceDuckingModal", ("VoiceDuckingHUD", "isVoiceDuckingHUDOpen", "voiceDuckingModal")),
                             ("colorScopesModal", ("ColorScopesHUD", "isColorScopesHUDOpen", "colorScopesModal")),
                             ("archiveVaultModal", ("ArchiveVaultHUD", "isArchiveVaultHUDOpen", "archiveVaultModal")),
+                            ("locationScoutModal", ("LocationScoutHUD", "isLocationScoutHUDOpen", "locationScoutModal")),
+                            ("usdStageModal", ("UsdStageHUD", "isUsdStageHUDOpen", "usdStageModal")),
                         )
                         missing_esc: list[str] = [
                             panel_id

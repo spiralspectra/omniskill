@@ -1,4 +1,4 @@
-# Omni Movie Director v2.17.0 (`omni-movie-director`)
+# Omni Movie Director v2.21.0 (`omni-movie-director`)
 
 > **Autonomous ADK 2.0 Multi-Agent Cinematic Production Suite for Gemini Omni 1.1**  
 > *Target Repository*: [https://github.com/spiralspectra/omniskill](https://github.com/spiralspectra/omniskill)  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Executive Overview & v2.17.0 Evolution
+## 1. Executive Overview & v2.21.0 Evolution
 
-**Omni Movie Director v2.17.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 34 specialized post-production & compliance engineering deliverables (`PM-FEAT-001` through `PM-FEAT-034`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
+**Omni Movie Director v2.21.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 42 specialized pre-production, spatial staging, post-production & compliance engineering deliverables (`PM-FEAT-001` through `PM-FEAT-042`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
 
-### Key Architectural Pillars in v2.17.0
+### Key Architectural Pillars in v2.21.0
 - **Single Source of Truth (`MasterProductionBible`)**: Sealed once by the Lead Creative Director (`CreativeDirectorAgent`) and enforced immutably across every downstream agent and exporter.
 - **Autonomous Product Council (`ProductCouncilOrchestrator`)**: Senior Product Manager (`ProductManagerAgent`) plus a four-persona governance board (`council-fde`, `council-agent-engineer`, `council-strategist`, `council-ux-designer`) scoring production bundles against a 100-point rubric (`>= 88.0` pass threshold, `>= 90.0` showcase standard).
 - **FDE Preflight Doctor (`run_doctor`)**: Deep diagnostic validation verifying Python `>=3.11`, package dependencies, strict 2026 Model Matrix compliance, and output directory permissions prior to pipeline execution.
@@ -111,7 +111,7 @@ Every generated scene prompt must pass the 7-Point Prompt Auditor (`omni_directo
 
 ---
 
-## 6. Production Engineering Suite (`PM-FEAT-001` through `PM-FEAT-034`)
+## 6. Production Engineering Suite (`PM-FEAT-001` through `PM-FEAT-042`)
 
 | ID | Feature Suite | Tool Module | Key Artifacts & Capabilities |
 |---|---|---|---|
@@ -149,22 +149,30 @@ Every generated scene prompt must pass the 7-Point Prompt Auditor (`omni_directo
 | `PM-FEAT-032` | **AI Render Economics & Compute Take Budget** | `tools/render_economics.py` + `html_hud_v216.py` | `render_economics_manifest.json`, `take_variant_ledger.csv`, `ai_compute_estimate.md`, `--max-render-usd` / `OMNI_MAX_RENDER_USD` ceiling, Economics HUD |
 | `PM-FEAT-033` | **Broadcast Kinetic Typography, MOGRT Supers & Brand End-Card Compositing Engine** | `tools/motion_graphics.py` + `html_hud_v217.py` | `motion_graphics_mogrt.json`, `broadcast_supers.ass`, `brand_endcard_spec.md`, `<= 180` WPM reading-speed & WCAG `>= 4.5:1` contrast audits, `9:16`/`16:9` safe-zone & `>= 25%` cleanplate checks, Motion Graphics Studio HUD `[=]` |
 | `PM-FEAT-034` | **Universal OpenTimelineIO (`.otio`) Multi-Track Interchange & Cross-Departmental Coherence Gate** | `tools/otio_coherence.py` + `html_hud_v217.py` | `production_timeline.otio` (ASWF `Timeline.1` 7-track + `Marker.2` pins), `coherence_matrix.json`, `coherence_readiness_report.md`, `CHK-01..07` cross-departmental audit & reconciliation, OTIO Coherence Matrix HUD `[']` |
+| `PM-FEAT-035` | **Live-Render Job Orchestrator, Multi-Take Visual QA & Mode B Frame-Anchor Continuity Engine** | `tools/render_orchestrator.py` + `html_hud_v218.py` | `render_job_manifest.json`, `take_qa_scorecard.csv`, `rough_cut_assembly.sh`, Take A/B/C QA scoring (`>= 90.0`), Mode B `End_Frame_0n` luminance drift & interaction chaining, `--promote-take` / `--retry-scene`, Render Jobs HUD `` [`] `` |
+| `PM-FEAT-036` | **Executive Director's Treatment, Print-Ready Pitch Lookbook & SHA-256 Bible Revision Diff Engine** | `tools/pitch_treatment.py` + `html_hud_v218.py` | `director_treatment_lookbook.html` (`@media print` + Nano Banana SVGs), `director_treatment_brief.md`, `pitch_treatment_manifest.json`, `bible_revision_diff.json`/`.md` (`omni diff`), Pitch Treatment HUD `[-]` |
+| `PM-FEAT-037` | **SMPTE ST 2067 IMF Multi-Version Mastering & DCI Theatrical DCP Packaging Engine** | `tools/imf_dcp_packager.py` + `html_hud_v219.py` | `ASSETMAP.xml`, `PKL.xml`, `CPL_master.xml`, `imf_dcp_manifest.json`, `dcp_cpl_spec.md`, OV 12-bit picture UUID deduplication across supplemental CPLs, DCI ST 429 `<= 250.0 Mbps` CIE XYZ 12-bit check, IMF/DCP HUD `[}]` |
+| `PM-FEAT-038` | **Voice Casting, Preston Blair Viseme Lip-Sync & Automated Stem Sidechain Ducking Engine** | `tools/voice_ducking.py` + `html_hud_v219.py` | `voice_casting_script.json`, `stem_ducking_automation.csv`, `adr_viseme_timing.md`, domain vocal registers, 13-class viseme sequences (`<= 2.5 WPS`), `>= 6.0 dB` dialogue/AD-to-BGM SNR ducking keyframes, Voice & Duck HUD `[{]` |
+| `PM-FEAT-039` | **Colorist Finishing Scopes, CIELAB `ΔE2000` Shot-to-Shot Continuity & A/B Wipe Monitor** | `tools/color_scopes.py` + `html_hud_v220.py` | `color_continuity_scopes.json`, `shot_match_cdl_deltas.csv`, `finishing_scopes_qc.md`, pure-Python CIEDE2000, 16-bin IRE waveform, Rec.709/P3/BT.2020 vectorscope & EV/Kelvin trim deltas, Color Scopes & A/B Wipe HUD `[+]` |
+| `PM-FEAT-040` | **RFC 8493 BagIt Production Archive Vault, Checksum Verification & Agency/DAM Handoff Engine** | `tools/archive_vault.py` + `html_hud_v220.py` | `archive_vault_manifest.json`, `bag-info.txt`, `manifest-sha256.txt`, `agency_delivery_readme.md`, 6-department BagIt payload routing, `Payload-Oxum` & LTO/cloud rights SLA governance, Archive Vault HUD `[:]` |
+| `PM-FEAT-041` | **Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk Engine** | `tools/location_scout.py` + `html_hud_v221.py` | `MasterLocationScoutManifest`, environment class, hourly solar ephemeris & golden-hour arc, acoustic noise ceiling (dBA), 3-phase kW power load, permit risk tier & lead days, basecamp truck stalls & cover-set contingencies, Location Scout HUD |
+| `PM-FEAT-042` | **OpenUSD (`.usda`) 3D Pre-Vis Stage Graph & Spatial Collision Gate Engine** | `tools/usd_stage_export.py` + `html_hud_v221.py` | `MasterUsdStageManifest`, pure-Python OpenUSD `.usda` stage graph (`upAxis`, `metersPerUnit`, stage scale), pairwise 3D Euclidean `SpatialCollisionCheckSpec` (`min_camera_subject_m`, `min_led_wall_clearance_m`), USD Stage Layout HUD |
 
 ---
 
 ## 7. 5-Department Dark-Room Cinema Animatic HUD
 
-The compiled `storyboard_preview.html` organizes `.hud-actions` into **5 WCAG 2.2 AA collapsible department toolbar groups** (`omni_director/tools/html_hud_v212.py`, `html_hud_v213.py`, `html_hud_v214.py`, `html_hud_v215.py`, `html_hud_v216.py`, `html_hud_v217.py` + `html_compiler.py`) alongside the core screening room transport:
+The compiled `storyboard_preview.html` organizes `.hud-actions` into **5 WCAG 2.2 AA collapsible department toolbar groups** (`omni_director/tools/html_hud_v212.py` through `html_hud_v221.py` + `html_compiler.py`) alongside the core screening room transport and the **Unified HUD Command Palette (`/`)**:
 
-1. **Camera & Blocking (`#dept-group-camera`)**: Optical DoF HUD (`[F]`), Drone Aerial Flight HUD (`[D]`), 180-Degree Blocking & Continuity Floorplan HUD (`[W]`), S3D Stereoscopy HUD (`]`, `html_hud_v215.py`).
-2. **Color & VFX (`#dept-group-color`)**: DIT 3D LUT Suite (`[L]`), HDR10/HLG Color Volume (`[H]`), Film Stock Emulation (`[E]`), Multi-Pass VFX Passes (`[X]`).
-3. **Audio (`#dept-group-audio`)**: Spatial Audio Console (`[S]`), Editorial J-Cut / L-Cut Spotting & Beat-Grid HUD (`[J]`), Interactive 4-Stem Audio Mixer (`[M]`).
-4. **Prep & Budget (`#dept-group-prep`)**: 1st AD Stripboard Schedule (`[B]`), SMPTE Clapper Slate & ASC-MHL (`[T]`), AICP Commercial Production Bid (`[A]`), On-Set Safety Risk & Exclusion Perimeter JSA HUD (`[Z]`), Art Dept Wardrobe & Prop Continuity and AI Render Economics HUDs (`html_hud_v216.py`), and Universal OpenTimelineIO `.otio` Cross-Departmental Coherence Matrix HUD (`[']`, `html_hud_v217.py`).
-5. **Delivery, QC & Review (`#dept-group-delivery`)**: Multi-Aspect Social Reframe (`[R]`), Broadcast QC & Clearances (`[Q]`), Client Review & Frame Pin Annotation (`[N]`), C2PA Content Credentials & Provenance HUD (`[Y]`), Multi-Territory Localization, ADR Dubbing & Safe-Supers HUD (`[I]`), Audio Description & Accessibility HUD (`[`, `html_hud_v215.py`), and Motion Graphics, Kinetic Supers & Brand End-Card Studio (`[=]`, `html_hud_v217.py`).
+1. **Camera & Blocking (`#dept-group-camera`)**: Optical DoF HUD (`[F]`), Drone Aerial Flight HUD (`[D]`), 180-Degree Blocking & Continuity Floorplan HUD (`[W]`), S3D Stereoscopy HUD (`]`, `html_hud_v215.py`), and OpenUSD Virtual Stage Layout HUD (`html_hud_v221.py`).
+2. **Color & VFX (`#dept-group-color`)**: DIT 3D LUT Suite (`[L]`), HDR10/HLG Color Volume (`[H]`), Film Stock Emulation (`[E]`), Multi-Pass VFX Passes (`[X]`), Motion Graphics, Kinetic Supers & Brand End-Card Studio (`[=]`, `html_hud_v217.py`), and Colorist Finishing Scopes & A/B Wipe Monitor (`[+]`, `html_hud_v220.py`).
+3. **Audio (`#dept-group-audio`)**: Spatial Audio Console (`[S]`), Editorial J-Cut / L-Cut Spotting & Beat-Grid HUD (`[J]`), Interactive 4-Stem Audio Mixer (`[M]`), and Voice Casting, Viseme Lip-Sync & Sidechain Ducking Studio (`[{]`, `html_hud_v219.py`).
+4. **Prep & Budget (`#dept-group-prep`)**: 1st AD Stripboard Schedule (`[B]`), SMPTE Clapper Slate & ASC-MHL (`[T]`), AICP Commercial Production Bid (`[A]`), On-Set Safety Risk & Exclusion Perimeter JSA HUD (`[Z]`), Art Dept Wardrobe & Prop Continuity (`[\]`) & AI Render Economics (`[;]`, `html_hud_v216.py`), Live-Render Jobs & Take QA HUD (`` [`] ``, `html_hud_v218.py`), and Physical Location Scout & Basecamp Feasibility HUD (`html_hud_v221.py`).
+5. **Delivery, QC & Review (`#dept-group-delivery`)**: Multi-Aspect Social Reframe (`[R]`), Broadcast QC & Clearances (`[Q]`), Client Review & Frame Pin Annotation (`[N]`), C2PA Content Credentials & Provenance HUD (`[Y]`), Multi-Territory Localization, ADR Dubbing & Safe-Supers HUD (`[I]`), Audio Description & Accessibility HUD (`[`, `html_hud_v215.py`), Universal OpenTimelineIO `.otio` Cross-Departmental Coherence Matrix HUD (`[']`, `html_hud_v217.py`), Director's Pitch Treatment & Lookbook Studio (`[-]`, `html_hud_v218.py`), SMPTE ST 2067 IMF & Theatrical DCI DCP Mastering HUD (`[}]`, `html_hud_v219.py`), and RFC 8493 Archive Vault & Agency Handoff HUD (`[:]`, `html_hud_v220.py`).
 
 **Core Screening Room Controls & Keyboard Shortcuts**:
-- **Transport & Scrubber**: Play/Pause (`Space`), Loop (`O`), Seek 1s (`ArrowLeft`/`ArrowRight`), Frame Step (`,`/`.`), Rewind (`Home`/`0`), Jump to Scene (`1`–`9`), 24fps SMPTE timecode monitor (`#smpte-timecode`).
-- **Departmental HUDs & Overlays**: MoCo (`K`), Gaffer (`G`), DoF (`F`), Blocking (`W`), S3D (`]`), 3D LUT (`L`), HDR (`H`), Film (`E`), VFX (`X`), Spatial (`S`), J/L Spotting (`J`), Audio Mixer (`M`), Stripboard (`B`), Slate (`T`), Drone (`D`), AICP (`A`), Safety JSA (`Z`), Reframe (`R`), Broadcast QC (`Q`), Review (`N`), C2PA (`Y`), i18n/ADR (`I`), AD/Accessibility (`[`), Motion Graphics Studio (`=`), OTIO Coherence Matrix (`'`), Captions (`C`), Viewfinder (`V`), VP Stage (`P`), Safe Guides (`U`), Export Production Bible JSON (`#btn-export-bible`), expandable 6-category `.audit-drawer` cards, and non-blocking `.cinema-toast` notifications.
+- **Transport & Scrubber**: Play/Pause (`Space`), Loop (`O`), Seek 1s (`ArrowLeft`/`ArrowRight`), Frame Step (`,`/`.`), Rewind (`Home`/`0`), Jump to Scene (`1`–`9`), 24fps SMPTE timecode monitor (`#smpte-timecode`), Unified HUD Command Palette (`/`).
+- **Departmental HUDs & Overlays**: MoCo (`K`), Gaffer (`G`), DoF (`F`), Blocking (`W`), S3D (`]`), OpenUSD Stage (`~`), 3D LUT (`L`), HDR (`H`), Film (`E`), VFX (`X`), Motion Graphics Studio (`=`), Color Scopes & A/B Wipe (`+`), Spatial (`S`), J/L Spotting (`J`), Audio Mixer (`M`), Voice & Ducking (`{`), Stripboard (`B`), Slate (`T`), Drone (`D`), AICP (`A`), Safety JSA (`Z`), Art & Wardrobe (`\`), Compute & Takes (`;`), Render Jobs & QA (`` ` ``), Location Scout (`@`), Reframe (`R`), Broadcast QC (`Q`), Review (`N`), C2PA (`Y`), i18n/ADR (`I`), AD/Accessibility (`[`), OTIO Coherence Matrix (`'`), Pitch Treatment (`-`), IMF/DCP (`}`), Archive Vault (`:`), Captions (`C`), Viewfinder (`V`), VP Stage (`P`), Safe Guides (`U`), Export Production Bible JSON (`#btn-export-bible`), expandable 6-category `.audit-drawer` cards, and non-blocking `.cinema-toast` notifications.
 
 ---
 
@@ -220,9 +228,9 @@ omni verify-bundle output/ikea_asmr
 ```
 
 ### Post-Production & Compliance Exporter (`omni export`)
-`omni export` supports `--fps` (default `24`), `--max-render-usd` (default `50.0` via `OMNI_MAX_RENDER_USD`), `--refresh-telemetry` (and automatic `telemetry.json` SHA-256 refresh when `telemetry.json` is already present in `--output-dir`), and all `--format` choices:
+`omni export` supports `--fps` (default `24`), `--refresh-telemetry` (and automatic `telemetry.json` SHA-256 refresh when `telemetry.json` is already present in `--output-dir`), and all `--format` choices (render compute budget ceilings are configured via `--max-render-usd` on `omni` / `omni run` or `OMNI_MAX_RENDER_USD`, default `50.0`):
 
-- **Core & Post**: `all`, `edl`, `fcpxml`, `csv`, `md`, `srt`, `vtt`, `cdl`, `stems`, `lens`, `vp`, `moco`, `lighting`, `dof`, `lut`, `spatial`, `vfx`, `hdr`, `stripboard`, `film`, `slate`, `drone`, `aicp`, `reframe`, `qc`, `continuity`, `review`, `c2pa`, `safety`, `i18n`, `spotting`, `s3d`, `ad`, `ad-vtt`, `art-dept`, `economics`, `motion-graphics`, `mogrt-json`, `supers-ass`, `endcard-md`, `coherence`, `otio`, `coherence-json`, `coherence-md`
+- **Core & Post**: `all`, `edl`, `fcpxml`, `csv`, `md`, `srt`, `vtt`, `cdl`, `stems`, `lens`, `vp`, `moco`, `lighting`, `dof`, `lut`, `spatial`, `vfx`, `hdr`, `stripboard`, `film`, `slate`, `drone`, `aicp`, `reframe`, `qc`, `continuity`, `review`, `c2pa`, `safety`, `i18n`, `spotting`, `s3d`, `ad`, `ad-vtt`, `art-dept`, `economics`, `motion-graphics`, `mogrt-json`, `supers-ass`, `endcard-md`, `coherence`, `otio`, `coherence-json`, `coherence-md`, `render-jobs`, `render-manifest`, `take-qa`, `rough-cut`, `treatment`, `lookbook`, `treatment-md`, `treatment-json`, `imf-dcp`, `imf-assetmap`, `imf-pkl`, `imf-cpl`, `dcp-spec`, `voice-ducking`, `voice-cast`, `ducking-csv`, `viseme-md`, `color-scopes`, `scopes-json`, `shot-match-csv`, `scopes-md`, `archive-vault`, `bagit-txt`, `bag-info`, `bag-manifest`, `vault-json`, `delivery-readme`, `location-scout`, `scout-json`, `solar-csv`, `tech-scout-md`, `usd-stage`, `usda`, `usd-json`, `rigging-md`
 
 ```bash
 # Export full post-production & compliance suite at 24fps
@@ -245,9 +253,21 @@ omni export --preset ikea-asmr --format s3d -o output/ikea_asmr
 omni export --preset ikea-asmr --format ad -o output/ikea_asmr
 omni export --preset ikea-asmr --format ad-vtt -o output/ikea_asmr
 omni export --preset ikea-asmr --format art-dept -o output/ikea_asmr
-omni export --preset ikea-asmr --format economics --max-render-usd 50.0 -o output/ikea_asmr
+omni export --preset ikea-asmr --format economics -o output/ikea_asmr
+# (or override compute ceiling during generation with: omni run --preset ikea-asmr --max-render-usd 50.0 -o output/ikea_asmr)
 omni export --preset ikea-asmr --format motion-graphics -o output/ikea_asmr
 omni export --preset ikea-asmr --format coherence -o output/ikea_asmr
+
+# Export Render Orchestrator, Pitch Treatment, IMF/DCP, Voice Ducking, Color Scopes & Archive Vault
+omni export --preset ikea-asmr --format render-jobs -o output/ikea_asmr
+omni export --preset ikea-asmr --format treatment -o output/ikea_asmr
+omni export --preset ikea-asmr --format imf-dcp -o output/ikea_asmr
+omni export --preset ikea-asmr --format voice-ducking -o output/ikea_asmr
+omni export --preset ikea-asmr --format color-scopes -o output/ikea_asmr
+omni export --preset ikea-asmr --format archive-vault -o output/ikea_asmr
+
+# Compare two Production Bibles / Bundles via SHA-256 Revision Diff (PM-FEAT-036)
+omni diff output/baseline/production_bundle.json output/updated/production_bundle.json
 
 # Granular C2PA, Safety, Localization & Spotting flags with telemetry checksum refresh
 omni export --preset ikea-asmr --format edl --c2pa-json --disclosure-md --likeness-csv --safety-md --safety-csv --safety-json --i18n-json --adr-csv --ttml --spotting-json --spotting-csv --spotting-md --split-edl --refresh-telemetry -o output/ikea_asmr
@@ -278,8 +298,8 @@ python3 scripts/run_daily_council.py
 ```
 omniskill/
 ├── AGENTS.md                       # Constitutional law & 2026 Model Matrix invariants
-├── CHANGELOG.md                    # Release history through v2.17.0
-├── README.md                       # v2.17.0 documentation
+├── CHANGELOG.md                    # Release history through v2.21.0
+├── README.md                       # v2.21.0 documentation
 ├── pyproject.toml                  # Package configuration & dependencies
 ├── .env.example                    # Environment credentials template
 ├── omni_director/                  # Core ADK 2.0 Package
@@ -306,6 +326,10 @@ omniskill/
 │       ├── html_hud_v215.py        # S3D Stereoscopy []] & Accessibility/AD [[] HUD panels
 │       ├── html_hud_v216.py        # Art Dept Continuity & AI Render Economics HUD panels
 │       ├── html_hud_v217.py        # Motion Graphics Studio [=] & OTIO Coherence Matrix ['] HUDs
+│       ├── html_hud_v218.py        # Live-Render Jobs [`] & Pitch Treatment [-] HUDs
+│       ├── html_hud_v219.py        # IMF/DCP Mastering [}] & Voice Casting/Ducking [{] HUDs
+│       ├── html_hud_v220.py        # Colorist Scopes/Wipe [+] & Archive Vault [:] HUDs
+│       ├── html_hud_v221.py        # Location Scout & OpenUSD Virtual Stage Layout HUDs
 │       ├── nle_export.py           # Unified NLE & department bundle exporter
 │       ├── c2pa_provenance.py      # C2PA Content Credentials & Consent (PM-FEAT-025)
 │       ├── safety_risk.py          # On-Set Safety Risk & JSA Engine (PM-FEAT-026)
@@ -315,6 +339,14 @@ omniskill/
 │       ├── accessibility_ad.py     # Audio Description & WCAG/CVAA (PM-FEAT-030)
 │       ├── motion_graphics.py      # Broadcast Kinetic Typography & Brand End-Card (PM-FEAT-033)
 │       ├── otio_coherence.py       # Universal OpenTimelineIO & Coherence Gate (PM-FEAT-034)
+│       ├── render_orchestrator.py  # Live-Render Jobs, Take QA & Mode B Anchors (PM-FEAT-035)
+│       ├── pitch_treatment.py      # Director's Pitch Treatment & Revision Diff (PM-FEAT-036)
+│       ├── imf_dcp_packager.py     # SMPTE ST 2067 IMF & DCI Theatrical DCP (PM-FEAT-037)
+│       ├── voice_ducking.py        # Voice Casting, Viseme Lip-Sync & Ducking (PM-FEAT-038)
+│       ├── color_scopes.py         # Colorist Scopes & CIEDE2000 Shot Match (PM-FEAT-039)
+│       ├── archive_vault.py        # RFC 8493 BagIt Production Archive Vault (PM-FEAT-040)
+│       ├── location_scout.py       # Physical Location Scout & Feasibility (PM-FEAT-041)
+│       ├── usd_stage_export.py     # OpenUSD Virtual Stage & Clearance Engine (PM-FEAT-042)
 │       └── ...                     # Specialized tools (PM-FEAT-002..024, 031..032)
 ├── skills/
 │   ├── gemini-omni-prompting/      # 7-Point Gemini Omni Prompting Specification

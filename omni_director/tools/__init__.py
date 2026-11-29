@@ -464,6 +464,32 @@ from omni_director.tools.html_hud_v220 import (
     synthesize_v220_archive_vault_state,
     synthesize_v220_color_scopes_state,
 )
+from omni_director.tools.location_scout import (
+    compile_location_scout_manifest,
+    compute_hourly_solar_arc,
+    estimate_rig_power_load_kw,
+    evaluate_acoustic_noise_floor,
+    export_location_scout_bundle,
+    export_location_scout_json,
+    export_solar_windows_csv,
+    export_tech_scout_report_md,
+    format_location_scout_token,
+    synthesize_default_location_scout_manifest,
+)
+from omni_director.tools.usd_stage_export import (
+    compile_usd_stage_manifest,
+    export_stage_rigging_md,
+    export_usd_manifest_json,
+    export_usd_stage_bundle,
+    export_usda_ascii,
+    format_usd_stage_token,
+    synthesize_default_usd_stage_manifest,
+)
+from omni_director.tools.html_hud_v221 import (
+    build_v221_hud_bundle,
+    synthesize_v221_location_scout_state,
+    synthesize_v221_usd_stage_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -879,5 +905,27 @@ __all__ = [
     "synthesize_v220_color_scopes_state",
     "synthesize_v220_archive_vault_state",
     "build_v220_hud_bundle",
+    # Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk (PM-FEAT-041)
+    "compute_hourly_solar_arc",
+    "estimate_rig_power_load_kw",
+    "evaluate_acoustic_noise_floor",
+    "compile_location_scout_manifest",
+    "synthesize_default_location_scout_manifest",
+    "format_location_scout_token",
+    "export_location_scout_json",
+    "export_solar_windows_csv",
+    "export_tech_scout_report_md",
+    "export_location_scout_bundle",
+    # OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate (PM-FEAT-042)
+    "compile_usd_stage_manifest",
+    "synthesize_default_usd_stage_manifest",
+    "format_usd_stage_token",
+    "export_usda_ascii",
+    "export_usd_manifest_json",
+    "export_stage_rigging_md",
+    "export_usd_stage_bundle",
+    "synthesize_v221_location_scout_state",
+    "synthesize_v221_usd_stage_state",
+    "build_v221_hud_bundle",
 ]
 

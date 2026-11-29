@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import inspect
 import json
+import logging
 import shutil
 import sys
 import tempfile
@@ -38,6 +39,8 @@ from omni_director.schemas import (
     StorytellingMode,
     load_bible_from_json,
 )
+
+logger = logging.getLogger("omni_director.cli")
 
 
 def print_banner() -> None:
@@ -376,9 +379,11 @@ def handle_export(args_list: List[str]) -> int:
             "imf-dcp", "imf-assetmap", "imf-pkl", "imf-cpl", "dcp-spec",
             "voice-ducking", "voice-cast", "ducking-csv", "viseme-md",
             "color-scopes", "scopes-json", "shot-match-csv", "scopes-md",
-            "archive-vault", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
+            "archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
+            "location-scout", "scout-json", "solar-csv", "tech-scout-md",
+            "usd-stage", "usda", "usd-json", "rigging-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -488,11 +493,22 @@ def handle_export(args_list: List[str]) -> int:
     scopes_group.add_argument("--shot-match-csv", action="store_true", help="Export Adjacent-Cut CIEDE2000 & CDL trim deltas CSV (shot_match_cdl_deltas.csv)")
     scopes_group.add_argument("--scopes-md", action="store_true", help="Export Finishing Colorimetry Scopes QC report Markdown (finishing_scopes_qc.md)")
     vault_group = parser.add_argument_group("Export Subsystem: RFC 8493 BagIt Archive Vault & Agency Delivery (PM-FEAT-040)")
-    vault_group.add_argument("--archive-vault", action="store_true", help="Export full RFC 8493 BagIt Archive Vault bundle (archive_vault_manifest.json, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md)")
+    vault_group.add_argument("--archive-vault", action="store_true", help="Export full RFC 8493 BagIt Archive Vault bundle (archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md)")
+    vault_group.add_argument("--bagit-txt", action="store_true", help="Export RFC 8493 Section 2.1.1 BagIt declaration tag file (bagit.txt)")
     vault_group.add_argument("--bag-info", action="store_true", help="Export RFC 8493 BagIt metadata tag file (bag-info.txt)")
     vault_group.add_argument("--bag-manifest", action="store_true", help="Export RFC 8493 SHA-256 payload checksum manifest (manifest-sha256.txt)")
     vault_group.add_argument("--vault-json", action="store_true", help="Export Archive Vault manifest JSON (archive_vault_manifest.json)")
     vault_group.add_argument("--delivery-readme", action="store_true", help="Export Agency Delivery & BagIt Vault Handoff README Markdown (agency_delivery_readme.md)")
+    scout_group = parser.add_argument_group("Export Subsystem: Location Tech Scout, Solar Windows & Power/Noise Compliance (PM-FEAT-041)")
+    scout_group.add_argument("--location-scout", action="store_true", help="Export full Location Tech Scout bundle (location_scout_manifest.json, solar_shoot_windows.csv, tech_scout_report.md)")
+    scout_group.add_argument("--scout-json", action="store_true", help="Export Location Tech Scout manifest JSON (location_scout_manifest.json)")
+    scout_group.add_argument("--solar-csv", action="store_true", help="Export Solar Ephemeris & Shoot Windows CSV (solar_shoot_windows.csv)")
+    scout_group.add_argument("--tech-scout-md", action="store_true", help="Export Location Tech Scout & Permit Feasibility report Markdown (tech_scout_report.md)")
+    usd_group = parser.add_argument_group("Export Subsystem: OpenUSD (.usda) 3D Pre-Vis Stage & Spatial Collision Gate (PM-FEAT-042)")
+    usd_group.add_argument("--usd-stage", action="store_true", help="Export full OpenUSD 3D Pre-Vis Stage bundle (production_stage.usda, usd_stage_manifest.json, stage_rigging_report.md)")
+    usd_group.add_argument("--usda", action="store_true", help="Export ASWF OpenUSD ASCII stage graph (production_stage.usda)")
+    usd_group.add_argument("--usd-json", action="store_true", help="Export OpenUSD stage manifest JSON (usd_stage_manifest.json)")
+    usd_group.add_argument("--rigging-md", action="store_true", help="Export OpenUSD 3D Stage Rigging & Spatial Collision Report Markdown (stage_rigging_report.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -691,17 +707,58 @@ def handle_export(args_list: List[str]) -> int:
             p.write_text(export_finishing_scopes_qc_md(manifest, bible), encoding="utf-8")
             exported_files["finishing_scopes_qc_md"] = str(p.resolve())
 
+    def _has_disk_payload_artifacts(target_dir: Path) -> bool:
+        if not target_dir.is_dir():
+            return False
+        ignored = {
+            "bag-info.txt",
+            "manifest-sha256.txt",
+            "bagit.txt",
+            "tagmanifest-sha256.txt",
+            "telemetry.json",
+            "telemetry_manifest.json",
+            "archive_vault_manifest.json",
+            "agency_delivery_readme.md",
+        }
+        for p in target_dir.rglob("*"):
+            if not p.is_file():
+                continue
+            rel_parts = p.relative_to(target_dir).parts
+            if any(part.startswith(".") for part in rel_parts):
+                continue
+            if p.name.lower() in ignored or ".tmp_" in p.name or p.name.endswith((".tmp", ".bak")):
+                continue
+            return True
+        return False
+
+    def _resolve_archive_vault_manifest():
+        from omni_director.tools.archive_vault import compile_archive_vault_manifest
+        av_profile = None
+        try:
+            from omni_director.presets import get_domain_archive_vault_profile
+            av_profile = get_domain_archive_vault_profile(bible)
+        except Exception:
+            av_profile = None
+        if _has_disk_payload_artifacts(out_dir):
+            return compile_archive_vault_manifest(bible, output_dir=out_dir, domain_profile=av_profile)
+        return getattr(bible, "master_archive_vault", None) or compile_archive_vault_manifest(
+            bible, domain_profile=av_profile
+        )
+
     def _write_archive_vault_artifact(kind: str) -> None:
         from omni_director.tools.archive_vault import (
-            compile_archive_vault_manifest,
             export_agency_delivery_readme_md,
             export_archive_vault_json,
             export_bag_info_txt,
+            export_bagit_txt,
             export_manifest_sha256_txt,
         )
-        manifest = getattr(bible, "master_archive_vault", None) or compile_archive_vault_manifest(
-            bible, output_dir=out_dir
-        )
+        if kind == "bagit-txt":
+            p = out_dir / "bagit.txt"
+            p.write_text(export_bagit_txt(), encoding="utf-8")
+            exported_files["bagit_txt"] = str(p.resolve())
+            return
+        manifest = _resolve_archive_vault_manifest()
         if kind == "vault-json":
             p = out_dir / "archive_vault_manifest.json"
             p.write_text(export_archive_vault_json(manifest), encoding="utf-8")
@@ -718,6 +775,56 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "agency_delivery_readme.md"
             p.write_text(export_agency_delivery_readme_md(manifest, bible), encoding="utf-8")
             exported_files["agency_delivery_readme_md"] = str(p.resolve())
+
+    def _write_location_scout_artifact(kind: str) -> None:
+        from omni_director.tools.location_scout import (
+            compile_location_scout_manifest,
+            export_location_scout_json,
+            export_solar_windows_csv,
+            export_tech_scout_report_md,
+        )
+        manifest = getattr(bible, "master_location_scout", None) or compile_location_scout_manifest(bible)
+        if kind == "scout-json":
+            p = out_dir / "location_scout_manifest.json"
+            p.write_text(export_location_scout_json(manifest), encoding="utf-8")
+            exported_files["location_scout_manifest_json"] = str(p.resolve())
+        elif kind == "solar-csv":
+            p = out_dir / "solar_shoot_windows.csv"
+            p.write_text(export_solar_windows_csv(manifest), encoding="utf-8")
+            exported_files["solar_shoot_windows_csv"] = str(p.resolve())
+        elif kind == "tech-scout-md":
+            p = out_dir / "tech_scout_report.md"
+            sig = inspect.signature(export_tech_scout_report_md)
+            md_text = (
+                export_tech_scout_report_md(manifest, bible)
+                if len(sig.parameters) >= 2
+                else export_tech_scout_report_md(manifest)
+            )
+            p.write_text(md_text, encoding="utf-8")
+            exported_files["tech_scout_report_md"] = str(p.resolve())
+
+    def _write_usd_stage_artifact(kind: str) -> None:
+        from omni_director.tools.usd_stage_export import (
+            compile_usd_stage_manifest,
+            export_stage_rigging_md,
+            export_usd_manifest_json,
+            export_usda_ascii,
+        )
+        manifest = getattr(bible, "master_usd_stage", None) or compile_usd_stage_manifest(
+            bible, fps=float(args.fps)
+        )
+        if kind == "usda":
+            p = out_dir / "production_stage.usda"
+            p.write_text(export_usda_ascii(manifest, bible), encoding="utf-8")
+            exported_files["production_stage_usda"] = str(p.resolve())
+        elif kind == "usd-json":
+            p = out_dir / "usd_stage_manifest.json"
+            p.write_text(export_usd_manifest_json(manifest), encoding="utf-8")
+            exported_files["usd_stage_manifest_json"] = str(p.resolve())
+        elif kind == "rigging-md":
+            p = out_dir / "stage_rigging_report.md"
+            p.write_text(export_stage_rigging_md(manifest, bible), encoding="utf-8")
+            exported_files["stage_rigging_report_md"] = str(p.resolve())
 
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps))
@@ -907,10 +1014,23 @@ def handle_export(args_list: List[str]) -> int:
         _write_color_scopes_artifact(fmt)
     elif fmt == "archive-vault":
         from omni_director.tools.archive_vault import export_archive_vault_bundle
-        av_files = export_archive_vault_bundle(bible, out_dir)
+        av_manifest = _resolve_archive_vault_manifest()
+        av_files = export_archive_vault_bundle(bible, out_dir, manifest=av_manifest)
         exported_files.update({k: str(Path(v).resolve()) for k, v in av_files.items()})
-    elif fmt in ("bag-info", "bag-manifest", "vault-json", "delivery-readme"):
+    elif fmt in ("bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme"):
         _write_archive_vault_artifact(fmt)
+    elif fmt == "location-scout":
+        from omni_director.tools.location_scout import export_location_scout_bundle
+        ls_files = export_location_scout_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in ls_files.items()})
+    elif fmt in ("scout-json", "solar-csv", "tech-scout-md"):
+        _write_location_scout_artifact(fmt)
+    elif fmt == "usd-stage":
+        from omni_director.tools.usd_stage_export import export_usd_stage_bundle
+        usd_files = export_usd_stage_bundle(bible, out_dir, fps=float(args.fps))
+        exported_files.update({k: str(Path(v).resolve()) for k, v in usd_files.items()})
+    elif fmt in ("usda", "usd-json", "rigging-md"):
+        _write_usd_stage_artifact(fmt)
 
     # Process explicit granular artifact flags if requested
     if args.dof_chart:
@@ -1205,7 +1325,7 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "accessibility_ad_manifest.json"
             export_accessibility_manifest_json(bible, p)
             exported_files["ad_json"] = str(p.resolve())
-    if args.art_dept or args.wardrobe_json or args.prop_csv or args.pull_list_md:
+    if fmt not in ("all", "art-dept") and (args.art_dept or args.wardrobe_json or args.prop_csv or args.pull_list_md):
         from omni_director.tools.wardrobe_props import export_wardrobe_prop_bundle
         if args.art_dept:
             exported_files.update(
@@ -1224,7 +1344,7 @@ def handle_export(args_list: List[str]) -> int:
                         dest = out_dir / filename
                         shutil.copy2(bundle_paths[key], dest)
                         exported_files[key] = str(dest.resolve())
-    if args.economics or args.economics_json or args.takes_csv or args.compute_md:
+    if fmt not in ("all", "economics") and (args.economics or args.economics_json or args.takes_csv or args.compute_md):
         from omni_director.tools.render_economics import export_render_economics_bundle
         if args.economics:
             exported_files.update(
@@ -1329,12 +1449,39 @@ def handle_export(args_list: List[str]) -> int:
             _write_color_scopes_artifact("shot-match-csv")
         if args.scopes_md and fmt != "scopes-md":
             _write_color_scopes_artifact("scopes-md")
+    if args.location_scout and fmt not in ("all", "location-scout"):
+        from omni_director.tools.location_scout import export_location_scout_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_location_scout_bundle(bible, out_dir).items()}
+        )
+    elif not args.location_scout and fmt not in ("all", "location-scout"):
+        if args.scout_json and fmt != "scout-json":
+            _write_location_scout_artifact("scout-json")
+        if args.solar_csv and fmt != "solar-csv":
+            _write_location_scout_artifact("solar-csv")
+        if args.tech_scout_md and fmt != "tech-scout-md":
+            _write_location_scout_artifact("tech-scout-md")
+    if args.usd_stage and fmt not in ("all", "usd-stage"):
+        from omni_director.tools.usd_stage_export import export_usd_stage_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_usd_stage_bundle(bible, out_dir, fps=float(args.fps)).items()}
+        )
+    elif not args.usd_stage and fmt not in ("all", "usd-stage"):
+        if args.usda and fmt != "usda":
+            _write_usd_stage_artifact("usda")
+        if args.usd_json and fmt != "usd-json":
+            _write_usd_stage_artifact("usd-json")
+        if args.rigging_md and fmt != "rigging-md":
+            _write_usd_stage_artifact("rigging-md")
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
+        av_manifest = _resolve_archive_vault_manifest()
         exported_files.update(
-            {k: str(Path(v).resolve()) for k, v in export_archive_vault_bundle(bible, out_dir).items()}
+            {k: str(Path(v).resolve()) for k, v in export_archive_vault_bundle(bible, out_dir, manifest=av_manifest).items()}
         )
     elif not args.archive_vault and fmt not in ("all", "archive-vault"):
+        if args.bagit_txt and fmt != "bagit-txt":
+            _write_archive_vault_artifact("bagit-txt")
         if args.bag_info and fmt != "bag-info":
             _write_archive_vault_artifact("bag-info")
         if args.bag_manifest and fmt != "bag-manifest":
@@ -1343,6 +1490,32 @@ def handle_export(args_list: List[str]) -> int:
             _write_archive_vault_artifact("vault-json")
         if args.delivery_readme and fmt != "delivery-readme":
             _write_archive_vault_artifact("delivery-readme")
+
+    if fmt == "all":
+        try:
+            from omni_director.tools.archive_vault import (
+                compile_archive_vault_manifest,
+                export_archive_vault_bundle,
+            )
+            av_profile = None
+            try:
+                from omni_director.presets import get_domain_archive_vault_profile
+                av_profile = get_domain_archive_vault_profile(bible)
+            except Exception:
+                av_profile = None
+            fresh_vault_manifest = compile_archive_vault_manifest(
+                bible, output_dir=out_dir, domain_profile=av_profile
+            )
+            exported_files.update(
+                {
+                    k: str(Path(v).resolve())
+                    for k, v in export_archive_vault_bundle(
+                        bible, out_dir, manifest=fresh_vault_manifest
+                    ).items()
+                }
+            )
+        except Exception:
+            pass
 
     exported_files = {k: str(v) for k, v in exported_files.items()}
 
@@ -1907,12 +2080,44 @@ def main(argv: Optional[list[str]] = None) -> int:
                 telemetry_obj.write_manifest(out_p)
                 bundle.telemetry = telemetry_obj.to_dict()
 
+            if getattr(bundle.bible, "master_archive_vault", None) is None:
+                try:
+                    from omni_director.presets import get_domain_archive_vault_profile
+                    from omni_director.tools.archive_vault import compile_archive_vault_manifest
+                    init_av_profile = get_domain_archive_vault_profile(bundle.bible)
+                    bundle.bible.master_archive_vault = compile_archive_vault_manifest(
+                        bundle.bible, output_dir=out_p, domain_profile=init_av_profile
+                    )
+                except Exception as init_av_exc:
+                    logger.warning("Initial archive vault manifest synthesis skipped: %s", init_av_exc)
+
             bundle_json_file = (
                 Path(bundle.bundle_json_path)
                 if getattr(bundle, "bundle_json_path", None)
                 else (out_p / "production_bundle.json")
             )
             bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
+
+            try:
+                from omni_director.tools.archive_vault import (
+                    compile_archive_vault_manifest,
+                    export_archive_vault_bundle,
+                )
+                av_profile = None
+                try:
+                    from omni_director.presets import get_domain_archive_vault_profile
+                    av_profile = get_domain_archive_vault_profile(bundle.bible)
+                except Exception as av_prof_exc:
+                    logger.warning("Archive vault domain profile lookup skipped: %s", av_prof_exc)
+                    av_profile = None
+                fresh_vault_manifest = compile_archive_vault_manifest(
+                    bundle.bible, output_dir=out_p, domain_profile=av_profile
+                )
+                bundle.bible.master_archive_vault = fresh_vault_manifest
+                export_archive_vault_bundle(bundle.bible, out_p, manifest=fresh_vault_manifest)
+            except Exception as av_exc:
+                logger.warning("Archive vault refresh skipped during --export-nle finalization: %s", av_exc)
+
             telemetry_obj.write_manifest(out_p)
             bundle.telemetry = telemetry_obj.to_dict()
 

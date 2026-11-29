@@ -84,6 +84,15 @@ SAFE_KEYS = {
     "archive_verified_count",
     "archive_payload_bytes",
     "archive_footprint_gb",
+    "location_scout_token",
+    "location_peak_power_kw",
+    "location_generator_kva",
+    "location_max_noise_dba",
+    "location_permit_lead_days",
+    "usd_stage_token",
+    "usd_total_prims_count",
+    "usd_min_clearance_m",
+    "usd_collision_violations_count",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -270,9 +279,18 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "finishing_scopes_qc.md",
     # PM-FEAT-040: BagIt RFC 8493 Archive Vault & Agency Delivery Package
     "archive_vault_manifest.json",
+    "bagit.txt",
     "bag-info.txt",
     "manifest-sha256.txt",
     "agency_delivery_readme.md",
+    # PM-FEAT-041: Location Tech Scout, Solar Windows & Power/Noise Compliance
+    "location_scout_manifest.json",
+    "solar_shoot_windows.csv",
+    "tech_scout_report.md",
+    # PM-FEAT-042: OpenUSD (.usda) Production Stage & Set Rigging Clearance
+    "production_stage.usda",
+    "usd_stage_manifest.json",
+    "stage_rigging_report.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -299,6 +317,7 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".ass",
     ".otio",
     ".sh",
+    ".usda",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({

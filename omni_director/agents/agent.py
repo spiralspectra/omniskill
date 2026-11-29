@@ -136,7 +136,12 @@ from omni_director.agents.council import ProductCouncilOrchestrator
 from omni_director.tools.html_compiler import compile_storyboard_html
 from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
-from omni_director.tools.prompt_auditor import audit_omni_scene_prompt, heal_omni_scene_prompt
+from omni_director.tools.prompt_auditor import (
+    _format_location_scout_token_safe,
+    _format_usd_stage_token_safe,
+    audit_omni_scene_prompt,
+    heal_omni_scene_prompt,
+)
 
 logger = logging.getLogger("omni_director.agents")
 
@@ -961,6 +966,59 @@ def _backfill_production_specs(
                 if not getattr(sc, "archive_vault_token", None):
                     sc.archive_vault_token = format_archive_vault_token(master_av, sc.scene_index)
 
+    # PM-FEAT-041 & PM-FEAT-042: Location Scout & OpenUSD (.usda) 3D Pre-Vis Stage
+    ls_prof_fn = getattr(_presets_mod, "get_domain_location_scout_profile", None)
+    usd_prof_fn = getattr(_presets_mod, "get_domain_usd_stage_profile", None)
+    hydrate_ls_usd_fn = getattr(_presets_mod, "hydrate_location_scout_and_usd_specs", None)
+    ls_profile = ls_prof_fn(arch) if callable(ls_prof_fn) else None
+    usd_profile = usd_prof_fn(arch) if callable(usd_prof_fn) else None
+    if callable(hydrate_ls_usd_fn):
+        try:
+            hydrate_ls_usd_fn(bible, loc_profile=ls_profile, usd_profile=usd_profile)
+        except TypeError:
+            hydrate_ls_usd_fn(bible)
+    else:
+        if not getattr(bible, "master_location_scout", None):
+            try:
+                from omni_director.tools.location_scout import compile_location_scout_manifest
+
+                bible.master_location_scout = compile_location_scout_manifest(
+                    bible, domain_profile=ls_profile
+                )
+            except Exception:
+                pass
+        if not getattr(bible, "master_usd_stage", None):
+            try:
+                from omni_director.tools.usd_stage_export import compile_usd_stage_manifest
+
+                bible.master_usd_stage = compile_usd_stage_manifest(
+                    bible, domain_profile=usd_profile
+                )
+            except Exception:
+                pass
+        master_ls = getattr(bible, "master_location_scout", None)
+        master_usd = getattr(bible, "master_usd_stage", None)
+        if master_ls is not None:
+            ls_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_ls, "scene_feasibilities", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "location_feasibility", None):
+                    matched_ls = ls_by_sc.get(int(sc.scene_index))
+                    if matched_ls is not None:
+                        sc.location_feasibility = matched_ls.model_copy(deep=True)
+        if master_usd is not None:
+            usd_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_usd, "scene_stages", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "usd_stage_spec", None):
+                    matched_usd = usd_by_sc.get(int(sc.scene_index))
+                    if matched_usd is not None:
+                        sc.usd_stage_spec = matched_usd.model_copy(deep=True)
+
 
 class IntakeAndResearchAgent(BaseAgent):
     """Stage 1: Ingests user creative loglines, references, and research parameters."""
@@ -1376,6 +1434,38 @@ class ScenePromptAgent(BaseAgent):
                 if av_token:
                     scene.archive_vault_token = av_token
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {av_token}."
+
+            # Ensure PM-FEAT-041 [LOCATION-SCOUT: ...] token is attached
+            master_ls = getattr(bible, "master_location_scout", None)
+            ls_spec = getattr(scene, "location_feasibility", None)
+            if (master_ls is not None or ls_spec is not None) and not re.search(
+                r"\[LOCATION[-_ ]SCOUT:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                ls_token = _format_location_scout_token_safe(master_ls, ls_spec, scene.scene_index)
+                if ls_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ls_token}."
+
+            # Ensure PM-FEAT-042 [USD-STAGE: ...] token is attached
+            master_usd = getattr(bible, "master_usd_stage", None)
+            usd_spec = getattr(scene, "usd_stage_spec", None)
+            if usd_spec is None and master_usd is not None:
+                for sc_usd in (getattr(master_usd, "scene_stages", None) or []):
+                    if getattr(sc_usd, "scene_index", None) == scene.scene_index:
+                        usd_spec = sc_usd.model_copy(deep=True)
+                        scene.usd_stage_spec = usd_spec
+                        break
+            if (master_usd is not None or usd_spec is not None) and not re.search(
+                r"\[USD[-_ ]STAGE:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                usd_token = (
+                    getattr(usd_spec, "usd_stage_token", "")
+                    if usd_spec is not None
+                    else ""
+                ) or _format_usd_stage_token_safe(usd_spec, scene.scene_index)
+                if usd_token:
+                    if usd_spec is not None:
+                        usd_spec.usd_stage_token = usd_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {usd_token}."
         return context
 
 
@@ -1578,6 +1668,18 @@ class PromptAuditorAgent(BaseAgent):
                 and not re.search(r"\[ARCHIVE[-_ ]VAULT:?", scene.omni_prose_prompt, re.IGNORECASE)
             )
             av_compliance_fail = not getattr(result, "archive_vault_compliant", True)
+            ls_spec = getattr(scene, "location_feasibility", None)
+            needs_ls_token = bool(
+                (ls_spec is not None or getattr(bible, "master_location_scout", None) is not None)
+                and not re.search(r"\[LOCATION[-_ ]SCOUT:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            ls_compliance_fail = not getattr(result, "location_scout_compliant", True)
+            usd_spec = getattr(scene, "usd_stage_spec", None)
+            needs_usd_token = bool(
+                (usd_spec is not None or getattr(bible, "master_usd_stage", None) is not None)
+                and not re.search(r"\[USD[-_ ]STAGE:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            usd_compliance_fail = not getattr(result, "usd_stage_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -1614,6 +1716,10 @@ class PromptAuditorAgent(BaseAgent):
                 or cs_compliance_fail
                 or needs_av_token
                 or av_compliance_fail
+                or needs_ls_token
+                or ls_compliance_fail
+                or needs_usd_token
+                or usd_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -2085,6 +2191,44 @@ class DirectorPipeline:
             else 0.0
         )
 
+        # PM-FEAT-041 & PM-FEAT-042 telemetry metrics
+        ls_manifest = getattr(bible, "master_location_scout", None)
+        ls_scenes_list = list(getattr(ls_manifest, "scene_feasibilities", None) or []) if ls_manifest is not None else []
+        first_ls_scene = ls_scenes_list[0] if ls_scenes_list else None
+        location_scout_token = str(getattr(ls_manifest, "location_scout_token", "") or "") if ls_manifest is not None else ""
+        if not location_scout_token and ls_manifest is not None:
+            location_scout_token = _format_location_scout_token_safe(ls_manifest, first_ls_scene, 1)
+        location_peak_power_kw = float(getattr(ls_manifest, "peak_power_kw", 0.0) or 0.0) if ls_manifest is not None else 0.0
+        location_generator_kva = (
+            float(getattr(ls_manifest, "recommended_generator_kva", 0.0) or 0.0)
+            if ls_manifest is not None
+            else 0.0
+        )
+        location_max_noise_dba = (
+            float(getattr(ls_manifest, "max_ambient_noise_dba", 0.0) or 0.0)
+            if ls_manifest is not None
+            else 0.0
+        )
+        location_permit_lead_days = int(getattr(ls_manifest, "permit_lead_days", 0) or 0) if ls_manifest is not None else 0
+
+        usd_manifest = getattr(bible, "master_usd_stage", None)
+        usd_scenes_list = list(getattr(usd_manifest, "scene_stages", None) or []) if usd_manifest is not None else []
+        first_usd_scene = usd_scenes_list[0] if usd_scenes_list else None
+        usd_stage_token = str(getattr(first_usd_scene, "usd_stage_token", "") or "") if first_usd_scene is not None else ""
+        if not usd_stage_token and usd_manifest is not None:
+            usd_stage_token = _format_usd_stage_token_safe(first_usd_scene, 1)
+        usd_total_prims_count = int(getattr(usd_manifest, "total_prims_count", 0) or 0) if usd_manifest is not None else 0
+        usd_min_clearance_m = (
+            float(getattr(usd_manifest, "min_stage_clearance_m", 0.0) or 0.0)
+            if usd_manifest is not None
+            else 0.0
+        )
+        usd_collision_violations_count = (
+            int(getattr(usd_manifest, "collision_violations_count", 0) or 0)
+            if usd_manifest is not None
+            else 0
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -2115,6 +2259,15 @@ class DirectorPipeline:
             "archive_verified_count": archive_verified_count,
             "archive_payload_bytes": archive_payload_bytes,
             "archive_footprint_gb": archive_footprint_gb,
+            "location_scout_token": location_scout_token,
+            "location_peak_power_kw": location_peak_power_kw,
+            "location_generator_kva": location_generator_kva,
+            "location_max_noise_dba": location_max_noise_dba,
+            "location_permit_lead_days": location_permit_lead_days,
+            "usd_stage_token": usd_stage_token,
+            "usd_total_prims_count": usd_total_prims_count,
+            "usd_min_clearance_m": usd_min_clearance_m,
+            "usd_collision_violations_count": usd_collision_violations_count,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)
