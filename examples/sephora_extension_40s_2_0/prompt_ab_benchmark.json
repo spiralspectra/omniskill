@@ -1,0 +1,340 @@
+{
+  "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
+  "benchmark_version": "2.22.0",
+  "total_variants_evaluated": 12,
+  "mean_baseline_score": 90.11,
+  "mean_winner_score": 96.16,
+  "mean_lift_pts": 6.05,
+  "total_cross_dept_conflicts": 8,
+  "critical_conflicts_count": 0,
+  "mean_attention_efficiency": 83.44,
+  "winner_distribution": {
+    "conflict_reconciled": 4
+  },
+  "scene_benchmarks": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Soho Approach",
+      "winning_variant_id": "SC01_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 89.86,
+      "winner_score": 95.86,
+      "expected_lift_pts": 6.0,
+      "attention_budget": {
+        "raw_word_count": 150,
+        "clean_prose_word_count": 150,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.6766,
+        "attention_efficiency_score": 85.45,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC01_KELVIN",
+          "scene_index": 1,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 7703K by 2103K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 6700K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC01_LUMA_CONTRAST",
+          "scene_index": 1,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=41.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC01_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stiletto boots, her eyes adorned with vivid holographic emerald eyeshadow. Maya's stride preserves forward kinetic momentum conservation and continuous physical inertia with crisp ground contact. Neon signage from vintage clubs reflects across the wet asphalt with genuine physical reflections as an iconic red London bus streaks past in the background with wet asphalt tire hiss. Maya approaches the glowing glass facade of a SEPHORA flagship, her heels clicking crisply against the stones with unyielding physical gravity. Synchronized diegetic audio features rhythmic stiletto clicks, wet tire hisses, city rain mist, and a skipping 138 BPM UK Garage drum rhythm, ending as Maya extends her hand to push open the store entrance.",
+          "clean_prose_preview": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stil",
+          "audit_score": 93.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 85.45,
+          "composite_benchmark_score": 89.86,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "77eac56ac813",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stiletto boots, her eyes adorned with vivid holographic emerald eyeshadow. Maya's stride preserves forward kinetic momentum conservation and continuous physical inertia with crisp ground contact. Neon signage from vintage clubs reflects across the wet asphalt with genuine physical reflections as an iconic red London bus streaks past in the background with wet asphalt tire hiss. Maya approaches the glowing glass facade of a SEPHORA flagship, her heels clicking crisply against the stones with unyielding physical gravity. Synchronized diegetic audio features rhythmic stiletto clicks, wet tire hisses, city rain mist, and a skipping 138 BPM UK Garage drum rhythm, ending as Maya extends her hand to push open the store entrance. Sharp 35mm prime focus along the 180-degree axis at T/2.8.",
+          "clean_prose_preview": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stil",
+          "audit_score": 95.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 91.85,
+          "composite_benchmark_score": 93.51,
+          "delta_vs_baseline": 3.65,
+          "prompt_sha256_prefix": "50d23527825e",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stiletto boots, her eyes adorned with vivid holographic emerald eyeshadow. Maya's stride preserves forward kinetic momentum conservation and continuous physical inertia with crisp ground contact. Neon signage from vintage clubs reflects across the wet asphalt with genuine physical reflections as an iconic red London bus streaks past in the background with wet asphalt tire hiss. Maya approaches the glowing glass facade of a SEPHORA flagship, her heels clicking crisply against the stones with unyielding physical gravity. Synchronized diegetic audio features rhythmic stiletto clicks, wet tire hisses, city rain mist, and a skipping 138 BPM UK Garage drum rhythm, ending as Maya extends her hand to push open the store entrance. Sharp 35mm prime focus along the 180-degree axis at T/2.8. Harmonize key and ambient color balance around 6700K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stil",
+          "audit_score": 96.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 93.25,
+          "composite_benchmark_score": 95.86,
+          "delta_vs_baseline": 6.0,
+          "prompt_sha256_prefix": "e7137b14ebf1",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Store Transition",
+      "winning_variant_id": "SC02_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 87.7,
+      "winner_score": 97.06,
+      "expected_lift_pts": 9.36,
+      "attention_budget": {
+        "raw_word_count": 132,
+        "clean_prose_word_count": 132,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.3955,
+        "attention_efficiency_score": 72.8,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC02_KELVIN",
+          "scene_index": 2,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 7703K by 2103K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 6700K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC02_LUMA_CONTRAST",
+          "scene_index": 2,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=41.4 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC02_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both models advance. The lighting shifts dynamically from wet moody London night into brilliant 5600K diffused beauty lighting bouncing off black-lacquered mirrored aisles. Model Kaelen from <image_2>, wearing a tailored charcoal blazer with chalk-white striped cuffs, steps smoothly into frame alongside her. Kaelen flicks open a gold lipstick case with a crisp mechanical snap, smiling as Maya whispers: 'London, wake up.' The 138 BPM music drops into a heavy Moog bassline as both models strut in side-by-side synchronization down the central cosmetics corridor with rigid physical postures. One continuous shot, no jump cuts.",
+          "clean_prose_preview": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both mode",
+          "audit_score": 95.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 72.8,
+          "composite_benchmark_score": 87.7,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "f17ac270406c",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both models advance. The lighting shifts dynamically from wet moody London night into brilliant 5600K diffused beauty lighting bouncing off black-lacquered mirrored aisles. Model Kaelen from <image_2>, wearing a tailored charcoal blazer with chalk-white striped cuffs, steps smoothly into frame alongside her. Kaelen flicks open a gold lipstick case with a crisp mechanical snap, smiling as Maya whispers: 'London, wake up.' The 138 BPM music drops into a heavy Moog bassline as both models strut in side-by-side synchronization down the central cosmetics corridor with rigid physical postures. One continuous shot, no jump cuts. Balanced wide-to-medium framing with clean foreground depth. Smooth dolly tracking camera route. Sharp 35mm prime focus along the 180-degree axis at T/2.8.",
+          "clean_prose_preview": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both mode",
+          "audit_score": 97.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 96.94,
+          "composite_benchmark_score": 95.78,
+          "delta_vs_baseline": 8.08,
+          "prompt_sha256_prefix": "650cb8bf2740",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both models advance. The lighting shifts dynamically from wet moody London night into brilliant 5600K diffused beauty lighting bouncing off black-lacquered mirrored aisles. Model Kaelen from <image_2>, wearing a tailored charcoal blazer with chalk-white striped cuffs, steps smoothly into frame alongside her. Kaelen flicks open a gold lipstick case with a crisp mechanical snap, smiling as Maya whispers: 'London, wake up.' The 138 BPM music drops into a heavy Moog bassline as both models strut in side-by-side synchronization down the central cosmetics corridor with rigid physical postures. One continuous shot, no jump cuts. Balanced wide-to-medium framing with clean foreground depth. Smooth dolly tracking camera route. Sharp 35mm prime focus along the 180-degree axis at T/2.8. Harmonize key and ambient color balance around 6700K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both mode",
+          "audit_score": 97.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 96.04,
+          "composite_benchmark_score": 97.06,
+          "delta_vs_baseline": 9.36,
+          "prompt_sha256_prefix": "bee7666b9e2b",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "The Product Flourish",
+      "winning_variant_id": "SC03_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 92.76,
+      "winner_score": 95.75,
+      "expected_lift_pts": 2.99,
+      "attention_budget": {
+        "raw_word_count": 146,
+        "clean_prose_word_count": 146,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.8453,
+        "attention_efficiency_score": 93.04,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC03_KELVIN",
+          "scene_index": 3,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 3777K by 1823K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC03_LUMA_CONTRAST",
+          "scene_index": 3,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=42.1 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC03_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and physical inertia as the shopping bag swings forward. In one fluid motion without stopping her stride, she picks up the iconic black-and-white striped SEPHORA shopping bag from <image_3> by its braided black rope handles. The bag swings forward in a controlled arc, its sharp paper folds and clean monochrome stripes catching the overhead beauty lights with pristine geometric rigidity and natural fabric weight. Kaelen pivots smoothly in the background, examining a shimmering powder compact. Synchronized diegetic audio features the crisp rustle of thick luxury paper, rope handle tension, stiletto clicks echoing on mirrored tiles, and a building bassline with white-noise sweeps. One continuous shot, no jump cuts.",
+          "clean_prose_preview": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and phy",
+          "audit_score": 95.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 93.04,
+          "composite_benchmark_score": 92.76,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "41d3e7eae9ed",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC03_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and physical inertia as the shopping bag swings forward. In one fluid motion without stopping her stride, she picks up the iconic black-and-white striped SEPHORA shopping bag from <image_3> by its braided black rope handles. The bag swings forward in a controlled arc, its sharp paper folds and clean monochrome stripes catching the overhead beauty lights with pristine geometric rigidity and natural fabric weight. Kaelen pivots smoothly in the background, examining a shimmering powder compact. Synchronized diegetic audio features the crisp rustle of thick luxury paper, rope handle tension, stiletto clicks echoing on mirrored tiles, and a building bassline with white-noise sweeps. One continuous shot, no jump cuts.",
+          "clean_prose_preview": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and phy",
+          "audit_score": 95.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 93.04,
+          "composite_benchmark_score": 93.81,
+          "delta_vs_baseline": 1.05,
+          "prompt_sha256_prefix": "41d3e7eae9ed",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC03_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and physical inertia as the shopping bag swings forward. In one fluid motion without stopping her stride, she picks up the iconic black-and-white striped SEPHORA shopping bag from <image_3> by its braided black rope handles. The bag swings forward in a controlled arc, its sharp paper folds and clean monochrome stripes catching the overhead beauty lights with pristine geometric rigidity and natural fabric weight. Kaelen pivots smoothly in the background, examining a shimmering powder compact. Synchronized diegetic audio features the crisp rustle of thick luxury paper, rope handle tension, stiletto clicks echoing on mirrored tiles, and a building bassline with white-noise sweeps. One continuous shot, no jump cuts. Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and phy",
+          "audit_score": 95.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 94.81,
+          "composite_benchmark_score": 95.75,
+          "delta_vs_baseline": 2.99,
+          "prompt_sha256_prefix": "9a3052f23edc",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Climactic Hero Lock",
+      "winning_variant_id": "SC04_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 90.12,
+      "winner_score": 95.99,
+      "expected_lift_pts": 5.87,
+      "attention_budget": {
+        "raw_word_count": 135,
+        "clean_prose_word_count": 135,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.6108,
+        "attention_efficiency_score": 82.49,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC04_KELVIN",
+          "scene_index": 4,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 3777K by 1823K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC04_LUMA_CONTRAST",
+          "scene_index": 4,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=42.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC04_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical inertia before snapping into the final static freeze-frame. Maya holds the bag firmly at chest height as she reaches the outdoor threshold once more, glancing over her shoulder directly into the lens. At second 38, all motion snaps into an immaculate high-fashion freeze-frame on the crisp bag with unyielding geometric precision, with Maya's scarlet trench and the glowing store interior blurring into lush bokeh behind. Synchronized audio hits a climactic percussion impact and cuts instantly to dead silence, leaving only a single crisp SNAP and a faint decaying sub-bass hum. One continuous shot, no jump cuts.",
+          "clean_prose_preview": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical in",
+          "audit_score": 95.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 82.49,
+          "composite_benchmark_score": 90.12,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "13dbcbddc93c",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC04_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical inertia before snapping into the final static freeze-frame. Maya holds the bag firmly at chest height as she reaches the outdoor threshold once more, glancing over her shoulder directly into the lens. At second 38, all motion snaps into an immaculate high-fashion freeze-frame on the crisp bag with unyielding geometric precision, with Maya's scarlet trench and the glowing store interior blurring into lush bokeh behind. Synchronized audio hits a climactic percussion impact and cuts instantly to dead silence, leaving only a single crisp SNAP and a faint decaying sub-bass hum. One continuous shot, no jump cuts. Balanced wide-to-medium framing with clean foreground depth.",
+          "clean_prose_preview": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical in",
+          "audit_score": 95.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 93.18,
+          "composite_benchmark_score": 93.84,
+          "delta_vs_baseline": 3.72,
+          "prompt_sha256_prefix": "798ab5067df3",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC04_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical inertia before snapping into the final static freeze-frame. Maya holds the bag firmly at chest height as she reaches the outdoor threshold once more, glancing over her shoulder directly into the lens. At second 38, all motion snaps into an immaculate high-fashion freeze-frame on the crisp bag with unyielding geometric precision, with Maya's scarlet trench and the glowing store interior blurring into lush bokeh behind. Synchronized audio hits a climactic percussion impact and cuts instantly to dead silence, leaving only a single crisp SNAP and a faint decaying sub-bass hum. One continuous shot, no jump cuts. Balanced wide-to-medium framing with clean foreground depth. Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical in",
+          "audit_score": 96.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 93.77,
+          "composite_benchmark_score": 95.99,
+          "delta_vs_baseline": 5.87,
+          "prompt_sha256_prefix": "b7969106cfae",
+          "recommended_winner": true
+        }
+      ]
+    }
+  ]
+}

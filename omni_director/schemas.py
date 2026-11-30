@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.21.0"
+__version__ = "2.22.0"
 
 
 class RegimeType(str, Enum):
@@ -3969,6 +3969,189 @@ class MasterUsdStageManifest(BaseModel):
     stage_sha256: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-043: VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry
+# ==============================================================================
+
+
+class LensDistortionModelEnum(str, Enum):
+    """Optical lens distortion model classification (PM-FEAT-043)."""
+    BROWN_CONRADY_SPHERICAL = "brown_conrady_spherical"
+    ANAMORPHIC_2X_MUMPS = "anamorphic_2x_mumps"
+    TELEPHOTO_PINCUSHION = "telephoto_pincushion"
+    ULTRA_WIDE_BARREL = "ultra_wide_barrel"
+
+
+class ShutterReadoutTypeEnum(str, Enum):
+    """Camera sensor shutter readout architecture (PM-FEAT-043)."""
+    GLOBAL_SHUTTER = "global_shutter"
+    FAST_CMOS_3MS = "fast_cmos_3ms"
+    STANDARD_CMOS_7MS = "standard_cmos_7ms"
+    HIGH_SKEW_11MS = "high_skew_11ms"
+
+
+class MatchmoveSolveStatusEnum(str, Enum):
+    """Camera matchmove solve convergence status (PM-FEAT-043)."""
+    SOLVED_SUBPIXEL = "solved_subpixel"
+    MARGINAL_ROLLING_SHUTTER = "marginal_rolling_shutter"
+    RECALIBRATE_LENS_GRID = "recalibrate_lens_grid"
+
+
+class BrownConradyCoeffSpec(BaseModel):
+    """Brown-Conrady radial/tangential lens distortion & overscan padding spec (PM-FEAT-043)."""
+    k1: float
+    k2: float
+    k3: float
+    p1: float
+    p2: float
+    principal_point_x_norm: float = 0.5
+    principal_point_y_norm: float = 0.5
+    corner_distortion_pct: float
+    max_corner_warp_px: float
+    overscan_pad_pct: float
+    overscan_width_px: int
+    overscan_height_px: int
+    focus_breathing_fov_delta_pct: float = 0.0
+    edge_anamorphic_squeeze: float = 1.0
+
+
+class MatchmoveFiducialTrackSpec(BaseModel):
+    """Tracked 3D survey witness fiducial marker telemetry (PM-FEAT-043)."""
+    fiducial_id: str
+    label: str
+    world_pos_m: List[float]
+    reprojection_error_px: float
+    tracked_frames_pct: float = 100.0
+
+
+class SceneMatchmoveSolveSpec(BaseModel):
+    """Per-scene VFX camera matchmove, distortion grid & rolling-shutter spec (PM-FEAT-043)."""
+    scene_index: int
+    scene_title: str
+    focal_length_mm: float
+    sensor_format: str
+    distortion_model: LensDistortionModelEnum
+    distortion_coeffs: BrownConradyCoeffSpec
+    shutter_type: ShutterReadoutTypeEnum
+    sensor_readout_ms: float
+    pan_angular_vel_dps: float
+    rolling_shutter_skew_px: float
+    nodal_offset_mm: float
+    witness_fiducial_count: int
+    fiducial_tracks: List[MatchmoveFiducialTrackSpec] = Field(default_factory=list)
+    reprojection_rmse_px: float
+    solve_status: MatchmoveSolveStatusEnum
+    nuke_camera_chan_filename: str = "camera_track_solve.chan"
+    stmap_uv_hash: str = ""
+
+
+class MasterMatchmoveManifest(BaseModel):
+    """Master VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Manifest (PM-FEAT-043)."""
+    project_title: str
+    solve_engine_version: str = "2.22.0"
+    fps: float = 24.0
+    base_resolution_px: str = "3840x2160"
+    max_reprojection_rmse_px: float
+    mean_overscan_pad_pct: float
+    subpixel_pass_count: int
+    flagged_scene_indices: List[int] = Field(default_factory=list)
+    lens_grid_slate_code: str
+    scene_solves: List[SceneMatchmoveSolveSpec] = Field(default_factory=list)
+
+
+# ==============================================================================
+# PM-FEAT-044: Prompt A/B Benchmark Harness, Attention Budget & Coherence Engine
+# ==============================================================================
+
+
+class PromptVariantStrategyEnum(str, Enum):
+    """Prompt A/B variant synthesis strategy (PM-FEAT-044)."""
+    BASELINE_CONTROL = "baseline_control"
+    KINETIC_COMPRESSED = "kinetic_compressed"
+    CONFLICT_RECONCILED = "conflict_reconciled"
+
+
+class AttentionRiskLevelEnum(str, Enum):
+    """Prompt attention budget telemetry saturation risk tier (PM-FEAT-044)."""
+    OPTIMAL = "optimal"
+    MODERATE_BLOAT = "moderate_bloat"
+    SATURATED = "saturated"
+
+
+class CrossDeptConflictSeverityEnum(str, Enum):
+    """Cross-department prompt/spec conflict severity tier (PM-FEAT-044)."""
+    INFO = "info"
+    WARNING = "warning"
+    CRITICAL = "critical"
+
+
+class CrossDeptConflictSpec(BaseModel):
+    """Detected cross-department divergence and reconciliation patch (PM-FEAT-044)."""
+    conflict_id: str
+    scene_index: int
+    source_dept_a: str
+    source_dept_b: str
+    axis: str
+    severity: CrossDeptConflictSeverityEnum
+    observed_mismatch: str
+    reconciliation_patch: str
+
+
+class AttentionBudgetMetricsSpec(BaseModel):
+    """Token/prose attention budget and 5-pillar CRAFT entropy metrics (PM-FEAT-044)."""
+    raw_word_count: int
+    clean_prose_word_count: int
+    machine_token_count: int
+    telemetry_overhead_pct: float
+    craft_pillar_entropy: float
+    attention_efficiency_score: float
+    risk_level: AttentionRiskLevelEnum
+
+
+class PromptVariantCandidateSpec(BaseModel):
+    """Evaluated A/B prompt variant candidate scorecard (PM-FEAT-044)."""
+    variant_id: str
+    strategy: PromptVariantStrategyEnum
+    candidate_prompt: str
+    clean_prose_preview: str
+    audit_score: float
+    coherence_score: float
+    attention_efficiency_score: float
+    composite_benchmark_score: float
+    delta_vs_baseline: float
+    prompt_sha256_prefix: str
+    recommended_winner: bool = False
+
+
+class ScenePromptABSpec(BaseModel):
+    """Per-scene prompt A/B benchmark winner, attention budget & conflict report (PM-FEAT-044)."""
+    scene_index: int
+    scene_title: str
+    winning_variant_id: str
+    winning_strategy: PromptVariantStrategyEnum
+    baseline_score: float
+    winner_score: float
+    expected_lift_pts: float
+    attention_budget: AttentionBudgetMetricsSpec
+    conflicts: List[CrossDeptConflictSpec] = Field(default_factory=list)
+    variants: List[PromptVariantCandidateSpec] = Field(default_factory=list)
+
+
+class MasterPromptABManifest(BaseModel):
+    """Master Prompt A/B Benchmark & Cross-Department Coherence Manifest (PM-FEAT-044)."""
+    project_title: str
+    benchmark_version: str = "2.22.0"
+    total_variants_evaluated: int
+    mean_baseline_score: float
+    mean_winner_score: float
+    mean_lift_pts: float
+    total_cross_dept_conflicts: int
+    critical_conflicts_count: int
+    mean_attention_efficiency: float
+    winner_distribution: Dict[str, int] = Field(default_factory=dict)
+    scene_benchmarks: List[ScenePromptABSpec] = Field(default_factory=list)
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -4159,13 +4342,23 @@ class ScenePromptSpec(BaseModel):
     )
     location_feasibility: Optional[SceneLocationFeasibilitySpec] = Field(
         default=None,
-        validation_alias=AliasChoices("location_feasibility", "location_scout"),
+        validation_alias=AliasChoices("location_feasibility", "location_scout", "location_scout_spec"),
         description="Scene location scout feasibility, solar window, acoustic floor, and power draw (PM-FEAT-041)"
     )
     usd_stage_spec: Optional[SceneUsdStageSpec] = Field(
         default=None,
         validation_alias=AliasChoices("usd_stage_spec", "usd_stage"),
         description="Scene OpenUSD 3D pre-vis stage graph & spatial collision gate spec (PM-FEAT-042)"
+    )
+    matchmove_solve_spec: Optional[SceneMatchmoveSolveSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("matchmove_solve_spec", "matchmove_solve"),
+        description="Scene VFX camera matchmove, Brown-Conrady distortion & rolling shutter spec (PM-FEAT-043)"
+    )
+    prompt_ab_spec: Optional[ScenePromptABSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("prompt_ab_spec", "prompt_ab"),
+        description="Scene prompt A/B benchmark, attention budget & cross-dept conflict spec (PM-FEAT-044)"
     )
 
     @model_validator(mode="before")
@@ -4485,6 +4678,62 @@ class ScenePromptSpec(BaseModel):
     def jsa_spec(self, value: Optional[SceneSafetyRiskSpec]) -> None:
         self.safety_risk = value
 
+    @property
+    def location_scout_spec(self) -> Optional[SceneLocationFeasibilitySpec]:
+        return self.location_feasibility
+
+    @location_scout_spec.setter
+    def location_scout_spec(self, value: Optional[SceneLocationFeasibilitySpec]) -> None:
+        self.location_feasibility = value
+
+    @property
+    def usd_stage(self) -> Optional[SceneUsdStageSpec]:
+        return self.usd_stage_spec
+
+    @usd_stage.setter
+    def usd_stage(self, value: Optional[SceneUsdStageSpec]) -> None:
+        self.usd_stage_spec = value
+
+    @property
+    def color_scopes(self) -> Optional[SceneScopeTelemetrySpec]:
+        return self.color_scopes_spec
+
+    @color_scopes.setter
+    def color_scopes(self, value: Optional[SceneScopeTelemetrySpec]) -> None:
+        self.color_scopes_spec = value
+
+    @property
+    def voice_ducking(self) -> Optional[SceneVoiceDuckingSpec]:
+        return self.voice_ducking_spec
+
+    @voice_ducking.setter
+    def voice_ducking(self, value: Optional[SceneVoiceDuckingSpec]) -> None:
+        self.voice_ducking_spec = value
+
+    @property
+    def imf_cpl(self) -> Optional[ImfCompositionPlaylistSpec]:
+        return self.imf_dcp_profile
+
+    @imf_cpl.setter
+    def imf_cpl(self, value: Optional[ImfCompositionPlaylistSpec]) -> None:
+        self.imf_dcp_profile = value
+
+    @property
+    def matchmove_solve(self) -> Optional[SceneMatchmoveSolveSpec]:
+        return self.matchmove_solve_spec
+
+    @matchmove_solve.setter
+    def matchmove_solve(self, value: Optional[SceneMatchmoveSolveSpec]) -> None:
+        self.matchmove_solve_spec = value
+
+    @property
+    def prompt_ab(self) -> Optional[ScenePromptABSpec]:
+        return self.prompt_ab_spec
+
+    @prompt_ab.setter
+    def prompt_ab(self, value: Optional[ScenePromptABSpec]) -> None:
+        self.prompt_ab_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -4506,6 +4755,27 @@ class ScenePromptSpec(BaseModel):
             return
         if name in ("motion_graphics", "gfx_spec"):
             super().__setattr__("motion_graphics_spec", value)
+            return
+        if name == "location_scout_spec":
+            super().__setattr__("location_feasibility", value)
+            return
+        if name == "usd_stage":
+            super().__setattr__("usd_stage_spec", value)
+            return
+        if name == "color_scopes":
+            super().__setattr__("color_scopes_spec", value)
+            return
+        if name == "voice_ducking":
+            super().__setattr__("voice_ducking_spec", value)
+            return
+        if name == "imf_cpl":
+            super().__setattr__("imf_dcp_profile", value)
+            return
+        if name == "matchmove_solve":
+            super().__setattr__("matchmove_solve_spec", value)
+            return
+        if name == "prompt_ab":
+            super().__setattr__("prompt_ab_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -4839,6 +5109,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_usd_stage", "usd_stage_manifest", "usd_stage"),
         description="Master OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate Manifest (PM-FEAT-042)"
     )
+    master_matchmove: Optional[MasterMatchmoveManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_matchmove", "matchmove_manifest", "vfx_matchmove"),
+        description="Master VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Manifest (PM-FEAT-043)"
+    )
+    master_prompt_ab: Optional[MasterPromptABManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_prompt_ab", "prompt_ab_manifest", "prompt_ab"),
+        description="Master Prompt A/B Benchmark & Cross-Department Coherence Manifest (PM-FEAT-044)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -5047,6 +5327,10 @@ class MasterProductionBible(BaseModel):
             "location_scout": "master_location_scout",
             "usd_stage_manifest": "master_usd_stage",
             "usd_stage": "master_usd_stage",
+            "matchmove_manifest": "master_matchmove",
+            "vfx_matchmove": "master_matchmove",
+            "prompt_ab_manifest": "master_prompt_ab",
+            "prompt_ab": "master_prompt_ab",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -5250,6 +5534,38 @@ class MasterProductionBible(BaseModel):
     def usd_stage(self, value: Optional[MasterUsdStageManifest]) -> None:
         super().__setattr__("master_usd_stage", value)
 
+    @property
+    def matchmove_manifest(self) -> Optional[MasterMatchmoveManifest]:
+        return self.master_matchmove
+
+    @matchmove_manifest.setter
+    def matchmove_manifest(self, value: Optional[MasterMatchmoveManifest]) -> None:
+        super().__setattr__("master_matchmove", value)
+
+    @property
+    def vfx_matchmove(self) -> Optional[MasterMatchmoveManifest]:
+        return self.master_matchmove
+
+    @vfx_matchmove.setter
+    def vfx_matchmove(self, value: Optional[MasterMatchmoveManifest]) -> None:
+        super().__setattr__("master_matchmove", value)
+
+    @property
+    def prompt_ab_manifest(self) -> Optional[MasterPromptABManifest]:
+        return self.master_prompt_ab
+
+    @prompt_ab_manifest.setter
+    def prompt_ab_manifest(self, value: Optional[MasterPromptABManifest]) -> None:
+        super().__setattr__("master_prompt_ab", value)
+
+    @property
+    def prompt_ab(self) -> Optional[MasterPromptABManifest]:
+        return self.master_prompt_ab
+
+    @prompt_ab.setter
+    def prompt_ab(self, value: Optional[MasterPromptABManifest]) -> None:
+        super().__setattr__("master_prompt_ab", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -5299,6 +5615,8 @@ class AuditResult(BaseModel):
     archive_vault_compliant: bool = True
     location_scout_compliant: bool = True
     usd_stage_compliant: bool = True
+    matchmove_compliant: bool = True
+    prompt_ab_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -5413,7 +5731,7 @@ class PersonaReviewResult(BaseModel):
 
 class ProductCouncilReport(BaseModel):
     """Unified 100-point 4-persona Product Council evaluation report with Senior PM roadmap."""
-    version: str = "2.21.0"
+    version: str = "2.22.0"
     project_title: str = ""
     timestamp: str = ""
     overall_score: float = Field(default=100.0, ge=0.0, le=100.0)
@@ -5803,6 +6121,23 @@ __all__ = [
     "SpatialCollisionCheckSpec",
     "SceneUsdStageSpec",
     "MasterUsdStageManifest",
+    # PM-FEAT-043: VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry
+    "LensDistortionModelEnum",
+    "ShutterReadoutTypeEnum",
+    "MatchmoveSolveStatusEnum",
+    "BrownConradyCoeffSpec",
+    "MatchmoveFiducialTrackSpec",
+    "SceneMatchmoveSolveSpec",
+    "MasterMatchmoveManifest",
+    # PM-FEAT-044: Prompt A/B Benchmark Harness, Attention Budget & Coherence Engine
+    "PromptVariantStrategyEnum",
+    "AttentionRiskLevelEnum",
+    "CrossDeptConflictSeverityEnum",
+    "CrossDeptConflictSpec",
+    "AttentionBudgetMetricsSpec",
+    "PromptVariantCandidateSpec",
+    "ScenePromptABSpec",
+    "MasterPromptABManifest",
     "load_bible_from_json",
 ]
 

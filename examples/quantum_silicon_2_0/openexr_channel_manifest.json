@@ -76,5 +76,6 @@
       "pure_copper_specular": "0x30067104"
     }
   },
-  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive"
+  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive",
+  "ocioConfig": "aces_1.3"
 }

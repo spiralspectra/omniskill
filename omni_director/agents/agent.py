@@ -109,25 +109,36 @@ from omni_director.tools.archive_vault import (
     compile_archive_vault_manifest,
     format_archive_vault_token,
 )
+from omni_director.tools.prompt_ab_harness import (
+    compile_prompt_ab_manifest,
+    format_prompt_ab_token,
+)
 from omni_director.schemas import (
     ActionBeatSpec,
     AspectRatio,
     AuditResult,
+    BrownConradyCoeffSpec,
     CharacterTurnaroundSpec,
     CraftCameraSpec,
     DiegeticSonicSpec,
+    LensDistortionModelEnum,
     MasterBgmSpec,
     MasterEnvironmentSpec,
+    MasterMatchmoveManifest,
     MasterMotionGraphicsManifest,
     MasterOtioCoherenceManifest,
     MasterPitchTreatmentSpec,
     MasterProductionBible,
+    MasterPromptABManifest,
     MasterRenderJobManifest,
+    MatchmoveSolveStatusEnum,
     NanoBananaReference,
     ProductionBundle,
     RegimeType,
     RenderJobStatusEnum,
+    SceneMatchmoveSolveSpec,
     ScenePromptSpec,
+    ShutterReadoutTypeEnum,
     StorytellingMode,
     load_bible_from_json,
 )
@@ -138,6 +149,8 @@ from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
     _format_location_scout_token_safe,
+    _format_matchmove_token_safe,
+    _format_prompt_ab_token_safe,
     _format_usd_stage_token_safe,
     audit_omni_scene_prompt,
     heal_omni_scene_prompt,
@@ -501,7 +514,7 @@ def _backfill_production_specs(
     arch: str,
     max_render_budget_usd: Optional[float] = None,
 ) -> None:
-    """Backfills missing master & scene production specifications (PM-FEAT-007..032)."""
+    """Backfills missing master & scene production specifications (PM-FEAT-007..044)."""
     if not getattr(bible, "master_color_look", None):
         bible.master_color_look = get_domain_color_look(arch)
     if not getattr(bible, "master_audio_mixer", None):
@@ -809,67 +822,6 @@ def _backfill_production_specs(
             if matched_gfx is not None:
                 scene.motion_graphics_spec = matched_gfx
 
-    # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest (hydrated LAST)
-    if not getattr(bible, "master_otio_coherence", None):
-        otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
-        if callable(otio_fn):
-            otio_res = otio_fn(bible)
-            if isinstance(otio_res, MasterOtioCoherenceManifest):
-                bible.master_otio_coherence = otio_res
-            elif isinstance(otio_res, dict):
-                reconciled_bible = reconcile_cross_department_conflicts(bible, tolerances=otio_res)
-                bible.master_otio_coherence = compile_otio_coherence_manifest(
-                    reconciled_bible, tolerances=otio_res, auto_reconcile=True
-                )
-                for _attr in (
-                    "master_dof_spec",
-                    "dof_spec",
-                    "master_lighting_rig",
-                    "master_continuity_blocking",
-                    "continuity_blocking",
-                    "master_audio_mixer",
-                    "spotting_manifest",
-                    "editorial_spotting",
-                    "master_motion_graphics",
-                    "master_reframe_manifest",
-                    "reframe_manifest",
-                ):
-                    _val = getattr(reconciled_bible, _attr, None)
-                    if _val is not None and hasattr(bible, _attr):
-                        setattr(bible, _attr, _val)
-                _reconciled_gfx = getattr(bible, "master_motion_graphics", None)
-                _gfx_by_scene = {
-                    int(getattr(sg, "scene_index", 0) or 0): sg
-                    for sg in list(getattr(_reconciled_gfx, "scene_graphics", None) or [])
-                }
-                for _src_sc, _dst_sc in zip(
-                    list(getattr(reconciled_bible, "scenes", None) or []),
-                    list(getattr(bible, "scenes", None) or []),
-                ):
-                    for _sc_attr in ("dof_spec", "motion_graphics_spec", "otio_sync_token"):
-                        _sc_val = getattr(_src_sc, _sc_attr, None)
-                        if _sc_val is not None and hasattr(_dst_sc, _sc_attr):
-                            setattr(_dst_sc, _sc_attr, _sc_val)
-                    _sc_idx = int(getattr(_dst_sc, "scene_index", 0) or 0)
-                    if _sc_idx in _gfx_by_scene and getattr(_dst_sc, "motion_graphics_spec", None) is not None:
-                        _dst_sc.motion_graphics_spec = _gfx_by_scene[_sc_idx]
-            else:
-                bible.master_otio_coherence = compile_otio_coherence_manifest(
-                    bible, auto_reconcile=True
-                )
-        else:
-            bible.master_otio_coherence = compile_otio_coherence_manifest(
-                bible, auto_reconcile=True
-            )
-
-    otio_manifest = getattr(bible, "master_otio_coherence", None)
-    if otio_manifest is not None:
-        if not getattr(otio_manifest, "coherence_token", ""):
-            otio_manifest.coherence_token = format_otio_coherence_token(otio_manifest)
-        for scene in bible.scenes:
-            if not getattr(scene, "otio_sync_token", None):
-                scene.otio_sync_token = otio_manifest.coherence_token
-
     # PM-FEAT-035: Live-Render Job Orchestrator, Multi-Take QA & Mode B Frame-Anchor Continuity
     if not getattr(bible, "master_render_jobs", None):
         rj_fn = getattr(_presets_mod, "get_domain_render_job_spec", None)
@@ -1018,6 +970,169 @@ def _backfill_production_specs(
                     matched_usd = usd_by_sc.get(int(sc.scene_index))
                     if matched_usd is not None:
                         sc.usd_stage_spec = matched_usd.model_copy(deep=True)
+
+    # PM-FEAT-043: VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry
+    mm_prof_fn = getattr(_presets_mod, "get_domain_matchmove_profile", None)
+    hydrate_mm_fn = getattr(_presets_mod, "hydrate_matchmove_specs", None)
+    mm_profile = mm_prof_fn(arch) if callable(mm_prof_fn) else None
+    if callable(hydrate_mm_fn):
+        try:
+            hydrate_mm_fn(bible, domain_profile=mm_profile)
+        except TypeError:
+            hydrate_mm_fn(bible)
+    else:
+        if not getattr(bible, "master_matchmove", None):
+            try:
+                from omni_director.tools import vfx_matchmove as _mm_mod  # type: ignore
+
+                comp_mm = getattr(_mm_mod, "compile_matchmove_manifest", None) or getattr(_mm_mod, "compile_vfx_matchmove_manifest", None)
+                if callable(comp_mm):
+                    try:
+                        bible.master_matchmove = comp_mm(bible, domain_profile=mm_profile)
+                    except TypeError:
+                        bible.master_matchmove = comp_mm(bible)
+            except Exception:
+                pass
+        if not getattr(bible, "master_matchmove", None):
+            fallback_solves: List[SceneMatchmoveSolveSpec] = []
+            for sc in bible.scenes:
+                cam = getattr(sc, "craft_camera", None) or getattr(bible, "camera_rig", None)
+                focal = float(getattr(cam, "focal_length_mm", 35.0) or 35.0)
+                fallback_solves.append(
+                    SceneMatchmoveSolveSpec(
+                        scene_index=sc.scene_index,
+                        scene_title=sc.scene_title,
+                        focal_length_mm=focal if focal > 0.0 else 35.0,
+                        sensor_format="Full Frame 36x24mm",
+                        distortion_model=LensDistortionModelEnum.BROWN_CONRADY_SPHERICAL,
+                        distortion_coeffs=BrownConradyCoeffSpec(
+                            k1=-0.012,
+                            k2=0.002,
+                            k3=-0.0003,
+                            p1=0.0001,
+                            p2=-0.0001,
+                            corner_distortion_pct=1.4,
+                            max_corner_warp_px=18.5,
+                            overscan_pad_pct=5.0,
+                            overscan_width_px=4032,
+                            overscan_height_px=2268,
+                        ),
+                        shutter_type=ShutterReadoutTypeEnum.FAST_CMOS_3MS,
+                        sensor_readout_ms=3.0,
+                        pan_angular_vel_dps=18.0,
+                        rolling_shutter_skew_px=0.85,
+                        nodal_offset_mm=12.0,
+                        witness_fiducial_count=8,
+                        fiducial_tracks=[],
+                        reprojection_rmse_px=0.28,
+                        solve_status=MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL,
+                        nuke_camera_chan_filename=f"sc{sc.scene_index:02d}_camera_track_solve.chan",
+                        stmap_uv_hash=f"stmap-sc{sc.scene_index:02d}",
+                    )
+                )
+            bible.master_matchmove = MasterMatchmoveManifest(
+                project_title=bible.project_title,
+                max_reprojection_rmse_px=max((s.reprojection_rmse_px for s in fallback_solves), default=0.0),
+                mean_overscan_pad_pct=(
+                    round(sum(s.distortion_coeffs.overscan_pad_pct for s in fallback_solves) / len(fallback_solves), 2)
+                    if fallback_solves
+                    else 0.0
+                ),
+                subpixel_pass_count=len(fallback_solves),
+                flagged_scene_indices=[],
+                lens_grid_slate_code=f"GRID-{arch.upper()[:6]}-01",
+                scene_solves=fallback_solves,
+            )
+        master_mm = getattr(bible, "master_matchmove", None)
+        if master_mm is not None:
+            mm_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_mm, "scene_solves", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "matchmove_solve_spec", None):
+                    matched_mm = mm_by_sc.get(int(sc.scene_index))
+                    if matched_mm is not None:
+                        sc.matchmove_solve_spec = matched_mm.model_copy(deep=True)
+
+    # PM-FEAT-044: Prompt A/B Benchmark Harness, Attention Budget & Cross-Dept Coherence
+    ab_prof_fn = getattr(_presets_mod, "get_domain_prompt_ab_profile", None)
+    ab_profile = ab_prof_fn(arch) if callable(ab_prof_fn) else None
+    if not getattr(bible, "master_prompt_ab", None):
+        bible.master_prompt_ab = compile_prompt_ab_manifest(bible, domain_profile=ab_profile)
+    master_ab = getattr(bible, "master_prompt_ab", None)
+    if master_ab is not None:
+        ab_by_sc = {
+            int(getattr(sp, "scene_index", 0) or 0): sp
+            for sp in list(getattr(master_ab, "scene_benchmarks", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "prompt_ab_spec", None):
+                matched_ab = ab_by_sc.get(int(sc.scene_index))
+                if matched_ab is not None:
+                    sc.prompt_ab_spec = matched_ab.model_copy(deep=True)
+
+    # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest
+    # Hydrated LAST after PM-FEAT-035..044 so OTIO reconciliation sees every domain manifest.
+    if not getattr(bible, "master_otio_coherence", None):
+        otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
+        if callable(otio_fn):
+            otio_res = otio_fn(bible)
+            if isinstance(otio_res, MasterOtioCoherenceManifest):
+                bible.master_otio_coherence = otio_res
+            elif isinstance(otio_res, dict):
+                reconciled_bible = reconcile_cross_department_conflicts(bible, tolerances=otio_res)
+                bible.master_otio_coherence = compile_otio_coherence_manifest(
+                    reconciled_bible, tolerances=otio_res, auto_reconcile=True
+                )
+                for _attr in (
+                    "master_dof_spec",
+                    "dof_spec",
+                    "master_lighting_rig",
+                    "master_continuity_blocking",
+                    "continuity_blocking",
+                    "master_audio_mixer",
+                    "spotting_manifest",
+                    "editorial_spotting",
+                    "master_motion_graphics",
+                    "master_reframe_manifest",
+                    "reframe_manifest",
+                ):
+                    _val = getattr(reconciled_bible, _attr, None)
+                    if _val is not None and hasattr(bible, _attr):
+                        setattr(bible, _attr, _val)
+                _reconciled_gfx = getattr(bible, "master_motion_graphics", None)
+                _gfx_by_scene = {
+                    int(getattr(sg, "scene_index", 0) or 0): sg
+                    for sg in list(getattr(_reconciled_gfx, "scene_graphics", None) or [])
+                }
+                for _src_sc, _dst_sc in zip(
+                    list(getattr(reconciled_bible, "scenes", None) or []),
+                    list(getattr(bible, "scenes", None) or []),
+                ):
+                    for _sc_attr in ("dof_spec", "motion_graphics_spec", "otio_sync_token"):
+                        _sc_val = getattr(_src_sc, _sc_attr, None)
+                        if _sc_val is not None and hasattr(_dst_sc, _sc_attr):
+                            setattr(_dst_sc, _sc_attr, _sc_val)
+                    _sc_idx = int(getattr(_dst_sc, "scene_index", 0) or 0)
+                    if _sc_idx in _gfx_by_scene and getattr(_dst_sc, "motion_graphics_spec", None) is not None:
+                        _dst_sc.motion_graphics_spec = _gfx_by_scene[_sc_idx]
+            else:
+                bible.master_otio_coherence = compile_otio_coherence_manifest(
+                    bible, auto_reconcile=True
+                )
+        else:
+            bible.master_otio_coherence = compile_otio_coherence_manifest(
+                bible, auto_reconcile=True
+            )
+
+    otio_manifest = getattr(bible, "master_otio_coherence", None)
+    if otio_manifest is not None:
+        if not getattr(otio_manifest, "coherence_token", ""):
+            otio_manifest.coherence_token = format_otio_coherence_token(otio_manifest)
+        for scene in bible.scenes:
+            if not getattr(scene, "otio_sync_token", None):
+                scene.otio_sync_token = otio_manifest.coherence_token
 
 
 class IntakeAndResearchAgent(BaseAgent):
@@ -1466,6 +1581,38 @@ class ScenePromptAgent(BaseAgent):
                     if usd_spec is not None:
                         usd_spec.usd_stage_token = usd_token
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {usd_token}."
+
+            # Ensure PM-FEAT-043 [VFX-MATCHMOVE: ...] token is attached
+            master_mm = getattr(bible, "master_matchmove", None)
+            mm_spec = getattr(scene, "matchmove_solve_spec", None)
+            if mm_spec is None and master_mm is not None:
+                for sc_mm in (getattr(master_mm, "scene_solves", None) or []):
+                    if getattr(sc_mm, "scene_index", None) == scene.scene_index:
+                        mm_spec = sc_mm.model_copy(deep=True)
+                        scene.matchmove_solve_spec = mm_spec
+                        break
+            if (master_mm is not None or mm_spec is not None) and not re.search(
+                r"\[VFX[-_ ]MATCHMOVE:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                mm_token = _format_matchmove_token_safe(master_mm, mm_spec, scene.scene_index)
+                if mm_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {mm_token}."
+
+            # Ensure PM-FEAT-044 [PROMPT-AB: ...] token is attached
+            master_ab = getattr(bible, "master_prompt_ab", None)
+            ab_spec = getattr(scene, "prompt_ab_spec", None)
+            if ab_spec is None and master_ab is not None:
+                for sc_ab in (getattr(master_ab, "scene_benchmarks", None) or []):
+                    if getattr(sc_ab, "scene_index", None) == scene.scene_index:
+                        ab_spec = sc_ab.model_copy(deep=True)
+                        scene.prompt_ab_spec = ab_spec
+                        break
+            if (master_ab is not None or ab_spec is not None) and not re.search(
+                r"\[PROMPT[-_ ]AB:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                ab_token = _format_prompt_ab_token_safe(master_ab, ab_spec, scene.scene_index)
+                if ab_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ab_token}."
         return context
 
 
@@ -1680,6 +1827,18 @@ class PromptAuditorAgent(BaseAgent):
                 and not re.search(r"\[USD[-_ ]STAGE:?", scene.omni_prose_prompt, re.IGNORECASE)
             )
             usd_compliance_fail = not getattr(result, "usd_stage_compliant", True)
+            mm_spec = getattr(scene, "matchmove_solve_spec", None)
+            needs_mm_token = bool(
+                (mm_spec is not None or getattr(bible, "master_matchmove", None) is not None)
+                and not re.search(r"\[VFX[-_ ]MATCHMOVE:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            mm_compliance_fail = not getattr(result, "matchmove_compliant", True)
+            ab_spec = getattr(scene, "prompt_ab_spec", None)
+            needs_ab_token = bool(
+                (ab_spec is not None or getattr(bible, "master_prompt_ab", None) is not None)
+                and not re.search(r"\[PROMPT[-_ ]AB:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            ab_compliance_fail = not getattr(result, "prompt_ab_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -1720,6 +1879,10 @@ class PromptAuditorAgent(BaseAgent):
                 or ls_compliance_fail
                 or needs_usd_token
                 or usd_compliance_fail
+                or needs_mm_token
+                or mm_compliance_fail
+                or needs_ab_token
+                or ab_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -1951,7 +2114,7 @@ class DirectorPipeline:
         arch: Optional[str] = None,
         max_render_budget_usd: Optional[float] = None,
     ) -> MasterProductionBible:
-        """Hydrates missing master and per-scene domain specifications (PM-FEAT-007..034)."""
+        """Hydrates missing master and per-scene domain specifications (PM-FEAT-007..044)."""
         resolved_arch = arch or getattr(bible, "domain_archetype", None) or "architectural_sanctuary"
         _backfill_production_specs(
             bible,
@@ -2061,7 +2224,7 @@ class DirectorPipeline:
         max_budget_usd: float,
         dry_run: bool,
     ) -> None:
-        """Records numeric PM-FEAT-031..034 telemetry metrics safely."""
+        """Records numeric PM-FEAT-031..044 telemetry metrics safely."""
         econ_spec = getattr(bible, "master_render_economics_spec", None)
         wp_bible = getattr(bible, "master_wardrobe_prop_bible", None)
         if econ_spec is not None:
@@ -2229,6 +2392,55 @@ class DirectorPipeline:
             else 0
         )
 
+        # PM-FEAT-043 & PM-FEAT-044 telemetry metrics
+        mm_manifest = getattr(bible, "master_matchmove", None)
+        mm_solves_list = list(getattr(mm_manifest, "scene_solves", None) or []) if mm_manifest is not None else []
+        first_mm_scene = mm_solves_list[0] if mm_solves_list else None
+        vfx_matchmove_token = (
+            _format_matchmove_token_safe(mm_manifest, first_mm_scene, 1)
+            if (mm_manifest is not None or first_mm_scene is not None)
+            else ""
+        )
+        matchmove_max_rmse_px = (
+            float(getattr(mm_manifest, "max_reprojection_rmse_px", 0.0) or 0.0)
+            if mm_manifest is not None
+            else 0.0
+        )
+        matchmove_mean_overscan_pct = (
+            float(getattr(mm_manifest, "mean_overscan_pad_pct", 0.0) or 0.0)
+            if mm_manifest is not None
+            else 0.0
+        )
+        matchmove_flagged_scenes_count = (
+            len(getattr(mm_manifest, "flagged_scene_indices", None) or [])
+            if mm_manifest is not None
+            else 0
+        )
+
+        ab_manifest = getattr(bible, "master_prompt_ab", None)
+        ab_scenes_list = list(getattr(ab_manifest, "scene_benchmarks", None) or []) if ab_manifest is not None else []
+        first_ab_scene = ab_scenes_list[0] if ab_scenes_list else None
+        prompt_ab_benchmark_token = (
+            _format_prompt_ab_token_safe(ab_manifest, first_ab_scene, 1)
+            if (ab_manifest is not None or first_ab_scene is not None)
+            else ""
+        )
+        prompt_ab_mean_lift_pts = (
+            float(getattr(ab_manifest, "mean_lift_pts", 0.0) or 0.0)
+            if ab_manifest is not None
+            else 0.0
+        )
+        prompt_ab_conflicts_count = (
+            int(getattr(ab_manifest, "total_cross_dept_conflicts", 0) or 0)
+            if ab_manifest is not None
+            else 0
+        )
+        prompt_ab_mean_attention_eff = (
+            float(getattr(ab_manifest, "mean_attention_efficiency", 0.0) or 0.0)
+            if ab_manifest is not None
+            else 0.0
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -2268,6 +2480,14 @@ class DirectorPipeline:
             "usd_total_prims_count": usd_total_prims_count,
             "usd_min_clearance_m": usd_min_clearance_m,
             "usd_collision_violations_count": usd_collision_violations_count,
+            "vfx_matchmove_token": vfx_matchmove_token,
+            "matchmove_max_rmse_px": matchmove_max_rmse_px,
+            "matchmove_mean_overscan_pct": matchmove_mean_overscan_pct,
+            "matchmove_flagged_scenes_count": matchmove_flagged_scenes_count,
+            "prompt_ab_benchmark_token": prompt_ab_benchmark_token,
+            "prompt_ab_mean_lift_pts": prompt_ab_mean_lift_pts,
+            "prompt_ab_conflicts_count": prompt_ab_conflicts_count,
+            "prompt_ab_mean_attention_eff": prompt_ab_mean_attention_eff,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

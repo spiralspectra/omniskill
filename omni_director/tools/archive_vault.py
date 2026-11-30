@@ -66,6 +66,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "reframe", "cutdown", ".fbx", ".kml", ".gpx",
             "production_stage.usda", "usd_stage_manifest", "stage_rigging_report",
             "usd_stage", "stage_rigging", ".usda",
+            "camera_track_solve", ".chan", "vfx_matchmove",
         )
     ):
         if "ad_script" in name:
@@ -89,7 +90,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "aicp_bid", "production_budget", "wardrobe_prop", "prop_continuity",
             "art_dept", "coherence_",
             "location_scout_manifest", "solar_shoot_windows", "tech_scout_report",
-            "location_scout",
+            "location_scout", "prompt_ab", "prompt_variant", "prompt_coherence",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -141,6 +142,7 @@ def _guess_mime_type(filename: str) -> str:
         ".txt": "text/plain",
         ".sh": "application/x-sh",
         ".usda": "text/plain",
+        ".chan": "text/plain",
     }
     if ext in custom:
         return custom[ext]

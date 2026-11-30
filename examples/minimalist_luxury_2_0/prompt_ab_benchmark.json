@@ -1,0 +1,178 @@
+{
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "benchmark_version": "2.22.0",
+  "total_variants_evaluated": 6,
+  "mean_baseline_score": 94.25,
+  "mean_winner_score": 97.31,
+  "mean_lift_pts": 3.06,
+  "total_cross_dept_conflicts": 4,
+  "critical_conflicts_count": 0,
+  "mean_attention_efficiency": 93.02,
+  "winner_distribution": {
+    "conflict_reconciled": 2
+  },
+  "scene_benchmarks": [
+    {
+      "scene_index": 1,
+      "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
+      "winning_variant_id": "SC01_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 95.09,
+      "winner_score": 97.05,
+      "expected_lift_pts": 1.96,
+      "attention_budget": {
+        "raw_word_count": 93,
+        "clean_prose_word_count": 93,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.919,
+        "attention_efficiency_score": 96.35,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC01_KELVIN",
+          "scene_index": 1,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 3777K by 1823K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC01_LUMA_CONTRAST",
+          "scene_index": 1,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=40.7 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC01_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 50mm Prime on Steadicam Ultra with gentle vertical float with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Rhythmic stiletto heel clicks on polished marble and Subtle perfume atomizer mist spray.",
+          "clean_prose_preview": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and ",
+          "audit_score": 98.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 96.35,
+          "composite_benchmark_score": 95.09,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "b4260203f893",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 50mm Prime on Steadicam Ultra with gentle vertical float with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Rhythmic stiletto heel clicks on polished marble and Subtle perfume atomizer mist spray.",
+          "clean_prose_preview": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and ",
+          "audit_score": 98.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 96.35,
+          "composite_benchmark_score": 96.14,
+          "delta_vs_baseline": 1.05,
+          "prompt_sha256_prefix": "b4260203f893",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 50mm Prime on Steadicam Ultra with gentle vertical float with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Rhythmic stiletto heel clicks on polished marble and Subtle perfume atomizer mist spray. Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and ",
+          "audit_score": 98.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 94.02,
+          "composite_benchmark_score": 97.05,
+          "delta_vs_baseline": 1.96,
+          "prompt_sha256_prefix": "3a5d68517f9e",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
+      "winning_variant_id": "SC02_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 93.42,
+      "winner_score": 97.58,
+      "expected_lift_pts": 4.16,
+      "attention_budget": {
+        "raw_word_count": 93,
+        "clean_prose_word_count": 93,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.7709,
+        "attention_efficiency_score": 89.69,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC02_KELVIN",
+          "scene_index": 2,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 3777K by 1823K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC02_LUMA_CONTRAST",
+          "scene_index": 2,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=41.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC02_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining continuity with keyframe <image_3>. 50mm Prime on Steadicam Ultra with gentle vertical float maneuver at eye-level with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Rhythmic stiletto heel clicks on polished marble and atmospheric air wash.",
+          "clean_prose_preview": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining cont",
+          "audit_score": 98.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 89.69,
+          "composite_benchmark_score": 93.42,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "3861f3867373",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining continuity with keyframe <image_3>. 50mm Prime on Steadicam Ultra with gentle vertical float maneuver at eye-level with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Rhythmic stiletto heel clicks on polished marble and atmospheric air wash. Balanced wide-to-medium framing with clean foreground depth.",
+          "clean_prose_preview": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining cont",
+          "audit_score": 98.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 97.25,
+          "composite_benchmark_score": 96.36,
+          "delta_vs_baseline": 2.94,
+          "prompt_sha256_prefix": "3776ac11d7fb",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining continuity with keyframe <image_3>. 50mm Prime on Steadicam Ultra with gentle vertical float maneuver at eye-level with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Rhythmic stiletto heel clicks on polished marble and atmospheric air wash. Balanced wide-to-medium framing with clean foreground depth. Harmonize key and ambient color balance around 4700K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining cont",
+          "audit_score": 98.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 96.11,
+          "composite_benchmark_score": 97.58,
+          "delta_vs_baseline": 4.16,
+          "prompt_sha256_prefix": "34a14ed78704",
+          "recommended_winner": true
+        }
+      ]
+    }
+  ]
+}

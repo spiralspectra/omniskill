@@ -1,0 +1,13 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,The Soho Approach,SC01_V_A,baseline_control,93.00,88.00,85.45,89.86,+0.00,false,77eac56ac813
+1,The Soho Approach,SC01_V_B,kinetic_compressed,95.00,92.20,91.85,93.51,+3.65,false,50d23527825e
+1,The Soho Approach,SC01_V_C,conflict_reconciled,96.00,98.20,93.25,95.86,+6.00,true,e7137b14ebf1
+2,The Store Transition,SC02_V_A,baseline_control,95.00,88.00,72.80,87.70,+0.00,false,f17ac270406c
+2,The Store Transition,SC02_V_B,kinetic_compressed,97.00,92.20,96.94,95.78,+8.08,false,650cb8bf2740
+2,The Store Transition,SC02_V_C,conflict_reconciled,97.00,98.20,96.04,97.06,+9.36,true,bee7666b9e2b
+3,The Product Flourish,SC03_V_A,baseline_control,95.00,88.00,93.04,92.76,+0.00,false,41d3e7eae9ed
+3,The Product Flourish,SC03_V_B,kinetic_compressed,95.00,92.20,93.04,93.81,+1.05,false,41d3e7eae9ed
+3,The Product Flourish,SC03_V_C,conflict_reconciled,95.00,98.20,94.81,95.75,+2.99,true,9a3052f23edc
+4,The Climactic Hero Lock,SC04_V_A,baseline_control,95.00,88.00,82.49,90.12,+0.00,false,13dbcbddc93c
+4,The Climactic Hero Lock,SC04_V_B,kinetic_compressed,95.00,92.20,93.18,93.84,+3.72,false,798ab5067df3
+4,The Climactic Hero Lock,SC04_V_C,conflict_reconciled,96.00,98.20,93.77,95.99,+5.87,true,b7969106cfae

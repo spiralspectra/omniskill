@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.17.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.22.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -1303,6 +1303,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v219 import build_v219_hud_bundle
     from omni_director.tools.html_hud_v220 import build_v220_hud_bundle
     from omni_director.tools.html_hud_v221 import build_v221_hud_bundle
+    from omni_director.tools.html_hud_v222 import build_v222_hud_bundle
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1366,6 +1367,11 @@ def compile_storyboard_html(
     v221_css = v221_bundle["css"]
     v221_modals_html = v221_bundle["html"]
     v221_js = v221_bundle["js"]
+
+    v222_bundle = build_v222_hud_bundle(bible, scenes_payload=scenes_payload)
+    v222_css = v222_bundle["css"]
+    v222_modals_html = v222_bundle["html"]
+    v222_js = v222_bundle["js"]
     
 
     # Serialize bible for client-side export
@@ -4923,6 +4929,7 @@ def compile_storyboard_html(
     {v219_css}
     {v220_css}
     {v221_css}
+    {v222_css}
   </style>
 </head>
 <body>
@@ -6528,6 +6535,7 @@ def compile_storyboard_html(
 {v219_modals_html}
 {v220_modals_html}
 {v221_modals_html}
+{v222_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -7294,7 +7302,7 @@ def compile_storyboard_html(
 
     function downloadNukeScript() {{
       const title = (MASTER_BIBLE.project_title || "OMNI_DIRECTOR").replace(/[^a-zA-Z0-9_]/g, "_");
-      const nkScript = `#! /usr/local/Nuke15.0 -nx\\n# Created by Omni Movie Director v{__version__} - Multi-Pass Compositing Engine\\nversion 15.0 v1\\nRoot {{\\n inputs 0\\n name "${{title}}_Composite.nk"\\n format "3840 2160 0 0 3840 2160 1 UHD_4K"\\n fps 24\\n colorManagement OCIO\\n OCIO_config aces_1.2\\n defaultColorSpace ACEScg\\n}}\\nBackdropNode {{\\n inputs 0\\n name Backdrop_MultiPass\\n tile_color 0x223344ff\\n label "OMNI DIRECTOR MULTI-PASS REBUILD"\\n note_font_size 24\\n xpos -120\\n ypos -120\\n bdwidth 720\\n bdheight 480\\n}}\\nRead {{\\n inputs 0\\n file "[file dirname [value root.name]]/renders/${{title}}_master.exr"\\n format "3840 2160 0 0 3840 2160 1 UHD_4K"\\n origcolorspace ACEScg\\n name Read_MultiPass_EXR\\n xpos 0\\n ypos 0\\n}}\\n`;
+      const nkScript = `#! /usr/local/Nuke15.0 -nx\\n# Created by Omni Movie Director v{__version__} - Multi-Pass Compositing Engine\\nversion 15.0 v1\\nRoot {{\\n inputs 0\\n name "${{title}}_Composite.nk"\\n format "3840 2160 0 0 3840 2160 1 UHD_4K"\\n fps 24\\n colorManagement OCIO\\n OCIO_config aces_1.3\\n defaultColorSpace ACEScg\\n}}\\nBackdropNode {{\\n inputs 0\\n name Backdrop_MultiPass\\n tile_color 0x223344ff\\n label "OMNI DIRECTOR MULTI-PASS REBUILD"\\n note_font_size 24\\n xpos -120\\n ypos -120\\n bdwidth 720\\n bdheight 480\\n}}\\nRead {{\\n inputs 0\\n file "[file dirname [value root.name]]/renders/${{title}}_master.exr"\\n format "3840 2160 0 0 3840 2160 1 UHD_4K"\\n origcolorspace ACEScg\\n name Read_MultiPass_EXR\\n xpos 0\\n ypos 0\\n}}\\n`;
       const blob = new Blob([nkScript], {{ type: 'text/plain;charset=utf-8' }});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -9152,6 +9160,7 @@ def compile_storyboard_html(
     {v219_js}
     {v220_js}
     {v221_js}
+    {v222_js}
 
     function closeSecondaryOpenHUDs() {{
       const exceptKey = arguments.length ? arguments[0] : '';
@@ -9180,7 +9189,9 @@ def compile_storyboard_html(
       const archiveVaultOpen = (typeof isArchiveVaultHUDOpen !== 'undefined') && isArchiveVaultHUDOpen;
       const locationScoutOpen = (typeof isLocationScoutHUDOpen !== 'undefined') && isLocationScoutHUDOpen;
       const usdStageOpen = (typeof isUsdStageHUDOpen !== 'undefined') && isUsdStageHUDOpen;
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen;
+      const matchmoveOpen = (typeof v222MatchmoveOpen !== 'undefined') && v222MatchmoveOpen;
+      const promptABOpen = (typeof v222PromptABOpen !== 'undefined') && v222PromptABOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9217,15 +9228,17 @@ def compile_storyboard_html(
       if (exceptKey !== 'archivevault' && archiveVaultOpen && typeof toggleArchiveVaultHUD === 'function') toggleArchiveVaultHUD(false);
       if (exceptKey !== 'locationscout' && locationScoutOpen && typeof toggleLocationScoutHUD === 'function') toggleLocationScoutHUD(false);
       if (exceptKey !== 'usdstage' && usdStageOpen && typeof toggleUsdStageHUD === 'function') toggleUsdStageHUD(false);
+      if (exceptKey !== 'matchmove' && matchmoveOpen && typeof toggleV222MatchmoveHUD === 'function') toggleV222MatchmoveHUD(false);
+      if (exceptKey !== 'promptab' && promptABOpen && typeof toggleV222PromptABHUD === 'function') toggleV222PromptABHUD(false);
       return hadSecondary;
     }}
 
-    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, Escape)
+    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, Escape)
     window.addEventListener('keydown', (e) => {{
       if (e.key === 'Tab' && typeof _handleModalTabFocusTrap === 'function' && _handleModalTabFocusTrap(e)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') {{
-        const anyModal = closeSecondaryOpenHUDs() || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen);
+        const anyModal = closeSecondaryOpenHUDs() || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen);
         if (isReframeHUDOpen) toggleReframeHUD();
         if (isQcHUDOpen) toggleQcHUD();
         if (isBlockingHUDOpen) toggleBlockingHUD();
@@ -9249,6 +9262,8 @@ def compile_storyboard_html(
         if (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen && typeof toggleArchiveVaultHUD === "function") toggleArchiveVaultHUD(false);
         if (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen && typeof toggleLocationScoutHUD === "function") toggleLocationScoutHUD(false);
         if (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen && typeof toggleUsdStageHUD === "function") toggleUsdStageHUD(false);
+        if (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen && typeof toggleV222MatchmoveHUD === "function") toggleV222MatchmoveHUD(false);
+        if (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen && typeof toggleV222PromptABHUD === "function") toggleV222PromptABHUD(false);
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
         else if (!anyModal && openDeptGroupId) closeAllDeptGroups(true);
@@ -9311,6 +9326,8 @@ def compile_storyboard_html(
       else if (e.key === ':' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleArchiveVaultHUD === 'function') toggleArchiveVaultHUD(); }}
       else if (e.key === '@' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleLocationScoutHUD === 'function') toggleLocationScoutHUD(); }}
       else if (e.key === '~' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleUsdStageHUD === 'function') toggleUsdStageHUD(); }}
+      else if (e.key === '#' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV222MatchmoveHUD === 'function') toggleV222MatchmoveHUD(); }}
+      else if (e.key === '%' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV222PromptABHUD === 'function') toggleV222PromptABHUD(); }}
     }});
 
     // Initialize first frame and default look
@@ -9325,6 +9342,7 @@ def compile_storyboard_html(
       if (typeof initV219HUDs === 'function') initV219HUDs();
       if (typeof initV220HUDs === 'function') initV220HUDs();
       if (typeof initV221HUDs === 'function') initV221HUDs();
+      if (typeof initV222HUDs === 'function') initV222HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

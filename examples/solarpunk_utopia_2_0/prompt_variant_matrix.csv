@@ -1,0 +1,7 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,Solarpunk Architectural Sanctuary Featur - Initiation,SC01_V_A,baseline_control,98.00,94.00,99.01,97.25,+0.00,false,a2bb8309755d
+1,Solarpunk Architectural Sanctuary Featur - Initiation,SC01_V_B,kinetic_compressed,98.00,96.10,99.01,97.78,+0.53,false,a2bb8309755d
+1,Solarpunk Architectural Sanctuary Featur - Initiation,SC01_V_C,conflict_reconciled,98.00,99.10,99.37,98.62,+1.37,true,9f7304b5be0e
+2,Solarpunk Architectural Sanctuary Featur - Climax,SC02_V_A,baseline_control,98.00,94.00,98.54,97.14,+0.00,false,d2a7d561205c
+2,Solarpunk Architectural Sanctuary Featur - Climax,SC02_V_B,kinetic_compressed,98.00,96.10,98.54,97.66,+0.52,false,d2a7d561205c
+2,Solarpunk Architectural Sanctuary Featur - Climax,SC02_V_C,conflict_reconciled,98.00,99.10,97.38,98.12,+0.98,true,4c030ff504d7

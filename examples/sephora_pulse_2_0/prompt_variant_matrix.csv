@@ -1,0 +1,13 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,The Soho Stare & The Night Pan,SC01_V_A,baseline_control,95.00,88.00,95.68,93.42,+0.00,false,fc7d2fe5a459
+1,The Soho Stare & The Night Pan,SC01_V_B,kinetic_compressed,95.00,92.20,95.68,94.47,+1.05,false,fc7d2fe5a459
+1,The Soho Stare & The Night Pan,SC01_V_C,conflict_reconciled,96.00,98.20,92.29,95.62,+2.20,true,27589cdf4084
+2,The Flagship Infiltration: Tactile Glamour,SC02_V_A,baseline_control,94.00,88.00,85.28,90.32,+0.00,false,9120c328e180
+2,The Flagship Infiltration: Tactile Glamour,SC02_V_B,kinetic_compressed,96.00,92.20,91.49,93.92,+3.60,false,ba82bd4c6a23
+2,The Flagship Infiltration: Tactile Glamour,SC02_V_C,conflict_reconciled,96.00,98.20,89.38,94.89,+4.57,true,648d5502086d
+3,The Soho Runway Strut,SC03_V_A,baseline_control,96.00,88.00,96.37,94.09,+0.00,false,a89903f00e2e
+3,The Soho Runway Strut,SC03_V_B,kinetic_compressed,96.00,92.20,96.37,95.14,+1.05,false,a89903f00e2e
+3,The Soho Runway Strut,SC03_V_C,conflict_reconciled,97.00,98.20,93.75,96.49,+2.40,true,6a084273eec6
+4,The Bag Lock & The Soho Freeze,SC04_V_A,baseline_control,97.00,88.00,96.46,94.61,+0.00,false,6404c80cff89
+4,The Bag Lock & The Soho Freeze,SC04_V_B,kinetic_compressed,97.00,92.20,96.46,95.66,+1.05,false,6404c80cff89
+4,The Bag Lock & The Soho Freeze,SC04_V_C,conflict_reconciled,97.00,98.20,94.26,96.61,+2.00,true,df2efed21482

@@ -1,0 +1,7 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,Artisanal Japanese Culinary Ceremonial M - Initiation,SC01_V_A,baseline_control,97.00,80.00,97.93,92.98,+0.00,false,7bda5ef81ff4
+1,Artisanal Japanese Culinary Ceremonial M - Initiation,SC01_V_B,kinetic_compressed,97.00,87.00,97.93,94.73,+1.75,false,7bda5ef81ff4
+1,Artisanal Japanese Culinary Ceremonial M - Initiation,SC01_V_C,conflict_reconciled,97.00,97.00,96.73,96.93,+3.95,true,df6abcd3d02f
+2,Artisanal Japanese Culinary Ceremonial M - Climax,SC02_V_A,baseline_control,97.00,80.00,96.46,92.61,+0.00,false,a9f6289d21f9
+2,Artisanal Japanese Culinary Ceremonial M - Climax,SC02_V_B,kinetic_compressed,97.00,87.00,96.46,94.36,+1.75,false,a9f6289d21f9
+2,Artisanal Japanese Culinary Ceremonial M - Climax,SC02_V_C,conflict_reconciled,97.00,97.00,94.85,96.46,+3.85,true,43b0122c3b56

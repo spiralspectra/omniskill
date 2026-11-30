@@ -1,0 +1,310 @@
+{
+  "project_title": "IKEA: The Living Room Unfolds",
+  "benchmark_version": "2.22.0",
+  "total_variants_evaluated": 12,
+  "mean_baseline_score": 94.1,
+  "mean_winner_score": 95.95,
+  "mean_lift_pts": 1.85,
+  "total_cross_dept_conflicts": 5,
+  "critical_conflicts_count": 0,
+  "mean_attention_efficiency": 95.41,
+  "winner_distribution": {
+    "conflict_reconciled": 4
+  },
+  "scene_benchmarks": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Awakening Box",
+      "winning_variant_id": "SC01_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 95.08,
+      "winner_score": 96.0,
+      "expected_lift_pts": 0.92,
+      "attention_budget": {
+        "raw_word_count": 180,
+        "clean_prose_word_count": 180,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.9474,
+        "attention_efficiency_score": 96.3,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC01_LUMA_CONTRAST",
+          "scene_index": 1,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=49.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC01_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matching the design in <image_1>. All action occurs at natural, real-time 1.0x playback speed with unyielding physical gravity. For the first three seconds, the box sits in dead stillness under warm morning sunlight streaming through the tall left windows. At second 03, the box begins to tremble and vibrate with intense, tactile micro-tremors, rattling crisply against the rigid hardwood floor without shifting location. At second 07, the center packing tape violently splits open, releasing a small puff of kraft dust as the top cardboard flaps spring slightly upward. The camera remains completely fixed on its tripod with zero movement, zero drift, and tack-sharp deep focus. Synchronized diegetic audio begins with dead-silent empty room tone, followed by the dry resonant woody rattling of cardboard against ash flooring, culminating in a sharp, hyper-tactile cardboard POP and tearing tape sound.",
+          "clean_prose_preview": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matc",
+          "audit_score": 95.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 96.3,
+          "composite_benchmark_score": 95.08,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "53486545738d",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matching the design in <image_1>. All action occurs at natural, real-time 1.0x playback speed with unyielding physical gravity. For the first three seconds, the box sits in dead stillness under warm morning sunlight streaming through the tall left windows. At second 03, the box begins to tremble and vibrate with intense, tactile micro-tremors, rattling crisply against the rigid hardwood floor without shifting location. At second 07, the center packing tape violently splits open, releasing a small puff of kraft dust as the top cardboard flaps spring slightly upward. The camera remains completely fixed on its tripod with zero movement, zero drift, and tack-sharp deep focus. Synchronized diegetic audio begins with dead-silent empty room tone, followed by the dry resonant woody rattling of cardboard against ash flooring, culminating in a sharp, hyper-tactile cardboard POP and tearing tape sound.",
+          "clean_prose_preview": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matc",
+          "audit_score": 95.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 96.3,
+          "composite_benchmark_score": 95.6,
+          "delta_vs_baseline": 0.52,
+          "prompt_sha256_prefix": "53486545738d",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matching the design in <image_1>. All action occurs at natural, real-time 1.0x playback speed with unyielding physical gravity. For the first three seconds, the box sits in dead stillness under warm morning sunlight streaming through the tall left windows. At second 03, the box begins to tremble and vibrate with intense, tactile micro-tremors, rattling crisply against the rigid hardwood floor without shifting location. At second 07, the center packing tape violently splits open, releasing a small puff of kraft dust as the top cardboard flaps spring slightly upward. The camera remains completely fixed on its tripod with zero movement, zero drift, and tack-sharp deep focus. Synchronized diegetic audio begins with dead-silent empty room tone, followed by the dry resonant woody rattling of cardboard against ash flooring, culminating in a sharp, hyper-tactile cardboard POP and tearing tape sound. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matc",
+          "audit_score": 95.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 94.89,
+          "composite_benchmark_score": 96.0,
+          "delta_vs_baseline": 0.92,
+          "prompt_sha256_prefix": "44dd58b1283f",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Hyper-Kinetic Self-Assembly",
+      "winning_variant_id": "SC02_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 93.38,
+      "winner_score": 95.86,
+      "expected_lift_pts": 2.48,
+      "attention_budget": {
+        "raw_word_count": 178,
+        "clean_prose_word_count": 178,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.9718,
+        "attention_efficiency_score": 97.53,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC02_KELVIN",
+          "scene_index": 2,
+          "source_dept_a": "LightingRig",
+          "source_dept_b": "LocationScout",
+          "axis": "ColorTemp_Kelvin",
+          "severity": "warning",
+          "observed_mismatch": "Key lighting CCT 5600K diverges from LocationScout 3689K by 1911K (>1400K).",
+          "reconciliation_patch": "Harmonize key and ambient color balance around 4600K with calibrated CTO/CTB filtration."
+        },
+        {
+          "conflict_id": "SC02_LUMA_CONTRAST",
+          "scene_index": 2,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=49.8 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC02_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-satisfying burst of choreographed kinetic assembly, flat-pack components derived from <image_3> erupt in crisp sequence: precision-cut solid oak table legs shoot outward and lock with rigid mechanical authority into an oval coffee table tabletop, while white-lacquered shelf panels slide and click into a vertical bookcase against the rear wall. Every wooden dowel, joint, and cam-lock snaps into place with zero elastic warping or rubbery bending, obeying rigid solid-state geometry. The camera holds perfectly static on its tripod, framing the explosive self-building choreography in tack-sharp focus. Synchronized diegetic ASMR audio features a rapid cascade of hyper-detailed mechanical sounds: high-speed sliding wood panels, sharp rhythmic CLICK-CLACK dowel snaps, metallic fastener clicks, and the deep, solid THUD of oak table legs planting firmly onto the hardwood floorboards, accompanied by playful acoustic cello pizzicato from the master score.",
+          "clean_prose_preview": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-",
+          "audit_score": 94.0,
+          "coherence_score": 88.0,
+          "attention_efficiency_score": 97.53,
+          "composite_benchmark_score": 93.38,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "5e71d01ba23b",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-satisfying burst of choreographed kinetic assembly, flat-pack components derived from <image_3> erupt in crisp sequence: precision-cut solid oak table legs shoot outward and lock with rigid mechanical authority into an oval coffee table tabletop, while white-lacquered shelf panels slide and click into a vertical bookcase against the rear wall. Every wooden dowel, joint, and cam-lock snaps into place with zero elastic warping or rubbery bending, obeying rigid solid-state geometry. The camera holds perfectly static on its tripod, framing the explosive self-building choreography in tack-sharp focus. Synchronized diegetic ASMR audio features a rapid cascade of hyper-detailed mechanical sounds: high-speed sliding wood panels, sharp rhythmic CLICK-CLACK dowel snaps, metallic fastener clicks, and the deep, solid THUD of oak table legs planting firmly onto the hardwood floorboards, accompanied by playful acoustic cello pizzicato from the master score.",
+          "clean_prose_preview": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-",
+          "audit_score": 94.0,
+          "coherence_score": 92.2,
+          "attention_efficiency_score": 97.53,
+          "composite_benchmark_score": 94.43,
+          "delta_vs_baseline": 1.05,
+          "prompt_sha256_prefix": "5e71d01ba23b",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-satisfying burst of choreographed kinetic assembly, flat-pack components derived from <image_3> erupt in crisp sequence: precision-cut solid oak table legs shoot outward and lock with rigid mechanical authority into an oval coffee table tabletop, while white-lacquered shelf panels slide and click into a vertical bookcase against the rear wall. Every wooden dowel, joint, and cam-lock snaps into place with zero elastic warping or rubbery bending, obeying rigid solid-state geometry. The camera holds perfectly static on its tripod, framing the explosive self-building choreography in tack-sharp focus. Synchronized diegetic ASMR audio features a rapid cascade of hyper-detailed mechanical sounds: high-speed sliding wood panels, sharp rhythmic CLICK-CLACK dowel snaps, metallic fastener clicks, and the deep, solid THUD of oak table legs planting firmly onto the hardwood floorboards, accompanied by playful acoustic cello pizzicato from the master score. Harmonize key and ambient color balance around 4600K with calibrated CTO/CTB filtration. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-",
+          "audit_score": 95.0,
+          "coherence_score": 98.2,
+          "attention_efficiency_score": 95.23,
+          "composite_benchmark_score": 95.86,
+          "delta_vs_baseline": 2.48,
+          "prompt_sha256_prefix": "f136eff6aed0",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "Upholstery & Soft Architecture",
+      "winning_variant_id": "SC03_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 94.67,
+      "winner_score": 95.73,
+      "expected_lift_pts": 1.06,
+      "attention_budget": {
+        "raw_word_count": 171,
+        "clean_prose_word_count": 171,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.9426,
+        "attention_efficiency_score": 96.68,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC03_LUMA_CONTRAST",
+          "scene_index": 3,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=49.5 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC03_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its dense foam cushions plumping and expanding into taut upholstery. Simultaneously, a dense woven natural wool area rug unrolls rapidly across the ash floorboards from right to left, coming to a dead stop beneath the sofa legs with crisp surface friction. In the background, a white ceramic table lamp with a pleated paper shade and a potted fiddle-leaf plant glide smoothly into position onto the finished oak coffee table and bookcase surfaces, their bases landing with micro-second precision. Maintain rigid prop geometry and lighting continuity from the low morning sun. Synchronized diegetic audio layers the satisfying heavy unrolling friction of thick wool rug against hardwood, the deep, muffled FWUMP of heavy sofa cushions settling, the delicate ceramic tink of the lamp touching wood, and the subtle rustle of green plant leaves coming to rest.",
+          "clean_prose_preview": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its de",
+          "audit_score": 94.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 96.68,
+          "composite_benchmark_score": 94.67,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "db64b49b285d",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC03_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its dense foam cushions plumping and expanding into taut upholstery. Simultaneously, a dense woven natural wool area rug unrolls rapidly across the ash floorboards from right to left, coming to a dead stop beneath the sofa legs with crisp surface friction. In the background, a white ceramic table lamp with a pleated paper shade and a potted fiddle-leaf plant glide smoothly into position onto the finished oak coffee table and bookcase surfaces, their bases landing with micro-second precision. Maintain rigid prop geometry and lighting continuity from the low morning sun. Synchronized diegetic audio layers the satisfying heavy unrolling friction of thick wool rug against hardwood, the deep, muffled FWUMP of heavy sofa cushions settling, the delicate ceramic tink of the lamp touching wood, and the subtle rustle of green plant leaves coming to rest.",
+          "clean_prose_preview": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its de",
+          "audit_score": 94.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 96.68,
+          "composite_benchmark_score": 95.2,
+          "delta_vs_baseline": 0.53,
+          "prompt_sha256_prefix": "db64b49b285d",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC03_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its dense foam cushions plumping and expanding into taut upholstery. Simultaneously, a dense woven natural wool area rug unrolls rapidly across the ash floorboards from right to left, coming to a dead stop beneath the sofa legs with crisp surface friction. In the background, a white ceramic table lamp with a pleated paper shade and a potted fiddle-leaf plant glide smoothly into position onto the finished oak coffee table and bookcase surfaces, their bases landing with micro-second precision. Maintain rigid prop geometry and lighting continuity from the low morning sun. Synchronized diegetic audio layers the satisfying heavy unrolling friction of thick wool rug against hardwood, the deep, muffled FWUMP of heavy sofa cushions settling, the delicate ceramic tink of the lamp touching wood, and the subtle rustle of green plant leaves coming to rest. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its de",
+          "audit_score": 94.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 95.83,
+          "composite_benchmark_score": 95.73,
+          "delta_vs_baseline": 1.06,
+          "prompt_sha256_prefix": "a7415c4f4043",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Final Flourish & The ASMR Stillness",
+      "winning_variant_id": "SC04_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 93.28,
+      "winner_score": 96.21,
+      "expected_lift_pts": 2.93,
+      "attention_budget": {
+        "raw_word_count": 181,
+        "clean_prose_word_count": 181,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.8339,
+        "attention_efficiency_score": 91.13,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC04_LUMA_CONTRAST",
+          "scene_index": 4,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=50.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC04_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smoothly through the sunlit air in a gentle, gravity-bound arc. At second 28, the blanket lands gracefully across the right armrest of the textured grey sofa, its soft wool folds settling with natural fabric weight and creating a momentary gentle compression in the seat cushion before coming to complete rest. As the blanket touches down, every moving element in the room reaches absolute, motionless stillness: the plants are static, the furniture is pristine, and warm sunlight bathes the peaceful sanctuary. The camera holds unbroken static discipline with no jump cuts and no morphing. Synchronized diegetic audio captures the gentle, airy fwoosh of the descending wool, followed by a singular, supremely soft and satisfying fwoomp as it cushions onto the sofa fabric. Instantly, all musical and mechanical sounds cut out, leaving only pristine, hushed Scandinavian room tone and the faint, distant chirp of morning birds outside.",
+          "clean_prose_preview": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smo",
+          "audit_score": 94.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 91.13,
+          "composite_benchmark_score": 93.28,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "3e2861a41e97",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC04_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smoothly through the sunlit air in a gentle, gravity-bound arc. At second 28, the blanket lands gracefully across the right armrest of the textured grey sofa, its soft wool folds settling with natural fabric weight and creating a momentary gentle compression in the seat cushion before coming to complete rest. As the blanket touches down, every moving element in the room reaches absolute, motionless stillness: the plants are static, the furniture is pristine, and warm sunlight bathes the peaceful sanctuary. The camera holds unbroken static discipline with no jump cuts and no morphing. Synchronized diegetic audio captures the gentle, airy fwoosh of the descending wool, followed by a singular, supremely soft and satisfying fwoomp as it cushions onto the sofa fabric. Instantly, all musical and mechanical sounds cut out, leaving only pristine, hushed Scandinavian room tone and the faint, distant chirp of morning birds outside. Sharp 35mm prime focus along the 180-degree axis at T/2.8.",
+          "clean_prose_preview": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smo",
+          "audit_score": 96.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 94.55,
+          "composite_benchmark_score": 95.66,
+          "delta_vs_baseline": 2.38,
+          "prompt_sha256_prefix": "d14f8b749e45",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC04_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smoothly through the sunlit air in a gentle, gravity-bound arc. At second 28, the blanket lands gracefully across the right armrest of the textured grey sofa, its soft wool folds settling with natural fabric weight and creating a momentary gentle compression in the seat cushion before coming to complete rest. As the blanket touches down, every moving element in the room reaches absolute, motionless stillness: the plants are static, the furniture is pristine, and warm sunlight bathes the peaceful sanctuary. The camera holds unbroken static discipline with no jump cuts and no morphing. Synchronized diegetic audio captures the gentle, airy fwoosh of the descending wool, followed by a singular, supremely soft and satisfying fwoomp as it cushions onto the sofa fabric. Instantly, all musical and mechanical sounds cut out, leaving only pristine, hushed Scandinavian room tone and the faint, distant chirp of morning birds outside. Sharp 35mm prime focus along the 180-degree axis at T/2.8. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element—a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>—descends smo",
+          "audit_score": 96.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 93.75,
+          "composite_benchmark_score": 96.21,
+          "delta_vs_baseline": 2.93,
+          "prompt_sha256_prefix": "9062c9f9f55f",
+          "recommended_winner": true
+        }
+      ]
+    }
+  ]
+}

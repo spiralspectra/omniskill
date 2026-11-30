@@ -1,7 +1,7 @@
 {
-  "version": "2.21.0",
+  "version": "2.22.0",
   "project_title": "The Kinetic Fabric: Grounded Innovation",
-  "timestamp": "2026-11-29T09:48:06.146030+00:00",
+  "timestamp": "2026-11-30T09:39:15.492582+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -486,6 +486,31 @@
         },
         {
           "severity": "info",
+          "category": "vfx_matchmove_delivery",
+          "message": "VFX Matchmove deliverables (manifest JSON, .chan camera solve) verified on disk: vfx_matchmove_manifest.json, camera_track_solve.chan.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "vfx_matchmove_artifacts": [
+              "vfx_matchmove_manifest.json",
+              "camera_track_solve.chan"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "prompt_ab_delivery",
+          "message": "Prompt A/B & Attention-Budget benchmark verified on disk: prompt_ab_benchmark.json.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "prompt_ab_artifacts": [
+              "prompt_ab_benchmark.json"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -614,13 +639,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=d378af4a4f8c..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=90ebcf143d34..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "d378af4a4f8c"
+            "otio_sha256_prefix": "90ebcf143d34"
           }
         },
         {
@@ -687,13 +712,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-c6be3b72, oxum=534127.154, entries=154 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-d5d9504f, oxum=554609.161, entries=161 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-c6be3b72",
-            "payload_oxum": "534127.154",
-            "entries_count": 154
+            "bag_id": "bag-d5d9504f",
+            "payload_oxum": "554609.161",
+            "entries_count": 161
           }
         },
         {
@@ -720,9 +745,31 @@
             "spatial_gate_passed": true,
             "collision_violations_count": 0
           }
+        },
+        {
+          "severity": "info",
+          "category": "vfx_matchmove_schema",
+          "message": "MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.233, solve_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "scene_solves_count": 4,
+            "rmse_px": 0.233
+          }
+        },
+        {
+          "severity": "info",
+          "category": "prompt_ab_schema",
+          "message": "MasterPromptAbManifest verified (scene_benchmarks=4, attention_efficiency=93.68).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "scene_experiments_count": 4,
+            "attention_efficiency": 93.68
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 53 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 57 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -989,7 +1036,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-c6be3b72, oxum=534127.154, artifacts=154).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-d5d9504f, oxum=554609.161, artifacts=161).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1006,6 +1053,22 @@
           "severity": "info",
           "category": "usd_stage_schema_compliance",
           "message": "ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "vfx_matchmove_schema_compliance",
+          "message": "VFX Matchmove contract verified (scenes=4, rmse_px=0.233, solve_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "prompt_ab_schema_compliance",
+          "message": "Prompt A/B & Attention-Budget harness verified with zero legacy 3.1 strings (scenes=4, attention_efficiency=93.68).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1078,6 +1141,14 @@
           "severity": "info",
           "category": "audit_report_location_and_usd_compliance",
           "message": "Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_matchmove_and_prompt_ab_compliance",
+          "message": "Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1537,13 +1608,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'kinetic_action' (retention_tier=campaign_2_year, rights_expiry=2028-11-28).",
+          "message": "RFC 8493 Archive Vault calibrated for 'kinetic_action' (retention_tier=campaign_2_year, rights_expiry=2028-11-29).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "kinetic_action",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-11-28"
+            "rights_expiry_iso": "2028-11-29"
           }
         },
         {
@@ -1569,6 +1640,31 @@
             "domain": "kinetic_action",
             "up_axis": "Y",
             "min_stage_clearance_m": 1.787
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_matchmove_calibration",
+          "message": "VFX Matchmove calibrated for 'kinetic_action' (shutter=global_shutter, rmse=0.233px <= 0.65px).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "kinetic_action",
+            "shutter_type": "global_shutter",
+            "target_max_rmse_px": 0.5
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_prompt_ab_calibration",
+          "message": "Prompt A/B calibrated for 'kinetic_action' (strategy=conflict_reconciled, attention_eff=93.7%, coherence_lift=+1.93).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "kinetic_action",
+            "preferred_strategy": "conflict_reconciled",
+            "attention_efficiency": 93.68,
+            "coherence_lift": 1.93
           }
         },
         {
@@ -1881,6 +1977,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_vfx_matchmove_hud",
+          "message": "VFX Matchmove & Brown-Conrady ST-Map HUD verified (#v222MatchmoveBtn / #v222MatchmoveModal / #v222-matchmove-svg / Command Palette 'matchmove').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_prompt_ab_hud",
+          "message": "Prompt A/B & Attention-Budget Coherence HUD verified (#v222PromptABBtn / #v222PromptABModal / #v222-prompt-ab-svg / Command Palette 'promptab').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_departmental_toolbar",
           "message": "Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).",
           "remediation": null,
@@ -1898,7 +2010,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 72 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 74 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1955,6 +2067,14 @@
           "severity": "info",
           "category": "animatic_hotkeys_plus_colon",
           "message": "Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_hash_pct",
+          "message": "VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2694,6 +2814,52 @@
         "omni_director/tools/html_hud_v212.py",
         "omni_director/tools/html_hud_v216.py",
         "omni_director/tools/html_hud_v221.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-043",
+      "title": "VFX Matchmove, Brown-Conrady Lens-Grid Distortion (ST-Map) & 3D Camera Solve Engine",
+      "problem_statement": "VFX compositors, matchmove TDs, and virtual-production supervisors prepping commercial shots for 'The Kinetic Fabric: Grounded Innovation' lack an integrated optical matchmove and lens-distortion solver providing Brown-Conrady radial/tangential coefficients (k1, k2, p1, p2), ST-Map undistort grids, rolling-shutter skew & nodal-offset telemetry, witness fiducial tracking, and Nuke/Maya .chan 3D camera track solve deliverables.",
+      "proposed_solution": "Implement Brown-Conrady lens-grid distortion, per-scene matchmove solve, and master matchmove manifest schemas (master_matchmove / scene.matchmove_solve_spec); omni_director.tools.vfx_matchmove (compile_matchmove_manifest, export_vfx_matchmove_bundle, .chan camera solve & ST-Map JSON exports); 6-domain calibration via get_domain_matchmove_profile() & hydrate_matchmove_and_prompt_ab_specs(); [VFX-MATCHMOVE: ...] telemetry token stripping; and the VFX Matchmove & ST-Map HUD [#] (#v222MatchmoveModal).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/vfx_matchmove.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v222.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-044",
+      "title": "Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Department Coherence Harness",
+      "problem_statement": "Prompt architects, creative directors, and agent engineers for 'The Kinetic Fabric: Grounded Innovation' lack a deterministic multi-variant Prompt A/B experimentation harness to benchmark attention-budget efficiency, telemetry token overhead %, CRAFT pillar density, zero-legacy model compliance, and cross-department coherence lift across competing prompt formulations.",
+      "proposed_solution": "Implement Prompt A/B variant, per-scene experimentation, and master benchmark manifest schemas (master_prompt_ab / scene.prompt_ab_spec); omni_director.tools.prompt_ab_harness (compile_prompt_ab_manifest, export_prompt_ab_bundle, prompt_ab_benchmark.json export); 6-domain calibration via get_domain_prompt_ab_profile() & hydrate_matchmove_and_prompt_ab_specs(); [PROMPT-AB: ...] telemetry token stripping; and the Prompt A/B & Attention-Budget HUD [%] (#v222PromptABModal).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/prompt_ab_harness.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v222.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

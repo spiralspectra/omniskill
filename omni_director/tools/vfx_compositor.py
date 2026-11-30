@@ -19,6 +19,7 @@ from omni_director.schemas import (
     VfxCompositingManifestSpec,
     VfxLayerChannelSpec,
     VfxRenderPassType,
+    __version__,
 )
 
 
@@ -93,14 +94,19 @@ def generate_nuke_composite_script(
     manifest: VfxCompositingManifestSpec,
     exr_path: str = "renders/shot_01.exr",
     project_title: str = "Omni Production",
+    ocio_config: str = "aces_1.3",
+    matchmove_solve: Optional[Any] = None,
+    scene: Optional[ScenePromptSpec] = None,
 ) -> str:
     """Generates an industry-standard Foundry Nuke (.nk) composite node tree script."""
     clean_title = project_title.replace('"', '\\"')
     safe_exr_path = exr_path.replace("\\", "/")
+    safe_ocio = str(ocio_config or "aces_1.3").replace('"', '\\"')
+    mm_solve = matchmove_solve or (getattr(scene, "matchmove_solve_spec", None) if scene is not None else None)
 
     script_lines: List[str] = [
         f"#! /Applications/Nuke15.0v1/Nuke15.0v1 -nx",
-        f"# Omni Movie Director v2.8.0 - Automated Multi-Pass Composite Script",
+        f"# Omni Movie Director v{__version__} - Automated Multi-Pass Composite Script",
         f"# Project: {clean_title}",
         f"# Reconstruction: {manifest.reconstruction_formula}",
         "",
@@ -112,7 +118,7 @@ def generate_nuke_composite_script(
         " last_frame 240",
         " fps 24",
         ' colorManagement "OCIO"',
-        ' OCIO_config "aces_1.2"',
+        f' OCIO_config "{safe_ocio}"',
         ' defaultViewerLUT "ACES/Rec.709"',
         ' workingSpaceLUT "ACES - ACEScg"',
         "}",
@@ -266,7 +272,41 @@ def generate_nuke_composite_script(
         " ypos 200",
         "}",
         "",
-        "# --- 6. Master Master Output Write Node ---",
+    ]
+
+    if mm_solve is not None:
+        coeffs = getattr(mm_solve, "distortion_coeffs", None)
+        d_model = getattr(mm_solve, "distortion_model", "brown_conrady_spherical")
+        d_model_str = d_model.value if hasattr(d_model, "value") else str(d_model)
+        k1 = float(getattr(coeffs, "k1", 0.0) or 0.0)
+        k2 = float(getattr(coeffs, "k2", 0.0) or 0.0)
+        k3 = float(getattr(coeffs, "k3", 0.0) or 0.0)
+        p1 = float(getattr(coeffs, "p1", 0.0) or 0.0)
+        p2 = float(getattr(coeffs, "p2", 0.0) or 0.0)
+        ov_pct = float(getattr(coeffs, "overscan_pad_pct", 5.0) or 5.0)
+        ov_w = int(getattr(coeffs, "overscan_width_px", 4032) or 4032)
+        ov_h = int(getattr(coeffs, "overscan_height_px", 2268) or 2268)
+        chan_fn = str(getattr(mm_solve, "nuke_camera_chan_filename", "camera_track_solve.chan") or "camera_track_solve.chan")
+        stmap_hash = str(getattr(mm_solve, "stmap_uv_hash", "") or "")
+        script_lines.extend([
+            "# --- 5b. Matchmove LensDistortion & STMap Redistort (PM-FEAT-043) ---",
+            f"# Camera Track .chan: {chan_fn} | STMap UV Hash: {stmap_hash}",
+            f"# Distortion Model: {d_model_str} | Overscan: {ov_w}x{ov_h} (+{ov_pct:.1f}%)",
+            "# LensDistortion2 {",
+            f"#  distortionModel \"{d_model_str}\"",
+            f"#  k1 {k1:.6f} k2 {k2:.6f} k3 {k3:.6f} p1 {p1:.6f} p2 {p2:.6f}",
+            '#  name "LensDistortion_Undistort_Matchmove"',
+            "# }",
+            "# STMap {",
+            '#  uv "rgb"',
+            f'#  label "Matchmove UV Redistort ({stmap_hash or "stmap"})"',
+            '#  name "STMap_Redistort_Overscan"',
+            "# }",
+            "",
+        ])
+
+    script_lines.extend([
+        "# --- 6. Master Output Write Node ---",
         "Write {",
         ' file "exports/master_comp_beauty.exr"',
         ' file_type "exr"',
@@ -277,7 +317,7 @@ def generate_nuke_composite_script(
         " xpos 0",
         " ypos 320",
         "}",
-    ]
+    ])
 
     return "\n".join(script_lines) + "\n"
 
@@ -303,14 +343,26 @@ def export_vfx_bundle(
     output_dir: Union[str, Path],
     project_title: str = "Omni Production",
     exr_path: str = "renders/master_comp.exr",
+    ocio_config: str = "aces_1.3",
 ) -> Dict[str, str]:
     """Exports all multi-pass VFX compositing artifacts into the target directory."""
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    mm_solve = None
+    first_scene = None
     if hasattr(manifest_or_bible, "master_vfx_manifest"):
         manifest = manifest_or_bible.master_vfx_manifest or synthesize_default_vfx_manifest(manifest_or_bible)
         project_title = getattr(manifest_or_bible, "project_title", project_title)
+        scenes_list = list(getattr(manifest_or_bible, "scenes", None) or [])
+        if scenes_list:
+            first_scene = scenes_list[0]
+            mm_solve = getattr(first_scene, "matchmove_solve_spec", None)
+        if mm_solve is None:
+            master_mm = getattr(manifest_or_bible, "master_matchmove", None)
+            solves_list = list(getattr(master_mm, "scene_solves", None) or []) if master_mm is not None else []
+            if solves_list:
+                mm_solve = solves_list[0]
     else:
         manifest = manifest_or_bible
 
@@ -318,6 +370,7 @@ def export_vfx_bundle(
 
     # 1. OpenEXR Manifest JSON
     exr_manifest = synthesize_openexr_channel_manifest(manifest, project_title=project_title)
+    exr_manifest["ocioConfig"] = ocio_config
     manifest_path = out_path / "vfx_compositing_manifest.json"
     manifest_path.write_text(json.dumps(exr_manifest, indent=2), encoding="utf-8")
     results["vfx_compositing_manifest.json"] = str(manifest_path)
@@ -327,7 +380,14 @@ def export_vfx_bundle(
     results["openexr_channel_manifest.json"] = str(out_path / "openexr_channel_manifest.json")
 
     # 2. Foundry Nuke Script (.nk)
-    nuke_script = generate_nuke_composite_script(manifest, exr_path=exr_path, project_title=project_title)
+    nuke_script = generate_nuke_composite_script(
+        manifest,
+        exr_path=exr_path,
+        project_title=project_title,
+        ocio_config=ocio_config,
+        matchmove_solve=mm_solve,
+        scene=first_scene,
+    )
     nuke_path = out_path / "nuke_composite_template.nk"
     nuke_path.write_text(nuke_script, encoding="utf-8")
     results["nuke_composite_template.nk"] = str(nuke_path)

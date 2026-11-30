@@ -1,0 +1,505 @@
+{
+  "project_title": "SEPHORA: London Pulse (Midnight Velvet)",
+  "solve_engine_version": "2.22.0",
+  "fps": 24.0,
+  "base_resolution_px": "3840x2160",
+  "max_reprojection_rmse_px": 0.271,
+  "mean_overscan_pad_pct": 6.38,
+  "subpixel_pass_count": 4,
+  "flagged_scene_indices": [],
+  "lens_grid_slate_code": "GRID-SEPHORALON-04SC",
+  "scene_solves": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Soho Stare & The Night Pan",
+      "focal_length_mm": 50.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "anamorphic_2x_mumps",
+      "distortion_coeffs": {
+        "k1": -0.042933,
+        "k2": 0.011,
+        "k3": -0.0018,
+        "p1": 0.0003,
+        "p2": -0.0002,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 3.903,
+        "max_corner_warp_px": 85.98,
+        "overscan_pad_pct": 6.38,
+        "overscan_width_px": 4086,
+        "overscan_height_px": 2298,
+        "focus_breathing_fov_delta_pct": 1.8,
+        "edge_anamorphic_squeeze": 1.5
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.4,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.696,
+      "nodal_offset_mm": 12.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC01_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.271,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "1bd255b5ace1cc18"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Flagship Infiltration: Tactile Glamour",
+      "focal_length_mm": 50.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "anamorphic_2x_mumps",
+      "distortion_coeffs": {
+        "k1": -0.042933,
+        "k2": 0.011,
+        "k3": -0.0018,
+        "p1": 0.0003,
+        "p2": -0.0002,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 3.903,
+        "max_corner_warp_px": 85.98,
+        "overscan_pad_pct": 6.38,
+        "overscan_width_px": 4086,
+        "overscan_height_px": 2298,
+        "focus_breathing_fov_delta_pct": 1.8,
+        "edge_anamorphic_squeeze": 1.5
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.4,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.696,
+      "nodal_offset_mm": 12.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC02_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.271,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "0e850afb9df0e0bb"
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "The Soho Runway Strut",
+      "focal_length_mm": 50.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "anamorphic_2x_mumps",
+      "distortion_coeffs": {
+        "k1": -0.042933,
+        "k2": 0.011,
+        "k3": -0.0018,
+        "p1": 0.0003,
+        "p2": -0.0002,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 3.903,
+        "max_corner_warp_px": 85.98,
+        "overscan_pad_pct": 6.38,
+        "overscan_width_px": 4086,
+        "overscan_height_px": 2298,
+        "focus_breathing_fov_delta_pct": 1.8,
+        "edge_anamorphic_squeeze": 1.5
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.4,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.696,
+      "nodal_offset_mm": 12.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC03_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.271,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "6923514366dd0de0"
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Bag Lock & The Soho Freeze",
+      "focal_length_mm": 50.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "anamorphic_2x_mumps",
+      "distortion_coeffs": {
+        "k1": -0.042933,
+        "k2": 0.011,
+        "k3": -0.0018,
+        "p1": 0.0003,
+        "p2": -0.0002,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 3.903,
+        "max_corner_warp_px": 85.98,
+        "overscan_pad_pct": 6.38,
+        "overscan_width_px": 4086,
+        "overscan_height_px": 2298,
+        "focus_breathing_fov_delta_pct": 1.8,
+        "edge_anamorphic_squeeze": 1.5
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.4,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.696,
+      "nodal_offset_mm": 12.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC04_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.211,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.244,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.26,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.271,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "99fdaf1ab8881609"
+    }
+  ]
+}

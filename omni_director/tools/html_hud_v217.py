@@ -1227,6 +1227,8 @@ def build_v217_hud_bundle(bible: Any) -> Dict[str, str]:
       margin-top: 2px;
     }
     .v217-close-btn {
+      min-width: 44px;
+      min-height: 44px;
       background: #B91C1C;
       color: #FFFFFF;
       border: 1px solid #F87171;

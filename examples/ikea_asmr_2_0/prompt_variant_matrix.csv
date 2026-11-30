@@ -1,0 +1,13 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,The Awakening Box,SC01_V_A,baseline_control,95.00,94.00,96.30,95.08,+0.00,false,53486545738d
+1,The Awakening Box,SC01_V_B,kinetic_compressed,95.00,96.10,96.30,95.60,+0.52,false,53486545738d
+1,The Awakening Box,SC01_V_C,conflict_reconciled,95.00,99.10,94.89,96.00,+0.92,true,44dd58b1283f
+2,The Hyper-Kinetic Self-Assembly,SC02_V_A,baseline_control,94.00,88.00,97.53,93.38,+0.00,false,5e71d01ba23b
+2,The Hyper-Kinetic Self-Assembly,SC02_V_B,kinetic_compressed,94.00,92.20,97.53,94.43,+1.05,false,5e71d01ba23b
+2,The Hyper-Kinetic Self-Assembly,SC02_V_C,conflict_reconciled,95.00,98.20,95.23,95.86,+2.48,true,f136eff6aed0
+3,Upholstery & Soft Architecture,SC03_V_A,baseline_control,94.00,94.00,96.68,94.67,+0.00,false,db64b49b285d
+3,Upholstery & Soft Architecture,SC03_V_B,kinetic_compressed,94.00,96.10,96.68,95.20,+0.53,false,db64b49b285d
+3,Upholstery & Soft Architecture,SC03_V_C,conflict_reconciled,94.00,99.10,95.83,95.73,+1.06,true,a7415c4f4043
+4,The Final Flourish & The ASMR Stillness,SC04_V_A,baseline_control,94.00,94.00,91.13,93.28,+0.00,false,3e2861a41e97
+4,The Final Flourish & The ASMR Stillness,SC04_V_B,kinetic_compressed,96.00,96.10,94.55,95.66,+2.38,false,d14f8b749e45
+4,The Final Flourish & The ASMR Stillness,SC04_V_C,conflict_reconciled,96.00,99.10,93.75,96.21,+2.93,true,9062c9f9f55f

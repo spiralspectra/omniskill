@@ -490,6 +490,38 @@ from omni_director.tools.html_hud_v221 import (
     synthesize_v221_location_scout_state,
     synthesize_v221_usd_stage_state,
 )
+from omni_director.tools.vfx_matchmove import (
+    MARGINAL_RS_RMSE_CEILING_PX,
+    SUBPIXEL_RMSE_GATE_PX,
+    compile_matchmove_manifest,
+    compute_brown_conrady_coeffs,
+    compute_rolling_shutter_skew_px,
+    evaluate_matchmove_rmse,
+    export_camera_solve_chan,
+    export_lens_distortion_csv,
+    export_lens_grid_report_md,
+    export_matchmove_json,
+    export_vfx_matchmove_bundle,
+    format_vfx_matchmove_token,
+    synthesize_default_matchmove_manifest,
+)
+from omni_director.tools.prompt_ab_harness import (
+    analyze_attention_budget,
+    compile_prompt_ab_manifest,
+    detect_cross_dept_conflicts,
+    export_prompt_ab_bundle,
+    export_prompt_ab_json,
+    export_prompt_coherence_report_md,
+    export_prompt_variant_csv,
+    format_prompt_ab_token,
+    synthesize_default_prompt_ab_manifest,
+    synthesize_scene_ab_variants,
+)
+from omni_director.tools.html_hud_v222 import (
+    build_v222_hud_bundle,
+    synthesize_v222_matchmove_state,
+    synthesize_v222_prompt_ab_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -927,5 +959,33 @@ __all__ = [
     "synthesize_v221_location_scout_state",
     "synthesize_v221_usd_stage_state",
     "build_v221_hud_bundle",
+    # VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry (PM-FEAT-043)
+    "SUBPIXEL_RMSE_GATE_PX",
+    "MARGINAL_RS_RMSE_CEILING_PX",
+    "compute_brown_conrady_coeffs",
+    "compute_rolling_shutter_skew_px",
+    "evaluate_matchmove_rmse",
+    "compile_matchmove_manifest",
+    "synthesize_default_matchmove_manifest",
+    "format_vfx_matchmove_token",
+    "export_matchmove_json",
+    "export_camera_solve_chan",
+    "export_lens_distortion_csv",
+    "export_lens_grid_report_md",
+    "export_vfx_matchmove_bundle",
+    # Prompt A/B Benchmark Harness, Attention Budget & Coherence Engine (PM-FEAT-044)
+    "analyze_attention_budget",
+    "detect_cross_dept_conflicts",
+    "synthesize_scene_ab_variants",
+    "compile_prompt_ab_manifest",
+    "synthesize_default_prompt_ab_manifest",
+    "format_prompt_ab_token",
+    "export_prompt_ab_json",
+    "export_prompt_variant_csv",
+    "export_prompt_coherence_report_md",
+    "export_prompt_ab_bundle",
+    "synthesize_v222_matchmove_state",
+    "synthesize_v222_prompt_ab_state",
+    "build_v222_hud_bundle",
 ]
 

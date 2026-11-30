@@ -1,0 +1,300 @@
+{
+  "project_title": "The Kinetic Fabric: Grounded Innovation",
+  "benchmark_version": "2.22.0",
+  "total_variants_evaluated": 12,
+  "mean_baseline_score": 93.67,
+  "mean_winner_score": 95.6,
+  "mean_lift_pts": 1.93,
+  "total_cross_dept_conflicts": 4,
+  "critical_conflicts_count": 0,
+  "mean_attention_efficiency": 93.68,
+  "winner_distribution": {
+    "conflict_reconciled": 4
+  },
+  "scene_benchmarks": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Microscopic Weave",
+      "winning_variant_id": "SC01_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 93.98,
+      "winner_score": 95.32,
+      "expected_lift_pts": 1.34,
+      "attention_budget": {
+        "raw_word_count": 132,
+        "clean_prose_word_count": 132,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.8647,
+        "attention_efficiency_score": 93.91,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC01_LUMA_CONTRAST",
+          "scene_index": 1,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=47.7 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC01_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "An extreme macro 100mm camera shot frames the intricate technical fabric weave from <image_1> resting on the titanium stage of <image_2>. Filmed at 1.0x real-time speed with rigid physics, the intertwined matte-black carbon yarns and luminous cyan microfibers sit in sharp stillness for the first three seconds under deep blue lab lighting. At second 03, mechanical tension applies from the edges, causing the interlocking threads to pull taut with realistic elasticity, elongating slightly without tearing or morphing while maintaining continuous kinetic momentum conservation and tensile inertia under physical load. A crisp emerald laser scan line sweeps smoothly across the surface at second 06, catching the micro-ridges of each fiber in tack-sharp focus. Synchronized diegetic audio layers a deep, tactile microfiber stretch sound, a soft pneumatic pressure release, and high-precision electronic equipment hum.",
+          "clean_prose_preview": "An extreme macro 100mm camera shot frames the intricate technical fabric weave from <image_1> resting on the titanium stage of <image_2>. Filmed at 1.0x real-time speed with rigid physics, the intertwined matte-black carbon yarns and luminous cyan microfibers sit in sharp stillne",
+          "audit_score": 94.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 93.91,
+          "composite_benchmark_score": 93.98,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "27c3f08cbc9c",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "An extreme macro 100mm camera shot frames the intricate technical fabric weave from <image_1> resting on the titanium stage of <image_2>. Filmed at 1.0x real-time speed with rigid physics, the intertwined matte-black carbon yarns and luminous cyan microfibers sit in sharp stillness for the first three seconds under deep blue lab lighting. At second 03, mechanical tension applies from the edges, causing the interlocking threads to pull taut with realistic elasticity, elongating slightly without tearing or morphing while maintaining continuous kinetic momentum conservation and tensile inertia under physical load. A crisp emerald laser scan line sweeps smoothly across the surface at second 06, catching the micro-ridges of each fiber in tack-sharp focus. Synchronized diegetic audio layers a deep, tactile microfiber stretch sound, a soft pneumatic pressure release, and high-precision electronic equipment hum.",
+          "clean_prose_preview": "An extreme macro 100mm camera shot frames the intricate technical fabric weave from <image_1> resting on the titanium stage of <image_2>. Filmed at 1.0x real-time speed with rigid physics, the intertwined matte-black carbon yarns and luminous cyan microfibers sit in sharp stillne",
+          "audit_score": 94.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 93.91,
+          "composite_benchmark_score": 94.5,
+          "delta_vs_baseline": 0.52,
+          "prompt_sha256_prefix": "27c3f08cbc9c",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "An extreme macro 100mm camera shot frames the intricate technical fabric weave from <image_1> resting on the titanium stage of <image_2>. Filmed at 1.0x real-time speed with rigid physics, the intertwined matte-black carbon yarns and luminous cyan microfibers sit in sharp stillness for the first three seconds under deep blue lab lighting. At second 03, mechanical tension applies from the edges, causing the interlocking threads to pull taut with realistic elasticity, elongating slightly without tearing or morphing while maintaining continuous kinetic momentum conservation and tensile inertia under physical load. A crisp emerald laser scan line sweeps smoothly across the surface at second 06, catching the micro-ridges of each fiber in tack-sharp focus. Synchronized diegetic audio layers a deep, tactile microfiber stretch sound, a soft pneumatic pressure release, and high-precision electronic equipment hum. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "An extreme macro 100mm camera shot frames the intricate technical fabric weave from <image_1> resting on the titanium stage of <image_2>. Filmed at 1.0x real-time speed with rigid physics, the intertwined matte-black carbon yarns and luminous cyan microfibers sit in sharp stillne",
+          "audit_score": 94.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 94.18,
+          "composite_benchmark_score": 95.32,
+          "delta_vs_baseline": 1.34,
+          "prompt_sha256_prefix": "b63b4489456b",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Airflow Ignition",
+      "winning_variant_id": "SC02_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 94.02,
+      "winner_score": 95.52,
+      "expected_lift_pts": 1.5,
+      "attention_budget": {
+        "raw_word_count": 130,
+        "clean_prose_word_count": 130,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.8686,
+        "attention_efficiency_score": 94.09,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC02_LUMA_CONTRAST",
+          "scene_index": 2,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=48.5 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC02_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The camera executes a smooth backward robotic dolly move at 1.0x real-time playback speed, transitioning from macro into a medium-wide shot of the aerodynamic wind tunnel test bench from <image_2>. At second 09, high-velocity laminar airflow surges from the circular intake nozzle: smooth, parallel ribbons of white condensation smoke glide over the taut cyan-and-black fabric sheet matching <image_1>, adhering perfectly to its surface without turbulent separation while maintaining continuous kinetic momentum conservation and aerodynamic inertia across the high-speed flow. The fabric vibrates with ultra-precise, high-frequency aerodynamic micro-ripples, displaying authentic mass and aerodynamic resistance. The robotic camera holds a perfectly stabilized low-angle tracking position. Synchronized diegetic audio captures the rising pneumatic whoosh of high-speed laminar wind, deep acoustic turbine hum, and the rapid, crisp fluttering friction of synthetic fabric in air.",
+          "clean_prose_preview": "The camera executes a smooth backward robotic dolly move at 1.0x real-time playback speed, transitioning from macro into a medium-wide shot of the aerodynamic wind tunnel test bench from <image_2>. At second 09, high-velocity laminar airflow surges from the circular intake nozzle",
+          "audit_score": 94.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 94.09,
+          "composite_benchmark_score": 94.02,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "f9dc2c7648b2",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The camera executes a smooth backward robotic dolly move at 1.0x real-time playback speed, transitioning from macro into a medium-wide shot of the aerodynamic wind tunnel test bench from <image_2>. At second 09, high-velocity laminar airflow surges from the circular intake nozzle: smooth, parallel ribbons of white condensation smoke glide over the taut cyan-and-black fabric sheet matching <image_1>, adhering perfectly to its surface without turbulent separation while maintaining continuous kinetic momentum conservation and aerodynamic inertia across the high-speed flow. The fabric vibrates with ultra-precise, high-frequency aerodynamic micro-ripples, displaying authentic mass and aerodynamic resistance. The robotic camera holds a perfectly stabilized low-angle tracking position. Synchronized diegetic audio captures the rising pneumatic whoosh of high-speed laminar wind, deep acoustic turbine hum, and the rapid, crisp fluttering friction of synthetic fabric in air.",
+          "clean_prose_preview": "The camera executes a smooth backward robotic dolly move at 1.0x real-time playback speed, transitioning from macro into a medium-wide shot of the aerodynamic wind tunnel test bench from <image_2>. At second 09, high-velocity laminar airflow surges from the circular intake nozzle",
+          "audit_score": 94.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 94.09,
+          "composite_benchmark_score": 94.55,
+          "delta_vs_baseline": 0.53,
+          "prompt_sha256_prefix": "f9dc2c7648b2",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The camera executes a smooth backward robotic dolly move at 1.0x real-time playback speed, transitioning from macro into a medium-wide shot of the aerodynamic wind tunnel test bench from <image_2>. At second 09, high-velocity laminar airflow surges from the circular intake nozzle: smooth, parallel ribbons of white condensation smoke glide over the taut cyan-and-black fabric sheet matching <image_1>, adhering perfectly to its surface without turbulent separation while maintaining continuous kinetic momentum conservation and aerodynamic inertia across the high-speed flow. The fabric vibrates with ultra-precise, high-frequency aerodynamic micro-ripples, displaying authentic mass and aerodynamic resistance. The robotic camera holds a perfectly stabilized low-angle tracking position. Synchronized diegetic audio captures the rising pneumatic whoosh of high-speed laminar wind, deep acoustic turbine hum, and the rapid, crisp fluttering friction of synthetic fabric in air. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The camera executes a smooth backward robotic dolly move at 1.0x real-time playback speed, transitioning from macro into a medium-wide shot of the aerodynamic wind tunnel test bench from <image_2>. At second 09, high-velocity laminar airflow surges from the circular intake nozzle",
+          "audit_score": 94.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 94.99,
+          "composite_benchmark_score": 95.52,
+          "delta_vs_baseline": 1.5,
+          "prompt_sha256_prefix": "a956df2f26aa",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "The Aerodynamic Deflection",
+      "winning_variant_id": "SC03_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 92.59,
+      "winner_score": 96.3,
+      "expected_lift_pts": 3.71,
+      "attention_budget": {
+        "raw_word_count": 121,
+        "clean_prose_word_count": 121,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.786,
+        "attention_efficiency_score": 90.37,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC03_LUMA_CONTRAST",
+          "scene_index": 3,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=48.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC03_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "A dynamic lateral tracking arc shot sweeps 90 degrees around the testing rig at natural 1.0x speed. Dynamic tracking preserves continuous kinetic momentum conservation and steady aerodynamic inertia as the winglet flexes under aerodynamic load. The technical fabric sheet, mounted on a sleek carbon-fiber arm like <image_3>, flexes smoothly under extreme aerodynamic pressure into a graceful, low-drag winglet profile. Twin violet laser sheets slice across the trailing edge, illuminating micro-vortices of smoke that curl gracefully off the fabric lip without fluttering into chaotic turbulence. Maintain exact thread pattern geometry and pristine lighting reflections on the dark titanium floor. Synchronized diegetic audio features a powerful, resonant wind tunnel roar, the high-pitch harmonic whistle of shedding vortices, and heavy sub-bass air compression pulses.",
+          "clean_prose_preview": "A dynamic lateral tracking arc shot sweeps 90 degrees around the testing rig at natural 1.0x speed. Dynamic tracking preserves continuous kinetic momentum conservation and steady aerodynamic inertia as the winglet flexes under aerodynamic load. The technical fabric sheet, mounted",
+          "audit_score": 93.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 90.37,
+          "composite_benchmark_score": 92.59,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "281d629d0b9d",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC03_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "A dynamic lateral tracking arc shot sweeps 90 degrees around the testing rig at natural 1.0x speed. Dynamic tracking preserves continuous kinetic momentum conservation and steady aerodynamic inertia as the winglet flexes under aerodynamic load. The technical fabric sheet, mounted on a sleek carbon-fiber arm like <image_3>, flexes smoothly under extreme aerodynamic pressure into a graceful, low-drag winglet profile. Twin violet laser sheets slice across the trailing edge, illuminating micro-vortices of smoke that curl gracefully off the fabric lip without fluttering into chaotic turbulence. Maintain exact thread pattern geometry and pristine lighting reflections on the dark titanium floor. Synchronized diegetic audio features a powerful, resonant wind tunnel roar, the high-pitch harmonic whistle of shedding vortices, and heavy sub-bass air compression pulses. Sharp 35mm prime focus along the 180-degree axis at T/2.8.",
+          "clean_prose_preview": "A dynamic lateral tracking arc shot sweeps 90 degrees around the testing rig at natural 1.0x speed. Dynamic tracking preserves continuous kinetic momentum conservation and steady aerodynamic inertia as the winglet flexes under aerodynamic load. The technical fabric sheet, mounted",
+          "audit_score": 95.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 95.74,
+          "composite_benchmark_score": 95.46,
+          "delta_vs_baseline": 2.87,
+          "prompt_sha256_prefix": "d01610c42ad8",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC03_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "A dynamic lateral tracking arc shot sweeps 90 degrees around the testing rig at natural 1.0x speed. Dynamic tracking preserves continuous kinetic momentum conservation and steady aerodynamic inertia as the winglet flexes under aerodynamic load. The technical fabric sheet, mounted on a sleek carbon-fiber arm like <image_3>, flexes smoothly under extreme aerodynamic pressure into a graceful, low-drag winglet profile. Twin violet laser sheets slice across the trailing edge, illuminating micro-vortices of smoke that curl gracefully off the fabric lip without fluttering into chaotic turbulence. Maintain exact thread pattern geometry and pristine lighting reflections on the dark titanium floor. Synchronized diegetic audio features a powerful, resonant wind tunnel roar, the high-pitch harmonic whistle of shedding vortices, and heavy sub-bass air compression pulses. Sharp 35mm prime focus along the 180-degree axis at T/2.8. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "A dynamic lateral tracking arc shot sweeps 90 degrees around the testing rig at natural 1.0x speed. Dynamic tracking preserves continuous kinetic momentum conservation and steady aerodynamic inertia as the winglet flexes under aerodynamic load. The technical fabric sheet, mounted",
+          "audit_score": 95.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 96.11,
+          "composite_benchmark_score": 96.3,
+          "delta_vs_baseline": 3.71,
+          "prompt_sha256_prefix": "c7f6ae05780b",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Deceleration & The Form Lock",
+      "winning_variant_id": "SC04_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 94.09,
+      "winner_score": 95.27,
+      "expected_lift_pts": 1.18,
+      "attention_budget": {
+        "raw_word_count": 146,
+        "clean_prose_word_count": 146,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.919,
+        "attention_efficiency_score": 96.35,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC04_LUMA_CONTRAST",
+          "scene_index": 4,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=48.9 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC04_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "The camera punches in smoothly on the fabric center from the front at 1.0x real-time speed, tracking continuous kinetic momentum conservation and physical inertia until the turbines power down and elastic restoring forces bring the textile into static rest. At second 27, the wind tunnel turbines instantly power down with a solid acoustic drop: the high-speed smoke ribbons dissipate into thin air, and the flexed fabric springs crisply back to its initial flat resting plane with a singular, satisfying physical SNAP. The material settles instantly into flawless, motionless stillness, its black-and-cyan weave catching the steady ambient blue glow of the lab with razor-sharp macro clarity. Zero camera drift and zero digital artifacting. Synchronized diegetic audio captures the heavy pneumatic clunk of the wind valves closing, the crisp, singular SNAP of the taut textile rebounding, and the smooth decay of turbine whine into dead-silent lab room tone.",
+          "clean_prose_preview": "The camera punches in smoothly on the fabric center from the front at 1.0x real-time speed, tracking continuous kinetic momentum conservation and physical inertia until the turbines power down and elastic restoring forces bring the textile into static rest. At second 27, the wind",
+          "audit_score": 93.0,
+          "coherence_score": 94.0,
+          "attention_efficiency_score": 96.35,
+          "composite_benchmark_score": 94.09,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "17bae0fc8d7c",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC04_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "The camera punches in smoothly on the fabric center from the front at 1.0x real-time speed, tracking continuous kinetic momentum conservation and physical inertia until the turbines power down and elastic restoring forces bring the textile into static rest. At second 27, the wind tunnel turbines instantly power down with a solid acoustic drop: the high-speed smoke ribbons dissipate into thin air, and the flexed fabric springs crisply back to its initial flat resting plane with a singular, satisfying physical SNAP. The material settles instantly into flawless, motionless stillness, its black-and-cyan weave catching the steady ambient blue glow of the lab with razor-sharp macro clarity. Zero camera drift and zero digital artifacting. Synchronized diegetic audio captures the heavy pneumatic clunk of the wind valves closing, the crisp, singular SNAP of the taut textile rebounding, and the smooth decay of turbine whine into dead-silent lab room tone.",
+          "clean_prose_preview": "The camera punches in smoothly on the fabric center from the front at 1.0x real-time speed, tracking continuous kinetic momentum conservation and physical inertia until the turbines power down and elastic restoring forces bring the textile into static rest. At second 27, the wind",
+          "audit_score": 93.0,
+          "coherence_score": 96.1,
+          "attention_efficiency_score": 96.35,
+          "composite_benchmark_score": 94.61,
+          "delta_vs_baseline": 0.52,
+          "prompt_sha256_prefix": "17bae0fc8d7c",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC04_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "The camera punches in smoothly on the fabric center from the front at 1.0x real-time speed, tracking continuous kinetic momentum conservation and physical inertia until the turbines power down and elastic restoring forces bring the textile into static rest. At second 27, the wind tunnel turbines instantly power down with a solid acoustic drop: the high-speed smoke ribbons dissipate into thin air, and the flexed fabric springs crisply back to its initial flat resting plane with a singular, satisfying physical SNAP. The material settles instantly into flawless, motionless stillness, its black-and-cyan weave catching the steady ambient blue glow of the lab with razor-sharp macro clarity. Zero camera drift and zero digital artifacting. Synchronized diegetic audio captures the heavy pneumatic clunk of the wind valves closing, the crisp, singular SNAP of the taut textile rebounding, and the smooth decay of turbine whine into dead-silent lab room tone. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "The camera punches in smoothly on the fabric center from the front at 1.0x real-time speed, tracking continuous kinetic momentum conservation and physical inertia until the turbines power down and elastic restoring forces bring the textile into static rest. At second 27, the wind",
+          "audit_score": 93.0,
+          "coherence_score": 99.1,
+          "attention_efficiency_score": 95.97,
+          "composite_benchmark_score": 95.27,
+          "delta_vs_baseline": 1.18,
+          "prompt_sha256_prefix": "6a51e92a6970",
+          "recommended_winner": true
+        }
+      ]
+    }
+  ]
+}

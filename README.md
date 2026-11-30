@@ -1,4 +1,4 @@
-# Omni Movie Director v2.21.0 (`omni-movie-director`)
+# Omni Movie Director v2.22.0 (`omni-movie-director`)
 
 > **Autonomous ADK 2.0 Multi-Agent Cinematic Production Suite for Gemini Omni 1.1**  
 > *Target Repository*: [https://github.com/spiralspectra/omniskill](https://github.com/spiralspectra/omniskill)  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Executive Overview & v2.21.0 Evolution
+## 1. Executive Overview & v2.22.0 Evolution
 
-**Omni Movie Director v2.21.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 42 specialized pre-production, spatial staging, post-production & compliance engineering deliverables (`PM-FEAT-001` through `PM-FEAT-042`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
+**Omni Movie Director v2.22.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 44 specialized pre-production, spatial staging, post-production & compliance engineering deliverables (`PM-FEAT-001` through `PM-FEAT-044`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
 
-### Key Architectural Pillars in v2.21.0
+### Key Architectural Pillars in v2.22.0
 - **Single Source of Truth (`MasterProductionBible`)**: Sealed once by the Lead Creative Director (`CreativeDirectorAgent`) and enforced immutably across every downstream agent and exporter.
 - **Autonomous Product Council (`ProductCouncilOrchestrator`)**: Senior Product Manager (`ProductManagerAgent`) plus a four-persona governance board (`council-fde`, `council-agent-engineer`, `council-strategist`, `council-ux-designer`) scoring production bundles against a 100-point rubric (`>= 88.0` pass threshold, `>= 90.0` showcase standard).
 - **FDE Preflight Doctor (`run_doctor`)**: Deep diagnostic validation verifying Python `>=3.11`, package dependencies, strict 2026 Model Matrix compliance, and output directory permissions prior to pipeline execution.
@@ -111,7 +111,7 @@ Every generated scene prompt must pass the 7-Point Prompt Auditor (`omni_directo
 
 ---
 
-## 6. Production Engineering Suite (`PM-FEAT-001` through `PM-FEAT-042`)
+## 6. Production Engineering Suite (`PM-FEAT-001` through `PM-FEAT-044`)
 
 | ID | Feature Suite | Tool Module | Key Artifacts & Capabilities |
 |---|---|---|---|
@@ -157,6 +157,8 @@ Every generated scene prompt must pass the 7-Point Prompt Auditor (`omni_directo
 | `PM-FEAT-040` | **RFC 8493 BagIt Production Archive Vault, Checksum Verification & Agency/DAM Handoff Engine** | `tools/archive_vault.py` + `html_hud_v220.py` | `archive_vault_manifest.json`, `bag-info.txt`, `manifest-sha256.txt`, `agency_delivery_readme.md`, 6-department BagIt payload routing, `Payload-Oxum` & LTO/cloud rights SLA governance, Archive Vault HUD `[:]` |
 | `PM-FEAT-041` | **Location Scout, Solar Ephemeris, Acoustic Floor & Permit Risk Engine** | `tools/location_scout.py` + `html_hud_v221.py` | `MasterLocationScoutManifest`, environment class, hourly solar ephemeris & golden-hour arc, acoustic noise ceiling (dBA), 3-phase kW power load, permit risk tier & lead days, basecamp truck stalls & cover-set contingencies, Location Scout HUD |
 | `PM-FEAT-042` | **OpenUSD (`.usda`) 3D Pre-Vis Stage Graph & Spatial Collision Gate Engine** | `tools/usd_stage_export.py` + `html_hud_v221.py` | `MasterUsdStageManifest`, pure-Python OpenUSD `.usda` stage graph (`upAxis`, `metersPerUnit`, stage scale), pairwise 3D Euclidean `SpatialCollisionCheckSpec` (`min_camera_subject_m`, `min_led_wall_clearance_m`), USD Stage Layout HUD |
+| `PM-FEAT-043` | **VFX Matchmove, Brown-Conrady Lens-Grid Distortion (ST-Map) & 3D Camera Solve Engine** | `tools/vfx_matchmove.py` + `html_hud_v222.py` | `vfx_matchmove_manifest.json`, `camera_track_solve.chan`, `lens_distortion_table.csv`, `lens_grid_stmap_report.md`, Brown-Conrady `k1/k2/k3/p1/p2` overscan & rolling-shutter skew, `<= 0.65px` RMSE gate, Matchmove HUD `[#]` |
+| `PM-FEAT-044` | **Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Dept Coherence Harness** | `tools/prompt_ab_harness.py` + `html_hud_v222.py` | `prompt_ab_benchmark.json`, `prompt_variant_matrix.csv`, `prompt_coherence_report.md`, 5-pillar CRAFT Shannon entropy profiler, 6-axis cross-dept contradiction reconciliation, A/B/C scoring, Prompt A/B HUD `[%]` |
 
 ---
 
@@ -298,8 +300,8 @@ python3 scripts/run_daily_council.py
 ```
 omniskill/
 ├── AGENTS.md                       # Constitutional law & 2026 Model Matrix invariants
-├── CHANGELOG.md                    # Release history through v2.21.0
-├── README.md                       # v2.21.0 documentation
+├── CHANGELOG.md                    # Release history through v2.22.0
+├── README.md                       # v2.22.0 documentation
 ├── pyproject.toml                  # Package configuration & dependencies
 ├── .env.example                    # Environment credentials template
 ├── omni_director/                  # Core ADK 2.0 Package

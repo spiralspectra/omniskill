@@ -76,5 +76,6 @@
       "micro_dust_particulate": "0x91577940"
     }
   },
-  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive"
+  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive",
+  "ocioConfig": "aces_1.3"
 }

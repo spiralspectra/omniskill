@@ -76,5 +76,6 @@
       "velvet_absorptive": "0x936827d6"
     }
   },
-  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive"
+  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive",
+  "ocioConfig": "aces_1.3"
 }

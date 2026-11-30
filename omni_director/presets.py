@@ -5023,6 +5023,260 @@ def hydrate_location_scout_and_usd_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-043: VFX Matchmove, Brown-Conrady Lens-Grid Distortion & 3D Camera Solve
+# ==============================================================================
+
+_DOMAIN_MATCHMOVE_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "shutter_type": "global_shutter",
+        "sensor_readout_ms": 0.0,
+        "pan_angular_vel_dps": 42.0,
+        "witness_fiducial_count": 24,
+        "nodal_offset_mm": 18.0,
+        "target_max_rmse_px": 0.45,
+        "brown_conrady_k1": -0.018,
+        "brown_conrady_k2": 0.004,
+    },
+    "culinary_asmr": {
+        "shutter_type": "rolling_electronic",
+        "sensor_readout_ms": 6.5,
+        "pan_angular_vel_dps": 4.5,
+        "witness_fiducial_count": 16,
+        "nodal_offset_mm": 4.0,
+        "target_max_rmse_px": 0.35,
+        "brown_conrady_k1": -0.002,
+        "brown_conrady_k2": 0.0005,
+    },
+    "luxury_fashion": {
+        "shutter_type": "rolling_electronic",
+        "sensor_readout_ms": 7.4,
+        "pan_angular_vel_dps": 14.0,
+        "witness_fiducial_count": 18,
+        "nodal_offset_mm": 12.0,
+        "target_max_rmse_px": 0.40,
+        "brown_conrady_k1": 0.006,
+        "brown_conrady_k2": -0.001,
+    },
+    "kinetic_action": {
+        "shutter_type": "global_shutter",
+        "sensor_readout_ms": 0.0,
+        "pan_angular_vel_dps": 58.0,
+        "witness_fiducial_count": 28,
+        "nodal_offset_mm": 15.0,
+        "target_max_rmse_px": 0.50,
+        "brown_conrady_k1": -0.012,
+        "brown_conrady_k2": 0.003,
+    },
+    "tech_hardware": {
+        "shutter_type": "global_shutter",
+        "sensor_readout_ms": 0.0,
+        "pan_angular_vel_dps": 6.0,
+        "witness_fiducial_count": 20,
+        "nodal_offset_mm": 2.5,
+        "target_max_rmse_px": 0.25,
+        "brown_conrady_k1": -0.001,
+        "brown_conrady_k2": 0.0002,
+    },
+    "architectural_sanctuary": {
+        "shutter_type": "rolling_electronic",
+        "sensor_readout_ms": 7.8,
+        "pan_angular_vel_dps": 3.5,
+        "witness_fiducial_count": 18,
+        "nodal_offset_mm": 8.0,
+        "target_max_rmse_px": 0.30,
+        "brown_conrady_k1": -0.002,
+        "brown_conrady_k2": 0.0004,
+    },
+}
+
+
+def get_domain_matchmove_profile(
+    domain_archetype: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated VFX matchmove, shutter skew, nodal offset, and Brown-Conrady RMSE targets (PM-FEAT-043)."""
+    resolved = _normalize_domain_key(
+        domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_MATCHMOVE_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-044: Multi-Variant Prompt A/B & Attention-Budget Coherence Harness
+# ==============================================================================
+
+_DOMAIN_PROMPT_AB_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "preferred_strategy": "kinetic_chain_first",
+        "target_attention_efficiency": 0.86,
+        "max_telemetry_overhead_pct": 18.0,
+        "priority_craft_pillars": [
+            "camera_kinematics",
+            "kinetic_contact_chain",
+            "metallic_lighting_spec",
+            "diegetic_telemetry_audio",
+        ],
+    },
+    "culinary_asmr": {
+        "preferred_strategy": "sensory_macro_anchor",
+        "target_attention_efficiency": 0.88,
+        "max_telemetry_overhead_pct": 16.0,
+        "priority_craft_pillars": [
+            "macro_optical_dof",
+            "tactile_surface_physics",
+            "asmr_foley_transients",
+            "warm_tungsten_luminance",
+        ],
+    },
+    "luxury_fashion": {
+        "preferred_strategy": "continuity_invariant_lock",
+        "target_attention_efficiency": 0.87,
+        "max_telemetry_overhead_pct": 17.0,
+        "priority_craft_pillars": [
+            "textile_drape_invariants",
+            "anamorphic_portraiture",
+            "color_palette_fidelity",
+            "runway_cadence_sync",
+        ],
+    },
+    "kinetic_action": {
+        "preferred_strategy": "kinetic_chain_first",
+        "target_attention_efficiency": 0.84,
+        "max_telemetry_overhead_pct": 20.0,
+        "priority_craft_pillars": [
+            "kinetic_contact_chain",
+            "wire_rig_trajectory",
+            "impact_foley_sync",
+            "horizon_lock_invariants",
+        ],
+    },
+    "tech_hardware": {
+        "preferred_strategy": "precision_telecentric_spec",
+        "target_attention_efficiency": 0.90,
+        "max_telemetry_overhead_pct": 14.0,
+        "priority_craft_pillars": [
+            "cnc_geometry_invariants",
+            "cleanroom_lighting_rig",
+            "telecentric_rack_focus",
+            "micro_acoustic_pulse",
+        ],
+    },
+    "architectural_sanctuary": {
+        "preferred_strategy": "spatial_atmosphere_anchor",
+        "target_attention_efficiency": 0.89,
+        "max_telemetry_overhead_pct": 15.0,
+        "priority_craft_pillars": [
+            "architectural_perspective",
+            "natural_light_ephemeris",
+            "spatial_reverb_ambience",
+            "stone_timber_invariants",
+        ],
+    },
+}
+
+
+def get_domain_prompt_ab_profile(
+    domain_archetype: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Prompt A/B experimentation, attention-budget, and priority CRAFT pillar targets (PM-FEAT-044)."""
+    resolved = _normalize_domain_key(
+        domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_PROMPT_AB_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_matchmove_and_prompt_ab_specs(
+    bible: MasterProductionBible,
+    fps: float = 24.0,
+    matchmove_profile: Optional[Dict[str, Any]] = None,
+    ab_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene VFX Matchmove (PM-FEAT-043) and Prompt A/B (PM-FEAT-044) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_mm = matchmove_profile or get_domain_matchmove_profile(arch)
+    resolved_ab = ab_profile or get_domain_prompt_ab_profile(arch)
+
+    bible_fields = getattr(type(bible), "model_fields", {})
+    if "master_matchmove" in bible_fields and not getattr(bible, "master_matchmove", None):
+        try:
+            from omni_director.tools.vfx_matchmove import compile_matchmove_manifest
+
+            bible.master_matchmove = compile_matchmove_manifest(
+                bible, fps=fps, domain_profile=resolved_mm
+            )
+        except ImportError:
+            pass
+
+    if "master_prompt_ab" in bible_fields and not getattr(bible, "master_prompt_ab", None):
+        try:
+            from omni_director.tools.prompt_ab_harness import compile_prompt_ab_manifest
+
+            bible.master_prompt_ab = compile_prompt_ab_manifest(
+                bible, domain_profile=resolved_ab
+            )
+        except ImportError:
+            pass
+
+    master_mm = getattr(bible, "master_matchmove", None)
+    master_ab = getattr(bible, "master_prompt_ab", None)
+
+    mm_list = (
+        list(
+            getattr(master_mm, "scene_solves", None)
+            or getattr(master_mm, "scene_matchmoves", None)
+            or getattr(master_mm, "scene_specs", None)
+            or getattr(master_mm, "scenes", None)
+            or []
+        )
+        if master_mm is not None
+        else []
+    )
+    mm_by_sc = {
+        int(getattr(sp, "scene_index", 0) or 0): sp
+        for sp in mm_list
+    }
+
+    ab_list = (
+        list(
+            getattr(master_ab, "scene_experiments", None)
+            or getattr(master_ab, "scene_ab_specs", None)
+            or getattr(master_ab, "scene_benchmarks", None)
+            or getattr(master_ab, "scene_specs", None)
+            or getattr(master_ab, "scenes", None)
+            or []
+        )
+        if master_ab is not None
+        else []
+    )
+    ab_by_sc = {
+        int(getattr(sp, "scene_index", 0) or 0): sp
+        for sp in ab_list
+    }
+
+    for idx, scene in enumerate(getattr(bible, "scenes", None) or [], 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        sc_fields = getattr(type(scene), "model_fields", {})
+        if "matchmove_solve_spec" in sc_fields and not getattr(scene, "matchmove_solve_spec", None) and master_mm is not None:
+            matched_mm = mm_by_sc.get(sc_idx)
+            if matched_mm is None and len(mm_list) >= idx:
+                matched_mm = mm_list[idx - 1]
+            if matched_mm is not None:
+                scene.matchmove_solve_spec = matched_mm.model_copy(deep=True)
+
+        if "prompt_ab_spec" in sc_fields and not getattr(scene, "prompt_ab_spec", None) and master_ab is not None:
+            matched_ab = ab_by_sc.get(sc_idx)
+            if matched_ab is None and len(ab_list) >= idx:
+                matched_ab = ab_list[idx - 1]
+            if matched_ab is not None:
+                scene.prompt_ab_spec = matched_ab.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -5735,6 +5989,12 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         loc_profile=get_domain_location_scout_profile(arch),
         usd_profile=get_domain_usd_stage_profile(arch),
     )
+    hydrate_matchmove_and_prompt_ab_specs(
+        bible,
+        fps=24.0,
+        matchmove_profile=get_domain_matchmove_profile(arch),
+        ab_profile=get_domain_prompt_ab_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -5999,6 +6259,10 @@ def create_bible(
         bible.master_archive_vault = None
         bible.master_location_scout = None
         bible.master_usd_stage = None
+        if "master_matchmove" in getattr(type(bible), "model_fields", {}):
+            bible.master_matchmove = None
+        if "master_prompt_ab" in getattr(type(bible), "model_fields", {}):
+            bible.master_prompt_ab = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -6016,6 +6280,10 @@ def create_bible(
             sc.archive_vault_token = None
             sc.location_feasibility = None
             sc.usd_stage_spec = None
+            if "matchmove_solve_spec" in getattr(type(sc), "model_fields", {}):
+                sc.matchmove_solve_spec = None
+            if "prompt_ab_spec" in getattr(type(sc), "model_fields", {}):
+                sc.prompt_ab_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

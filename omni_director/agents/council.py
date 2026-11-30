@@ -44,6 +44,8 @@ from omni_director.presets import (
     get_domain_archive_vault_profile,
     get_domain_location_scout_profile,
     get_domain_usd_stage_profile,
+    get_domain_matchmove_profile,
+    get_domain_prompt_ab_profile,
 )
 from omni_director.schemas import (
     StorytellingMode,
@@ -1207,6 +1209,74 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/html_hud_v212.py",
                     "omni_director/tools/html_hud_v216.py",
                     "omni_director/tools/html_hud_v221.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-043",
+                title="VFX Matchmove, Brown-Conrady Lens-Grid Distortion (ST-Map) & 3D Camera Solve Engine",
+                problem_statement=(
+                    f"VFX compositors, matchmove TDs, and virtual-production supervisors prepping commercial shots{project_ctx} "
+                    "lack an integrated optical matchmove and lens-distortion solver providing Brown-Conrady radial/tangential "
+                    "coefficients (k1, k2, p1, p2), ST-Map undistort grids, rolling-shutter skew & nodal-offset telemetry, "
+                    "witness fiducial tracking, and Nuke/Maya .chan 3D camera track solve deliverables."
+                ),
+                proposed_solution=(
+                    "Implement Brown-Conrady lens-grid distortion, per-scene matchmove solve, and master matchmove manifest "
+                    "schemas (master_matchmove / scene.matchmove_solve_spec); omni_director.tools.vfx_matchmove "
+                    "(compile_matchmove_manifest, export_vfx_matchmove_bundle, .chan camera solve & ST-Map JSON exports); "
+                    "6-domain calibration via get_domain_matchmove_profile() & hydrate_matchmove_and_prompt_ab_specs(); "
+                    "[VFX-MATCHMOVE: ...] telemetry token stripping; and the VFX Matchmove & ST-Map HUD [#] (#v222MatchmoveModal)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/vfx_matchmove.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v212.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v222.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-044",
+                title="Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Department Coherence Harness",
+                problem_statement=(
+                    f"Prompt architects, creative directors, and agent engineers{project_ctx} lack a deterministic multi-variant "
+                    "Prompt A/B experimentation harness to benchmark attention-budget efficiency, telemetry token overhead %, "
+                    "CRAFT pillar density, zero-legacy model compliance, and cross-department coherence lift across competing "
+                    "prompt formulations."
+                ),
+                proposed_solution=(
+                    "Implement Prompt A/B variant, per-scene experimentation, and master benchmark manifest schemas "
+                    "(master_prompt_ab / scene.prompt_ab_spec); omni_director.tools.prompt_ab_harness "
+                    "(compile_prompt_ab_manifest, export_prompt_ab_bundle, prompt_ab_benchmark.json export); "
+                    "6-domain calibration via get_domain_prompt_ab_profile() & hydrate_matchmove_and_prompt_ab_specs(); "
+                    "[PROMPT-AB: ...] telemetry token stripping; and the Prompt A/B & Attention-Budget HUD [%] (#v222PromptABModal)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/prompt_ab_harness.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v212.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v222.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -2747,6 +2817,141 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 score -= 1.0
 
+            # Verify VFX Matchmove, Brown-Conrady Lens-Grid & 3D Camera Solve deliverables (PM-FEAT-043)
+            mm_candidates = [
+                "vfx_matchmove_manifest.json",
+                "camera_track_solve.chan",
+            ]
+            mm_items = [name for name in mm_candidates if (eval_dir / name).is_file()]
+            if mm_items:
+                missing_mm = [name for name in mm_candidates if name not in mm_items]
+                mm_invalid_reasons: List[str] = []
+                if (eval_dir / "vfx_matchmove_manifest.json").is_file():
+                    try:
+                        mm_doc = json.loads((eval_dir / "vfx_matchmove_manifest.json").read_text(encoding="utf-8"))
+                        mm_scenes = (
+                            mm_doc.get("scene_solves")
+                            or mm_doc.get("scene_matchmoves")
+                            or mm_doc.get("scene_specs")
+                            or mm_doc.get("scenes")
+                            if isinstance(mm_doc, dict)
+                            else None
+                        )
+                        rmse_val = (
+                            mm_doc.get("max_reprojection_rmse_px")
+                            if isinstance(mm_doc, dict) and mm_doc.get("max_reprojection_rmse_px") is not None
+                            else (
+                                mm_doc.get("mean_solve_rmse_px")
+                                if isinstance(mm_doc, dict) and mm_doc.get("mean_solve_rmse_px") is not None
+                                else (mm_doc.get("max_solve_rmse_px") if isinstance(mm_doc, dict) else None)
+                            )
+                        )
+                        if (
+                            not isinstance(mm_doc, dict)
+                            or not isinstance(mm_scenes, list)
+                            or not mm_scenes
+                            or (rmse_val is not None and (float(rmse_val) < 0.0 or float(rmse_val) > 1.5))
+                        ):
+                            mm_invalid_reasons.append(
+                                "vfx_matchmove_manifest.json missing non-empty scene solves or valid RMSE bounds."
+                            )
+                    except Exception as exc:
+                        mm_invalid_reasons.append(f"Invalid JSON in vfx_matchmove_manifest.json: {exc}")
+                if (eval_dir / "camera_track_solve.chan").is_file():
+                    try:
+                        chan_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "camera_track_solve.chan").read_text(encoding="utf-8").splitlines()
+                            if ln.strip() and not ln.strip().startswith("#")
+                        ]
+                        if not chan_lines or len(chan_lines[0].split()) < 7:
+                            mm_invalid_reasons.append(
+                                "camera_track_solve.chan missing numeric Nuke/Maya 7+ column camera keyframes."
+                            )
+                    except Exception as exc:
+                        mm_invalid_reasons.append(f"Failed reading camera_track_solve.chan: {exc}")
+                if mm_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="vfx_matchmove_delivery",
+                        message=" ".join(mm_invalid_reasons),
+                        suggested_fix="Regenerate VFX Matchmove deliverables via export_vfx_matchmove_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_mm and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="vfx_matchmove_delivery",
+                        message=(
+                            f"Partial VFX Matchmove deliverables on disk ({', '.join(mm_items)}); "
+                            f"missing: {', '.join(missing_mm)}."
+                        ),
+                        suggested_fix="Run export_vfx_matchmove_bundle() or export_all_nle_artifacts() to export all PM-FEAT-043 artifacts.",
+                        details={"vfx_matchmove_artifacts": mm_items, "missing_artifacts": missing_mm},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="vfx_matchmove_delivery",
+                        message=f"VFX Matchmove deliverables (manifest JSON, .chan camera solve) verified on disk: {', '.join(mm_items)}.",
+                        details={"vfx_matchmove_artifacts": mm_items},
+                    ))
+            elif has_full_nle_exports:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="vfx_matchmove_delivery",
+                    message="NLE exports present on disk without PM-FEAT-043 VFX Matchmove deliverables (vfx_matchmove_manifest.json, camera_track_solve.chan).",
+                    suggested_fix="Run export_vfx_matchmove_bundle() or export_all_nle_artifacts().",
+                    details={"missing_artifacts": mm_candidates},
+                ))
+                score -= 1.0
+
+            # Verify Multi-Variant Prompt A/B & Attention-Budget Coherence deliverables (PM-FEAT-044)
+            ab_candidates = ["prompt_ab_benchmark.json"]
+            ab_items = [name for name in ab_candidates if (eval_dir / name).is_file()]
+            if ab_items:
+                ab_invalid_reasons: List[str] = []
+                try:
+                    ab_doc = json.loads((eval_dir / "prompt_ab_benchmark.json").read_text(encoding="utf-8"))
+                    ab_scenes = (
+                        ab_doc.get("scene_experiments")
+                        or ab_doc.get("scene_ab_specs")
+                        or ab_doc.get("scene_benchmarks")
+                        or ab_doc.get("scene_specs")
+                        or ab_doc.get("scenes")
+                        if isinstance(ab_doc, dict)
+                        else None
+                    )
+                    if not isinstance(ab_doc, dict) or not isinstance(ab_scenes, list) or not ab_scenes:
+                        ab_invalid_reasons.append("prompt_ab_benchmark.json missing non-empty scene A/B experiments.")
+                except Exception as exc:
+                    ab_invalid_reasons.append(f"Invalid JSON in prompt_ab_benchmark.json: {exc}")
+                if ab_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="prompt_ab_delivery",
+                        message=" ".join(ab_invalid_reasons),
+                        suggested_fix="Regenerate Prompt A/B deliverables via export_prompt_ab_bundle().",
+                    ))
+                    score -= 2.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="prompt_ab_delivery",
+                        message=f"Prompt A/B & Attention-Budget benchmark verified on disk: {', '.join(ab_items)}.",
+                        details={"prompt_ab_artifacts": ab_items},
+                    ))
+            elif has_full_nle_exports:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="prompt_ab_delivery",
+                    message="NLE exports present on disk without PM-FEAT-044 Prompt A/B deliverables (prompt_ab_benchmark.json).",
+                    suggested_fix="Run export_prompt_ab_bundle() or export_all_nle_artifacts().",
+                    details={"missing_artifacts": ab_candidates},
+                ))
+                score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -3337,6 +3542,84 @@ class ProductCouncilOrchestrator(BaseAgent):
                         "total_prims_count": usd_prims,
                         "spatial_gate_passed": usd_gate,
                         "collision_violations_count": usd_violations,
+                    },
+                ))
+
+        # Verify PM-FEAT-043 (VFX Matchmove) & PM-FEAT-044 (Prompt A/B) schemas
+        mm_spec = getattr(bible, "master_matchmove", None)
+        if mm_spec is not None:
+            mm_scenes = list(
+                getattr(mm_spec, "scene_solves", None)
+                or getattr(mm_spec, "scene_matchmoves", None)
+                or getattr(mm_spec, "scene_specs", None)
+                or getattr(mm_spec, "scenes", None)
+                or []
+            )
+            mm_rmse = getattr(
+                mm_spec,
+                "max_reprojection_rmse_px",
+                getattr(mm_spec, "mean_solve_rmse_px", getattr(mm_spec, "max_solve_rmse_px", None)),
+            )
+            mm_flagged = list(getattr(mm_spec, "flagged_scene_indices", None) or [])
+            mm_passed = getattr(mm_spec, "solve_passed", getattr(mm_spec, "all_solves_locked", len(mm_flagged) == 0))
+            if not mm_scenes or (mm_rmse is not None and (float(mm_rmse) < 0.0 or float(mm_rmse) > 1.5)) or not bool(mm_passed):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="vfx_matchmove_schema",
+                    message=(
+                        f"MasterMatchmoveManifest invalid (scene_solves={len(mm_scenes)}, "
+                        f"rmse_px={mm_rmse}, flagged={mm_flagged}, solve_passed={mm_passed})."
+                    ),
+                    suggested_fix="Hydrate master_matchmove via compile_matchmove_manifest() with locked sub-pixel RMSE solves.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="vfx_matchmove_schema",
+                    message=(
+                        f"MasterMatchmoveManifest verified (scene_solves={len(mm_scenes)}, "
+                        f"rmse_px={mm_rmse if mm_rmse is not None else 'n/a'}, solve_passed={bool(mm_passed)})."
+                    ),
+                    details={
+                        "scene_solves_count": len(mm_scenes),
+                        "rmse_px": float(mm_rmse) if mm_rmse is not None else None,
+                    },
+                ))
+
+        ab_spec = getattr(bible, "master_prompt_ab", None)
+        if ab_spec is not None:
+            ab_scenes = list(
+                getattr(ab_spec, "scene_benchmarks", None)
+                or getattr(ab_spec, "scene_experiments", None)
+                or getattr(ab_spec, "scene_ab_specs", None)
+                or getattr(ab_spec, "scene_specs", None)
+                or getattr(ab_spec, "scenes", None)
+                or []
+            )
+            ab_eff = getattr(ab_spec, "mean_attention_efficiency", getattr(ab_spec, "attention_efficiency", None))
+            if not ab_scenes or (ab_eff is not None and (float(ab_eff) <= 0.0 or float(ab_eff) > 100.0)):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="prompt_ab_schema",
+                    message=(
+                        f"MasterPromptAbManifest invalid (scene_benchmarks={len(ab_scenes)}, "
+                        f"attention_efficiency={ab_eff})."
+                    ),
+                    suggested_fix="Hydrate master_prompt_ab via compile_prompt_ab_manifest() with valid attention efficiency.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="prompt_ab_schema",
+                    message=(
+                        f"MasterPromptAbManifest verified (scene_benchmarks={len(ab_scenes)}, "
+                        f"attention_efficiency={ab_eff if ab_eff is not None else 'n/a'})."
+                    ),
+                    details={
+                        "scene_experiments_count": len(ab_scenes),
+                        "attention_efficiency": float(ab_eff) if ab_eff is not None else None,
                     },
                 ))
 
@@ -4659,6 +4942,138 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify PM-FEAT-043 (VFX Matchmove) & PM-FEAT-044 (Prompt A/B) token stripping & contracts
+        v222_strip_failed: List[int] = []
+        v222_tokens = ("[VFX-MATCHMOVE:", "[MATCHMOVE:", "[PROMPT-AB:")
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v222_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v222_tokens):
+                    v222_strip_failed.append(sc.scene_index)
+        if v222_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="matchmove_prompt_ab_strip_failed",
+                message=(
+                    f"Scene(s) {v222_strip_failed} failed to cleanly strip "
+                    "[VFX-MATCHMOVE:]/[PROMPT-AB:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.22 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE.",
+            ))
+            penalty_points += 2.0
+
+        mm_spec = getattr(bible, "master_matchmove", None)
+        if mm_spec is not None:
+            mm_scenes = list(
+                getattr(mm_spec, "scene_solves", None)
+                or getattr(mm_spec, "scene_matchmoves", None)
+                or getattr(mm_spec, "scene_specs", None)
+                or getattr(mm_spec, "scenes", None)
+                or []
+            )
+            mm_rmse = getattr(
+                mm_spec,
+                "max_reprojection_rmse_px",
+                getattr(mm_spec, "mean_solve_rmse_px", getattr(mm_spec, "max_solve_rmse_px", None)),
+            )
+            mm_flagged = list(getattr(mm_spec, "flagged_scene_indices", None) or [])
+            mm_passed = getattr(mm_spec, "solve_passed", getattr(mm_spec, "all_solves_locked", len(mm_flagged) == 0))
+            if (
+                not mm_scenes
+                or (mm_rmse is not None and (float(mm_rmse) < 0.0 or float(mm_rmse) > 1.5))
+                or not bool(mm_passed)
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="vfx_matchmove_compliance_failed",
+                    message=(
+                        f"MasterMatchmoveManifest failed optical solve invariants "
+                        f"(scenes={len(mm_scenes)}, rmse_px={mm_rmse}, flagged={mm_flagged}, solve_passed={mm_passed})."
+                    ),
+                    suggested_fix="Ensure locked sub-pixel RMSE solves and valid Brown-Conrady lens grid per scene.",
+                ))
+                penalty_points += 2.0
+            elif not v222_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="vfx_matchmove_schema_compliance",
+                    message=(
+                        f"VFX Matchmove contract verified (scenes={len(mm_scenes)}, "
+                        f"rmse_px={mm_rmse if mm_rmse is not None else 'n/a'}, solve_passed={bool(mm_passed)})."
+                    ),
+                ))
+
+        ab_spec = getattr(bible, "master_prompt_ab", None)
+        if ab_spec is not None:
+            ab_scenes = list(
+                getattr(ab_spec, "scene_benchmarks", None)
+                or getattr(ab_spec, "scene_experiments", None)
+                or getattr(ab_spec, "scene_ab_specs", None)
+                or getattr(ab_spec, "scene_specs", None)
+                or getattr(ab_spec, "scenes", None)
+                or []
+            )
+            legacy_ab_hits: List[str] = []
+            for sc_ab in ab_scenes:
+                variants = list(
+                    getattr(sc_ab, "variants", None)
+                    or getattr(sc_ab, "ab_variants", None)
+                    or getattr(sc_ab, "candidates", None)
+                    or []
+                )
+                texts_to_check: List[str] = [
+                    str(getattr(sc_ab, attr, "") or "")
+                    for attr in ("winning_prompt", "baseline_prompt", "notes", "summary")
+                    if getattr(sc_ab, attr, None)
+                ]
+                for var in variants:
+                    for attr in (
+                        "candidate_prompt",
+                        "clean_prose_preview",
+                        "prompt_text",
+                        "compiled_prompt",
+                        "variant_prompt",
+                        "text",
+                        "model_target",
+                        "notes",
+                    ):
+                        val = getattr(var, attr, None)
+                        if val:
+                            texts_to_check.append(str(val))
+                for txt in texts_to_check:
+                    for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS:
+                        if pat.search(txt):
+                            legacy_ab_hits.append(f"scene_{getattr(sc_ab, 'scene_index', '?')}:{pat.pattern}")
+            if legacy_ab_hits:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_prompt_ab",
+                    message=f"Legacy 3.1/deprecated model string detected in Prompt A/B variants: {', '.join(legacy_ab_hits[:4])}.",
+                    suggested_fix="Purge all legacy 3.1 / deprecated model tokens from Prompt A/B variants per 2026 Model Matrix Law.",
+                ))
+            ab_eff = getattr(ab_spec, "mean_attention_efficiency", getattr(ab_spec, "attention_efficiency", None))
+            if not ab_scenes or (ab_eff is not None and (float(ab_eff) <= 0.0 or float(ab_eff) > 100.0)):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="prompt_ab_compliance_failed",
+                    message=(
+                        f"MasterPromptAbManifest failed attention-budget invariants "
+                        f"(scenes={len(ab_scenes)}, attention_efficiency={ab_eff})."
+                    ),
+                    suggested_fix="Ensure non-empty scene A/B experiments with valid attention_efficiency.",
+                ))
+                penalty_points += 2.0
+            elif not legacy_ab_hits and not v222_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="prompt_ab_schema_compliance",
+                    message=(
+                        f"Prompt A/B & Attention-Budget harness verified with zero legacy 3.1 strings "
+                        f"(scenes={len(ab_scenes)}, attention_efficiency={ab_eff if ab_eff is not None else 'n/a'})."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -4750,6 +5165,16 @@ class ProductCouncilOrchestrator(BaseAgent):
                 getattr(rep, "scene_index", idx)
                 for idx, rep in enumerate(bundle.audit_reports, 1)
                 if not getattr(rep, "usd_stage_compliant", True)
+            ]
+            non_mm_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "matchmove_compliant", True)
+            ]
+            non_ab_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "prompt_ab_compliant", True)
             ]
             if non_cont_scenes:
                 findings.append(CouncilFinding(
@@ -4974,6 +5399,28 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_location_and_usd_compliance",
                     message=f"Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            if non_mm_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_matchmove_non_compliant",
+                    message=f"Bundle audit_reports flagged matchmove_compliant=False on scene(s): {non_mm_scenes}.",
+                    suggested_fix="Resolve VFX matchmove sub-pixel RMSE solves and [VFX-MATCHMOVE:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_ab_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_prompt_ab_non_compliant",
+                    message=f"Bundle audit_reports flagged prompt_ab_compliant=False on scene(s): {non_ab_scenes}.",
+                    suggested_fix="Ensure Prompt A/B attention-budget efficiency and zero legacy 3.1 variants on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_mm_scenes and not non_ab_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_matchmove_and_prompt_ab_compliance",
+                    message=f"Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -6423,6 +6870,131 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify VFX Matchmove & Brown-Conrady Lens-Grid Domain Calibration (PM-FEAT-043)
+        mm_spec = getattr(bible, "master_matchmove", None)
+        if mm_spec is not None:
+            expected_mm = get_domain_matchmove_profile(bible)
+            expected_shutter = str(expected_mm.get("shutter_type", "") or "").lower()
+            expected_rmse = float(expected_mm.get("target_max_rmse_px", 0.5) or 0.5)
+            rmse_ceiling = max(0.65, expected_rmse + 0.15)
+            mm_scenes = list(
+                getattr(mm_spec, "scene_solves", None)
+                or getattr(mm_spec, "scene_matchmoves", None)
+                or getattr(mm_spec, "scene_specs", None)
+                or getattr(mm_spec, "scenes", None)
+                or []
+            )
+            first_mm = mm_scenes[0] if mm_scenes else None
+            raw_shutter = getattr(mm_spec, "shutter_type", None) or (
+                getattr(first_mm, "shutter_type", None) if first_mm is not None else None
+            )
+            actual_shutter = str(getattr(raw_shutter, "value", raw_shutter) or "").lower()
+            raw_rmse = getattr(
+                mm_spec,
+                "max_reprojection_rmse_px",
+                getattr(mm_spec, "mean_solve_rmse_px", getattr(mm_spec, "max_solve_rmse_px", None)),
+            )
+            actual_rmse = float(raw_rmse) if raw_rmse is not None else 0.0
+            rolling_aliases = {"rolling_electronic", "fast_cmos_3ms", "standard_cmos_7ms", "high_skew_11ms"}
+            if expected_shutter == "rolling_electronic":
+                shutter_mismatch = bool(actual_shutter and actual_shutter not in rolling_aliases)
+            elif expected_shutter:
+                shutter_mismatch = bool(actual_shutter and actual_shutter != expected_shutter)
+            else:
+                shutter_mismatch = False
+            rmse_exceeded = bool(raw_rmse is not None and actual_rmse > rmse_ceiling)
+            if shutter_mismatch or rmse_exceeded:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_matchmove_calibration",
+                    message=(
+                        f"MasterMatchmoveManifest misaligned for domain '{detected_domain}' "
+                        f"(shutter={actual_shutter or 'n/a'} vs {expected_shutter}, "
+                        f"rmse={actual_rmse:.3f}px vs <= {rmse_ceiling:.3f}px)."
+                    ),
+                    suggested_fix="Calibrate master_matchmove via get_domain_matchmove_profile().",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_matchmove_calibration",
+                    message=(
+                        f"VFX Matchmove calibrated for '{detected_domain}' "
+                        f"(shutter={actual_shutter or expected_shutter}, rmse={actual_rmse:.3f}px <= {rmse_ceiling:.2f}px)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "shutter_type": actual_shutter or expected_shutter,
+                        "target_max_rmse_px": expected_rmse,
+                    },
+                ))
+
+        # Verify Prompt A/B & Attention-Budget Coherence Lift Domain Calibration (PM-FEAT-044)
+        ab_spec = getattr(bible, "master_prompt_ab", None)
+        if ab_spec is not None:
+            expected_ab = get_domain_prompt_ab_profile(bible)
+            expected_strategy = str(expected_ab.get("preferred_strategy", "") or "").lower()
+            raw_expected_eff = float(expected_ab.get("target_attention_efficiency", 0.85) or 0.85)
+            expected_eff_pct = raw_expected_eff * 100.0 if raw_expected_eff <= 1.0 else raw_expected_eff
+
+            valid_strategies = {"baseline_control", "kinetic_compressed", "conflict_reconciled"}
+            win_dist = dict(getattr(ab_spec, "winner_distribution", None) or {})
+            scene_bms = list(getattr(ab_spec, "scene_benchmarks", None) or [])
+            observed_strategies = [k.lower() for k, v in win_dist.items() if v]
+            if not observed_strategies and scene_bms:
+                for sb in scene_bms:
+                    ws = getattr(sb, "winning_strategy", None)
+                    if ws is not None:
+                        observed_strategies.append(str(getattr(ws, "value", ws)).lower())
+            actual_strategy = observed_strategies[0] if observed_strategies else ""
+
+            raw_eff = getattr(ab_spec, "mean_attention_efficiency", getattr(ab_spec, "attention_efficiency", None))
+            if raw_eff is not None:
+                actual_eff_val = float(raw_eff)
+                actual_eff_pct = actual_eff_val * 100.0 if actual_eff_val <= 1.0 else actual_eff_val
+            else:
+                actual_eff_pct = expected_eff_pct
+            raw_lift = getattr(
+                ab_spec,
+                "mean_lift_pts",
+                getattr(ab_spec, "mean_coherence_lift", getattr(ab_spec, "coherence_lift", None)),
+            )
+            actual_lift = float(raw_lift) if raw_lift is not None else 0.0
+            strategy_invalid = bool(observed_strategies and not all(s in valid_strategies for s in observed_strategies))
+            variants_missing = bool(scene_bms and any(len(getattr(sb, "variants", None) or []) < 3 for sb in scene_bms))
+            eff_below = bool(raw_eff is not None and actual_eff_pct < max(55.0, expected_eff_pct - 30.0))
+            lift_negative = bool(raw_lift is not None and actual_lift < 0.0)
+            if strategy_invalid or variants_missing or eff_below or lift_negative:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_prompt_ab_calibration",
+                    message=(
+                        f"MasterPromptABManifest misaligned for domain '{detected_domain}' "
+                        f"(winning_strategies={observed_strategies or 'none'}, domain_target={expected_strategy}, "
+                        f"attention_eff={actual_eff_pct:.1f}% vs >= {max(55.0, expected_eff_pct - 30.0):.1f}%, "
+                        f"coherence_lift={actual_lift:+.2f})."
+                    ),
+                    suggested_fix="Calibrate master_prompt_ab via compile_prompt_ab_manifest() with 3 valid A/B/C variants and non-negative coherence lift.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_prompt_ab_calibration",
+                    message=(
+                        f"Prompt A/B calibrated for '{detected_domain}' "
+                        f"(strategy={actual_strategy or expected_strategy}, attention_eff={actual_eff_pct:.1f}%, "
+                        f"coherence_lift={actual_lift:+.2f})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "preferred_strategy": actual_strategy or expected_strategy,
+                        "attention_efficiency": actual_eff_pct,
+                        "coherence_lift": actual_lift,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -7311,6 +7883,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="ASWF OpenUSD 3D Stage & Collision Gate HUD verified (#btn-usd-stage / #usdStageModal / #v221-usd-stage-svg / Command Palette 'usdstage').",
                         ))
 
+                    # PM-FEAT-043 VFX Matchmove & Brown-Conrady ST-Map HUD [#] check
+                    has_mm_hud = (
+                        'id="v222MatchmoveModal"' in html_content
+                        and 'id="v222MatchmoveBtn"' in html_content
+                        and 'id="v222-matchmove-svg"' in html_content
+                        and "id: 'matchmove'" in html_content
+                    )
+                    if not has_mm_hud:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.LOW,
+                            category="animatic_vfx_matchmove_hud",
+                            message="Compiled storyboard HTML lacks complete VFX Matchmove & ST-Map HUD controls (#v222MatchmoveModal, #v222MatchmoveBtn, #v222-matchmove-svg, Command Palette 'matchmove').",
+                            suggested_fix="Ensure compile_storyboard_html renders #v222MatchmoveModal, #v222MatchmoveBtn [#], #v222-matchmove-svg, and Command Palette 'matchmove'.",
+                        ))
+                        score -= 1.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_vfx_matchmove_hud",
+                            message="VFX Matchmove & Brown-Conrady ST-Map HUD verified (#v222MatchmoveBtn / #v222MatchmoveModal / #v222-matchmove-svg / Command Palette 'matchmove').",
+                        ))
+
+                    # PM-FEAT-044 Prompt A/B & Attention-Budget Coherence HUD [%] check
+                    has_ab_hud = (
+                        'id="v222PromptABModal"' in html_content
+                        and 'id="v222PromptABBtn"' in html_content
+                        and 'id="v222-prompt-ab-svg"' in html_content
+                        and "id: 'promptab'" in html_content
+                    )
+                    if not has_ab_hud:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.LOW,
+                            category="animatic_prompt_ab_hud",
+                            message="Compiled storyboard HTML lacks complete Prompt A/B & Attention-Budget HUD controls (#v222PromptABModal, #v222PromptABBtn, #v222-prompt-ab-svg, Command Palette 'promptab').",
+                            suggested_fix="Ensure compile_storyboard_html renders #v222PromptABModal, #v222PromptABBtn [%], #v222-prompt-ab-svg, and Command Palette 'promptab'.",
+                        ))
+                        score -= 1.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_prompt_ab_hud",
+                            message="Prompt A/B & Attention-Budget Coherence HUD verified (#v222PromptABBtn / #v222PromptABModal / #v222-prompt-ab-svg / Command Palette 'promptab').",
+                        ))
+
                     # Departmental toolbar grouping check (#dept-group-camera, #dept-group-delivery)
                     missing_dept_groups = [
                         grp_id
@@ -7534,6 +8150,28 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.",
                             ))
 
+                        has_hash_key = bool(re.search(r"""e\.key\s*===\s*(?:'#'|"#")""", kd_block))
+                        has_pct_key = bool(re.search(r"""e\.key\s*===\s*(?:'%'|"%")""", kd_block))
+                        if not (has_hash_key and has_pct_key):
+                            missing_hp = []
+                            if not has_hash_key:
+                                missing_hp.append("#")
+                            if not has_pct_key:
+                                missing_hp.append("%")
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_hotkeys_hash_pct",
+                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_hp)}.",
+                                suggested_fix="Bind # (VFX Matchmove HUD) and % (Prompt A/B Coherence HUD) in global keydown listener.",
+                            ))
+                            score -= 0.5
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_hotkeys_hash_pct",
+                                message="VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.",
+                            ))
+
                         esc_idx = kd_block.find("e.key === 'Escape'")
                         if esc_idx == -1:
                             esc_idx = kd_block.find('e.key === "Escape"')
@@ -7570,6 +8208,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("archiveVaultModal", ("ArchiveVaultHUD", "isArchiveVaultHUDOpen", "archiveVaultModal")),
                             ("locationScoutModal", ("LocationScoutHUD", "isLocationScoutHUDOpen", "locationScoutModal")),
                             ("usdStageModal", ("UsdStageHUD", "isUsdStageHUDOpen", "usdStageModal")),
+                            ("v222MatchmoveModal", ("MatchmoveHUD", "V222MatchmoveHUD", "isMatchmoveHUDOpen", "isV222MatchmoveHUDOpen", "v222MatchmoveModal")),
+                            ("v222PromptABModal", ("PromptABHUD", "V222PromptABHUD", "isPromptABHUDOpen", "isV222PromptABHUDOpen", "v222PromptABModal")),
                         )
                         missing_esc: list[str] = [
                             panel_id

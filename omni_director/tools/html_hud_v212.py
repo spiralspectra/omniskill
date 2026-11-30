@@ -86,6 +86,7 @@ def _build_departmental_toolbar_html() -> str:
             </button>""",
                 """            <button type="button" class="btn-dit-lut" id="btn-motion-gfx-animatic" onclick="toggleMotionGfxHUD()" aria-label="Motion Graphics, Supers and End-Card Studio [=]" aria-expanded="false" aria-controls="modal-motion-graphics-studio" title="Motion Graphics &amp; End-Card [=]">🎞️ Motion GFX [=]</button>""",
                 """            <button type="button" class="btn-dit-lut" id="btn-color-scopes" onclick="toggleColorScopesHUD()" aria-label="Colorist Finishing Scopes, Delta-E Match and A/B Wipe HUD [+]" aria-expanded="false" aria-controls="colorScopesModal" title="Color Scopes &amp; A/B Wipe [+]">📊 Color Scopes [+]</button>""",
+                """            <button type="button" class="btn-dit-lut" id="v222MatchmoveBtn" onclick="toggleV222MatchmoveHUD()" aria-label="Optical Matchmove, Lens Distortion and Camera Tracker HUD [#]" aria-expanded="false" aria-controls="v222MatchmoveModal" title="Optical Matchmove &amp; Lens Grid [#]">🎯 Matchmove [#]</button>""",
             ],
         ),
         (
@@ -180,6 +181,9 @@ def _build_departmental_toolbar_html() -> str:
                 """            <button type="button" class="btn-dit-lut" id="btn-archive-vault" onclick="toggleArchiveVaultHUD()" aria-label="RFC 8493 Archive Vault and Agency Handoff HUD [:]" aria-expanded="false" aria-controls="archiveVaultModal" title="Archive Vault &amp; BagIt [:]">
               🗄️ Archive Vault [:]
             </button>""",
+                """            <button type="button" class="btn-dit-lut" id="v222PromptABBtn" onclick="toggleV222PromptABHUD()" aria-label="Prompt A/B/C Matrix, CRAFT Attention Budget and Contradiction Resolver HUD [%]" aria-expanded="false" aria-controls="v222PromptABModal" title="Prompt A/B/C &amp; Contradictions [%]">
+              ⚖️ Prompt A/B [%]
+            </button>""",
             ],
         ),
     ]
@@ -216,7 +220,7 @@ def _build_departmental_toolbar_html() -> str:
         </button>
       </div>
       <span class="hud-hotkeys" aria-label="Keyboard shortcuts guide">
-        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
+        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [#] Matchmove · [%] Prompt A/B · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
       </span>
     </div>"""
 
@@ -608,6 +612,7 @@ def build_v212_hud_bundle(
     }
     .dept-tray > button {
       width: 100%;
+      min-height: 44px;
       justify-content: flex-start;
       white-space: nowrap;
     }

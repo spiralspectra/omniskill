@@ -1,0 +1,7 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,Cyberpunk Neon-Lit High-Speed Electric M - Initiation,SC01_V_A,baseline_control,99.00,88.00,98.26,96.06,+0.00,false,6b78e322cea4
+1,Cyberpunk Neon-Lit High-Speed Electric M - Initiation,SC01_V_B,kinetic_compressed,99.00,92.20,98.26,97.11,+1.05,false,6b78e322cea4
+1,Cyberpunk Neon-Lit High-Speed Electric M - Initiation,SC01_V_C,conflict_reconciled,99.00,98.20,96.51,98.18,+2.12,true,575e359c8c81
+2,Cyberpunk Neon-Lit High-Speed Electric M - Climax,SC02_V_A,baseline_control,99.00,88.00,95.23,95.31,+0.00,false,e335d8f9f947
+2,Cyberpunk Neon-Lit High-Speed Electric M - Climax,SC02_V_B,kinetic_compressed,99.00,92.20,95.23,96.36,+1.05,false,e335d8f9f947
+2,Cyberpunk Neon-Lit High-Speed Electric M - Climax,SC02_V_C,conflict_reconciled,99.00,98.20,93.16,97.34,+2.03,true,e57a276b4761

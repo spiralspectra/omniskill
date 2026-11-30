@@ -93,6 +93,14 @@ SAFE_KEYS = {
     "usd_total_prims_count",
     "usd_min_clearance_m",
     "usd_collision_violations_count",
+    "vfx_matchmove_token",
+    "matchmove_max_rmse_px",
+    "matchmove_mean_overscan_pct",
+    "matchmove_flagged_scenes_count",
+    "prompt_ab_benchmark_token",
+    "prompt_ab_mean_lift_pts",
+    "prompt_ab_conflicts_count",
+    "prompt_ab_mean_attention_eff",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -291,6 +299,15 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "production_stage.usda",
     "usd_stage_manifest.json",
     "stage_rigging_report.md",
+    # PM-FEAT-043: VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry
+    "vfx_matchmove_manifest.json",
+    "camera_track_solve.chan",
+    "lens_distortion_table.csv",
+    "lens_grid_stmap_report.md",
+    # PM-FEAT-044: Prompt A/B Benchmark Harness, Attention Budget & Coherence Engine
+    "prompt_ab_benchmark.json",
+    "prompt_variant_matrix.csv",
+    "prompt_coherence_report.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -318,6 +335,7 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".otio",
     ".sh",
     ".usda",
+    ".chan",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({

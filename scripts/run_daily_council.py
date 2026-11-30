@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.21.0).
+"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.22.0).
 
 Executes the automated daily product management, feature verification, quality assurance, and release routine:
 1. Preflight environment & 2026 Model Matrix health diagnostics (run_doctor).
@@ -136,7 +136,7 @@ CANONICAL_SHOWCASES = [
 
 def bump_project_version(bump_type: str) -> str:
     """Bumps semantic version across pyproject.toml, omni_director/__init__.py, doctor.py, schemas.py, and CHANGELOG.md using targeted regexes."""
-    current = getattr(omni_director, "__version__", "2.21.0")
+    current = getattr(omni_director, "__version__", "2.22.0")
     parts = [int(x) for x in current.split(".")[:3]]
     while len(parts) < 3:
         parts.append(0)
@@ -224,7 +224,7 @@ def run_daily_council(
         active_version = bump_project_version(bump_version)
         print(f"🔖 Bumped project version to v{active_version}")
     else:
-        active_version = getattr(omni_director, "__version__", "2.21.0")
+        active_version = getattr(omni_director, "__version__", "2.22.0")
 
     start_time = datetime.datetime.now(datetime.timezone.utc)
     print("=" * 70)
@@ -305,7 +305,7 @@ def run_daily_council(
                     orchestrator.generate_markdown_report(council_rep), encoding="utf-8"
                 )
 
-            # Sync bundle.telemetry & bundle.council_report into production_bundle.json and refresh telemetry manifest
+            # Sync bundle.telemetry & bundle.council_report and refresh archive vault before writing final production_bundle.json
             telemetry_obj.write_manifest(out_path)
             bundle.telemetry = telemetry_obj.to_dict()
             bundle_json_file = (
@@ -313,7 +313,6 @@ def run_daily_council(
                 if getattr(bundle, "bundle_json_path", None)
                 else (out_path / "production_bundle.json")
             )
-            bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
 
             try:
                 from omni_director.presets import get_domain_archive_vault_profile
@@ -339,6 +338,7 @@ def run_daily_council(
             except Exception as av_exc:
                 print(f"     ⚠️ Archive vault refresh skipped: {av_exc}")
 
+            bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
             telemetry_obj.write_manifest(out_path)
             bundle.telemetry = telemetry_obj.to_dict()
 

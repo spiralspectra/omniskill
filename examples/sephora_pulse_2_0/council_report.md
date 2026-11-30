@@ -1,6 +1,6 @@
 # Product Council Audit Report: SEPHORA: London Pulse (Midnight Velvet)
 
-**Version**: 2.21.0 | **Timestamp**: `2026-11-29T09:48:04.953118+00:00`
+**Version**: 2.22.0 | **Timestamp**: `2026-11-30T09:39:14.242771+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 53 | FDE review completed with score 25.0/25.0. 53 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 37 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 38 | Strategist review completed with score 25.0/25.0 (Domain: luxury_fashion). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 47 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 57 | FDE review completed with score 25.0/25.0. 57 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 40 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 40 | Strategist review completed with score 25.0/25.0 (Domain: luxury_fashion). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 50 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -49,6 +49,8 @@
 - [INFO] **archive_vault_delivery**: RFC 8493 BagIt Archive Vault deliverables (bagit.txt, bag-info.txt, manifest-sha256.txt, archive_vault_manifest.json) verified on disk: archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md.
 - [INFO] **location_scout_delivery**: Location Scout deliverables (manifest JSON, 15-hr solar CSV, tech scout MD) verified on disk: location_scout_manifest.json, solar_shoot_windows.csv, tech_scout_report.md.
 - [INFO] **usd_stage_delivery**: ASWF OpenUSD deliverables (#usda 1.0, stage manifest JSON, rigging report MD) verified on disk: production_stage.usda, usd_stage_manifest.json, stage_rigging_report.md.
+- [INFO] **vfx_matchmove_delivery**: VFX Matchmove deliverables (manifest JSON, .chan camera solve) verified on disk: vfx_matchmove_manifest.json, camera_track_solve.chan.
+- [INFO] **prompt_ab_delivery**: Prompt A/B & Attention-Budget benchmark verified on disk: prompt_ab_benchmark.json.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (4 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 4 scenes, manifest_signed=True).
@@ -60,15 +62,17 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (4 scenes, looks=2, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=8).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (4 cues, max_wpm=107.1, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=62c39e12f826..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=8eee4059c43f..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (4 job(s), 2026 Model Matrix compliant, overall_qa_score=94.1, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-615b858d55, 12 board(s), domain=luxury_fashion).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-bc87dec65773, assets=14 with 64-char SHA-256 digests, cpls=10).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=3, scene_profiles=4, monotonic_keyframes=16).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-70d659dc, scene_scopes=4, mean_dE2000=2.63).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-fa0d6ad5, oxum=534127.154, entries=154 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-57f6da5a, oxum=554609.161, entries=161 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Midnight Soho to SEPHORA Flagship, solar_points=15, peak=121.9kW, gen=175.3kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=49, min_clearance=1.26m, spatial_gate_passed=True).
+- [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.271, solve_passed=True).
+- [INFO] **prompt_ab_schema**: MasterPromptAbManifest verified (scene_benchmarks=4, attention_efficiency=93.45).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -96,9 +100,11 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=250.0 Mbps <= 250.0 Mbps, assets=14, cpls=10).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=2.00, EV jump ceiling=0.50 stops, mean_dE2000=2.63).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-fa0d6ad5, oxum=534127.154, artifacts=154).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-57f6da5a, oxum=554609.161, artifacts=161).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Midnight Soho to SEPHORA Flagship, solar_points=15, peak=121.9kW, gen=175.3kVA, max_dBA=44.1<=48.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=49, min_clearance=1.26m, spatial_gate_passed=True, violations=0).
+- [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=4, rmse_px=0.271, solve_passed=True).
+- [INFO] **prompt_ab_schema_compliance**: Prompt A/B & Attention-Budget harness verified with zero legacy 3.1 strings (scenes=4, attention_efficiency=93.45).
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 4 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 4 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 4 scene(s).
@@ -108,6 +114,7 @@
 - [INFO] **audit_report_imf_and_voice_compliance**: Bundle audit_reports verified imf_dcp_compliant=True and voice_ducking_compliant=True across 4 scene(s).
 - [INFO] **audit_report_scopes_and_vault_compliance**: Bundle audit_reports verified color_scopes_compliant=True and archive_vault_compliant=True across 4 scene(s).
 - [INFO] **audit_report_location_and_usd_compliance**: Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across 4 scene(s).
+- [INFO] **audit_report_matchmove_and_prompt_ab_compliance**: Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across 4 scene(s).
 
 ### COUNCIL-STRATEGIST
 - [INFO] **domain_color_grading**: Deterministic ASC CDL look preset aligned: 'ColorLookPreset.FUJI_ETERNA_500T' for domain 'luxury_fashion'.
@@ -147,6 +154,8 @@
 - [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'luxury_fashion' (retention_tier=studio_lto_perpetual, rights_expiry=2099-12-31).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'luxury_fashion' (env=exterior_urban, permit=standard_municipal_5day, ceiling=48.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'luxury_fashion' (up_axis=Y, min_stage_clearance_m=1.26m >= 1.00m).
+- [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'luxury_fashion' (shutter=standard_cmos_7ms, rmse=0.271px <= 0.65px).
+- [INFO] **domain_prompt_ab_calibration**: Prompt A/B calibrated for 'luxury_fashion' (strategy=conflict_reconciled, attention_eff=93.5%, coherence_lift=+2.79).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -186,9 +195,11 @@
 - [INFO] **animatic_archive_vault_hud**: RFC 8493 Archive Vault HUD verified (#btn-archive-vault / #archiveVaultModal / #v220-vault-svg / Command Palette 'archivevault').
 - [INFO] **animatic_location_scout_hud**: Location Scout & Solar Ephemeris HUD verified (#btn-location-scout / #locationScoutModal / #v221-solar-svg / Command Palette 'locationscout').
 - [INFO] **animatic_usd_stage_hud**: ASWF OpenUSD 3D Stage & Collision Gate HUD verified (#btn-usd-stage / #usdStageModal / #v221-usd-stage-svg / Command Palette 'usdstage').
+- [INFO] **animatic_vfx_matchmove_hud**: VFX Matchmove & Brown-Conrady ST-Map HUD verified (#v222MatchmoveBtn / #v222MatchmoveModal / #v222-matchmove-svg / Command Palette 'matchmove').
+- [INFO] **animatic_prompt_ab_hud**: Prompt A/B & Attention-Budget Coherence HUD verified (#v222PromptABBtn / #v222PromptABModal / #v222-prompt-ab-svg / Command Palette 'promptab').
 - [INFO] **animatic_departmental_toolbar**: Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).
 - [INFO] **animatic_blocking_dialogs**: Zero blocking JS dialog calls (alert/confirm/prompt) verified.
-- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 72 key checks.
+- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 74 key checks.
 - [INFO] **animatic_hotkeys_wn**: Blocking [W] and Client Review [N] keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_yz**: C2PA Provenance [Y] and On-Set Safety JSA [Z] keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_ij**: Localization & ADR [I] and Editorial Spotting [J] keyboard hotkeys verified.
@@ -196,6 +207,7 @@
 - [INFO] **animatic_hotkeys_backtick_minus**: Live-Render Jobs [`] and Director Pitch Treatment [-] global keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_braces**: IMF/DCP Mastering [}] and Voice Casting & Ducking [{] global keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_plus_colon**: Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.
+- [INFO] **animatic_hotkeys_hash_pct**: VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).
 
 ## Senior Product Manager Roadmap & Feature Inspection
@@ -246,3 +258,5 @@
 | `PM-FEAT-040` | **P0** | `implemented` | **RFC 8493 BagIt Production Archive Vault, Checksum Verification & Agency/DAM Handoff Engine**: Implement ArchiveRetentionTierEnum, VaultDepartmentEnum, ArchiveVaultEntrySpec, DepartmentVaultSummarySpec, and MasterArchiveVaultManifest schemas; omni_director.tools.archive_vault (compile_archive_vault_manifest, classify_artifact_department, format_archive_vault_token, export_archive_vault_json, export_bag_info_txt, export_manifest_sha256_txt, export_agency_delivery_readme_md, export_archive_vault_bundle); 6-domain calibration via get_domain_archive_vault_profile(); [ARCHIVE-VAULT:] telemetry token stripping; and the RFC 8493 Archive Vault HUD [:] (#btn-archive-vault, #archiveVaultModal, #v220-vault-svg). | `omni_director/schemas.py`, `omni_director/tools/archive_vault.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v220.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-041` | **P0** | `implemented` | **Location Scouting, Hourly Solar-Window Planner, Acoustic Noise-Floor & Unit Power/Permit Engine**: Implement LocationEnvironmentClassEnum, SolarWindowSuitabilityEnum, AcousticFloorStatusEnum, PermitRiskTierEnum, SolarShootWindowSpec, SceneLocationFeasibilitySpec, and MasterLocationScoutManifest schemas; omni_director.tools.location_scout (compute_hourly_solar_arc, estimate_rig_power_load_kw, evaluate_acoustic_noise_floor, format_location_scout_token, compile_location_scout_manifest, synthesize_default_location_scout_manifest, export_location_scout_json, export_solar_windows_csv, export_tech_scout_report_md, export_location_scout_bundle); 6-domain calibration via get_domain_location_scout_profile() & hydrate_location_scout_and_usd_specs(); [LOCATION-SCOUT: ...] telemetry token stripping; and the Location Scout & Solar Planner HUD [@] (#btn-location-scout, #locationScoutModal, #v221-solar-svg). | `omni_director/schemas.py`, `omni_director/tools/location_scout.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v221.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-042` | **P0** | `implemented` | **ASWF OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate**: Implement UsdUpAxisEnum, SpatialClearanceStatusEnum, UsdPrimTransformSpec, SpatialCollisionCheckSpec, SceneUsdStageSpec, and MasterUsdStageManifest schemas; omni_director.tools.usd_stage_export (compile_usd_stage_manifest, synthesize_default_usd_stage_manifest, format_usd_stage_token, export_usda_ascii, export_usd_manifest_json, export_stage_rigging_md, export_usd_stage_bundle); 6-domain calibration via get_domain_usd_stage_profile() & hydrate_location_scout_and_usd_specs(); [USD-STAGE: ...] telemetry token stripping; and the OpenUSD 3D Stage & Collision Gate HUD [~] (#btn-usd-stage, #usdStageModal, #v221-usd-stage-svg). | `omni_director/schemas.py`, `omni_director/tools/usd_stage_export.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v221.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-043` | **P0** | `implemented` | **VFX Matchmove, Brown-Conrady Lens-Grid Distortion (ST-Map) & 3D Camera Solve Engine**: Implement Brown-Conrady lens-grid distortion, per-scene matchmove solve, and master matchmove manifest schemas (master_matchmove / scene.matchmove_solve_spec); omni_director.tools.vfx_matchmove (compile_matchmove_manifest, export_vfx_matchmove_bundle, .chan camera solve & ST-Map JSON exports); 6-domain calibration via get_domain_matchmove_profile() & hydrate_matchmove_and_prompt_ab_specs(); [VFX-MATCHMOVE: ...] telemetry token stripping; and the VFX Matchmove & ST-Map HUD [#] (#v222MatchmoveModal). | `omni_director/schemas.py`, `omni_director/tools/vfx_matchmove.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v222.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-044` | **P0** | `implemented` | **Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Department Coherence Harness**: Implement Prompt A/B variant, per-scene experimentation, and master benchmark manifest schemas (master_prompt_ab / scene.prompt_ab_spec); omni_director.tools.prompt_ab_harness (compile_prompt_ab_manifest, export_prompt_ab_bundle, prompt_ab_benchmark.json export); 6-domain calibration via get_domain_prompt_ab_profile() & hydrate_matchmove_and_prompt_ab_specs(); [PROMPT-AB: ...] telemetry token stripping; and the Prompt A/B & Attention-Budget HUD [%] (#v222PromptABModal). | `omni_director/schemas.py`, `omni_director/tools/prompt_ab_harness.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v222.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |

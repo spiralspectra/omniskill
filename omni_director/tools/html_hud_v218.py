@@ -13,6 +13,8 @@ import re
 from html import escape as html_escape
 from typing import Any, Dict, List, Optional, Tuple
 
+from omni_director.schemas import __version__
+
 
 def _escape_json_for_script(payload: Any) -> str:
     """Serializes JSON safely for embedding inside HTML <script> tags."""
@@ -1689,7 +1691,7 @@ def build_v218_hud_bundle(bible: Any, bundle: Any = None) -> Tuple[str, str, str
       const lines = [
         '#!/usr/bin/env bash',
         'set -euo pipefail',
-        '# Omni Movie Director v2.18.0 Hero Rough-Cut Assembly Script',
+        '# Omni Movie Director v__OMNI_VERSION__ Hero Rough-Cut Assembly Script',
         '# Project: ' + String(V218_RENDER_JOBS_STATE.project_title || 'Omni Production'),
         'CONCAT_LIST="rough_cut_concat.txt"',
         ': > "$CONCAT_LIST"'
@@ -1769,6 +1771,7 @@ def build_v218_hud_bundle(bible: Any, bundle: Any = None) -> Tuple[str, str, str
         js_template
         .replace("__RJ_JSON__", rj_json)
         .replace("__PT_JSON__", pt_json)
+        .replace("__OMNI_VERSION__", str(__version__))
     )
 
     return css_str, modals_html, js_str

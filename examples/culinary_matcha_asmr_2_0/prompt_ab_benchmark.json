@@ -1,0 +1,178 @@
+{
+  "project_title": "Artisanal Japanese Culinary Ceremonial M",
+  "benchmark_version": "2.22.0",
+  "total_variants_evaluated": 6,
+  "mean_baseline_score": 92.8,
+  "mean_winner_score": 96.69,
+  "mean_lift_pts": 3.9,
+  "total_cross_dept_conflicts": 4,
+  "critical_conflicts_count": 2,
+  "mean_attention_efficiency": 97.19,
+  "winner_distribution": {
+    "conflict_reconciled": 2
+  },
+  "scene_benchmarks": [
+    {
+      "scene_index": 1,
+      "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
+      "winning_variant_id": "SC01_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 92.98,
+      "winner_score": 96.93,
+      "expected_lift_pts": 3.95,
+      "attention_budget": {
+        "raw_word_count": 113,
+        "clean_prose_word_count": 113,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.9539,
+        "attention_efficiency_score": 97.93,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC01_MOTION_SHUTTER",
+          "scene_index": 1,
+          "source_dept_a": "KineticMotion",
+          "source_dept_b": "ShutterAndMatchmove",
+          "axis": "Motion_vs_Shutter",
+          "severity": "critical",
+          "observed_mismatch": "High-kinetic motion paired with shutter=180deg and rolling-shutter skew=9.17px.",
+          "reconciliation_patch": "Lock crisp 180-degree optical shutter at 1.0x real-time speed with rigid motion-control damping."
+        },
+        {
+          "conflict_id": "SC01_LUMA_CONTRAST",
+          "scene_index": 1,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=46.2 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC01_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 100mm Macro Probe Lens with micro-fluidic pan and tilt with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Crisp blade cutting through textured crust and Subtle simmering bubble pops.",
+          "clean_prose_preview": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo cha",
+          "audit_score": 97.0,
+          "coherence_score": 80.0,
+          "attention_efficiency_score": 97.93,
+          "composite_benchmark_score": 92.98,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "7bda5ef81ff4",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 100mm Macro Probe Lens with micro-fluidic pan and tilt with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Crisp blade cutting through textured crust and Subtle simmering bubble pops.",
+          "clean_prose_preview": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo cha",
+          "audit_score": 97.0,
+          "coherence_score": 87.0,
+          "attention_efficiency_score": 97.93,
+          "composite_benchmark_score": 94.73,
+          "delta_vs_baseline": 1.75,
+          "prompt_sha256_prefix": "7bda5ef81ff4",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC01_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 100mm Macro Probe Lens with micro-fluidic pan and tilt with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Crisp blade cutting through textured crust and Subtle simmering bubble pops. Lock crisp 180-degree optical shutter at 1.0x real-time speed with rigid motion-control damping. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo cha",
+          "audit_score": 97.0,
+          "coherence_score": 97.0,
+          "attention_efficiency_score": 96.73,
+          "composite_benchmark_score": 96.93,
+          "delta_vs_baseline": 3.95,
+          "prompt_sha256_prefix": "df6abcd3d02f",
+          "recommended_winner": true
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
+      "winning_variant_id": "SC02_V_C",
+      "winning_strategy": "conflict_reconciled",
+      "baseline_score": 92.61,
+      "winner_score": 96.46,
+      "expected_lift_pts": 3.85,
+      "attention_budget": {
+        "raw_word_count": 114,
+        "clean_prose_word_count": 114,
+        "machine_token_count": 0,
+        "telemetry_overhead_pct": 0.0,
+        "craft_pillar_entropy": 0.9213,
+        "attention_efficiency_score": 96.46,
+        "risk_level": "optimal"
+      },
+      "conflicts": [
+        {
+          "conflict_id": "SC02_MOTION_SHUTTER",
+          "scene_index": 2,
+          "source_dept_a": "KineticMotion",
+          "source_dept_b": "ShutterAndMatchmove",
+          "axis": "Motion_vs_Shutter",
+          "severity": "critical",
+          "observed_mismatch": "High-kinetic motion paired with shutter=180deg and rolling-shutter skew=9.17px.",
+          "reconciliation_patch": "Lock crisp 180-degree optical shutter at 1.0x real-time speed with rigid motion-control damping."
+        },
+        {
+          "conflict_id": "SC02_LUMA_CONTRAST",
+          "scene_index": 2,
+          "source_dept_a": "ColorScopes",
+          "source_dept_b": "ColorLookGrade",
+          "axis": "Luma_vs_Contrast",
+          "severity": "warning",
+          "observed_mismatch": "Luma excursion (min=1.0 IRE, peak=46.8 IRE, clip=0.0%, crush=0.0%).",
+          "reconciliation_patch": "Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values."
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "SC02_V_A",
+          "strategy": "baseline_control",
+          "candidate_prompt": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Maintaining continuity with keyframe <image_3>. 100mm Macro Probe Lens with micro-fluidic pan and tilt maneuver at eye-level with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Crisp blade cutting through textured crust and atmospheric air wash.",
+          "clean_prose_preview": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot ",
+          "audit_score": 97.0,
+          "coherence_score": 80.0,
+          "attention_efficiency_score": 96.46,
+          "composite_benchmark_score": 92.61,
+          "delta_vs_baseline": 0.0,
+          "prompt_sha256_prefix": "a9f6289d21f9",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_B",
+          "strategy": "kinetic_compressed",
+          "candidate_prompt": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Maintaining continuity with keyframe <image_3>. 100mm Macro Probe Lens with micro-fluidic pan and tilt maneuver at eye-level with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Crisp blade cutting through textured crust and atmospheric air wash.",
+          "clean_prose_preview": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot ",
+          "audit_score": 97.0,
+          "coherence_score": 87.0,
+          "attention_efficiency_score": 96.46,
+          "composite_benchmark_score": 94.36,
+          "delta_vs_baseline": 1.75,
+          "prompt_sha256_prefix": "a9f6289d21f9",
+          "recommended_winner": false
+        },
+        {
+          "variant_id": "SC02_V_C",
+          "strategy": "conflict_reconciled",
+          "candidate_prompt": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Maintaining continuity with keyframe <image_3>. 100mm Macro Probe Lens with micro-fluidic pan and tilt maneuver at eye-level with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Crisp blade cutting through textured crust and atmospheric air wash. Lock crisp 180-degree optical shutter at 1.0x real-time speed with rigid motion-control damping. Preserve highlight roll-off below 95 IRE and shadow detail above 4 IRE across midtone skin/material values.",
+          "clean_prose_preview": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot ",
+          "audit_score": 97.0,
+          "coherence_score": 97.0,
+          "attention_efficiency_score": 94.85,
+          "composite_benchmark_score": 96.46,
+          "delta_vs_baseline": 3.85,
+          "prompt_sha256_prefix": "43b0122c3b56",
+          "recommended_winner": true
+        }
+      ]
+    }
+  ]
+}

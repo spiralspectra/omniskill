@@ -1392,7 +1392,8 @@ def build_v221_hud_bundle(
       // Scene prims
       const scTag = 'SC' + String(activeStage.scene_index).padStart(2, '0');
       const scPrefix = '/World/Scenes/' + scTag + '/';
-      const scenePrims = (V221_USD_STAGE_STATE.prims || []).filter((p) => String(p.prim_path || '').indexOf(scPrefix) === 0);
+      const allPrims = V221_USD_STAGE_STATE.prims || [];
+      const scenePrims = allPrims.filter((p) => String(p.prim_path || '').indexOf(scPrefix) === 0);
 
       // MoCo Trajectory Spline
       const mocoPts = (V221_MOCO_PATHS && V221_MOCO_PATHS[String(activeStage.scene_index)]) || [];
@@ -1476,9 +1477,9 @@ def build_v221_hud_bundle(
 
       // Spatial Collision Check Line Overlay for active scene
       const checks = (V221_USD_STAGE_STATE.collision_checks || []).filter((chk) => Number(chk.scene_index) === Number(activeStage.scene_index));
-      checks.slice(0, 2).forEach((chk) => {
-        const pa = scenePrims.find((p) => p.prim_path === chk.prim_a_path);
-        const pb = scenePrims.find((p) => p.prim_path === chk.prim_b_path);
+      checks.forEach((chk) => {
+        const pa = allPrims.find((p) => p.prim_path === chk.prim_a_path);
+        const pb = allPrims.find((p) => p.prim_path === chk.prim_b_path);
         if (!pa || !pb) return;
         const p1 = proj(pa.translate_xyz || [0, 0, 0]);
         const p2 = proj(pb.translate_xyz || [0, 0, 0]);

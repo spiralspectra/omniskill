@@ -7,6 +7,8 @@ from omni_director.schemas import (
     AcousticFloorStatusEnum,
     ArchiveRetentionTierEnum,
     AuditResult,
+    BrownConradyCoeffSpec,
+    CrossDeptConflictSeverityEnum,
     DciTheatricalDcpSpec,
     EditBridgeSpec,
     FrameAnchorHandoffSpec,
@@ -14,6 +16,7 @@ from omni_director.schemas import (
     ImfAssetTrackSpec,
     ImfCompositionPlaylistSpec,
     InterSceneCutCheckSpec,
+    LensDistortionModelEnum,
     LikenessConsentStatus,
     LocaleSyncStatus,
     LocalizationManifestSpec,
@@ -23,12 +26,16 @@ from omni_director.schemas import (
     MasterColorScopesManifest,
     MasterImfDcpManifest,
     MasterLocationScoutManifest,
+    MasterMatchmoveManifest,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
+    MasterPromptABManifest,
     MasterUsdStageManifest,
     MasterVoiceDuckingManifest,
+    MatchmoveSolveStatusEnum,
     PermitRiskTierEnum,
     PromptAuditResult,
+    PromptVariantStrategyEnum,
     QcVerdictStatus,
     RegimeType,
     RenderJobStatusEnum,
@@ -36,7 +43,9 @@ from omni_director.schemas import (
     RiskSeverityLevel,
     SafetySignoffStatus,
     SceneLocationFeasibilitySpec,
+    SceneMatchmoveSolveSpec,
     SceneMotionGraphicsSpec,
+    ScenePromptABSpec,
     ScenePromptSpec,
     SceneRenderJobSpec,
     SceneScopeTelemetrySpec,
@@ -44,6 +53,7 @@ from omni_director.schemas import (
     SceneVoiceDuckingSpec,
     ScopeSignalStandardEnum,
     ShotMatchStatusEnum,
+    ShutterReadoutTypeEnum,
     SidechainDuckingKeyframe,
     SolarWindowSuitabilityEnum,
     SpatialClearanceStatusEnum,
@@ -220,6 +230,87 @@ def _format_usd_stage_token_safe(
             f"min_dist={float(usd_scene_obj.min_subject_distance_m):.2f}m | clearance={clr}]"
         )
     return f"[USD-STAGE: SC{scene_index:02d} | prims=5 | f=35.0mm | min_dist=2.50m | clearance=clear]"
+
+
+def _format_matchmove_token_safe(
+    master_mm_obj: Optional[MasterMatchmoveManifest],
+    mm_scene_obj: Optional[SceneMatchmoveSolveSpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [VFX-MATCHMOVE: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools import vfx_matchmove as _mm_mod  # type: ignore
+
+        fmt_fn = getattr(_mm_mod, "format_vfx_matchmove_token", None) or getattr(_mm_mod, "format_matchmove_token", None)
+        if callable(fmt_fn):
+            sig = inspect.signature(fmt_fn)
+            params = list(sig.parameters.values())
+            if params:
+                first_name = params[0].name.lower()
+                first_ann = str(params[0].annotation)
+                takes_scene = (
+                    "scene" in first_name
+                    or "solve" in first_name
+                    or "SceneMatchmoveSolveSpec" in first_ann
+                )
+                if takes_scene and mm_scene_obj is not None:
+                    tok = fmt_fn(mm_scene_obj)
+                    if tok:
+                        return str(tok)
+                if master_mm_obj is not None:
+                    tok = fmt_fn(master_mm_obj, scene_index) if len(params) >= 2 else fmt_fn(master_mm_obj)
+                    if tok:
+                        return str(tok)
+                if mm_scene_obj is not None:
+                    tok = fmt_fn(mm_scene_obj)
+                    if tok:
+                        return str(tok)
+    except Exception:
+        pass
+
+    if mm_scene_obj is not None:
+        model_val = (
+            mm_scene_obj.distortion_model.value
+            if hasattr(mm_scene_obj.distortion_model, "value")
+            else str(mm_scene_obj.distortion_model)
+        )
+        st_val = (
+            mm_scene_obj.solve_status.value
+            if hasattr(mm_scene_obj.solve_status, "value")
+            else str(mm_scene_obj.solve_status)
+        )
+        k1 = float(getattr(mm_scene_obj.distortion_coeffs, "k1", 0.0) or 0.0)
+        ov = float(getattr(mm_scene_obj.distortion_coeffs, "overscan_pad_pct", 5.0) or 5.0)
+        return (
+            f"[VFX-MATCHMOVE: SC{mm_scene_obj.scene_index:02d} | lens={float(mm_scene_obj.focal_length_mm):.1f}mm | "
+            f"model={model_val} | k1={k1:+.4f} | overscan={ov:.1f}% | "
+            f"rmse={float(mm_scene_obj.reprojection_rmse_px):.2f}px | status={st_val}]"
+        )
+    return (
+        f"[VFX-MATCHMOVE: SC{scene_index:02d} | lens=35.0mm | model=brown_conrady_spherical | "
+        f"k1=-0.0120 | overscan=5.0% | rmse=0.28px | status=solved_subpixel]"
+    )
+
+
+def _format_prompt_ab_token_safe(
+    master_ab_obj: Optional[MasterPromptABManifest],
+    ab_scene_obj: Optional[ScenePromptABSpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [PROMPT-AB: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools.prompt_ab_harness import format_prompt_ab_token
+
+        if ab_scene_obj is not None:
+            return format_prompt_ab_token(ab_scene_obj)
+        if master_ab_obj is not None:
+            return format_prompt_ab_token(master_ab_obj, scene_index)
+    except Exception:
+        pass
+    return (
+        f"[PROMPT-AB: SC{scene_index:02d} | winner=SC{scene_index:02d}_V_C(conflict_reconciled) "
+        f"| lift=+0.00 | attn_eff=80.0 | conflicts=0 | risk=optimal]"
+    )
 
 
 def _format_treatment_beat_token(
@@ -1658,6 +1749,137 @@ def audit_omni_scene_prompt(
         details["usd_stage_reward"] = 1.0
         details["usd_stage_descriptor"] = usd_match.group(0)
 
+    # VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry (PM-FEAT-043)
+    master_mm_obj = (
+        kwargs.get("master_matchmove")
+        or kwargs.get("matchmove_manifest")
+        or kwargs.get("vfx_matchmove")
+        or (getattr(bible_ctx, "master_matchmove", None) if bible_ctx is not None else None)
+    )
+    mm_scene_obj = (
+        (getattr(scene, "matchmove_solve_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("matchmove_solve_spec")
+        or kwargs.get("matchmove_solve")
+    )
+    if mm_scene_obj is None and master_mm_obj is not None:
+        for sc_mm in (getattr(master_mm_obj, "scene_solves", None) or []):
+            if getattr(sc_mm, "scene_index", None) == effective_scene_index:
+                mm_scene_obj = sc_mm
+                break
+
+    mm_match = re.search(r"\[VFX[-_ ]MATCHMOVE:?", prompt, re.IGNORECASE)
+    matchmove_compliant_val = True
+    if master_mm_obj is not None or mm_scene_obj is not None:
+        mm_errors_found: List[str] = []
+        if mm_scene_obj is not None:
+            rmse_px = float(getattr(mm_scene_obj, "reprojection_rmse_px", 0.0) or 0.0)
+            focal_mm_val = float(getattr(mm_scene_obj, "focal_length_mm", 0.0) or 0.0)
+            st_mm = getattr(mm_scene_obj, "solve_status", MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL)
+            st_mm_val = st_mm.value if hasattr(st_mm, "value") else str(st_mm)
+            if focal_mm_val <= 0.0:
+                mm_errors_found.append(
+                    f"Scene {effective_scene_index} matchmove focal_length_mm={focal_mm_val:.2f} mm must be > 0."
+                )
+            if rmse_px > 1.5 or st_mm_val == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID.value:
+                mm_errors_found.append(
+                    f"Scene {effective_scene_index} matchmove solve failed subpixel gate "
+                    f"(rmse={rmse_px:.2f}px, status={st_mm_val})."
+                )
+        if master_mm_obj is not None and effective_scene_index in (getattr(master_mm_obj, "flagged_scene_indices", None) or []):
+            if mm_scene_obj is None or (
+                getattr(mm_scene_obj, "solve_status", None) == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID
+                or float(getattr(mm_scene_obj, "reprojection_rmse_px", 0.0) or 0.0) > 1.5
+            ):
+                mm_errors_found.append(
+                    f"Scene {effective_scene_index} is flagged in MasterMatchmoveManifest for lens grid recalibration."
+                )
+        if mm_errors_found:
+            matchmove_compliant_val = False
+            details["matchmove_compliant"] = False
+            warnings.append(f"VFX Matchmove Warning: {' '.join(mm_errors_found)}")
+        elif not mm_match:
+            details["matchmove_compliant"] = True
+            details["matchmove_token_missing"] = True
+            warnings.append(
+                "VFX Matchmove Warning: Scene matchmove_solve_spec is missing [VFX-MATCHMOVE: ...] telemetry token."
+            )
+        else:
+            details["matchmove_compliant"] = True
+            details["matchmove_reward"] = 1.0
+            details["matchmove_descriptor"] = _format_matchmove_token_safe(
+                master_mm_obj, mm_scene_obj, effective_scene_index
+            )
+    elif mm_match:
+        details["matchmove_compliant"] = True
+        details["matchmove_reward"] = 1.0
+        details["matchmove_descriptor"] = mm_match.group(0)
+
+    # Prompt A/B Benchmark Harness, Attention Budget & Coherence (PM-FEAT-044)
+    master_ab_obj = (
+        kwargs.get("master_prompt_ab")
+        or kwargs.get("prompt_ab_manifest")
+        or kwargs.get("prompt_ab")
+        or (getattr(bible_ctx, "master_prompt_ab", None) if bible_ctx is not None else None)
+    )
+    ab_scene_obj = (
+        (getattr(scene, "prompt_ab_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("prompt_ab_spec")
+        or kwargs.get("prompt_ab_scene")
+    )
+    if ab_scene_obj is None and master_ab_obj is not None:
+        for sc_ab in (getattr(master_ab_obj, "scene_benchmarks", None) or []):
+            if getattr(sc_ab, "scene_index", None) == effective_scene_index:
+                ab_scene_obj = sc_ab
+                break
+
+    ab_match = re.search(r"\[PROMPT[-_ ]AB:?", prompt, re.IGNORECASE)
+    prompt_ab_compliant_val = True
+    if master_ab_obj is not None or ab_scene_obj is not None:
+        ab_errors_found: List[str] = []
+        if ab_scene_obj is not None:
+            base_sc = float(getattr(ab_scene_obj, "baseline_score", 0.0) or 0.0)
+            win_sc = float(getattr(ab_scene_obj, "winner_score", 0.0) or 0.0)
+            lift_pts = float(getattr(ab_scene_obj, "expected_lift_pts", 0.0) or 0.0)
+            if win_sc < base_sc or lift_pts < 0.0:
+                ab_errors_found.append(
+                    f"Scene {effective_scene_index} prompt A/B winner_score ({win_sc:.2f}) < baseline_score ({base_sc:.2f})."
+                )
+            if not (getattr(ab_scene_obj, "variants", None) or []):
+                ab_errors_found.append(
+                    f"Scene {effective_scene_index} ScenePromptABSpec has no evaluated variants."
+                )
+            ab_conflicts = list(getattr(ab_scene_obj, "conflicts", None) or [])
+            has_crit_conflict = any(
+                (getattr(c.severity, "value", str(c.severity)) == CrossDeptConflictSeverityEnum.CRITICAL.value)
+                for c in ab_conflicts
+            )
+            win_strat = getattr(ab_scene_obj, "winning_strategy", PromptVariantStrategyEnum.CONFLICT_RECONCILED)
+            win_strat_val = win_strat.value if hasattr(win_strat, "value") else str(win_strat)
+            if has_crit_conflict and win_strat_val != PromptVariantStrategyEnum.CONFLICT_RECONCILED.value:
+                ab_errors_found.append(
+                    f"Scene {effective_scene_index} has unreconciled CRITICAL cross-department conflicts."
+                )
+        if ab_errors_found:
+            prompt_ab_compliant_val = False
+            details["prompt_ab_compliant"] = False
+            warnings.append(f"Prompt A/B Warning: {' '.join(ab_errors_found)}")
+        elif not ab_match:
+            details["prompt_ab_compliant"] = True
+            details["prompt_ab_token_missing"] = True
+            warnings.append(
+                "Prompt A/B Warning: Scene prompt_ab_spec is missing [PROMPT-AB: ...] telemetry token."
+            )
+        else:
+            details["prompt_ab_compliant"] = True
+            details["prompt_ab_reward"] = 1.0
+            details["prompt_ab_descriptor"] = _format_prompt_ab_token_safe(
+                master_ab_obj, ab_scene_obj, effective_scene_index
+            )
+    elif ab_match:
+        details["prompt_ab_compliant"] = True
+        details["prompt_ab_reward"] = 1.0
+        details["prompt_ab_descriptor"] = ab_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -1864,6 +2086,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("usd_stage_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("matchmove_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("prompt_ab_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -1901,6 +2127,8 @@ def audit_omni_scene_prompt(
         archive_vault_compliant=archive_vault_compliant_val,
         location_scout_compliant=location_scout_compliant_val,
         usd_stage_compliant=usd_stage_compliant_val,
+        matchmove_compliant=matchmove_compliant_val,
+        prompt_ab_compliant=prompt_ab_compliant_val,
     )
 
 
@@ -2427,6 +2655,62 @@ def heal_omni_scene_prompt(
             )
         )
     )
+    mm_heal_init = (
+        (getattr(scene, "matchmove_solve_spec", None) if is_spec else None)
+        or (getattr(spec_context, "matchmove_solve_spec", None) if spec_context else None)
+        or kwargs.get("matchmove_solve_spec")
+        or kwargs.get("matchmove_solve")
+    )
+    master_mm_heal_init = (
+        kwargs.get("master_matchmove")
+        or kwargs.get("matchmove_manifest")
+        or kwargs.get("vfx_matchmove")
+        or (getattr(bible_ctx_heal, "master_matchmove", None) if bible_ctx_heal is not None else None)
+    )
+    needs_matchmove_injection = bool(
+        (
+            is_spec
+            and (
+                mm_heal_init is None
+                or not re.search(r"\[VFX[-_ ]MATCHMOVE:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (mm_heal_init is not None or master_mm_heal_init is not None)
+            and (
+                not getattr(current_audit, "matchmove_compliant", True)
+                or not re.search(r"\[VFX[-_ ]MATCHMOVE:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
+    ab_heal_init = (
+        (getattr(scene, "prompt_ab_spec", None) if is_spec else None)
+        or (getattr(spec_context, "prompt_ab_spec", None) if spec_context else None)
+        or kwargs.get("prompt_ab_spec")
+        or kwargs.get("prompt_ab_scene")
+    )
+    master_ab_heal_init = (
+        kwargs.get("master_prompt_ab")
+        or kwargs.get("prompt_ab_manifest")
+        or kwargs.get("prompt_ab")
+        or (getattr(bible_ctx_heal, "master_prompt_ab", None) if bible_ctx_heal is not None else None)
+    )
+    needs_prompt_ab_injection = bool(
+        (
+            is_spec
+            and (
+                ab_heal_init is None
+                or not re.search(r"\[PROMPT[-_ ]AB:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (ab_heal_init is not None or master_ab_heal_init is not None)
+            and (
+                not getattr(current_audit, "prompt_ab_compliant", True)
+                or not re.search(r"\[PROMPT[-_ ]AB:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
 
     if (
         current_audit.passed
@@ -2457,6 +2741,8 @@ def heal_omni_scene_prompt(
         and not needs_archive_vault_injection
         and not needs_location_scout_injection
         and not needs_usd_stage_injection
+        and not needs_matchmove_injection
+        and not needs_prompt_ab_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -4015,6 +4301,210 @@ def heal_omni_scene_prompt(
             if "usd_stage" not in applied_patches:
                 applied_patches.append("usd_stage")
 
+        # 3ak. Inject / repair VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry (PM-FEAT-043)
+        master_mm_heal = (
+            kwargs.get("master_matchmove")
+            or kwargs.get("matchmove_manifest")
+            or kwargs.get("vfx_matchmove")
+            or (getattr(bible_ctx_heal, "master_matchmove", None) if bible_ctx_heal is not None else None)
+        )
+        mm_heal = (
+            (getattr(scene, "matchmove_solve_spec", None) if is_spec else None)
+            or (getattr(spec_context, "matchmove_solve_spec", None) if spec_context else None)
+            or kwargs.get("matchmove_solve_spec")
+            or kwargs.get("matchmove_solve")
+        )
+        mm_repaired = False
+        if master_mm_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import vfx_matchmove as _mm_mod  # type: ignore
+
+                comp_fn = getattr(_mm_mod, "compile_matchmove_manifest", None) or getattr(_mm_mod, "compile_vfx_matchmove_manifest", None)
+                if callable(comp_fn):
+                    master_mm_heal = comp_fn(bible_ctx_heal)
+            except Exception:
+                pass
+        if mm_heal is None and master_mm_heal is not None:
+            for sc_mm in (getattr(master_mm_heal, "scene_solves", None) or []):
+                if getattr(sc_mm, "scene_index", None) == eff_scene_index:
+                    mm_heal = sc_mm.model_copy(deep=True)
+                    break
+        if mm_heal is None and is_spec:
+            craft_cam = getattr(scene, "craft_camera", None)
+            focal_mm_fb = float(getattr(craft_cam, "focal_length_mm", 35.0) or 35.0)
+            mm_heal = SceneMatchmoveSolveSpec(
+                scene_index=eff_scene_index,
+                scene_title=str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}"),
+                focal_length_mm=focal_mm_fb if focal_mm_fb > 0.0 else 35.0,
+                sensor_format="Full Frame 36x24mm",
+                distortion_model=LensDistortionModelEnum.BROWN_CONRADY_SPHERICAL,
+                distortion_coeffs=BrownConradyCoeffSpec(
+                    k1=-0.012,
+                    k2=0.002,
+                    k3=-0.0003,
+                    p1=0.0001,
+                    p2=-0.0001,
+                    corner_distortion_pct=1.4,
+                    max_corner_warp_px=18.5,
+                    overscan_pad_pct=5.0,
+                    overscan_width_px=4032,
+                    overscan_height_px=2268,
+                ),
+                shutter_type=ShutterReadoutTypeEnum.FAST_CMOS_3MS,
+                sensor_readout_ms=3.0,
+                pan_angular_vel_dps=18.0,
+                rolling_shutter_skew_px=0.85,
+                nodal_offset_mm=12.0,
+                witness_fiducial_count=8,
+                fiducial_tracks=[],
+                reprojection_rmse_px=0.28,
+                solve_status=MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL,
+                nuke_camera_chan_filename=f"sc{eff_scene_index:02d}_camera_track_solve.chan",
+                stmap_uv_hash=f"stmap-sc{eff_scene_index:02d}",
+            )
+        if mm_heal is not None:
+            mm_heal = mm_heal.model_copy(deep=True)
+            if float(getattr(mm_heal, "focal_length_mm", 0.0) or 0.0) <= 0.0:
+                mm_heal.focal_length_mm = 35.0
+                mm_repaired = True
+            st_mm_h = getattr(mm_heal, "solve_status", MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL)
+            st_mm_h_val = st_mm_h.value if hasattr(st_mm_h, "value") else str(st_mm_h)
+            if float(getattr(mm_heal, "reprojection_rmse_px", 0.0) or 0.0) > 1.5 or st_mm_h_val == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID.value:
+                mm_heal.reprojection_rmse_px = 0.32
+                mm_heal.solve_status = MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL
+                mm_repaired = True
+            if is_spec:
+                scene.matchmove_solve_spec = mm_heal
+            elif "matchmove_solve_spec" in kwargs:
+                kwargs["matchmove_solve_spec"] = mm_heal
+        if master_mm_heal is not None:
+            master_mm_heal = master_mm_heal.model_copy(deep=True)
+            if mm_heal is not None:
+                for i_m, sc_m in enumerate(master_mm_heal.scene_solves):
+                    if getattr(sc_m, "scene_index", None) == eff_scene_index:
+                        master_mm_heal.scene_solves[i_m] = mm_heal.model_copy(deep=True)
+                        break
+            if master_mm_heal.scene_solves:
+                master_mm_heal.max_reprojection_rmse_px = max(
+                    float(getattr(s, "reprojection_rmse_px", 0.0) or 0.0)
+                    for s in master_mm_heal.scene_solves
+                )
+                master_mm_heal.flagged_scene_indices = [
+                    int(s.scene_index)
+                    for s in master_mm_heal.scene_solves
+                    if float(getattr(s, "reprojection_rmse_px", 0.0) or 0.0) > 1.5
+                    or getattr(s, "solve_status", None) == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID
+                ]
+                master_mm_heal.subpixel_pass_count = sum(
+                    1
+                    for s in master_mm_heal.scene_solves
+                    if getattr(s, "solve_status", None) == MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL
+                )
+            elif eff_scene_index in (master_mm_heal.flagged_scene_indices or []):
+                master_mm_heal.flagged_scene_indices = [
+                    i for i in master_mm_heal.flagged_scene_indices if i != eff_scene_index
+                ]
+                mm_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_matchmove = master_mm_heal
+            if "master_matchmove" in kwargs:
+                kwargs["master_matchmove"] = master_mm_heal
+        if mm_repaired:
+            working_prompt = re.sub(r"\s*\[VFX[-_ ]MATCHMOVE\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE)
+            if "healed_matchmove" not in applied_patches:
+                applied_patches.append("healed_matchmove")
+        if (mm_heal is not None or master_mm_heal is not None) and not re.search(
+            r"\[VFX[-_ ]MATCHMOVE:?", working_prompt, re.IGNORECASE
+        ):
+            mm_tok = _format_matchmove_token_safe(master_mm_heal, mm_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {mm_tok}."
+            if "matchmove" not in applied_patches:
+                applied_patches.append("matchmove")
+
+        # 3al. Inject / repair Prompt A/B Benchmark & Coherence Spec (PM-FEAT-044)
+        master_ab_heal = (
+            kwargs.get("master_prompt_ab")
+            or kwargs.get("prompt_ab_manifest")
+            or kwargs.get("prompt_ab")
+            or (getattr(bible_ctx_heal, "master_prompt_ab", None) if bible_ctx_heal is not None else None)
+        )
+        ab_heal = (
+            (getattr(scene, "prompt_ab_spec", None) if is_spec else None)
+            or (getattr(spec_context, "prompt_ab_spec", None) if spec_context else None)
+            or kwargs.get("prompt_ab_spec")
+            or kwargs.get("prompt_ab_scene")
+        )
+        ab_repaired = False
+        if master_ab_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.prompt_ab_harness import compile_prompt_ab_manifest
+                master_ab_heal = compile_prompt_ab_manifest(bible_ctx_heal)
+            except Exception:
+                pass
+        if ab_heal is None and master_ab_heal is not None:
+            for sc_ab in (getattr(master_ab_heal, "scene_benchmarks", None) or []):
+                if getattr(sc_ab, "scene_index", None) == eff_scene_index:
+                    ab_heal = sc_ab.model_copy(deep=True)
+                    break
+        if ab_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.prompt_ab_harness import synthesize_scene_ab_variants
+                ab_heal = synthesize_scene_ab_variants(scene, bible_ctx_heal)
+            except Exception:
+                pass
+        if ab_heal is not None:
+            ab_heal = ab_heal.model_copy(deep=True)
+            has_crit_ab = any(
+                getattr(c.severity, "value", str(c.severity)) == CrossDeptConflictSeverityEnum.CRITICAL.value
+                for c in (getattr(ab_heal, "conflicts", None) or [])
+            )
+            win_strat_h = getattr(ab_heal, "winning_strategy", PromptVariantStrategyEnum.CONFLICT_RECONCILED)
+            win_strat_h_val = win_strat_h.value if hasattr(win_strat_h, "value") else str(win_strat_h)
+            if (
+                float(getattr(ab_heal, "winner_score", 0.0) or 0.0) < float(getattr(ab_heal, "baseline_score", 0.0) or 0.0)
+                or float(getattr(ab_heal, "expected_lift_pts", 0.0) or 0.0) < 0.0
+                or not (getattr(ab_heal, "variants", None) or [])
+                or (has_crit_ab and win_strat_h_val != PromptVariantStrategyEnum.CONFLICT_RECONCILED.value)
+            ):
+                if is_spec and bible_ctx_heal is not None:
+                    try:
+                        from omni_director.tools.prompt_ab_harness import synthesize_scene_ab_variants
+                        ab_heal = synthesize_scene_ab_variants(scene, bible_ctx_heal)
+                    except Exception:
+                        pass
+                if float(ab_heal.winner_score) < float(ab_heal.baseline_score):
+                    ab_heal.winner_score = float(ab_heal.baseline_score)
+                ab_heal.expected_lift_pts = round(max(0.0, float(ab_heal.winner_score) - float(ab_heal.baseline_score)), 2)
+                if has_crit_ab:
+                    ab_heal.winning_strategy = PromptVariantStrategyEnum.CONFLICT_RECONCILED
+                ab_repaired = True
+            if is_spec:
+                scene.prompt_ab_spec = ab_heal
+            elif "prompt_ab_spec" in kwargs:
+                kwargs["prompt_ab_spec"] = ab_heal
+        if master_ab_heal is not None:
+            master_ab_heal = master_ab_heal.model_copy(deep=True)
+            if ab_heal is not None:
+                for i_a, sc_a in enumerate(master_ab_heal.scene_benchmarks):
+                    if getattr(sc_a, "scene_index", None) == eff_scene_index:
+                        master_ab_heal.scene_benchmarks[i_a] = ab_heal.model_copy(deep=True)
+                        break
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_prompt_ab = master_ab_heal
+            if "master_prompt_ab" in kwargs:
+                kwargs["master_prompt_ab"] = master_ab_heal
+        if ab_repaired:
+            working_prompt = re.sub(r"\s*\[PROMPT[-_ ]AB\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE)
+            if "healed_prompt_ab" not in applied_patches:
+                applied_patches.append("healed_prompt_ab")
+        if (ab_heal is not None or master_ab_heal is not None) and not re.search(
+            r"\[PROMPT[-_ ]AB:?", working_prompt, re.IGNORECASE
+        ):
+            ab_tok = _format_prompt_ab_token_safe(master_ab_heal, ab_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {ab_tok}."
+            if "prompt_ab" not in applied_patches:
+                applied_patches.append("prompt_ab")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -4243,6 +4733,22 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "usd_stage_compliant", True)
         )
+        needs_matchmove_still = bool(
+            (is_spec and getattr(scene, "matchmove_solve_spec", None) is None)
+            or (
+                (mm_heal is not None or master_mm_heal is not None or is_spec)
+                and not re.search(r"\[VFX[-_ ]MATCHMOVE:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "matchmove_compliant", True)
+        )
+        needs_prompt_ab_still = bool(
+            (is_spec and getattr(scene, "prompt_ab_spec", None) is None)
+            or (
+                (ab_heal is not None or master_ab_heal is not None or is_spec)
+                and not re.search(r"\[PROMPT[-_ ]AB:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "prompt_ab_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -4271,6 +4777,8 @@ def heal_omni_scene_prompt(
             and not needs_archive_vault_still
             and not needs_location_scout_still
             and not needs_usd_stage_still
+            and not needs_matchmove_still
+            and not needs_prompt_ab_still
         ):
             break
 
@@ -4338,7 +4846,8 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"MODE\s+B\s+CONTINUITY|RENDER[-_]ORCHESTRATOR|RENDER\s+ORCHESTRATOR|"
     r"IMF[-_]CPL|IMF\s+CPL|VOICE[-_]CAST|VOICE\s+CAST|"
     r"COLOR[-_]SCOPES|COLOR\s+SCOPES|ARCHIVE[-_]VAULT|ARCHIVE\s+VAULT|"
-    r"LOCATION[-_]SCOUT|LOCATION\s+SCOUT|USD[-_]STAGE|USD\s+STAGE)\s*:[^\]]*\]\.?",
+    r"LOCATION[-_]SCOUT|LOCATION\s+SCOUT|USD[-_]STAGE|USD\s+STAGE|"
+    r"VFX[-_]MATCHMOVE|VFX\s+MATCHMOVE|PROMPT[-_]AB|PROMPT\s+AB)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

@@ -653,6 +653,18 @@ def export_all_nle_artifacts(
         logger.warning("OpenUSD stage bundle export skipped: %s", exc)
 
     try:
+        from omni_director.tools.vfx_matchmove import export_vfx_matchmove_bundle
+        res.update({k: str(v) for k, v in export_vfx_matchmove_bundle(bible, out_path, fps=fps).items()})
+    except Exception as exc:
+        logger.warning("VFX matchmove bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.prompt_ab_harness import export_prompt_ab_bundle
+        res.update({k: str(v) for k, v in export_prompt_ab_bundle(bible, out_path).items()})
+    except Exception as exc:
+        logger.warning("Prompt A/B benchmark bundle export skipped: %s", exc)
+
+    try:
         from omni_director.tools.archive_vault import (
             compile_archive_vault_manifest,
             export_archive_vault_bundle,

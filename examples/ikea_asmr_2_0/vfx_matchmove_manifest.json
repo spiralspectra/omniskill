@@ -1,0 +1,505 @@
+{
+  "project_title": "IKEA: The Living Room Unfolds",
+  "solve_engine_version": "2.22.0",
+  "fps": 24.0,
+  "base_resolution_px": "3840x2160",
+  "max_reprojection_rmse_px": 0.292,
+  "mean_overscan_pad_pct": 7.52,
+  "subpixel_pass_count": 4,
+  "flagged_scene_indices": [],
+  "lens_grid_slate_code": "GRID-IKEATHELIV-04SC",
+  "scene_solves": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Awakening Box",
+      "focal_length_mm": 24.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "ultra_wide_barrel",
+      "distortion_coeffs": {
+        "k1": -0.068,
+        "k2": 0.015,
+        "k3": -0.0025,
+        "p1": 0.0002,
+        "p2": -0.0001,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 5.617,
+        "max_corner_warp_px": 123.74,
+        "overscan_pad_pct": 7.52,
+        "overscan_width_px": 4130,
+        "overscan_height_px": 2324,
+        "focus_breathing_fov_delta_pct": 3.75,
+        "edge_anamorphic_squeeze": 1.0
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.8,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.003,
+      "nodal_offset_mm": 8.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC01_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC01_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.292,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "b30926b76a313187"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Hyper-Kinetic Self-Assembly",
+      "focal_length_mm": 24.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "ultra_wide_barrel",
+      "distortion_coeffs": {
+        "k1": -0.068,
+        "k2": 0.015,
+        "k3": -0.0025,
+        "p1": 0.0002,
+        "p2": -0.0001,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 5.617,
+        "max_corner_warp_px": 123.74,
+        "overscan_pad_pct": 7.52,
+        "overscan_width_px": 4130,
+        "overscan_height_px": 2324,
+        "focus_breathing_fov_delta_pct": 3.75,
+        "edge_anamorphic_squeeze": 1.0
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.8,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.003,
+      "nodal_offset_mm": 8.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC02_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC02_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.292,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "5f800295ea5cdd54"
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "Upholstery & Soft Architecture",
+      "focal_length_mm": 24.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "ultra_wide_barrel",
+      "distortion_coeffs": {
+        "k1": -0.068,
+        "k2": 0.015,
+        "k3": -0.0025,
+        "p1": 0.0002,
+        "p2": -0.0001,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 5.617,
+        "max_corner_warp_px": 123.74,
+        "overscan_pad_pct": 7.52,
+        "overscan_width_px": 4130,
+        "overscan_height_px": 2324,
+        "focus_breathing_fov_delta_pct": 3.75,
+        "edge_anamorphic_squeeze": 1.0
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.8,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.003,
+      "nodal_offset_mm": 8.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC03_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC03_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.292,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "db6b80592b735c86"
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Final Flourish & The ASMR Stillness",
+      "focal_length_mm": 24.0,
+      "sensor_format": "Large Format / ARRI LF (36.70 x 25.54mm)",
+      "distortion_model": "ultra_wide_barrel",
+      "distortion_coeffs": {
+        "k1": -0.068,
+        "k2": 0.015,
+        "k3": -0.0025,
+        "p1": 0.0002,
+        "p2": -0.0001,
+        "principal_point_x_norm": 0.5,
+        "principal_point_y_norm": 0.5,
+        "corner_distortion_pct": 5.617,
+        "max_corner_warp_px": 123.74,
+        "overscan_pad_pct": 7.52,
+        "overscan_width_px": 4130,
+        "overscan_height_px": 2324,
+        "focus_breathing_fov_delta_pct": 3.75,
+        "edge_anamorphic_squeeze": 1.0
+      },
+      "shutter_type": "standard_cmos_7ms",
+      "sensor_readout_ms": 7.8,
+      "pan_angular_vel_dps": 7.5,
+      "rolling_shutter_skew_px": 3.003,
+      "nodal_offset_mm": 8.0,
+      "witness_fiducial_count": 18,
+      "fiducial_tracks": [
+        {
+          "fiducial_id": "FID_SC04_01",
+          "label": "FG_LEFT_CORNER",
+          "world_pos_m": [
+            -2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_02",
+          "label": "FG_RIGHT_CORNER",
+          "world_pos_m": [
+            2.2,
+            0.4,
+            -1.8
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_03",
+          "label": "MID_HERO_BASE",
+          "world_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_04",
+          "label": "MID_LEFT_TRUSS",
+          "world_pos_m": [
+            -3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_05",
+          "label": "MID_RIGHT_TRUSS",
+          "world_pos_m": [
+            3.0,
+            2.5,
+            1.4
+          ],
+          "reprojection_error_px": 0.228,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_06",
+          "label": "BG_HORIZON_CENTER",
+          "world_pos_m": [
+            0.0,
+            2.2,
+            5.5
+          ],
+          "reprojection_error_px": 0.245,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_07",
+          "label": "BG_LEFT_GRID",
+          "world_pos_m": [
+            -4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.263,
+          "tracked_frames_pct": 100.0
+        },
+        {
+          "fiducial_id": "FID_SC04_08",
+          "label": "BG_RIGHT_GRID",
+          "world_pos_m": [
+            4.5,
+            3.0,
+            6.0
+          ],
+          "reprojection_error_px": 0.28,
+          "tracked_frames_pct": 100.0
+        }
+      ],
+      "reprojection_rmse_px": 0.292,
+      "solve_status": "solved_subpixel",
+      "nuke_camera_chan_filename": "camera_track_solve.chan",
+      "stmap_uv_hash": "7c3fc2a7196c2b5c"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #! /Applications/Nuke15.0v1/Nuke15.0v1 -nx
-# Omni Movie Director v2.8.0 - Automated Multi-Pass Composite Script
+# Omni Movie Director v2.22.0 - Automated Multi-Pass Composite Script
 # Project: Solarpunk Architectural Sanctuary Featur
 # Reconstruction: (Diffuse * AO) + Specular
 
@@ -11,7 +11,7 @@ Root {
  last_frame 240
  fps 24
  colorManagement "OCIO"
- OCIO_config "aces_1.2"
+ OCIO_config "aces_1.3"
  defaultViewerLUT "ACES/Rec.709"
  workingSpaceLUT "ACES - ACEScg"
 }
@@ -165,7 +165,21 @@ ZDefocus2 {
  ypos 200
 }
 
-# --- 6. Master Master Output Write Node ---
+# --- 5b. Matchmove LensDistortion & STMap Redistort (PM-FEAT-043) ---
+# Camera Track .chan: camera_track_solve.chan | STMap UV Hash: b30926b76a313187
+# Distortion Model: ultra_wide_barrel | Overscan: 4130x2324 (+7.5%)
+# LensDistortion2 {
+#  distortionModel "ultra_wide_barrel"
+#  k1 -0.068000 k2 0.015000 k3 -0.002500 p1 0.000200 p2 -0.000100
+#  name "LensDistortion_Undistort_Matchmove"
+# }
+# STMap {
+#  uv "rgb"
+#  label "Matchmove UV Redistort (b30926b76a313187)"
+#  name "STMap_Redistort_Overscan"
+# }
+
+# --- 6. Master Output Write Node ---
 Write {
  file "exports/master_comp_beauty.exr"
  file_type "exr"

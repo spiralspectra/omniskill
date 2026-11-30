@@ -808,6 +808,8 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       margin-top: 2px;
     }
     .v216-close-btn {
+      min-width: 44px;
+      min-height: 44px;
       background: #B91C1C;
       color: #FFFFFF;
       border: 1px solid #F87171;
@@ -1210,9 +1212,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'art', name: 'Art & Wardrobe Continuity Locker', dept: 'Prep', key: '\\\\', fn: 'toggleArtWardrobeHUD' },
       { id: 'econ', name: 'Compute Economics & Take-Variant Inspector', dept: 'Budget', key: ';', fn: 'toggleRenderEconomicsHUD' },
       { id: 'motiongfx', name: 'Motion Graphics, Supers & End-Card Studio', dept: 'Color', key: '=', fn: 'toggleMotionGfxHUD' },
-      { id: 'otiocoherence', name: 'OpenTimelineIO (.otio) & Cross-Dept Coherence Matrix', dept: 'Delivery', key: "'", fn: 'toggleOtioCoherenceHUD' },
-      { id: 'locationscout', name: 'Location Scout, Solar Ephemeris & Permit Planner', dept: 'Prep', key: '@', fn: 'toggleLocationScoutHUD', openArg: true },
-      { id: 'usdstage', name: 'OpenUSD (.usda) 3D Stage & Collision Gate', dept: 'Camera', key: '~', fn: 'toggleUsdStageHUD', openArg: true }
+      { id: 'otiocoherence', name: 'OpenTimelineIO (.otio) & Cross-Dept Coherence Matrix', dept: 'Delivery', key: "'", fn: 'toggleOtioCoherenceHUD' }
     ];
 
     function _v216ShowToast(msg) {
@@ -1544,6 +1544,24 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       _v216TrapFocus(mPalette);
       _v216TrapFocus(mArt);
       _v216TrapFocus(mEcon);
+      if (mPalette && !mPalette.dataset.v216BackdropBound) {
+        mPalette.dataset.v216BackdropBound = '1';
+        mPalette.addEventListener('click', (e) => {
+          if (e.target === mPalette) toggleHudCommandPalette(false);
+        });
+      }
+      if (mArt && !mArt.dataset.v216BackdropBound) {
+        mArt.dataset.v216BackdropBound = '1';
+        mArt.addEventListener('click', (e) => {
+          if (e.target === mArt) toggleArtWardrobeHUD(false);
+        });
+      }
+      if (mEcon && !mEcon.dataset.v216BackdropBound) {
+        mEcon.dataset.v216BackdropBound = '1';
+        mEcon.addEventListener('click', (e) => {
+          if (e.target === mEcon) toggleRenderEconomicsHUD(false);
+        });
+      }
 
       const searchEl = document.getElementById('cmd-palette-search');
       if (searchEl) {

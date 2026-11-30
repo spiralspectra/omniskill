@@ -217,6 +217,7 @@ def handle_council(args_list: List[str]) -> int:
         if telemetry_obj is None:
             from omni_director.telemetry import RuntimeTelemetry
             telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
+        telemetry_obj.write_manifest(output_path)
         bundle.telemetry = telemetry_obj.to_dict()
         bundle_json_file = Path(bundle.bundle_json_path) if bundle.bundle_json_path else (output_path / "production_bundle.json")
         bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
@@ -382,8 +383,10 @@ def handle_export(args_list: List[str]) -> int:
             "archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
             "location-scout", "scout-json", "solar-csv", "tech-scout-md",
             "usd-stage", "usda", "usd-json", "rigging-md",
+            "matchmove-bundle", "vfx-matchmove", "matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md",
+            "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -509,6 +512,17 @@ def handle_export(args_list: List[str]) -> int:
     usd_group.add_argument("--usda", action="store_true", help="Export ASWF OpenUSD ASCII stage graph (production_stage.usda)")
     usd_group.add_argument("--usd-json", action="store_true", help="Export OpenUSD stage manifest JSON (usd_stage_manifest.json)")
     usd_group.add_argument("--rigging-md", action="store_true", help="Export OpenUSD 3D Stage Rigging & Spatial Collision Report Markdown (stage_rigging_report.md)")
+    mm_group = parser.add_argument_group("Export Subsystem: VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry (PM-FEAT-043)")
+    mm_group.add_argument("--matchmove-bundle", action="store_true", help="Export full VFX Matchmove & Lens Distortion bundle (vfx_matchmove_manifest.json, camera_track_solve.chan, lens_distortion_table.csv, lens_grid_stmap_report.md)")
+    mm_group.add_argument("--matchmove-json", action="store_true", help="Export VFX Matchmove manifest JSON (vfx_matchmove_manifest.json)")
+    mm_group.add_argument("--camera-chan", action="store_true", help="Export 8-column Nuke/3DEqualizer camera solve (.chan) (camera_track_solve.chan)")
+    mm_group.add_argument("--distortion-csv", action="store_true", help="Export Brown-Conrady lens distortion & overscan table CSV (lens_distortion_table.csv)")
+    mm_group.add_argument("--lens-grid-md", action="store_true", help="Export ST-Map lens-grid calibration & matchmove QC report Markdown (lens_grid_stmap_report.md)")
+    ab_group = parser.add_argument_group("Export Subsystem: Prompt A/B Benchmark Harness, Attention Budget & Coherence Engine (PM-FEAT-044)")
+    ab_group.add_argument("--prompt-ab-bundle", action="store_true", help="Export full Prompt A/B Benchmark & Coherence bundle (prompt_ab_benchmark.json, prompt_variant_matrix.csv, prompt_coherence_report.md)")
+    ab_group.add_argument("--prompt-ab-json", action="store_true", help="Export Prompt A/B Benchmark manifest JSON (prompt_ab_benchmark.json)")
+    ab_group.add_argument("--prompt-variant-csv", action="store_true", help="Export Prompt A/B variant matrix CSV (prompt_variant_matrix.csv)")
+    ab_group.add_argument("--prompt-coherence-md", action="store_true", help="Export Prompt A/B attention budget & cross-department coherence report Markdown (prompt_coherence_report.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -826,6 +840,55 @@ def handle_export(args_list: List[str]) -> int:
             p.write_text(export_stage_rigging_md(manifest, bible), encoding="utf-8")
             exported_files["stage_rigging_report_md"] = str(p.resolve())
 
+    def _write_matchmove_artifact(kind: str) -> None:
+        from omni_director.tools.vfx_matchmove import (
+            compile_matchmove_manifest,
+            export_camera_solve_chan,
+            export_lens_distortion_csv,
+            export_lens_grid_report_md,
+            export_matchmove_json,
+        )
+        manifest = getattr(bible, "master_matchmove", None) or compile_matchmove_manifest(
+            bible, fps=float(args.fps)
+        )
+        if kind == "matchmove-json":
+            p = out_dir / "vfx_matchmove_manifest.json"
+            p.write_text(export_matchmove_json(manifest, fps=float(args.fps)), encoding="utf-8")
+            exported_files["vfx_matchmove_manifest_json"] = str(p.resolve())
+        elif kind == "camera-chan":
+            p = out_dir / "camera_track_solve.chan"
+            p.write_text(export_camera_solve_chan(bible, fps=float(args.fps)), encoding="utf-8")
+            exported_files["camera_track_solve_chan"] = str(p.resolve())
+        elif kind == "distortion-csv":
+            p = out_dir / "lens_distortion_table.csv"
+            p.write_text(export_lens_distortion_csv(manifest, fps=float(args.fps)), encoding="utf-8")
+            exported_files["lens_distortion_table_csv"] = str(p.resolve())
+        elif kind == "lens-grid-md":
+            p = out_dir / "lens_grid_stmap_report.md"
+            p.write_text(export_lens_grid_report_md(manifest, fps=float(args.fps)), encoding="utf-8")
+            exported_files["lens_grid_stmap_report_md"] = str(p.resolve())
+
+    def _write_prompt_ab_artifact(kind: str) -> None:
+        from omni_director.tools.prompt_ab_harness import (
+            compile_prompt_ab_manifest,
+            export_prompt_ab_json,
+            export_prompt_coherence_report_md,
+            export_prompt_variant_csv,
+        )
+        manifest = getattr(bible, "master_prompt_ab", None) or compile_prompt_ab_manifest(bible)
+        if kind == "prompt-ab-json":
+            p = out_dir / "prompt_ab_benchmark.json"
+            p.write_text(export_prompt_ab_json(manifest), encoding="utf-8")
+            exported_files["prompt_ab_benchmark_json"] = str(p.resolve())
+        elif kind == "prompt-variant-csv":
+            p = out_dir / "prompt_variant_matrix.csv"
+            p.write_text(export_prompt_variant_csv(manifest), encoding="utf-8")
+            exported_files["prompt_variant_matrix_csv"] = str(p.resolve())
+        elif kind == "prompt-coherence-md":
+            p = out_dir / "prompt_coherence_report.md"
+            p.write_text(export_prompt_coherence_report_md(manifest), encoding="utf-8")
+            exported_files["prompt_coherence_report_md"] = str(p.resolve())
+
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps))
         srt_path = out_dir / "subtitles.srt"
@@ -1031,6 +1094,18 @@ def handle_export(args_list: List[str]) -> int:
         exported_files.update({k: str(Path(v).resolve()) for k, v in usd_files.items()})
     elif fmt in ("usda", "usd-json", "rigging-md"):
         _write_usd_stage_artifact(fmt)
+    elif fmt in ("matchmove-bundle", "vfx-matchmove"):
+        from omni_director.tools.vfx_matchmove import export_vfx_matchmove_bundle
+        mm_files = export_vfx_matchmove_bundle(bible, out_dir, fps=float(args.fps))
+        exported_files.update({k: str(Path(v).resolve()) for k, v in mm_files.items()})
+    elif fmt in ("matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md"):
+        _write_matchmove_artifact(fmt)
+    elif fmt in ("prompt-ab-bundle", "prompt-ab"):
+        from omni_director.tools.prompt_ab_harness import export_prompt_ab_bundle
+        ab_files = export_prompt_ab_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in ab_files.items()})
+    elif fmt in ("prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md"):
+        _write_prompt_ab_artifact(fmt)
 
     # Process explicit granular artifact flags if requested
     if args.dof_chart:
@@ -1473,6 +1548,32 @@ def handle_export(args_list: List[str]) -> int:
             _write_usd_stage_artifact("usd-json")
         if args.rigging_md and fmt != "rigging-md":
             _write_usd_stage_artifact("rigging-md")
+    if args.matchmove_bundle and fmt not in ("all", "matchmove-bundle", "vfx-matchmove"):
+        from omni_director.tools.vfx_matchmove import export_vfx_matchmove_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_vfx_matchmove_bundle(bible, out_dir, fps=float(args.fps)).items()}
+        )
+    elif not args.matchmove_bundle and fmt not in ("all", "matchmove-bundle", "vfx-matchmove"):
+        if args.matchmove_json and fmt != "matchmove-json":
+            _write_matchmove_artifact("matchmove-json")
+        if args.camera_chan and fmt != "camera-chan":
+            _write_matchmove_artifact("camera-chan")
+        if args.distortion_csv and fmt != "distortion-csv":
+            _write_matchmove_artifact("distortion-csv")
+        if args.lens_grid_md and fmt != "lens-grid-md":
+            _write_matchmove_artifact("lens-grid-md")
+    if args.prompt_ab_bundle and fmt not in ("all", "prompt-ab-bundle", "prompt-ab"):
+        from omni_director.tools.prompt_ab_harness import export_prompt_ab_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_prompt_ab_bundle(bible, out_dir).items()}
+        )
+    elif not args.prompt_ab_bundle and fmt not in ("all", "prompt-ab-bundle", "prompt-ab"):
+        if args.prompt_ab_json and fmt != "prompt-ab-json":
+            _write_prompt_ab_artifact("prompt-ab-json")
+        if args.prompt_variant_csv and fmt != "prompt-variant-csv":
+            _write_prompt_ab_artifact("prompt-variant-csv")
+        if args.prompt_coherence_md and fmt != "prompt-coherence-md":
+            _write_prompt_ab_artifact("prompt-coherence-md")
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()
@@ -2118,6 +2219,9 @@ def main(argv: Optional[list[str]] = None) -> int:
             except Exception as av_exc:
                 logger.warning("Archive vault refresh skipped during --export-nle finalization: %s", av_exc)
 
+            telemetry_obj.write_manifest(out_p)
+            bundle.telemetry = telemetry_obj.to_dict()
+            bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
             telemetry_obj.write_manifest(out_p)
             bundle.telemetry = telemetry_obj.to_dict()
 

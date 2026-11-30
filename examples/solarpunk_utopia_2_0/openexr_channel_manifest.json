@@ -76,5 +76,6 @@
       "low_iron_glass": "0x7c472c10"
     }
   },
-  "reconstructionFormula": "(Diffuse * AO) + Specular"
+  "reconstructionFormula": "(Diffuse * AO) + Specular",
+  "ocioConfig": "aces_1.3"
 }

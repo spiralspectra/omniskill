@@ -1,0 +1,7 @@
+scene_index,scene_title,variant_id,strategy,audit_score,coherence_score,attention_efficiency_score,composite_benchmark_score,delta_vs_baseline,recommended_winner,prompt_sha256_prefix
+1,Advanced Quantum Computing Silicon Proce - Initiation,SC01_V_A,baseline_control,100.00,94.00,95.86,97.47,+0.00,false,dc9d2131b7c9
+1,Advanced Quantum Computing Silicon Proce - Initiation,SC01_V_B,kinetic_compressed,100.00,96.10,95.86,97.99,+0.52,false,dc9d2131b7c9
+1,Advanced Quantum Computing Silicon Proce - Initiation,SC01_V_C,conflict_reconciled,100.00,99.10,96.01,98.78,+1.31,true,37f902de4495
+2,Advanced Quantum Computing Silicon Proce - Climax,SC02_V_A,baseline_control,100.00,94.00,89.66,95.91,+0.00,false,d9f0cbae3e22
+2,Advanced Quantum Computing Silicon Proce - Climax,SC02_V_B,kinetic_compressed,100.00,96.10,95.86,97.99,+2.08,false,69b2545b79d5
+2,Advanced Quantum Computing Silicon Proce - Climax,SC02_V_C,conflict_reconciled,100.00,99.10,96.01,98.78,+2.87,true,dfb4bdb8b6c4

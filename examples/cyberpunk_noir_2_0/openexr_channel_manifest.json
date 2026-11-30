@@ -76,5 +76,6 @@
       "asphalt_slick": "0xb7c7f5de"
     }
   },
-  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive"
+  "reconstructionFormula": "(Diffuse * AO) + Specular + Emissive",
+  "ocioConfig": "aces_1.3"
 }

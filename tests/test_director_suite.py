@@ -1944,7 +1944,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1956,7 +1956,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2855,7 +2855,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5357,7 +5357,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5399,7 +5399,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5836,7 +5836,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6449,7 +6449,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7129,7 +7129,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7715,7 +7715,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7837,7 +7837,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8461,7 +8461,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8814,7 +8814,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version == "2.21.0"
+        assert report.version == "2.22.0"
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9005,7 +9005,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9452,7 +9452,7 @@ class TestV218RenderJobsAndPitchTreatment:
         # 5. ProductManagerAgent includes PM-FEAT-035 and PM-FEAT-036 (42 proposals in v2.21.0)
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 42
+        assert len(proposals) == 44
         prop_ids = {p.feature_id for p in proposals}
         assert "PM-FEAT-035" in prop_ids
         assert "PM-FEAT-036" in prop_ids
@@ -9491,7 +9491,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9871,7 +9871,7 @@ class TestV219ImfDcpAndVoiceDucking:
         # 3. ProductManagerAgent returns 40 implemented features including PM-FEAT-037 and PM-FEAT-038
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 42
+        assert len(proposals) == 44
         assert all(p.status == "implemented" for p in proposals)
         prop_ids = {p.feature_id for p in proposals}
         assert {"PM-FEAT-037", "PM-FEAT-038"} <= prop_ids
@@ -9885,14 +9885,14 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.21.0"
+            assert rep.version == "2.22.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version == "2.21.0"
+        assert doc.version == "2.22.0"
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -9928,7 +9928,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10305,7 +10305,7 @@ class TestV220ColorScopesAndArchiveVault:
         # 3. ProductManagerAgent returns 40 implemented features including PM-FEAT-039 and PM-FEAT-040
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 42
+        assert len(proposals) == 44
         assert all(p.status == "implemented" for p in proposals)
         prop_ids = {p.feature_id for p in proposals}
         assert {"PM-FEAT-039", "PM-FEAT-040"} <= prop_ids
@@ -10319,14 +10319,14 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.21.0"
+            assert rep.version == "2.22.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version == "2.21.0"
+        assert doc.version == "2.22.0"
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10364,7 +10364,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.21.0"
+        assert omni_director.__version__ == "2.22.0"
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10866,7 +10866,7 @@ class TestV221LocationScoutAndUsdStage:
         # 4. ProductManagerAgent returns 42 implemented proposals including PM-FEAT-041 and PM-FEAT-042
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 42
+        assert len(proposals) == 44
         assert all(p.status == "implemented" for p in proposals)
         prop_ids = {p.feature_id for p in proposals}
         assert {"PM-FEAT-041", "PM-FEAT-042"} <= prop_ids
@@ -10880,13 +10880,388 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.21.0"
+            assert rep.version == "2.22.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version == "2.21.0"
+        assert doc.version == "2.22.0"
+        assert doc.passed is True
+        assert doc.exit_code == 0
+
+
+class TestV222VfxMatchmoveAndPromptAB:
+    """Verifies v2.22.0 PM-FEAT-043 (VFX Matchmove & Brown-Conrady ST-Map), PM-FEAT-044 (Prompt A/B & Coherence), Cross-Cutting Fixes & Council."""
+
+    def test_pm_feat_043_vfx_matchmove_brown_conrady_rolling_shutter_chan_and_exports(self, tmp_path):
+        import csv
+        import json
+        import omni_director
+        import omni_director.presets as presets_mod
+        import omni_director.schemas as schemas_mod
+        from omni_director.presets import (
+            DOMAIN_ARCHETYPES,
+            get_domain_matchmove_profile,
+            get_preset_bible,
+        )
+        from omni_director.schemas import (
+            BrownConradyCoeffSpec,
+            LensDistortionModelEnum,
+            MasterMatchmoveManifest,
+            MatchmoveFiducialTrackSpec,
+            MatchmoveSolveStatusEnum,
+            SceneMatchmoveSolveSpec,
+            ShutterReadoutTypeEnum,
+        )
+        from omni_director.telemetry import DISCOVERABLE_ARTIFACT_EXTENSIONS, KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS
+        from omni_director.tools.prompt_auditor import compile_clean_omni_prompt
+        from omni_director.tools.vfx_matchmove import (
+            compile_matchmove_manifest,
+            compute_brown_conrady_coeffs,
+            compute_rolling_shutter_skew_px,
+            evaluate_matchmove_rmse,
+            export_camera_solve_chan,
+            export_vfx_matchmove_bundle,
+            format_vfx_matchmove_token,
+        )
+
+        # 1. Package & schema exports
+        assert omni_director.__version__ == "2.22.0"
+        assert hasattr(presets_mod, "get_domain_matchmove_profile")
+        expected_043 = (
+            "LensDistortionModelEnum",
+            "ShutterReadoutTypeEnum",
+            "MatchmoveSolveStatusEnum",
+            "BrownConradyCoeffSpec",
+            "MatchmoveFiducialTrackSpec",
+            "SceneMatchmoveSolveSpec",
+            "MasterMatchmoveManifest",
+        )
+        for sym in expected_043:
+            assert hasattr(schemas_mod, sym), f"Missing {sym} in schemas.py"
+            assert hasattr(omni_director, sym), f"Missing {sym} in omni_director.__init__"
+
+        # 2. Brown-Conrady distortion physics + even-aligned overscan
+        wide_model, wide_coeffs = compute_brown_conrady_coeffs(18.0, "full_frame_35mm", 1.0, 3840, 2160)
+        assert wide_model == LensDistortionModelEnum.ULTRA_WIDE_BARREL
+        assert wide_coeffs.k1 < 0.0
+        assert wide_coeffs.overscan_width_px >= 3840 and wide_coeffs.overscan_width_px % 2 == 0
+        assert wide_coeffs.overscan_height_px >= 2160 and wide_coeffs.overscan_height_px % 2 == 0
+
+        tele_model, tele_coeffs = compute_brown_conrady_coeffs(100.0, "full_frame_35mm", 1.0, 3840, 2160)
+        assert tele_model == LensDistortionModelEnum.TELEPHOTO_PINCUSHION
+        assert tele_coeffs.k1 > 0.0
+
+        ana_model, ana_coeffs = compute_brown_conrady_coeffs(40.0, "super_35", 2.0, 3840, 2160)
+        assert ana_model == LensDistortionModelEnum.ANAMORPHIC_2X_MUMPS
+        assert ana_coeffs.edge_anamorphic_squeeze == pytest.approx(2.0, abs=0.01)
+
+        # 3. Rolling-shutter skew & 0.65px sub-pixel RMSE gate
+        assert compute_rolling_shutter_skew_px(0.0, 90.0, 60.0, 3840) == 0.0
+        high_skew = compute_rolling_shutter_skew_px(11.2, 85.0, 55.0, 3840)
+        assert high_skew > 40.0
+        rmse_pass, st_pass = evaluate_matchmove_rmse(1.8, 0.0, 20, pan_angular_vel_dps=5.0)
+        assert rmse_pass <= 0.65 and st_pass == MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL
+        rmse_flag, st_flag = evaluate_matchmove_rmse(8.5, high_skew, 10, pan_angular_vel_dps=85.0)
+        assert rmse_flag > 0.65 and st_flag in (
+            MatchmoveSolveStatusEnum.MARGINAL_ROLLING_SHUTTER,
+            MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID,
+        )
+
+        # 4. 6-domain calibration & full manifest + .chan row count
+        for arch in DOMAIN_ARCHETYPES:
+            prof = get_domain_matchmove_profile(arch)
+            assert prof["target_max_rmse_px"] <= 0.65
+            assert prof["witness_fiducial_count"] >= 8
+
+        ikea = get_preset_bible("ikea-asmr")
+        mm_manifest = compile_matchmove_manifest(ikea, fps=24.0)
+        assert mm_manifest.fps == 24.0
+        assert len(mm_manifest.scene_solves) == len(ikea.scenes)
+        assert mm_manifest.max_reprojection_rmse_px <= 0.65
+
+        tok = format_vfx_matchmove_token(mm_manifest.scene_solves[0])
+        assert tok.startswith("[VFX-MATCHMOVE:")
+        assert compile_clean_omni_prompt(f"Steady 24mm push in. {tok}") == "Steady 24mm push in."
+
+        bundle_paths = export_vfx_matchmove_bundle(ikea, tmp_path / "mm_out", fps=24.0)
+        for key in ("vfx_matchmove_manifest_json", "camera_track_solve_chan", "lens_distortion_table_csv", "lens_grid_stmap_report_md"):
+            assert key in bundle_paths and bundle_paths[key].is_file()
+
+        chan_lines = [
+            ln for ln in bundle_paths["camera_track_solve_chan"].read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.strip().startswith("#")
+        ]
+        assert len(chan_lines) == ikea.total_runtime_seconds * 24
+        assert len(chan_lines[0].split()) == 8
+
+        with bundle_paths["lens_distortion_table_csv"].open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        assert len(rows) == len(ikea.scenes)
+        mm_json = json.loads(bundle_paths["vfx_matchmove_manifest_json"].read_text(encoding="utf-8"))
+        assert len(mm_json["scene_solves"]) == len(ikea.scenes)
+
+        assert ".chan" in DISCOVERABLE_ARTIFACT_EXTENSIONS
+        for fname in ("vfx_matchmove_manifest.json", "camera_track_solve.chan", "lens_distortion_table.csv", "lens_grid_stmap_report.md"):
+            assert fname in KNOWN_PRODUCTION_ARTIFACTS
+        for sk in ("vfx_matchmove_token", "matchmove_max_rmse_px", "matchmove_mean_overscan_pct", "matchmove_flagged_scenes_count"):
+            assert sk in SAFE_KEYS
+
+    def test_pm_feat_044_prompt_ab_attention_budget_cross_dept_conflicts_and_exports(self, tmp_path):
+        import csv
+        import json
+        import omni_director
+        import omni_director.presets as presets_mod
+        import omni_director.schemas as schemas_mod
+        from omni_director.presets import DOMAIN_ARCHETYPES, get_domain_prompt_ab_profile, get_preset_bible
+        from omni_director.schemas import AttentionRiskLevelEnum, LightingFixtureRole, StudioLightFixtureSpec
+        from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS
+        from omni_director.tools.prompt_ab_harness import (
+            analyze_attention_budget,
+            compile_prompt_ab_manifest,
+            detect_cross_dept_conflicts,
+            export_prompt_ab_bundle,
+            format_prompt_ab_token,
+            synthesize_scene_ab_variants,
+        )
+        from omni_director.tools.prompt_auditor import compile_clean_omni_prompt
+
+        # 1. Exports & 6-domain profiles
+        assert hasattr(presets_mod, "get_domain_prompt_ab_profile")
+        for sym in (
+            "PromptVariantStrategyEnum",
+            "AttentionRiskLevelEnum",
+            "CrossDeptConflictSeverityEnum",
+            "CrossDeptConflictSpec",
+            "AttentionBudgetMetricsSpec",
+            "PromptVariantCandidateSpec",
+            "ScenePromptABSpec",
+            "MasterPromptABManifest",
+        ):
+            assert hasattr(schemas_mod, sym), f"Missing {sym} in schemas.py"
+            assert hasattr(omni_director, sym), f"Missing {sym} in omni_director.__init__"
+        for arch in DOMAIN_ARCHETYPES:
+            prof = get_domain_prompt_ab_profile(arch)
+            assert 0.8 <= prof["target_attention_efficiency"] <= 1.0
+
+        # 2. Attention budget profiler & Shannon entropy bounds
+        real_prefixes = [
+            "VFX-MATCHMOVE", "PROMPT-AB", "LOCATION-SCOUT", "USD-STAGE",
+            "COLOR-SCOPES", "ARCHIVE-VAULT", "OPTICAL_LENS", "LIGHTING_RIG",
+            "MOCO_RIG", "DOF", "3D_LUT", "HDR_SIGNAL",
+            "FILM_STOCK", "REFRAME", "BROADCAST_QC", "WARDROBE-LOCK",
+            "RENDER-PROFILE", "OTIO-SYNC",
+        ]
+        bloated_tokens = " ".join(f"[{pfx}: val=1 foo=bar baz=qux]" for pfx in real_prefixes)
+        bloated = analyze_attention_budget(f"Camera dollies forward 1.0x real-time. {bloated_tokens}")
+        assert bloated.machine_token_count == 18
+        assert bloated.telemetry_overhead_pct > 60.0
+        assert bloated.risk_level == AttentionRiskLevelEnum.SATURATED
+        assert 0.0 <= bloated.craft_pillar_entropy <= 1.0
+
+        # 3. Cross-department conflict detection (Kelvin + DoF/USD)
+        ikea = get_preset_bible("ikea-asmr")
+        sc0 = ikea.scenes[0].model_copy(deep=True)
+        if sc0.lighting_rig and sc0.lighting_rig.fixtures:
+            sc0.lighting_rig.fixtures[0].cct_kelvin = 2700
+        else:
+            from omni_director.schemas import LightingRigSpec
+            sc0.lighting_rig = LightingRigSpec(
+                rig_name="ConflictTest",
+                fixtures=[StudioLightFixtureSpec(fixture_id="KEY_1", role=LightingFixtureRole.KEY_LIGHT, cct_kelvin=2700, intensity_lux=1200.0)],
+            )
+        if sc0.location_feasibility:
+            sc0.location_feasibility.target_solar_kelvin = 6500
+        if sc0.dof_spec:
+            sc0.dof_spec.aperture_f_stop = 1.4
+            sc0.dof_spec.focus_distance_m = 12.0
+        if sc0.usd_stage_spec:
+            sc0.usd_stage_spec.f_stop = 5.6
+            sc0.usd_stage_spec.focus_distance_m = 2.0
+
+        conflicts = detect_cross_dept_conflicts(sc0, ikea)
+        axes = {c.axis for c in conflicts}
+        assert "ColorTemp_Kelvin" in axes
+        assert "DoF_vs_StageDepth" in axes
+        assert all(c.reconciliation_patch for c in conflicts)
+
+        # 4. A/B/C synthesis, monotone lift & zero legacy 3.1
+        ssot_before = ikea.model_dump(mode="json")
+        ab_spec = synthesize_scene_ab_variants(ikea.scenes[0], ikea)
+        assert len(ab_spec.variants) == 3
+        assert ab_spec.winner_score >= ab_spec.baseline_score
+        assert ab_spec.expected_lift_pts >= 0.0
+        for v in ab_spec.variants:
+            assert "3.1" not in v.candidate_prompt
+
+        ab_manifest = compile_prompt_ab_manifest(ikea)
+        assert ab_manifest.total_variants_evaluated == len(ikea.scenes) * 3
+        assert ikea.model_dump(mode="json") == ssot_before
+
+        tok = format_prompt_ab_token(ab_spec)
+        assert tok.startswith("[PROMPT-AB:")
+        assert compile_clean_omni_prompt(f"Macro dolly shot 1.0x. {tok}") == "Macro dolly shot 1.0x."
+
+        ab_paths = export_prompt_ab_bundle(ikea, tmp_path / "ab_out")
+        for key in ("prompt_ab_benchmark_json", "prompt_variant_matrix_csv", "prompt_coherence_report_md"):
+            assert key in ab_paths and ab_paths[key].is_file()
+        with ab_paths["prompt_variant_matrix_csv"].open(encoding="utf-8") as fh:
+            v_rows = list(csv.DictReader(fh))
+        assert len(v_rows) == len(ikea.scenes) * 3
+        ab_json = json.loads(ab_paths["prompt_ab_benchmark_json"].read_text(encoding="utf-8"))
+        assert ab_json["total_variants_evaluated"] == len(ikea.scenes) * 3
+
+        for fname in ("prompt_ab_benchmark.json", "prompt_variant_matrix.csv", "prompt_coherence_report.md"):
+            assert fname in KNOWN_PRODUCTION_ARTIFACTS
+        for sk in ("prompt_ab_benchmark_token", "prompt_ab_mean_lift_pts", "prompt_ab_conflicts_count", "prompt_ab_mean_attention_eff"):
+            assert sk in SAFE_KEYS
+
+    def test_v222_cross_cutting_fixes_cli_hud_wcag_and_council_44_features(self, tmp_path):
+        import json
+        import re
+        import omni_director
+        from omni_director.agents.agent import DirectorPipeline
+        from omni_director.agents.council import ProductCouncilOrchestrator, ProductManagerAgent
+        from omni_director.cli import handle_export, main as cli_main
+        from omni_director.doctor import run_doctor
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import ProductionBundle
+        from omni_director.telemetry import SECRET_PATTERN, verify_bundle_checksums
+        from omni_director.tools.html_compiler import compile_storyboard_html
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+        from omni_director.tools.vfx_compositor import generate_nuke_composite_script, synthesize_default_vfx_manifest
+
+        # 1. CLI --format & granular flags for PM-FEAT-043 & PM-FEAT-044
+        for fmt_name, expected_files in (
+            ("matchmove-bundle", ("vfx_matchmove_manifest.json", "camera_track_solve.chan", "lens_distortion_table.csv", "lens_grid_stmap_report.md")),
+            ("camera-chan", ("camera_track_solve.chan",)),
+            ("prompt-ab-bundle", ("prompt_ab_benchmark.json", "prompt_variant_matrix.csv", "prompt_coherence_report.md")),
+            ("prompt-ab-json", ("prompt_ab_benchmark.json",)),
+        ):
+            out_sub = tmp_path / f"cli_{fmt_name}"
+            assert handle_export(["--preset", "ikea-asmr", "--format", fmt_name, "-o", str(out_sub)]) == 0
+            for fname in expected_files:
+                fpath = out_sub / fname
+                assert fpath.is_file() and fpath.stat().st_size > 0
+
+        gran_dir = tmp_path / "cli_granular_v222"
+        assert handle_export([
+            "--preset", "ikea-asmr",
+            "-f", "edl",
+            "--matchmove-json",
+            "--camera-chan",
+            "--prompt-ab-json",
+            "--prompt-coherence-md",
+            "-o", str(gran_dir),
+        ]) == 0
+        for fname in ("timeline.edl", "vfx_matchmove_manifest.json", "camera_track_solve.chan", "prompt_ab_benchmark.json", "prompt_coherence_report.md"):
+            assert (gran_dir / fname).is_file()
+
+        # 2. Cross-cutting: --export-nle syncs production_bundle.json after archive vault & telemetry checksums
+        nle_cli_dir = tmp_path / "cli_export_nle_sync"
+        assert cli_main(["--preset", "ikea-asmr", "--export-nle", "-o", str(nle_cli_dir)]) == 0
+        bundle_disk = json.loads((nle_cli_dir / "production_bundle.json").read_text(encoding="utf-8"))
+        assert bundle_disk["bible"].get("master_archive_vault") is not None
+        assert bundle_disk["bible"].get("master_matchmove") is not None
+        assert bundle_disk["bible"].get("master_prompt_ab") is not None
+        ok_nle, errs_nle = verify_bundle_checksums(nle_cli_dir)
+        assert ok_nle is True and errs_nle == [], f"CLI --export-nle checksum error: {errs_nle}"
+
+        # 3. Cross-cutting: Pipeline telemetry SAFE_KEYS, OTIO backfill order, alias forwarding & aces_1.3 Nuke script
+        run_dir = tmp_path / "pipeline_v222"
+        pipe_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(run_dir), dry_run=True, render_video=False)
+        tel_raw = (run_dir / "telemetry.json").read_text(encoding="utf-8")
+        assert not SECRET_PATTERN.search(tel_raw)
+        meta = json.loads(tel_raw)["metadata"]
+        for k in (
+            "vfx_matchmove_token", "matchmove_max_rmse_px", "matchmove_mean_overscan_pct", "matchmove_flagged_scenes_count",
+            "prompt_ab_benchmark_token", "prompt_ab_mean_lift_pts", "prompt_ab_conflicts_count", "prompt_ab_mean_attention_eff",
+        ):
+            assert k in meta and meta[k] != "[REDACTED]"
+
+        ikea = get_preset_bible("ikea-asmr")
+        sc_alias = ikea.scenes[0].model_copy(deep=True)
+        sc_alias.matchmove_solve = pipe_bundle.bible.scenes[0].matchmove_solve_spec
+        assert sc_alias.matchmove_solve_spec is not None
+        sc_alias.prompt_ab = pipe_bundle.bible.scenes[0].prompt_ab_spec
+        assert sc_alias.prompt_ab_spec is not None
+        vfx_manifest = ikea.master_vfx_manifest or synthesize_default_vfx_manifest()
+        nuke_txt = generate_nuke_composite_script(
+            vfx_manifest,
+            project_title=ikea.project_title,
+            matchmove_solve=pipe_bundle.bible.scenes[0].matchmove_solve_spec,
+        )
+        assert 'OCIO_config "aces_1.3"' in nuke_txt
+        assert "LensDistortion" in nuke_txt or "STMap" in nuke_txt
+
+        # 4. Cross-cutting HUD fixes & v2.22.0 HUDs (#v222MatchmoveModal [#], #v222PromptABModal [%])
+        html_dir = tmp_path / "hud_v222"
+        html = compile_storyboard_html(pipe_bundle, html_dir).read_text(encoding="utf-8")
+        for marker in (
+            'id="v222MatchmoveModal"',
+            'id="v222MatchmoveBtn"',
+            'id="v222-matchmove-svg"',
+            'id="v222PromptABModal"',
+            'id="v222PromptABBtn"',
+            'id="v222-prompt-ab-svg"',
+            "toggleV222MatchmoveHUD",
+            "toggleV222PromptABHUD",
+            "OCIO_config aces_1.3",
+            "const allPrims = V221_USD_STAGE_STATE.prims || [];",
+            "min-width: 44px;",
+            "min-height: 44px;",
+        ):
+            assert marker in html, f"Missing HTML marker: {marker}"
+        assert "checks.slice(0, 2)" not in html
+        assert not re.search(r"\b(?:alert|confirm|prompt)\s*\(", html)
+
+        kd_match = re.search(r"window\.addEventListener\(['\"]keydown['\"].*?^\s*\}\);", html, re.DOTALL | re.MULTILINE)
+        assert kd_match is not None
+        kd_block = kd_match.group(0)
+        bound_literals = re.findall(r"e\.key\s*===\s*['\"]([^'\"]+)['\"]", kd_block)
+        assert len(bound_literals) == len(set(bound_literals)), f"Duplicate hotkeys: {bound_literals}"
+        assert "#" in bound_literals and "%" in bound_literals
+
+        esc_block_match = re.search(r"if\s*\(e\.key\s*===\s*['\"]Escape['\"]\)\s*\{(.*?)return;\s*\}", kd_block, re.DOTALL)
+        assert esc_block_match is not None
+        esc_block = esc_block_match.group(1)
+        assert "v222MatchmoveOpen" in esc_block and "v222PromptABOpen" in esc_block
+
+        # Verify GLOBAL_SHUTTER matchmove zero rolling-shutter skew + real HUD binding
+        from omni_director.agents import synthesize_custom_bible
+        from omni_director.tools.html_hud_v222 import synthesize_v222_matchmove_state, synthesize_v222_prompt_ab_state
+        auto_bible = synthesize_custom_bible("Precision robotics assembling carbon-fiber hypercar chassis")
+        mm_auto = synthesize_v222_matchmove_state(auto_bible)
+        assert mm_auto["subpixel_gate_threshold_px"] == pytest.approx(0.65, abs=1e-4)
+        assert all(s["rolling_shutter_shear_px"] == 0.0 for s in mm_auto["scene_solves"])
+        assert len([ln for ln in mm_auto["full_chan_text"].splitlines() if ln.strip() and not ln.startswith("#")]) == auto_bible.total_runtime_seconds * 24
+        ab_hud = synthesize_v222_prompt_ab_state(pipe_bundle.bible)
+        assert len(ab_hud["variants"]) == 3
+        assert ab_hud["variants"][0]["variant_id"] == pipe_bundle.bible.master_prompt_ab.scene_benchmarks[0].variants[0].variant_id
+
+        # 5. ProductManagerAgent returns 44 implemented proposals + ProductCouncilOrchestrator >= 90.0 across all 4 golden presets
+        pm = ProductManagerAgent()
+        proposals = pm.inspect_product(ikea)
+        assert len(proposals) == 44
+        assert all(p.status == "implemented" for p in proposals)
+        assert {"PM-FEAT-043", "PM-FEAT-044"} <= {p.feature_id for p in proposals}
+
+        orchestrator = ProductCouncilOrchestrator()
+        for preset_name in ("ikea-asmr", "sephora-pulse", "sephora-extension-40s", "kinetic-fabric"):
+            p_bible = get_preset_bible(preset_name)
+            p_dir = tmp_path / f"council_v222_{preset_name}"
+            p_bundle = ProductionBundle(bible=p_bible, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[])
+            compile_storyboard_html(p_bundle, p_dir)
+            export_all_nle_artifacts(p_bible, p_dir, fps=24)
+            rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
+            assert rep.version == "2.22.0"
+            assert rep.passed is True
+            assert rep.critical_findings_count == 0
+            assert rep.overall_score >= 90.0
+
+        doc = run_doctor()
+        assert doc.version == "2.22.0"
         assert doc.passed is True
         assert doc.exit_code == 0
