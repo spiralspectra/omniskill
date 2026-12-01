@@ -1,7 +1,7 @@
 {
-  "version": "2.22.0",
+  "version": "2.23.0",
   "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-  "timestamp": "2026-11-30T09:39:17.764583+00:00",
+  "timestamp": "2026-12-01T09:53:32.192338+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -511,6 +511,36 @@
         },
         {
           "severity": "info",
+          "category": "script_supervisor_delivery",
+          "message": "Script Supervisor & DPR deliverables verified on disk: dailies_c2c_manifest.json, camera_sound_report.csv, script_supervisor_facing_pages.md, daily_progress_report.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "script_supervisor_artifacts": [
+              "dailies_c2c_manifest.json",
+              "camera_sound_report.csv",
+              "script_supervisor_facing_pages.md",
+              "daily_progress_report.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "foley_me_delivery",
+          "message": "Foley Contact-Frame & International M&E deliverables verified on disk: foley_me_manifest.json, foley_cue_sheet.csv, daw_track_sheet.csv, me_international_qc_report.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "foley_me_artifacts": [
+              "foley_me_manifest.json",
+              "foley_cue_sheet.csv",
+              "daw_track_sheet.csv",
+              "me_international_qc_report.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -639,13 +669,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=74a3052ab961..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=a46df003571d..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "74a3052ab961"
+            "otio_sha256_prefix": "a46df003571d"
           }
         },
         {
@@ -712,13 +742,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-12051ceb, oxum=554609.161, entries=161 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-ca3e80da, oxum=587077.169, entries=169 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-12051ceb",
-            "payload_oxum": "554609.161",
-            "entries_count": 161
+            "bag_id": "bag-ca3e80da",
+            "payload_oxum": "587077.169",
+            "entries_count": 169
           }
         },
         {
@@ -767,9 +797,37 @@
             "scene_experiments_count": 2,
             "attention_efficiency": 93.02
           }
+        },
+        {
+          "severity": "info",
+          "category": "script_supervisor_schema",
+          "message": "MasterScriptSupervisorManifest verified (scenes=2, mags=2, eighths=2/8, circled=2, data_gb=6.21).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "scene_logs_count": 2,
+            "magazines_count": 2,
+            "total_script_eighths": 2,
+            "circled_prints_count": 2,
+            "total_camera_data_gb": 6.211
+          }
+        },
+        {
+          "severity": "info",
+          "category": "foley_me_schema",
+          "message": "MasterFoleyMeManifest verified (scenes=2, tracks=6, cues=18, max_bleed=-68.74dBFS <= -60.0, me_gate_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "scene_specs_count": 2,
+            "tracks_count": 6,
+            "total_foley_cues": 18,
+            "max_dialogue_bleed_dbfs": -68.74,
+            "me_gate_passed": true
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 57 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 61 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1016,7 +1074,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-12051ceb, oxum=554609.161, artifacts=161).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-ca3e80da, oxum=587077.169, artifacts=169).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1049,6 +1107,22 @@
           "severity": "info",
           "category": "prompt_ab_schema_compliance",
           "message": "Prompt A/B & Attention-Budget harness verified with zero legacy 3.1 strings (scenes=2, attention_efficiency=93.02).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "script_supervisor_schema_compliance",
+          "message": "Script Supervisor & DPR contract verified (scenes=2, mags=2, circled=2, data=6.21GB).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "foley_me_schema_compliance",
+          "message": "Foley Contact-Frame & International M&E contract verified (scenes=2, max_bleed=-68.74dBFS <= -60.0, me_gate_passed=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1129,6 +1203,14 @@
           "severity": "info",
           "category": "audit_report_matchmove_and_prompt_ab_compliance",
           "message": "Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across 2 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_script_supervisor_and_foley_me_compliance",
+          "message": "Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across 2 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1648,6 +1730,31 @@
         },
         {
           "severity": "info",
+          "category": "domain_script_supervisor_calibration",
+          "message": "Script Supervisor & DPR calibrated for 'luxury_fashion' (codec=ARRIRAW 4.6K Anamorphic, hours_since_meal=5.30h).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "codec_profile": "ARRIRAW 4.6K Anamorphic",
+            "hours_since_meal": 5.3
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_foley_me_calibration",
+          "message": "Foley & International M&E calibrated for 'luxury_fashion' (surface=velvet_textile, max_bleed=-68.74dBFS <= -60.0, me_gate_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "surface_material": "velvet_textile",
+            "max_dialogue_bleed_dbfs": -68.74,
+            "me_gate_passed": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.",
           "remediation": null,
@@ -1972,6 +2079,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_script_supervisor_hud",
+          "message": "Script Supervisor & C2C Dailies HUD verified (#btn-v223-script-supervisor / #v223ScriptSupervisorModal / #v223-script-supervisor-svg / Command Palette 'scriptsupervisor').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_foley_me_hud",
+          "message": "Foley Contact-Frame & International M&E QC HUD verified (#btn-v223-foley-me / #v223FoleyMeModal / #v223-foley-me-svg / Command Palette 'foleyme').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_departmental_toolbar",
           "message": "Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).",
           "remediation": null,
@@ -1989,7 +2112,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 74 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 76 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2054,6 +2177,14 @@
           "severity": "info",
           "category": "animatic_hotkeys_hash_pct",
           "message": "VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_caret_amp",
+          "message": "Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2839,6 +2970,52 @@
         "omni_director/tools/html_hud_v212.py",
         "omni_director/tools/html_hud_v216.py",
         "omni_director/tools/html_hud_v222.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-045",
+      "title": "Script Supervisor Continuity, Camera Mag/Dailies Ledger & DPR Engine",
+      "problem_statement": "Script supervisors, DITs, and 2nd ACs running commercial shoots for 'Minimalist Luxury Haute Couture Silk Vel' lack an automated lined-script coverage ledger linking camera/sound rolls, circled print takes, dual-RAID/LTO mag offload footprints, C2C proxy totals, and 360-minute meal-penalty DPR tracking.",
+      "proposed_solution": "Implement MediaMagazineSpec, CameraTakeLogSpec, SceneScriptSupervisorSpec, DailyProgressReportSpec, and MasterScriptSupervisorManifest schemas (master_script_supervisor / scene.script_supervisor_spec); omni_director.tools.script_supervisor (compile_script_supervisor_manifest, export_dailies_c2c_json, export_camera_sound_csv, export_facing_pages_md, export_daily_progress_report_md, export_script_supervisor_bundle); 6-domain calibration via get_domain_script_supervisor_profile() & hydrate_script_supervisor_and_foley_me_specs(); [SCRIPT-SUPERVISOR: ...] telemetry token stripping; and the Script Supervisor & C2C Dailies Ledger HUD [^] (#v223ScriptSupervisorModal, #btn-v223-script-supervisor, #v223-script-supervisor-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/script_supervisor.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v223.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-046",
+      "title": "Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix",
+      "problem_statement": "Foley artists, re-recording mixers, and international localization distributors for 'Minimalist Luxury Haute Couture Silk Vel' lack a deterministic 24fps SMPTE contact-frame Foley cueing engine paired with DAW M&E stem routing and an automated <= -60.0 dBFS dialogue-bleed isolation QC gate.",
+      "proposed_solution": "Implement FoleySurfaceMaterialEnum, FoleySyncClassEnum, MeBleedStatusEnum, FoleyContactCueSpec, DawTrackBusSpec, SceneMeDeliverySpec, and MasterFoleyMeManifest schemas (master_foley_me / scene.foley_me_spec); omni_director.tools.foley_me_delivery (compile_foley_me_manifest, compute_foley_contact_frames, estimate_dialogue_bleed_isolation_db, compute_me_stem_lufs, export_foley_me_json, export_foley_cue_sheet_csv, export_daw_track_sheet_csv, export_me_qc_report_md, export_foley_me_bundle); 6-domain calibration via get_domain_foley_me_profile() & hydrate_script_supervisor_and_foley_me_specs(); [FOLEY-ME: ...] telemetry token stripping; and the Foley Contact-Frame & International M&E QC HUD [&] (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/foley_me_delivery.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v223.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

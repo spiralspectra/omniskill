@@ -113,6 +113,14 @@ from omni_director.tools.prompt_ab_harness import (
     compile_prompt_ab_manifest,
     format_prompt_ab_token,
 )
+from omni_director.tools.script_supervisor import (
+    compile_script_supervisor_manifest,
+    format_script_supervisor_token,
+)
+from omni_director.tools.foley_me_delivery import (
+    compile_foley_me_manifest,
+    format_foley_me_token,
+)
 from omni_director.schemas import (
     ActionBeatSpec,
     AspectRatio,
@@ -148,9 +156,11 @@ from omni_director.tools.html_compiler import compile_storyboard_html
 from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
+    _format_foley_me_token_safe,
     _format_location_scout_token_safe,
     _format_matchmove_token_safe,
     _format_prompt_ab_token_safe,
+    _format_script_supervisor_token_safe,
     _format_usd_stage_token_safe,
     audit_omni_scene_prompt,
     heal_omni_scene_prompt,
@@ -496,11 +506,25 @@ def synthesize_custom_bible(
     bible.master_voice_ducking = None
     bible.master_color_scopes = None
     bible.master_archive_vault = None
+    bible.master_location_scout = None
+    bible.master_usd_stage = None
+    bible.master_matchmove = None
+    bible.master_prompt_ab = None
+    bible.master_script_supervisor = None
+    bible.master_foley_me = None
+    bible.master_otio_coherence = None
     for sc in bible.scenes:
         sc.imf_dcp_profile = None
         sc.voice_ducking_spec = None
         sc.color_scopes_spec = None
         sc.archive_vault_token = None
+        sc.location_feasibility = None
+        sc.usd_stage_spec = None
+        sc.matchmove_solve_spec = None
+        sc.prompt_ab_spec = None
+        sc.script_supervisor_spec = None
+        sc.foley_me_spec = None
+        sc.otio_sync_token = None
     _backfill_production_specs(
         bible,
         domain,
@@ -514,7 +538,7 @@ def _backfill_production_specs(
     arch: str,
     max_render_budget_usd: Optional[float] = None,
 ) -> None:
-    """Backfills missing master & scene production specifications (PM-FEAT-007..044)."""
+    """Backfills missing master & scene production specifications (PM-FEAT-007..046)."""
     if not getattr(bible, "master_color_look", None):
         bible.master_color_look = get_domain_color_look(arch)
     if not getattr(bible, "master_audio_mixer", None):
@@ -1072,8 +1096,55 @@ def _backfill_production_specs(
                 if matched_ab is not None:
                     sc.prompt_ab_spec = matched_ab.model_copy(deep=True)
 
+    # PM-FEAT-045 & PM-FEAT-046: Script Supervisor Continuity/DPR & Foley Contact-Frame M&E Delivery
+    ss_prof_fn = getattr(_presets_mod, "get_domain_script_supervisor_profile", None)
+    fm_prof_fn = getattr(_presets_mod, "get_domain_foley_me_profile", None)
+    hydrate_ss_fm_fn = getattr(_presets_mod, "hydrate_script_supervisor_and_foley_me_specs", None)
+    ss_profile = ss_prof_fn(arch) if callable(ss_prof_fn) else None
+    fm_profile = fm_prof_fn(arch) if callable(fm_prof_fn) else None
+    if callable(hydrate_ss_fm_fn):
+        try:
+            hydrate_ss_fm_fn(
+                bible,
+                script_supervisor_profile=ss_profile,
+                foley_me_profile=fm_profile,
+            )
+        except TypeError:
+            hydrate_ss_fm_fn(bible)
+    else:
+        if not getattr(bible, "master_script_supervisor", None):
+            bible.master_script_supervisor = compile_script_supervisor_manifest(
+                bible, domain_profile=ss_profile
+            )
+        if not getattr(bible, "master_foley_me", None):
+            bible.master_foley_me = compile_foley_me_manifest(
+                bible, domain_profile=fm_profile
+            )
+        master_ss = getattr(bible, "master_script_supervisor", None)
+        master_fm = getattr(bible, "master_foley_me", None)
+        if master_ss is not None:
+            ss_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_ss, "scene_logs", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "script_supervisor_spec", None):
+                    matched_ss = ss_by_sc.get(int(sc.scene_index))
+                    if matched_ss is not None:
+                        sc.script_supervisor_spec = matched_ss.model_copy(deep=True)
+        if master_fm is not None:
+            fm_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_fm, "scene_specs", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "foley_me_spec", None):
+                    matched_fm = fm_by_sc.get(int(sc.scene_index))
+                    if matched_fm is not None:
+                        sc.foley_me_spec = matched_fm.model_copy(deep=True)
+
     # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest
-    # Hydrated LAST after PM-FEAT-035..044 so OTIO reconciliation sees every domain manifest.
+    # Hydrated LAST after PM-FEAT-035..046 so OTIO reconciliation sees every domain manifest.
     if not getattr(bible, "master_otio_coherence", None):
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
@@ -1613,6 +1684,42 @@ class ScenePromptAgent(BaseAgent):
                 ab_token = _format_prompt_ab_token_safe(master_ab, ab_spec, scene.scene_index)
                 if ab_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ab_token}."
+
+            # Ensure PM-FEAT-045 [SCRIPT-SUPERVISOR: ...] token is attached
+            master_ss = getattr(bible, "master_script_supervisor", None)
+            ss_spec = getattr(scene, "script_supervisor_spec", None)
+            if ss_spec is None and master_ss is not None:
+                for sc_ss in (getattr(master_ss, "scene_logs", None) or []):
+                    if getattr(sc_ss, "scene_index", None) == scene.scene_index:
+                        ss_spec = sc_ss.model_copy(deep=True)
+                        scene.script_supervisor_spec = ss_spec
+                        break
+            if (master_ss is not None or ss_spec is not None) and not re.search(
+                r"\[SCRIPT[-_ ]SUPERVISOR:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                ss_token = _format_script_supervisor_token_safe(master_ss, ss_spec, scene.scene_index)
+                if ss_token:
+                    if ss_spec is not None and not getattr(ss_spec, "supervisor_token", ""):
+                        ss_spec.supervisor_token = ss_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ss_token}."
+
+            # Ensure PM-FEAT-046 [FOLEY-ME: ...] token is attached
+            master_fm = getattr(bible, "master_foley_me", None)
+            fm_spec = getattr(scene, "foley_me_spec", None)
+            if fm_spec is None and master_fm is not None:
+                for sc_fm in (getattr(master_fm, "scene_specs", None) or []):
+                    if getattr(sc_fm, "scene_index", None) == scene.scene_index:
+                        fm_spec = sc_fm.model_copy(deep=True)
+                        scene.foley_me_spec = fm_spec
+                        break
+            if (master_fm is not None or fm_spec is not None) and not re.search(
+                r"\[FOLEY[-_ ]ME:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                fm_token = _format_foley_me_token_safe(master_fm, fm_spec, scene.scene_index)
+                if fm_token:
+                    if fm_spec is not None and not getattr(fm_spec, "me_token", ""):
+                        fm_spec.me_token = fm_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {fm_token}."
         return context
 
 
@@ -1839,6 +1946,18 @@ class PromptAuditorAgent(BaseAgent):
                 and not re.search(r"\[PROMPT[-_ ]AB:?", scene.omni_prose_prompt, re.IGNORECASE)
             )
             ab_compliance_fail = not getattr(result, "prompt_ab_compliant", True)
+            ss_spec = getattr(scene, "script_supervisor_spec", None)
+            needs_ss_token = bool(
+                (ss_spec is not None or getattr(bible, "master_script_supervisor", None) is not None)
+                and not re.search(r"\[SCRIPT[-_ ]SUPERVISOR:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            ss_compliance_fail = not getattr(result, "script_supervisor_compliant", True)
+            fm_spec = getattr(scene, "foley_me_spec", None)
+            needs_fm_token = bool(
+                (fm_spec is not None or getattr(bible, "master_foley_me", None) is not None)
+                and not re.search(r"\[FOLEY[-_ ]ME:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            fm_compliance_fail = not getattr(result, "foley_me_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -1883,6 +2002,10 @@ class PromptAuditorAgent(BaseAgent):
                 or mm_compliance_fail
                 or needs_ab_token
                 or ab_compliance_fail
+                or needs_ss_token
+                or ss_compliance_fail
+                or needs_fm_token
+                or fm_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -2114,7 +2237,7 @@ class DirectorPipeline:
         arch: Optional[str] = None,
         max_render_budget_usd: Optional[float] = None,
     ) -> MasterProductionBible:
-        """Hydrates missing master and per-scene domain specifications (PM-FEAT-007..044)."""
+        """Hydrates missing master and per-scene domain specifications (PM-FEAT-007..046)."""
         resolved_arch = arch or getattr(bible, "domain_archetype", None) or "architectural_sanctuary"
         _backfill_production_specs(
             bible,
@@ -2224,7 +2347,7 @@ class DirectorPipeline:
         max_budget_usd: float,
         dry_run: bool,
     ) -> None:
-        """Records numeric PM-FEAT-031..044 telemetry metrics safely."""
+        """Records numeric PM-FEAT-031..046 telemetry metrics safely."""
         econ_spec = getattr(bible, "master_render_economics_spec", None)
         wp_bible = getattr(bible, "master_wardrobe_prop_bible", None)
         if econ_spec is not None:
@@ -2441,6 +2564,57 @@ class DirectorPipeline:
             else 0.0
         )
 
+        # PM-FEAT-045 & PM-FEAT-046 telemetry metrics
+        ss_manifest = getattr(bible, "master_script_supervisor", None)
+        ss_dpr = getattr(ss_manifest, "dpr", None) if ss_manifest is not None else None
+        total_camera_data_gb = (
+            float(getattr(ss_manifest, "total_camera_data_gb", 0.0) or 0.0)
+            if ss_manifest is not None
+            else 0.0
+        )
+        completed_eighths = (
+            int(getattr(ss_dpr, "completed_eighths", 0) or 0)
+            if ss_dpr is not None
+            else 0
+        )
+        circled_prints_count = (
+            int(getattr(ss_manifest, "circled_prints_count", 0) or 0)
+            if ss_manifest is not None
+            else 0
+        )
+        total_script_eighths = (
+            int(getattr(ss_manifest, "total_script_eighths", 0) or 0)
+            if ss_manifest is not None
+            else 0
+        )
+        meal_penalty_risk_count = (
+            int(getattr(ss_manifest, "meal_penalty_risk_count", 0) or 0)
+            if ss_manifest is not None
+            else 0
+        )
+
+        fm_manifest = getattr(bible, "master_foley_me", None)
+        total_foley_cues = (
+            int(getattr(fm_manifest, "total_foley_cues", 0) or 0)
+            if fm_manifest is not None
+            else 0
+        )
+        max_dialogue_bleed_dbfs = (
+            float(getattr(fm_manifest, "max_dialogue_bleed_dbfs", -74.0) or -74.0)
+            if fm_manifest is not None
+            else -74.0
+        )
+        me_gate_passed = (
+            bool(getattr(fm_manifest, "me_gate_passed", True))
+            if fm_manifest is not None
+            else True
+        )
+        me_compliant_scenes = (
+            int(getattr(fm_manifest, "me_compliant_scenes", 0) or 0)
+            if fm_manifest is not None
+            else 0
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -2488,6 +2662,15 @@ class DirectorPipeline:
             "prompt_ab_mean_lift_pts": prompt_ab_mean_lift_pts,
             "prompt_ab_conflicts_count": prompt_ab_conflicts_count,
             "prompt_ab_mean_attention_eff": prompt_ab_mean_attention_eff,
+            "total_camera_data_gb": total_camera_data_gb,
+            "completed_eighths": completed_eighths,
+            "circled_prints_count": circled_prints_count,
+            "total_script_eighths": total_script_eighths,
+            "meal_penalty_risk_count": meal_penalty_risk_count,
+            "total_foley_cues": total_foley_cues,
+            "max_dialogue_bleed_dbfs": max_dialogue_bleed_dbfs,
+            "me_gate_passed": me_gate_passed,
+            "me_compliant_scenes": me_compliant_scenes,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

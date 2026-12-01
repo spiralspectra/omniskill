@@ -580,7 +580,7 @@ def synthesize_v218_pitch_treatment_state(bible: Any, bundle: Any = None) -> Dic
         ]
         revision_diff = {
             "baseline_version": str(raw_diff.get("baseline_title") or raw_diff.get("baseline_version") or raw_diff.get("from_version") or "v1.0-bible-ssot"),
-            "current_version": str(raw_diff.get("target_title") or raw_diff.get("current_version") or raw_diff.get("to_version") or "v2.18.0-treatment"),
+            "current_version": str(raw_diff.get("target_title") or raw_diff.get("current_version") or raw_diff.get("to_version") or f"v{__version__}-treatment"),
             "status": str(raw_diff.get("status") or (f"{len(norm_deltas)} REVISION DELTA(S)" if norm_deltas else "SYNCED · 0 UNRECONCILED DELTAS")),
             "deltas": norm_deltas,
         }
@@ -588,14 +588,14 @@ def synthesize_v218_pitch_treatment_state(bible: Any, bundle: Any = None) -> Dic
         norm_deltas = [nd for nd in (_normalize_delta_item(x) for x in _to_plain(raw_diff)) if nd is not None]
         revision_diff = {
             "baseline_version": "v1.0-bible-ssot",
-            "current_version": "v2.18.0-treatment",
+            "current_version": f"v{__version__}-treatment",
             "status": f"{len(norm_deltas)} REVISION DELTA(S)" if norm_deltas else "SYNCED · 0 UNRECONCILED DELTAS",
             "deltas": norm_deltas,
         }
     else:
         revision_diff = {
             "baseline_version": "v1.0-bible-ssot",
-            "current_version": "v2.18.0-treatment",
+            "current_version": f"v{__version__}-treatment",
             "status": "BASELINE SYNCED · 0 UNRECONCILED DELTAS",
             "deltas": [
                 {
@@ -1185,7 +1185,7 @@ def build_v218_hud_bundle(bible: Any, bundle: Any = None) -> Tuple[str, str, str
         <div class="v218-kpi-row" style="padding: 8px 10px;">
           <div>
             <strong>Bible Revision Diff Summary</strong>
-            <span class="v218-sub"> · <code class="v218-code">{html_escape(str(diff_obj.get("baseline_version", "v1.0-bible-ssot")))}</code> → <code class="v218-code">{html_escape(str(diff_obj.get("current_version", "v2.18.0-treatment")))}</code></span>
+            <span class="v218-sub"> · <code class="v218-code">{html_escape(str(diff_obj.get("baseline_version", "v1.0-bible-ssot")))}</code> → <code class="v218-code">{html_escape(str(diff_obj.get("current_version", f"v{__version__}-treatment")))}</code></span>
           </div>
           <span class="v218-badge v218-badge-pass">{html_escape(str(diff_obj.get("status", "SYNCED")))}</span>
         </div>
@@ -1756,8 +1756,20 @@ def build_v218_hud_bundle(bible: Any, bundle: Any = None) -> Tuple[str, str, str
     window.initV218HUDs = function() {
       if (_v218Initialized) return;
       _v218Initialized = true;
-      _v218TrapFocus(document.getElementById('modal-render-jobs'), () => toggleRenderJobsHUD(false));
-      _v218TrapFocus(document.getElementById('modal-pitch-treatment'), () => togglePitchTreatmentHUD(false));
+      const rjModal = document.getElementById('modal-render-jobs');
+      const ptModal = document.getElementById('modal-pitch-treatment');
+      _v218TrapFocus(rjModal, () => toggleRenderJobsHUD(false));
+      _v218TrapFocus(ptModal, () => togglePitchTreatmentHUD(false));
+      if (rjModal) {
+        rjModal.addEventListener('click', (e) => {
+          if (e.target === rjModal) toggleRenderJobsHUD(false);
+        });
+      }
+      if (ptModal) {
+        ptModal.addEventListener('click', (e) => {
+          if (e.target === ptModal) togglePitchTreatmentHUD(false);
+        });
+      }
       renderFrameAnchorSvg();
       renderPitchTreatmentSlide();
     };

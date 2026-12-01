@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.22.0"
+__version__ = "2.23.0"
 
 
 class RegimeType(str, Enum):
@@ -4048,7 +4048,7 @@ class SceneMatchmoveSolveSpec(BaseModel):
 class MasterMatchmoveManifest(BaseModel):
     """Master VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Manifest (PM-FEAT-043)."""
     project_title: str
-    solve_engine_version: str = "2.22.0"
+    solve_engine_version: str = Field(default_factory=lambda: __version__)
     fps: float = 24.0
     base_resolution_px: str = "3840x2160"
     max_reprojection_rmse_px: float
@@ -4140,7 +4140,7 @@ class ScenePromptABSpec(BaseModel):
 class MasterPromptABManifest(BaseModel):
     """Master Prompt A/B Benchmark & Cross-Department Coherence Manifest (PM-FEAT-044)."""
     project_title: str
-    benchmark_version: str = "2.22.0"
+    benchmark_version: str = Field(default_factory=lambda: __version__)
     total_variants_evaluated: int
     mean_baseline_score: float
     mean_winner_score: float
@@ -4150,6 +4150,194 @@ class MasterPromptABManifest(BaseModel):
     mean_attention_efficiency: float
     winner_distribution: Dict[str, int] = Field(default_factory=dict)
     scene_benchmarks: List[ScenePromptABSpec] = Field(default_factory=list)
+
+
+# ==============================================================================
+# PM-FEAT-045: Script Supervisor Continuity Log, Camera Report & DPR Engine
+# ==============================================================================
+
+
+class CoverageStatusEnum(str, Enum):
+    """Scene lined-script coverage status (PM-FEAT-045)."""
+    COVERED_CLEAN = "covered_clean"
+    PARTIAL_COVERAGE = "partial_coverage"
+    PICKUP_REQUIRED = "pickup_required"
+    WILD_TRACK_ONLY = "wild_track_only"
+
+
+class OffloadVerificationEnum(str, Enum):
+    """Camera magazine checksum & dual-RAID offload verification status (PM-FEAT-045)."""
+    DUAL_RAID_VERIFIED = "dual_raid_verified"
+    LTO_PENDING = "lto_pending"
+    C2C_PROXY_SYNCED = "c2c_proxy_synced"
+    CHECKSUM_MISMATCH = "checksum_mismatch"
+
+
+class CameraTakeLogSpec(BaseModel):
+    """Individual camera/sound take row for Script Supervisor Continuity & Camera Reports (PM-FEAT-045)."""
+    take_id: str
+    scene_index: int
+    setup_letter: str = "A"
+    take_number: int = 1
+    camera_roll: str = "A001"
+    sound_roll: str = "S001"
+    proxy_filename: str = "A001_C001_proxy.mp4"
+    duration_sec: float = 10.0
+    is_circled_print: bool = False
+    optical_filter: str = "Clear Flat"
+    t_stop: str = "T2.0"
+    iso: int = 800
+    shutter_deg: float = 180.0
+    wb_kelvin: int = 5600
+    director_note: str = ""
+
+
+class MediaMagazineSpec(BaseModel):
+    """Digital camera magazine roll capacity, bitrate & offload telemetry (PM-FEAT-045)."""
+    mag_id: str
+    camera_unit: str = "A-Cam"
+    capacity_gb: float = 1024.0
+    used_gb: float = 0.0
+    fill_pct: float = 0.0
+    codec_profile: str = "ProRes 4444 XQ"
+    bitrate_mbps: float = 680.0
+    offload_speed_mbps: float = 1200.0
+    estimated_offload_min: float = 0.0
+    offload_status: OffloadVerificationEnum = OffloadVerificationEnum.DUAL_RAID_VERIFIED
+
+
+class SceneScriptSupervisorSpec(BaseModel):
+    """Per-scene Script Supervisor lined-coverage, circled print & continuity flag spec (PM-FEAT-045)."""
+    scene_index: int
+    scene_title: str
+    script_eighths: int = Field(default=1, ge=1)
+    page_range_label: str = "1/8"
+    lined_coverage_pct: float = Field(default=100.0, ge=0.0, le=100.0)
+    coverage_status: CoverageStatusEnum = CoverageStatusEnum.COVERED_CLEAN
+    setups_count: int = Field(default=2, ge=1)
+    circled_take_id: str = "SC01_A_T02"
+    takes: List[CameraTakeLogSpec] = Field(default_factory=list)
+    continuity_flags: List[str] = Field(default_factory=list)
+    estimated_data_gb: float = 0.0
+    supervisor_token: str = ""
+
+
+class DailyProgressReportSpec(BaseModel):
+    """Daily Progress Report (DPR) shoot completion, meal penalty & proxy offload totals (PM-FEAT-045)."""
+    shoot_day: int = 1
+    scheduled_eighths: int = 8
+    completed_eighths: int = 8
+    completion_pct: float = 100.0
+    call_time_hhmm: str = "07:00"
+    projected_wrap_hhmm: str = "18:30"
+    hours_since_meal: float = 5.0
+    meal_penalty_triggered: bool = False
+    total_setups: int = 0
+    total_rolled_gb: float = 0.0
+    c2c_proxy_mb_total: float = 0.0
+
+
+class MasterScriptSupervisorManifest(BaseModel):
+    """Master Script Supervisor Continuity Log, Camera Report & DPR Manifest (PM-FEAT-045)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_archetype: str = "general"
+    total_script_eighths: int = 0
+    total_setups: int = 0
+    circled_prints_count: int = 0
+    total_camera_data_gb: float = 0.0
+    mean_coverage_pct: float = 100.0
+    meal_penalty_risk_count: int = 0
+    magazines: List[MediaMagazineSpec] = Field(default_factory=list)
+    dpr: DailyProgressReportSpec = Field(default_factory=DailyProgressReportSpec)
+    scene_logs: List[SceneScriptSupervisorSpec] = Field(default_factory=list)
+
+
+# ==============================================================================
+# PM-FEAT-046: Foley Cue Sheet, Surface Material Acoustics & M&E Stem Delivery
+# ==============================================================================
+
+
+class FoleySurfaceMaterialEnum(str, Enum):
+    """Physical surface material acoustics taxonomy for Foley spotting (PM-FEAT-046)."""
+    WET_ASPHALT = "wet_asphalt"
+    BRUSHED_TITANIUM = "brushed_titanium"
+    CERAMIC_COUNTER = "ceramic_counter"
+    CARBON_WEAVE = "carbon_weave"
+    OAK_TIMBER = "oak_timber"
+    GLASS_CRYSTAL = "glass_crystal"
+    VELVET_TEXTILE = "velvet_textile"
+    SKIN_CLOTH = "skin_cloth"
+
+
+class FoleySyncClassEnum(str, Enum):
+    """Foley transient synchronization classification (PM-FEAT-046)."""
+    HARD_SYNC_IMPACT = "hard_sync_impact"
+    CLOTH_MOVEMENT = "cloth_movement"
+    MICRO_TEXTURE_ASMR = "micro_texture_asmr"
+    PNEUMATIC_MECHANICAL = "pneumatic_mechanical"
+
+
+class MeBleedStatusEnum(str, Enum):
+    """International M&E stem dialogue-bleed isolation verdict (PM-FEAT-046)."""
+    CLEAN_ISOLATED = "clean_isolated"
+    REVERB_TAIL_RISK = "reverb_tail_risk"
+    BLEED_VIOLATION = "bleed_violation"
+
+
+class FoleyContactCueSpec(BaseModel):
+    """Frame-accurate Foley contact cue with physical surface material & DAW track mapping (PM-FEAT-046)."""
+    cue_id: str
+    scene_index: int
+    smpte_in: str = "00:00:00:00"
+    smpte_out: str = "00:00:02:00"
+    contact_frame: int = 0
+    action_description: str = ""
+    surface_material: FoleySurfaceMaterialEnum = FoleySurfaceMaterialEnum.OAK_TIMBER
+    sync_class: FoleySyncClassEnum = FoleySyncClassEnum.HARD_SYNC_IMPACT
+    transient_attack_ms: float = 2.0
+    peak_level_dbfs: float = -12.0
+    mic_rig: str = "Schoeps CMC641 + Neumann KM184"
+    daw_track_name: str = "FOLEY_SYNC_01"
+
+
+class DawTrackBusSpec(BaseModel):
+    """DAW stem routing bus configuration for M&E international delivery (PM-FEAT-046)."""
+    track_index: int
+    track_name: str
+    stem_group: str
+    channel_format: str = "5.1"
+    included_in_me: bool = True
+    bus_trim_db: float = 0.0
+
+
+class SceneMeDeliverySpec(BaseModel):
+    """Per-scene Foley cue sheet & International M&E stem isolation spec (PM-FEAT-046)."""
+    scene_index: int
+    scene_title: str
+    foley_cue_count: int = 0
+    me_lufs_integrated: float = -24.0
+    me_true_peak_dbtp: float = -2.0
+    dialogue_bleed_floor_dbfs: float = -72.0
+    me_bleed_status: MeBleedStatusEnum = MeBleedStatusEnum.CLEAN_ISOLATED
+    sync_frame_tolerance_frames: int = 1
+    foley_cues: List[FoleyContactCueSpec] = Field(default_factory=list)
+    me_token: str = ""
+
+
+class MasterFoleyMeManifest(BaseModel):
+    """Master Foley Cue Sheet & International M&E Stem Delivery Manifest (PM-FEAT-046)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_archetype: str = "general"
+    total_foley_cues: int = 0
+    me_compliant_scenes: int = 0
+    max_dialogue_bleed_dbfs: float = -72.0
+    target_me_lufs: float = -24.0
+    daw_session_format: str = "Pro Tools .ptx / BWF WAV 48kHz 24-bit"
+    tracks: List[DawTrackBusSpec] = Field(default_factory=list)
+    scene_specs: List[SceneMeDeliverySpec] = Field(default_factory=list)
+    me_gate_passed: bool = True
 
 
 class ScenePromptSpec(BaseModel):
@@ -4359,6 +4547,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("prompt_ab_spec", "prompt_ab"),
         description="Scene prompt A/B benchmark, attention budget & cross-dept conflict spec (PM-FEAT-044)"
+    )
+    script_supervisor_spec: Optional[SceneScriptSupervisorSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("script_supervisor_spec", "script_supervisor", "continuity_log"),
+        description="Scene Script Supervisor continuity, circled takes & camera report spec (PM-FEAT-045)"
+    )
+    foley_me_spec: Optional[SceneMeDeliverySpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("foley_me_spec", "foley_me", "foley_cue_spec"),
+        description="Scene Foley cue sheet & M&E international stem isolation spec (PM-FEAT-046)"
     )
 
     @model_validator(mode="before")
@@ -4734,6 +4932,38 @@ class ScenePromptSpec(BaseModel):
     def prompt_ab(self, value: Optional[ScenePromptABSpec]) -> None:
         self.prompt_ab_spec = value
 
+    @property
+    def script_supervisor(self) -> Optional[SceneScriptSupervisorSpec]:
+        return self.script_supervisor_spec
+
+    @script_supervisor.setter
+    def script_supervisor(self, value: Optional[SceneScriptSupervisorSpec]) -> None:
+        self.script_supervisor_spec = value
+
+    @property
+    def continuity_log(self) -> Optional[SceneScriptSupervisorSpec]:
+        return self.script_supervisor_spec
+
+    @continuity_log.setter
+    def continuity_log(self, value: Optional[SceneScriptSupervisorSpec]) -> None:
+        self.script_supervisor_spec = value
+
+    @property
+    def foley_me(self) -> Optional[SceneMeDeliverySpec]:
+        return self.foley_me_spec
+
+    @foley_me.setter
+    def foley_me(self, value: Optional[SceneMeDeliverySpec]) -> None:
+        self.foley_me_spec = value
+
+    @property
+    def foley_cue_spec(self) -> Optional[SceneMeDeliverySpec]:
+        return self.foley_me_spec
+
+    @foley_cue_spec.setter
+    def foley_cue_spec(self, value: Optional[SceneMeDeliverySpec]) -> None:
+        self.foley_me_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -4776,6 +5006,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "prompt_ab":
             super().__setattr__("prompt_ab_spec", value)
+            return
+        if name in ("script_supervisor", "continuity_log"):
+            super().__setattr__("script_supervisor_spec", value)
+            return
+        if name in ("foley_me", "foley_cue_spec"):
+            super().__setattr__("foley_me_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -5119,6 +5355,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_prompt_ab", "prompt_ab_manifest", "prompt_ab"),
         description="Master Prompt A/B Benchmark & Cross-Department Coherence Manifest (PM-FEAT-044)"
     )
+    master_script_supervisor: Optional[MasterScriptSupervisorManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_script_supervisor", "script_supervisor", "dailies_manifest"),
+        description="Master Script Supervisor Continuity Log, Camera Report & DPR Manifest (PM-FEAT-045)"
+    )
+    master_foley_me: Optional[MasterFoleyMeManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_foley_me", "foley_me", "me_delivery"),
+        description="Master Foley Cue Sheet & International M&E Stem Delivery Manifest (PM-FEAT-046)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -5331,6 +5577,10 @@ class MasterProductionBible(BaseModel):
             "vfx_matchmove": "master_matchmove",
             "prompt_ab_manifest": "master_prompt_ab",
             "prompt_ab": "master_prompt_ab",
+            "script_supervisor": "master_script_supervisor",
+            "dailies_manifest": "master_script_supervisor",
+            "foley_me": "master_foley_me",
+            "me_delivery": "master_foley_me",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -5566,6 +5816,38 @@ class MasterProductionBible(BaseModel):
     def prompt_ab(self, value: Optional[MasterPromptABManifest]) -> None:
         super().__setattr__("master_prompt_ab", value)
 
+    @property
+    def script_supervisor(self) -> Optional[MasterScriptSupervisorManifest]:
+        return self.master_script_supervisor
+
+    @script_supervisor.setter
+    def script_supervisor(self, value: Optional[MasterScriptSupervisorManifest]) -> None:
+        super().__setattr__("master_script_supervisor", value)
+
+    @property
+    def dailies_manifest(self) -> Optional[MasterScriptSupervisorManifest]:
+        return self.master_script_supervisor
+
+    @dailies_manifest.setter
+    def dailies_manifest(self, value: Optional[MasterScriptSupervisorManifest]) -> None:
+        super().__setattr__("master_script_supervisor", value)
+
+    @property
+    def foley_me(self) -> Optional[MasterFoleyMeManifest]:
+        return self.master_foley_me
+
+    @foley_me.setter
+    def foley_me(self, value: Optional[MasterFoleyMeManifest]) -> None:
+        super().__setattr__("master_foley_me", value)
+
+    @property
+    def me_delivery(self) -> Optional[MasterFoleyMeManifest]:
+        return self.master_foley_me
+
+    @me_delivery.setter
+    def me_delivery(self, value: Optional[MasterFoleyMeManifest]) -> None:
+        super().__setattr__("master_foley_me", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -5617,6 +5899,8 @@ class AuditResult(BaseModel):
     usd_stage_compliant: bool = True
     matchmove_compliant: bool = True
     prompt_ab_compliant: bool = True
+    script_supervisor_compliant: bool = True
+    foley_me_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -5731,7 +6015,7 @@ class PersonaReviewResult(BaseModel):
 
 class ProductCouncilReport(BaseModel):
     """Unified 100-point 4-persona Product Council evaluation report with Senior PM roadmap."""
-    version: str = "2.22.0"
+    version: str = Field(default_factory=lambda: __version__)
     project_title: str = ""
     timestamp: str = ""
     overall_score: float = Field(default=100.0, ge=0.0, le=100.0)
@@ -6138,6 +6422,22 @@ __all__ = [
     "PromptVariantCandidateSpec",
     "ScenePromptABSpec",
     "MasterPromptABManifest",
+    # PM-FEAT-045: Script Supervisor Continuity Log, Camera Report & DPR Engine
+    "CoverageStatusEnum",
+    "OffloadVerificationEnum",
+    "CameraTakeLogSpec",
+    "MediaMagazineSpec",
+    "SceneScriptSupervisorSpec",
+    "DailyProgressReportSpec",
+    "MasterScriptSupervisorManifest",
+    # PM-FEAT-046: Foley Cue Sheet, Surface Material Acoustics & M&E Stem Delivery
+    "FoleySurfaceMaterialEnum",
+    "FoleySyncClassEnum",
+    "MeBleedStatusEnum",
+    "FoleyContactCueSpec",
+    "DawTrackBusSpec",
+    "SceneMeDeliverySpec",
+    "MasterFoleyMeManifest",
     "load_bible_from_json",
 ]
 

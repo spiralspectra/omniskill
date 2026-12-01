@@ -46,6 +46,8 @@ from omni_director.presets import (
     get_domain_usd_stage_profile,
     get_domain_matchmove_profile,
     get_domain_prompt_ab_profile,
+    get_domain_script_supervisor_profile,
+    get_domain_foley_me_profile,
 )
 from omni_director.schemas import (
     StorytellingMode,
@@ -97,6 +99,55 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"\b3\.1\b", re.IGNORECASE),
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
+
+
+def _extract_js_function_body(html_text: str, fn_name: str) -> str:
+    """Extracts a JS function body using balanced-brace scanning (handles nested blocks, strings, and comments)."""
+    match = re.search(rf"function\s+{re.escape(fn_name)}\s*\([^)]*\)\s*\{{", html_text)
+    if not match:
+        return ""
+    body_start = match.end()
+    depth = 1
+    idx = body_start
+    n = len(html_text)
+    in_quote: Optional[str] = None
+    in_line_comment = False
+    in_block_comment = False
+    escaped = False
+    while idx < n and depth > 0:
+        ch = html_text[idx]
+        nxt = html_text[idx + 1] if idx + 1 < n else ""
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+        elif in_block_comment:
+            if ch == "*" and nxt == "/":
+                in_block_comment = False
+                idx += 1
+        elif in_quote is not None:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == in_quote:
+                in_quote = None
+        else:
+            if ch == "/" and nxt == "/":
+                in_line_comment = True
+                idx += 1
+            elif ch == "/" and nxt == "*":
+                in_block_comment = True
+                idx += 1
+            elif ch in ("'", '"', "`"):
+                in_quote = ch
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return html_text[body_start:idx]
+        idx += 1
+    return html_text[body_start:]
 
 
 class ProductManagerAgent(BaseAgent):
@@ -1277,6 +1328,77 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/html_hud_v212.py",
                     "omni_director/tools/html_hud_v216.py",
                     "omni_director/tools/html_hud_v222.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-045",
+                title="Script Supervisor Continuity, Camera Mag/Dailies Ledger & DPR Engine",
+                problem_statement=(
+                    f"Script supervisors, DITs, and 2nd ACs running commercial shoots{project_ctx} "
+                    "lack an automated lined-script coverage ledger linking camera/sound rolls, circled print takes, "
+                    "dual-RAID/LTO mag offload footprints, C2C proxy totals, and 360-minute meal-penalty DPR tracking."
+                ),
+                proposed_solution=(
+                    "Implement MediaMagazineSpec, CameraTakeLogSpec, SceneScriptSupervisorSpec, DailyProgressReportSpec, "
+                    "and MasterScriptSupervisorManifest schemas (master_script_supervisor / scene.script_supervisor_spec); "
+                    "omni_director.tools.script_supervisor (compile_script_supervisor_manifest, export_dailies_c2c_json, "
+                    "export_camera_sound_csv, export_facing_pages_md, export_daily_progress_report_md, "
+                    "export_script_supervisor_bundle); 6-domain calibration via get_domain_script_supervisor_profile() "
+                    "& hydrate_script_supervisor_and_foley_me_specs(); [SCRIPT-SUPERVISOR: ...] telemetry token stripping; "
+                    "and the Script Supervisor & C2C Dailies Ledger HUD [^] (#v223ScriptSupervisorModal, #btn-v223-script-supervisor, #v223-script-supervisor-svg)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/script_supervisor.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v212.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v223.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-046",
+                title="Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix",
+                problem_statement=(
+                    f"Foley artists, re-recording mixers, and international localization distributors{project_ctx} "
+                    "lack a deterministic 24fps SMPTE contact-frame Foley cueing engine paired with DAW M&E stem routing "
+                    "and an automated <= -60.0 dBFS dialogue-bleed isolation QC gate."
+                ),
+                proposed_solution=(
+                    "Implement FoleySurfaceMaterialEnum, FoleySyncClassEnum, MeBleedStatusEnum, FoleyContactCueSpec, "
+                    "DawTrackBusSpec, SceneMeDeliverySpec, and MasterFoleyMeManifest schemas (master_foley_me / "
+                    "scene.foley_me_spec); omni_director.tools.foley_me_delivery (compile_foley_me_manifest, "
+                    "compute_foley_contact_frames, estimate_dialogue_bleed_isolation_db, compute_me_stem_lufs, "
+                    "export_foley_me_json, export_foley_cue_sheet_csv, export_daw_track_sheet_csv, "
+                    "export_me_qc_report_md, export_foley_me_bundle); 6-domain calibration via get_domain_foley_me_profile() "
+                    "& hydrate_script_supervisor_and_foley_me_specs(); [FOLEY-ME: ...] telemetry token stripping; "
+                    "and the Foley Contact-Frame & International M&E QC HUD [&] (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/foley_me_delivery.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v212.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v223.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -2952,6 +3074,174 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 score -= 1.0
 
+            # Verify Script Supervisor Continuity, Camera Mag/Dailies & DPR deliverables (PM-FEAT-045)
+            ss_candidates = [
+                "dailies_c2c_manifest.json",
+                "camera_sound_report.csv",
+                "script_supervisor_facing_pages.md",
+                "daily_progress_report.md",
+            ]
+            ss_items = [name for name in ss_candidates if (eval_dir / name).is_file()]
+            if ss_items:
+                missing_ss = [name for name in ss_candidates if name not in ss_items]
+                ss_invalid_reasons: List[str] = []
+                if (eval_dir / "dailies_c2c_manifest.json").is_file():
+                    try:
+                        ss_doc = json.loads((eval_dir / "dailies_c2c_manifest.json").read_text(encoding="utf-8"))
+                        ss_logs = ss_doc.get("scene_logs") if isinstance(ss_doc, dict) else None
+                        ss_mags = ss_doc.get("magazines") if isinstance(ss_doc, dict) else None
+                        if (
+                            not isinstance(ss_doc, dict)
+                            or not isinstance(ss_logs, list)
+                            or not ss_logs
+                            or not isinstance(ss_mags, list)
+                            or not ss_mags
+                        ):
+                            ss_invalid_reasons.append("dailies_c2c_manifest.json missing non-empty scene_logs or magazines.")
+                    except Exception as exc:
+                        ss_invalid_reasons.append(f"Invalid JSON in dailies_c2c_manifest.json: {exc}")
+                if (eval_dir / "camera_sound_report.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "camera_sound_report.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            ss_invalid_reasons.append("camera_sound_report.csv missing data rows.")
+                    except Exception as exc:
+                        ss_invalid_reasons.append(f"Failed reading camera_sound_report.csv: {exc}")
+                for md_name in ("script_supervisor_facing_pages.md", "daily_progress_report.md"):
+                    if (eval_dir / md_name).is_file() and not (eval_dir / md_name).read_text(encoding="utf-8").strip():
+                        ss_invalid_reasons.append(f"{md_name} is empty.")
+                if ss_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="script_supervisor_delivery",
+                        message=" ".join(ss_invalid_reasons),
+                        suggested_fix="Regenerate Script Supervisor deliverables via export_script_supervisor_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_ss and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="script_supervisor_delivery",
+                        message=(
+                            f"Partial Script Supervisor deliverables on disk ({', '.join(ss_items)}); "
+                            f"missing: {', '.join(missing_ss)}."
+                        ),
+                        suggested_fix="Run export_script_supervisor_bundle() or export_all_nle_artifacts() to export all PM-FEAT-045 artifacts.",
+                        details={"script_supervisor_artifacts": ss_items, "missing_artifacts": missing_ss},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="script_supervisor_delivery",
+                        message=f"Script Supervisor & DPR deliverables verified on disk: {', '.join(ss_items)}.",
+                        details={"script_supervisor_artifacts": ss_items},
+                    ))
+            elif has_full_nle_exports:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="script_supervisor_delivery",
+                    message=(
+                        "NLE exports present on disk without PM-FEAT-045 Script Supervisor deliverables "
+                        "(dailies_c2c_manifest.json, camera_sound_report.csv, script_supervisor_facing_pages.md, daily_progress_report.md)."
+                    ),
+                    suggested_fix="Run export_script_supervisor_bundle() or export_all_nle_artifacts().",
+                    details={"missing_artifacts": ss_candidates},
+                ))
+                score -= 1.0
+
+            # Verify Foley Contact-Frame Cue Sheet & International M&E Stem QC deliverables (PM-FEAT-046)
+            fm_candidates = [
+                "foley_me_manifest.json",
+                "foley_cue_sheet.csv",
+                "daw_track_sheet.csv",
+                "me_international_qc_report.md",
+            ]
+            fm_items = [name for name in fm_candidates if (eval_dir / name).is_file()]
+            if fm_items:
+                missing_fm = [name for name in fm_candidates if name not in fm_items]
+                fm_invalid_reasons: List[str] = []
+                if (eval_dir / "foley_me_manifest.json").is_file():
+                    try:
+                        fm_doc = json.loads((eval_dir / "foley_me_manifest.json").read_text(encoding="utf-8"))
+                        fm_scenes = fm_doc.get("scene_specs") if isinstance(fm_doc, dict) else None
+                        fm_tracks = fm_doc.get("tracks") if isinstance(fm_doc, dict) else None
+                        fm_bleed = fm_doc.get("max_dialogue_bleed_dbfs") if isinstance(fm_doc, dict) else None
+                        fm_gate = fm_doc.get("me_gate_passed") if isinstance(fm_doc, dict) else None
+                        if (
+                            not isinstance(fm_doc, dict)
+                            or not isinstance(fm_scenes, list)
+                            or not fm_scenes
+                            or not isinstance(fm_tracks, list)
+                            or not fm_tracks
+                            or (fm_bleed is not None and float(fm_bleed) > -60.0)
+                            or fm_gate is False
+                        ):
+                            fm_invalid_reasons.append(
+                                "foley_me_manifest.json missing scene_specs/tracks or failed <= -60.0 dBFS M&E bleed QC gate."
+                            )
+                    except Exception as exc:
+                        fm_invalid_reasons.append(f"Invalid JSON in foley_me_manifest.json: {exc}")
+                for csv_name in ("foley_cue_sheet.csv", "daw_track_sheet.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                fm_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            fm_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "me_international_qc_report.md").is_file() and not (
+                    eval_dir / "me_international_qc_report.md"
+                ).read_text(encoding="utf-8").strip():
+                    fm_invalid_reasons.append("me_international_qc_report.md is empty.")
+                if fm_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="foley_me_delivery",
+                        message=" ".join(fm_invalid_reasons),
+                        suggested_fix="Regenerate Foley & International M&E deliverables via export_foley_me_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_fm and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="foley_me_delivery",
+                        message=(
+                            f"Partial Foley & M&E deliverables on disk ({', '.join(fm_items)}); "
+                            f"missing: {', '.join(missing_fm)}."
+                        ),
+                        suggested_fix="Run export_foley_me_bundle() or export_all_nle_artifacts() to export all PM-FEAT-046 artifacts.",
+                        details={"foley_me_artifacts": fm_items, "missing_artifacts": missing_fm},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="foley_me_delivery",
+                        message=f"Foley Contact-Frame & International M&E deliverables verified on disk: {', '.join(fm_items)}.",
+                        details={"foley_me_artifacts": fm_items},
+                    ))
+            elif has_full_nle_exports:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="foley_me_delivery",
+                    message=(
+                        "NLE exports present on disk without PM-FEAT-046 Foley & M&E deliverables "
+                        "(foley_me_manifest.json, foley_cue_sheet.csv, daw_track_sheet.csv, me_international_qc_report.md)."
+                    ),
+                    suggested_fix="Run export_foley_me_bundle() or export_all_nle_artifacts().",
+                    details={"missing_artifacts": fm_candidates},
+                ))
+                score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -3620,6 +3910,77 @@ class ProductCouncilOrchestrator(BaseAgent):
                     details={
                         "scene_experiments_count": len(ab_scenes),
                         "attention_efficiency": float(ab_eff) if ab_eff is not None else None,
+                    },
+                ))
+
+        # Verify PM-FEAT-045 (Script Supervisor & DPR) & PM-FEAT-046 (Foley & International M&E) schemas
+        ss_spec = getattr(bible, "master_script_supervisor", None)
+        if ss_spec is not None:
+            ss_logs = list(getattr(ss_spec, "scene_logs", None) or [])
+            ss_mags = list(getattr(ss_spec, "magazines", None) or [])
+            ss_eighths = int(getattr(ss_spec, "total_script_eighths", 0) or 0)
+            ss_circled = int(getattr(ss_spec, "circled_prints_count", 0) or 0)
+            ss_gb = float(getattr(ss_spec, "total_camera_data_gb", 0.0) or 0.0)
+            if not ss_logs or not ss_mags or ss_eighths <= 0 or ss_circled <= 0 or ss_gb <= 0.0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="script_supervisor_schema",
+                    message=(
+                        f"MasterScriptSupervisorManifest invalid (scene_logs={len(ss_logs)}, "
+                        f"magazines={len(ss_mags)}, eighths={ss_eighths}, circled={ss_circled}, data_gb={ss_gb:.3f})."
+                    ),
+                    suggested_fix="Hydrate master_script_supervisor via compile_script_supervisor_manifest().",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="script_supervisor_schema",
+                    message=(
+                        f"MasterScriptSupervisorManifest verified (scenes={len(ss_logs)}, mags={len(ss_mags)}, "
+                        f"eighths={ss_eighths}/8, circled={ss_circled}, data_gb={ss_gb:.2f})."
+                    ),
+                    details={
+                        "scene_logs_count": len(ss_logs),
+                        "magazines_count": len(ss_mags),
+                        "total_script_eighths": ss_eighths,
+                        "circled_prints_count": ss_circled,
+                        "total_camera_data_gb": ss_gb,
+                    },
+                ))
+
+        fm_spec = getattr(bible, "master_foley_me", None)
+        if fm_spec is not None:
+            fm_scenes = list(getattr(fm_spec, "scene_specs", None) or [])
+            fm_tracks = list(getattr(fm_spec, "tracks", None) or [])
+            fm_cues = int(getattr(fm_spec, "total_foley_cues", 0) or 0)
+            fm_bleed = float(getattr(fm_spec, "max_dialogue_bleed_dbfs", -74.0) or -74.0)
+            fm_gate = bool(getattr(fm_spec, "me_gate_passed", False))
+            if not fm_scenes or not fm_tracks or fm_cues <= 0 or fm_bleed > -60.0 or not fm_gate:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="foley_me_schema",
+                    message=(
+                        f"MasterFoleyMeManifest invalid (scene_specs={len(fm_scenes)}, tracks={len(fm_tracks)}, "
+                        f"cues={fm_cues}, max_bleed={fm_bleed:.2f}dBFS, me_gate_passed={fm_gate})."
+                    ),
+                    suggested_fix="Hydrate master_foley_me via compile_foley_me_manifest() with <= -60.0 dBFS dialogue bleed floor.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="foley_me_schema",
+                    message=(
+                        f"MasterFoleyMeManifest verified (scenes={len(fm_scenes)}, tracks={len(fm_tracks)}, "
+                        f"cues={fm_cues}, max_bleed={fm_bleed:.2f}dBFS <= -60.0, me_gate_passed={fm_gate})."
+                    ),
+                    details={
+                        "scene_specs_count": len(fm_scenes),
+                        "tracks_count": len(fm_tracks),
+                        "total_foley_cues": fm_cues,
+                        "max_dialogue_bleed_dbfs": fm_bleed,
+                        "me_gate_passed": fm_gate,
                     },
                 ))
 
@@ -5074,6 +5435,81 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify PM-FEAT-045 (Script Supervisor) & PM-FEAT-046 (Foley & International M&E) token stripping & contracts
+        v223_strip_failed: List[int] = []
+        v223_tokens = ("[SCRIPT-SUPERVISOR:", "[FOLEY-ME:")
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v223_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v223_tokens):
+                    v223_strip_failed.append(sc.scene_index)
+        if v223_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="script_supervisor_foley_strip_failed",
+                message=(
+                    f"Scene(s) {v223_strip_failed} failed to cleanly strip "
+                    "[SCRIPT-SUPERVISOR:]/[FOLEY-ME:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.23 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE.",
+            ))
+            penalty_points += 2.0
+
+        ss_spec = getattr(bible, "master_script_supervisor", None)
+        if ss_spec is not None:
+            ss_logs = list(getattr(ss_spec, "scene_logs", None) or [])
+            ss_mags = list(getattr(ss_spec, "magazines", None) or [])
+            ss_circled = int(getattr(ss_spec, "circled_prints_count", 0) or 0)
+            ss_gb = float(getattr(ss_spec, "total_camera_data_gb", 0.0) or 0.0)
+            if not ss_logs or not ss_mags or ss_circled <= 0 or ss_gb <= 0.0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="script_supervisor_compliance_failed",
+                    message=(
+                        f"MasterScriptSupervisorManifest failed continuity/DPR invariants "
+                        f"(scene_logs={len(ss_logs)}, mags={len(ss_mags)}, circled={ss_circled}, data_gb={ss_gb:.3f})."
+                    ),
+                    suggested_fix="Ensure non-empty scene_logs, camera magazines, circled prints, and positive data footprint.",
+                ))
+                penalty_points += 2.0
+            elif not v223_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="script_supervisor_schema_compliance",
+                    message=(
+                        f"Script Supervisor & DPR contract verified (scenes={len(ss_logs)}, "
+                        f"mags={len(ss_mags)}, circled={ss_circled}, data={ss_gb:.2f}GB)."
+                    ),
+                ))
+
+        fm_spec = getattr(bible, "master_foley_me", None)
+        if fm_spec is not None:
+            fm_scenes = list(getattr(fm_spec, "scene_specs", None) or [])
+            fm_tracks = list(getattr(fm_spec, "tracks", None) or [])
+            fm_bleed = float(getattr(fm_spec, "max_dialogue_bleed_dbfs", -74.0) or -74.0)
+            fm_gate = bool(getattr(fm_spec, "me_gate_passed", False))
+            if not fm_scenes or not fm_tracks or fm_bleed > -60.0 or not fm_gate:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="foley_me_compliance_failed",
+                    message=(
+                        f"MasterFoleyMeManifest failed M&E isolation invariants "
+                        f"(scenes={len(fm_scenes)}, tracks={len(fm_tracks)}, max_bleed={fm_bleed:.2f}dBFS, me_gate_passed={fm_gate})."
+                    ),
+                    suggested_fix="Ensure M&E dialogue bleed <= -60.0 dBFS across all scenes and me_gate_passed=True.",
+                ))
+                penalty_points += 2.0
+            elif not v223_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="foley_me_schema_compliance",
+                    message=(
+                        f"Foley Contact-Frame & International M&E contract verified "
+                        f"(scenes={len(fm_scenes)}, max_bleed={fm_bleed:.2f}dBFS <= -60.0, me_gate_passed={fm_gate})."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -5175,6 +5611,16 @@ class ProductCouncilOrchestrator(BaseAgent):
                 getattr(rep, "scene_index", idx)
                 for idx, rep in enumerate(bundle.audit_reports, 1)
                 if not getattr(rep, "prompt_ab_compliant", True)
+            ]
+            non_ss_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "script_supervisor_compliant", True)
+            ]
+            non_fm_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "foley_me_compliant", True)
             ]
             if non_cont_scenes:
                 findings.append(CouncilFinding(
@@ -5421,6 +5867,28 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_matchmove_and_prompt_ab_compliance",
                     message=f"Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            if non_ss_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_script_supervisor_non_compliant",
+                    message=f"Bundle audit_reports flagged script_supervisor_compliant=False on scene(s): {non_ss_scenes}.",
+                    suggested_fix="Hydrate scene script_supervisor_spec with circled prints and [SCRIPT-SUPERVISOR:] token.",
+                ))
+                penalty_points += 2.0
+            if non_fm_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_foley_me_non_compliant",
+                    message=f"Bundle audit_reports flagged foley_me_compliant=False on scene(s): {non_fm_scenes}.",
+                    suggested_fix="Ensure <= -60.0 dBFS dialogue bleed floor and [FOLEY-ME:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_ss_scenes and not non_fm_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_script_supervisor_and_foley_me_compliance",
+                    message=f"Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -6995,6 +7463,80 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Script Supervisor & DPR Domain Calibration (PM-FEAT-045)
+        ss_spec = getattr(bible, "master_script_supervisor", None)
+        if ss_spec is not None:
+            expected_ss = get_domain_script_supervisor_profile(bible)
+            expected_codec = str(expected_ss.get("codec_profile", "") or "")
+            ss_mags = list(getattr(ss_spec, "magazines", None) or [])
+            actual_codec = str(getattr(ss_mags[0], "codec_profile", "") or "") if ss_mags else ""
+            ss_dpr = getattr(ss_spec, "dpr", None)
+            hours_meal = float(getattr(ss_dpr, "hours_since_meal", 0.0) or 0.0) if ss_dpr is not None else 0.0
+            meal_risk = int(getattr(ss_spec, "meal_penalty_risk_count", 0) or 0)
+            if (expected_codec and actual_codec and actual_codec != expected_codec) or hours_meal > 6.0 or meal_risk > 0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_script_supervisor_calibration",
+                    message=(
+                        f"MasterScriptSupervisorManifest misaligned for domain '{detected_domain}' "
+                        f"(codec={actual_codec or 'n/a'} vs {expected_codec}, hours_since_meal={hours_meal:.2f}, meal_risk={meal_risk})."
+                    ),
+                    suggested_fix="Calibrate master_script_supervisor via get_domain_script_supervisor_profile().",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_script_supervisor_calibration",
+                    message=(
+                        f"Script Supervisor & DPR calibrated for '{detected_domain}' "
+                        f"(codec={actual_codec or expected_codec}, hours_since_meal={hours_meal:.2f}h)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "codec_profile": actual_codec or expected_codec,
+                        "hours_since_meal": hours_meal,
+                    },
+                ))
+
+        # Verify Foley Contact-Frame & International M&E Stem Domain Calibration (PM-FEAT-046)
+        fm_spec = getattr(bible, "master_foley_me", None)
+        if fm_spec is not None:
+            expected_fm = get_domain_foley_me_profile(bible)
+            expected_mat = str(expected_fm.get("surface_material", "") or "").lower()
+            fm_scenes = list(getattr(fm_spec, "scene_specs", None) or [])
+            first_cues = list(getattr(fm_scenes[0], "foley_cues", None) or []) if fm_scenes else []
+            raw_mat = getattr(first_cues[0], "surface_material", None) if first_cues else None
+            actual_mat = str(getattr(raw_mat, "value", raw_mat) or "").lower()
+            fm_bleed = float(getattr(fm_spec, "max_dialogue_bleed_dbfs", -74.0) or -74.0)
+            fm_gate = bool(getattr(fm_spec, "me_gate_passed", False))
+            if (expected_mat and actual_mat and actual_mat != expected_mat) or fm_bleed > -60.0 or not fm_gate:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_foley_me_calibration",
+                    message=(
+                        f"MasterFoleyMeManifest misaligned for domain '{detected_domain}' "
+                        f"(surface={actual_mat or 'n/a'} vs {expected_mat}, max_bleed={fm_bleed:.2f}dBFS, me_gate_passed={fm_gate})."
+                    ),
+                    suggested_fix="Calibrate master_foley_me via get_domain_foley_me_profile() with <= -60.0 dBFS isolation.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_foley_me_calibration",
+                    message=(
+                        f"Foley & International M&E calibrated for '{detected_domain}' "
+                        f"(surface={actual_mat or expected_mat}, max_bleed={fm_bleed:.2f}dBFS <= -60.0, me_gate_passed={fm_gate})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "surface_material": actual_mat or expected_mat,
+                        "max_dialogue_bleed_dbfs": fm_bleed,
+                        "me_gate_passed": fm_gate,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -7927,6 +8469,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="Prompt A/B & Attention-Budget Coherence HUD verified (#v222PromptABBtn / #v222PromptABModal / #v222-prompt-ab-svg / Command Palette 'promptab').",
                         ))
 
+                    # PM-FEAT-045 Script Supervisor, Lined Script & C2C Dailies Ledger HUD [^] check
+                    has_ss_hud = (
+                        'id="v223ScriptSupervisorModal"' in html_content
+                        and 'id="btn-v223-script-supervisor"' in html_content
+                        and 'id="v223-script-supervisor-svg"' in html_content
+                        and "id: 'scriptsupervisor'" in html_content
+                    )
+                    if not has_ss_hud:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.LOW,
+                            category="animatic_script_supervisor_hud",
+                            message="Compiled storyboard HTML lacks complete Script Supervisor & C2C Dailies HUD controls (#v223ScriptSupervisorModal, #btn-v223-script-supervisor, #v223-script-supervisor-svg, Command Palette 'scriptsupervisor').",
+                            suggested_fix="Ensure compile_storyboard_html renders #v223ScriptSupervisorModal, #btn-v223-script-supervisor [^], #v223-script-supervisor-svg, and Command Palette 'scriptsupervisor'.",
+                        ))
+                        score -= 1.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_script_supervisor_hud",
+                            message="Script Supervisor & C2C Dailies HUD verified (#btn-v223-script-supervisor / #v223ScriptSupervisorModal / #v223-script-supervisor-svg / Command Palette 'scriptsupervisor').",
+                        ))
+
+                    # PM-FEAT-046 Foley Contact-Frame & International M&E QC HUD [&] check
+                    has_fm_hud = (
+                        'id="v223FoleyMeModal"' in html_content
+                        and 'id="btn-v223-foley-me"' in html_content
+                        and 'id="v223-foley-me-svg"' in html_content
+                        and "id: 'foleyme'" in html_content
+                    )
+                    if not has_fm_hud:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.LOW,
+                            category="animatic_foley_me_hud",
+                            message="Compiled storyboard HTML lacks complete Foley Contact-Frame & M&E QC HUD controls (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg, Command Palette 'foleyme').",
+                            suggested_fix="Ensure compile_storyboard_html renders #v223FoleyMeModal, #btn-v223-foley-me [&], #v223-foley-me-svg, and Command Palette 'foleyme'.",
+                        ))
+                        score -= 1.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_foley_me_hud",
+                            message="Foley Contact-Frame & International M&E QC HUD verified (#btn-v223-foley-me / #v223FoleyMeModal / #v223-foley-me-svg / Command Palette 'foleyme').",
+                        ))
+
                     # Departmental toolbar grouping check (#dept-group-camera, #dept-group-delivery)
                     missing_dept_groups = [
                         grp_id
@@ -8172,6 +8758,28 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.",
                             ))
 
+                        has_caret_key = bool(re.search(r"""e\.key\s*===\s*(?:'\^'|"\^")""", kd_block))
+                        has_amp_key = bool(re.search(r"""e\.key\s*===\s*(?:'&'|"&")""", kd_block))
+                        if not (has_caret_key and has_amp_key):
+                            missing_ca = []
+                            if not has_caret_key:
+                                missing_ca.append("^")
+                            if not has_amp_key:
+                                missing_ca.append("&")
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_hotkeys_caret_amp",
+                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_ca)}.",
+                                suggested_fix="Bind ^ (Script Supervisor & Dailies HUD) and & (Foley & M&E QC HUD) in global keydown listener.",
+                            ))
+                            score -= 0.5
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_hotkeys_caret_amp",
+                                message="Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.",
+                            ))
+
                         esc_idx = kd_block.find("e.key === 'Escape'")
                         if esc_idx == -1:
                             esc_idx = kd_block.find('e.key === "Escape"')
@@ -8181,8 +8789,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             if (esc_idx != -1 and esc_end != -1)
                             else (kd_block[esc_idx:] if esc_idx != -1 else "")
                         )
-                        sec_match = re.search(r"function\s+closeSecondaryOpenHUDs\s*\(\)\s*\{(.*?)\}", html_content, re.DOTALL)
-                        esc_combined = esc_slice + ("\n" + sec_match.group(1) if (sec_match and "closeSecondaryOpenHUDs" in esc_slice) else "")
+                        sec_body = _extract_js_function_body(html_content, "closeSecondaryOpenHUDs")
+                        esc_combined = esc_slice + ("\n" + sec_body if (sec_body and "closeSecondaryOpenHUDs" in esc_slice) else "")
                         esc_panel_checks = (
                             ("animatic-audio-mixer", ("animatic-audio-mixer", "toggleMixer")),
                             ("animatic-reframe-hud", ("ReframeHUD", "animatic-reframe-hud")),
@@ -8210,6 +8818,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("usdStageModal", ("UsdStageHUD", "isUsdStageHUDOpen", "usdStageModal")),
                             ("v222MatchmoveModal", ("MatchmoveHUD", "V222MatchmoveHUD", "isMatchmoveHUDOpen", "isV222MatchmoveHUDOpen", "v222MatchmoveModal")),
                             ("v222PromptABModal", ("PromptABHUD", "V222PromptABHUD", "isPromptABHUDOpen", "isV222PromptABHUDOpen", "v222PromptABModal")),
+                            ("v223ScriptSupervisorModal", ("v223ScriptSupervisorOpen", "toggleV223ScriptSupervisorHUD", "v223ScriptSupervisorModal")),
+                            ("v223FoleyMeModal", ("v223FoleyMeOpen", "toggleV223FoleyMeHUD", "v223FoleyMeModal")),
                         )
                         missing_esc: list[str] = [
                             panel_id

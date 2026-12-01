@@ -5277,6 +5277,285 @@ def hydrate_matchmove_and_prompt_ab_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-045: Script Supervisor Continuity Log, Camera Report & DPR Engine
+# ==============================================================================
+
+_DOMAIN_SCRIPT_SUPERVISOR_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "camera_unit": "A-Cam",
+        "codec_profile": "ARRIRAW 4.6K Open Gate",
+        "bitrate_mbps": 1440.0,
+        "mag_capacity_gb": 2048.0,
+        "offload_speed_mbps": 2400.0,
+        "optical_filter": "Clear Flat Optical",
+        "default_t_stop": "T2.8",
+        "default_iso": 800,
+        "default_shutter_deg": 180.0,
+        "default_setups_per_scene": 2,
+        "takes_per_setup": 2,
+        "call_time_hhmm": "06:30",
+        "projected_wrap_hhmm": "18:00",
+        "lunch_cadence_hours": 5.2,
+        "overhead_pct": 6.0,
+    },
+    "culinary_asmr": {
+        "camera_unit": "A-Cam",
+        "codec_profile": "ProRes 4444 XQ",
+        "bitrate_mbps": 680.0,
+        "mag_capacity_gb": 1024.0,
+        "offload_speed_mbps": 1600.0,
+        "optical_filter": "1/8 Black Pro-Mist",
+        "default_t_stop": "T2.0",
+        "default_iso": 800,
+        "default_shutter_deg": 180.0,
+        "default_setups_per_scene": 2,
+        "takes_per_setup": 2,
+        "call_time_hhmm": "07:00",
+        "projected_wrap_hhmm": "18:30",
+        "lunch_cadence_hours": 5.0,
+        "overhead_pct": 6.0,
+    },
+    "luxury_fashion": {
+        "camera_unit": "A-Cam",
+        "codec_profile": "ARRIRAW 4.6K Anamorphic",
+        "bitrate_mbps": 1200.0,
+        "mag_capacity_gb": 2048.0,
+        "offload_speed_mbps": 2000.0,
+        "optical_filter": "Hollywood Black Magic 1/8",
+        "default_t_stop": "T2.0",
+        "default_iso": 800,
+        "default_shutter_deg": 180.0,
+        "default_setups_per_scene": 2,
+        "takes_per_setup": 2,
+        "call_time_hhmm": "07:30",
+        "projected_wrap_hhmm": "19:00",
+        "lunch_cadence_hours": 5.3,
+        "overhead_pct": 6.0,
+    },
+    "kinetic_action": {
+        "camera_unit": "A-Cam",
+        "codec_profile": "RED R3D 8K HQ",
+        "bitrate_mbps": 1600.0,
+        "mag_capacity_gb": 2048.0,
+        "offload_speed_mbps": 2400.0,
+        "optical_filter": "IRND 0.6 + Clear",
+        "default_t_stop": "T2.8",
+        "default_iso": 1600,
+        "default_shutter_deg": 90.0,
+        "default_setups_per_scene": 3,
+        "takes_per_setup": 2,
+        "call_time_hhmm": "06:00",
+        "projected_wrap_hhmm": "18:00",
+        "lunch_cadence_hours": 5.4,
+        "overhead_pct": 6.5,
+    },
+    "tech_hardware": {
+        "camera_unit": "A-Cam",
+        "codec_profile": "ProRes 4444 XQ",
+        "bitrate_mbps": 760.0,
+        "mag_capacity_gb": 1024.0,
+        "offload_speed_mbps": 1800.0,
+        "optical_filter": "Linear Polarizer",
+        "default_t_stop": "T4.0",
+        "default_iso": 400,
+        "default_shutter_deg": 180.0,
+        "default_setups_per_scene": 2,
+        "takes_per_setup": 2,
+        "call_time_hhmm": "08:00",
+        "projected_wrap_hhmm": "18:30",
+        "lunch_cadence_hours": 4.8,
+        "overhead_pct": 5.5,
+    },
+    "architectural_sanctuary": {
+        "camera_unit": "A-Cam",
+        "codec_profile": "ProRes 4444 XQ",
+        "bitrate_mbps": 680.0,
+        "mag_capacity_gb": 1024.0,
+        "offload_speed_mbps": 1600.0,
+        "optical_filter": "Clear Flat",
+        "default_t_stop": "T5.6",
+        "default_iso": 800,
+        "default_shutter_deg": 180.0,
+        "default_setups_per_scene": 2,
+        "takes_per_setup": 2,
+        "call_time_hhmm": "07:00",
+        "projected_wrap_hhmm": "18:00",
+        "lunch_cadence_hours": 5.0,
+        "overhead_pct": 6.0,
+    },
+}
+
+
+def get_domain_script_supervisor_profile(
+    domain_archetype: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Script Supervisor camera codec, optical filter, bitrate, and DPR lunch cadence (PM-FEAT-045)."""
+    resolved = _normalize_domain_key(
+        domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_SCRIPT_SUPERVISOR_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-046: Foley Cue Sheet, Surface Material Acoustics & M&E Stem Delivery
+# ==============================================================================
+
+_DOMAIN_FOLEY_ME_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "surface_material": "carbon_weave",
+        "sync_class": "pneumatic_mechanical",
+        "mic_rig": "Sanken CO-100K + Schoeps CMC641",
+        "transient_attack_ms": 1.2,
+        "boom_isolation_db": -74.0,
+        "default_rt60_sec": 0.35,
+        "target_me_lufs": -24.0,
+        "sfx_lufs": -26.5,
+        "mus_lufs": -29.0,
+        "amb_lufs": -34.0,
+        "sync_frame_tolerance_frames": 1,
+    },
+    "culinary_asmr": {
+        "surface_material": "ceramic_counter",
+        "sync_class": "micro_texture_asmr",
+        "mic_rig": "Sennheiser MKH 8040 Stereo Pair + DPA 4060",
+        "transient_attack_ms": 1.0,
+        "boom_isolation_db": -76.0,
+        "default_rt60_sec": 0.32,
+        "target_me_lufs": -24.0,
+        "sfx_lufs": -25.8,
+        "mus_lufs": -31.0,
+        "amb_lufs": -33.5,
+        "sync_frame_tolerance_frames": 1,
+    },
+    "luxury_fashion": {
+        "surface_material": "velvet_textile",
+        "sync_class": "cloth_movement",
+        "mic_rig": "Schoeps CMC641 + DPA 6060",
+        "transient_attack_ms": 3.5,
+        "boom_isolation_db": -74.0,
+        "default_rt60_sec": 0.42,
+        "target_me_lufs": -24.0,
+        "sfx_lufs": -28.0,
+        "mus_lufs": -26.8,
+        "amb_lufs": -35.0,
+        "sync_frame_tolerance_frames": 1,
+    },
+    "kinetic_action": {
+        "surface_material": "wet_asphalt",
+        "sync_class": "hard_sync_impact",
+        "mic_rig": "Neumann KMR 81i + Sanken CO-100K",
+        "transient_attack_ms": 0.8,
+        "boom_isolation_db": -75.0,
+        "default_rt60_sec": 0.38,
+        "target_me_lufs": -24.0,
+        "sfx_lufs": -25.5,
+        "mus_lufs": -30.5,
+        "amb_lufs": -34.0,
+        "sync_frame_tolerance_frames": 1,
+    },
+    "tech_hardware": {
+        "surface_material": "brushed_titanium",
+        "sync_class": "pneumatic_mechanical",
+        "mic_rig": "Schoeps MK41 + Earthworks QTC50",
+        "transient_attack_ms": 0.7,
+        "boom_isolation_db": -78.0,
+        "default_rt60_sec": 0.28,
+        "target_me_lufs": -24.0,
+        "sfx_lufs": -26.2,
+        "mus_lufs": -29.5,
+        "amb_lufs": -36.0,
+        "sync_frame_tolerance_frames": 1,
+    },
+    "architectural_sanctuary": {
+        "surface_material": "oak_timber",
+        "sync_class": "micro_texture_asmr",
+        "mic_rig": "Schoeps CMC641 + Neumann KM184",
+        "transient_attack_ms": 1.8,
+        "boom_isolation_db": -74.0,
+        "default_rt60_sec": 0.40,
+        "target_me_lufs": -24.0,
+        "sfx_lufs": -26.8,
+        "mus_lufs": -29.2,
+        "amb_lufs": -32.0,
+        "sync_frame_tolerance_frames": 1,
+    },
+}
+
+
+def get_domain_foley_me_profile(
+    domain_archetype: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Foley surface material, mic rig, M&E target LUFS, and isolation baseline (PM-FEAT-046)."""
+    resolved = _normalize_domain_key(
+        domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_FOLEY_ME_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_script_supervisor_and_foley_me_specs(
+    bible: MasterProductionBible,
+    fps: float = 24.0,
+    script_supervisor_profile: Optional[Dict[str, Any]] = None,
+    foley_me_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Script Supervisor (PM-FEAT-045) and Foley & M&E (PM-FEAT-046) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_ss = script_supervisor_profile or get_domain_script_supervisor_profile(arch)
+    resolved_me = foley_me_profile or get_domain_foley_me_profile(arch)
+
+    if not getattr(bible, "master_script_supervisor", None):
+        try:
+            from omni_director.tools.script_supervisor import compile_script_supervisor_manifest
+
+            bible.master_script_supervisor = compile_script_supervisor_manifest(
+                bible, domain_profile=resolved_ss
+            )
+        except ImportError:
+            pass
+
+    if not getattr(bible, "master_foley_me", None):
+        try:
+            from omni_director.tools.foley_me_delivery import compile_foley_me_manifest
+
+            bible.master_foley_me = compile_foley_me_manifest(
+                bible, domain_profile=resolved_me, fps=fps
+            )
+        except ImportError:
+            pass
+
+    master_ss = getattr(bible, "master_script_supervisor", None)
+    master_me = getattr(bible, "master_foley_me", None)
+
+    ss_list = list(getattr(master_ss, "scene_logs", None) or []) if master_ss is not None else []
+    ss_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in ss_list}
+
+    me_list = list(getattr(master_me, "scene_specs", None) or []) if master_me is not None else []
+    me_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in me_list}
+
+    for idx, scene in enumerate(getattr(bible, "scenes", None) or [], 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "script_supervisor_spec", None) and master_ss is not None:
+            matched_ss = ss_by_sc.get(sc_idx)
+            if matched_ss is None and len(ss_list) >= idx:
+                matched_ss = ss_list[idx - 1]
+            if matched_ss is not None:
+                scene.script_supervisor_spec = matched_ss.model_copy(deep=True)
+
+        if not getattr(scene, "foley_me_spec", None) and master_me is not None:
+            matched_me = me_by_sc.get(sc_idx)
+            if matched_me is None and len(me_list) >= idx:
+                matched_me = me_list[idx - 1]
+            if matched_me is not None:
+                scene.foley_me_spec = matched_me.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -5995,6 +6274,12 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         matchmove_profile=get_domain_matchmove_profile(arch),
         ab_profile=get_domain_prompt_ab_profile(arch),
     )
+    hydrate_script_supervisor_and_foley_me_specs(
+        bible,
+        fps=24.0,
+        script_supervisor_profile=get_domain_script_supervisor_profile(arch),
+        foley_me_profile=get_domain_foley_me_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -6259,10 +6544,10 @@ def create_bible(
         bible.master_archive_vault = None
         bible.master_location_scout = None
         bible.master_usd_stage = None
-        if "master_matchmove" in getattr(type(bible), "model_fields", {}):
-            bible.master_matchmove = None
-        if "master_prompt_ab" in getattr(type(bible), "model_fields", {}):
-            bible.master_prompt_ab = None
+        bible.master_matchmove = None
+        bible.master_prompt_ab = None
+        bible.master_script_supervisor = None
+        bible.master_foley_me = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -6280,10 +6565,10 @@ def create_bible(
             sc.archive_vault_token = None
             sc.location_feasibility = None
             sc.usd_stage_spec = None
-            if "matchmove_solve_spec" in getattr(type(sc), "model_fields", {}):
-                sc.matchmove_solve_spec = None
-            if "prompt_ab_spec" in getattr(type(sc), "model_fields", {}):
-                sc.prompt_ab_spec = None
+            sc.matchmove_solve_spec = None
+            sc.prompt_ab_spec = None
+            sc.script_supervisor_spec = None
+            sc.foley_me_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

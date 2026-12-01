@@ -1,6 +1,6 @@
 {
-  "version": "2.22.0",
-  "timestamp": "2026-11-30T09:39:13.045049+00:00",
+  "version": "2.23.0",
+  "timestamp": "2026-12-01T09:53:26.957612+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -770,6 +770,52 @@
         "omni_director/tools/html_hud_v212.py",
         "omni_director/tools/html_hud_v216.py",
         "omni_director/tools/html_hud_v222.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-045",
+      "title": "Script Supervisor Continuity, Camera Mag/Dailies Ledger & DPR Engine",
+      "problem_statement": "Script supervisors, DITs, and 2nd ACs running commercial shoots lack an automated lined-script coverage ledger linking camera/sound rolls, circled print takes, dual-RAID/LTO mag offload footprints, C2C proxy totals, and 360-minute meal-penalty DPR tracking.",
+      "proposed_solution": "Implement MediaMagazineSpec, CameraTakeLogSpec, SceneScriptSupervisorSpec, DailyProgressReportSpec, and MasterScriptSupervisorManifest schemas (master_script_supervisor / scene.script_supervisor_spec); omni_director.tools.script_supervisor (compile_script_supervisor_manifest, export_dailies_c2c_json, export_camera_sound_csv, export_facing_pages_md, export_daily_progress_report_md, export_script_supervisor_bundle); 6-domain calibration via get_domain_script_supervisor_profile() & hydrate_script_supervisor_and_foley_me_specs(); [SCRIPT-SUPERVISOR: ...] telemetry token stripping; and the Script Supervisor & C2C Dailies Ledger HUD [^] (#v223ScriptSupervisorModal, #btn-v223-script-supervisor, #v223-script-supervisor-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/script_supervisor.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v223.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-046",
+      "title": "Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix",
+      "problem_statement": "Foley artists, re-recording mixers, and international localization distributors lack a deterministic 24fps SMPTE contact-frame Foley cueing engine paired with DAW M&E stem routing and an automated <= -60.0 dBFS dialogue-bleed isolation QC gate.",
+      "proposed_solution": "Implement FoleySurfaceMaterialEnum, FoleySyncClassEnum, MeBleedStatusEnum, FoleyContactCueSpec, DawTrackBusSpec, SceneMeDeliverySpec, and MasterFoleyMeManifest schemas (master_foley_me / scene.foley_me_spec); omni_director.tools.foley_me_delivery (compile_foley_me_manifest, compute_foley_contact_frames, estimate_dialogue_bleed_isolation_db, compute_me_stem_lufs, export_foley_me_json, export_foley_cue_sheet_csv, export_daw_track_sheet_csv, export_me_qc_report_md, export_foley_me_bundle); 6-domain calibration via get_domain_foley_me_profile() & hydrate_script_supervisor_and_foley_me_specs(); [FOLEY-ME: ...] telemetry token stripping; and the Foley Contact-Frame & International M&E QC HUD [&] (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/foley_me_delivery.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v212.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v223.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

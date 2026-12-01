@@ -1212,8 +1212,31 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'art', name: 'Art & Wardrobe Continuity Locker', dept: 'Prep', key: '\\\\', fn: 'toggleArtWardrobeHUD' },
       { id: 'econ', name: 'Compute Economics & Take-Variant Inspector', dept: 'Budget', key: ';', fn: 'toggleRenderEconomicsHUD' },
       { id: 'motiongfx', name: 'Motion Graphics, Supers & End-Card Studio', dept: 'Color', key: '=', fn: 'toggleMotionGfxHUD' },
-      { id: 'otiocoherence', name: 'OpenTimelineIO (.otio) & Cross-Dept Coherence Matrix', dept: 'Delivery', key: "'", fn: 'toggleOtioCoherenceHUD' }
+      { id: 'otiocoherence', name: 'OpenTimelineIO (.otio) & Cross-Dept Coherence Matrix', dept: 'Delivery', key: "'", fn: 'toggleOtioCoherenceHUD' },
+      { id: 'renderjobs', name: 'Live-Render Jobs & Take QA', dept: 'Prep', key: '`', fn: 'toggleRenderJobsHUD' },
+      { id: 'treatment', name: 'Director Pitch Treatment & Lookbook', dept: 'Delivery', key: '-', fn: 'togglePitchTreatmentHUD' },
+      { id: 'imfdcp', name: 'IMF Package & Theatrical DCP Mastering', dept: 'Delivery', key: '}', fn: 'toggleImfDcpHUD' },
+      { id: 'voiceducking', name: 'Voice Casting, Viseme Lip-Sync & Ducking', dept: 'Audio', key: '{', fn: 'toggleVoiceDuckingHUD' },
+      { id: 'colorscopes', name: 'Colorist Scopes, Delta-E Match & A/B Wipe', dept: 'Color', key: '+', fn: 'toggleColorScopesHUD' },
+      { id: 'archivevault', name: 'RFC 8493 Archive Vault & Agency Handoff', dept: 'Delivery', key: ':', fn: 'toggleArchiveVaultHUD' },
+      { id: 'locationscout', name: 'Location Scout, Solar Ephemeris & Permit Planner', dept: 'Prep', key: '@', fn: 'toggleLocationScoutHUD' },
+      { id: 'usdstage', name: 'OpenUSD (.usda) 3D Stage & Collision Gate', dept: 'Camera', key: '~', fn: 'toggleUsdStageHUD' },
+      { id: 'matchmove', name: 'Optical Matchmove, Lens Distortion & Camera Tracker', dept: 'VFX', key: '#', fn: 'toggleV222MatchmoveHUD' },
+      { id: 'promptab', name: 'Prompt A/B/C Matrix, CRAFT Budget & Contradiction Resolver', dept: 'Delivery', key: '%', fn: 'toggleV222PromptABHUD' },
+      { id: 'scriptsupervisor', name: 'Script Supervisor, Lined Script & C2C Dailies Ledger', dept: 'Prep', key: '^', fn: 'toggleV223ScriptSupervisorHUD' },
+      { id: 'foleyme', name: 'Foley Contact-Frame & International M&E QC', dept: 'Audio', key: '&', fn: 'toggleV223FoleyMeHUD' }
     ];
+    window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
+
+    window.registerHudCommand = function(cmd) {
+      if (!cmd || !cmd.id) return false;
+      if (!V216_HUD_COMMANDS.some((c) => c.id === cmd.id)) {
+        V216_HUD_COMMANDS.push(cmd);
+        if (typeof renderHudCommandPalette === 'function') renderHudCommandPalette();
+        return true;
+      }
+      return false;
+    };
 
     function _v216ShowToast(msg) {
       if (typeof showToast === 'function') {
@@ -1272,6 +1295,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       const q = String(query || '').trim().toLowerCase();
       if (!q) return V216_HUD_COMMANDS.slice();
       return V216_HUD_COMMANDS.filter((cmd) => (
+        String(cmd.id || '').toLowerCase().includes(q) ||
         cmd.name.toLowerCase().includes(q) ||
         cmd.dept.toLowerCase().includes(q) ||
         cmd.key.toLowerCase().includes(q)

@@ -390,6 +390,7 @@ def export_all_nle_artifacts(
     bible: MasterProductionBible,
     output_dir: Union[str, Path],
     fps: int = 24,
+    include_archive_vault: bool = True,
 ) -> Dict[str, str]:
     """Write timeline.edl, sequence.fcpxml, shot_list.csv, and call_sheet.md to output_dir."""
     out_path = Path(output_dir)
@@ -665,26 +666,39 @@ def export_all_nle_artifacts(
         logger.warning("Prompt A/B benchmark bundle export skipped: %s", exc)
 
     try:
-        from omni_director.tools.archive_vault import (
-            compile_archive_vault_manifest,
-            export_archive_vault_bundle,
-        )
-        av_profile = None
-        try:
-            from omni_director.presets import get_domain_archive_vault_profile
-            av_profile = get_domain_archive_vault_profile(bible)
-        except Exception:
-            av_profile = None
-        disk_vault_manifest = compile_archive_vault_manifest(
-            bible, output_dir=out_path, domain_profile=av_profile
-        )
-        res.update({
-            k: str(v)
-            for k, v in export_archive_vault_bundle(
-                bible, out_path, manifest=disk_vault_manifest
-            ).items()
-        })
+        from omni_director.tools.script_supervisor import export_script_supervisor_bundle
+        res.update({k: str(v) for k, v in export_script_supervisor_bundle(bible, out_path).items()})
     except Exception as exc:
-        logger.warning("Archive vault bundle export skipped: %s", exc)
+        logger.warning("Script supervisor bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.foley_me_delivery import export_foley_me_bundle
+        res.update({k: str(v) for k, v in export_foley_me_bundle(bible, out_path).items()})
+    except Exception as exc:
+        logger.warning("Foley & M&E bundle export skipped: %s", exc)
+
+    if include_archive_vault:
+        try:
+            from omni_director.tools.archive_vault import (
+                compile_archive_vault_manifest,
+                export_archive_vault_bundle,
+            )
+            av_profile = None
+            try:
+                from omni_director.presets import get_domain_archive_vault_profile
+                av_profile = get_domain_archive_vault_profile(bible)
+            except Exception:
+                av_profile = None
+            disk_vault_manifest = compile_archive_vault_manifest(
+                bible, output_dir=out_path, domain_profile=av_profile
+            )
+            res.update({
+                k: str(v)
+                for k, v in export_archive_vault_bundle(
+                    bible, out_path, manifest=disk_vault_manifest
+                ).items()
+            })
+        except Exception as exc:
+            logger.warning("Archive vault bundle export skipped: %s", exc)
 
     return res

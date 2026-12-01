@@ -7,7 +7,6 @@ and prompt token formatting for physical VFX passes.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
@@ -23,11 +22,51 @@ from omni_director.schemas import (
 )
 
 
+def _murmurhash3_x86_32(data: bytes, seed: int = 0) -> int:
+    """Pure-Python standard MurmurHash3_x86_32 (unsigned 32-bit integer)."""
+    c1 = 0xCC9E2D51
+    c2 = 0x1B873593
+    length = len(data)
+    h1 = seed & 0xFFFFFFFF
+    nblocks = length // 4
+
+    for i in range(nblocks):
+        k1 = int.from_bytes(data[i * 4 : (i + 1) * 4], "little")
+        k1 = (k1 * c1) & 0xFFFFFFFF
+        k1 = ((k1 << 15) | (k1 >> 17)) & 0xFFFFFFFF
+        k1 = (k1 * c2) & 0xFFFFFFFF
+
+        h1 ^= k1
+        h1 = ((h1 << 13) | (h1 >> 19)) & 0xFFFFFFFF
+        h1 = (h1 * 5 + 0xE6546B64) & 0xFFFFFFFF
+
+    tail = data[nblocks * 4 :]
+    k1 = 0
+    tail_len = len(tail)
+    if tail_len >= 3:
+        k1 ^= tail[2] << 16
+    if tail_len >= 2:
+        k1 ^= tail[1] << 8
+    if tail_len >= 1:
+        k1 ^= tail[0]
+        k1 = (k1 * c1) & 0xFFFFFFFF
+        k1 = ((k1 << 15) | (k1 >> 17)) & 0xFFFFFFFF
+        k1 = (k1 * c2) & 0xFFFFFFFF
+        h1 ^= k1
+
+    h1 ^= length
+    h1 ^= h1 >> 16
+    h1 = (h1 * 0x85EBCA6B) & 0xFFFFFFFF
+    h1 ^= h1 >> 13
+    h1 = (h1 * 0xC2B2AE35) & 0xFFFFFFFF
+    h1 ^= h1 >> 16
+    return h1 & 0xFFFFFFFF
+
+
 def hash_identifier_32bit(name: str) -> str:
-    """Computes a deterministic 32-bit hex hash for Cryptomatte ID manifests."""
-    digest = hashlib.md5(name.encode("utf-8")).hexdigest()
-    # 8-character (32-bit) hex slice
-    return f"0x{digest[:8]}"
+    """Computes a deterministic MurmurHash3_x86_32 (seed=0) 32-bit hex hash for Cryptomatte ID manifests."""
+    h = _murmurhash3_x86_32(name.encode("utf-8"), seed=0)
+    return f"0x{h:08x}"
 
 
 def generate_cryptomatte_manifest(

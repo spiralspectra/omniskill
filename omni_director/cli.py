@@ -385,8 +385,10 @@ def handle_export(args_list: List[str]) -> int:
             "usd-stage", "usda", "usd-json", "rigging-md",
             "matchmove-bundle", "vfx-matchmove", "matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md",
             "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
+            "script-supervisor", "dailies", "facing-pages", "dpr", "dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md",
+            "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -523,6 +525,18 @@ def handle_export(args_list: List[str]) -> int:
     ab_group.add_argument("--prompt-ab-json", action="store_true", help="Export Prompt A/B Benchmark manifest JSON (prompt_ab_benchmark.json)")
     ab_group.add_argument("--prompt-variant-csv", action="store_true", help="Export Prompt A/B variant matrix CSV (prompt_variant_matrix.csv)")
     ab_group.add_argument("--prompt-coherence-md", action="store_true", help="Export Prompt A/B attention budget & cross-department coherence report Markdown (prompt_coherence_report.md)")
+    ss_group = parser.add_argument_group("Export Subsystem: Script Supervisor Continuity Log, Camera Report & DPR (PM-FEAT-045)")
+    ss_group.add_argument("--script-supervisor", action="store_true", help="Export full Script Supervisor Continuity Log, Camera Report & DPR bundle (dailies_c2c_manifest.json, camera_sound_report.csv, script_supervisor_facing_pages.md, daily_progress_report.md)")
+    ss_group.add_argument("--dailies-json", action="store_true", help="Export Script Supervisor C2C dailies manifest JSON (dailies_c2c_manifest.json)")
+    ss_group.add_argument("--camera-sound-csv", action="store_true", help="Export Camera & Sound Report take log CSV (camera_sound_report.csv)")
+    ss_group.add_argument("--facing-pages-md", action="store_true", help="Export Script Supervisor lined facing pages Markdown (script_supervisor_facing_pages.md)")
+    ss_group.add_argument("--dpr-md", action="store_true", help="Export Daily Progress Report (DPR) Markdown (daily_progress_report.md)")
+    fm_group = parser.add_argument_group("Export Subsystem: Foley Cue Sheet, Surface Material Acoustics & M&E Stem Delivery (PM-FEAT-046)")
+    fm_group.add_argument("--foley-me", action="store_true", help="Export full Foley Cue Sheet & International M&E Stem Delivery bundle (foley_me_manifest.json, foley_cue_sheet.csv, daw_track_sheet.csv, me_international_qc_report.md)")
+    fm_group.add_argument("--foley-me-json", action="store_true", help="Export Foley & M&E Stem Delivery manifest JSON (foley_me_manifest.json)")
+    fm_group.add_argument("--foley-cue-csv", action="store_true", help="Export frame-accurate Foley contact cue sheet CSV (foley_cue_sheet.csv)")
+    fm_group.add_argument("--daw-track-csv", action="store_true", help="Export 6-bus DAW stem routing matrix CSV (daw_track_sheet.csv)")
+    fm_group.add_argument("--me-qc-md", action="store_true", help="Export International M&E Stem isolation & QC report Markdown (me_international_qc_report.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -889,8 +903,54 @@ def handle_export(args_list: List[str]) -> int:
             p.write_text(export_prompt_coherence_report_md(manifest), encoding="utf-8")
             exported_files["prompt_coherence_report_md"] = str(p.resolve())
 
+    def _write_script_supervisor_artifact(kind: str) -> None:
+        from omni_director.tools.script_supervisor import (
+            compile_script_supervisor_manifest,
+            export_camera_sound_csv,
+            export_dailies_c2c_json,
+            export_daily_progress_report_md,
+            export_facing_pages_md,
+        )
+        manifest = getattr(bible, "master_script_supervisor", None) or compile_script_supervisor_manifest(bible)
+        if kind == "dailies-json":
+            p = export_dailies_c2c_json(bible, out_dir, manifest=manifest)
+            exported_files["dailies_c2c_manifest_json"] = str(p.resolve())
+        elif kind == "camera-sound-csv":
+            p = export_camera_sound_csv(bible, out_dir, manifest=manifest)
+            exported_files["camera_sound_report_csv"] = str(p.resolve())
+        elif kind == "facing-pages-md":
+            p = export_facing_pages_md(bible, out_dir, manifest=manifest)
+            exported_files["script_supervisor_facing_pages_md"] = str(p.resolve())
+        elif kind == "dpr-md":
+            p = export_daily_progress_report_md(bible, out_dir, manifest=manifest)
+            exported_files["daily_progress_report_md"] = str(p.resolve())
+
+    def _write_foley_me_artifact(kind: str) -> None:
+        from omni_director.tools.foley_me_delivery import (
+            compile_foley_me_manifest,
+            export_daw_track_sheet_csv,
+            export_foley_cue_sheet_csv,
+            export_foley_me_json,
+            export_me_qc_report_md,
+        )
+        manifest = getattr(bible, "master_foley_me", None) or compile_foley_me_manifest(
+            bible, fps=float(args.fps)
+        )
+        if kind == "foley-me-json":
+            p = export_foley_me_json(bible, out_dir, manifest=manifest)
+            exported_files["foley_me_manifest_json"] = str(p.resolve())
+        elif kind == "foley-cue-csv":
+            p = export_foley_cue_sheet_csv(bible, out_dir, manifest=manifest)
+            exported_files["foley_cue_sheet_csv"] = str(p.resolve())
+        elif kind == "daw-track-csv":
+            p = export_daw_track_sheet_csv(bible, out_dir, manifest=manifest)
+            exported_files["daw_track_sheet_csv"] = str(p.resolve())
+        elif kind == "me-qc-md":
+            p = export_me_qc_report_md(bible, out_dir, manifest=manifest)
+            exported_files["me_international_qc_report_md"] = str(p.resolve())
+
     if fmt == "all":
-        exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps))
+        exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
         srt_path = out_dir / "subtitles.srt"
         vtt_path = out_dir / "subtitles.vtt"
         srt_path.write_text(compile_subtitles_srt(bible, fps=args.fps), encoding="utf-8")
@@ -1106,62 +1166,74 @@ def handle_export(args_list: List[str]) -> int:
         exported_files.update({k: str(Path(v).resolve()) for k, v in ab_files.items()})
     elif fmt in ("prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md"):
         _write_prompt_ab_artifact(fmt)
+    elif fmt in ("script-supervisor", "dailies", "facing-pages", "dpr"):
+        from omni_director.tools.script_supervisor import export_script_supervisor_bundle
+        ss_files = export_script_supervisor_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in ss_files.items()})
+    elif fmt in ("dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md"):
+        _write_script_supervisor_artifact(fmt)
+    elif fmt in ("foley-me", "foley", "me-stems", "daw-tracks"):
+        from omni_director.tools.foley_me_delivery import export_foley_me_bundle
+        fm_files = export_foley_me_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in fm_files.items()})
+    elif fmt in ("foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md"):
+        _write_foley_me_artifact(fmt)
 
-    # Process explicit granular artifact flags if requested
-    if args.dof_chart:
+    # Process explicit granular artifact flags if requested (guarded against redundant --format all overwrites)
+    if args.dof_chart and fmt not in ("all", "dof"):
         p = out_dir / "dof_chart.json"
         export_optical_chart_json(bible, p)
         exported_files["dof_chart"] = str(p.resolve())
-    if args.cue_sheet:
+    if args.cue_sheet and fmt not in ("all", "dof"):
         p = out_dir / "focus_puller_cue_sheet.csv"
         export_focus_puller_cue_sheet(bible, p)
         exported_files["cue_sheet"] = str(p.resolve())
-    if args.cube_lut:
+    if args.cube_lut and fmt not in ("all", "lut"):
         p = out_dir / "production_look.cube"
         export_master_cube_lut(bible, p)
         exported_files["cube_lut"] = str(p.resolve())
-    if args.dit_manifest:
+    if args.dit_manifest and fmt not in ("all", "lut"):
         p = out_dir / "dit_cart_manifest.json"
         export_dit_cart_manifest_json(bible, p)
         exported_files["dit_manifest"] = str(p.resolve())
-    if args.spatial_adm:
+    if args.spatial_adm and fmt not in ("all", "spatial"):
         p = out_dir / "spatial_audio_adm.json"
         export_adm_spatial_json(bible, p)
         exported_files["spatial_adm"] = str(p.resolve())
-    if args.ambisonic_csv:
+    if args.ambisonic_csv and fmt not in ("all", "spatial"):
         p = out_dir / "ambisonic_b_format.csv"
         export_ambisonic_track_csv(bible, p)
         exported_files["ambisonic_csv"] = str(p.resolve())
-    if args.webaudio_config:
+    if args.webaudio_config and fmt not in ("all", "spatial"):
         spatial_spec = getattr(bible, "master_spatial_audio", None) or synthesize_default_spatial_audio(bible)
         p = out_dir / "webaudio_spatial_config.json"
         p.write_text(json.dumps(export_web_audio_spatial_config(spatial_spec), indent=2), encoding="utf-8")
         exported_files["webaudio_config"] = str(p.resolve())
-    if args.vfx_manifest:
+    if args.vfx_manifest and fmt not in ("all", "vfx"):
         p = out_dir / "openexr_channels.json"
         export_openexr_channel_manifest_json(bible, p)
         exported_files["openexr_channels"] = str(p.resolve())
-    if args.cryptomatte_sidecar:
+    if args.cryptomatte_sidecar and fmt not in ("all", "vfx"):
         p = out_dir / "cryptomatte_manifest.json"
         export_cryptomatte_sidecar_json(bible, p)
         exported_files["cryptomatte_manifest"] = str(p.resolve())
-    if args.nuke_script:
+    if args.nuke_script and fmt not in ("all", "vfx"):
         p = out_dir / "nuke_composite.nk"
         export_nuke_comp_script(bible, p)
         exported_files["nuke_script"] = str(p.resolve())
-    if args.hdr_json:
+    if args.hdr_json and fmt not in ("all", "hdr"):
         p = out_dir / "hdr10_metadata.json"
         p.write_text(export_hdr10_metadata_json(bible), encoding="utf-8")
         exported_files["hdr_json"] = str(p.resolve())
-    if args.hlg_xml:
+    if args.hlg_xml and fmt not in ("all", "hdr"):
         p = out_dir / "hlg_broadcast.xml"
         p.write_text(export_hlg_broadcast_xml(bible), encoding="utf-8")
         exported_files["hlg_xml"] = str(p.resolve())
-    if args.resolve_hdr:
+    if args.resolve_hdr and fmt not in ("all", "hdr"):
         p = out_dir / "resolve_hdr_rcm.xml"
         export_resolve_hdr_xml(bible, p)
         exported_files["resolve_hdr"] = str(p.resolve())
-    if args.movie_magic_xml or args.stripboard_csv or args.dood_csv:
+    if (args.movie_magic_xml or args.stripboard_csv or args.dood_csv) and fmt not in ("all", "stripboard"):
         schedule = getattr(bible, "master_stripboard_schedule", None) or getattr(bible, "stripboard_schedule", None) or generate_stripboard_schedule(bible)
         if args.movie_magic_xml:
             p = out_dir / "movie_magic_schedule.xml"
@@ -1179,16 +1251,17 @@ def handle_export(args_list: List[str]) -> int:
         film_spec = getattr(bible, "master_film_emulation", None) or getattr(bible, "film_emulation", None) or synthesize_default_film_stock()
         dctl_code = generate_davinci_dctl_shader(film_spec)
         p = out_dir / "film_emulation.dctl"
-        p_shader = out_dir / "film_stock_shader.dctl"
         p.write_text(dctl_code, encoding="utf-8")
-        p_shader.write_text(dctl_code, encoding="utf-8")
         exported_files["film_dctl"] = str(p.resolve())
-        exported_files["film_stock_shader_dctl"] = str(p_shader.resolve())
-    if args.film_ale:
+        if fmt not in ("all", "film"):
+            p_shader = out_dir / "film_stock_shader.dctl"
+            p_shader.write_text(dctl_code, encoding="utf-8")
+            exported_files["film_stock_shader_dctl"] = str(p_shader.resolve())
+    if args.film_ale and fmt not in ("all", "film"):
         p = out_dir / "film_stock.ale"
         export_film_stock_ale(bible, p)
         exported_files["film_ale"] = str(p.resolve())
-    if args.mhl_xml:
+    if args.mhl_xml and fmt not in ("all", "slate"):
         slate_spec = getattr(bible, "master_slate_spec", None) or getattr(bible, "slate_spec", None) or synthesize_default_slate_spec(bible)
         p = out_dir / "asc_mhl_manifest.xml"
         manifest = getattr(slate_spec, "asc_mhl", None)
@@ -1203,39 +1276,39 @@ def handle_export(args_list: List[str]) -> int:
             )
             p.write_text(generate_asc_mhl_xml(default_m), encoding="utf-8")
         exported_files["mhl_xml"] = str(p.resolve())
-    if args.sound_ale:
+    if args.sound_ale and fmt not in ("all", "slate"):
         p = out_dir / "sound_sync.ale"
         p.write_text(generate_sound_sync_ale(bible), encoding="utf-8")
         exported_files["sound_ale"] = str(p.resolve())
-    if args.slate_csv:
+    if args.slate_csv and fmt not in ("all", "slate"):
         p = out_dir / "clapper_slate_log.csv"
         p.write_text(generate_clapper_slate_log_csv(bible), encoding="utf-8")
         exported_files["slate_csv"] = str(p.resolve())
-    if args.drone_kml:
+    if args.drone_kml and fmt not in ("all", "drone"):
         drone_spec = getattr(bible, "master_drone_spec", None) or getattr(bible, "drone_spec", None) or synthesize_default_drone_flight()
         p = out_dir / "flight_path.kml"
         p.write_text(generate_drone_flight_kml(drone_spec, bible.project_title), encoding="utf-8")
         exported_files["drone_kml"] = str(p.resolve())
-    if args.drone_gpx:
+    if args.drone_gpx and fmt not in ("all", "drone"):
         drone_spec = getattr(bible, "master_drone_spec", None) or getattr(bible, "drone_spec", None) or synthesize_default_drone_flight()
         p = out_dir / "flight_waypoints.gpx"
         p.write_text(generate_drone_flight_gpx(drone_spec, bible.project_title), encoding="utf-8")
         exported_files["drone_gpx"] = str(p.resolve())
-    if args.aicp_csv:
+    if args.aicp_csv and fmt not in ("all", "aicp"):
         aicp_bid = getattr(bible, "master_aicp_bid", None) or getattr(bible, "aicp_bid", None) or synthesize_default_aicp_bid(bible)
         p = out_dir / "aicp_bid_sheet.csv"
         p.write_text(generate_aicp_bid_sheet_csv(aicp_bid), encoding="utf-8")
         exported_files["aicp_csv"] = str(p.resolve())
-    if args.aicp_json:
+    if args.aicp_json and fmt not in ("all", "aicp"):
         aicp_bid = getattr(bible, "master_aicp_bid", None) or getattr(bible, "aicp_bid", None) or synthesize_default_aicp_bid(bible)
         p = out_dir / "aicp_bid_manifest.json"
         p.write_text(generate_aicp_bid_manifest_json(aicp_bid), encoding="utf-8")
         exported_files["aicp_json"] = str(p.resolve())
-    if args.reframe_csv:
+    if args.reframe_csv and fmt not in ("all", "reframe"):
         p = out_dir / "reframe_crop_matrix.csv"
         p.write_text(generate_reframe_matrix_csv(bible), encoding="utf-8")
         exported_files["reframe_csv"] = str(p.resolve())
-    if args.cutdown_edl:
+    if args.cutdown_edl and fmt not in ("all", "reframe"):
         from omni_director.schemas import CutdownFormatType
         p15 = out_dir / "cutdown_15s.edl"
         p06 = out_dir / "cutdown_06s.edl"
@@ -1243,59 +1316,59 @@ def handle_export(args_list: List[str]) -> int:
         p06.write_text(generate_cutdown_edl(bible, CutdownFormatType.BUMPER_06S, fps=args.fps), encoding="utf-8")
         exported_files["cutdown_15s_edl"] = str(p15.resolve())
         exported_files["cutdown_06s_edl"] = str(p06.resolve())
-    if args.reframe_fcpxml:
+    if args.reframe_fcpxml and fmt not in ("all", "reframe"):
         p = out_dir / "reframe_9x16.fcpxml"
         p.write_text(generate_reframe_fcpxml(bible, fps=args.fps), encoding="utf-8")
         exported_files["reframe_fcpxml"] = str(p.resolve())
-    if args.reframe_json:
+    if args.reframe_json and fmt not in ("all", "reframe"):
         p = out_dir / "delivery_reframe_manifest.json"
         p.write_text(generate_reframe_manifest_json(bible), encoding="utf-8")
         exported_files["reframe_json"] = str(p.resolve())
-    if args.qc_cert:
+    if args.qc_cert and fmt not in ("all", "qc"):
         p = out_dir / "broadcast_qc_certificate.md"
         p.write_text(generate_qc_certificate_md(bible), encoding="utf-8")
         exported_files["qc_cert"] = str(p.resolve())
-    if args.clearance_csv:
+    if args.clearance_csv and fmt not in ("all", "qc"):
         p = out_dir / "rights_clearance_matrix.csv"
         p.write_text(generate_clearance_matrix_csv(bible), encoding="utf-8")
         exported_files["clearance_csv"] = str(p.resolve())
-    if args.qc_json:
+    if args.qc_json and fmt not in ("all", "qc"):
         p = out_dir / "broadcast_qc_manifest.json"
         p.write_text(generate_qc_manifest_json(bible), encoding="utf-8")
         exported_files["qc_json"] = str(p.resolve())
-    if args.continuity_csv:
+    if args.continuity_csv and fmt not in ("all", "continuity"):
         p = out_dir / "continuity_log.csv"
         p.write_text(generate_continuity_log_csv(bible), encoding="utf-8")
         exported_files["continuity_csv"] = str(p.resolve())
-    if args.blocking_svg:
+    if args.blocking_svg and fmt not in ("all", "continuity"):
         p = out_dir / "blocking_floorplan.svg"
         p.write_text(generate_blocking_floorplan_svg(bible), encoding="utf-8")
         exported_files["blocking_svg"] = str(p.resolve())
-    if args.continuity_json:
+    if args.continuity_json and fmt not in ("all", "continuity"):
         p = out_dir / "continuity_manifest.json"
         p.write_text(generate_continuity_manifest_json(bible), encoding="utf-8")
         exported_files["continuity_json"] = str(p.resolve())
-    if args.review_edl:
+    if args.review_edl and fmt not in ("all", "review"):
         p = out_dir / "review_markers.edl"
         p.write_text(generate_resolve_marker_edl(bible, fps=args.fps), encoding="utf-8")
         exported_files["review_edl"] = str(p.resolve())
-    if args.review_fcpxml:
+    if args.review_fcpxml and fmt not in ("all", "review"):
         p = out_dir / "review_markers.fcpxml"
         p.write_text(generate_review_fcpxml_markers(bible, fps=args.fps), encoding="utf-8")
         exported_files["review_fcpxml"] = str(p.resolve())
-    if args.review_json:
+    if args.review_json and fmt not in ("all", "review"):
         p = out_dir / "review_notes_frameio.json"
         p.write_text(generate_frameio_review_json(bible), encoding="utf-8")
         exported_files["review_json"] = str(p.resolve())
-    if args.review_csv:
+    if args.review_csv and fmt not in ("all", "review"):
         p = out_dir / "review_notes.csv"
         p.write_text(generate_review_notes_csv(bible), encoding="utf-8")
         exported_files["review_csv"] = str(p.resolve())
-    if args.signoff_md:
+    if args.signoff_md and fmt not in ("all", "review"):
         p = out_dir / "client_signoff_report.md"
         p.write_text(generate_client_signoff_md(bible), encoding="utf-8")
         exported_files["signoff_md"] = str(p.resolve())
-    if args.c2pa_json or args.disclosure_md or args.likeness_csv:
+    if (args.c2pa_json or args.disclosure_md or args.likeness_csv) and fmt not in ("all", "c2pa"):
         from omni_director.tools.c2pa_provenance import (
             generate_ai_disclosure_md,
             generate_c2pa_manifest_json,
@@ -1313,7 +1386,7 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "likeness_consent_ledger.csv"
             p.write_text(generate_likeness_consent_csv(bible), encoding="utf-8")
             exported_files["likeness_csv"] = str(p.resolve())
-    if args.safety_md or args.safety_csv or args.safety_json:
+    if (args.safety_md or args.safety_csv or args.safety_json) and fmt not in ("all", "safety"):
         from omni_director.tools.safety_risk import (
             generate_safety_bulletin_md,
             generate_safety_jsa_csv,
@@ -1331,7 +1404,7 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "safety_risk_manifest.json"
             p.write_text(generate_safety_manifest_json(bible), encoding="utf-8")
             exported_files["safety_json"] = str(p.resolve())
-    if args.i18n_json or args.adr_csv or args.ttml:
+    if (args.i18n_json or args.adr_csv or args.ttml) and fmt not in ("all", "i18n"):
         from omni_director.tools.localization_adr import (
             export_adr_cue_sheet_csv,
             export_imsc1_ttml,
@@ -1349,7 +1422,7 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "subtitles_localized.ttml"
             export_imsc1_ttml(bible, p, locale=target_locales[0] if target_locales else None)
             exported_files["subtitles_localized_ttml"] = str(p.resolve())
-    if args.spotting_json or args.spotting_csv or args.spotting_md or args.split_edl:
+    if (args.spotting_json or args.spotting_csv or args.spotting_md or args.split_edl) and fmt not in ("all", "spotting"):
         from omni_director.tools.editorial_spotting import (
             export_split_edit_edl,
             export_spotting_cue_sheet_csv,
@@ -1372,7 +1445,7 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "timeline_split_edits.edl"
             export_split_edit_edl(bible, p, fps=args.fps)
             exported_files["timeline_split_edits_edl"] = str(p.resolve())
-    if args.s3d_csv or args.spatial_manifest:
+    if (args.s3d_csv or args.spatial_manifest) and fmt not in ("all", "s3d"):
         from omni_director.tools.stereoscopic_3d import export_s3d_csv, export_spatial_manifest_json
         if args.s3d_csv:
             p = out_dir / "s3d_parallax_log.csv"
@@ -1382,7 +1455,7 @@ def handle_export(args_list: List[str]) -> int:
             p = out_dir / "spatial_video_manifest.json"
             export_spatial_manifest_json(bible, p)
             exported_files["spatial_manifest"] = str(p.resolve())
-    if args.ad_vtt or args.ad_csv or args.ad_manifest:
+    if (args.ad_vtt or args.ad_csv or args.ad_manifest) and fmt not in ("all", "ad", "ad-vtt"):
         from omni_director.tools.accessibility_ad import (
             export_accessibility_manifest_json,
             export_ad_script_csv,
@@ -1574,6 +1647,34 @@ def handle_export(args_list: List[str]) -> int:
             _write_prompt_ab_artifact("prompt-variant-csv")
         if args.prompt_coherence_md and fmt != "prompt-coherence-md":
             _write_prompt_ab_artifact("prompt-coherence-md")
+    if args.script_supervisor and fmt not in ("all", "script-supervisor", "dailies", "facing-pages", "dpr"):
+        from omni_director.tools.script_supervisor import export_script_supervisor_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_script_supervisor_bundle(bible, out_dir).items()}
+        )
+    elif not args.script_supervisor and fmt not in ("all", "script-supervisor", "dailies", "facing-pages", "dpr"):
+        if args.dailies_json and fmt != "dailies-json":
+            _write_script_supervisor_artifact("dailies-json")
+        if args.camera_sound_csv and fmt != "camera-sound-csv":
+            _write_script_supervisor_artifact("camera-sound-csv")
+        if args.facing_pages_md and fmt != "facing-pages-md":
+            _write_script_supervisor_artifact("facing-pages-md")
+        if args.dpr_md and fmt != "dpr-md":
+            _write_script_supervisor_artifact("dpr-md")
+    if args.foley_me and fmt not in ("all", "foley-me", "foley", "me-stems", "daw-tracks"):
+        from omni_director.tools.foley_me_delivery import export_foley_me_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_foley_me_bundle(bible, out_dir).items()}
+        )
+    elif not args.foley_me and fmt not in ("all", "foley-me", "foley", "me-stems", "daw-tracks"):
+        if args.foley_me_json and fmt != "foley-me-json":
+            _write_foley_me_artifact("foley-me-json")
+        if args.foley_cue_csv and fmt != "foley-cue-csv":
+            _write_foley_me_artifact("foley-cue-csv")
+        if args.daw_track_csv and fmt != "daw-track-csv":
+            _write_foley_me_artifact("daw-track-csv")
+        if args.me_qc_md and fmt != "me-qc-md":
+            _write_foley_me_artifact("me-qc-md")
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()

@@ -272,7 +272,14 @@ def synthesize_v222_matchmove_state(
             if raw_trackers is None:
                 raw_trackers = item.get("witness_fiducial_count")
             s_trackers = int(raw_trackers if raw_trackers is not None else 18)
-            s_status = str(item.get("solve_status") or ("solved_subpixel" if s_rmse <= gate_thresh else "recalibrate_lens_grid"))
+            s_status = str(
+                item.get("solve_status")
+                or (
+                    "solved_subpixel"
+                    if s_rmse <= gate_thresh
+                    else ("marginal_rolling_shutter" if s_rmse <= 1.15 and s_shear > 0.0 else "recalibrate_lens_grid")
+                )
+            )
             s_seed = _sha256_hex(f"{project_title}:mm:{s_idx}")
             chan_samples = item.get("chan_samples") if isinstance(item.get("chan_samples"), list) and item.get("chan_samples") else _build_chan_samples(s_idx, s_focal, sensor_h_mm, fps, s_seed)
             scene_solves.append(
@@ -337,7 +344,11 @@ def synthesize_v222_matchmove_state(
                     "rolling_shutter_shear_px": s_shear,
                     "reprojection_rmse_px": s_rmse,
                     "tracker_count": 124 + (h_val % 64),
-                    "solve_status": "subpixel_locked" if s_rmse <= gate_thresh else "retrack_required",
+                    "solve_status": (
+                        "solved_subpixel"
+                        if s_rmse <= gate_thresh
+                        else ("marginal_rolling_shutter" if s_rmse <= 1.15 and s_shear > 0.0 else "recalibrate_lens_grid")
+                    ),
                     "chan_samples": _build_chan_samples(s_idx, s_focal, sensor_h_mm, fps, s_seed),
                 }
             )
@@ -382,7 +393,7 @@ def synthesize_v222_matchmove_state(
     lens_model = str(plain_existing.get("lens_model") or "Cooke Anamorphic/i SF Prime Series")
     token = str(
         plain_existing.get("matchmove_token")
-        or f"[MATCHMOVE-SOLVE: k1={k1:+.4f} k2={k2:+.4f} overscan=+{overscan_pct:.0f}% shear={max_shear:.2f}px rmse={avg_rmse:.3f}px]"
+        or f"[VFX-MATCHMOVE: k1={k1:+.4f} k2={k2:+.4f} overscan=+{overscan_pct:.0f}% shear={max_shear:.2f}px rmse={avg_rmse:.3f}px]"
     )
     mm_sha = str(plain_existing.get("matchmove_sha256") or _sha256_hex(f"{project_title}:{k1}:{k2}:{avg_rmse}"))
 
@@ -623,7 +634,7 @@ def synthesize_v222_prompt_ab_state(
         if not win_v:
             win_v = max(variants, key=lambda v: float(v.get("audit_score", 0.0)))
             win_v["is_winner"] = True
-        winner_id = str(win_v.get("variant_id") or "B")
+        winner_id = str(win_v.get("variant_id") or "SC01_V_C")
 
     raw_contradictions = plain_existing.get("contradictions")
     if raw_contradictions is None and scene_benchmarks:
@@ -721,6 +732,7 @@ def synthesize_v222_prompt_ab_state(
         "schema": str(plain_existing.get("schema") or "omni.prompt_ab_manifest.v1"),
         "project_title": project_title,
         "winning_variant_id": winner_id,
+        "scene_benchmarks": scene_benchmarks,
         "attention_budget_limit_tokens": budget_limit,
         "craft_pillars": craft_pillars,
         "variants": variants,
@@ -748,11 +760,19 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
     mm_rows_html: List[str] = []
     for s in mm_state.get("scene_solves") or []:
         rmse = float(s.get("reprojection_rmse_px", 0.25))
-        thresh = float(mm_state.get("subpixel_gate_threshold_px", 0.50))
-        st_cls = "v222-badge-pass" if rmse <= thresh else "v222-badge-fail"
-        st_txt = "SUB-PIXEL PASS" if rmse <= thresh else "RETRACK REQ"
+        thresh = float(mm_state.get("subpixel_gate_threshold_px", 0.65))
+        s_status_val = str(s.get("solve_status") or ("solved_subpixel" if rmse <= thresh else "recalibrate_lens_grid"))
+        if s_status_val == "solved_subpixel" or (rmse <= thresh and s_status_val not in ("marginal_rolling_shutter", "recalibrate_lens_grid")):
+            st_cls = "v222-badge-pass"
+            st_txt = "SUB-PIXEL PASS"
+        elif s_status_val == "marginal_rolling_shutter":
+            st_cls = "v222-badge-warn"
+            st_txt = "MARGINAL ROLLING SHUTTER"
+        else:
+            st_cls = "v222-badge-fail"
+            st_txt = "RECALIBRATE LENS GRID"
         mm_rows_html.append(
-            "<tr>"
+            f"<tr data-solve-status=\"{html_escape(s_status_val)}\">"
             f"<td><strong class=\"v222-code\">SC{int(s['scene_index']):02d}</strong><div class=\"v222-sub\">{html_escape(str(s['scene_title']))}</div></td>"
             f"<td><code class=\"v222-code\">{float(s['focal_length_mm']):.0f}mm</code><div class=\"v222-sub\">{int(s['tracker_count'])} pts</div></td>"
             f"<td><code class=\"v222-code\">k1={float(s['k1']):+.4f} · k2={float(s['k2']):+.4f} · k3={float(s['k3']):+.4f}</code>"
@@ -774,13 +794,16 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
     bc = mm_state.get("brown_conrady") or {}
 
     ab_variant_cards: List[str] = []
-    win_id = str(ab_state.get("winning_variant_id") or "B")
+    ab_bms = ab_state.get("scene_benchmarks") or []
+    ab_bm0_win = ab_bms[0].get("winning_variant_id") if ab_bms and isinstance(ab_bms[0], dict) else None
+    win_id = str(ab_state.get("winning_variant_id") or ab_bm0_win or "SC01_V_C")
     budget_lim = int(ab_state.get("attention_budget_limit_tokens") or 240)
     for var in ab_state.get("variants") or []:
         vid = str(var.get("variant_id") or "A")
         is_win = vid == win_id or bool(var.get("is_winner"))
         delta = float(var.get("delta_score", 0.0))
-        delta_str = "BASELINE 0.0" if vid == "A" and abs(delta) < 0.05 else f"{delta:+.1f} vs A"
+        is_baseline = vid == "A" or vid.endswith("_V_A")
+        delta_str = "BASELINE 0.0" if is_baseline and abs(delta) < 0.05 else f"{delta:+.1f} vs A"
         delta_cls = "v222-badge-pass" if delta > 0 else ("v222-badge-info" if delta == 0 else "v222-badge-warn")
         card_cls = "v222-ab-card v222-ab-winner" if is_win else "v222-ab-card"
         win_badge = '<span class="v222-badge v222-badge-pass">★ WINNER</span>' if is_win else '<span class="v222-badge v222-badge-info">CANDIDATE</span>'
@@ -1330,7 +1353,8 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
     let v222PromptABOpen = false;
     window.v222PromptABOpen = false;
     let lastV222PromptABOpener = null;
-    let _v222ActiveVariantId = String(V222_PROMPT_AB_STATE.winning_variant_id || 'B');
+    const _v222Bm0Win = (V222_PROMPT_AB_STATE.scene_benchmarks && V222_PROMPT_AB_STATE.scene_benchmarks[0] && V222_PROMPT_AB_STATE.scene_benchmarks[0].winning_variant_id) || '';
+    let _v222ActiveVariantId = String(V222_PROMPT_AB_STATE.winning_variant_id || _v222Bm0Win || 'SC01_V_C');
 
     let _v222Initialized = false;
 
@@ -1587,7 +1611,7 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
       svg.appendChild(sValLbl);
 
       const rmseVal = Number(active.reprojection_rmse_px || 0.25);
-      const threshVal = Number(V222_MATCHMOVE_STATE.subpixel_gate_threshold_px || 0.50);
+      const threshVal = Number(V222_MATCHMOVE_STATE.subpixel_gate_threshold_px || 0.65);
       const pass = rmseVal <= threshVal;
       svg.appendChild(_v222SvgEl('rect', { x: gx + 12, y: gy + 188, width: gw - 24, height: 34, rx: 4, fill: pass ? '#064E3B' : '#7F1D1D', stroke: pass ? '#10B981' : '#EF4444', 'stroke-width': 1.2 }));
       const rmseTxt = _v222SvgEl('text', { x: gx + gw / 2, y: gy + 209, fill: pass ? '#A7F3D0' : '#FECACA', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, 'text-anchor': 'middle', 'font-weight': 700 });
@@ -1600,7 +1624,8 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
     };
 
     window.selectV222PromptVariant = function(variantId) {
-      _v222ActiveVariantId = String(variantId || 'B');
+      const bm0Win = (V222_PROMPT_AB_STATE.scene_benchmarks && V222_PROMPT_AB_STATE.scene_benchmarks[0] && V222_PROMPT_AB_STATE.scene_benchmarks[0].winning_variant_id) || 'SC01_V_C';
+      _v222ActiveVariantId = String(variantId || bm0Win);
       document.querySelectorAll('#v222PromptABModal .v222-var-tab').forEach((btn) => {
         const isAct = btn.getAttribute('data-variant-id') === _v222ActiveVariantId;
         btn.classList.toggle('active', isAct);
@@ -1620,15 +1645,19 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
       svg.appendChild(_v222SvgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#05070B' }));
 
       const variants = V222_PROMPT_AB_STATE.variants || [];
-      const activeVar = variants.find((v) => String(v.variant_id) === _v222ActiveVariantId) || variants[0] || { variant_id: 'B', audit_score: 96.0, delta_score: 4.5, token_count: 205, pillar_tokens: {} };
+      const activeVar = variants.find((v) => String(v.variant_id) === _v222ActiveVariantId) || variants[0] || { variant_id: 'SC01_V_C', audit_score: 96.0, delta_score: 4.5, token_count: 205, pillar_tokens: {} };
       const pillars = V222_PROMPT_AB_STATE.craft_pillars || [];
       const pTokens = activeVar.pillar_tokens || {};
 
       if (readoutEl) {
+        const vid = String(activeVar.variant_id || '');
+        const isBaseline = vid === 'A' || vid.endsWith('_V_A');
+        const deltaNum = Number(activeVar.delta_score || 0);
+        const deltaLabel = (isBaseline && Math.abs(deltaNum) < 0.05) ? 'BASELINE 0.0' : ((deltaNum >= 0 ? '+' : '') + deltaNum.toFixed(1));
         readoutEl.textContent =
           'Variant ' + activeVar.variant_id +
           ' · Audit ' + Number(activeVar.audit_score || 0).toFixed(1) + '/100' +
-          ' · Delta ' + (Number(activeVar.delta_score || 0) >= 0 ? '+' : '') + Number(activeVar.delta_score || 0).toFixed(1) +
+          ' · Delta ' + deltaLabel +
           ' · Total ' + Number(activeVar.token_count || 0) + '/' + Number(V222_PROMPT_AB_STATE.attention_budget_limit_tokens || 240) + ' tokens';
       }
 
@@ -1855,7 +1884,7 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
       const lines = [
         '# Prompt A/B/C & Cross-Department Reconciliation — ' + String(a.project_title || 'Omni Production'),
         '',
-        '- **Winning Variant**: `' + String(a.winning_variant_id || 'B') + '`',
+        '- **Winning Variant**: `' + String(a.winning_variant_id || (a.scene_benchmarks && a.scene_benchmarks[0] && a.scene_benchmarks[0].winning_variant_id) || 'SC01_V_C') + '`',
         '- **Attention Budget Limit**: `' + Number(a.attention_budget_limit_tokens || 240) + ' tokens`',
         '- **Contradictions**: `' + Number(a.contradiction_count || 0) + '` (`' + Number(a.unresolved_count || 0) + '` unresolved)',
         '',

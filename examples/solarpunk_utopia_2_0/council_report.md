@@ -1,6 +1,6 @@
 # Product Council Audit Report: Solarpunk Architectural Sanctuary Featur
 
-**Version**: 2.22.0 | **Timestamp**: `2026-11-30T09:39:17.233993+00:00`
+**Version**: 2.23.0 | **Timestamp**: `2026-12-01T09:53:31.595168+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 57 | FDE review completed with score 25.0/25.0. 57 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 38 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 40 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 50 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 61 | FDE review completed with score 25.0/25.0. 61 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 41 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 42 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 53 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -51,6 +51,8 @@
 - [INFO] **usd_stage_delivery**: ASWF OpenUSD deliverables (#usda 1.0, stage manifest JSON, rigging report MD) verified on disk: production_stage.usda, usd_stage_manifest.json, stage_rigging_report.md.
 - [INFO] **vfx_matchmove_delivery**: VFX Matchmove deliverables (manifest JSON, .chan camera solve) verified on disk: vfx_matchmove_manifest.json, camera_track_solve.chan.
 - [INFO] **prompt_ab_delivery**: Prompt A/B & Attention-Budget benchmark verified on disk: prompt_ab_benchmark.json.
+- [INFO] **script_supervisor_delivery**: Script Supervisor & DPR deliverables verified on disk: dailies_c2c_manifest.json, camera_sound_report.csv, script_supervisor_facing_pages.md, daily_progress_report.md.
+- [INFO] **foley_me_delivery**: Foley Contact-Frame & International M&E deliverables verified on disk: foley_me_manifest.json, foley_cue_sheet.csv, daw_track_sheet.csv, me_international_qc_report.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (2 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 2 scenes, manifest_signed=True).
@@ -62,17 +64,19 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (2 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=4).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (2 cues, max_wpm=120.0, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=b81dcf5a8c34..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=3a37b2648281..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (2 job(s), 2026 Model Matrix compliant, overall_qa_score=96.7, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-a069576b42, 10 board(s), domain=architectural_sanctuary).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-07cd581ff9f3, assets=12 with 64-char SHA-256 digests, cpls=8).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=2, scene_profiles=2, monotonic_keyframes=8).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-7675b27d, scene_scopes=2, mean_dE2000=0.31).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-8a10a697, oxum=554609.161, entries=161 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-7cb2b718, oxum=587077.169, entries=169 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Architectural Sanctuary Sanctuary, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=27, min_clearance=2.37m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=2, rmse_px=0.292, solve_passed=True).
 - [INFO] **prompt_ab_schema**: MasterPromptAbManifest verified (scene_benchmarks=2, attention_efficiency=98.78).
+- [INFO] **script_supervisor_schema**: MasterScriptSupervisorManifest verified (scenes=2, mags=2, eighths=2/8, circled=2, data_gb=3.52).
+- [INFO] **foley_me_schema**: MasterFoleyMeManifest verified (scenes=2, tracks=6, cues=8, max_bleed=-69.10dBFS <= -60.0, me_gate_passed=True).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -98,11 +102,13 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=220.0 Mbps <= 250.0 Mbps, assets=12, cpls=8).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=3.00, EV jump ceiling=0.70 stops, mean_dE2000=0.31).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-8a10a697, oxum=554609.161, artifacts=161).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-7cb2b718, oxum=587077.169, artifacts=169).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Architectural Sanctuary Sanctuary, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=29.8<=36.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=27, min_clearance=2.37m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=2, rmse_px=0.292, solve_passed=True).
 - [INFO] **prompt_ab_schema_compliance**: Prompt A/B & Attention-Budget harness verified with zero legacy 3.1 strings (scenes=2, attention_efficiency=98.78).
+- [INFO] **script_supervisor_schema_compliance**: Script Supervisor & DPR contract verified (scenes=2, mags=2, circled=2, data=3.52GB).
+- [INFO] **foley_me_schema_compliance**: Foley Contact-Frame & International M&E contract verified (scenes=2, max_bleed=-69.10dBFS <= -60.0, me_gate_passed=True).
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 2 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 2 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 2 scene(s).
@@ -113,6 +119,7 @@
 - [INFO] **audit_report_scopes_and_vault_compliance**: Bundle audit_reports verified color_scopes_compliant=True and archive_vault_compliant=True across 2 scene(s).
 - [INFO] **audit_report_location_and_usd_compliance**: Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across 2 scene(s).
 - [INFO] **audit_report_matchmove_and_prompt_ab_compliance**: Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across 2 scene(s).
+- [INFO] **audit_report_script_supervisor_and_foley_me_compliance**: Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across 2 scene(s).
 
 ### COUNCIL-STRATEGIST
 - [INFO] **domain_color_grading**: Deterministic ASC CDL look preset aligned: 'ColorLookPreset.REC709_NEUTRAL' for domain 'architectural_sanctuary'.
@@ -149,11 +156,13 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'architectural_sanctuary' (profile=ST_2067_21_App2E, cpls=8, deduplicated_picture_reuse_pct=87.5%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'architectural_sanctuary' (register=BASS, music_duck=-7.5 dB, ad_ducking_kfs=8).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'architectural_sanctuary' (std=rec709_24, dE2000<=3.00, EV<=0.70).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-11-29).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-11-30).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=2.37m >= 1.00m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'architectural_sanctuary' (shutter=standard_cmos_7ms, rmse=0.292px <= 0.65px).
 - [INFO] **domain_prompt_ab_calibration**: Prompt A/B calibrated for 'architectural_sanctuary' (strategy=conflict_reconciled, attention_eff=98.8%, coherence_lift=+1.18).
+- [INFO] **domain_script_supervisor_calibration**: Script Supervisor & DPR calibrated for 'architectural_sanctuary' (codec=ProRes 4444 XQ, hours_since_meal=5.00h).
+- [INFO] **domain_foley_me_calibration**: Foley & International M&E calibrated for 'architectural_sanctuary' (surface=oak_timber, max_bleed=-69.10dBFS <= -60.0, me_gate_passed=True).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -195,9 +204,11 @@
 - [INFO] **animatic_usd_stage_hud**: ASWF OpenUSD 3D Stage & Collision Gate HUD verified (#btn-usd-stage / #usdStageModal / #v221-usd-stage-svg / Command Palette 'usdstage').
 - [INFO] **animatic_vfx_matchmove_hud**: VFX Matchmove & Brown-Conrady ST-Map HUD verified (#v222MatchmoveBtn / #v222MatchmoveModal / #v222-matchmove-svg / Command Palette 'matchmove').
 - [INFO] **animatic_prompt_ab_hud**: Prompt A/B & Attention-Budget Coherence HUD verified (#v222PromptABBtn / #v222PromptABModal / #v222-prompt-ab-svg / Command Palette 'promptab').
+- [INFO] **animatic_script_supervisor_hud**: Script Supervisor & C2C Dailies HUD verified (#btn-v223-script-supervisor / #v223ScriptSupervisorModal / #v223-script-supervisor-svg / Command Palette 'scriptsupervisor').
+- [INFO] **animatic_foley_me_hud**: Foley Contact-Frame & International M&E QC HUD verified (#btn-v223-foley-me / #v223FoleyMeModal / #v223-foley-me-svg / Command Palette 'foleyme').
 - [INFO] **animatic_departmental_toolbar**: Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).
 - [INFO] **animatic_blocking_dialogs**: Zero blocking JS dialog calls (alert/confirm/prompt) verified.
-- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 74 key checks.
+- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 76 key checks.
 - [INFO] **animatic_hotkeys_wn**: Blocking [W] and Client Review [N] keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_yz**: C2PA Provenance [Y] and On-Set Safety JSA [Z] keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_ij**: Localization & ADR [I] and Editorial Spotting [J] keyboard hotkeys verified.
@@ -206,6 +217,7 @@
 - [INFO] **animatic_hotkeys_braces**: IMF/DCP Mastering [}] and Voice Casting & Ducking [{] global keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_plus_colon**: Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_hash_pct**: VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.
+- [INFO] **animatic_hotkeys_caret_amp**: Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).
 
 ## Senior Product Manager Roadmap & Feature Inspection
@@ -258,3 +270,5 @@
 | `PM-FEAT-042` | **P0** | `implemented` | **ASWF OpenUSD (.usda) 3D Pre-Vis Stage Graph & Spatial Collision Gate**: Implement UsdUpAxisEnum, SpatialClearanceStatusEnum, UsdPrimTransformSpec, SpatialCollisionCheckSpec, SceneUsdStageSpec, and MasterUsdStageManifest schemas; omni_director.tools.usd_stage_export (compile_usd_stage_manifest, synthesize_default_usd_stage_manifest, format_usd_stage_token, export_usda_ascii, export_usd_manifest_json, export_stage_rigging_md, export_usd_stage_bundle); 6-domain calibration via get_domain_usd_stage_profile() & hydrate_location_scout_and_usd_specs(); [USD-STAGE: ...] telemetry token stripping; and the OpenUSD 3D Stage & Collision Gate HUD [~] (#btn-usd-stage, #usdStageModal, #v221-usd-stage-svg). | `omni_director/schemas.py`, `omni_director/tools/usd_stage_export.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v221.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-043` | **P0** | `implemented` | **VFX Matchmove, Brown-Conrady Lens-Grid Distortion (ST-Map) & 3D Camera Solve Engine**: Implement Brown-Conrady lens-grid distortion, per-scene matchmove solve, and master matchmove manifest schemas (master_matchmove / scene.matchmove_solve_spec); omni_director.tools.vfx_matchmove (compile_matchmove_manifest, export_vfx_matchmove_bundle, .chan camera solve & ST-Map JSON exports); 6-domain calibration via get_domain_matchmove_profile() & hydrate_matchmove_and_prompt_ab_specs(); [VFX-MATCHMOVE: ...] telemetry token stripping; and the VFX Matchmove & ST-Map HUD [#] (#v222MatchmoveModal). | `omni_director/schemas.py`, `omni_director/tools/vfx_matchmove.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v222.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-044` | **P0** | `implemented` | **Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Department Coherence Harness**: Implement Prompt A/B variant, per-scene experimentation, and master benchmark manifest schemas (master_prompt_ab / scene.prompt_ab_spec); omni_director.tools.prompt_ab_harness (compile_prompt_ab_manifest, export_prompt_ab_bundle, prompt_ab_benchmark.json export); 6-domain calibration via get_domain_prompt_ab_profile() & hydrate_matchmove_and_prompt_ab_specs(); [PROMPT-AB: ...] telemetry token stripping; and the Prompt A/B & Attention-Budget HUD [%] (#v222PromptABModal). | `omni_director/schemas.py`, `omni_director/tools/prompt_ab_harness.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v222.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-045` | **P0** | `implemented` | **Script Supervisor Continuity, Camera Mag/Dailies Ledger & DPR Engine**: Implement MediaMagazineSpec, CameraTakeLogSpec, SceneScriptSupervisorSpec, DailyProgressReportSpec, and MasterScriptSupervisorManifest schemas (master_script_supervisor / scene.script_supervisor_spec); omni_director.tools.script_supervisor (compile_script_supervisor_manifest, export_dailies_c2c_json, export_camera_sound_csv, export_facing_pages_md, export_daily_progress_report_md, export_script_supervisor_bundle); 6-domain calibration via get_domain_script_supervisor_profile() & hydrate_script_supervisor_and_foley_me_specs(); [SCRIPT-SUPERVISOR: ...] telemetry token stripping; and the Script Supervisor & C2C Dailies Ledger HUD [^] (#v223ScriptSupervisorModal, #btn-v223-script-supervisor, #v223-script-supervisor-svg). | `omni_director/schemas.py`, `omni_director/tools/script_supervisor.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v223.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-046` | **P0** | `implemented` | **Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix**: Implement FoleySurfaceMaterialEnum, FoleySyncClassEnum, MeBleedStatusEnum, FoleyContactCueSpec, DawTrackBusSpec, SceneMeDeliverySpec, and MasterFoleyMeManifest schemas (master_foley_me / scene.foley_me_spec); omni_director.tools.foley_me_delivery (compile_foley_me_manifest, compute_foley_contact_frames, estimate_dialogue_bleed_isolation_db, compute_me_stem_lufs, export_foley_me_json, export_foley_cue_sheet_csv, export_daw_track_sheet_csv, export_me_qc_report_md, export_foley_me_bundle); 6-domain calibration via get_domain_foley_me_profile() & hydrate_script_supervisor_and_foley_me_specs(); [FOLEY-ME: ...] telemetry token stripping; and the Foley Contact-Frame & International M&E QC HUD [&] (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg). | `omni_director/schemas.py`, `omni_director/tools/foley_me_delivery.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v223.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |

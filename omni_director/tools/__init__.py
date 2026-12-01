@@ -522,6 +522,42 @@ from omni_director.tools.html_hud_v222 import (
     synthesize_v222_matchmove_state,
     synthesize_v222_prompt_ab_state,
 )
+from omni_director.tools.script_supervisor import (
+    compile_script_supervisor_manifest,
+    compute_dual_offload_minutes,
+    compute_media_footprint_gb,
+    compute_script_eighths,
+    evaluate_meal_penalty_window,
+    export_camera_sound_csv,
+    export_dailies_c2c_json,
+    export_daily_progress_report_md,
+    export_facing_pages_md,
+    export_script_supervisor_bundle,
+    format_script_supervisor_token,
+    synthesize_default_script_supervisor_manifest,
+)
+from omni_director.tools.foley_me_delivery import (
+    ME_BLEED_CEILING_DBFS,
+    compile_foley_me_manifest,
+    compute_foley_contact_frames,
+    compute_me_stem_lufs,
+    estimate_dialogue_bleed_isolation_db,
+    export_daw_track_sheet_csv,
+    export_foley_cue_sheet_csv,
+    export_foley_me_bundle,
+    export_foley_me_json,
+    export_me_qc_report_md,
+    format_foley_me_token,
+    synthesize_default_foley_me_manifest,
+)
+from omni_director.tools.html_hud_v223 import (
+    build_v223_hud_bundle,
+    build_v223_hud_css,
+    build_v223_hud_html,
+    build_v223_hud_js,
+    synthesize_v223_foley_me_state,
+    synthesize_v223_script_supervisor_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -987,5 +1023,38 @@ __all__ = [
     "synthesize_v222_matchmove_state",
     "synthesize_v222_prompt_ab_state",
     "build_v222_hud_bundle",
+    # Script Supervisor Continuity Log, Camera Report & DPR Engine (PM-FEAT-045)
+    "compute_script_eighths",
+    "compute_media_footprint_gb",
+    "compute_dual_offload_minutes",
+    "evaluate_meal_penalty_window",
+    "format_script_supervisor_token",
+    "compile_script_supervisor_manifest",
+    "synthesize_default_script_supervisor_manifest",
+    "export_dailies_c2c_json",
+    "export_camera_sound_csv",
+    "export_facing_pages_md",
+    "export_daily_progress_report_md",
+    "export_script_supervisor_bundle",
+    # Foley Cue Sheet, Surface Material Acoustics & M&E Stem Delivery (PM-FEAT-046)
+    "ME_BLEED_CEILING_DBFS",
+    "compute_foley_contact_frames",
+    "estimate_dialogue_bleed_isolation_db",
+    "compute_me_stem_lufs",
+    "format_foley_me_token",
+    "compile_foley_me_manifest",
+    "synthesize_default_foley_me_manifest",
+    "export_foley_me_json",
+    "export_foley_cue_sheet_csv",
+    "export_daw_track_sheet_csv",
+    "export_me_qc_report_md",
+    "export_foley_me_bundle",
+    # Dark-Room Cinema v2.23.0 HUD (PM-FEAT-045 & PM-FEAT-046)
+    "synthesize_v223_script_supervisor_state",
+    "synthesize_v223_foley_me_state",
+    "build_v223_hud_css",
+    "build_v223_hud_html",
+    "build_v223_hud_js",
+    "build_v223_hud_bundle",
 ]
 

@@ -101,6 +101,17 @@ SAFE_KEYS = {
     "prompt_ab_mean_lift_pts",
     "prompt_ab_conflicts_count",
     "prompt_ab_mean_attention_eff",
+    "script_supervisor_compliant",
+    "total_camera_data_gb",
+    "completed_eighths",
+    "circled_prints_count",
+    "total_script_eighths",
+    "meal_penalty_risk_count",
+    "foley_me_compliant",
+    "total_foley_cues",
+    "max_dialogue_bleed_dbfs",
+    "me_gate_passed",
+    "me_compliant_scenes",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -308,6 +319,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "prompt_ab_benchmark.json",
     "prompt_variant_matrix.csv",
     "prompt_coherence_report.md",
+    # PM-FEAT-045: Dailies C2C, Script Supervisor Facing Pages & Daily Progress Report
+    "dailies_c2c_manifest.json",
+    "camera_sound_report.csv",
+    "script_supervisor_facing_pages.md",
+    "daily_progress_report.md",
+    # PM-FEAT-046: Foley Cueing, DAW Track Sheet & International M&E Stem QC
+    "foley_me_manifest.json",
+    "foley_cue_sheet.csv",
+    "daw_track_sheet.csv",
+    "me_international_qc_report.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

@@ -2072,6 +2072,16 @@ def build_v217_hud_bundle(bible: Any) -> Dict[str, str]:
       const mOtio = document.getElementById('modal-otio-coherence');
       _v217TrapFocus(mMgs, () => toggleMotionGfxHUD(false));
       _v217TrapFocus(mOtio, () => toggleOtioCoherenceHUD(false));
+      if (mMgs) {
+        mMgs.addEventListener('click', (e) => {
+          if (e.target === mMgs) toggleMotionGfxHUD(false);
+        });
+      }
+      if (mOtio) {
+        mOtio.addEventListener('click', (e) => {
+          if (e.target === mOtio) toggleOtioCoherenceHUD(false);
+        });
+      }
 
       document.querySelectorAll('#mgs-cue-tbody .v217-cue-row').forEach((row) => {
         row.addEventListener('keydown', (e) => {

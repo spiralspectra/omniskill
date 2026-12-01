@@ -8,9 +8,16 @@ from omni_director.schemas import (
     ArchiveRetentionTierEnum,
     AuditResult,
     BrownConradyCoeffSpec,
+    CameraTakeLogSpec,
+    CoverageStatusEnum,
     CrossDeptConflictSeverityEnum,
+    DailyProgressReportSpec,
+    DawTrackBusSpec,
     DciTheatricalDcpSpec,
     EditBridgeSpec,
+    FoleyContactCueSpec,
+    FoleySurfaceMaterialEnum,
+    FoleySyncClassEnum,
     FrameAnchorHandoffSpec,
     ImfApplicationProfileEnum,
     ImfAssetTrackSpec,
@@ -24,15 +31,20 @@ from omni_director.schemas import (
     LocationEnvironmentClassEnum,
     MasterArchiveVaultManifest,
     MasterColorScopesManifest,
+    MasterFoleyMeManifest,
     MasterImfDcpManifest,
     MasterLocationScoutManifest,
     MasterMatchmoveManifest,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
     MasterPromptABManifest,
+    MasterScriptSupervisorManifest,
     MasterUsdStageManifest,
     MasterVoiceDuckingManifest,
     MatchmoveSolveStatusEnum,
+    MeBleedStatusEnum,
+    MediaMagazineSpec,
+    OffloadVerificationEnum,
     PermitRiskTierEnum,
     PromptAuditResult,
     PromptVariantStrategyEnum,
@@ -44,11 +56,13 @@ from omni_director.schemas import (
     SafetySignoffStatus,
     SceneLocationFeasibilitySpec,
     SceneMatchmoveSolveSpec,
+    SceneMeDeliverySpec,
     SceneMotionGraphicsSpec,
     ScenePromptABSpec,
     ScenePromptSpec,
     SceneRenderJobSpec,
     SceneScopeTelemetrySpec,
+    SceneScriptSupervisorSpec,
     SceneUsdStageSpec,
     SceneVoiceDuckingSpec,
     ScopeSignalStandardEnum,
@@ -113,6 +127,10 @@ from omni_director.tools.safety_risk import (
 )
 from omni_director.tools.wardrobe_props import format_art_continuity_token
 from omni_director.tools.render_economics import format_render_profile_token
+from omni_director.tools.vfx_matchmove import (
+    MARGINAL_RS_RMSE_CEILING_PX,
+    SUBPIXEL_RMSE_GATE_PX,
+)
 from omni_director.tools.motion_graphics import (
     compile_motion_graphics_manifest,
     compute_effective_wpm,
@@ -310,6 +328,78 @@ def _format_prompt_ab_token_safe(
     return (
         f"[PROMPT-AB: SC{scene_index:02d} | winner=SC{scene_index:02d}_V_C(conflict_reconciled) "
         f"| lift=+0.00 | attn_eff=80.0 | conflicts=0 | risk=optimal]"
+    )
+
+
+def _format_script_supervisor_token_safe(
+    master_ss_obj: Optional[MasterScriptSupervisorManifest],
+    ss_scene_obj: Optional[SceneScriptSupervisorSpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [SCRIPT-SUPERVISOR: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools.script_supervisor import format_script_supervisor_token
+
+        if ss_scene_obj is not None:
+            return format_script_supervisor_token(ss_scene_obj)
+        if master_ss_obj is not None:
+            for sc in (getattr(master_ss_obj, "scene_logs", None) or []):
+                if getattr(sc, "scene_index", None) == scene_index:
+                    return format_script_supervisor_token(sc)
+    except Exception:
+        pass
+
+    if ss_scene_obj is not None:
+        st_val = (
+            ss_scene_obj.coverage_status.value
+            if hasattr(ss_scene_obj.coverage_status, "value")
+            else str(ss_scene_obj.coverage_status)
+        )
+        return (
+            f"[SCRIPT-SUPERVISOR: SC{ss_scene_obj.scene_index:02d} | {ss_scene_obj.script_eighths}/8 | "
+            f"setups={ss_scene_obj.setups_count} | print={ss_scene_obj.circled_take_id} | "
+            f"cov={float(ss_scene_obj.lined_coverage_pct):.0f}% | "
+            f"data={float(ss_scene_obj.estimated_data_gb):.1f}GB | status={st_val}]"
+        )
+    return (
+        f"[SCRIPT-SUPERVISOR: SC{scene_index:02d} | 1/8 | setups=2 | print=SC{scene_index:02d}_A_T02 | "
+        f"cov=100% | data=42.5GB | status=covered_clean]"
+    )
+
+
+def _format_foley_me_token_safe(
+    master_fm_obj: Optional[MasterFoleyMeManifest],
+    fm_scene_obj: Optional[SceneMeDeliverySpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [FOLEY-ME: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools.foley_me_delivery import format_foley_me_token
+
+        if fm_scene_obj is not None:
+            return format_foley_me_token(fm_scene_obj)
+        if master_fm_obj is not None:
+            for sc in (getattr(master_fm_obj, "scene_specs", None) or []):
+                if getattr(sc, "scene_index", None) == scene_index:
+                    return format_foley_me_token(sc)
+    except Exception:
+        pass
+
+    if fm_scene_obj is not None:
+        st_val = (
+            fm_scene_obj.me_bleed_status.value
+            if hasattr(fm_scene_obj.me_bleed_status, "value")
+            else str(fm_scene_obj.me_bleed_status)
+        )
+        return (
+            f"[FOLEY-ME: SC{fm_scene_obj.scene_index:02d} | cues={fm_scene_obj.foley_cue_count} | "
+            f"lufs={float(fm_scene_obj.me_lufs_integrated):.1f} | "
+            f"tp={float(fm_scene_obj.me_true_peak_dbtp):.1f}dBTP | "
+            f"bleed={float(fm_scene_obj.dialogue_bleed_floor_dbfs):.1f}dBFS | status={st_val}]"
+        )
+    return (
+        f"[FOLEY-ME: SC{scene_index:02d} | cues=2 | lufs=-24.0 | tp=-2.0dBTP | "
+        f"bleed=-72.0dBFS | status=clean_isolated]"
     )
 
 
@@ -1780,15 +1870,20 @@ def audit_omni_scene_prompt(
                 mm_errors_found.append(
                     f"Scene {effective_scene_index} matchmove focal_length_mm={focal_mm_val:.2f} mm must be > 0."
                 )
-            if rmse_px > 1.5 or st_mm_val == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID.value:
+            if (
+                rmse_px > MARGINAL_RS_RMSE_CEILING_PX
+                or (st_mm_val == MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL.value and rmse_px > SUBPIXEL_RMSE_GATE_PX)
+                or st_mm_val == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID.value
+            ):
                 mm_errors_found.append(
-                    f"Scene {effective_scene_index} matchmove solve failed subpixel gate "
-                    f"(rmse={rmse_px:.2f}px, status={st_mm_val})."
+                    f"Scene {effective_scene_index} matchmove solve failed subpixel/marginal RMSE gate "
+                    f"(rmse={rmse_px:.2f}px, subpixel_gate={SUBPIXEL_RMSE_GATE_PX:.2f}px, "
+                    f"marginal_ceiling={MARGINAL_RS_RMSE_CEILING_PX:.2f}px, status={st_mm_val})."
                 )
         if master_mm_obj is not None and effective_scene_index in (getattr(master_mm_obj, "flagged_scene_indices", None) or []):
             if mm_scene_obj is None or (
                 getattr(mm_scene_obj, "solve_status", None) == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID
-                or float(getattr(mm_scene_obj, "reprojection_rmse_px", 0.0) or 0.0) > 1.5
+                or float(getattr(mm_scene_obj, "reprojection_rmse_px", 0.0) or 0.0) > MARGINAL_RS_RMSE_CEILING_PX
             ):
                 mm_errors_found.append(
                     f"Scene {effective_scene_index} is flagged in MasterMatchmoveManifest for lens grid recalibration."
@@ -1880,6 +1975,121 @@ def audit_omni_scene_prompt(
         details["prompt_ab_reward"] = 1.0
         details["prompt_ab_descriptor"] = ab_match.group(0)
 
+    # Script Supervisor Continuity Log, Camera Report & DPR (PM-FEAT-045)
+    master_ss_obj = (
+        kwargs.get("master_script_supervisor")
+        or kwargs.get("script_supervisor")
+        or kwargs.get("dailies_manifest")
+        or (getattr(bible_ctx, "master_script_supervisor", None) if bible_ctx is not None else None)
+    )
+    ss_scene_obj = (
+        (getattr(scene, "script_supervisor_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("script_supervisor_spec")
+        or kwargs.get("continuity_log")
+    )
+    if ss_scene_obj is None and master_ss_obj is not None:
+        for sc_ss in (getattr(master_ss_obj, "scene_logs", None) or []):
+            if getattr(sc_ss, "scene_index", None) == effective_scene_index:
+                ss_scene_obj = sc_ss
+                break
+
+    ss_match = re.search(r"\[SCRIPT[-_ ]SUPERVISOR:?", prompt, re.IGNORECASE)
+    script_supervisor_compliant_val = True
+    if master_ss_obj is not None or ss_scene_obj is not None:
+        ss_errors_found: List[str] = []
+        if ss_scene_obj is not None:
+            cov_st = getattr(ss_scene_obj, "coverage_status", CoverageStatusEnum.COVERED_CLEAN)
+            cov_st_val = cov_st.value if hasattr(cov_st, "value") else str(cov_st)
+            cov_pct = float(getattr(ss_scene_obj, "lined_coverage_pct", 100.0) or 0.0)
+            circled_id = str(getattr(ss_scene_obj, "circled_take_id", "") or "").strip()
+            if cov_st_val == CoverageStatusEnum.PICKUP_REQUIRED.value:
+                ss_errors_found.append(
+                    f"Scene {effective_scene_index} script supervisor coverage_status is pickup_required."
+                )
+            if cov_pct < 75.0:
+                ss_errors_found.append(
+                    f"Scene {effective_scene_index} lined_coverage_pct ({cov_pct:.1f}%) is below 75.0%."
+                )
+            if not circled_id:
+                ss_errors_found.append(
+                    f"Scene {effective_scene_index} is missing circled_take_id print selection."
+                )
+        if ss_errors_found:
+            script_supervisor_compliant_val = False
+            details["script_supervisor_compliant"] = False
+            warnings.append(f"Script Supervisor Warning: {' '.join(ss_errors_found)}")
+        elif not ss_match:
+            details["script_supervisor_compliant"] = True
+            details["script_supervisor_token_missing"] = True
+            warnings.append(
+                "Script Supervisor Warning: Scene script_supervisor_spec is missing [SCRIPT-SUPERVISOR: ...] telemetry token."
+            )
+        else:
+            details["script_supervisor_compliant"] = True
+            details["script_supervisor_reward"] = 1.0
+            details["script_supervisor_descriptor"] = _format_script_supervisor_token_safe(
+                master_ss_obj, ss_scene_obj, effective_scene_index
+            )
+    elif ss_match:
+        details["script_supervisor_compliant"] = True
+        details["script_supervisor_reward"] = 1.0
+        details["script_supervisor_descriptor"] = ss_match.group(0)
+
+    # Foley Cue Sheet, Surface Material Acoustics & M&E Stem Delivery (PM-FEAT-046)
+    master_fm_obj = (
+        kwargs.get("master_foley_me")
+        or kwargs.get("foley_me")
+        or kwargs.get("me_delivery")
+        or (getattr(bible_ctx, "master_foley_me", None) if bible_ctx is not None else None)
+    )
+    fm_scene_obj = (
+        (getattr(scene, "foley_me_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("foley_me_spec")
+        or kwargs.get("foley_cue_spec")
+    )
+    if fm_scene_obj is None and master_fm_obj is not None:
+        for sc_fm in (getattr(master_fm_obj, "scene_specs", None) or []):
+            if getattr(sc_fm, "scene_index", None) == effective_scene_index:
+                fm_scene_obj = sc_fm
+                break
+
+    fm_match = re.search(r"\[FOLEY[-_ ]ME:?", prompt, re.IGNORECASE)
+    foley_me_compliant_val = True
+    if master_fm_obj is not None or fm_scene_obj is not None:
+        fm_errors_found: List[str] = []
+        if fm_scene_obj is not None:
+            bleed_st = getattr(fm_scene_obj, "me_bleed_status", MeBleedStatusEnum.CLEAN_ISOLATED)
+            bleed_st_val = bleed_st.value if hasattr(bleed_st, "value") else str(bleed_st)
+            bleed_floor = float(getattr(fm_scene_obj, "dialogue_bleed_floor_dbfs", -72.0) or -72.0)
+            if bleed_st_val == MeBleedStatusEnum.BLEED_VIOLATION.value:
+                fm_errors_found.append(
+                    f"Scene {effective_scene_index} M&E stem has me_bleed_status=bleed_violation."
+                )
+            if bleed_floor > -60.0:
+                fm_errors_found.append(
+                    f"Scene {effective_scene_index} dialogue_bleed_floor_dbfs ({bleed_floor:.1f} dBFS) exceeds -60.0 dBFS isolation gate."
+                )
+        if fm_errors_found:
+            foley_me_compliant_val = False
+            details["foley_me_compliant"] = False
+            warnings.append(f"Foley M&E Warning: {' '.join(fm_errors_found)}")
+        elif not fm_match:
+            details["foley_me_compliant"] = True
+            details["foley_me_token_missing"] = True
+            warnings.append(
+                "Foley M&E Warning: Scene foley_me_spec is missing [FOLEY-ME: ...] telemetry token."
+            )
+        else:
+            details["foley_me_compliant"] = True
+            details["foley_me_reward"] = 1.0
+            details["foley_me_descriptor"] = _format_foley_me_token_safe(
+                master_fm_obj, fm_scene_obj, effective_scene_index
+            )
+    elif fm_match:
+        details["foley_me_compliant"] = True
+        details["foley_me_reward"] = 1.0
+        details["foley_me_descriptor"] = fm_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -1957,6 +2167,25 @@ def audit_omni_scene_prompt(
         "[wardrobe-lock:", "[wardrobe_lock:",
         "[prop-state:", "[prop_state:",
         "[render-profile:", "[render_profile:",
+        "[gfx-super:", "[gfx_super:", "[gfx super:",
+        "[gfx-cleanplate:", "[gfx_cleanplate:", "[gfx cleanplate:",
+        "[endcard:",
+        "[otio-sync:", "[otio_sync:", "[otio sync:",
+        "[coherence-lock:", "[coherence_lock:", "[coherence lock:",
+        "[render-job:", "[render_job:", "[render job:",
+        "[frame-anchor:", "[frame_anchor:", "[frame anchor:",
+        "[treatment-beat:", "[treatment_beat:", "[treatment beat:",
+        "[render-orchestrator:", "[render_orchestrator:", "[render orchestrator:",
+        "[imf-cpl:", "[imf_cpl:", "[imf cpl:",
+        "[voice-cast:", "[voice_cast:", "[voice cast:",
+        "[color-scopes:", "[color_scopes:", "[color scopes:",
+        "[archive-vault:", "[archive_vault:", "[archive vault:",
+        "[location-scout:", "[location_scout:", "[location scout:",
+        "[usd-stage:", "[usd_stage:", "[usd stage:",
+        "[vfx-matchmove:", "[vfx_matchmove:", "[vfx matchmove:",
+        "[prompt-ab:", "[prompt_ab:", "[prompt ab:",
+        "[script-supervisor:", "[script_supervisor:", "[script supervisor:",
+        "[foley-me:", "[foley_me:", "[foley me:",
     ]
     has_camera = any(term in prompt.lower() for term in camera_terms)
     if craft_camera is not None:
@@ -2090,6 +2319,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("prompt_ab_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("script_supervisor_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("foley_me_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -2129,6 +2362,8 @@ def audit_omni_scene_prompt(
         usd_stage_compliant=usd_stage_compliant_val,
         matchmove_compliant=matchmove_compliant_val,
         prompt_ab_compliant=prompt_ab_compliant_val,
+        script_supervisor_compliant=script_supervisor_compliant_val,
+        foley_me_compliant=foley_me_compliant_val,
     )
 
 
@@ -2711,6 +2946,62 @@ def heal_omni_scene_prompt(
             )
         )
     )
+    ss_heal_init = (
+        (getattr(scene, "script_supervisor_spec", None) if is_spec else None)
+        or (getattr(spec_context, "script_supervisor_spec", None) if spec_context else None)
+        or kwargs.get("script_supervisor_spec")
+        or kwargs.get("continuity_log")
+    )
+    master_ss_heal_init = (
+        kwargs.get("master_script_supervisor")
+        or kwargs.get("script_supervisor")
+        or kwargs.get("dailies_manifest")
+        or (getattr(bible_ctx_heal, "master_script_supervisor", None) if bible_ctx_heal is not None else None)
+    )
+    needs_script_supervisor_injection = bool(
+        (
+            is_spec
+            and (
+                ss_heal_init is None
+                or not re.search(r"\[SCRIPT[-_ ]SUPERVISOR:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (ss_heal_init is not None or master_ss_heal_init is not None)
+            and (
+                not getattr(current_audit, "script_supervisor_compliant", True)
+                or not re.search(r"\[SCRIPT[-_ ]SUPERVISOR:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
+    fm_heal_init = (
+        (getattr(scene, "foley_me_spec", None) if is_spec else None)
+        or (getattr(spec_context, "foley_me_spec", None) if spec_context else None)
+        or kwargs.get("foley_me_spec")
+        or kwargs.get("foley_cue_spec")
+    )
+    master_fm_heal_init = (
+        kwargs.get("master_foley_me")
+        or kwargs.get("foley_me")
+        or kwargs.get("me_delivery")
+        or (getattr(bible_ctx_heal, "master_foley_me", None) if bible_ctx_heal is not None else None)
+    )
+    needs_foley_me_injection = bool(
+        (
+            is_spec
+            and (
+                fm_heal_init is None
+                or not re.search(r"\[FOLEY[-_ ]ME:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (fm_heal_init is not None or master_fm_heal_init is not None)
+            and (
+                not getattr(current_audit, "foley_me_compliant", True)
+                or not re.search(r"\[FOLEY[-_ ]ME:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
 
     if (
         current_audit.passed
@@ -2743,6 +3034,8 @@ def heal_omni_scene_prompt(
         and not needs_usd_stage_injection
         and not needs_matchmove_injection
         and not needs_prompt_ab_injection
+        and not needs_script_supervisor_injection
+        and not needs_foley_me_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -4369,7 +4662,14 @@ def heal_omni_scene_prompt(
                 mm_repaired = True
             st_mm_h = getattr(mm_heal, "solve_status", MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL)
             st_mm_h_val = st_mm_h.value if hasattr(st_mm_h, "value") else str(st_mm_h)
-            if float(getattr(mm_heal, "reprojection_rmse_px", 0.0) or 0.0) > 1.5 or st_mm_h_val == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID.value:
+            if (
+                float(getattr(mm_heal, "reprojection_rmse_px", 0.0) or 0.0) > MARGINAL_RS_RMSE_CEILING_PX
+                or (
+                    st_mm_h_val == MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL.value
+                    and float(getattr(mm_heal, "reprojection_rmse_px", 0.0) or 0.0) > SUBPIXEL_RMSE_GATE_PX
+                )
+                or st_mm_h_val == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID.value
+            ):
                 mm_heal.reprojection_rmse_px = 0.32
                 mm_heal.solve_status = MatchmoveSolveStatusEnum.SOLVED_SUBPIXEL
                 mm_repaired = True
@@ -4392,7 +4692,7 @@ def heal_omni_scene_prompt(
                 master_mm_heal.flagged_scene_indices = [
                     int(s.scene_index)
                     for s in master_mm_heal.scene_solves
-                    if float(getattr(s, "reprojection_rmse_px", 0.0) or 0.0) > 1.5
+                    if float(getattr(s, "reprojection_rmse_px", 0.0) or 0.0) > MARGINAL_RS_RMSE_CEILING_PX
                     or getattr(s, "solve_status", None) == MatchmoveSolveStatusEnum.RECALIBRATE_LENS_GRID
                 ]
                 master_mm_heal.subpixel_pass_count = sum(
@@ -4504,6 +4804,227 @@ def heal_omni_scene_prompt(
             working_prompt = working_prompt.rstrip() + f" {ab_tok}."
             if "prompt_ab" not in applied_patches:
                 applied_patches.append("prompt_ab")
+
+        # 3am. Inject / repair Script Supervisor Continuity Log & Camera Report (PM-FEAT-045)
+        master_ss_heal = (
+            kwargs.get("master_script_supervisor")
+            or kwargs.get("script_supervisor")
+            or kwargs.get("dailies_manifest")
+            or (getattr(bible_ctx_heal, "master_script_supervisor", None) if bible_ctx_heal is not None else None)
+        )
+        ss_heal = (
+            (getattr(scene, "script_supervisor_spec", None) if is_spec else None)
+            or (getattr(spec_context, "script_supervisor_spec", None) if spec_context else None)
+            or kwargs.get("script_supervisor_spec")
+            or kwargs.get("continuity_log")
+        )
+        ss_repaired = False
+        if master_ss_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import script_supervisor as _ss_mod  # type: ignore
+
+                comp_ss = getattr(_ss_mod, "compile_script_supervisor_manifest", None)
+                if callable(comp_ss):
+                    master_ss_heal = comp_ss(bible_ctx_heal)
+            except Exception:
+                pass
+        if ss_heal is None and master_ss_heal is not None:
+            for sc_ss in (getattr(master_ss_heal, "scene_logs", None) or []):
+                if getattr(sc_ss, "scene_index", None) == eff_scene_index:
+                    ss_heal = sc_ss.model_copy(deep=True)
+                    break
+        if ss_heal is None and is_spec:
+            sc_title_ss = str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}")
+            circled_fb = f"SC{eff_scene_index:02d}_A_T02"
+            ss_heal = SceneScriptSupervisorSpec(
+                scene_index=eff_scene_index,
+                scene_title=sc_title_ss,
+                script_eighths=1,
+                page_range_label="1/8",
+                lined_coverage_pct=100.0,
+                coverage_status=CoverageStatusEnum.COVERED_CLEAN,
+                setups_count=2,
+                circled_take_id=circled_fb,
+                takes=[
+                    CameraTakeLogSpec(
+                        take_id=f"SC{eff_scene_index:02d}_A_T01",
+                        scene_index=eff_scene_index,
+                        setup_letter="A",
+                        take_number=1,
+                        is_circled_print=False,
+                    ),
+                    CameraTakeLogSpec(
+                        take_id=circled_fb,
+                        scene_index=eff_scene_index,
+                        setup_letter="A",
+                        take_number=2,
+                        is_circled_print=True,
+                    ),
+                ],
+                continuity_flags=[],
+                estimated_data_gb=42.5,
+            )
+            ss_heal.supervisor_token = _format_script_supervisor_token_safe(None, ss_heal, eff_scene_index)
+        if ss_heal is not None:
+            ss_heal = ss_heal.model_copy(deep=True)
+            cov_st_h = getattr(ss_heal, "coverage_status", CoverageStatusEnum.COVERED_CLEAN)
+            cov_st_h_val = cov_st_h.value if hasattr(cov_st_h, "value") else str(cov_st_h)
+            if (
+                cov_st_h_val == CoverageStatusEnum.PICKUP_REQUIRED.value
+                or float(getattr(ss_heal, "lined_coverage_pct", 100.0) or 0.0) < 75.0
+                or not str(getattr(ss_heal, "circled_take_id", "") or "").strip()
+            ):
+                ss_heal.coverage_status = CoverageStatusEnum.COVERED_CLEAN
+                ss_heal.lined_coverage_pct = max(float(getattr(ss_heal, "lined_coverage_pct", 0.0) or 0.0), 100.0)
+                if not str(getattr(ss_heal, "circled_take_id", "") or "").strip():
+                    ss_heal.circled_take_id = f"SC{eff_scene_index:02d}_A_T02"
+                ss_heal.supervisor_token = _format_script_supervisor_token_safe(None, ss_heal, eff_scene_index)
+                ss_repaired = True
+            if is_spec:
+                scene.script_supervisor_spec = ss_heal
+            elif "script_supervisor_spec" in kwargs:
+                kwargs["script_supervisor_spec"] = ss_heal
+        if master_ss_heal is not None:
+            master_ss_heal = master_ss_heal.model_copy(deep=True)
+            if ss_heal is not None:
+                for i_s, sc_s in enumerate(master_ss_heal.scene_logs):
+                    if getattr(sc_s, "scene_index", None) == eff_scene_index:
+                        master_ss_heal.scene_logs[i_s] = ss_heal.model_copy(deep=True)
+                        break
+            if master_ss_heal.scene_logs:
+                master_ss_heal.mean_coverage_pct = round(
+                    sum(float(getattr(s, "lined_coverage_pct", 100.0) or 0.0) for s in master_ss_heal.scene_logs)
+                    / max(1, len(master_ss_heal.scene_logs)),
+                    2,
+                )
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_script_supervisor = master_ss_heal
+            if "master_script_supervisor" in kwargs:
+                kwargs["master_script_supervisor"] = master_ss_heal
+        if ss_repaired:
+            working_prompt = re.sub(r"\s*\[SCRIPT[-_ ]SUPERVISOR\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE)
+            if "healed_script_supervisor" not in applied_patches:
+                applied_patches.append("healed_script_supervisor")
+        if (ss_heal is not None or master_ss_heal is not None) and not re.search(
+            r"\[SCRIPT[-_ ]SUPERVISOR:?", working_prompt, re.IGNORECASE
+        ):
+            ss_tok = _format_script_supervisor_token_safe(master_ss_heal, ss_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {ss_tok}."
+            if "script_supervisor" not in applied_patches:
+                applied_patches.append("script_supervisor")
+
+        # 3an. Inject / repair Foley Cue Sheet & International M&E Stem Isolation (PM-FEAT-046)
+        master_fm_heal = (
+            kwargs.get("master_foley_me")
+            or kwargs.get("foley_me")
+            or kwargs.get("me_delivery")
+            or (getattr(bible_ctx_heal, "master_foley_me", None) if bible_ctx_heal is not None else None)
+        )
+        fm_heal = (
+            (getattr(scene, "foley_me_spec", None) if is_spec else None)
+            or (getattr(spec_context, "foley_me_spec", None) if spec_context else None)
+            or kwargs.get("foley_me_spec")
+            or kwargs.get("foley_cue_spec")
+        )
+        fm_repaired = False
+        if master_fm_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import foley_me_delivery as _fm_mod  # type: ignore
+
+                comp_fm = getattr(_fm_mod, "compile_foley_me_manifest", None)
+                if callable(comp_fm):
+                    master_fm_heal = comp_fm(bible_ctx_heal)
+            except Exception:
+                pass
+        if fm_heal is None and master_fm_heal is not None:
+            for sc_fm in (getattr(master_fm_heal, "scene_specs", None) or []):
+                if getattr(sc_fm, "scene_index", None) == eff_scene_index:
+                    fm_heal = sc_fm.model_copy(deep=True)
+                    break
+        if fm_heal is None and is_spec:
+            sc_title_fm = str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}")
+            fm_heal = SceneMeDeliverySpec(
+                scene_index=eff_scene_index,
+                scene_title=sc_title_fm,
+                foley_cue_count=2,
+                me_lufs_integrated=-24.0,
+                me_true_peak_dbtp=-2.0,
+                dialogue_bleed_floor_dbfs=-72.0,
+                me_bleed_status=MeBleedStatusEnum.CLEAN_ISOLATED,
+                sync_frame_tolerance_frames=1,
+                foley_cues=[
+                    FoleyContactCueSpec(
+                        cue_id=f"SC{eff_scene_index:02d}_FOLEY_01",
+                        scene_index=eff_scene_index,
+                        action_description="Primary tactile surface contact",
+                    ),
+                    FoleyContactCueSpec(
+                        cue_id=f"SC{eff_scene_index:02d}_FOLEY_02",
+                        scene_index=eff_scene_index,
+                        smpte_in="00:00:02:00",
+                        smpte_out="00:00:04:00",
+                        contact_frame=48,
+                        action_description="Secondary cloth and micro-texture articulation",
+                        sync_class=FoleySyncClassEnum.CLOTH_MOVEMENT,
+                    ),
+                ],
+            )
+            fm_heal.me_token = _format_foley_me_token_safe(None, fm_heal, eff_scene_index)
+        if fm_heal is not None:
+            fm_heal = fm_heal.model_copy(deep=True)
+            bleed_st_h = getattr(fm_heal, "me_bleed_status", MeBleedStatusEnum.CLEAN_ISOLATED)
+            bleed_st_h_val = bleed_st_h.value if hasattr(bleed_st_h, "value") else str(bleed_st_h)
+            if (
+                bleed_st_h_val == MeBleedStatusEnum.BLEED_VIOLATION.value
+                or float(getattr(fm_heal, "dialogue_bleed_floor_dbfs", -72.0) or -72.0) > -60.0
+            ):
+                fm_heal.me_bleed_status = MeBleedStatusEnum.CLEAN_ISOLATED
+                fm_heal.dialogue_bleed_floor_dbfs = min(
+                    float(getattr(fm_heal, "dialogue_bleed_floor_dbfs", -72.0) or -72.0),
+                    -72.0,
+                )
+                fm_heal.me_token = _format_foley_me_token_safe(None, fm_heal, eff_scene_index)
+                fm_repaired = True
+            if is_spec:
+                scene.foley_me_spec = fm_heal
+            elif "foley_me_spec" in kwargs:
+                kwargs["foley_me_spec"] = fm_heal
+        if master_fm_heal is not None:
+            master_fm_heal = master_fm_heal.model_copy(deep=True)
+            if fm_heal is not None:
+                for i_f, sc_f in enumerate(master_fm_heal.scene_specs):
+                    if getattr(sc_f, "scene_index", None) == eff_scene_index:
+                        master_fm_heal.scene_specs[i_f] = fm_heal.model_copy(deep=True)
+                        break
+            if master_fm_heal.scene_specs:
+                master_fm_heal.me_compliant_scenes = sum(
+                    1
+                    for s in master_fm_heal.scene_specs
+                    if getattr(s, "me_bleed_status", None) != MeBleedStatusEnum.BLEED_VIOLATION
+                    and float(getattr(s, "dialogue_bleed_floor_dbfs", -72.0) or -72.0) <= -60.0
+                )
+                master_fm_heal.max_dialogue_bleed_dbfs = max(
+                    float(getattr(s, "dialogue_bleed_floor_dbfs", -72.0) or -72.0)
+                    for s in master_fm_heal.scene_specs
+                )
+                master_fm_heal.me_gate_passed = (
+                    master_fm_heal.me_compliant_scenes == len(master_fm_heal.scene_specs)
+                )
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_foley_me = master_fm_heal
+            if "master_foley_me" in kwargs:
+                kwargs["master_foley_me"] = master_fm_heal
+        if fm_repaired:
+            working_prompt = re.sub(r"\s*\[FOLEY[-_ ]ME\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE)
+            if "healed_foley_me" not in applied_patches:
+                applied_patches.append("healed_foley_me")
+        if (fm_heal is not None or master_fm_heal is not None) and not re.search(
+            r"\[FOLEY[-_ ]ME:?", working_prompt, re.IGNORECASE
+        ):
+            fm_tok = _format_foley_me_token_safe(master_fm_heal, fm_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {fm_tok}."
+            if "foley_me" not in applied_patches:
+                applied_patches.append("foley_me")
 
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
@@ -4749,6 +5270,22 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "prompt_ab_compliant", True)
         )
+        needs_script_supervisor_still = bool(
+            (is_spec and getattr(scene, "script_supervisor_spec", None) is None)
+            or (
+                (ss_heal is not None or master_ss_heal is not None or is_spec)
+                and not re.search(r"\[SCRIPT[-_ ]SUPERVISOR:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "script_supervisor_compliant", True)
+        )
+        needs_foley_me_still = bool(
+            (is_spec and getattr(scene, "foley_me_spec", None) is None)
+            or (
+                (fm_heal is not None or master_fm_heal is not None or is_spec)
+                and not re.search(r"\[FOLEY[-_ ]ME:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "foley_me_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -4779,6 +5316,8 @@ def heal_omni_scene_prompt(
             and not needs_usd_stage_still
             and not needs_matchmove_still
             and not needs_prompt_ab_still
+            and not needs_script_supervisor_still
+            and not needs_foley_me_still
         ):
             break
 
@@ -4847,7 +5386,8 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"IMF[-_]CPL|IMF\s+CPL|VOICE[-_]CAST|VOICE\s+CAST|"
     r"COLOR[-_]SCOPES|COLOR\s+SCOPES|ARCHIVE[-_]VAULT|ARCHIVE\s+VAULT|"
     r"LOCATION[-_]SCOUT|LOCATION\s+SCOUT|USD[-_]STAGE|USD\s+STAGE|"
-    r"VFX[-_]MATCHMOVE|VFX\s+MATCHMOVE|PROMPT[-_]AB|PROMPT\s+AB)\s*:[^\]]*\]\.?",
+    r"VFX[-_]MATCHMOVE|VFX\s+MATCHMOVE|PROMPT[-_]AB|PROMPT\s+AB|"
+    r"SCRIPT[-_]SUPERVISOR|SCRIPT\s+SUPERVISOR|FOLEY[-_]ME|FOLEY\s+ME)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

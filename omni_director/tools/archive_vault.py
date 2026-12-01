@@ -52,6 +52,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "timeline", ".edl", ".fcpxml", ".otio", ".srt", ".vtt", ".ttml", ".ass",
             "shot_list", "call_sheet", "callsheet", "stripboard", "dood", "movie_magic",
             "spotting", "localization", "adr_cue", "subtitles", "rough_cut",
+            "script_supervisor_facing_pages", "daily_progress_report",
         )
     ) and "gaffer" not in name:
         return VaultDepartmentEnum.EDITORIAL_TIMELINES
@@ -67,9 +68,10 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "production_stage.usda", "usd_stage_manifest", "stage_rigging_report",
             "usd_stage", "stage_rigging", ".usda",
             "camera_track_solve", ".chan", "vfx_matchmove",
+            "dailies_c2c_manifest", "camera_sound_report",
         )
     ):
-        if "ad_script" in name:
+        if "ad_script" in name or "foley" in name:
             return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
         return VaultDepartmentEnum.CAMERA_OPTICS_VP
 
@@ -78,6 +80,8 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
         for tok in (
             "audio", "spatial_audio", "ambisonic", "webaudio", "voice",
             "stem_ducking", "adr_viseme", "ad_script", "accessibility_ad", "bgm",
+            "foley_me_manifest", "foley_cue_sheet", "foley", "daw_track_sheet",
+            "me_international_qc_report",
         )
     ):
         return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
