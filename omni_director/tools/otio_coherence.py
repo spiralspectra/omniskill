@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.config import FORBIDDEN_LEGACY_PATTERNS
 from omni_director.presets import classify_brief_domain
 from omni_director.schemas import (
+    ClearanceApprovalStatusEnum,
     CoherenceCheckStatusEnum,
     CoherenceDomainPairEnum,
     CrossDeptCoherenceCheck,
@@ -34,6 +35,19 @@ from omni_director.schemas import (
 )
 from omni_director.tools.dialogue import _extract_spoken_words
 from omni_director.tools.nle_export import _parse_scene_window
+from omni_director.tools.power_dmx_sustainability import (
+    allocate_dmx512_patches,
+    balance_three_phase_loads,
+    compute_scene_carbon_telemetry,
+    detect_dmx_collisions,
+    estimate_lighting_rig_watts,
+    format_power_dmx_token,
+)
+from omni_director.tools.rights_claims_clearance import (
+    compute_disclaimer_min_hold_sec,
+    evaluate_disclaimer_readability,
+    format_rights_claims_token,
+)
 
 OTIO_TRACK_NAMES = (
     "V1_Picture_Master",
@@ -172,6 +186,90 @@ def _merge_tolerances(tolerances: Optional[Dict[str, Any]]) -> Dict[str, float]:
     return merged
 
 
+def evaluate_rights_claims_otio_coherence(
+    bible: MasterProductionBible,
+) -> Tuple[bool, List[str]]:
+    """Checks PM-FEAT-047 legal supers hold times against scene durations and endcard margin."""
+    scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
+    total_scenes = max(1, len(scenes))
+    total_runtime = float(getattr(bible, "total_runtime_seconds", 32) or 32)
+    rc_manifest = getattr(bible, "master_rights_claims", None)
+    rc_by_sc = {
+        int(getattr(sc_r, "scene_index", 0) or 0): sc_r
+        for sc_r in (getattr(rc_manifest, "scene_clearances", None) or [])
+    }
+
+    gfx = getattr(bible, "master_motion_graphics", None)
+    endcard = getattr(gfx, "endcard", None) if gfx is not None else None
+    endcard_tail_idx = int(getattr(endcard, "reserved_tail_scene_index", 0) or 0) if endcard else 0
+    endcard_dur = float(getattr(endcard, "duration_sec", 0.0) or 0.0) if endcard else 0.0
+
+    issues: List[str] = []
+    for idx, sc in enumerate(scenes, start=1):
+        sc_idx = int(getattr(sc, "scene_index", idx) or idx)
+        sc_rc = getattr(sc, "rights_claims_spec", None) or rc_by_sc.get(sc_idx)
+        if sc_rc is None:
+            continue
+        s_sec, e_sec = _parse_scene_window(sc, idx, total_scenes, total_runtime)
+        sc_dur = max(2.0, round(e_sec - s_sec, 2))
+        is_endcard_scene = endcard is not None and (endcard_tail_idx == sc_idx or idx == len(scenes))
+        avail_window = (
+            max(2.0, round(sc_dur - endcard_dur, 2))
+            if (is_endcard_scene and sc_dur > endcard_dur)
+            else sc_dur
+        )
+        if float(getattr(sc_rc, "hold_time_deficit_sec", 0.0) or 0.0) > 0.0:
+            issues.append(f"SC{sc_idx:02d} hold_time_deficit_sec={sc_rc.hold_time_deficit_sec:.2f}s")
+        if getattr(sc_rc, "clearance_status", None) == ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD:
+            issues.append(f"SC{sc_idx:02d} blocked_insufficient_hold")
+        for disc in (getattr(sc_rc, "disclaimers", None) or []):
+            _, req_h = compute_disclaimer_min_hold_sec(disc.claim_text)
+            alloc_h = float(getattr(disc, "allocated_hold_sec", 0.0) or 0.0)
+            if alloc_h < req_h:
+                issues.append(f"{disc.super_id} hold {alloc_h:.2f}s < req {req_h:.2f}s")
+            if alloc_h > avail_window + 0.05:
+                issues.append(
+                    f"{disc.super_id} hold {alloc_h:.2f}s exceeds scene/endcard margin ({avail_window:.2f}s)"
+                )
+    return len(issues) == 0, issues
+
+
+def evaluate_power_dmx_otio_coherence(
+    bible: MasterProductionBible,
+) -> Tuple[bool, List[str]]:
+    """Checks PM-FEAT-048 ScenePowerDmxSpec lighting_watts vs master_lighting_rig & DMX collisions."""
+    scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
+    master_rig = getattr(bible, "master_lighting_rig", None)
+    pd_manifest = getattr(bible, "master_power_dmx", None)
+    pd_by_sc = {
+        int(getattr(sc_p, "scene_index", 0) or 0): sc_p
+        for sc_p in (getattr(pd_manifest, "scene_specs", None) or [])
+    }
+
+    issues: List[str] = []
+    for idx, sc in enumerate(scenes, start=1):
+        sc_idx = int(getattr(sc, "scene_index", idx) or idx)
+        sc_pd = getattr(sc, "power_dmx_spec", None) or pd_by_sc.get(sc_idx)
+        if sc_pd is None:
+            continue
+        rig = getattr(sc, "lighting_rig", None) or master_rig
+        if rig is not None and getattr(rig, "fixtures", None):
+            expected_watts = estimate_lighting_rig_watts(rig)
+            if expected_watts > 0 and abs(float(sc_pd.lighting_watts) - expected_watts) > 250.0:
+                issues.append(
+                    f"SC{sc_idx:02d} lighting_watts={sc_pd.lighting_watts:.1f}W vs rig={expected_watts:.1f}W"
+                )
+        patches = list(getattr(sc_pd, "dmx_patches", None) or [])
+        dyn_col = detect_dmx_collisions(patches)
+        decl_col = int(getattr(sc_pd, "dmx_collision_count", 0) or 0)
+        if decl_col > 0 or dyn_col > 0:
+            issues.append(f"SC{sc_idx:02d} dmx_collisions={max(decl_col, dyn_col)}")
+        pb = getattr(sc_pd, "phase_balance", None)
+        if pb is not None and not getattr(pb, "breaker_safe", True):
+            issues.append(f"SC{sc_idx:02d} breaker_safe=False")
+    return len(issues) == 0, issues
+
+
 def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
@@ -250,20 +348,27 @@ def evaluate_cross_department_coherence(
         if not getattr(blocking, "all_kelvin_continuous", True):
             kelvin_continuous = False
 
-    kelvin_conflict = max_kelvin_delta > tol["kelvin_delta_max"] or not kelvin_continuous
+    power_dmx_ok, power_dmx_issues = evaluate_power_dmx_otio_coherence(bible)
+    kelvin_conflict = (
+        max_kelvin_delta > tol["kelvin_delta_max"]
+        or not kelvin_continuous
+        or not power_dmx_ok
+    )
+    power_suffix = f"; power_dmx=[{', '.join(power_dmx_issues)}]" if power_dmx_issues else ""
     checks.append(
         CrossDeptCoherenceCheck(
             check_id="CHK-02-KELVIN-BLOCKING",
             pair=CoherenceDomainPairEnum.LIGHTING_KELVIN_VS_BLOCKING,
             status=CoherenceCheckStatusEnum.CONFLICT if kelvin_conflict else CoherenceCheckStatusEnum.PASS,
-            source_spec="master_lighting_rig",
-            target_spec="master_continuity_blocking",
-            delta_summary=f"Rig={rig_kelvin:.0f}K, max Kelvin delta={max_kelvin_delta:.0f}K",
-            measured_value=f"{max_kelvin_delta:.0f}K",
-            expected_bound=f"<= {tol['kelvin_delta_max']:.0f}K",
+            source_spec="master_lighting_rig / master_power_dmx",
+            target_spec="master_continuity_blocking / scene.power_dmx_spec",
+            delta_summary=f"Rig={rig_kelvin:.0f}K, max Kelvin delta={max_kelvin_delta:.0f}K{power_suffix}",
+            measured_value=f"{max_kelvin_delta:.0f}K" if power_dmx_ok else f"{max_kelvin_delta:.0f}K / PWR_DMX_FAIL",
+            expected_bound=f"<= {tol['kelvin_delta_max']:.0f}K & DMX col=0 & rig watts synced",
             auto_reconcilable=True,
             remediation_action=(
-                f"Clamp blocking scene color_temp_kelvin within +/-{tol['kelvin_delta_max']:.0f}K of {rig_kelvin:.0f}K."
+                f"Clamp blocking scene color_temp_kelvin within +/-{tol['kelvin_delta_max']:.0f}K of {rig_kelvin:.0f}K "
+                "and reconcile ScenePowerDmxSpec lighting_watts & DMX512 patches with master_lighting_rig."
                 if kelvin_conflict
                 else ""
             ),
@@ -344,24 +449,27 @@ def evaluate_cross_department_coherence(
                     gfx_ok = False
                     unsafe_cues.append(cue.cue_id)
 
-    reframe_gfx_conflict = (not reframe_ok) or (not gfx_ok)
+    rights_claims_ok, rights_issues = evaluate_rights_claims_otio_coherence(bible)
+    reframe_gfx_conflict = (not reframe_ok) or (not gfx_ok) or (not rights_claims_ok)
+    rights_summary = f"; legal_supers=[{', '.join(rights_issues)}]" if rights_issues else ""
     checks.append(
         CrossDeptCoherenceCheck(
             check_id="CHK-04-REFRAME-GRAPHICS",
             pair=CoherenceDomainPairEnum.REFRAME_VS_GRAPHICS_BLOCKING,
             status=CoherenceCheckStatusEnum.CONFLICT if reframe_gfx_conflict else CoherenceCheckStatusEnum.PASS,
-            source_spec="master_reframe_manifest",
+            source_spec="master_reframe_manifest / master_rights_claims",
             target_spec="master_motion_graphics",
             delta_summary=(
-                f"Unsafe 9:16 cues detected: {', '.join(unsafe_cues)}"
-                if unsafe_cues
-                else "All motion-graphic supers clear 9:16 TikTok/Reels and 16:9 safe zones"
+                (f"Unsafe 9:16 cues detected: {', '.join(unsafe_cues)}" if unsafe_cues else "Motion graphics safe")
+                + rights_summary
+                if (unsafe_cues or rights_issues)
+                else "All motion-graphic supers & legal disclaimers clear 9:16, 16:9 & endcard margins"
             ),
             measured_value="FAIL" if reframe_gfx_conflict else "9:16+16:9 CLEAR",
-            expected_bound="y in [0.14, 0.64], x in [0.06, 0.80], 9:16 cleared",
+            expected_bound="y in [0.14, 0.64], x in [0.06, 0.80], 9:16 cleared, legal hold <= endcard margin",
             auto_reconcilable=True,
             remediation_action=(
-                "Clamp out-of-bounds motion graphic supers into 9:16 safe envelope."
+                "Clamp out-of-bounds motion graphic supers into 9:16 safe envelope and fit legal supers hold inside scene/endcard window."
                 if reframe_gfx_conflict
                 else ""
             ),
@@ -607,6 +715,173 @@ def reconcile_cross_department_conflicts(
                 if cue.effective_wpm <= tol["max_wpm"] and p.wcag_contrast_ratio >= 4.5:
                     cue.legibility_audit_passed = True
         gfx.all_safe_zones_cleared = True
+
+    # 4b. Align PM-FEAT-047 Legal Supers hold time within scene duration & endcard margin
+    rc_manifest = getattr(reconciled, "master_rights_claims", None)
+    endcard = getattr(gfx, "endcard", None) if gfx is not None else None
+    endcard_tail_idx = int(getattr(endcard, "reserved_tail_scene_index", 0) or 0) if endcard else 0
+    endcard_dur = float(getattr(endcard, "duration_sec", 0.0) or 0.0) if endcard else 0.0
+    scenes_rec = list(getattr(reconciled, "scenes", None) or [])
+    total_scenes_rec = max(1, len(scenes_rec))
+    total_runtime_rec = float(getattr(reconciled, "total_runtime_seconds", 32) or 32)
+    rc_by_sc_rec = {
+        int(getattr(sc_r, "scene_index", 0) or 0): sc_r
+        for sc_r in (getattr(rc_manifest, "scene_clearances", None) or [])
+    }
+    for idx_r, sc_r in enumerate(scenes_rec, start=1):
+        sc_idx_r = int(getattr(sc_r, "scene_index", idx_r) or idx_r)
+        sc_rc = getattr(sc_r, "rights_claims_spec", None) or rc_by_sc_rec.get(sc_idx_r)
+        if sc_rc is None:
+            continue
+        s_sec, e_sec = _parse_scene_window(sc_r, idx_r, total_scenes_rec, total_runtime_rec)
+        sc_dur = max(2.0, round(e_sec - s_sec, 2))
+        is_endcard = endcard is not None and (endcard_tail_idx == sc_idx_r or idx_r == len(scenes_rec))
+        avail_w = max(2.0, round(sc_dur - endcard_dur, 2)) if (is_endcard and sc_dur > endcard_dur) else sc_dur
+        new_discs = []
+        for disc in list(getattr(sc_rc, "disclaimers", None) or []):
+            _, req_h = compute_disclaimer_min_hold_sec(disc.claim_text)
+            if req_h > avail_w + 0.05:
+                # Compress disclaimer text to fit within available window while keeping >= 2.0s readability floor
+                max_words = max(1, int((max(2.0, avail_w) - 1.0) * 3.0))
+                short_words = disc.claim_text.split()[:max_words]
+                d_fit = disc.model_copy(deep=True)
+                d_fit.claim_text = " ".join(short_words) if short_words else "See terms."
+                _, req_h = compute_disclaimer_min_hold_sec(d_fit.claim_text)
+                clamped_alloc = round(min(avail_w, max(req_h, 2.0)), 2)
+                new_discs.append(
+                    evaluate_disclaimer_readability(
+                        d_fit,
+                        allocated_hold_sec=clamped_alloc,
+                        font_height_pct_frame=max(2.8, float(d_fit.font_height_pct_frame)),
+                    )
+                )
+            else:
+                clamped_alloc = round(min(avail_w, max(req_h, float(disc.allocated_hold_sec))), 2)
+                new_discs.append(
+                    evaluate_disclaimer_readability(
+                        disc,
+                        allocated_hold_sec=clamped_alloc,
+                        font_height_pct_frame=max(2.8, float(disc.font_height_pct_frame)),
+                    )
+                )
+        sc_rc.disclaimers = new_discs
+        sc_rc.hold_time_deficit_sec = round(
+            sum(max(0.0, d.required_min_hold_sec - d.allocated_hold_sec) for d in new_discs), 2
+        )
+        if sc_rc.hold_time_deficit_sec <= 0.0 and all(d.readability_passed for d in new_discs):
+            sc_rc.clearance_status = ClearanceApprovalStatusEnum.CLEARED
+        sc_rc.rights_token = format_rights_claims_token(sc_rc)
+        if getattr(sc_r, "rights_claims_spec", None) is not None:
+            sc_r.rights_claims_spec = sc_rc
+        if sc_idx_r in rc_by_sc_rec and rc_manifest is not None:
+            for i_m, m_sc in enumerate(rc_manifest.scene_clearances):
+                if int(getattr(m_sc, "scene_index", 0) or 0) == sc_idx_r:
+                    rc_manifest.scene_clearances[i_m] = sc_rc.model_copy(deep=True)
+                    break
+    if rc_manifest is not None and rc_manifest.scene_clearances:
+        rc_manifest.total_claims_count = sum(len(s.disclaimers) for s in rc_manifest.scene_clearances)
+        rc_manifest.readable_supers_count = sum(
+            1 for s in rc_manifest.scene_clearances for d in s.disclaimers if d.readability_passed
+        )
+        rc_manifest.blocked_scenes_count = sum(
+            1
+            for s in rc_manifest.scene_clearances
+            if s.clearance_status == ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD
+        )
+        rc_manifest.compliance_token = (
+            f"[RIGHTS_CLAIMS_MASTER: body={rc_manifest.regulatory_body} | "
+            f"claims={rc_manifest.readable_supers_count}/{rc_manifest.total_claims_count} | "
+            f"blocked={rc_manifest.blocked_scenes_count} | "
+            f"buyout=${rc_manifest.total_talent_buyout_usd + rc_manifest.total_music_licensing_usd:.0f}]"
+        )
+
+    # 4c. Align PM-FEAT-048 ScenePowerDmxSpec lighting_watts with master_lighting_rig & clear DMX collisions
+    pd_manifest = getattr(reconciled, "master_power_dmx", None)
+    master_rig_rec = getattr(reconciled, "master_lighting_rig", None)
+    pd_by_sc_rec = {
+        int(getattr(sc_p, "scene_index", 0) or 0): sc_p
+        for sc_p in (getattr(pd_manifest, "scene_specs", None) or [])
+    }
+    for idx_r, sc_r in enumerate(scenes_rec, start=1):
+        sc_idx_r = int(getattr(sc_r, "scene_index", idx_r) or idx_r)
+        sc_pd = getattr(sc_r, "power_dmx_spec", None) or pd_by_sc_rec.get(sc_idx_r)
+        if sc_pd is None:
+            continue
+        rig_r = getattr(sc_r, "lighting_rig", None) or master_rig_rec
+        watts_changed = False
+        if rig_r is not None and getattr(rig_r, "fixtures", None):
+            exp_w = estimate_lighting_rig_watts(rig_r)
+            if exp_w > 0 and abs(float(sc_pd.lighting_watts) - exp_w) > 250.0:
+                sc_pd.lighting_watts = exp_w
+                sc_pd.total_watts = round(
+                    sc_pd.lighting_watts + float(sc_pd.vp_led_watts) + float(sc_pd.moco_aux_watts), 1
+                )
+                s_kwh, s_co2, _ = compute_scene_carbon_telemetry(sc_pd.total_watts, sc_pd.power_source)
+                sc_pd.scene_kwh = s_kwh
+                sc_pd.scene_co2e_kg = s_co2
+                watts_changed = True
+                # Refresh DMX patches from authoritative lighting_rig fixtures if fixture counts differ
+                rig_fixtures = list(getattr(rig_r, "fixtures", None) or [])
+                if rig_fixtures:
+                    re_patches, re_col = allocate_dmx512_patches(rig_fixtures, scene_index=sc_idx_r)
+                    sc_pd.dmx_patches = re_patches
+                    sc_pd.dmx_collision_count = re_col
+        patches_r = list(getattr(sc_pd, "dmx_patches", None) or [])
+        if sc_pd.dmx_collision_count > 0 or detect_dmx_collisions(patches_r) > 0:
+            re_patches, re_col = allocate_dmx512_patches(patches_r, scene_index=sc_idx_r)
+            sc_pd.dmx_patches = re_patches
+            sc_pd.dmx_collision_count = re_col
+        if watts_changed or (sc_pd.phase_balance is not None and not sc_pd.phase_balance.breaker_safe):
+            circuits_r = [(p.fixture_id, float(p.watt_draw or 0.0)) for p in sc_pd.dmx_patches]
+            if sc_pd.vp_led_watts > 0:
+                rk = round(sc_pd.vp_led_watts / 3.0, 1)
+                circuits_r.extend([("VP_LED_R1", rk), ("VP_LED_R2", rk), ("VP_LED_R3", round(sc_pd.vp_led_watts - 2 * rk, 1))])
+            if sc_pd.moco_aux_watts > 0:
+                hm = round(sc_pd.moco_aux_watts / 2.0, 1)
+                circuits_r.extend([("MOCO_AUX_A", hm), ("MOCO_AUX_B", round(sc_pd.moco_aux_watts - hm, 1))])
+            lmap_r, pb_r = balance_three_phase_loads(circuits_r, sc_pd.voltage_system, feeder_amps=100.0)
+            for cand_feeder in (150.0, 200.0, 400.0, 800.0):
+                if pb_r.breaker_safe:
+                    break
+                lmap_r, pb_r = balance_three_phase_loads(circuits_r, sc_pd.voltage_system, feeder_amps=cand_feeder)
+            sc_pd.phase_balance = pb_r
+            sc_pd.dmx_patches = [
+                p.model_copy(update={"assigned_phase_leg": str(lmap_r.get(p.fixture_id, p.assigned_phase_leg))})
+                for p in sc_pd.dmx_patches
+            ]
+        sc_pd.power_dmx_token = format_power_dmx_token(sc_pd)
+        if getattr(sc_r, "power_dmx_spec", None) is not None:
+            sc_r.power_dmx_spec = sc_pd
+        if sc_idx_r in pd_by_sc_rec and pd_manifest is not None:
+            for i_p, p_sc in enumerate(pd_manifest.scene_specs):
+                if int(getattr(p_sc, "scene_index", 0) or 0) == sc_idx_r:
+                    pd_manifest.scene_specs[i_p] = sc_pd.model_copy(deep=True)
+                    break
+    if pd_manifest is not None and pd_manifest.scene_specs:
+        pd_manifest.total_dmx_collisions = sum(s.dmx_collision_count for s in pd_manifest.scene_specs)
+        pd_manifest.all_phases_nec_safe = all(s.phase_balance.breaker_safe for s in pd_manifest.scene_specs)
+        pd_manifest.total_kwh = round(sum(s.scene_kwh for s in pd_manifest.scene_specs), 3)
+        pd_manifest.total_co2e_kg = round(sum(s.scene_co2e_kg for s in pd_manifest.scene_specs), 3)
+        diesel_tot = round(
+            sum(compute_scene_carbon_telemetry(s.total_watts, s.power_source)[2] for s in pd_manifest.scene_specs),
+            3,
+        )
+        pd_manifest.diesel_baseline_co2e_kg = diesel_tot
+        pd_manifest.carbon_savings_pct = (
+            round(((diesel_tot - pd_manifest.total_co2e_kg) / diesel_tot) * 100.0, 2)
+            if diesel_tot > 0
+            else 0.0
+        )
+        pd_manifest.co2e_per_finished_second = round(
+            pd_manifest.total_co2e_kg / max(1.0, total_runtime_rec), 4
+        )
+        pd_manifest.sustainability_token = (
+            f"[POWER_DMX_MASTER: kva={pd_manifest.recommended_generator_kva:.2f} | "
+            f"kwh={pd_manifest.total_kwh:.2f} | co2e={pd_manifest.total_co2e_kg:.2f}kg | "
+            f"savings={pd_manifest.carbon_savings_pct:.1f}% | "
+            f"tier={pd_manifest.green_certification_tier.value} | "
+            f"dmx_col={pd_manifest.total_dmx_collisions} | safe={pd_manifest.all_phases_nec_safe}]"
+        )
 
     return reconciled
 
@@ -966,6 +1241,8 @@ def compile_otio_coherence_manifest(
             "master_audio_mixer",
             "spotting_manifest",
             "master_motion_graphics",
+            "master_rights_claims",
+            "master_power_dmx",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -974,8 +1251,10 @@ def compile_otio_coherence_manifest(
             list(getattr(working_bible, "scenes", None) or []),
             list(getattr(bible, "scenes", None) or []),
         ):
-            if getattr(src_sc, "dof_spec", None) is not None:
-                dst_sc.dof_spec = src_sc.dof_spec
+            for sc_attr in ("dof_spec", "rights_claims_spec", "power_dmx_spec"):
+                sc_val = getattr(src_sc, sc_attr, None)
+                if sc_val is not None:
+                    setattr(dst_sc, sc_attr, sc_val)
 
     checks = evaluate_cross_department_coherence(working_bible, tolerances=tolerances)
     timeline_dict = compile_otio_timeline_dict(working_bible, fps=24.0, tolerances=tolerances)
@@ -1095,6 +1374,8 @@ __all__ = [
     "DEFAULT_COHERENCE_TOLERANCES",
     "compile_otio_timeline_dict",
     "compile_otio_json",
+    "evaluate_rights_claims_otio_coherence",
+    "evaluate_power_dmx_otio_coherence",
     "evaluate_cross_department_coherence",
     "reconcile_cross_department_conflicts",
     "format_otio_coherence_token",

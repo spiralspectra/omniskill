@@ -121,6 +121,14 @@ from omni_director.tools.foley_me_delivery import (
     compile_foley_me_manifest,
     format_foley_me_token,
 )
+from omni_director.tools.rights_claims_clearance import (
+    compile_rights_claims_manifest,
+    format_rights_claims_token,
+)
+from omni_director.tools.power_dmx_sustainability import (
+    compile_power_dmx_manifest,
+    format_power_dmx_token,
+)
 from omni_director.schemas import (
     ActionBeatSpec,
     AspectRatio,
@@ -159,7 +167,9 @@ from omni_director.tools.prompt_auditor import (
     _format_foley_me_token_safe,
     _format_location_scout_token_safe,
     _format_matchmove_token_safe,
+    _format_power_dmx_token_safe,
     _format_prompt_ab_token_safe,
+    _format_rights_claims_token_safe,
     _format_script_supervisor_token_safe,
     _format_usd_stage_token_safe,
     audit_omni_scene_prompt,
@@ -512,6 +522,8 @@ def synthesize_custom_bible(
     bible.master_prompt_ab = None
     bible.master_script_supervisor = None
     bible.master_foley_me = None
+    bible.master_rights_claims = None
+    bible.master_power_dmx = None
     bible.master_otio_coherence = None
     for sc in bible.scenes:
         sc.imf_dcp_profile = None
@@ -524,6 +536,8 @@ def synthesize_custom_bible(
         sc.prompt_ab_spec = None
         sc.script_supervisor_spec = None
         sc.foley_me_spec = None
+        sc.rights_claims_spec = None
+        sc.power_dmx_spec = None
         sc.otio_sync_token = None
     _backfill_production_specs(
         bible,
@@ -1143,8 +1157,55 @@ def _backfill_production_specs(
                     if matched_fm is not None:
                         sc.foley_me_spec = matched_fm.model_copy(deep=True)
 
+    # PM-FEAT-047 & PM-FEAT-048: Commercial Rights/Legal Supers & Set Power/DMX Sustainability
+    rc_prof_fn = getattr(_presets_mod, "get_domain_rights_claims_profile", None)
+    pd_prof_fn = getattr(_presets_mod, "get_domain_power_dmx_profile", None)
+    hydrate_rc_pd_fn = getattr(_presets_mod, "hydrate_rights_claims_and_power_dmx_specs", None)
+    rc_profile = rc_prof_fn(arch) if callable(rc_prof_fn) else None
+    pd_profile = pd_prof_fn(arch) if callable(pd_prof_fn) else None
+    if callable(hydrate_rc_pd_fn):
+        try:
+            hydrate_rc_pd_fn(
+                bible,
+                rights_claims_profile=rc_profile,
+                power_dmx_profile=pd_profile,
+            )
+        except TypeError:
+            hydrate_rc_pd_fn(bible)
+    else:
+        if not getattr(bible, "master_rights_claims", None):
+            bible.master_rights_claims = compile_rights_claims_manifest(
+                bible, domain_profile=rc_profile
+            )
+        if not getattr(bible, "master_power_dmx", None):
+            bible.master_power_dmx = compile_power_dmx_manifest(
+                bible, domain_profile=pd_profile
+            )
+        master_rc = getattr(bible, "master_rights_claims", None)
+        master_pd = getattr(bible, "master_power_dmx", None)
+        if master_rc is not None:
+            rc_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_rc, "scene_clearances", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "rights_claims_spec", None):
+                    matched_rc = rc_by_sc.get(int(sc.scene_index))
+                    if matched_rc is not None:
+                        sc.rights_claims_spec = matched_rc.model_copy(deep=True)
+        if master_pd is not None:
+            pd_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_pd, "scene_specs", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "power_dmx_spec", None):
+                    matched_pd = pd_by_sc.get(int(sc.scene_index))
+                    if matched_pd is not None:
+                        sc.power_dmx_spec = matched_pd.model_copy(deep=True)
+
     # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest
-    # Hydrated LAST after PM-FEAT-035..046 so OTIO reconciliation sees every domain manifest.
+    # Hydrated LAST after PM-FEAT-035..048 so OTIO reconciliation sees every domain manifest.
     if not getattr(bible, "master_otio_coherence", None):
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
@@ -1168,6 +1229,8 @@ def _backfill_production_specs(
                     "master_motion_graphics",
                     "master_reframe_manifest",
                     "reframe_manifest",
+                    "master_rights_claims",
+                    "master_power_dmx",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1181,7 +1244,13 @@ def _backfill_production_specs(
                     list(getattr(reconciled_bible, "scenes", None) or []),
                     list(getattr(bible, "scenes", None) or []),
                 ):
-                    for _sc_attr in ("dof_spec", "motion_graphics_spec", "otio_sync_token"):
+                    for _sc_attr in (
+                        "dof_spec",
+                        "motion_graphics_spec",
+                        "rights_claims_spec",
+                        "power_dmx_spec",
+                        "otio_sync_token",
+                    ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
                         if _sc_val is not None and hasattr(_dst_sc, _sc_attr):
                             setattr(_dst_sc, _sc_attr, _sc_val)
@@ -1720,6 +1789,42 @@ class ScenePromptAgent(BaseAgent):
                     if fm_spec is not None and not getattr(fm_spec, "me_token", ""):
                         fm_spec.me_token = fm_token
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {fm_token}."
+
+            # Ensure PM-FEAT-047 [RIGHTS_CLAIMS: ...] token is attached
+            master_rc = getattr(bible, "master_rights_claims", None)
+            rc_spec = getattr(scene, "rights_claims_spec", None)
+            if rc_spec is None and master_rc is not None:
+                for sc_rc in (getattr(master_rc, "scene_clearances", None) or []):
+                    if getattr(sc_rc, "scene_index", None) == scene.scene_index:
+                        rc_spec = sc_rc.model_copy(deep=True)
+                        scene.rights_claims_spec = rc_spec
+                        break
+            if (master_rc is not None or rc_spec is not None) and not re.search(
+                r"\[RIGHTS[-_ ]CLAIMS:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                rc_token = _format_rights_claims_token_safe(master_rc, rc_spec, scene.scene_index)
+                if rc_token:
+                    if rc_spec is not None and not getattr(rc_spec, "rights_token", ""):
+                        rc_spec.rights_token = rc_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {rc_token}."
+
+            # Ensure PM-FEAT-048 [POWER_DMX: ...] token is attached
+            master_pd = getattr(bible, "master_power_dmx", None)
+            pd_spec = getattr(scene, "power_dmx_spec", None)
+            if pd_spec is None and master_pd is not None:
+                for sc_pd in (getattr(master_pd, "scene_specs", None) or []):
+                    if getattr(sc_pd, "scene_index", None) == scene.scene_index:
+                        pd_spec = sc_pd.model_copy(deep=True)
+                        scene.power_dmx_spec = pd_spec
+                        break
+            if (master_pd is not None or pd_spec is not None) and not re.search(
+                r"\[POWER[-_ ]DMX:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                pd_token = _format_power_dmx_token_safe(master_pd, pd_spec, scene.scene_index)
+                if pd_token:
+                    if pd_spec is not None and not getattr(pd_spec, "power_dmx_token", ""):
+                        pd_spec.power_dmx_token = pd_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {pd_token}."
         return context
 
 
@@ -1958,6 +2063,18 @@ class PromptAuditorAgent(BaseAgent):
                 and not re.search(r"\[FOLEY[-_ ]ME:?", scene.omni_prose_prompt, re.IGNORECASE)
             )
             fm_compliance_fail = not getattr(result, "foley_me_compliant", True)
+            rc_spec = getattr(scene, "rights_claims_spec", None)
+            needs_rc_token = bool(
+                (rc_spec is not None or getattr(bible, "master_rights_claims", None) is not None)
+                and not re.search(r"\[RIGHTS[-_ ]CLAIMS:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            rc_compliance_fail = not getattr(result, "rights_claims_compliant", True)
+            pd_spec = getattr(scene, "power_dmx_spec", None)
+            needs_pd_token = bool(
+                (pd_spec is not None or getattr(bible, "master_power_dmx", None) is not None)
+                and not re.search(r"\[POWER[-_ ]DMX:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            pd_compliance_fail = not getattr(result, "power_dmx_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2006,6 +2123,10 @@ class PromptAuditorAgent(BaseAgent):
                 or ss_compliance_fail
                 or needs_fm_token
                 or fm_compliance_fail
+                or needs_rc_token
+                or rc_compliance_fail
+                or needs_pd_token
+                or pd_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -2615,6 +2736,89 @@ class DirectorPipeline:
             else 0
         )
 
+        # PM-FEAT-047 & PM-FEAT-048 telemetry metrics
+        rc_manifest = getattr(bible, "master_rights_claims", None)
+        rights_claims_total_claims = (
+            int(getattr(rc_manifest, "total_claims_count", 0) or 0)
+            if rc_manifest is not None
+            else 0
+        )
+        rights_claims_blocked_scenes = (
+            int(getattr(rc_manifest, "blocked_scenes_count", 0) or 0)
+            if rc_manifest is not None
+            else 0
+        )
+        rights_claims_buyout_total_usd = (
+            round(
+                float(getattr(rc_manifest, "total_talent_buyout_usd", 0.0) or 0.0)
+                + float(getattr(rc_manifest, "total_music_licensing_usd", 0.0) or 0.0),
+                2,
+            )
+            if rc_manifest is not None
+            else 0.0
+        )
+        rights_claims_compliant = (
+            bool(
+                rights_claims_blocked_scenes == 0
+                and int(getattr(rc_manifest, "readable_supers_count", 0) or 0)
+                >= rights_claims_total_claims
+            )
+            if rc_manifest is not None
+            else True
+        )
+
+        pd_manifest = getattr(bible, "master_power_dmx", None)
+        pd_scenes = list(getattr(pd_manifest, "scene_specs", None) or []) if pd_manifest is not None else []
+        power_dmx_total_kva = (
+            round(
+                max(
+                    (
+                        float(getattr(getattr(s, "phase_balance", None), "total_kva", 0.0) or 0.0)
+                        for s in pd_scenes
+                    ),
+                    default=0.0,
+                ),
+                3,
+            )
+            if pd_scenes
+            else 0.0
+        )
+        power_dmx_phase_imbalance_pct = (
+            round(
+                max(
+                    (
+                        float(
+                            getattr(getattr(s, "phase_balance", None), "phase_imbalance_pct", 0.0)
+                            or 0.0
+                        )
+                        for s in pd_scenes
+                    ),
+                    default=0.0,
+                ),
+                2,
+            )
+            if pd_scenes
+            else 0.0
+        )
+        power_dmx_co2e_kg = (
+            float(getattr(pd_manifest, "total_co2e_kg", 0.0) or 0.0)
+            if pd_manifest is not None
+            else 0.0
+        )
+        power_dmx_dmx_collisions = (
+            int(getattr(pd_manifest, "total_dmx_collisions", 0) or 0)
+            if pd_manifest is not None
+            else 0
+        )
+        power_dmx_compliant = (
+            bool(
+                power_dmx_dmx_collisions == 0
+                and bool(getattr(pd_manifest, "all_phases_nec_safe", True))
+            )
+            if pd_manifest is not None
+            else True
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -2671,6 +2875,15 @@ class DirectorPipeline:
             "max_dialogue_bleed_dbfs": max_dialogue_bleed_dbfs,
             "me_gate_passed": me_gate_passed,
             "me_compliant_scenes": me_compliant_scenes,
+            "rights_claims_total_claims": rights_claims_total_claims,
+            "rights_claims_blocked_scenes": rights_claims_blocked_scenes,
+            "rights_claims_buyout_total_usd": rights_claims_buyout_total_usd,
+            "rights_claims_compliant": rights_claims_compliant,
+            "power_dmx_total_kva": power_dmx_total_kva,
+            "power_dmx_phase_imbalance_pct": power_dmx_phase_imbalance_pct,
+            "power_dmx_co2e_kg": power_dmx_co2e_kg,
+            "power_dmx_dmx_collisions": power_dmx_dmx_collisions,
+            "power_dmx_compliant": power_dmx_compliant,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

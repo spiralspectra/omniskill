@@ -6,7 +6,7 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `c7068ed17d1c92be6f49d0a1947e92c3f36b635d59be3e21c090c0b19ae67cb7`
+- **OTIO SHA-256**: `e72962467334263cdcd94abbffa6388f1b9782ada422658bab8f3e32c690e128`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
@@ -23,9 +23,9 @@
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 2.0T | <= 15.0mm / <= 2.0T | None |
-| `CHK-02-KELVIN-BLOCKING` | `lighting_kelvin_vs_blocking` | `PASS` | 400K | <= 1200K | None |
+| `CHK-02-KELVIN-BLOCKING` | `lighting_kelvin_vs_blocking` | `PASS` | 400K | <= 1200K & DMX col=0 & rig watts synced | None |
 | `CHK-03-AUDIO-SPOTTING` | `audio_stems_vs_spotting` | `PASS` | LUFS 1.0 / 0.00 WPS | LUFS <= 3.0 / WPS <= 2.5 | None |
-| `CHK-04-REFRAME-GRAPHICS` | `reframe_vs_graphics_blocking` | `PASS` | 9:16+16:9 CLEAR | y in [0.14, 0.64], x in [0.06, 0.80], 9:16 cleared | None |
+| `CHK-04-REFRAME-GRAPHICS` | `reframe_vs_graphics_blocking` | `PASS` | 9:16+16:9 CLEAR | y in [0.14, 0.64], x in [0.06, 0.80], 9:16 cleared, legal hold <= endcard margin | None |
 | `CHK-05-MODEB-ECONOMICS` | `mode_b_vs_runtime_economics` | `PASS` | 32s / $32.50 | Mode B <= 40s & est <= $55.00 | None |
 | `CHK-06-AICP-COMPUTE` | `aicp_post_vs_render_compute` | `PASS` | $32110.00 | >= $32.50 | None |
 | `CHK-07-C2PA-SAFETY` | `c2pa_vs_cast_safety` | `PASS` | CLEARED | 2026 Model Matrix + consents + QC + JSA cleared | None |

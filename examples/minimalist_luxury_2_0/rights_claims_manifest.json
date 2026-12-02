@@ -1,0 +1,105 @@
+{
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "manifest_version": "2.24.0",
+  "domain_archetype": "luxury_fashion",
+  "regulatory_body": "EU Green Claims / FTC / ARPP",
+  "total_claims_count": 2,
+  "readable_supers_count": 2,
+  "blocked_scenes_count": 0,
+  "total_talent_buyout_usd": 6800.0,
+  "total_music_licensing_usd": 7200.0,
+  "earliest_expiry_date": "2027-12-31",
+  "talent_rights": [
+    {
+      "talent_role": "Haute Couture Runway Model",
+      "union_status": "SAG-AFTRA / EU AI Act Art. 50 Cleared",
+      "territories": [
+        "global_digital",
+        "cinema_theatrical",
+        "eu_uk_clearcast"
+      ],
+      "term_months": 12,
+      "expiry_date": "2027-12-31",
+      "buyout_fee_usd": 6800.0,
+      "c2pa_consent_aligned": true
+    }
+  ],
+  "music_licenses": [
+    {
+      "cue_id": "CUE_01",
+      "cue_title": "Deep House Runway & Parisian Haute Couture Pulse",
+      "rights_type": "sync_and_master_licensed",
+      "master_owner": "Omni Production Studio",
+      "publisher": "Omni Score Publishing",
+      "pro_society": "PRS / SACEM",
+      "territories": [
+        "global_digital",
+        "cinema_theatrical",
+        "eu_uk_clearcast"
+      ],
+      "term_months": 12,
+      "sync_fee_usd": 3600.0,
+      "master_fee_usd": 3600.0,
+      "cleared": true
+    }
+  ],
+  "scene_clearances": [
+    {
+      "scene_index": 1,
+      "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
+      "regulatory_framework": "EU Green Claims & FTC Made-in-Origin Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC01_01",
+          "scene_index": 1,
+          "claim_text": "Verified atelier origin and responsible materials. Boutique availability varies.",
+          "substantiation_doc_ref": "SUBST-LUX-EUGREEN-FTC-2026-01",
+          "risk_tier": "moderate_comparative",
+          "word_count": 9,
+          "required_min_hold_sec": 4.0,
+          "allocated_hold_sec": 4.5,
+          "font_height_pct_frame": 2.9,
+          "rendered_px_1080p": 31.3,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Haute Couture Runway Model"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
+      "regulatory_framework": "EU Green Claims & FTC Made-in-Origin Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC02_01",
+          "scene_index": 2,
+          "claim_text": "Verified atelier origin.",
+          "substantiation_doc_ref": "SUBST-LUX-EUGREEN-FTC-2026-01",
+          "risk_tier": "moderate_comparative",
+          "word_count": 3,
+          "required_min_hold_sec": 2.0,
+          "allocated_hold_sec": 2.2,
+          "font_height_pct_frame": 2.9,
+          "rendered_px_1080p": 31.3,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Haute Couture Runway Model"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    }
+  ],
+  "compliance_token": "[RIGHTS_CLAIMS_MASTER: body=EU Green Claims / FTC / ARPP | claims=2/2 | blocked=0 | buyout=$14000]"
+}

@@ -840,7 +840,7 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
         st_val = str(chk.get("status") or "reconciled")
         st_cls = "v222-badge-pass" if st_val == "reconciled" else "v222-badge-warn"
         contradiction_rows.append(
-            "<tr>"
+            f"<tr data-v222-scene=\"{int(chk.get('scene_index', 1))}\">"
             f"<td><code class=\"v222-code\">{html_escape(str(chk.get('contradiction_id', 'XDEPT-01')))}</code><div class=\"v222-sub\">SC{int(chk.get('scene_index', 1)):02d}</div></td>"
             f"<td><strong class=\"v222-sub\">{html_escape(str(chk.get('dept_a', '')))}</strong> &harr; <strong class=\"v222-sub\">{html_escape(str(chk.get('dept_b', '')))}</strong></td>"
             f"<td>{html_escape(str(chk.get('conflict_summary', '')))}</td>"
@@ -1367,9 +1367,13 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
       }
     }
 
-    function _v222ShowToast(msg) {
+    function _v222ShowToast(msg, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, type);
+        return;
+      }
       if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast(msg, type);
         return;
       }
       const toast = document.createElement('div');
@@ -1383,7 +1387,7 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
       toast.style.padding = '10px 16px';
       toast.style.borderRadius = '6px';
       toast.style.border = '1px solid #38BDF8';
-      toast.style.zIndex = '20000';
+      toast.style.zIndex = '10200';
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 2600);
     }
@@ -1923,6 +1927,25 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
           if (e.target === abModal) toggleV222PromptABHUD(false);
         });
       }
+      window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
+      window.__omniPlayheadListeners.push((evt) => {
+        const sIdx = Number(evt && typeof evt === 'object' ? evt.sceneIndex : evt);
+        if (!sIdx || Number.isNaN(sIdx)) return;
+        if (v222MatchmoveOpen) {
+          const selEl = document.getElementById('v222-matchmove-scene-select');
+          if (selEl && Array.from(selEl.options).some((o) => o.value === String(sIdx)) && selEl.value !== String(sIdx)) {
+            selEl.value = String(sIdx);
+            if (typeof window.renderV222MatchmoveSvg === 'function') window.renderV222MatchmoveSvg();
+          }
+        }
+        if (v222PromptABOpen) {
+          document.querySelectorAll('#v222-contradictions-tbody tr[data-v222-scene]').forEach((tr) => {
+            const match = Number(tr.getAttribute('data-v222-scene')) === sIdx;
+            tr.style.outline = match ? '1px solid #00F0FF' : '';
+            tr.style.background = match ? 'rgba(0, 240, 255, 0.10)' : '';
+          });
+        }
+      });
       window.renderV222MatchmoveSvg();
       window.renderV222PromptABSvg();
     };

@@ -41,10 +41,240 @@ _BAG_TAG_FILENAMES: frozenset[str] = frozenset({
     "agency_delivery_readme.md",
 })
 
+# Exact filename -> BagIt VaultDepartmentEnum lookup covering all KNOWN_PRODUCTION_ARTIFACTS (checked before substring fallbacks).
+EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
+    # Core bundle & storyboard deliverables
+    "production_bundle.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "production_bible.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "storyboard_preview.html": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "council_report.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "council_report.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-001..004: NLE timelines, shot lists, call sheets, subtitles, CDL & audio stems
+    "timeline.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "sequence.fcpxml": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "shot_list.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "call_sheet.md": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "subtitles.srt": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "subtitles.vtt": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "production_grade.cdl": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "audio_stems_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-007 & PM-FEAT-008: Optical lens & Virtual Production stage
+    "lens_package.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "optical_lens_framing.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "virtual_production_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "unreal_dmx_patch.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "vp_stage_spec.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "ndisplay_stage_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "dmx_patch.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-009: MoCo kinematics
+    "moco_track.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "moco_track.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "moco_camera.fbx": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "moco_camera_track.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "moco_waypoints.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "moco_trajectory.fbx": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-010: Studio lighting plot & gaffer call sheet
+    "lighting_plot.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "studio_lighting_plot.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "gaffer_callsheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "gaffer_call_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-011: Depth of field & 1st AC focus puller cue sheet
+    "dof_chart.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "depth_of_field_chart.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "optical_chart.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "focus_puller_cue_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "cue_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-012: DIT 3D LUT & cart manifest
+    "production_look.cube": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "master_look.cube": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "dit_cart_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "dit_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-013: Spatial Audio & Binaural Soundfield
+    "spatial_audio_adm.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "spatial_audio_adm_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "ambisonic_b_format.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "spatial_audio_ambisonic_channels.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "webaudio_spatial_config.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "spatial_webaudio_nodes.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "webaudio_spatial_panner.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-014: Multi-Pass VFX Compositing
+    "openexr_channels.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "openexr_channel_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "vfx_compositing_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "cryptomatte_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "nuke_composite.nk": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "nuke_composite_template.nk": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "nuke_comp_script.nk": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-015: HDR Broadcast Color Volume
+    "hdr10_metadata.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "hlg_broadcast.xml": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "resolve_hdr_rcm.xml": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "hdr_master_report.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-016: 1st AD Stripboard & DOOD
+    "movie_magic_schedule.xml": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "stripboard_schedule.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "dood_matrix.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "stripboard_summary.json": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-017: Physical Film Stock Emulation
+    "film_emulation_spec.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "film_stock_shader.dctl": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "film_emulation.dctl": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "film_stock.ale": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-018: Clapper Slate & ASC-MHL
+    "slate_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "asc_mhl_manifest.xml": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "clapper_slate_log.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "sound_sync.ale": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-019: Aerial Drone Flight Paths
+    "flight_path.kml": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "flight_waypoints.gpx": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "drone_flight_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "drone_flight_sheet.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "drone_flight_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-020: AICP Commercial Production Bid
+    "aicp_bid_sheet.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "aicp_bid_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "production_budget_topsheet.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-021: Multi-Aspect Social Reframe & Cutdowns
+    "reframe_crop_matrix.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "cutdown_30s.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "cutdown_15s.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "cutdown_06s.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "reframe_9x16.fcpxml": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "delivery_reframe_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-022: Broadcast QC, PSE Flash-Safety & Rights Clearance
+    "broadcast_qc_certificate.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "rights_clearance_matrix.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "broadcast_qc_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-023: 180-Degree Continuity Axis & Blocking Floorplan
+    "continuity_log.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "blocking_floorplan.svg": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "continuity_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-024: Client Review Notes, Frame-Accurate Annotations & Signoff Gate
+    "review_markers.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "review_markers.fcpxml": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "review_notes_frameio.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "review_notes.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "client_signoff_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-025: C2PA Content Credentials, AI Disclosure & Talent Likeness Consent
+    "c2pa_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "ai_disclosure_certificate.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "likeness_consent_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-026: On-Set Safety Risk Assessment, JSA Matrix & Safety Bulletin
+    "safety_bulletin.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "safety_jsa_matrix.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "safety_risk_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-027: Multi-Language Localization, ADR Dubbing & Broadcast TTML Subtitles
+    "localization_manifest.json": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "adr_cue_sheet.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "subtitles_localized.ttml": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-028: Music Spotting Sheet, Sync Licensing & Split-Edit Audio Timing
+    "spotting_manifest.json": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "spotting_cue_sheet.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "spotting_sheet.md": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "timeline_split_edits.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-029: S3D Parallax & Spatial Video
+    "s3d_parallax_log.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "spatial_video_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-030: Audio Description & Accessibility
+    "subtitles_ad.vtt": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "ad_script_cue_sheet.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "accessibility_ad_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-031: Art Dept, Wardrobe & Prop Continuity
+    "wardrobe_prop_bible.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "prop_continuity_matrix.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "art_dept_pull_list.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-032: AI Render Economics & Compute Take Budget
+    "render_economics_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "take_variant_ledger.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "ai_compute_estimate.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-033: Motion Graphics, Kinetic Typography & Brand End-Card
+    "motion_graphics_mogrt.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "broadcast_supers.ass": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "brand_endcard_spec.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-034: OpenTimelineIO (.otio) Multi-Track Assembly & Coherence
+    "production_timeline.otio": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "coherence_matrix.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "coherence_readiness_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-035: Cloud Video Render Job Orchestration, Take QA & Rough Cut Assembly
+    "render_job_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "take_qa_scorecard.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "rough_cut_assembly.sh": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-036: Director Treatment Lookbook, Pitch Deck & Bible Revision Diff
+    "director_treatment_lookbook.html": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "director_treatment_brief.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "pitch_treatment_manifest.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "bible_revision_diff.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "bible_revision_diff.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-037: SMPTE IMF Supplemental Packaging & DCI Theatrical DCP Mastering
+    "ASSETMAP.xml": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "PKL.xml": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "CPL_master.xml": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "imf_dcp_manifest.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "dcp_cpl_spec.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-038: Voice Casting, Viseme Lip-Sync Timing & Automated Stem Sidechain Ducking
+    "voice_casting_script.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "stem_ducking_automation.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "adr_viseme_timing.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-039: Color Continuity Scopes, Shot-Match CDL Deltas & Finishing Scopes QC
+    "color_continuity_scopes.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "shot_match_cdl_deltas.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "finishing_scopes_qc.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-040: BagIt RFC 8493 Archive Vault & Agency Delivery Package
+    "archive_vault_manifest.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "bagit.txt": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "bag-info.txt": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "manifest-sha256.txt": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "agency_delivery_readme.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-041: Location Tech Scout, Solar Windows & Power/Noise Compliance
+    "location_scout_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "solar_shoot_windows.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "tech_scout_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-042: OpenUSD (.usda) Production Stage & Set Rigging Clearance
+    "production_stage.usda": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "usd_stage_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "stage_rigging_report.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-043: VFX Camera Matchmove, Lens Distortion & Rolling-Shutter Telemetry
+    "vfx_matchmove_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "camera_track_solve.chan": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "lens_distortion_table.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "lens_grid_stmap_report.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-044: Prompt A/B Benchmark Harness, Attention Budget & Coherence Engine
+    "prompt_ab_benchmark.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "prompt_variant_matrix.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "prompt_coherence_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-045: Dailies C2C, Script Supervisor Facing Pages & Daily Progress Report
+    "dailies_c2c_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "camera_sound_report.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "script_supervisor_facing_pages.md": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "daily_progress_report.md": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-046: Foley Cueing, DAW Track Sheet & International M&E Stem QC
+    "foley_me_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "foley_cue_sheet.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "daw_track_sheet.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "me_international_qc_report.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-047: Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance
+    "rights_claims_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "legal_supers_clearance.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "music_talent_licensing_schedule.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "bla_clearcast_compliance_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-048: Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry
+    "power_dmx_sustainability.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "dmx512_universe_patch.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "power_load_phase_schedule.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "green_production_carbon_audit.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+}
+
+_EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
+    k.lower(): v for k, v in EXACT_ARTIFACT_DEPARTMENT_MAP.items()
+}
+
 
 def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
     """Deterministically routes an artifact filename into one of the 6 BagIt vault departments."""
     name = Path(str(filename or "")).name.lower()
+    if name in _EXACT_ARTIFACT_DEPARTMENT_LOWER:
+        return _EXACT_ARTIFACT_DEPARTMENT_LOWER[name]
 
     if any(
         tok in name
@@ -69,6 +299,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "usd_stage", "stage_rigging", ".usda",
             "camera_track_solve", ".chan", "vfx_matchmove",
             "dailies_c2c_manifest", "camera_sound_report",
+            "power_dmx_sustainability", "dmx512_universe_patch", "power_load_phase_schedule",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -95,6 +326,8 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "art_dept", "coherence_",
             "location_scout_manifest", "solar_shoot_windows", "tech_scout_report",
             "location_scout", "prompt_ab", "prompt_variant", "prompt_coherence",
+            "rights_claims", "legal_supers", "music_talent_licensing",
+            "bla_clearcast", "green_production_carbon",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -441,6 +674,7 @@ def export_archive_vault_bundle(
 
 
 __all__ = [
+    "EXACT_ARTIFACT_DEPARTMENT_MAP",
     "classify_artifact_department",
     "compile_archive_vault_manifest",
     "synthesize_default_archive_vault_manifest",

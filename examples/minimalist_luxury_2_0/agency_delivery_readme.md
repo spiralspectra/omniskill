@@ -1,19 +1,19 @@
 # Agency Delivery & RFC 8493 BagIt Archive Vault — Minimalist Luxury Haute Couture Silk Vel
 
-- **Bag ID**: `bag-d3322d6b` (BagIt `1.0`)
-- **Payload-Oxum**: `4805016.168`
+- **Bag ID**: `bag-562cd120` (BagIt `1.0`)
+- **Payload-Oxum**: `4993901.176`
 - **Retention Tier**: `studio_lto_perpetual` (Rights Expiry: `2099-12-31`)
-- **Artifacts**: `168/168` verified (`missing=0`)
-- **Estimated Mezzanine Media Footprint**: `1.804 GB`
+- **Artifacts**: `176/176` verified (`missing=0`)
+- **Estimated Mezzanine Media Footprint**: `1.805 GB`
 - **Archive Ready**: `READY`
 
 ## Department Vault Hierarchy (`data/`)
 
 | Department Folder | Artifacts | Verified | Payload Bytes |
 |---|---:|---:|---:|
-| `data/01_Editorial_Timelines/` | 40 | 40 | 87135 |
-| `data/02_Camera_Optics_VP/` | 42 | 42 | 143307 |
-| `data/03_Color_VFX_HDR/` | 33 | 33 | 3306144 |
+| `data/01_Editorial_Timelines/` | 40 | 40 | 87146 |
+| `data/02_Camera_Optics_VP/` | 45 | 45 | 153988 |
+| `data/03_Color_VFX_HDR/` | 33 | 33 | 3430008 |
 | `data/04_Audio_Voice_Music/` | 16 | 16 | 40398 |
-| `data/05_Legal_Safety_QC/` | 26 | 26 | 109506 |
-| `data/06_Mastering_IMF_Pitch/` | 11 | 11 | 1118526 |
+| `data/05_Legal_Safety_QC/` | 31 | 31 | 116170 |
+| `data/06_Mastering_IMF_Pitch/` | 11 | 11 | 1166191 |

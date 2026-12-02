@@ -387,8 +387,10 @@ def handle_export(args_list: List[str]) -> int:
             "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
             "script-supervisor", "dailies", "facing-pages", "dpr", "dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md",
             "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
+            "rights-claims", "rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md",
+            "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -537,6 +539,18 @@ def handle_export(args_list: List[str]) -> int:
     fm_group.add_argument("--foley-cue-csv", action="store_true", help="Export frame-accurate Foley contact cue sheet CSV (foley_cue_sheet.csv)")
     fm_group.add_argument("--daw-track-csv", action="store_true", help="Export 6-bus DAW stem routing matrix CSV (daw_track_sheet.csv)")
     fm_group.add_argument("--me-qc-md", action="store_true", help="Export International M&E Stem isolation & QC report Markdown (me_international_qc_report.md)")
+    rc_group = parser.add_argument_group("Export Subsystem: Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance (PM-FEAT-047)")
+    rc_group.add_argument("--rights-claims", action="store_true", help="Export full Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance bundle (rights_claims_manifest.json, legal_supers_clearance.csv, music_talent_licensing_schedule.csv, bla_clearcast_compliance_report.md)")
+    rc_group.add_argument("--rights-claims-json", action="store_true", help="Export Commercial Rights & Claims Clearance manifest JSON (rights_claims_manifest.json)")
+    rc_group.add_argument("--legal-supers-csv", action="store_true", help="Export Broadcast Legal Disclaimer Supers readability & hold-time CSV (legal_supers_clearance.csv)")
+    rc_group.add_argument("--licensing-csv", action="store_true", help="Export Talent usage & Music sync/master licensing schedule CSV (music_talent_licensing_schedule.csv)")
+    rc_group.add_argument("--bla-report-md", action="store_true", help="Export Broadcast Legal & Clearcast Substantiation report Markdown (bla_clearcast_compliance_report.md)")
+    pd_group = parser.add_argument_group("Export Subsystem: Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry (PM-FEAT-048)")
+    pd_group.add_argument("--power-dmx", action="store_true", help="Export full Set Power Load, DMX512 Patching & Carbon Sustainability bundle (power_dmx_sustainability.json, dmx512_universe_patch.csv, power_load_phase_schedule.csv, green_production_carbon_audit.md)")
+    pd_group.add_argument("--power-dmx-json", action="store_true", help="Export Set Power Load, DMX512 & Carbon Sustainability manifest JSON (power_dmx_sustainability.json)")
+    pd_group.add_argument("--dmx-patch-csv", action="store_true", help="Export DMX512 universe & channel patch schedule CSV (dmx512_universe_patch.csv)")
+    pd_group.add_argument("--power-phase-csv", action="store_true", help="Export 3-phase electrical leg balance & NEC 80%% headroom schedule CSV (power_load_phase_schedule.csv)")
+    pd_group.add_argument("--carbon-audit-md", action="store_true", help="Export Green Production Carbon & Electrical Distribution audit report Markdown (green_production_carbon_audit.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -949,6 +963,50 @@ def handle_export(args_list: List[str]) -> int:
             p = export_me_qc_report_md(bible, out_dir, manifest=manifest)
             exported_files["me_international_qc_report_md"] = str(p.resolve())
 
+    def _write_rights_claims_artifact(kind: str) -> None:
+        from omni_director.tools.rights_claims_clearance import (
+            compile_rights_claims_manifest,
+            export_bla_clearcast_report_md,
+            export_legal_supers_csv,
+            export_music_talent_licensing_csv,
+            export_rights_claims_json,
+        )
+        manifest = getattr(bible, "master_rights_claims", None) or compile_rights_claims_manifest(bible)
+        if kind == "rights-claims-json":
+            p = export_rights_claims_json(bible, out_dir, manifest=manifest)
+            exported_files["rights_claims_manifest_json"] = str(p.resolve())
+        elif kind == "legal-supers-csv":
+            p = export_legal_supers_csv(bible, out_dir, manifest=manifest)
+            exported_files["legal_supers_clearance_csv"] = str(p.resolve())
+        elif kind == "licensing-csv":
+            p = export_music_talent_licensing_csv(bible, out_dir, manifest=manifest)
+            exported_files["music_talent_licensing_schedule_csv"] = str(p.resolve())
+        elif kind == "bla-report-md":
+            p = export_bla_clearcast_report_md(bible, out_dir, manifest=manifest)
+            exported_files["bla_clearcast_compliance_report_md"] = str(p.resolve())
+
+    def _write_power_dmx_artifact(kind: str) -> None:
+        from omni_director.tools.power_dmx_sustainability import (
+            compile_power_dmx_manifest,
+            export_carbon_audit_md,
+            export_dmx_patch_csv,
+            export_power_dmx_json,
+            export_power_phase_csv,
+        )
+        manifest = getattr(bible, "master_power_dmx", None) or compile_power_dmx_manifest(bible)
+        if kind == "power-dmx-json":
+            p = export_power_dmx_json(bible, out_dir, manifest=manifest)
+            exported_files["power_dmx_sustainability_json"] = str(p.resolve())
+        elif kind == "dmx-patch-csv":
+            p = export_dmx_patch_csv(bible, out_dir, manifest=manifest)
+            exported_files["dmx512_universe_patch_csv"] = str(p.resolve())
+        elif kind == "power-phase-csv":
+            p = export_power_phase_csv(bible, out_dir, manifest=manifest)
+            exported_files["power_load_phase_schedule_csv"] = str(p.resolve())
+        elif kind == "carbon-audit-md":
+            p = export_carbon_audit_md(bible, out_dir, manifest=manifest)
+            exported_files["green_production_carbon_audit_md"] = str(p.resolve())
+
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
         srt_path = out_dir / "subtitles.srt"
@@ -1178,6 +1236,18 @@ def handle_export(args_list: List[str]) -> int:
         exported_files.update({k: str(Path(v).resolve()) for k, v in fm_files.items()})
     elif fmt in ("foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md"):
         _write_foley_me_artifact(fmt)
+    elif fmt == "rights-claims":
+        from omni_director.tools.rights_claims_clearance import export_rights_claims_bundle
+        rc_files = export_rights_claims_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in rc_files.items()})
+    elif fmt in ("rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md"):
+        _write_rights_claims_artifact(fmt)
+    elif fmt == "power-dmx":
+        from omni_director.tools.power_dmx_sustainability import export_power_dmx_bundle
+        pd_files = export_power_dmx_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in pd_files.items()})
+    elif fmt in ("power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md"):
+        _write_power_dmx_artifact(fmt)
 
     # Process explicit granular artifact flags if requested (guarded against redundant --format all overwrites)
     if args.dof_chart and fmt not in ("all", "dof"):
@@ -1675,6 +1745,34 @@ def handle_export(args_list: List[str]) -> int:
             _write_foley_me_artifact("daw-track-csv")
         if args.me_qc_md and fmt != "me-qc-md":
             _write_foley_me_artifact("me-qc-md")
+    if args.rights_claims and fmt not in ("all", "rights-claims"):
+        from omni_director.tools.rights_claims_clearance import export_rights_claims_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_rights_claims_bundle(bible, out_dir).items()}
+        )
+    elif not args.rights_claims and fmt not in ("all", "rights-claims"):
+        if args.rights_claims_json and fmt != "rights-claims-json":
+            _write_rights_claims_artifact("rights-claims-json")
+        if args.legal_supers_csv and fmt != "legal-supers-csv":
+            _write_rights_claims_artifact("legal-supers-csv")
+        if args.licensing_csv and fmt != "licensing-csv":
+            _write_rights_claims_artifact("licensing-csv")
+        if args.bla_report_md and fmt != "bla-report-md":
+            _write_rights_claims_artifact("bla-report-md")
+    if args.power_dmx and fmt not in ("all", "power-dmx"):
+        from omni_director.tools.power_dmx_sustainability import export_power_dmx_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_power_dmx_bundle(bible, out_dir).items()}
+        )
+    elif not args.power_dmx and fmt not in ("all", "power-dmx"):
+        if args.power_dmx_json and fmt != "power-dmx-json":
+            _write_power_dmx_artifact("power-dmx-json")
+        if args.dmx_patch_csv and fmt != "dmx-patch-csv":
+            _write_power_dmx_artifact("dmx-patch-csv")
+        if args.power_phase_csv and fmt != "power-phase-csv":
+            _write_power_dmx_artifact("power-phase-csv")
+        if args.carbon_audit_md and fmt != "carbon-audit-md":
+            _write_power_dmx_artifact("carbon-audit-md")
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()
@@ -2282,23 +2380,11 @@ def main(argv: Optional[list[str]] = None) -> int:
                 telemetry_obj.write_manifest(out_p)
                 bundle.telemetry = telemetry_obj.to_dict()
 
-            if getattr(bundle.bible, "master_archive_vault", None) is None:
-                try:
-                    from omni_director.presets import get_domain_archive_vault_profile
-                    from omni_director.tools.archive_vault import compile_archive_vault_manifest
-                    init_av_profile = get_domain_archive_vault_profile(bundle.bible)
-                    bundle.bible.master_archive_vault = compile_archive_vault_manifest(
-                        bundle.bible, output_dir=out_p, domain_profile=init_av_profile
-                    )
-                except Exception as init_av_exc:
-                    logger.warning("Initial archive vault manifest synthesis skipped: %s", init_av_exc)
-
             bundle_json_file = (
                 Path(bundle.bundle_json_path)
                 if getattr(bundle, "bundle_json_path", None)
                 else (out_p / "production_bundle.json")
             )
-            bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
 
             try:
                 from omni_director.tools.archive_vault import (
@@ -2320,8 +2406,6 @@ def main(argv: Optional[list[str]] = None) -> int:
             except Exception as av_exc:
                 logger.warning("Archive vault refresh skipped during --export-nle finalization: %s", av_exc)
 
-            telemetry_obj.write_manifest(out_p)
-            bundle.telemetry = telemetry_obj.to_dict()
             bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
             telemetry_obj.write_manifest(out_p)
             bundle.telemetry = telemetry_obj.to_dict()

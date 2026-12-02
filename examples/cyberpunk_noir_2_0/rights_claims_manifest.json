@@ -1,0 +1,105 @@
+{
+  "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+  "manifest_version": "2.24.0",
+  "domain_archetype": "automotive_robotics",
+  "regulatory_body": "FTC / EPA / NHTSA",
+  "total_claims_count": 2,
+  "readable_supers_count": 2,
+  "blocked_scenes_count": 0,
+  "total_talent_buyout_usd": 4800.0,
+  "total_music_licensing_usd": 6400.0,
+  "earliest_expiry_date": "2028-12-31",
+  "talent_rights": [
+    {
+      "talent_role": "Lead Test Pilot / Telematics Specialist",
+      "union_status": "SAG-AFTRA Commercial Principal Buyout",
+      "territories": [
+        "global_digital",
+        "north_america_broadcast",
+        "eu_uk_clearcast"
+      ],
+      "term_months": 24,
+      "expiry_date": "2028-12-31",
+      "buyout_fee_usd": 4800.0,
+      "c2pa_consent_aligned": true
+    }
+  ],
+  "music_licenses": [
+    {
+      "cue_id": "CUE_01",
+      "cue_title": "Industrial Electronic & Cybernetic Kinetic Score",
+      "rights_type": "sync_and_master_licensed",
+      "master_owner": "Omni Production Studio",
+      "publisher": "Omni Score Publishing",
+      "pro_society": "ASCAP",
+      "territories": [
+        "global_digital",
+        "north_america_broadcast",
+        "eu_uk_clearcast"
+      ],
+      "term_months": 24,
+      "sync_fee_usd": 3200.0,
+      "master_fee_usd": 3200.0,
+      "cleared": true
+    }
+  ],
+  "scene_clearances": [
+    {
+      "scene_index": 1,
+      "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
+      "regulatory_framework": "FTC / EPA / NHTSA Safety & EV Range Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC01_01",
+          "scene_index": 1,
+          "claim_text": "Closed course. Professional driver. Prototype vehicle shown.",
+          "substantiation_doc_ref": "SUBST-AUTO-EPA-NHTSA-2026-01",
+          "risk_tier": "high_regulated_substantiated",
+          "word_count": 7,
+          "required_min_hold_sec": 3.33,
+          "allocated_hold_sec": 4.0,
+          "font_height_pct_frame": 3.0,
+          "rendered_px_1080p": 32.4,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Lead Test Pilot / Telematics Specialist"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
+      "regulatory_framework": "FTC / EPA / NHTSA Safety & EV Range Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC02_01",
+          "scene_index": 2,
+          "claim_text": "Closed course. Prototype.",
+          "substantiation_doc_ref": "SUBST-AUTO-EPA-NHTSA-2026-01",
+          "risk_tier": "high_regulated_substantiated",
+          "word_count": 3,
+          "required_min_hold_sec": 2.0,
+          "allocated_hold_sec": 2.2,
+          "font_height_pct_frame": 3.0,
+          "rendered_px_1080p": 32.4,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Lead Test Pilot / Telematics Specialist"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    }
+  ],
+  "compliance_token": "[RIGHTS_CLAIMS_MASTER: body=FTC / EPA / NHTSA | claims=2/2 | blocked=0 | buyout=$11200]"
+}

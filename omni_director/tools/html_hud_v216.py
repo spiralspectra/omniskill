@@ -1224,7 +1224,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'matchmove', name: 'Optical Matchmove, Lens Distortion & Camera Tracker', dept: 'VFX', key: '#', fn: 'toggleV222MatchmoveHUD' },
       { id: 'promptab', name: 'Prompt A/B/C Matrix, CRAFT Budget & Contradiction Resolver', dept: 'Delivery', key: '%', fn: 'toggleV222PromptABHUD' },
       { id: 'scriptsupervisor', name: 'Script Supervisor, Lined Script & C2C Dailies Ledger', dept: 'Prep', key: '^', fn: 'toggleV223ScriptSupervisorHUD' },
-      { id: 'foleyme', name: 'Foley Contact-Frame & International M&E QC', dept: 'Audio', key: '&', fn: 'toggleV223FoleyMeHUD' }
+      { id: 'foleyme', name: 'Foley Contact-Frame & International M&E QC', dept: 'Audio', key: '&', fn: 'toggleV223FoleyMeHUD' },
+      { id: 'rightsclaims', name: 'Commercial Rights, Legal Supers & Licensing', dept: 'Prep', key: '$', fn: 'toggleV224RightsClaimsHUD' },
+      { id: 'powerdmx', name: 'Set Power Load, DMX512 & Sustainability', dept: 'Camera', key: '*', fn: 'toggleV224PowerDmxHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 
@@ -1238,9 +1240,13 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       return false;
     };
 
-    function _v216ShowToast(msg) {
+    function _v216ShowToast(msg, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, type);
+        return;
+      }
       if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast(msg, type);
         return;
       }
       const toast = document.createElement('div');
@@ -1254,7 +1260,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       toast.style.padding = '10px 16px';
       toast.style.borderRadius = '6px';
       toast.style.border = '1px solid #38BDF8';
-      toast.style.zIndex = '20000';
+      toast.style.zIndex = '10200';
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 2600);
     }
@@ -1272,9 +1278,26 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       _v216ShowToast(toastMsg);
     }
 
-    function _v216TrapFocus(modal) {
-      if (!modal) return;
+    function _v216TrapFocus(modal, onEscape) {
+      if (!modal || modal.dataset.v216FocusBound) return;
+      modal.dataset.v216FocusBound = '1';
       modal.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          e.stopPropagation();
+          if (typeof onEscape === 'function') {
+            onEscape();
+          } else {
+            const id = modal.id || '';
+            if (id === 'modal-hud-command-palette' && typeof toggleHudCommandPalette === 'function') toggleHudCommandPalette(false);
+            else if (id === 'modal-art-wardrobe-continuity' && typeof toggleArtWardrobeHUD === 'function') toggleArtWardrobeHUD(false);
+            else if (id === 'modal-render-economics' && typeof toggleRenderEconomicsHUD === 'function') toggleRenderEconomicsHUD(false);
+            else {
+              const closeBtn = modal.querySelector('[data-close-hud], .v216-close-btn, [id$="CloseBtn"]');
+              if (closeBtn && typeof closeBtn.click === 'function') closeBtn.click();
+            }
+          }
+          return;
+        }
         if (e.key !== 'Tab') return;
         if (typeof _handleModalTabFocusTrap === 'function') return;
         const focusables = modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
@@ -1565,9 +1588,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       const mPalette = document.getElementById('modal-hud-command-palette');
       const mArt = document.getElementById('modal-art-wardrobe-continuity');
       const mEcon = document.getElementById('modal-render-economics');
-      _v216TrapFocus(mPalette);
-      _v216TrapFocus(mArt);
-      _v216TrapFocus(mEcon);
+      _v216TrapFocus(mPalette, () => toggleHudCommandPalette(false));
+      _v216TrapFocus(mArt, () => toggleArtWardrobeHUD(false));
+      _v216TrapFocus(mEcon, () => toggleRenderEconomicsHUD(false));
       if (mPalette && !mPalette.dataset.v216BackdropBound) {
         mPalette.dataset.v216BackdropBound = '1';
         mPalette.addEventListener('click', (e) => {

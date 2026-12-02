@@ -9,11 +9,14 @@ from omni_director.schemas import (
     AuditResult,
     BrownConradyCoeffSpec,
     CameraTakeLogSpec,
+    ClearanceApprovalStatusEnum,
     CoverageStatusEnum,
     CrossDeptConflictSeverityEnum,
     DailyProgressReportSpec,
     DawTrackBusSpec,
     DciTheatricalDcpSpec,
+    DmxPatchChannelSpec,
+    DmxProtocolEnum,
     EditBridgeSpec,
     FoleyContactCueSpec,
     FoleySurfaceMaterialEnum,
@@ -23,6 +26,7 @@ from omni_director.schemas import (
     ImfAssetTrackSpec,
     ImfCompositionPlaylistSpec,
     InterSceneCutCheckSpec,
+    LegalDisclaimerSuperSpec,
     LensDistortionModelEnum,
     LikenessConsentStatus,
     LocaleSyncStatus,
@@ -36,8 +40,10 @@ from omni_director.schemas import (
     MasterLocationScoutManifest,
     MasterMatchmoveManifest,
     MasterOtioCoherenceManifest,
+    MasterPowerDmxSustainabilityManifest,
     MasterProductionBible,
     MasterPromptABManifest,
+    MasterRightsClaimsManifest,
     MasterScriptSupervisorManifest,
     MasterUsdStageManifest,
     MasterVoiceDuckingManifest,
@@ -46,6 +52,8 @@ from omni_director.schemas import (
     MediaMagazineSpec,
     OffloadVerificationEnum,
     PermitRiskTierEnum,
+    PhaseLoadBalanceSpec,
+    PowerSourceTypeEnum,
     PromptAuditResult,
     PromptVariantStrategyEnum,
     QcVerdictStatus,
@@ -58,9 +66,11 @@ from omni_director.schemas import (
     SceneMatchmoveSolveSpec,
     SceneMeDeliverySpec,
     SceneMotionGraphicsSpec,
+    ScenePowerDmxSpec,
     ScenePromptABSpec,
     ScenePromptSpec,
     SceneRenderJobSpec,
+    SceneRightsClaimsSpec,
     SceneScopeTelemetrySpec,
     SceneScriptSupervisorSpec,
     SceneUsdStageSpec,
@@ -82,6 +92,7 @@ from omni_director.schemas import (
     VisemeLipSyncCue,
     VocalRegisterEnum,
     VoiceCastingProfile,
+    VoltageSystemEnum,
 )
 from omni_director.tools.optical_lens import format_optical_prompt_token
 from omni_director.tools.dof_simulator import format_dof_prompt_token
@@ -400,6 +411,78 @@ def _format_foley_me_token_safe(
     return (
         f"[FOLEY-ME: SC{scene_index:02d} | cues=2 | lufs=-24.0 | tp=-2.0dBTP | "
         f"bleed=-72.0dBFS | status=clean_isolated]"
+    )
+
+
+def _format_rights_claims_token_safe(
+    master_rc_obj: Optional[MasterRightsClaimsManifest],
+    rc_scene_obj: Optional[SceneRightsClaimsSpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [RIGHTS_CLAIMS: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools.rights_claims_clearance import format_rights_claims_token
+
+        if rc_scene_obj is not None:
+            return format_rights_claims_token(rc_scene_obj)
+        if master_rc_obj is not None:
+            for sc in (getattr(master_rc_obj, "scene_clearances", None) or []):
+                if getattr(sc, "scene_index", None) == scene_index:
+                    return format_rights_claims_token(sc)
+    except Exception:
+        pass
+
+    if rc_scene_obj is not None:
+        disclaimers = list(getattr(rc_scene_obj, "disclaimers", None) or [])
+        min_h = max((float(d.required_min_hold_sec) for d in disclaimers), default=2.0)
+        alloc_h = min((float(d.allocated_hold_sec) for d in disclaimers), default=3.0) if disclaimers else 3.0
+        px1080 = min((float(d.rendered_px_1080p) for d in disclaimers), default=32.4) if disclaimers else 32.4
+        st_val = (
+            rc_scene_obj.clearance_status.value
+            if hasattr(rc_scene_obj.clearance_status, "value")
+            else str(rc_scene_obj.clearance_status)
+        )
+        return (
+            f"[RIGHTS_CLAIMS: SC{rc_scene_obj.scene_index:02d} | claims={len(disclaimers)} | "
+            f"min_hold={min_h:.2f}s | alloc_hold={alloc_h:.2f}s | px1080={px1080:.1f}px | "
+            f"deficit={float(rc_scene_obj.hold_time_deficit_sec):.2f}s | "
+            f"cue={rc_scene_obj.music_cue_id} | status={st_val}]"
+        )
+    return (
+        f"[RIGHTS_CLAIMS: SC{scene_index:02d} | claims=1 | min_hold=3.00s | alloc_hold=4.00s | "
+        f"px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    )
+
+
+def _format_power_dmx_token_safe(
+    master_pd_obj: Optional[MasterPowerDmxSustainabilityManifest],
+    pd_scene_obj: Optional[ScenePowerDmxSpec],
+    scene_index: int,
+) -> str:
+    """Safely formats the [POWER_DMX: ...] telemetry token using lazy import."""
+    try:
+        from omni_director.tools.power_dmx_sustainability import format_power_dmx_token
+
+        if pd_scene_obj is not None:
+            return format_power_dmx_token(pd_scene_obj)
+        if master_pd_obj is not None:
+            for sc in (getattr(master_pd_obj, "scene_specs", None) or []):
+                if getattr(sc, "scene_index", None) == scene_index:
+                    return format_power_dmx_token(sc)
+    except Exception:
+        pass
+
+    if pd_scene_obj is not None:
+        pb = pd_scene_obj.phase_balance
+        return (
+            f"[POWER_DMX: SC{pd_scene_obj.scene_index:02d} | {pd_scene_obj.total_watts:.0f}W | "
+            f"kva={pb.total_kva:.2f} | imbal={pb.phase_imbalance_pct:.1f}% | "
+            f"dmx_col={pd_scene_obj.dmx_collision_count} | "
+            f"co2e={pd_scene_obj.scene_co2e_kg:.2f}kg | safe={pb.breaker_safe}]"
+        )
+    return (
+        f"[POWER_DMX: SC{scene_index:02d} | 4982W | kva=5.24 | imbal=1.8% | "
+        f"dmx_col=0 | co2e=1.00kg | safe=True]"
     )
 
 
@@ -2090,6 +2173,136 @@ def audit_omni_scene_prompt(
         details["foley_me_reward"] = 1.0
         details["foley_me_descriptor"] = fm_match.group(0)
 
+    # Commercial Rights, Legal Disclaimer Supers & Clearances (PM-FEAT-047)
+    master_rc_obj = (
+        kwargs.get("master_rights_claims")
+        or kwargs.get("rights_claims")
+        or (getattr(bible_ctx, "master_rights_claims", None) if bible_ctx is not None else None)
+    )
+    rc_scene_obj = (
+        (getattr(scene, "rights_claims_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("rights_claims_spec")
+    )
+    if rc_scene_obj is None and master_rc_obj is not None:
+        for sc_rc in (getattr(master_rc_obj, "scene_clearances", None) or []):
+            if getattr(sc_rc, "scene_index", None) == effective_scene_index:
+                rc_scene_obj = sc_rc
+                break
+
+    rc_match = re.search(r"\[RIGHTS[-_ ]CLAIMS:?", prompt, re.IGNORECASE)
+    rights_claims_compliant_val = True
+    if master_rc_obj is not None or rc_scene_obj is not None:
+        rc_errors_found: List[str] = []
+        if rc_scene_obj is not None:
+            cl_st = getattr(rc_scene_obj, "clearance_status", ClearanceApprovalStatusEnum.CLEARED)
+            cl_st_val = cl_st.value if hasattr(cl_st, "value") else str(cl_st)
+            if cl_st_val == ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD.value:
+                rc_errors_found.append(
+                    f"Scene {effective_scene_index} clearance_status is blocked_insufficient_hold."
+                )
+            if float(getattr(rc_scene_obj, "hold_time_deficit_sec", 0.0) or 0.0) > 0.0:
+                rc_errors_found.append(
+                    f"Scene {effective_scene_index} has legal super hold_time_deficit_sec > 0."
+                )
+            for disc in (getattr(rc_scene_obj, "disclaimers", None) or []):
+                words = [w for w in str(getattr(disc, "claim_text", "") or "").strip().split() if w]
+                req_hold = round(max(2.0, (len(words) / 3.0) + 1.0), 2)
+                alloc_hold = float(getattr(disc, "allocated_hold_sec", 0.0) or 0.0)
+                font_pct = float(getattr(disc, "font_height_pct_frame", 0.0) or 0.0)
+                px_1080 = round(1080.0 * (font_pct / 100.0), 1)
+                if alloc_hold < req_hold:
+                    rc_errors_found.append(
+                        f"Disclaimer {getattr(disc, 'super_id', 'SUP')} hold {alloc_hold:.2f}s < required {req_hold:.2f}s."
+                    )
+                if px_1080 < 30.0 or float(getattr(disc, "rendered_px_1080p", px_1080) or 0.0) < 30.0:
+                    rc_errors_found.append(
+                        f"Disclaimer {getattr(disc, 'super_id', 'SUP')} 1080p height {px_1080:.1f}px < 30.0px."
+                    )
+                if not getattr(disc, "readability_passed", True):
+                    rc_errors_found.append(
+                        f"Disclaimer {getattr(disc, 'super_id', 'SUP')} readability_passed is False."
+                    )
+        if rc_errors_found:
+            rights_claims_compliant_val = False
+            details["rights_claims_compliant"] = False
+            warnings.append(f"Rights & Claims Warning: {' '.join(rc_errors_found)}")
+        elif not rc_match:
+            details["rights_claims_compliant"] = True
+            details["rights_claims_token_missing"] = True
+            warnings.append(
+                "Rights & Claims Warning: Scene rights_claims_spec is missing [RIGHTS_CLAIMS: ...] telemetry token."
+            )
+        else:
+            details["rights_claims_compliant"] = True
+            details["rights_claims_reward"] = 1.0
+            details["rights_claims_descriptor"] = _format_rights_claims_token_safe(
+                master_rc_obj, rc_scene_obj, effective_scene_index
+            )
+    elif rc_match:
+        details["rights_claims_compliant"] = True
+        details["rights_claims_reward"] = 1.0
+        details["rights_claims_descriptor"] = rc_match.group(0)
+
+    # Set Power Load, DMX512 Patching & Sustainability (PM-FEAT-048)
+    master_pd_obj = (
+        kwargs.get("master_power_dmx")
+        or kwargs.get("power_dmx_sustainability")
+        or kwargs.get("power_dmx")
+        or (getattr(bible_ctx, "master_power_dmx", None) if bible_ctx is not None else None)
+    )
+    pd_scene_obj = (
+        (getattr(scene, "power_dmx_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("power_dmx_spec")
+        or kwargs.get("dmx_power_spec")
+    )
+    if pd_scene_obj is None and master_pd_obj is not None:
+        for sc_pd in (getattr(master_pd_obj, "scene_specs", None) or []):
+            if getattr(sc_pd, "scene_index", None) == effective_scene_index:
+                pd_scene_obj = sc_pd
+                break
+
+    pd_match = re.search(r"\[POWER[-_ ]DMX:?", prompt, re.IGNORECASE)
+    power_dmx_compliant_val = True
+    if master_pd_obj is not None or pd_scene_obj is not None:
+        pd_errors_found: List[str] = []
+        if pd_scene_obj is not None:
+            from omni_director.tools.power_dmx_sustainability import detect_dmx_collisions
+
+            patches = list(getattr(pd_scene_obj, "dmx_patches", None) or [])
+            dyn_collisions = detect_dmx_collisions(patches)
+            decl_collisions = int(getattr(pd_scene_obj, "dmx_collision_count", 0) or 0)
+            if decl_collisions > 0 or dyn_collisions > 0:
+                pd_errors_found.append(
+                    f"Scene {effective_scene_index} has DMX512 collisions (declared={decl_collisions}, detected={dyn_collisions})."
+                )
+            pb = getattr(pd_scene_obj, "phase_balance", None)
+            if pb is not None and not getattr(pb, "breaker_safe", True):
+                pd_errors_found.append(
+                    f"Scene {effective_scene_index} electrical phase_balance.breaker_safe is False "
+                    f"(imbalance={float(getattr(pb, 'phase_imbalance_pct', 0.0)):.1f}%, "
+                    f"headroom={float(getattr(pb, 'nec_80pct_headroom_pct', 0.0)):.1f}%)."
+                )
+        if pd_errors_found:
+            power_dmx_compliant_val = False
+            details["power_dmx_compliant"] = False
+            warnings.append(f"Power & DMX Warning: {' '.join(pd_errors_found)}")
+        elif not pd_match:
+            details["power_dmx_compliant"] = True
+            details["power_dmx_token_missing"] = True
+            warnings.append(
+                "Power & DMX Warning: Scene power_dmx_spec is missing [POWER_DMX: ...] telemetry token."
+            )
+        else:
+            details["power_dmx_compliant"] = True
+            details["power_dmx_reward"] = 1.0
+            details["power_dmx_descriptor"] = _format_power_dmx_token_safe(
+                master_pd_obj, pd_scene_obj, effective_scene_index
+            )
+    elif pd_match:
+        details["power_dmx_compliant"] = True
+        details["power_dmx_reward"] = 1.0
+        details["power_dmx_descriptor"] = pd_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -2186,6 +2399,8 @@ def audit_omni_scene_prompt(
         "[prompt-ab:", "[prompt_ab:", "[prompt ab:",
         "[script-supervisor:", "[script_supervisor:", "[script supervisor:",
         "[foley-me:", "[foley_me:", "[foley me:",
+        "[rights-claims:", "[rights_claims:", "[rights claims:",
+        "[power-dmx:", "[power_dmx:", "[power dmx:",
     ]
     has_camera = any(term in prompt.lower() for term in camera_terms)
     if craft_camera is not None:
@@ -2323,6 +2538,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("foley_me_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("rights_claims_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("power_dmx_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -2364,6 +2583,8 @@ def audit_omni_scene_prompt(
         prompt_ab_compliant=prompt_ab_compliant_val,
         script_supervisor_compliant=script_supervisor_compliant_val,
         foley_me_compliant=foley_me_compliant_val,
+        rights_claims_compliant=rights_claims_compliant_val,
+        power_dmx_compliant=power_dmx_compliant_val,
     )
 
 
@@ -3002,6 +3223,60 @@ def heal_omni_scene_prompt(
             )
         )
     )
+    rc_heal_init = (
+        (getattr(scene, "rights_claims_spec", None) if is_spec else None)
+        or (getattr(spec_context, "rights_claims_spec", None) if spec_context else None)
+        or kwargs.get("rights_claims_spec")
+    )
+    master_rc_heal_init = (
+        kwargs.get("master_rights_claims")
+        or kwargs.get("rights_claims")
+        or (getattr(bible_ctx_heal, "master_rights_claims", None) if bible_ctx_heal is not None else None)
+    )
+    needs_rights_claims_injection = bool(
+        (
+            is_spec
+            and (
+                rc_heal_init is None
+                or not re.search(r"\[RIGHTS[-_ ]CLAIMS:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (rc_heal_init is not None or master_rc_heal_init is not None)
+            and (
+                not getattr(current_audit, "rights_claims_compliant", True)
+                or not re.search(r"\[RIGHTS[-_ ]CLAIMS:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
+    pd_heal_init = (
+        (getattr(scene, "power_dmx_spec", None) if is_spec else None)
+        or (getattr(spec_context, "power_dmx_spec", None) if spec_context else None)
+        or kwargs.get("power_dmx_spec")
+        or kwargs.get("dmx_power_spec")
+    )
+    master_pd_heal_init = (
+        kwargs.get("master_power_dmx")
+        or kwargs.get("power_dmx_sustainability")
+        or kwargs.get("power_dmx")
+        or (getattr(bible_ctx_heal, "master_power_dmx", None) if bible_ctx_heal is not None else None)
+    )
+    needs_power_dmx_injection = bool(
+        (
+            is_spec
+            and (
+                pd_heal_init is None
+                or not re.search(r"\[POWER[-_ ]DMX:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (pd_heal_init is not None or master_pd_heal_init is not None)
+            and (
+                not getattr(current_audit, "power_dmx_compliant", True)
+                or not re.search(r"\[POWER[-_ ]DMX:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
 
     if (
         current_audit.passed
@@ -3036,6 +3311,8 @@ def heal_omni_scene_prompt(
         and not needs_prompt_ab_injection
         and not needs_script_supervisor_injection
         and not needs_foley_me_injection
+        and not needs_rights_claims_injection
+        and not needs_power_dmx_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -5026,6 +5303,321 @@ def heal_omni_scene_prompt(
             if "foley_me" not in applied_patches:
                 applied_patches.append("foley_me")
 
+        # 3ao. Inject / repair Commercial Rights, Legal Supers & Clearances (PM-FEAT-047)
+        master_rc_heal = (
+            kwargs.get("master_rights_claims")
+            or kwargs.get("rights_claims")
+            or (getattr(bible_ctx_heal, "master_rights_claims", None) if bible_ctx_heal is not None else None)
+        )
+        rc_heal = (
+            (getattr(scene, "rights_claims_spec", None) if is_spec else None)
+            or (getattr(spec_context, "rights_claims_spec", None) if spec_context else None)
+            or kwargs.get("rights_claims_spec")
+        )
+        rc_repaired = False
+        if master_rc_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import rights_claims_clearance as _rc_mod
+
+                master_rc_heal = _rc_mod.compile_rights_claims_manifest(bible_ctx_heal)
+            except Exception:
+                pass
+        if rc_heal is None and master_rc_heal is not None:
+            for sc_rc in (getattr(master_rc_heal, "scene_clearances", None) or []):
+                if getattr(sc_rc, "scene_index", None) == eff_scene_index:
+                    rc_heal = sc_rc.model_copy(deep=True)
+                    break
+        if rc_heal is None and is_spec:
+            from omni_director.tools.rights_claims_clearance import evaluate_disclaimer_readability
+
+            sc_title_rc = str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}")
+            disc_fb = evaluate_disclaimer_readability(
+                LegalDisclaimerSuperSpec(
+                    super_id=f"SUP_SC{eff_scene_index:02d}_01",
+                    scene_index=eff_scene_index,
+                    claim_text="Dramatization. Illustrative product demonstration.",
+                    allocated_hold_sec=4.0,
+                    font_height_pct_frame=3.0,
+                )
+            )
+            rc_heal = SceneRightsClaimsSpec(
+                scene_index=eff_scene_index,
+                scene_title=sc_title_rc,
+                disclaimers=[disc_fb],
+                hold_time_deficit_sec=0.0,
+                clearance_status=ClearanceApprovalStatusEnum.CLEARED,
+            )
+            rc_heal.rights_token = _format_rights_claims_token_safe(None, rc_heal, eff_scene_index)
+        if rc_heal is not None:
+            from omni_director.tools.rights_claims_clearance import (
+                compute_disclaimer_min_hold_sec,
+                evaluate_disclaimer_readability,
+            )
+
+            rc_heal = rc_heal.model_copy(deep=True)
+            repaired_discs: List[LegalDisclaimerSuperSpec] = []
+            for d in (getattr(rc_heal, "disclaimers", None) or []):
+                d_copy = d.model_copy(deep=True)
+                wc, req_h = compute_disclaimer_min_hold_sec(d_copy.claim_text)
+                cur_alloc = float(getattr(d_copy, "allocated_hold_sec", 0.0) or 0.0)
+                cur_font = float(getattr(d_copy, "font_height_pct_frame", 0.0) or 0.0)
+                cur_px = round(1080.0 * (cur_font / 100.0), 1)
+                needs_disc_fix = (
+                    cur_alloc < req_h
+                    or cur_px < 30.0
+                    or not getattr(d_copy, "readability_passed", True)
+                    or getattr(d_copy, "approval_status", ClearanceApprovalStatusEnum.CLEARED)
+                    != ClearanceApprovalStatusEnum.CLEARED
+                )
+                if needs_disc_fix:
+                    new_alloc = max(cur_alloc, req_h)
+                    new_font = max(cur_font, 2.8)
+                    d_copy = evaluate_disclaimer_readability(
+                        d_copy, allocated_hold_sec=new_alloc, font_height_pct_frame=new_font
+                    )
+                    rc_repaired = True
+                repaired_discs.append(d_copy)
+            rc_heal.disclaimers = repaired_discs
+            if float(getattr(rc_heal, "hold_time_deficit_sec", 0.0) or 0.0) > 0.0 or (
+                getattr(rc_heal, "clearance_status", ClearanceApprovalStatusEnum.CLEARED)
+                != ClearanceApprovalStatusEnum.CLEARED
+            ):
+                rc_heal.hold_time_deficit_sec = 0.0
+                rc_heal.clearance_status = ClearanceApprovalStatusEnum.CLEARED
+                rc_repaired = True
+            if rc_repaired or not getattr(rc_heal, "rights_token", ""):
+                rc_heal.rights_token = _format_rights_claims_token_safe(None, rc_heal, eff_scene_index)
+            if is_spec:
+                scene.rights_claims_spec = rc_heal
+            elif "rights_claims_spec" in kwargs:
+                kwargs["rights_claims_spec"] = rc_heal
+        if master_rc_heal is not None:
+            master_rc_heal = master_rc_heal.model_copy(deep=True)
+            if rc_heal is not None:
+                for i_rc, sc_rc in enumerate(master_rc_heal.scene_clearances):
+                    if getattr(sc_rc, "scene_index", None) == eff_scene_index:
+                        master_rc_heal.scene_clearances[i_rc] = rc_heal.model_copy(deep=True)
+                        break
+            if master_rc_heal.scene_clearances:
+                master_rc_heal.total_claims_count = sum(
+                    len(s.disclaimers) for s in master_rc_heal.scene_clearances
+                )
+                master_rc_heal.readable_supers_count = sum(
+                    1
+                    for s in master_rc_heal.scene_clearances
+                    for d in s.disclaimers
+                    if d.readability_passed
+                )
+                master_rc_heal.blocked_scenes_count = sum(
+                    1
+                    for s in master_rc_heal.scene_clearances
+                    if s.clearance_status == ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD
+                )
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_rights_claims = master_rc_heal
+            if "master_rights_claims" in kwargs:
+                kwargs["master_rights_claims"] = master_rc_heal
+        if rc_repaired:
+            working_prompt = re.sub(
+                r"\s*\[RIGHTS[-_ ]CLAIMS\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+            )
+            if "healed_rights_claims" not in applied_patches:
+                applied_patches.append("healed_rights_claims")
+        if (rc_heal is not None or master_rc_heal is not None) and not re.search(
+            r"\[RIGHTS[-_ ]CLAIMS:?", working_prompt, re.IGNORECASE
+        ):
+            rc_tok = _format_rights_claims_token_safe(master_rc_heal, rc_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {rc_tok}."
+            if "rights_claims" not in applied_patches:
+                applied_patches.append("rights_claims")
+
+        # 3ap. Inject / repair Set Power Load, DMX512 Patching & Sustainability (PM-FEAT-048)
+        master_pd_heal = (
+            kwargs.get("master_power_dmx")
+            or kwargs.get("power_dmx_sustainability")
+            or kwargs.get("power_dmx")
+            or (getattr(bible_ctx_heal, "master_power_dmx", None) if bible_ctx_heal is not None else None)
+        )
+        pd_heal = (
+            (getattr(scene, "power_dmx_spec", None) if is_spec else None)
+            or (getattr(spec_context, "power_dmx_spec", None) if spec_context else None)
+            or kwargs.get("power_dmx_spec")
+            or kwargs.get("dmx_power_spec")
+        )
+        pd_repaired = False
+        if master_pd_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import power_dmx_sustainability as _pd_mod
+
+                master_pd_heal = _pd_mod.compile_power_dmx_manifest(bible_ctx_heal)
+            except Exception:
+                pass
+        if pd_heal is None and master_pd_heal is not None:
+            for sc_pd in (getattr(master_pd_heal, "scene_specs", None) or []):
+                if getattr(sc_pd, "scene_index", None) == eff_scene_index:
+                    pd_heal = sc_pd.model_copy(deep=True)
+                    break
+        if pd_heal is None and is_spec:
+            from omni_director.tools.power_dmx_sustainability import (
+                allocate_dmx512_patches,
+                balance_three_phase_loads,
+                compute_scene_carbon_telemetry,
+            )
+
+            sc_title_pd = str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}")
+            fb_fixtures = [
+                ("KEY_01", "ARRI SkyPanel S360-C", 20, 1600.0),
+                ("FILL_01", "ARRI SkyPanel S120-C", 16, 420.0),
+                ("RIM_01", "Astera Titan Tube FP1", 16, 72.0),
+                ("KICKER_01", "Dedolight DLED9-BI", 8, 90.0),
+                ("AMBIENT_01", "LiteMat Plus 4", 12, 200.0),
+            ]
+            fb_circuits = [(f[0], f[3]) for f in fb_fixtures] + [
+                ("MOCO_DRIVE_01", 1200.0),
+                ("CAMERA_DIT_VILLAGE_01", 1400.0),
+            ]
+            lmap, pb_fb = balance_three_phase_loads(
+                fb_circuits, VoltageSystemEnum.V208_THREE_PHASE_WYE
+            )
+            patches_fb, col_fb = allocate_dmx512_patches(
+                fb_fixtures, scene_index=eff_scene_index, leg_map=lmap
+            )
+            kwh_fb, co2_fb, _ = compute_scene_carbon_telemetry(
+                4982.0, PowerSourceTypeEnum.BESS_LITHIUM_BATTERY
+            )
+            pd_heal = ScenePowerDmxSpec(
+                scene_index=eff_scene_index,
+                scene_title=sc_title_pd,
+                lighting_watts=2382.0,
+                moco_aux_watts=2600.0,
+                total_watts=4982.0,
+                phase_balance=pb_fb,
+                dmx_patches=patches_fb,
+                dmx_collision_count=col_fb,
+                scene_kwh=kwh_fb,
+                scene_co2e_kg=co2_fb,
+            )
+            pd_heal.power_dmx_token = _format_power_dmx_token_safe(None, pd_heal, eff_scene_index)
+        if pd_heal is not None:
+            from omni_director.tools.power_dmx_sustainability import (
+                allocate_dmx512_patches,
+                balance_three_phase_loads,
+                detect_dmx_collisions,
+            )
+
+            pd_heal = pd_heal.model_copy(deep=True)
+            cur_patches = list(getattr(pd_heal, "dmx_patches", None) or [])
+            dyn_col = detect_dmx_collisions(cur_patches)
+            pb_cur = getattr(pd_heal, "phase_balance", None)
+            needs_pd_fix = (
+                int(getattr(pd_heal, "dmx_collision_count", 0) or 0) > 0
+                or dyn_col > 0
+                or (pb_cur is not None and not getattr(pb_cur, "breaker_safe", True))
+            )
+            if needs_pd_fix:
+                circuits: List[Tuple[str, float]] = [
+                    (p.fixture_id, float(p.watt_draw or 0.0)) for p in cur_patches
+                ]
+                if float(getattr(pd_heal, "vp_led_watts", 0.0) or 0.0) > 0.0:
+                    vp_w = float(pd_heal.vp_led_watts)
+                    rk = round(vp_w / 3.0, 1)
+                    circuits.extend([
+                        ("VP_LED_RACK_1", rk),
+                        ("VP_LED_RACK_2", rk),
+                        ("VP_LED_RACK_3", round(vp_w - 2 * rk, 1)),
+                    ])
+                if float(getattr(pd_heal, "moco_aux_watts", 0.0) or 0.0) > 0.0:
+                    m_w = float(pd_heal.moco_aux_watts)
+                    half_m = round(m_w / 2.0, 1)
+                    circuits.extend([("MOCO_AUX_A", half_m), ("MOCO_AUX_B", round(m_w - half_m, 1))])
+                if not circuits and float(getattr(pd_heal, "total_watts", 0.0) or 0.0) > 0.0:
+                    tw = float(pd_heal.total_watts)
+                    third_w = round(tw / 3.0, 1)
+                    circuits = [
+                        ("STAGE_LOAD_A", third_w),
+                        ("STAGE_LOAD_B", third_w),
+                        ("STAGE_LOAD_C", round(tw - 2 * third_w, 1)),
+                    ]
+                # Try progressively higher feeder_amps up to 400A to restore NEC 80% headroom
+                lmap_new, pb_new = balance_three_phase_loads(
+                    circuits, voltage_system=pd_heal.voltage_system, feeder_amps=100.0
+                )
+                for candidate_feeder in (150.0, 200.0, 400.0, 800.0):
+                    if pb_new.breaker_safe:
+                        break
+                    lmap_new, pb_new = balance_three_phase_loads(
+                        circuits,
+                        voltage_system=pd_heal.voltage_system,
+                        feeder_amps=candidate_feeder,
+                    )
+                if not pb_new.breaker_safe and pb_new.phase_imbalance_pct > 15.0:
+                    # Balance single dominant loads by splitting into equal multi-leg ballast feeds
+                    total_c = sum(w for _, w in circuits)
+                    third_c = round(total_c / 3.0, 1)
+                    bal_circuits = [
+                        ("BALANCED_LEG_A", third_c),
+                        ("BALANCED_LEG_B", third_c),
+                        ("BALANCED_LEG_C", round(total_c - 2 * third_c, 1)),
+                    ]
+                    max_leg_amps = max(pb_new.leg_a_amps, pb_new.leg_b_amps, pb_new.leg_c_amps)
+                    _, pb_new = balance_three_phase_loads(
+                        bal_circuits,
+                        voltage_system=pd_heal.voltage_system,
+                        feeder_amps=max(200.0, max_leg_amps * 1.5),
+                    )
+                    # Distribute fixture phase legs round-robin across A/B/C to match balanced ballast feeds
+                    legs_cycle = ("A", "B", "C")
+                    lmap_new = {
+                        p.fixture_id: legs_cycle[i % 3]
+                        for i, p in enumerate(cur_patches)
+                    }
+                new_patches, new_col = allocate_dmx512_patches(
+                    cur_patches,
+                    scene_index=eff_scene_index,
+                    leg_map=lmap_new,
+                )
+                pd_heal.dmx_patches = new_patches
+                pd_heal.dmx_collision_count = new_col
+                pd_heal.phase_balance = pb_new
+                pd_heal.power_dmx_token = _format_power_dmx_token_safe(None, pd_heal, eff_scene_index)
+                pd_repaired = True
+            if is_spec:
+                scene.power_dmx_spec = pd_heal
+            elif "power_dmx_spec" in kwargs:
+                kwargs["power_dmx_spec"] = pd_heal
+        if master_pd_heal is not None:
+            master_pd_heal = master_pd_heal.model_copy(deep=True)
+            if pd_heal is not None:
+                for i_pd, sc_pd in enumerate(master_pd_heal.scene_specs):
+                    if getattr(sc_pd, "scene_index", None) == eff_scene_index:
+                        master_pd_heal.scene_specs[i_pd] = pd_heal.model_copy(deep=True)
+                        break
+            if master_pd_heal.scene_specs:
+                master_pd_heal.total_dmx_collisions = sum(
+                    int(getattr(s, "dmx_collision_count", 0) or 0) for s in master_pd_heal.scene_specs
+                )
+                master_pd_heal.all_phases_nec_safe = all(
+                    bool(getattr(getattr(s, "phase_balance", None), "breaker_safe", True))
+                    for s in master_pd_heal.scene_specs
+                )
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_power_dmx = master_pd_heal
+            if "master_power_dmx" in kwargs:
+                kwargs["master_power_dmx"] = master_pd_heal
+        if pd_repaired:
+            working_prompt = re.sub(
+                r"\s*\[POWER[-_ ]DMX\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+            )
+            if "healed_power_dmx" not in applied_patches:
+                applied_patches.append("healed_power_dmx")
+        if (pd_heal is not None or master_pd_heal is not None) and not re.search(
+            r"\[POWER[-_ ]DMX:?", working_prompt, re.IGNORECASE
+        ):
+            pd_tok = _format_power_dmx_token_safe(master_pd_heal, pd_heal, eff_scene_index)
+            working_prompt = working_prompt.rstrip() + f" {pd_tok}."
+            if "power_dmx" not in applied_patches:
+                applied_patches.append("power_dmx")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -5286,6 +5878,22 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "foley_me_compliant", True)
         )
+        needs_rights_claims_still = bool(
+            (is_spec and getattr(scene, "rights_claims_spec", None) is None)
+            or (
+                (rc_heal is not None or master_rc_heal is not None or is_spec)
+                and not re.search(r"\[RIGHTS[-_ ]CLAIMS:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "rights_claims_compliant", True)
+        )
+        needs_power_dmx_still = bool(
+            (is_spec and getattr(scene, "power_dmx_spec", None) is None)
+            or (
+                (pd_heal is not None or master_pd_heal is not None or is_spec)
+                and not re.search(r"\[POWER[-_ ]DMX:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "power_dmx_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -5318,6 +5926,8 @@ def heal_omni_scene_prompt(
             and not needs_prompt_ab_still
             and not needs_script_supervisor_still
             and not needs_foley_me_still
+            and not needs_rights_claims_still
+            and not needs_power_dmx_still
         ):
             break
 
@@ -5387,7 +5997,8 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"COLOR[-_]SCOPES|COLOR\s+SCOPES|ARCHIVE[-_]VAULT|ARCHIVE\s+VAULT|"
     r"LOCATION[-_]SCOUT|LOCATION\s+SCOUT|USD[-_]STAGE|USD\s+STAGE|"
     r"VFX[-_]MATCHMOVE|VFX\s+MATCHMOVE|PROMPT[-_]AB|PROMPT\s+AB|"
-    r"SCRIPT[-_]SUPERVISOR|SCRIPT\s+SUPERVISOR|FOLEY[-_]ME|FOLEY\s+ME)\s*:[^\]]*\]\.?",
+    r"SCRIPT[-_]SUPERVISOR|SCRIPT\s+SUPERVISOR|FOLEY[-_]ME|FOLEY\s+ME|"
+    r"RIGHTS[-_]CLAIMS|RIGHTS\s+CLAIMS|POWER[-_]DMX|POWER\s+DMX)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

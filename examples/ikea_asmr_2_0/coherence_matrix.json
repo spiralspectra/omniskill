@@ -72,11 +72,11 @@
       "check_id": "CHK-02-KELVIN-BLOCKING",
       "pair": "lighting_kelvin_vs_blocking",
       "status": "pass",
-      "source_spec": "master_lighting_rig",
-      "target_spec": "master_continuity_blocking",
+      "source_spec": "master_lighting_rig / master_power_dmx",
+      "target_spec": "master_continuity_blocking / scene.power_dmx_spec",
       "delta_summary": "Rig=5600K, max Kelvin delta=200K",
       "measured_value": "200K",
-      "expected_bound": "<= 600K",
+      "expected_bound": "<= 600K & DMX col=0 & rig watts synced",
       "auto_reconcilable": true,
       "remediation_action": ""
     },
@@ -96,11 +96,11 @@
       "check_id": "CHK-04-REFRAME-GRAPHICS",
       "pair": "reframe_vs_graphics_blocking",
       "status": "pass",
-      "source_spec": "master_reframe_manifest",
+      "source_spec": "master_reframe_manifest / master_rights_claims",
       "target_spec": "master_motion_graphics",
-      "delta_summary": "All motion-graphic supers clear 9:16 TikTok/Reels and 16:9 safe zones",
+      "delta_summary": "All motion-graphic supers & legal disclaimers clear 9:16, 16:9 & endcard margins",
       "measured_value": "9:16+16:9 CLEAR",
-      "expected_bound": "y in [0.14, 0.64], x in [0.06, 0.80], 9:16 cleared",
+      "expected_bound": "y in [0.14, 0.64], x in [0.06, 0.80], 9:16 cleared, legal hold <= endcard margin",
       "auto_reconcilable": true,
       "remediation_action": ""
     },
@@ -144,7 +144,7 @@
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "b0ae3b3a48b12429d624e83e13677716838b701c162c9e24b17d711f01c2bc56",
+  "otio_sha256": "27836a22044f7b484f954549c085c7dd779f2e8a363f879d464fc6cfb0ec6ba8",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=b0ae3b3a48b1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=27836a22044f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

@@ -48,6 +48,8 @@ from omni_director.presets import (
     get_domain_prompt_ab_profile,
     get_domain_script_supervisor_profile,
     get_domain_foley_me_profile,
+    get_domain_rights_claims_profile,
+    get_domain_power_dmx_profile,
 )
 from omni_director.schemas import (
     StorytellingMode,
@@ -1399,6 +1401,79 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/html_hud_v212.py",
                     "omni_director/tools/html_hud_v216.py",
                     "omni_director/tools/html_hud_v223.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-047",
+                title="Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance Engine",
+                problem_statement=(
+                    f"Broadcast legal clearance teams, business affairs, and agency producers{project_ctx} "
+                    "lack deterministic Clearcast/FTC/NAD reading-speed hold-time math (3 words/sec + 1.0s with 2.0s floor), "
+                    "1080p frame-height readability gating (>= 30.0px), C2PA likeness consent expiration alignment, "
+                    "and itemized talent buyout + music sync/master licensing schedules."
+                ),
+                proposed_solution=(
+                    "Implement ClaimRiskTierEnum, ClearanceApprovalStatusEnum, MediaUsageTerritoryEnum, MusicRightsTypeEnum, "
+                    "LegalDisclaimerSuperSpec, TalentUsageRightSpec, MusicSyncLicenseSpec, SceneRightsClaimsSpec, and "
+                    "MasterRightsClaimsManifest schemas (master_rights_claims / scene.rights_claims_spec); "
+                    "omni_director.tools.rights_claims_clearance (compute_disclaimer_min_hold_sec, evaluate_disclaimer_readability, "
+                    "compile_rights_claims_manifest, export_rights_claims_json, export_legal_supers_csv, "
+                    "export_music_talent_licensing_csv, export_bla_clearcast_report_md, export_rights_claims_bundle); "
+                    "6-domain calibration via get_domain_rights_claims_profile() & hydrate_rights_claims_and_power_dmx_specs(); "
+                    "[RIGHTS_CLAIMS: ...] telemetry token stripping; and the Rights & Claims HUD "
+                    "(#v224RightsClaimsModal, #btn-v224-rights-claims)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/rights_claims_clearance.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v224.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-048",
+                title="Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry Engine",
+                problem_statement=(
+                    f"Gaffers, best boy electrics, dimmer board operators, and sustainability supervisors{project_ctx} "
+                    "lack deterministic LPT 3-phase load balancing with vector neutral current and NEC 80% continuous-duty "
+                    "breaker headroom checks, collision-free DMX512 universe/channel patching (1..512), and emission-factor "
+                    "carbon footprint telemetry (BESS, HVO100, Studio Grid vs Tier-4 Diesel baseline)."
+                ),
+                proposed_solution=(
+                    "Implement PowerSourceTypeEnum, VoltageSystemEnum, DmxProtocolEnum, GreenCertificationTierEnum, "
+                    "DmxPatchChannelSpec, PhaseLoadBalanceSpec, ScenePowerDmxSpec, and MasterPowerDmxSustainabilityManifest "
+                    "schemas (master_power_dmx / scene.power_dmx_spec); omni_director.tools.power_dmx_sustainability "
+                    "(balance_three_phase_loads, allocate_dmx512_patches, detect_dmx_collisions, compute_scene_carbon_telemetry, "
+                    "compile_power_dmx_manifest, export_power_dmx_json, export_dmx_patch_csv, export_power_phase_csv, "
+                    "export_carbon_audit_md, export_power_dmx_bundle); 6-domain calibration via get_domain_power_dmx_profile() "
+                    "& hydrate_rights_claims_and_power_dmx_specs(); [POWER_DMX: ...] telemetry token stripping; "
+                    "and the Set Power & DMX512 Sustainability HUD (#v224PowerDmxModal, #btn-v224-power-dmx)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/power_dmx_sustainability.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v216.py",
+                    "omni_director/tools/html_hud_v224.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -3242,6 +3317,191 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 score -= 1.0
 
+            # Verify Commercial Rights, Legal Disclaimer Supers & Licensing deliverables (PM-FEAT-047)
+            rc_candidates = [
+                "rights_claims_manifest.json",
+                "legal_supers_clearance.csv",
+                "music_talent_licensing_schedule.csv",
+                "bla_clearcast_compliance_report.md",
+            ]
+            rc_items = [name for name in rc_candidates if (eval_dir / name).is_file()]
+            if rc_items:
+                missing_rc = [name for name in rc_candidates if name not in rc_items]
+                rc_invalid_reasons: List[str] = []
+                if (eval_dir / "rights_claims_manifest.json").is_file():
+                    try:
+                        rc_doc = json.loads((eval_dir / "rights_claims_manifest.json").read_text(encoding="utf-8"))
+                        rc_scenes = rc_doc.get("scene_clearances") if isinstance(rc_doc, dict) else None
+                        rc_blocked = rc_doc.get("blocked_scenes_count") if isinstance(rc_doc, dict) else None
+                        rc_total = rc_doc.get("total_claims_count") if isinstance(rc_doc, dict) else None
+                        rc_read = rc_doc.get("readable_supers_count") if isinstance(rc_doc, dict) else None
+                        if (
+                            not isinstance(rc_doc, dict)
+                            or not isinstance(rc_scenes, list)
+                            or not rc_scenes
+                            or (rc_blocked is not None and int(rc_blocked) > 0)
+                            or (rc_total is not None and rc_read is not None and int(rc_read) < int(rc_total))
+                        ):
+                            rc_invalid_reasons.append(
+                                "rights_claims_manifest.json missing scene_clearances or has blocked/unreadable legal supers."
+                            )
+                    except Exception as exc:
+                        rc_invalid_reasons.append(f"Invalid JSON in rights_claims_manifest.json: {exc}")
+                for csv_name in ("legal_supers_clearance.csv", "music_talent_licensing_schedule.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                rc_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            rc_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "bla_clearcast_compliance_report.md").is_file() and not (
+                    eval_dir / "bla_clearcast_compliance_report.md"
+                ).read_text(encoding="utf-8").strip():
+                    rc_invalid_reasons.append("bla_clearcast_compliance_report.md is empty.")
+                if rc_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="rights_claims_delivery",
+                        message=" ".join(rc_invalid_reasons),
+                        suggested_fix="Regenerate Rights & Claims deliverables via export_rights_claims_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_rc and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="rights_claims_delivery",
+                        message=(
+                            f"Partial Rights & Claims deliverables on disk ({', '.join(rc_items)}); "
+                            f"missing: {', '.join(missing_rc)}."
+                        ),
+                        suggested_fix="Run export_rights_claims_bundle() or export_all_nle_artifacts() to export all PM-FEAT-047 artifacts.",
+                        details={"rights_claims_artifacts": rc_items, "missing_artifacts": missing_rc},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="rights_claims_delivery",
+                        message=f"Rights, Legal Supers & Licensing deliverables verified on disk: {', '.join(rc_items)}.",
+                        details={"rights_claims_artifacts": rc_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_has_rc = "export_rights_claims_bundle" in inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                except Exception:
+                    _nle_has_rc = False
+                if _nle_has_rc:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="rights_claims_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-047 Rights & Claims deliverables "
+                            "(rights_claims_manifest.json, legal_supers_clearance.csv, music_talent_licensing_schedule.csv, bla_clearcast_compliance_report.md)."
+                        ),
+                        suggested_fix="Run export_rights_claims_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": rc_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Set Power Load, DMX512 Patch & Carbon Sustainability deliverables (PM-FEAT-048)
+            pd_candidates = [
+                "power_dmx_sustainability.json",
+                "dmx512_universe_patch.csv",
+                "power_load_phase_schedule.csv",
+                "green_production_carbon_audit.md",
+            ]
+            pd_items = [name for name in pd_candidates if (eval_dir / name).is_file()]
+            if pd_items:
+                missing_pd = [name for name in pd_candidates if name not in pd_items]
+                pd_invalid_reasons: List[str] = []
+                if (eval_dir / "power_dmx_sustainability.json").is_file():
+                    try:
+                        pd_doc = json.loads((eval_dir / "power_dmx_sustainability.json").read_text(encoding="utf-8"))
+                        pd_scenes = pd_doc.get("scene_specs") if isinstance(pd_doc, dict) else None
+                        pd_cols = pd_doc.get("total_dmx_collisions") if isinstance(pd_doc, dict) else None
+                        pd_safe = pd_doc.get("all_phases_nec_safe") if isinstance(pd_doc, dict) else None
+                        if (
+                            not isinstance(pd_doc, dict)
+                            or not isinstance(pd_scenes, list)
+                            or not pd_scenes
+                            or (pd_cols is not None and int(pd_cols) > 0)
+                            or pd_safe is False
+                        ):
+                            pd_invalid_reasons.append(
+                                "power_dmx_sustainability.json missing scene_specs or failed DMX collision / NEC 80% breaker safety gate."
+                            )
+                    except Exception as exc:
+                        pd_invalid_reasons.append(f"Invalid JSON in power_dmx_sustainability.json: {exc}")
+                for csv_name in ("dmx512_universe_patch.csv", "power_load_phase_schedule.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                pd_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            pd_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "green_production_carbon_audit.md").is_file() and not (
+                    eval_dir / "green_production_carbon_audit.md"
+                ).read_text(encoding="utf-8").strip():
+                    pd_invalid_reasons.append("green_production_carbon_audit.md is empty.")
+                if pd_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="power_dmx_delivery",
+                        message=" ".join(pd_invalid_reasons),
+                        suggested_fix="Regenerate Power & DMX deliverables via export_power_dmx_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_pd and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="power_dmx_delivery",
+                        message=(
+                            f"Partial Power & DMX deliverables on disk ({', '.join(pd_items)}); "
+                            f"missing: {', '.join(missing_pd)}."
+                        ),
+                        suggested_fix="Run export_power_dmx_bundle() or export_all_nle_artifacts() to export all PM-FEAT-048 artifacts.",
+                        details={"power_dmx_artifacts": pd_items, "missing_artifacts": missing_pd},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="power_dmx_delivery",
+                        message=f"Power Load, DMX512 Patch & Carbon Sustainability deliverables verified on disk: {', '.join(pd_items)}.",
+                        details={"power_dmx_artifacts": pd_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_has_pd = "export_power_dmx_bundle" in inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                except Exception:
+                    _nle_has_pd = False
+                if _nle_has_pd:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="power_dmx_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-048 Power & DMX deliverables "
+                            "(power_dmx_sustainability.json, dmx512_universe_patch.csv, power_load_phase_schedule.csv, green_production_carbon_audit.md)."
+                        ),
+                        suggested_fix="Run export_power_dmx_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": pd_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -3981,6 +4241,82 @@ class ProductCouncilOrchestrator(BaseAgent):
                         "total_foley_cues": fm_cues,
                         "max_dialogue_bleed_dbfs": fm_bleed,
                         "me_gate_passed": fm_gate,
+                    },
+                ))
+
+        # Verify PM-FEAT-047 (Rights & Claims) & PM-FEAT-048 (Power & DMX Sustainability) schemas
+        rc_spec = getattr(bible, "master_rights_claims", None)
+        if rc_spec is not None:
+            rc_scenes = list(getattr(rc_spec, "scene_clearances", None) or [])
+            rc_total = int(getattr(rc_spec, "total_claims_count", 0) or 0)
+            rc_read = int(getattr(rc_spec, "readable_supers_count", 0) or 0)
+            rc_blocked = int(getattr(rc_spec, "blocked_scenes_count", 0) or 0)
+            rc_talent = list(getattr(rc_spec, "talent_rights", None) or [])
+            rc_music = list(getattr(rc_spec, "music_licenses", None) or [])
+            rc_c2pa_ok = all(bool(getattr(t, "c2pa_consent_aligned", False)) for t in rc_talent)
+            rc_music_ok = bool(rc_music) and all(bool(getattr(m, "cleared", False)) for m in rc_music)
+            if not rc_scenes or rc_total <= 0 or rc_read < rc_total or rc_blocked > 0 or not rc_c2pa_ok or not rc_music_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="rights_claims_schema",
+                    message=(
+                        f"MasterRightsClaimsManifest invalid (scenes={len(rc_scenes)}, claims={rc_total}, "
+                        f"readable={rc_read}, blocked={rc_blocked}, c2pa_ok={rc_c2pa_ok}, music_ok={rc_music_ok})."
+                    ),
+                    suggested_fix="Hydrate master_rights_claims via compile_rights_claims_manifest() with readable supers (>= 30px @ 1080p) and zero blocked scenes.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="rights_claims_schema",
+                    message=(
+                        f"MasterRightsClaimsManifest verified (scenes={len(rc_scenes)}, claims={rc_total}, "
+                        f"readable={rc_read}/{rc_total}, blocked={rc_blocked}, c2pa_ok={rc_c2pa_ok}, music_ok={rc_music_ok})."
+                    ),
+                    details={
+                        "scene_clearances_count": len(rc_scenes),
+                        "total_claims_count": rc_total,
+                        "readable_supers_count": rc_read,
+                        "blocked_scenes_count": rc_blocked,
+                        "c2pa_consent_aligned": rc_c2pa_ok,
+                    },
+                ))
+
+        pd_spec = getattr(bible, "master_power_dmx", None)
+        if pd_spec is not None:
+            pd_scenes = list(getattr(pd_spec, "scene_specs", None) or [])
+            pd_cols = int(getattr(pd_spec, "total_dmx_collisions", 0) or 0)
+            pd_safe = bool(getattr(pd_spec, "all_phases_nec_safe", False))
+            pd_kwh = float(getattr(pd_spec, "total_kwh", 0.0) or 0.0)
+            pd_co2e = float(getattr(pd_spec, "total_co2e_kg", 0.0) or 0.0)
+            pd_savings = float(getattr(pd_spec, "carbon_savings_pct", 0.0) or 0.0)
+            if not pd_scenes or pd_cols > 0 or not pd_safe or pd_kwh < 0.0 or pd_co2e < 0.0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="power_dmx_schema",
+                    message=(
+                        f"MasterPowerDmxSustainabilityManifest invalid (scenes={len(pd_scenes)}, "
+                        f"dmx_collisions={pd_cols}, nec_safe={pd_safe}, kwh={pd_kwh:.2f}, co2e={pd_co2e:.3f}kg)."
+                    ),
+                    suggested_fix="Hydrate master_power_dmx via compile_power_dmx_manifest() with zero DMX collisions and NEC 80% breaker safety.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="power_dmx_schema",
+                    message=(
+                        f"MasterPowerDmxSustainabilityManifest verified (scenes={len(pd_scenes)}, "
+                        f"dmx_collisions={pd_cols}, nec_safe={pd_safe}, co2e={pd_co2e:.3f}kg, savings={pd_savings:.1f}%)."
+                    ),
+                    details={
+                        "scene_specs_count": len(pd_scenes),
+                        "total_dmx_collisions": pd_cols,
+                        "all_phases_nec_safe": pd_safe,
+                        "total_kwh": pd_kwh,
+                        "total_co2e_kg": pd_co2e,
+                        "carbon_savings_pct": pd_savings,
                     },
                 ))
 
@@ -5510,6 +5846,95 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify PM-FEAT-047 (Rights & Claims) & PM-FEAT-048 (Power & DMX Sustainability) token stripping & contracts
+        v224_strip_failed: List[int] = []
+        v224_tokens = ("[RIGHTS_CLAIMS:", "[RIGHTS-CLAIMS:", "[POWER_DMX:", "[POWER-DMX:")
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v224_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v224_tokens):
+                    v224_strip_failed.append(sc.scene_index)
+        if v224_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="rights_claims_power_dmx_strip_failed",
+                message=(
+                    f"Scene(s) {v224_strip_failed} failed to cleanly strip "
+                    "[RIGHTS_CLAIMS:]/[POWER_DMX:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.24 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE.",
+            ))
+            penalty_points += 2.0
+
+        rc_spec = getattr(bible, "master_rights_claims", None)
+        if rc_spec is not None:
+            rc_scenes = list(getattr(rc_spec, "scene_clearances", None) or [])
+            rc_total = int(getattr(rc_spec, "total_claims_count", 0) or 0)
+            rc_read = int(getattr(rc_spec, "readable_supers_count", 0) or 0)
+            rc_blocked = int(getattr(rc_spec, "blocked_scenes_count", 0) or 0)
+            rc_talent = list(getattr(rc_spec, "talent_rights", None) or [])
+            rc_c2pa_ok = all(bool(getattr(t, "c2pa_consent_aligned", False)) for t in rc_talent)
+            rc_px_ok = all(
+                float(getattr(d, "rendered_px_1080p", 0.0) or 0.0) >= 30.0
+                and bool(getattr(d, "readability_passed", False))
+                for sc_c in rc_scenes
+                for d in list(getattr(sc_c, "disclaimers", None) or [])
+            )
+            if not rc_scenes or rc_total <= 0 or rc_read < rc_total or rc_blocked > 0 or not rc_c2pa_ok or not rc_px_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="rights_claims_compliance_failed",
+                    message=(
+                        f"MasterRightsClaimsManifest failed readability/clearance invariants "
+                        f"(scenes={len(rc_scenes)}, claims={rc_total}, readable={rc_read}, "
+                        f"blocked={rc_blocked}, c2pa_ok={rc_c2pa_ok}, px1080_ok={rc_px_ok})."
+                    ),
+                    suggested_fix="Ensure >= 30.0px 1080p disclaimer height, Clearcast hold-time >= min, C2PA consent alignment, and 0 blocked scenes.",
+                ))
+                penalty_points += 2.0
+            elif not v224_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="rights_claims_schema_compliance",
+                    message=(
+                        f"Commercial Rights & Legal Supers contract verified (scenes={len(rc_scenes)}, "
+                        f"readable={rc_read}/{rc_total}, blocked={rc_blocked}, c2pa_ok={rc_c2pa_ok})."
+                    ),
+                ))
+
+        pd_spec = getattr(bible, "master_power_dmx", None)
+        if pd_spec is not None:
+            pd_scenes = list(getattr(pd_spec, "scene_specs", None) or [])
+            pd_cols = int(getattr(pd_spec, "total_dmx_collisions", 0) or 0)
+            pd_safe = bool(getattr(pd_spec, "all_phases_nec_safe", False))
+            pd_scene_ok = all(
+                int(getattr(sp, "dmx_collision_count", 0) or 0) == 0
+                and bool(getattr(getattr(sp, "phase_balance", None), "breaker_safe", False))
+                for sp in pd_scenes
+            )
+            if not pd_scenes or pd_cols > 0 or not pd_safe or not pd_scene_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="power_dmx_compliance_failed",
+                    message=(
+                        f"MasterPowerDmxSustainabilityManifest failed electrical/DMX invariants "
+                        f"(scenes={len(pd_scenes)}, collisions={pd_cols}, nec_safe={pd_safe}, scene_ok={pd_scene_ok})."
+                    ),
+                    suggested_fix="Ensure 0 DMX512 channel collisions and NEC 80% continuous-duty breaker safety across all scenes.",
+                ))
+                penalty_points += 2.0
+            elif not v224_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="power_dmx_schema_compliance",
+                    message=(
+                        f"Set Power Load, DMX512 & Sustainability contract verified "
+                        f"(scenes={len(pd_scenes)}, collisions={pd_cols}, nec_safe={pd_safe}, "
+                        f"co2e={float(getattr(pd_spec, 'total_co2e_kg', 0.0) or 0.0):.3f}kg)."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -5621,6 +6046,16 @@ class ProductCouncilOrchestrator(BaseAgent):
                 getattr(rep, "scene_index", idx)
                 for idx, rep in enumerate(bundle.audit_reports, 1)
                 if not getattr(rep, "foley_me_compliant", True)
+            ]
+            non_rc_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "rights_claims_compliant", True)
+            ]
+            non_pd_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not getattr(rep, "power_dmx_compliant", True)
             ]
             if non_cont_scenes:
                 findings.append(CouncilFinding(
@@ -5889,6 +6324,28 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_script_supervisor_and_foley_me_compliance",
                     message=f"Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            if non_rc_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_rights_claims_non_compliant",
+                    message=f"Bundle audit_reports flagged rights_claims_compliant=False on scene(s): {non_rc_scenes}.",
+                    suggested_fix="Resolve insufficient disclaimer hold duration, C2PA consent alignment, or [RIGHTS_CLAIMS:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_pd_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_power_dmx_non_compliant",
+                    message=f"Bundle audit_reports flagged power_dmx_compliant=False on scene(s): {non_pd_scenes}.",
+                    suggested_fix="Resolve DMX512 channel collisions, NEC 80% breaker headroom, or [POWER_DMX:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_rc_scenes and not non_pd_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_rights_claims_and_power_dmx_compliance",
+                    message=f"Bundle audit_reports verified rights_claims_compliant=True and power_dmx_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -7537,6 +7994,116 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Commercial Rights, Legal Supers & Music/Talent Clearance Domain Calibration (PM-FEAT-047)
+        rc_spec = getattr(bible, "master_rights_claims", None)
+        if rc_spec is not None:
+            expected_rc = get_domain_rights_claims_profile(bible)
+            expected_reg = str(expected_rc.get("regulatory_body", "") or "")
+            expected_mtype = str(expected_rc.get("music_rights_type", "") or "").lower()
+            actual_reg = str(getattr(rc_spec, "regulatory_body", "") or "")
+            rc_blocked = int(getattr(rc_spec, "blocked_scenes_count", 0) or 0)
+            rc_total = int(getattr(rc_spec, "total_claims_count", 0) or 0)
+            rc_read = int(getattr(rc_spec, "readable_supers_count", 0) or 0)
+            rc_talent = list(getattr(rc_spec, "talent_rights", None) or [])
+            rc_music = list(getattr(rc_spec, "music_licenses", None) or [])
+            rc_c2pa_ok = all(bool(getattr(t, "c2pa_consent_aligned", False)) for t in rc_talent)
+            actual_mtype = ""
+            if rc_music:
+                raw_mt = getattr(rc_music[0], "rights_type", None)
+                actual_mtype = str(getattr(raw_mt, "value", raw_mt) or "").lower()
+            rc_music_cleared = bool(rc_music) and all(bool(getattr(m, "cleared", False)) for m in rc_music)
+            if (
+                (expected_reg and actual_reg and actual_reg != expected_reg)
+                or (expected_mtype and actual_mtype and actual_mtype != expected_mtype)
+                or rc_blocked > 0
+                or rc_total <= 0
+                or rc_read < rc_total
+                or not rc_c2pa_ok
+                or not rc_music_cleared
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_rights_claims_calibration",
+                    message=(
+                        f"MasterRightsClaimsManifest misaligned for domain '{detected_domain}' "
+                        f"(reg={actual_reg or 'n/a'} vs {expected_reg}, music={actual_mtype or 'n/a'} vs {expected_mtype}, "
+                        f"blocked={rc_blocked}, readable={rc_read}/{rc_total}, c2pa_ok={rc_c2pa_ok}, cleared={rc_music_cleared})."
+                    ),
+                    suggested_fix="Calibrate master_rights_claims via get_domain_rights_claims_profile() with zero blocked scenes and C2PA consent alignment.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_rights_claims_calibration",
+                    message=(
+                        f"Commercial Rights & Legal Supers calibrated for '{detected_domain}' "
+                        f"(reg={actual_reg or expected_reg}, claims={rc_read}/{rc_total}, blocked={rc_blocked}, c2pa_aligned={rc_c2pa_ok})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "regulatory_body": actual_reg or expected_reg,
+                        "total_claims_count": rc_total,
+                        "readable_supers_count": rc_read,
+                        "blocked_scenes_count": rc_blocked,
+                        "c2pa_consent_aligned": rc_c2pa_ok,
+                    },
+                ))
+
+        # Verify Set Power Load, DMX512 & Carbon Sustainability Domain Calibration (PM-FEAT-048)
+        pd_spec = getattr(bible, "master_power_dmx", None)
+        if pd_spec is not None:
+            expected_pd = get_domain_power_dmx_profile(bible)
+            expected_src = str(expected_pd.get("power_source", "") or "").lower()
+            expected_v = str(expected_pd.get("voltage_system", "") or "").lower()
+            raw_src = getattr(pd_spec, "primary_power_source", None)
+            actual_src = str(getattr(raw_src, "value", raw_src) or "").lower()
+            pd_scenes = list(getattr(pd_spec, "scene_specs", None) or [])
+            raw_v = getattr(pd_scenes[0], "voltage_system", None) if pd_scenes else None
+            actual_v = str(getattr(raw_v, "value", raw_v) or "").lower()
+            pd_cols = int(getattr(pd_spec, "total_dmx_collisions", 0) or 0)
+            pd_safe = bool(getattr(pd_spec, "all_phases_nec_safe", False))
+            pd_savings = float(getattr(pd_spec, "carbon_savings_pct", 0.0) or 0.0)
+            raw_tier = getattr(pd_spec, "green_certification_tier", None)
+            actual_tier = str(getattr(raw_tier, "value", raw_tier) or "").lower()
+            if (
+                (expected_src and actual_src and actual_src != expected_src)
+                or (expected_v and actual_v and actual_v != expected_v)
+                or pd_cols > 0
+                or not pd_safe
+                or pd_savings <= 0.0
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_power_dmx_calibration",
+                    message=(
+                        f"MasterPowerDmxSustainabilityManifest misaligned for domain '{detected_domain}' "
+                        f"(source={actual_src or 'n/a'} vs {expected_src}, voltage={actual_v or 'n/a'} vs {expected_v}, "
+                        f"dmx_col={pd_cols}, nec_safe={pd_safe}, savings={pd_savings:.1f}%)."
+                    ),
+                    suggested_fix="Calibrate master_power_dmx via get_domain_power_dmx_profile() with NEC 80% safety and 0 DMX collisions.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_power_dmx_calibration",
+                    message=(
+                        f"Power Load, DMX512 & Carbon Sustainability calibrated for '{detected_domain}' "
+                        f"(source={actual_src or expected_src}, voltage={actual_v or expected_v}, "
+                        f"dmx_col={pd_cols}, nec_safe={pd_safe}, savings={pd_savings:.1f}%, tier={actual_tier})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "power_source": actual_src or expected_src,
+                        "voltage_system": actual_v or expected_v,
+                        "total_dmx_collisions": pd_cols,
+                        "all_phases_nec_safe": pd_safe,
+                        "carbon_savings_pct": pd_savings,
+                        "green_certification_tier": actual_tier,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -8513,6 +9080,99 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="Foley Contact-Frame & International M&E QC HUD verified (#btn-v223-foley-me / #v223FoleyMeModal / #v223-foley-me-svg / Command Palette 'foleyme').",
                         ))
 
+                    # PM-FEAT-047 Rights & Claims HUD check (validated when full animatic or v2.24 markers are present)
+                    if 'id="btn-v223-script-supervisor"' in html_content or any(m in html_content for m in ("v224RightsClaimsModal", "btn-v224-rights-claims", "v224-rights-claims")):
+                        has_rc_hud = (
+                            'id="v224RightsClaimsModal"' in html_content
+                            and 'id="btn-v224-rights-claims"' in html_content
+                            and 'id="v224-rights-claims-svg"' in html_content
+                            and "id: 'rightsclaims'" in html_content
+                        )
+                        if not has_rc_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_rights_claims_hud",
+                                message="Compiled storyboard HTML lacks complete Rights & Claims HUD controls (#v224RightsClaimsModal, #btn-v224-rights-claims, #v224-rights-claims-svg, Command Palette 'rightsclaims').",
+                                suggested_fix="Ensure compile_storyboard_html renders #v224RightsClaimsModal, #btn-v224-rights-claims [$], #v224-rights-claims-svg, and Command Palette 'rightsclaims'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_rights_claims_hud",
+                                message="Rights, Legal Supers & Licensing HUD verified (#btn-v224-rights-claims / #v224RightsClaimsModal / #v224-rights-claims-svg / Command Palette 'rightsclaims').",
+                            ))
+
+                    # PM-FEAT-048 Power & DMX Sustainability HUD check (validated when full animatic or v2.24 markers are present)
+                    if 'id="btn-v223-foley-me"' in html_content or any(m in html_content for m in ("v224PowerDmxModal", "btn-v224-power-dmx", "v224-power-dmx")):
+                        has_pd_hud = (
+                            'id="v224PowerDmxModal"' in html_content
+                            and 'id="btn-v224-power-dmx"' in html_content
+                            and 'id="v224-power-dmx-svg"' in html_content
+                            and "id: 'powerdmx'" in html_content
+                        )
+                        if not has_pd_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_power_dmx_hud",
+                                message="Compiled storyboard HTML lacks complete Power & DMX Sustainability HUD controls (#v224PowerDmxModal, #btn-v224-power-dmx, #v224-power-dmx-svg, Command Palette 'powerdmx').",
+                                suggested_fix="Ensure compile_storyboard_html renders #v224PowerDmxModal, #btn-v224-power-dmx [*], #v224-power-dmx-svg, and Command Palette 'powerdmx'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_power_dmx_hud",
+                                message="Set Power Load, DMX512 & Carbon Sustainability HUD verified (#btn-v224-power-dmx / #v224PowerDmxModal / #v224-power-dmx-svg / Command Palette 'powerdmx').",
+                            ))
+
+                    # Cross-cutting registerHudModal registry check (when present in HTML)
+                    if "registerHudModal" in html_content:
+                        has_reg_def = (
+                            "function registerHudModal" in html_content
+                            or "window.registerHudModal" in html_content
+                        )
+                        has_reg_call = bool(re.search(r"registerHudModal\s*\(", html_content))
+                        if not (has_reg_def and has_reg_call):
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_register_hud_modal",
+                                message="registerHudModal referenced in HTML without complete function definition and modal registration calls.",
+                                suggested_fix="Define registerHudModal() and register active HUD modals cleanly.",
+                            ))
+                            score -= 0.5
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_register_hud_modal",
+                                message="Cross-cutting registerHudModal registry verified in compiled animatic.",
+                            ))
+
+                    # Cross-cutting z-index modal layering check (when z-index rules are present in HTML)
+                    if "z-index" in html_content:
+                        style_blocks = re.findall(r"<style\b[^>]*>(.*?)</style>", html_content, re.DOTALL | re.IGNORECASE)
+                        style_text = "\n".join(style_blocks)
+                        modal_z_hits = re.findall(
+                            r"(?:modal|hud|backdrop)[^\{]*\{[^\}]*z-index\s*:\s*(-?\d+)",
+                            style_text,
+                            re.IGNORECASE | re.DOTALL,
+                        )
+                        bad_modal_z = [int(z) for z in modal_z_hits if int(z) <= 0]
+                        if bad_modal_z:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_zindex_layering",
+                                message=f"Non-positive z-index value(s) detected on modal/HUD CSS layer(s): {bad_modal_z}.",
+                                suggested_fix="Assign positive z-index (>= 1000) to modal backdrops and HUD overlays.",
+                            ))
+                            score -= 0.5
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_zindex_layering",
+                                message="Cross-cutting modal/HUD CSS z-index layering verified positive.",
+                            ))
+
                     # Departmental toolbar grouping check (#dept-group-camera, #dept-group-delivery)
                     missing_dept_groups = [
                         grp_id
@@ -8820,6 +9480,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("v222PromptABModal", ("PromptABHUD", "V222PromptABHUD", "isPromptABHUDOpen", "isV222PromptABHUDOpen", "v222PromptABModal")),
                             ("v223ScriptSupervisorModal", ("v223ScriptSupervisorOpen", "toggleV223ScriptSupervisorHUD", "v223ScriptSupervisorModal")),
                             ("v223FoleyMeModal", ("v223FoleyMeOpen", "toggleV223FoleyMeHUD", "v223FoleyMeModal")),
+                            ("v224RightsClaimsModal", ("v224RightsClaimsOpen", "isV224RightsClaimsOpen", "toggleV224RightsClaimsHUD", "v224RightsClaimsModal")),
+                            ("v224PowerDmxModal", ("v224PowerDmxOpen", "isV224PowerDmxOpen", "toggleV224PowerDmxHUD", "v224PowerDmxModal")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -8859,6 +9521,55 @@ class ProductCouncilOrchestrator(BaseAgent):
 
             except Exception:
                 pass
+
+        # Verify PM-FEAT-047 (legal super 1080p readability) & PM-FEAT-048 (DMX/NEC visual telemetry) on bible
+        rc_ux = getattr(bible, "master_rights_claims", None)
+        if rc_ux is not None:
+            rc_blocked = int(getattr(rc_ux, "blocked_scenes_count", 0) or 0)
+            rc_total = int(getattr(rc_ux, "total_claims_count", 0) or 0)
+            rc_read = int(getattr(rc_ux, "readable_supers_count", 0) or 0)
+            rc_px_ok = all(
+                float(getattr(d, "rendered_px_1080p", 0.0) or 0.0) >= 30.0
+                and bool(getattr(d, "readability_passed", False))
+                for sc_c in list(getattr(rc_ux, "scene_clearances", None) or [])
+                for d in list(getattr(sc_c, "disclaimers", None) or [])
+            )
+            if rc_blocked > 0 or rc_total <= 0 or rc_read < rc_total or not rc_px_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_legal_super_readability",
+                    message=(
+                        f"Legal disclaimer supers fail 1080p readability/hold UX gate "
+                        f"(readable={rc_read}/{rc_total}, blocked={rc_blocked}, px_ok={rc_px_ok})."
+                    ),
+                    suggested_fix="Ensure legal super height >= 30.0px @ 1080p and hold duration >= Clearcast minimum.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_legal_super_readability",
+                    message=f"Legal disclaimer super 1080p readability UX verified ({rc_read}/{rc_total} >= 30.0px, blocked={rc_blocked}).",
+                ))
+
+        pd_ux = getattr(bible, "master_power_dmx", None)
+        if pd_ux is not None:
+            pd_cols = int(getattr(pd_ux, "total_dmx_collisions", 0) or 0)
+            pd_safe = bool(getattr(pd_ux, "all_phases_nec_safe", False))
+            if pd_cols > 0 or not pd_safe:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_power_dmx_safety",
+                    message=f"Set Power & DMX telemetry flagged issue (dmx_collisions={pd_cols}, nec_safe={pd_safe}).",
+                    suggested_fix="Resolve DMX512 collisions and NEC 80% phase balance before production.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_power_dmx_safety",
+                    message=f"Set Power & DMX telemetry verified (dmx_collisions={pd_cols}, nec_safe={pd_safe}).",
+                ))
 
         score = max(0.0, min(25.0, round(score, 2)))
         summary = f"UX Designer review completed with score {score}/25.0."

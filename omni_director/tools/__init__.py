@@ -558,6 +558,42 @@ from omni_director.tools.html_hud_v223 import (
     synthesize_v223_foley_me_state,
     synthesize_v223_script_supervisor_state,
 )
+from omni_director.tools.rights_claims_clearance import (
+    MIN_HOLD_FLOOR_SEC,
+    MIN_RENDERED_PX_1080P,
+    compile_rights_claims_manifest,
+    compute_disclaimer_min_hold_sec,
+    evaluate_disclaimer_readability,
+    export_bla_clearcast_report_md,
+    export_legal_supers_csv,
+    export_music_talent_licensing_csv,
+    export_rights_claims_bundle,
+    export_rights_claims_json,
+    format_rights_claims_token,
+    synthesize_default_rights_claims_manifest,
+)
+from omni_director.tools.power_dmx_sustainability import (
+    EMISSION_FACTORS_KG_PER_KWH,
+    allocate_dmx512_patches,
+    balance_three_phase_loads,
+    compile_power_dmx_manifest,
+    compute_scene_carbon_telemetry,
+    detect_dmx_collisions,
+    estimate_fixture_watts_and_dmx_footprint,
+    estimate_lighting_rig_watts,
+    export_carbon_audit_md,
+    export_dmx_patch_csv,
+    export_power_dmx_bundle,
+    export_power_dmx_json,
+    export_power_phase_csv,
+    format_power_dmx_token,
+    synthesize_default_power_dmx_manifest,
+)
+from omni_director.tools.html_hud_v224 import (
+    build_v224_hud_bundle,
+    synthesize_v224_power_dmx_state,
+    synthesize_v224_rights_claims_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -1056,5 +1092,38 @@ __all__ = [
     "build_v223_hud_html",
     "build_v223_hud_js",
     "build_v223_hud_bundle",
+    # Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance (PM-FEAT-047)
+    "MIN_RENDERED_PX_1080P",
+    "MIN_HOLD_FLOOR_SEC",
+    "compute_disclaimer_min_hold_sec",
+    "evaluate_disclaimer_readability",
+    "format_rights_claims_token",
+    "compile_rights_claims_manifest",
+    "synthesize_default_rights_claims_manifest",
+    "export_rights_claims_json",
+    "export_legal_supers_csv",
+    "export_music_talent_licensing_csv",
+    "export_bla_clearcast_report_md",
+    "export_rights_claims_bundle",
+    # Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry (PM-FEAT-048)
+    "EMISSION_FACTORS_KG_PER_KWH",
+    "estimate_fixture_watts_and_dmx_footprint",
+    "estimate_lighting_rig_watts",
+    "balance_three_phase_loads",
+    "detect_dmx_collisions",
+    "allocate_dmx512_patches",
+    "compute_scene_carbon_telemetry",
+    "format_power_dmx_token",
+    "compile_power_dmx_manifest",
+    "synthesize_default_power_dmx_manifest",
+    "export_power_dmx_json",
+    "export_dmx_patch_csv",
+    "export_power_phase_csv",
+    "export_carbon_audit_md",
+    "export_power_dmx_bundle",
+    # Dark-Room Cinema v2.24.0 HUD (PM-FEAT-047 & PM-FEAT-048)
+    "synthesize_v224_rights_claims_state",
+    "synthesize_v224_power_dmx_state",
+    "build_v224_hud_bundle",
 ]
 

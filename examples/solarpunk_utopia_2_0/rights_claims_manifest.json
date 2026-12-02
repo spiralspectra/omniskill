@@ -1,0 +1,103 @@
+{
+  "project_title": "Solarpunk Architectural Sanctuary Featur",
+  "manifest_version": "2.24.0",
+  "domain_archetype": "architectural_sanctuary",
+  "regulatory_body": "LEED / BREEAM / ASA",
+  "total_claims_count": 2,
+  "readable_supers_count": 2,
+  "blocked_scenes_count": 0,
+  "total_talent_buyout_usd": 1600.0,
+  "total_music_licensing_usd": 1900.0,
+  "earliest_expiry_date": "2028-12-31",
+  "talent_rights": [
+    {
+      "talent_role": "Resident Spatial Architect / Meditator",
+      "union_status": "Architectural Property Release / Non-Union",
+      "territories": [
+        "global_digital",
+        "eu_uk_clearcast"
+      ],
+      "term_months": 24,
+      "expiry_date": "2028-12-31",
+      "buyout_fee_usd": 1600.0,
+      "c2pa_consent_aligned": true
+    }
+  ],
+  "music_licenses": [
+    {
+      "cue_id": "CUE_01",
+      "cue_title": "Neo-Classical Piano & Spatial Drone Sanctuary",
+      "rights_type": "royalty_free_production_library",
+      "master_owner": "Omni Production Studio",
+      "publisher": "Omni Score Publishing",
+      "pro_society": "ASCAP",
+      "territories": [
+        "global_digital",
+        "eu_uk_clearcast"
+      ],
+      "term_months": 24,
+      "sync_fee_usd": 950.0,
+      "master_fee_usd": 950.0,
+      "cleared": true
+    }
+  ],
+  "scene_clearances": [
+    {
+      "scene_index": 1,
+      "scene_title": "Solarpunk Architectural Sanctuary Featur - Initiation",
+      "regulatory_framework": "LEED / BREEAM Acoustic & Sustainability Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC01_01",
+          "scene_index": 1,
+          "claim_text": "LEED and BREEAM certified sanctuary. Architectural staging shown.",
+          "substantiation_doc_ref": "SUBST-ARCH-LEED-BREEAM-2026-01",
+          "risk_tier": "low_observational",
+          "word_count": 8,
+          "required_min_hold_sec": 3.67,
+          "allocated_hold_sec": 4.17,
+          "font_height_pct_frame": 3.0,
+          "rendered_px_1080p": 32.4,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Resident Spatial Architect / Meditator"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.67s | alloc_hold=4.17s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Solarpunk Architectural Sanctuary Featur - Climax",
+      "regulatory_framework": "LEED / BREEAM Acoustic & Sustainability Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC02_01",
+          "scene_index": 2,
+          "claim_text": "LEED certified sanctuary.",
+          "substantiation_doc_ref": "SUBST-ARCH-LEED-BREEAM-2026-01",
+          "risk_tier": "low_observational",
+          "word_count": 3,
+          "required_min_hold_sec": 2.0,
+          "allocated_hold_sec": 2.2,
+          "font_height_pct_frame": 3.0,
+          "rendered_px_1080p": 32.4,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Resident Spatial Architect / Meditator"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    }
+  ],
+  "compliance_token": "[RIGHTS_CLAIMS_MASTER: body=LEED / BREEAM / ASA | claims=2/2 | blocked=0 | buyout=$3500]"
+}

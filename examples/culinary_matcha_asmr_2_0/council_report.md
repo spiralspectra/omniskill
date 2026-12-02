@@ -1,6 +1,6 @@
 # Product Council Audit Report: Artisanal Japanese Culinary Ceremonial M
 
-**Version**: 2.23.0 | **Timestamp**: `2026-12-01T09:53:32.752939+00:00`
+**Version**: 2.24.0 | **Timestamp**: `2026-12-02T10:17:51.166281+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 61 | FDE review completed with score 25.0/25.0. 61 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 43 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 42 | Strategist review completed with score 25.0/25.0 (Domain: culinary_asmr). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 53 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 65 | FDE review completed with score 25.0/25.0. 65 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 46 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 44 | Strategist review completed with score 25.0/25.0 (Domain: culinary_asmr). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 59 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -53,6 +53,8 @@
 - [INFO] **prompt_ab_delivery**: Prompt A/B & Attention-Budget benchmark verified on disk: prompt_ab_benchmark.json.
 - [INFO] **script_supervisor_delivery**: Script Supervisor & DPR deliverables verified on disk: dailies_c2c_manifest.json, camera_sound_report.csv, script_supervisor_facing_pages.md, daily_progress_report.md.
 - [INFO] **foley_me_delivery**: Foley Contact-Frame & International M&E deliverables verified on disk: foley_me_manifest.json, foley_cue_sheet.csv, daw_track_sheet.csv, me_international_qc_report.md.
+- [INFO] **rights_claims_delivery**: Rights, Legal Supers & Licensing deliverables verified on disk: rights_claims_manifest.json, legal_supers_clearance.csv, music_talent_licensing_schedule.csv, bla_clearcast_compliance_report.md.
+- [INFO] **power_dmx_delivery**: Power Load, DMX512 Patch & Carbon Sustainability deliverables verified on disk: power_dmx_sustainability.json, dmx512_universe_patch.csv, power_load_phase_schedule.csv, green_production_carbon_audit.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (2 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 2 scenes, manifest_signed=True).
@@ -64,19 +66,21 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (2 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=6).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (2 cues, max_wpm=150.0, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=f52dc5e4dc51..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=7a5b8653ee87..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (2 job(s), 2026 Model Matrix compliant, overall_qa_score=98.3, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-9420e23f89, 10 board(s), domain=culinary_asmr).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-a94328b3e4d6, assets=14 with 64-char SHA-256 digests, cpls=9).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=2, scene_profiles=2, monotonic_keyframes=8).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-86b16c80, scene_scopes=2, mean_dE2000=1.51).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-fa68c0d7, oxum=587077.169, entries=169 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-fe4bb9a5, oxum=613090.177, entries=177 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Culinary Asmr Sanctuary, solar_points=15, peak=115.9kW, gen=166.7kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=27, min_clearance=1.92m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=2, rmse_px=0.369, solve_passed=True).
 - [INFO] **prompt_ab_schema**: MasterPromptAbManifest verified (scene_benchmarks=2, attention_efficiency=97.19).
 - [INFO] **script_supervisor_schema**: MasterScriptSupervisorManifest verified (scenes=2, mags=2, eighths=2/8, circled=2, data_gb=3.52).
 - [INFO] **foley_me_schema**: MasterFoleyMeManifest verified (scenes=2, tracks=6, cues=18, max_bleed=-72.00dBFS <= -60.0, me_gate_passed=True).
+- [INFO] **rights_claims_schema**: MasterRightsClaimsManifest verified (scenes=2, claims=2, readable=2/2, blocked=0, c2pa_ok=True, music_ok=True).
+- [INFO] **power_dmx_schema**: MasterPowerDmxSustainabilityManifest verified (scenes=2, dmx_collisions=0, nec_safe=True, co2e=4.014kg, savings=91.8%).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -104,13 +108,15 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=200.0 Mbps <= 250.0 Mbps, assets=14, cpls=9).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=2.50, EV jump ceiling=0.60 stops, mean_dE2000=1.51).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-fa68c0d7, oxum=587077.169, artifacts=169).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-fe4bb9a5, oxum=613090.177, artifacts=177).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Culinary Asmr Sanctuary, solar_points=15, peak=115.9kW, gen=166.7kVA, max_dBA=22.3<=28.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=27, min_clearance=1.92m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=2, rmse_px=0.369, solve_passed=True).
 - [INFO] **prompt_ab_schema_compliance**: Prompt A/B & Attention-Budget harness verified with zero legacy 3.1 strings (scenes=2, attention_efficiency=97.19).
 - [INFO] **script_supervisor_schema_compliance**: Script Supervisor & DPR contract verified (scenes=2, mags=2, circled=2, data=3.52GB).
 - [INFO] **foley_me_schema_compliance**: Foley Contact-Frame & International M&E contract verified (scenes=2, max_bleed=-72.00dBFS <= -60.0, me_gate_passed=True).
+- [INFO] **rights_claims_schema_compliance**: Commercial Rights & Legal Supers contract verified (scenes=2, readable=2/2, blocked=0, c2pa_ok=True).
+- [INFO] **power_dmx_schema_compliance**: Set Power Load, DMX512 & Sustainability contract verified (scenes=2, collisions=0, nec_safe=True, co2e=4.014kg).
 - [INFO] **audit_report_spotting_advisory**: Scene(s) [2] within half-beat BPM tolerance (beat_alignment_score >= 70%).
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 2 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 2 scene(s).
@@ -122,6 +128,7 @@
 - [INFO] **audit_report_location_and_usd_compliance**: Bundle audit_reports verified location_scout_compliant=True and usd_stage_compliant=True across 2 scene(s).
 - [INFO] **audit_report_matchmove_and_prompt_ab_compliance**: Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across 2 scene(s).
 - [INFO] **audit_report_script_supervisor_and_foley_me_compliance**: Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across 2 scene(s).
+- [INFO] **audit_report_rights_claims_and_power_dmx_compliance**: Bundle audit_reports verified rights_claims_compliant=True and power_dmx_compliant=True across 2 scene(s).
 
 ### COUNCIL-STRATEGIST
 - [INFO] **domain_color_grading**: Deterministic ASC CDL look preset aligned: 'ColorLookPreset.KODAK_5219_VISION3' for domain 'culinary_asmr'.
@@ -158,13 +165,15 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'culinary_asmr' (profile=ST_2067_50_ProRes, cpls=9, deduplicated_picture_reuse_pct=88.9%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'culinary_asmr' (register=WHISPER_ASMR, music_duck=-12.0 dB, ad_ducking_kfs=8).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'culinary_asmr' (std=rec709_24, dE2000<=2.50, EV<=0.60).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-01).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-02).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'culinary_asmr' (env=soundstage_controlled, permit=exempt_private_stage, ceiling=28.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'culinary_asmr' (up_axis=Y, min_stage_clearance_m=1.92m >= 0.35m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'culinary_asmr' (shutter=standard_cmos_7ms, rmse=0.369px <= 0.65px).
 - [INFO] **domain_prompt_ab_calibration**: Prompt A/B calibrated for 'culinary_asmr' (strategy=conflict_reconciled, attention_eff=97.2%, coherence_lift=+3.90).
 - [INFO] **domain_script_supervisor_calibration**: Script Supervisor & DPR calibrated for 'culinary_asmr' (codec=ProRes 4444 XQ, hours_since_meal=5.00h).
 - [INFO] **domain_foley_me_calibration**: Foley & International M&E calibrated for 'culinary_asmr' (surface=ceramic_counter, max_bleed=-72.00dBFS <= -60.0, me_gate_passed=True).
+- [INFO] **domain_rights_claims_calibration**: Commercial Rights & Legal Supers calibrated for 'culinary_asmr' (reg=FDA / ASA / FTC, claims=2/2, blocked=0, c2pa_aligned=True).
+- [INFO] **domain_power_dmx_calibration**: Power Load, DMX512 & Carbon Sustainability calibrated for 'culinary_asmr' (source=bess_lithium_battery, voltage=v120_single_phase, dmx_col=0, nec_safe=True, savings=91.8%, tier=ema_gold_seal).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'culinary_asmr' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -208,9 +217,13 @@
 - [INFO] **animatic_prompt_ab_hud**: Prompt A/B & Attention-Budget Coherence HUD verified (#v222PromptABBtn / #v222PromptABModal / #v222-prompt-ab-svg / Command Palette 'promptab').
 - [INFO] **animatic_script_supervisor_hud**: Script Supervisor & C2C Dailies HUD verified (#btn-v223-script-supervisor / #v223ScriptSupervisorModal / #v223-script-supervisor-svg / Command Palette 'scriptsupervisor').
 - [INFO] **animatic_foley_me_hud**: Foley Contact-Frame & International M&E QC HUD verified (#btn-v223-foley-me / #v223FoleyMeModal / #v223-foley-me-svg / Command Palette 'foleyme').
+- [INFO] **animatic_rights_claims_hud**: Rights, Legal Supers & Licensing HUD verified (#btn-v224-rights-claims / #v224RightsClaimsModal / #v224-rights-claims-svg / Command Palette 'rightsclaims').
+- [INFO] **animatic_power_dmx_hud**: Set Power Load, DMX512 & Carbon Sustainability HUD verified (#btn-v224-power-dmx / #v224PowerDmxModal / #v224-power-dmx-svg / Command Palette 'powerdmx').
+- [INFO] **animatic_register_hud_modal**: Cross-cutting registerHudModal registry verified in compiled animatic.
+- [INFO] **animatic_zindex_layering**: Cross-cutting modal/HUD CSS z-index layering verified positive.
 - [INFO] **animatic_departmental_toolbar**: Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).
 - [INFO] **animatic_blocking_dialogs**: Zero blocking JS dialog calls (alert/confirm/prompt) verified.
-- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 76 key checks.
+- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 78 key checks.
 - [INFO] **animatic_hotkeys_wn**: Blocking [W] and Client Review [N] keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_yz**: C2PA Provenance [Y] and On-Set Safety JSA [Z] keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_ij**: Localization & ADR [I] and Editorial Spotting [J] keyboard hotkeys verified.
@@ -221,6 +234,8 @@
 - [INFO] **animatic_hotkeys_hash_pct**: VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.
 - [INFO] **animatic_hotkeys_caret_amp**: Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($158,002.24 matches master_aicp_bid).
+- [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (2/2 >= 30.0px, blocked=0).
+- [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -274,3 +289,5 @@
 | `PM-FEAT-044` | **P0** | `implemented` | **Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Department Coherence Harness**: Implement Prompt A/B variant, per-scene experimentation, and master benchmark manifest schemas (master_prompt_ab / scene.prompt_ab_spec); omni_director.tools.prompt_ab_harness (compile_prompt_ab_manifest, export_prompt_ab_bundle, prompt_ab_benchmark.json export); 6-domain calibration via get_domain_prompt_ab_profile() & hydrate_matchmove_and_prompt_ab_specs(); [PROMPT-AB: ...] telemetry token stripping; and the Prompt A/B & Attention-Budget HUD [%] (#v222PromptABModal). | `omni_director/schemas.py`, `omni_director/tools/prompt_ab_harness.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v222.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-045` | **P0** | `implemented` | **Script Supervisor Continuity, Camera Mag/Dailies Ledger & DPR Engine**: Implement MediaMagazineSpec, CameraTakeLogSpec, SceneScriptSupervisorSpec, DailyProgressReportSpec, and MasterScriptSupervisorManifest schemas (master_script_supervisor / scene.script_supervisor_spec); omni_director.tools.script_supervisor (compile_script_supervisor_manifest, export_dailies_c2c_json, export_camera_sound_csv, export_facing_pages_md, export_daily_progress_report_md, export_script_supervisor_bundle); 6-domain calibration via get_domain_script_supervisor_profile() & hydrate_script_supervisor_and_foley_me_specs(); [SCRIPT-SUPERVISOR: ...] telemetry token stripping; and the Script Supervisor & C2C Dailies Ledger HUD [^] (#v223ScriptSupervisorModal, #btn-v223-script-supervisor, #v223-script-supervisor-svg). | `omni_director/schemas.py`, `omni_director/tools/script_supervisor.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v223.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-046` | **P0** | `implemented` | **Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix**: Implement FoleySurfaceMaterialEnum, FoleySyncClassEnum, MeBleedStatusEnum, FoleyContactCueSpec, DawTrackBusSpec, SceneMeDeliverySpec, and MasterFoleyMeManifest schemas (master_foley_me / scene.foley_me_spec); omni_director.tools.foley_me_delivery (compile_foley_me_manifest, compute_foley_contact_frames, estimate_dialogue_bleed_isolation_db, compute_me_stem_lufs, export_foley_me_json, export_foley_cue_sheet_csv, export_daw_track_sheet_csv, export_me_qc_report_md, export_foley_me_bundle); 6-domain calibration via get_domain_foley_me_profile() & hydrate_script_supervisor_and_foley_me_specs(); [FOLEY-ME: ...] telemetry token stripping; and the Foley Contact-Frame & International M&E QC HUD [&] (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg). | `omni_director/schemas.py`, `omni_director/tools/foley_me_delivery.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v223.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-047` | **P0** | `implemented` | **Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance Engine**: Implement ClaimRiskTierEnum, ClearanceApprovalStatusEnum, MediaUsageTerritoryEnum, MusicRightsTypeEnum, LegalDisclaimerSuperSpec, TalentUsageRightSpec, MusicSyncLicenseSpec, SceneRightsClaimsSpec, and MasterRightsClaimsManifest schemas (master_rights_claims / scene.rights_claims_spec); omni_director.tools.rights_claims_clearance (compute_disclaimer_min_hold_sec, evaluate_disclaimer_readability, compile_rights_claims_manifest, export_rights_claims_json, export_legal_supers_csv, export_music_talent_licensing_csv, export_bla_clearcast_report_md, export_rights_claims_bundle); 6-domain calibration via get_domain_rights_claims_profile() & hydrate_rights_claims_and_power_dmx_specs(); [RIGHTS_CLAIMS: ...] telemetry token stripping; and the Rights & Claims HUD (#v224RightsClaimsModal, #btn-v224-rights-claims). | `omni_director/schemas.py`, `omni_director/tools/rights_claims_clearance.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v224.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-048` | **P0** | `implemented` | **Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry Engine**: Implement PowerSourceTypeEnum, VoltageSystemEnum, DmxProtocolEnum, GreenCertificationTierEnum, DmxPatchChannelSpec, PhaseLoadBalanceSpec, ScenePowerDmxSpec, and MasterPowerDmxSustainabilityManifest schemas (master_power_dmx / scene.power_dmx_spec); omni_director.tools.power_dmx_sustainability (balance_three_phase_loads, allocate_dmx512_patches, detect_dmx_collisions, compute_scene_carbon_telemetry, compile_power_dmx_manifest, export_power_dmx_json, export_dmx_patch_csv, export_power_phase_csv, export_carbon_audit_md, export_power_dmx_bundle); 6-domain calibration via get_domain_power_dmx_profile() & hydrate_rights_claims_and_power_dmx_specs(); [POWER_DMX: ...] telemetry token stripping; and the Set Power & DMX512 Sustainability HUD (#v224PowerDmxModal, #btn-v224-power-dmx). | `omni_director/schemas.py`, `omni_director/tools/power_dmx_sustainability.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v224.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |

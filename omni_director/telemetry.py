@@ -112,6 +112,11 @@ SAFE_KEYS = {
     "max_dialogue_bleed_dbfs",
     "me_gate_passed",
     "me_compliant_scenes",
+    "rights_token",
+    "compliance_token",
+    "rights_claims_token",
+    "power_dmx_token",
+    "sustainability_token",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -329,6 +334,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "foley_cue_sheet.csv",
     "daw_track_sheet.csv",
     "me_international_qc_report.md",
+    # PM-FEAT-047: Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance
+    "rights_claims_manifest.json",
+    "legal_supers_clearance.csv",
+    "music_talent_licensing_schedule.csv",
+    "bla_clearcast_compliance_report.md",
+    # PM-FEAT-048: Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry
+    "power_dmx_sustainability.json",
+    "dmx512_universe_patch.csv",
+    "power_load_phase_schedule.csv",
+    "green_production_carbon_audit.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

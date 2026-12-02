@@ -663,7 +663,7 @@ def build_v221_hud_bundle(
         ac_st = str(row.get("acoustic_status", "quiet_certified"))
         ac_cls = "v221-badge-pass" if ac_st == "quiet_certified" else ("v221-badge-warn" if ac_st == "blanket_mitigation_needed" else "v221-badge-fail")
         feas_rows_html.append(
-            "<tr>"
+            f'<tr data-v221-scene="{s_idx}">'
             f"<td><strong>SC{s_idx:02d}</strong> · {html_escape(str(row.get('scene_title', '')))}<br>"
             f"<code class=\"v221-code\">{html_escape(str(row.get('int_ext_tag', 'INT.')))}</code></td>"
             f"<td><code class=\"v221-code\">{html_escape(str(row.get('recommended_call_window', '')))}</code></td>"
@@ -1098,9 +1098,13 @@ def build_v221_hud_bundle(
       }
     }
 
-    function _v221ShowToast(msg) {
+    function _v221ShowToast(msg, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, type);
+        return;
+      }
       if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast(msg, type);
         return;
       }
       const toast = document.createElement('div');
@@ -1114,7 +1118,7 @@ def build_v221_hud_bundle(
       toast.style.padding = '10px 16px';
       toast.style.borderRadius = '6px';
       toast.style.border = '1px solid #38BDF8';
-      toast.style.zIndex = '20000';
+      toast.style.zIndex = '10200';
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 2600);
     }
@@ -1671,6 +1675,25 @@ def build_v221_hud_bundle(
           if (e.target === usdModal) toggleUsdStageHUD(false);
         });
       }
+      window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
+      window.__omniPlayheadListeners.push((evt) => {
+        const sIdx = Number(evt && typeof evt === 'object' ? evt.sceneIndex : evt);
+        if (!sIdx || Number.isNaN(sIdx)) return;
+        if (isUsdStageHUDOpen) {
+          const selEl = document.getElementById('v221-usd-scene-select');
+          if (selEl && Array.from(selEl.options).some((o) => o.value === String(sIdx)) && selEl.value !== String(sIdx)) {
+            selEl.value = String(sIdx);
+            if (typeof window.renderV221UsdStageSvg === 'function') window.renderV221UsdStageSvg();
+          }
+        }
+        if (isLocationScoutHUDOpen) {
+          document.querySelectorAll('#v221-location-tbody tr[data-v221-scene]').forEach((tr) => {
+            const match = Number(tr.getAttribute('data-v221-scene')) === sIdx;
+            tr.style.outline = match ? '1px solid #00F0FF' : '';
+            tr.style.background = match ? 'rgba(0, 240, 255, 0.10)' : '';
+          });
+        }
+      });
       renderV221SolarSvg();
       window.renderV221UsdStageSvg();
     };

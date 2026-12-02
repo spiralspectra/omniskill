@@ -1,4 +1,4 @@
-# Omni Movie Director v2.23.0 (`omni-movie-director`)
+# Omni Movie Director v2.24.0 (`omni-movie-director`)
 
 > **Autonomous ADK 2.0 Multi-Agent Cinematic Production Suite for Gemini Omni 1.1**  
 > *Target Repository*: [https://github.com/spiralspectra/omniskill](https://github.com/spiralspectra/omniskill)  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Executive Overview & v2.23.0 Evolution
+## 1. Executive Overview & v2.24.0 Evolution
 
-**Omni Movie Director v2.23.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 46 specialized pre-production, spatial staging, on-set continuity, post-production & compliance engineering deliverables (`PM-FEAT-001` through `PM-FEAT-046`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
+**Omni Movie Director v2.24.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 48 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry deliverables (`PM-FEAT-001` through `PM-FEAT-048`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
 
-### Key Architectural Pillars in v2.23.0
+### Key Architectural Pillars in v2.24.0
 - **Single Source of Truth (`MasterProductionBible`)**: Sealed once by the Lead Creative Director (`CreativeDirectorAgent`) and enforced immutably across every downstream agent and exporter.
 - **Autonomous Product Council (`ProductCouncilOrchestrator`)**: Senior Product Manager (`ProductManagerAgent`) plus a four-persona governance board (`council-fde`, `council-agent-engineer`, `council-strategist`, `council-ux-designer`) scoring production bundles against a 100-point rubric (`>= 88.0` pass threshold, `>= 90.0` showcase standard).
 - **FDE Preflight Doctor (`run_doctor`)**: Deep diagnostic validation verifying Python `>=3.11`, package dependencies, strict 2026 Model Matrix compliance, and output directory permissions prior to pipeline execution.
@@ -302,8 +302,8 @@ python3 scripts/run_daily_council.py
 ```
 omniskill/
 ├── AGENTS.md                       # Constitutional law & 2026 Model Matrix invariants
-├── CHANGELOG.md                    # Release history through v2.23.0
-├── README.md                       # v2.23.0 documentation
+├── CHANGELOG.md                    # Release history through v2.24.0
+├── README.md                       # v2.24.0 documentation
 ├── pyproject.toml                  # Package configuration & dependencies
 ├── .env.example                    # Environment credentials template
 ├── omni_director/                  # Core ADK 2.0 Package
@@ -336,6 +336,7 @@ omniskill/
 │       ├── html_hud_v221.py        # Location Scout & OpenUSD Virtual Stage Layout HUDs
 │       ├── html_hud_v222.py        # VFX Matchmove [#] & Prompt A/B Benchmark [%] HUDs
 │       ├── html_hud_v223.py        # Script Supervisor [^] & Foley M&E QC [&] HUDs
+│       ├── html_hud_v224.py        # BLA Rights/Claims [$] & 3-Phase Power/DMX/Carbon [*] HUDs
 │       ├── nle_export.py           # Unified NLE & department bundle exporter
 │       ├── c2pa_provenance.py      # C2PA Content Credentials & Consent (PM-FEAT-025)
 │       ├── safety_risk.py          # On-Set Safety Risk & JSA Engine (PM-FEAT-026)
@@ -357,6 +358,8 @@ omniskill/
 │       ├── prompt_ab_harness.py    # Multi-Variant Prompt A/B & Coherence (PM-FEAT-044)
 │       ├── script_supervisor.py    # On-Set Script Supervisor & Dailies Ledger (PM-FEAT-045)
 │       ├── foley_me_delivery.py    # Foley Contact-Frame & International M&E QC (PM-FEAT-046)
+│       ├── rights_claims_clearance.py # BLA Claims, Clearcast & Rights Clearance (PM-FEAT-047)
+│       ├── power_dmx_sustainability.py # 3-Phase Power, DMX512 & Carbon Telemetry (PM-FEAT-048)
 │       └── ...                     # Specialized tools (PM-FEAT-002..024, 031..032)
 ├── skills/
 │   ├── gemini-omni-prompting/      # 7-Point Gemini Omni Prompting Specification

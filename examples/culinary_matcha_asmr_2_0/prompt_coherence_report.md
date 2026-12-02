@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Artisanal Japanese Culinary Ceremonial M
 
-- **Benchmark Version**: `2.23.0`
+- **Benchmark Version**: `2.24.0`
 - **Variants Evaluated**: `6`
 - **Mean Baseline Score**: `92.80`
 - **Mean Winner Score**: `96.69` (`+3.90` pts lift)

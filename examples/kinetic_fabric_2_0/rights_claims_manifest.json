@@ -1,0 +1,161 @@
+{
+  "project_title": "The Kinetic Fabric: Grounded Innovation",
+  "manifest_version": "2.24.0",
+  "domain_archetype": "kinetic_action",
+  "regulatory_body": "FTC / Clearcast / SAG-AFTRA",
+  "total_claims_count": 4,
+  "readable_supers_count": 4,
+  "blocked_scenes_count": 0,
+  "total_talent_buyout_usd": 5200.0,
+  "total_music_licensing_usd": 5600.0,
+  "earliest_expiry_date": "2028-12-31",
+  "talent_rights": [
+    {
+      "talent_role": "Stunt Athlete / Wire-Rig Performer",
+      "union_status": "SAG-AFTRA Commercial Stunt Scale",
+      "territories": [
+        "global_digital",
+        "north_america_broadcast",
+        "apac_social_ott"
+      ],
+      "term_months": 24,
+      "expiry_date": "2028-12-31",
+      "buyout_fee_usd": 5200.0,
+      "c2pa_consent_aligned": true
+    }
+  ],
+  "music_licenses": [
+    {
+      "cue_id": "CUE_01",
+      "cue_title": "Futuristic Minimalist Glitch & Cinematic Sub-Bass",
+      "rights_type": "sync_and_master_licensed",
+      "master_owner": "Omni Production Studio",
+      "publisher": "Omni Score Publishing",
+      "pro_society": "ASCAP",
+      "territories": [
+        "global_digital",
+        "north_america_broadcast",
+        "apac_social_ott"
+      ],
+      "term_months": 24,
+      "sync_fee_usd": 2800.0,
+      "master_fee_usd": 2800.0,
+      "cleared": true
+    }
+  ],
+  "scene_clearances": [
+    {
+      "scene_index": 1,
+      "scene_title": "The Microscopic Weave",
+      "regulatory_framework": "FTC / Clearcast Stunt Safety & Athletic Apparel Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC01_01",
+          "scene_index": 1,
+          "claim_text": "Controlled wire-rigged sequence. Professional athletes.",
+          "substantiation_doc_ref": "SUBST-ACT-APPAREL-2026-01",
+          "risk_tier": "high_regulated_substantiated",
+          "word_count": 5,
+          "required_min_hold_sec": 2.67,
+          "allocated_hold_sec": 4.0,
+          "font_height_pct_frame": 3.2,
+          "rendered_px_1080p": 34.6,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Stunt Athlete / Wire-Rig Performer"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=2.67s | alloc_hold=4.00s | px1080=34.6px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "The Airflow Ignition",
+      "regulatory_framework": "FTC / Clearcast Stunt Safety & Athletic Apparel Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC02_01",
+          "scene_index": 2,
+          "claim_text": "Controlled wire-rigged sequence. Professional athletes.",
+          "substantiation_doc_ref": "SUBST-ACT-APPAREL-2026-01",
+          "risk_tier": "high_regulated_substantiated",
+          "word_count": 5,
+          "required_min_hold_sec": 2.67,
+          "allocated_hold_sec": 4.0,
+          "font_height_pct_frame": 3.2,
+          "rendered_px_1080p": 34.6,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Stunt Athlete / Wire-Rig Performer"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.67s | alloc_hold=4.00s | px1080=34.6px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    },
+    {
+      "scene_index": 3,
+      "scene_title": "The Aerodynamic Deflection",
+      "regulatory_framework": "FTC / Clearcast Stunt Safety & Athletic Apparel Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC03_01",
+          "scene_index": 3,
+          "claim_text": "Controlled wire-rigged sequence. Professional athletes.",
+          "substantiation_doc_ref": "SUBST-ACT-APPAREL-2026-01",
+          "risk_tier": "high_regulated_substantiated",
+          "word_count": 5,
+          "required_min_hold_sec": 2.67,
+          "allocated_hold_sec": 4.0,
+          "font_height_pct_frame": 3.2,
+          "rendered_px_1080p": 34.6,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Stunt Athlete / Wire-Rig Performer"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC03 | claims=1 | min_hold=2.67s | alloc_hold=4.00s | px1080=34.6px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    },
+    {
+      "scene_index": 4,
+      "scene_title": "The Deceleration & The Form Lock",
+      "regulatory_framework": "FTC / Clearcast Stunt Safety & Athletic Apparel Substantiation",
+      "disclaimers": [
+        {
+          "super_id": "SUP_SC04_01",
+          "scene_index": 4,
+          "claim_text": "Controlled wire-rigged sequence. Professional athletes.",
+          "substantiation_doc_ref": "SUBST-ACT-APPAREL-2026-01",
+          "risk_tier": "high_regulated_substantiated",
+          "word_count": 5,
+          "required_min_hold_sec": 2.67,
+          "allocated_hold_sec": 4.0,
+          "font_height_pct_frame": 3.2,
+          "rendered_px_1080p": 34.6,
+          "readability_passed": true,
+          "approval_status": "cleared"
+        }
+      ],
+      "talent_rights_refs": [
+        "Stunt Athlete / Wire-Rig Performer"
+      ],
+      "music_cue_id": "CUE_01",
+      "hold_time_deficit_sec": 0.0,
+      "clearance_status": "cleared",
+      "rights_token": "[RIGHTS_CLAIMS: SC04 | claims=1 | min_hold=2.67s | alloc_hold=4.00s | px1080=34.6px | deficit=0.00s | cue=CUE_01 | status=cleared]"
+    }
+  ],
+  "compliance_token": "[RIGHTS_CLAIMS_MASTER: body=FTC / Clearcast / SAG-AFTRA | claims=4/4 | blocked=0 | buyout=$10800]"
+}

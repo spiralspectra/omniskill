@@ -7,6 +7,7 @@ import importlib.metadata
 import importlib.util
 import os
 import re
+import shutil
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -36,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.23.0"
+    DEFAULT_DOCTOR_VERSION = "2.24.0"
 
 
 class CheckStatus(str, Enum):
@@ -248,7 +249,6 @@ def run_doctor(
         ))
 
     # 7. Output directory free disk space check (>= 50 MB)
-    import shutil
     try:
         usage = shutil.disk_usage(target_out)
         free_mb = usage.free / (1024 * 1024)
@@ -272,6 +272,88 @@ def run_doctor(
             name="disk_space",
             status=CheckStatus.WARN,
             message=f"Could not check storage capacity: {e}",
+        ))
+
+    # 8. Advisory ffmpeg binary availability check
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if ffmpeg_bin:
+        checks.append(DiagnosticCheck(
+            name="ffmpeg_binary",
+            status=CheckStatus.PASS,
+            message=f"ffmpeg binary available at {ffmpeg_bin}",
+            details={"path": ffmpeg_bin},
+        ))
+    else:
+        checks.append(DiagnosticCheck(
+            name="ffmpeg_binary",
+            status=CheckStatus.WARN,
+            message="Optional ffmpeg binary not found on PATH; rough_cut_assembly.sh requires ffmpeg for local video concatenation",
+            remediation="Install ffmpeg (e.g. brew install ffmpeg or apt install ffmpeg) to run local rough-cut assembly.",
+            details={"path": None},
+        ))
+
+    # 9. Startup telemetry SAFE_KEYS, KNOWN_PRODUCTION_ARTIFACTS, and BagIt vault parity check
+    try:
+        from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS
+        from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP
+
+        required_safe_tokens = (
+            "rights_token",
+            "compliance_token",
+            "rights_claims_token",
+            "power_dmx_token",
+            "sustainability_token",
+        )
+        missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
+        vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
+        known_lower = {a.lower() for a in KNOWN_PRODUCTION_ARTIFACTS}
+        missing_from_vault = [
+            a for a in KNOWN_PRODUCTION_ARTIFACTS
+            if a not in EXACT_ARTIFACT_DEPARTMENT_MAP and a.lower() not in vault_lower
+        ]
+        extra_in_vault = [
+            k for k in EXACT_ARTIFACT_DEPARTMENT_MAP
+            if k not in KNOWN_PRODUCTION_ARTIFACTS and k.lower() not in known_lower
+        ]
+        if not missing_safe_keys and not missing_from_vault and not extra_in_vault:
+            checks.append(DiagnosticCheck(
+                name="artifact_telemetry_parity",
+                status=CheckStatus.PASS,
+                message=(
+                    f"Telemetry & BagIt vault parity verified "
+                    f"({len(KNOWN_PRODUCTION_ARTIFACTS)} artifacts, {len(SAFE_KEYS)} safe keys)"
+                ),
+                details={
+                    "known_artifacts": len(KNOWN_PRODUCTION_ARTIFACTS),
+                    "exact_vault_entries": len(EXACT_ARTIFACT_DEPARTMENT_MAP),
+                    "safe_keys_count": len(SAFE_KEYS),
+                },
+            ))
+        else:
+            issues = []
+            if missing_safe_keys:
+                issues.append(f"missing SAFE_KEYS: {', '.join(missing_safe_keys)}")
+            if missing_from_vault:
+                issues.append(f"unmapped artifacts in EXACT_ARTIFACT_DEPARTMENT_MAP: {', '.join(missing_from_vault)}")
+            if extra_in_vault:
+                issues.append(f"extra entries in EXACT_ARTIFACT_DEPARTMENT_MAP: {', '.join(extra_in_vault)}")
+            checks.append(DiagnosticCheck(
+                name="artifact_telemetry_parity",
+                status=CheckStatus.FAIL,
+                message=f"Telemetry/BagIt vault parity drift detected: {'; '.join(issues)}",
+                remediation="Align telemetry.SAFE_KEYS, telemetry.KNOWN_PRODUCTION_ARTIFACTS, and archive_vault.EXACT_ARTIFACT_DEPARTMENT_MAP.",
+                details={
+                    "missing_safe_keys": missing_safe_keys,
+                    "missing_from_vault": missing_from_vault,
+                    "extra_in_vault": extra_in_vault,
+                },
+            ))
+    except Exception as e:
+        checks.append(DiagnosticCheck(
+            name="artifact_telemetry_parity",
+            status=CheckStatus.FAIL,
+            message=f"Failed to verify telemetry/BagIt vault parity: {e}",
+            remediation="Ensure omni_director.telemetry and omni_director.tools.archive_vault import cleanly.",
         ))
 
     pass_count = sum(1 for c in checks if c.status == CheckStatus.PASS)

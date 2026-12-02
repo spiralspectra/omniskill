@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.23.0"
+__version__ = "2.24.0"
 
 
 class RegimeType(str, Enum):
@@ -4340,6 +4340,229 @@ class MasterFoleyMeManifest(BaseModel):
     me_gate_passed: bool = True
 
 
+# ==============================================================================
+# PM-FEAT-047: Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance
+# ==============================================================================
+
+
+class ClaimRiskTierEnum(str, Enum):
+    """Commercial claim substantiation & regulatory risk classification (PM-FEAT-047)."""
+    LOW_OBSERVATIONAL = "low_observational"
+    MODERATE_COMPARATIVE = "moderate_comparative"
+    HIGH_REGULATED_SUBSTANTIATED = "high_regulated_substantiated"
+
+
+class ClearanceApprovalStatusEnum(str, Enum):
+    """Legal super & commercial clearance status (PM-FEAT-047)."""
+    CLEARED = "cleared"
+    PENDING_LEGAL_REVIEW = "pending_legal_review"
+    BLOCKED_INSUFFICIENT_HOLD = "blocked_insufficient_hold"
+
+
+class MediaUsageTerritoryEnum(str, Enum):
+    """Licensed commercial distribution territory classification (PM-FEAT-047)."""
+    GLOBAL_DIGITAL = "global_digital"
+    NORTH_AMERICA_BROADCAST = "north_america_broadcast"
+    EU_UK_CLEARCAST = "eu_uk_clearcast"
+    APAC_SOCIAL_OTT = "apac_social_ott"
+    CINEMA_THEATRICAL = "cinema_theatrical"
+
+
+class MusicRightsTypeEnum(str, Enum):
+    """Music sync & master rights acquisition category (PM-FEAT-047)."""
+    ORIGINAL_COMMISSIONED_WORK_FOR_HIRE = "original_commissioned_work_for_hire"
+    SYNC_AND_MASTER_LICENSED = "sync_and_master_licensed"
+    ROYALTY_FREE_PRODUCTION_LIBRARY = "royalty_free_production_library"
+
+
+class LegalDisclaimerSuperSpec(BaseModel):
+    """Broadcast-compliant legal disclaimer super specification & readability gate (PM-FEAT-047)."""
+    super_id: str
+    scene_index: int
+    claim_text: str
+    substantiation_doc_ref: str = "SUBST-2026-001"
+    risk_tier: ClaimRiskTierEnum = ClaimRiskTierEnum.LOW_OBSERVATIONAL
+    word_count: int = 0
+    required_min_hold_sec: float = 2.0
+    allocated_hold_sec: float = 3.0
+    font_height_pct_frame: float = 3.0
+    rendered_px_1080p: float = 32.4
+    readability_passed: bool = True
+    approval_status: ClearanceApprovalStatusEnum = ClearanceApprovalStatusEnum.CLEARED
+
+    def __getitem__(self, item: str) -> Any:
+        return getattr(self, item)
+
+    def get(self, item: str, default: Any = None) -> Any:
+        return getattr(self, item, default)
+
+    def __contains__(self, item: object) -> bool:
+        return isinstance(item, str) and hasattr(self, item)
+
+
+class TalentUsageRightSpec(BaseModel):
+    """Talent usage, territory, buyout & C2PA likeness consent alignment record (PM-FEAT-047)."""
+    talent_role: str
+    union_status: str = "Non-Union / AI Composite Disclosure"
+    territories: List[MediaUsageTerritoryEnum] = Field(
+        default_factory=lambda: [MediaUsageTerritoryEnum.GLOBAL_DIGITAL]
+    )
+    term_months: int = 12
+    expiry_date: str = "2027-12-31"
+    buyout_fee_usd: float = 0.0
+    c2pa_consent_aligned: bool = True
+
+
+class MusicSyncLicenseSpec(BaseModel):
+    """Music cue sync & master licensing clearance record (PM-FEAT-047)."""
+    cue_id: str
+    cue_title: str
+    rights_type: MusicRightsTypeEnum = MusicRightsTypeEnum.ORIGINAL_COMMISSIONED_WORK_FOR_HIRE
+    master_owner: str = "Omni Production Studio"
+    publisher: str = "Omni Score Publishing"
+    pro_society: str = "ASCAP"
+    territories: List[MediaUsageTerritoryEnum] = Field(
+        default_factory=lambda: [MediaUsageTerritoryEnum.GLOBAL_DIGITAL]
+    )
+    term_months: int = 24
+    sync_fee_usd: float = 0.0
+    master_fee_usd: float = 0.0
+    cleared: bool = True
+
+
+class SceneRightsClaimsSpec(BaseModel):
+    """Per-scene commercial rights, legal disclaimer supers & music clearance spec (PM-FEAT-047)."""
+    scene_index: int
+    scene_title: str
+    regulatory_framework: str = "FTC / Clearcast / NAD"
+    disclaimers: List[LegalDisclaimerSuperSpec] = Field(default_factory=list)
+    talent_rights_refs: List[str] = Field(default_factory=list)
+    music_cue_id: str = "CUE_01"
+    hold_time_deficit_sec: float = 0.0
+    clearance_status: ClearanceApprovalStatusEnum = ClearanceApprovalStatusEnum.CLEARED
+    rights_token: str = ""
+
+
+class MasterRightsClaimsManifest(BaseModel):
+    """Master Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance Manifest (PM-FEAT-047)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_archetype: str = "general"
+    regulatory_body: str = "FTC / Clearcast / ASA"
+    total_claims_count: int = 0
+    readable_supers_count: int = 0
+    blocked_scenes_count: int = 0
+    total_talent_buyout_usd: float = 0.0
+    total_music_licensing_usd: float = 0.0
+    earliest_expiry_date: str = "2027-12-31"
+    talent_rights: List[TalentUsageRightSpec] = Field(default_factory=list)
+    music_licenses: List[MusicSyncLicenseSpec] = Field(default_factory=list)
+    scene_clearances: List[SceneRightsClaimsSpec] = Field(default_factory=list)
+    compliance_token: str = ""
+
+
+# ==============================================================================
+# PM-FEAT-048: Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry
+# ==============================================================================
+
+
+class PowerSourceTypeEnum(str, Enum):
+    """Set electrical power generation & grid source classification (PM-FEAT-048)."""
+    STUDIO_GRID_CLEAN = "studio_grid_clean"
+    BESS_LITHIUM_BATTERY = "bess_lithium_battery"
+    HVO100_RENEWABLE_DIESEL_GEN = "hvo100_renewable_diesel_gen"
+    TIER4_DIESEL_GENERATOR = "tier4_diesel_generator"
+
+
+class VoltageSystemEnum(str, Enum):
+    """Set electrical distribution voltage & phase system (PM-FEAT-048)."""
+    V120_SINGLE_PHASE = "v120_single_phase"
+    V208_THREE_PHASE_WYE = "v208_three_phase_wye"
+    V230_240_EU_SINGLE = "v230_240_eu_single"
+    V400_EU_THREE_PHASE = "v400_eu_three_phase"
+
+
+class DmxProtocolEnum(str, Enum):
+    """Lighting & stage control DMX network protocol (PM-FEAT-048)."""
+    DMX512_A_5PIN = "dmx512_a_5pin"
+    SACN_E1_31 = "sacn_e1_31"
+    ARTNET_4 = "artnet_4"
+    CRMX_WIRELESS = "crmx_wireless"
+
+
+class GreenCertificationTierEnum(str, Enum):
+    """Sustainable production carbon certification tier (PM-FEAT-048)."""
+    EMA_GOLD_SEAL = "ema_gold_seal"
+    ALBERT_3_STAR = "albert_3_star"
+    ALBERT_2_STAR = "albert_2_star"
+    UNRATED_HIGH_CARBON = "unrated_high_carbon"
+
+
+class DmxPatchChannelSpec(BaseModel):
+    """DMX512 universe & channel patch assignment for a fixture (PM-FEAT-048)."""
+    fixture_id: str
+    fixture_name: str
+    scene_index: int
+    dmx_universe: int = 1
+    start_channel: int = 1
+    channel_footprint: int = 16
+    end_channel: int = 16
+    protocol: DmxProtocolEnum = DmxProtocolEnum.DMX512_A_5PIN
+    watt_draw: float = 0.0
+    assigned_phase_leg: str = "A"
+
+
+class PhaseLoadBalanceSpec(BaseModel):
+    """3-phase electrical leg balance, neutral vector & NEC 80% headroom spec (PM-FEAT-048)."""
+    leg_a_amps: float = 0.0
+    leg_b_amps: float = 0.0
+    leg_c_amps: float = 0.0
+    neutral_estimate_amps: float = 0.0
+    phase_imbalance_pct: float = 0.0
+    total_kva: float = 0.0
+    nec_80pct_headroom_pct: float = 100.0
+    breaker_safe: bool = True
+
+
+class ScenePowerDmxSpec(BaseModel):
+    """Per-scene electrical load, DMX512 patch map & carbon telemetry spec (PM-FEAT-048)."""
+    scene_index: int
+    scene_title: str
+    voltage_system: VoltageSystemEnum = VoltageSystemEnum.V208_THREE_PHASE_WYE
+    power_source: PowerSourceTypeEnum = PowerSourceTypeEnum.BESS_LITHIUM_BATTERY
+    lighting_watts: float = 0.0
+    vp_led_watts: float = 0.0
+    moco_aux_watts: float = 0.0
+    total_watts: float = 0.0
+    phase_balance: PhaseLoadBalanceSpec = Field(default_factory=PhaseLoadBalanceSpec)
+    dmx_patches: List[DmxPatchChannelSpec] = Field(default_factory=list)
+    dmx_collision_count: int = 0
+    scene_kwh: float = 0.0
+    scene_co2e_kg: float = 0.0
+    power_dmx_token: str = ""
+
+
+class MasterPowerDmxSustainabilityManifest(BaseModel):
+    """Master Set Power Load, DMX512 Patching & Carbon Sustainability Manifest (PM-FEAT-048)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_archetype: str = "general"
+    primary_power_source: PowerSourceTypeEnum = PowerSourceTypeEnum.BESS_LITHIUM_BATTERY
+    recommended_generator_kva: float = 15.0
+    bess_battery_kwh: float = 40.0
+    total_kwh: float = 0.0
+    total_co2e_kg: float = 0.0
+    co2e_per_finished_second: float = 0.0
+    diesel_baseline_co2e_kg: float = 0.0
+    carbon_savings_pct: float = 0.0
+    green_certification_tier: GreenCertificationTierEnum = GreenCertificationTierEnum.EMA_GOLD_SEAL
+    dmx_universes_used: int = 1
+    total_dmx_collisions: int = 0
+    all_phases_nec_safe: bool = True
+    scene_specs: List[ScenePowerDmxSpec] = Field(default_factory=list)
+    sustainability_token: str = ""
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -4557,6 +4780,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("foley_me_spec", "foley_me", "foley_cue_spec"),
         description="Scene Foley cue sheet & M&E international stem isolation spec (PM-FEAT-046)"
+    )
+    rights_claims_spec: Optional[SceneRightsClaimsSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("rights_claims_spec", "rights_claims"),
+        description="Scene commercial rights, legal disclaimer supers & music clearance spec (PM-FEAT-047)"
+    )
+    power_dmx_spec: Optional[ScenePowerDmxSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("power_dmx_spec", "power_dmx", "dmx_power_spec"),
+        description="Scene set power load, DMX512 patch map & carbon telemetry spec (PM-FEAT-048)"
     )
 
     @model_validator(mode="before")
@@ -4964,6 +5197,30 @@ class ScenePromptSpec(BaseModel):
     def foley_cue_spec(self, value: Optional[SceneMeDeliverySpec]) -> None:
         self.foley_me_spec = value
 
+    @property
+    def rights_claims(self) -> Optional[SceneRightsClaimsSpec]:
+        return self.rights_claims_spec
+
+    @rights_claims.setter
+    def rights_claims(self, value: Optional[SceneRightsClaimsSpec]) -> None:
+        self.rights_claims_spec = value
+
+    @property
+    def power_dmx(self) -> Optional[ScenePowerDmxSpec]:
+        return self.power_dmx_spec
+
+    @power_dmx.setter
+    def power_dmx(self, value: Optional[ScenePowerDmxSpec]) -> None:
+        self.power_dmx_spec = value
+
+    @property
+    def dmx_power_spec(self) -> Optional[ScenePowerDmxSpec]:
+        return self.power_dmx_spec
+
+    @dmx_power_spec.setter
+    def dmx_power_spec(self, value: Optional[ScenePowerDmxSpec]) -> None:
+        self.power_dmx_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -5012,6 +5269,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name in ("foley_me", "foley_cue_spec"):
             super().__setattr__("foley_me_spec", value)
+            return
+        if name == "rights_claims":
+            super().__setattr__("rights_claims_spec", value)
+            return
+        if name in ("power_dmx", "dmx_power_spec"):
+            super().__setattr__("power_dmx_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -5365,6 +5628,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_foley_me", "foley_me", "me_delivery"),
         description="Master Foley Cue Sheet & International M&E Stem Delivery Manifest (PM-FEAT-046)"
     )
+    master_rights_claims: Optional[MasterRightsClaimsManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_rights_claims", "rights_claims"),
+        description="Master Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance Manifest (PM-FEAT-047)"
+    )
+    master_power_dmx: Optional[MasterPowerDmxSustainabilityManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_power_dmx", "power_dmx_sustainability", "power_dmx"),
+        description="Master Set Power Load, DMX512 Patching & Carbon Sustainability Manifest (PM-FEAT-048)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -5581,6 +5854,9 @@ class MasterProductionBible(BaseModel):
             "dailies_manifest": "master_script_supervisor",
             "foley_me": "master_foley_me",
             "me_delivery": "master_foley_me",
+            "rights_claims": "master_rights_claims",
+            "power_dmx_sustainability": "master_power_dmx",
+            "power_dmx": "master_power_dmx",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -5848,6 +6124,30 @@ class MasterProductionBible(BaseModel):
     def me_delivery(self, value: Optional[MasterFoleyMeManifest]) -> None:
         super().__setattr__("master_foley_me", value)
 
+    @property
+    def rights_claims(self) -> Optional[MasterRightsClaimsManifest]:
+        return self.master_rights_claims
+
+    @rights_claims.setter
+    def rights_claims(self, value: Optional[MasterRightsClaimsManifest]) -> None:
+        super().__setattr__("master_rights_claims", value)
+
+    @property
+    def power_dmx_sustainability(self) -> Optional[MasterPowerDmxSustainabilityManifest]:
+        return self.master_power_dmx
+
+    @power_dmx_sustainability.setter
+    def power_dmx_sustainability(self, value: Optional[MasterPowerDmxSustainabilityManifest]) -> None:
+        super().__setattr__("master_power_dmx", value)
+
+    @property
+    def power_dmx(self) -> Optional[MasterPowerDmxSustainabilityManifest]:
+        return self.master_power_dmx
+
+    @power_dmx.setter
+    def power_dmx(self, value: Optional[MasterPowerDmxSustainabilityManifest]) -> None:
+        super().__setattr__("master_power_dmx", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -5901,6 +6201,8 @@ class AuditResult(BaseModel):
     prompt_ab_compliant: bool = True
     script_supervisor_compliant: bool = True
     foley_me_compliant: bool = True
+    rights_claims_compliant: bool = True
+    power_dmx_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -6438,6 +6740,25 @@ __all__ = [
     "DawTrackBusSpec",
     "SceneMeDeliverySpec",
     "MasterFoleyMeManifest",
+    # PM-FEAT-047: Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance
+    "ClaimRiskTierEnum",
+    "ClearanceApprovalStatusEnum",
+    "MediaUsageTerritoryEnum",
+    "MusicRightsTypeEnum",
+    "LegalDisclaimerSuperSpec",
+    "TalentUsageRightSpec",
+    "MusicSyncLicenseSpec",
+    "SceneRightsClaimsSpec",
+    "MasterRightsClaimsManifest",
+    # PM-FEAT-048: Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry
+    "PowerSourceTypeEnum",
+    "VoltageSystemEnum",
+    "DmxProtocolEnum",
+    "GreenCertificationTierEnum",
+    "DmxPatchChannelSpec",
+    "PhaseLoadBalanceSpec",
+    "ScenePowerDmxSpec",
+    "MasterPowerDmxSustainabilityManifest",
     "load_bible_from_json",
 ]
 

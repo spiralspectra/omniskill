@@ -1,7 +1,7 @@
 {
-  "version": "2.23.0",
+  "version": "2.24.0",
   "project_title": "SEPHORA: London Pulse (Midnight Velvet)",
-  "timestamp": "2026-12-01T09:53:30.485042+00:00",
+  "timestamp": "2026-12-02T10:17:48.703750+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -541,6 +541,36 @@
         },
         {
           "severity": "info",
+          "category": "rights_claims_delivery",
+          "message": "Rights, Legal Supers & Licensing deliverables verified on disk: rights_claims_manifest.json, legal_supers_clearance.csv, music_talent_licensing_schedule.csv, bla_clearcast_compliance_report.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "rights_claims_artifacts": [
+              "rights_claims_manifest.json",
+              "legal_supers_clearance.csv",
+              "music_talent_licensing_schedule.csv",
+              "bla_clearcast_compliance_report.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "power_dmx_delivery",
+          "message": "Power Load, DMX512 Patch & Carbon Sustainability deliverables verified on disk: power_dmx_sustainability.json, dmx512_universe_patch.csv, power_load_phase_schedule.csv, green_production_carbon_audit.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "power_dmx_artifacts": [
+              "power_dmx_sustainability.json",
+              "dmx512_universe_patch.csv",
+              "power_load_phase_schedule.csv",
+              "green_production_carbon_audit.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -669,13 +699,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=d5b051f2f79b..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=6051b25bd052..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "d5b051f2f79b"
+            "otio_sha256_prefix": "6051b25bd052"
           }
         },
         {
@@ -742,13 +772,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-9db0b925, oxum=587077.169, entries=169 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-7c850a3f, oxum=613090.177, entries=177 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-9db0b925",
-            "payload_oxum": "587077.169",
-            "entries_count": 169
+            "bag_id": "bag-7c850a3f",
+            "payload_oxum": "613090.177",
+            "entries_count": 177
           }
         },
         {
@@ -825,9 +855,38 @@
             "max_dialogue_bleed_dbfs": -68.74,
             "me_gate_passed": true
           }
+        },
+        {
+          "severity": "info",
+          "category": "rights_claims_schema",
+          "message": "MasterRightsClaimsManifest verified (scenes=4, claims=4, readable=4/4, blocked=0, c2pa_ok=True, music_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "scene_clearances_count": 4,
+            "total_claims_count": 4,
+            "readable_supers_count": 4,
+            "blocked_scenes_count": 0,
+            "c2pa_consent_aligned": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "power_dmx_schema",
+          "message": "MasterPowerDmxSustainabilityManifest verified (scenes=4, dmx_collisions=0, nec_safe=True, co2e=9.816kg, savings=76.3%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "scene_specs_count": 4,
+            "total_dmx_collisions": 0,
+            "all_phases_nec_safe": true,
+            "total_kwh": 46.744,
+            "total_co2e_kg": 9.816,
+            "carbon_savings_pct": 76.31
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 61 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 65 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1094,7 +1153,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-9db0b925, oxum=587077.169, artifacts=169).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-7c850a3f, oxum=613090.177, artifacts=177).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1143,6 +1202,22 @@
           "severity": "info",
           "category": "foley_me_schema_compliance",
           "message": "Foley Contact-Frame & International M&E contract verified (scenes=4, max_bleed=-68.74dBFS <= -60.0, me_gate_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "rights_claims_schema_compliance",
+          "message": "Commercial Rights & Legal Supers contract verified (scenes=4, readable=4/4, blocked=0, c2pa_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "power_dmx_schema_compliance",
+          "message": "Set Power Load, DMX512 & Sustainability contract verified (scenes=4, collisions=0, nec_safe=True, co2e=9.816kg).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1231,6 +1306,14 @@
           "severity": "info",
           "category": "audit_report_script_supervisor_and_foley_me_compliance",
           "message": "Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_rights_claims_and_power_dmx_compliance",
+          "message": "Bundle audit_reports verified rights_claims_compliant=True and power_dmx_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1774,6 +1857,37 @@
         },
         {
           "severity": "info",
+          "category": "domain_rights_claims_calibration",
+          "message": "Commercial Rights & Legal Supers calibrated for 'luxury_fashion' (reg=EU Green Claims / FTC / ARPP, claims=4/4, blocked=0, c2pa_aligned=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "regulatory_body": "EU Green Claims / FTC / ARPP",
+            "total_claims_count": 4,
+            "readable_supers_count": 4,
+            "blocked_scenes_count": 0,
+            "c2pa_consent_aligned": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_power_dmx_calibration",
+          "message": "Power Load, DMX512 & Carbon Sustainability calibrated for 'luxury_fashion' (source=studio_grid_clean, voltage=v400_eu_three_phase, dmx_col=0, nec_safe=True, savings=76.3%, tier=ema_gold_seal).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "power_source": "studio_grid_clean",
+            "voltage_system": "v400_eu_three_phase",
+            "total_dmx_collisions": 0,
+            "all_phases_nec_safe": true,
+            "carbon_savings_pct": 76.31,
+            "green_certification_tier": "ema_gold_seal"
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.",
           "remediation": null,
@@ -2114,6 +2228,38 @@
         },
         {
           "severity": "info",
+          "category": "animatic_rights_claims_hud",
+          "message": "Rights, Legal Supers & Licensing HUD verified (#btn-v224-rights-claims / #v224RightsClaimsModal / #v224-rights-claims-svg / Command Palette 'rightsclaims').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_power_dmx_hud",
+          "message": "Set Power Load, DMX512 & Carbon Sustainability HUD verified (#btn-v224-power-dmx / #v224PowerDmxModal / #v224-power-dmx-svg / Command Palette 'powerdmx').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_register_hud_modal",
+          "message": "Cross-cutting registerHudModal registry verified in compiled animatic.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_zindex_layering",
+          "message": "Cross-cutting modal/HUD CSS z-index layering verified positive.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_departmental_toolbar",
           "message": "Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).",
           "remediation": null,
@@ -2131,7 +2277,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 76 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 78 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2212,6 +2358,22 @@
           "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_legal_super_readability",
+          "message": "Legal disclaimer super 1080p readability UX verified (4/4 >= 30.0px, blocked=0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_power_dmx_safety",
+          "message": "Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3035,6 +3197,50 @@
         "omni_director/tools/html_hud_v212.py",
         "omni_director/tools/html_hud_v216.py",
         "omni_director/tools/html_hud_v223.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-047",
+      "title": "Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance Engine",
+      "problem_statement": "Broadcast legal clearance teams, business affairs, and agency producers for 'SEPHORA: London Pulse (Midnight Velvet)' lack deterministic Clearcast/FTC/NAD reading-speed hold-time math (3 words/sec + 1.0s with 2.0s floor), 1080p frame-height readability gating (>= 30.0px), C2PA likeness consent expiration alignment, and itemized talent buyout + music sync/master licensing schedules.",
+      "proposed_solution": "Implement ClaimRiskTierEnum, ClearanceApprovalStatusEnum, MediaUsageTerritoryEnum, MusicRightsTypeEnum, LegalDisclaimerSuperSpec, TalentUsageRightSpec, MusicSyncLicenseSpec, SceneRightsClaimsSpec, and MasterRightsClaimsManifest schemas (master_rights_claims / scene.rights_claims_spec); omni_director.tools.rights_claims_clearance (compute_disclaimer_min_hold_sec, evaluate_disclaimer_readability, compile_rights_claims_manifest, export_rights_claims_json, export_legal_supers_csv, export_music_talent_licensing_csv, export_bla_clearcast_report_md, export_rights_claims_bundle); 6-domain calibration via get_domain_rights_claims_profile() & hydrate_rights_claims_and_power_dmx_specs(); [RIGHTS_CLAIMS: ...] telemetry token stripping; and the Rights & Claims HUD (#v224RightsClaimsModal, #btn-v224-rights-claims).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/rights_claims_clearance.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v224.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-048",
+      "title": "Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry Engine",
+      "problem_statement": "Gaffers, best boy electrics, dimmer board operators, and sustainability supervisors for 'SEPHORA: London Pulse (Midnight Velvet)' lack deterministic LPT 3-phase load balancing with vector neutral current and NEC 80% continuous-duty breaker headroom checks, collision-free DMX512 universe/channel patching (1..512), and emission-factor carbon footprint telemetry (BESS, HVO100, Studio Grid vs Tier-4 Diesel baseline).",
+      "proposed_solution": "Implement PowerSourceTypeEnum, VoltageSystemEnum, DmxProtocolEnum, GreenCertificationTierEnum, DmxPatchChannelSpec, PhaseLoadBalanceSpec, ScenePowerDmxSpec, and MasterPowerDmxSustainabilityManifest schemas (master_power_dmx / scene.power_dmx_spec); omni_director.tools.power_dmx_sustainability (balance_three_phase_loads, allocate_dmx512_patches, detect_dmx_collisions, compute_scene_carbon_telemetry, compile_power_dmx_manifest, export_power_dmx_json, export_dmx_patch_csv, export_power_phase_csv, export_carbon_audit_md, export_power_dmx_bundle); 6-domain calibration via get_domain_power_dmx_profile() & hydrate_rights_claims_and_power_dmx_specs(); [POWER_DMX: ...] telemetry token stripping; and the Set Power & DMX512 Sustainability HUD (#v224PowerDmxModal, #btn-v224-power-dmx).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/power_dmx_sustainability.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v216.py",
+        "omni_director/tools/html_hud_v224.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

@@ -677,6 +677,18 @@ def export_all_nle_artifacts(
     except Exception as exc:
         logger.warning("Foley & M&E bundle export skipped: %s", exc)
 
+    try:
+        from omni_director.tools.rights_claims_clearance import export_rights_claims_bundle
+        res.update({k: str(v) for k, v in export_rights_claims_bundle(bible, out_path).items()})
+    except Exception as exc:
+        logger.warning("Rights & claims clearance bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.power_dmx_sustainability import export_power_dmx_bundle
+        res.update({k: str(v) for k, v in export_power_dmx_bundle(bible, out_path).items()})
+    except Exception as exc:
+        logger.warning("Power/DMX sustainability bundle export skipped: %s", exc)
+
     if include_archive_vault:
         try:
             from omni_director.tools.archive_vault import (

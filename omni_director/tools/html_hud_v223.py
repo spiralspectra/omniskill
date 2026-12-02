@@ -1232,9 +1232,13 @@ def build_v223_hud_js(
       if (!V216_HUD_COMMANDS.some((c) => c.id === 'foleyme')) V216_HUD_COMMANDS.push(_v223CmdFM);
     }
 
-    function _v223ShowToast(msg) {
+    function _v223ShowToast(msg, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, type);
+        return;
+      }
       if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast(msg, type);
         return;
       }
       const toast = document.createElement('div');
@@ -1248,7 +1252,7 @@ def build_v223_hud_js(
       toast.style.padding = '10px 16px';
       toast.style.borderRadius = '6px';
       toast.style.border = '1px solid #38BDF8';
-      toast.style.zIndex = '20000';
+      toast.style.zIndex = '10200';
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 2600);
     }
@@ -1782,6 +1786,29 @@ def build_v223_hud_js(
           if (e.target === fmModal) toggleV223FoleyMeHUD(false);
         });
       }
+      window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
+      window.__omniPlayheadListeners.push((evt) => {
+        const sIdx = Number(evt && typeof evt === 'object' ? evt.sceneIndex : evt);
+        if (!sIdx || Number.isNaN(sIdx)) return;
+        if (v223ScriptSupervisorOpen) {
+          const ssSel = document.getElementById('v223-ss-scene-select');
+          if (ssSel && Array.from(ssSel.options).some((o) => o.value === String(sIdx)) && ssSel.value !== String(sIdx)) {
+            ssSel.value = String(sIdx);
+            window.renderV223ScriptSupervisorSvg();
+          }
+          document.querySelectorAll('#v223-ss-cards-grid .v223-ss-card[data-ss-scene]').forEach((card) => {
+            const match = Number(card.getAttribute('data-ss-scene')) === sIdx;
+            card.style.borderColor = match ? '#00F0FF' : '#334155';
+          });
+        }
+        if (v223FoleyMeOpen) {
+          const fmSel = document.getElementById('v223-foley-scene-select');
+          if (fmSel && Array.from(fmSel.options).some((o) => o.value === String(sIdx)) && fmSel.value !== String(sIdx)) {
+            fmSel.value = String(sIdx);
+            window.renderV223FoleyMeSvg();
+          }
+        }
+      });
       window.renderV223ScriptSupervisorSvg();
       window.renderV223FoleyMeSvg();
     };

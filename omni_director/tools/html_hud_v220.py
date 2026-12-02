@@ -551,7 +551,7 @@ def build_v220_hud_bundle(
         st_cls = "v220-badge-pass" if status_str == "MATCHED" else "v220-badge-warn"
         slope_str = ", ".join(f"{float(v):.3f}" for v in (sc.get("cdl_slope") or [1.0, 1.0, 1.0]))
         scope_rows_html.append(
-            f'<tr>'
+            f'<tr data-v220-scene="{s_idx}">'
             f'<td><strong>S{s_idx:02d}</strong> · {html_escape(str(sc.get("scene_title", "")))}<br>'
             f'<code class="v220-code">{html_escape(str(sc.get("smpte_in", "")))} - {html_escape(str(sc.get("smpte_out", "")))}</code></td>'
             f'<td><span class="v220-swatch" style="background:{html_escape(str(sc.get("dominant_hex", "#38BDF8")))};"></span> '
@@ -1106,9 +1106,13 @@ def build_v220_hud_bundle(
       }
     }
 
-    function _v220ShowToast(msg) {
+    function _v220ShowToast(msg, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, type);
+        return;
+      }
       if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast(msg, type);
         return;
       }
       const toast = document.createElement('div');
@@ -1122,7 +1126,7 @@ def build_v220_hud_bundle(
       toast.style.padding = '10px 16px';
       toast.style.borderRadius = '6px';
       toast.style.border = '1px solid #38BDF8';
-      toast.style.zIndex = '20000';
+      toast.style.zIndex = '10200';
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 2600);
     }
@@ -1578,6 +1582,23 @@ def build_v220_hud_bundle(
           if (e.target === vaultModal) toggleArchiveVaultHUD(false);
         });
       }
+      window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
+      window.__omniPlayheadListeners.push((evt) => {
+        const sIdx = Number(evt && typeof evt === 'object' ? evt.sceneIndex : evt);
+        if (!sIdx || Number.isNaN(sIdx)) return;
+        if (isColorScopesHUDOpen) {
+          const sel = document.getElementById('v220-scope-scene-select');
+          if (sel && Array.from(sel.options).some((o) => o.value === String(sIdx)) && sel.value !== String(sIdx)) {
+            sel.value = String(sIdx);
+            if (typeof window.updateV220ScopesView === 'function') window.updateV220ScopesView();
+          }
+          document.querySelectorAll('#v220-scopes-tbody tr[data-v220-scene]').forEach((tr) => {
+            const match = Number(tr.getAttribute('data-v220-scene')) === sIdx;
+            tr.style.outline = match ? '1px solid #00F0FF' : '';
+            tr.style.background = match ? 'rgba(0, 240, 255, 0.10)' : '';
+          });
+        }
+      });
       renderV220ScopesSvg();
       window.updateV220AbWipe();
       renderV220VaultSvg();

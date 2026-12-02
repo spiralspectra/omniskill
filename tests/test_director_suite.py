@@ -1944,7 +1944,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1956,7 +1956,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2855,7 +2855,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5357,7 +5357,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5399,7 +5399,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5836,7 +5836,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6449,7 +6449,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7129,7 +7129,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7715,7 +7715,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7837,7 +7837,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8461,7 +8461,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8814,7 +8814,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version == "2.23.0"
+        assert report.version == "2.24.0"
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9005,7 +9005,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9452,7 +9452,7 @@ class TestV218RenderJobsAndPitchTreatment:
         # 5. ProductManagerAgent includes PM-FEAT-035 and PM-FEAT-036 (42 proposals in v2.21.0)
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 46
+        assert len(proposals) == 48
         prop_ids = {p.feature_id for p in proposals}
         assert "PM-FEAT-035" in prop_ids
         assert "PM-FEAT-036" in prop_ids
@@ -9491,7 +9491,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9871,7 +9871,7 @@ class TestV219ImfDcpAndVoiceDucking:
         # 3. ProductManagerAgent returns 40 implemented features including PM-FEAT-037 and PM-FEAT-038
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 46
+        assert len(proposals) == 48
         assert all(p.status == "implemented" for p in proposals)
         prop_ids = {p.feature_id for p in proposals}
         assert {"PM-FEAT-037", "PM-FEAT-038"} <= prop_ids
@@ -9885,16 +9885,17 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.23.0"
+            assert rep.version == "2.24.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version == "2.23.0"
+        assert doc.version == "2.24.0"
         assert doc.passed is True
         assert doc.exit_code == 0
+
 
 
 class TestV220ColorScopesAndArchiveVault:
@@ -9928,7 +9929,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10305,7 +10306,7 @@ class TestV220ColorScopesAndArchiveVault:
         # 3. ProductManagerAgent returns 40 implemented features including PM-FEAT-039 and PM-FEAT-040
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 46
+        assert len(proposals) == 48
         assert all(p.status == "implemented" for p in proposals)
         prop_ids = {p.feature_id for p in proposals}
         assert {"PM-FEAT-039", "PM-FEAT-040"} <= prop_ids
@@ -10319,16 +10320,17 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.23.0"
+            assert rep.version == "2.24.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version == "2.23.0"
+        assert doc.version == "2.24.0"
         assert doc.passed is True
         assert doc.exit_code == 0
+
 
 
 class TestV221LocationScoutAndUsdStage:
@@ -10364,7 +10366,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10866,7 +10868,7 @@ class TestV221LocationScoutAndUsdStage:
         # 4. ProductManagerAgent returns 42 implemented proposals including PM-FEAT-041 and PM-FEAT-042
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 46
+        assert len(proposals) == 48
         assert all(p.status == "implemented" for p in proposals)
         prop_ids = {p.feature_id for p in proposals}
         assert {"PM-FEAT-041", "PM-FEAT-042"} <= prop_ids
@@ -10880,16 +10882,17 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.23.0"
+            assert rep.version == "2.24.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version == "2.23.0"
+        assert doc.version == "2.24.0"
         assert doc.passed is True
         assert doc.exit_code == 0
+
 
 
 class TestV222VfxMatchmoveAndPromptAB:
@@ -10928,7 +10931,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         assert hasattr(presets_mod, "get_domain_matchmove_profile")
         expected_043 = (
             "LensDistortionModelEnum",
@@ -11244,7 +11247,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         # 5. ProductManagerAgent returns 44 implemented proposals + ProductCouncilOrchestrator >= 90.0 across all 4 golden presets
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 46
+        assert len(proposals) == 48
         assert all(p.status == "implemented" for p in proposals)
         assert {"PM-FEAT-043", "PM-FEAT-044"} <= {p.feature_id for p in proposals}
 
@@ -11256,15 +11259,16 @@ class TestV222VfxMatchmoveAndPromptAB:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.23.0"
+            assert rep.version == "2.24.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version == "2.23.0"
+        assert doc.version == "2.24.0"
         assert doc.passed is True
         assert doc.exit_code == 0
+
 
 
 class TestV223ScriptSupervisorAndFoleyMe:
@@ -11306,7 +11310,7 @@ class TestV223ScriptSupervisorAndFoleyMe:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ == "2.23.0"
+        assert omni_director.__version__ == "2.24.0"
         assert hasattr(presets_mod, "get_domain_script_supervisor_profile")
         assert hasattr(presets_mod, "hydrate_script_supervisor_and_foley_me_specs")
         expected_045 = (
@@ -11821,9 +11825,9 @@ class TestV223ScriptSupervisorAndFoleyMe:
         # 10. ProductManagerAgent (46 proposals ending with PM-FEAT-045 & PM-FEAT-046), Council >= 90.0 across 4 presets, run_doctor()
         pm = ProductManagerAgent()
         proposals = pm.inspect_product(ikea)
-        assert len(proposals) == 46
+        assert len(proposals) == 48
         assert all(p.status == "implemented" for p in proposals)
-        assert [p.feature_id for p in proposals[-2:]] == ["PM-FEAT-045", "PM-FEAT-046"]
+        assert {"PM-FEAT-045", "PM-FEAT-046"} <= {p.feature_id for p in proposals}
 
         orchestrator = ProductCouncilOrchestrator()
         for preset_name in ("ikea-asmr", "sephora-pulse", "sephora-extension-40s", "kinetic-fabric"):
@@ -11833,12 +11837,421 @@ class TestV223ScriptSupervisorAndFoleyMe:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version == "2.23.0"
+            assert rep.version == "2.24.0"
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version == "2.23.0"
+        assert doc.version == "2.24.0"
         assert doc.passed is True
         assert doc.exit_code == 0
+
+
+# ==============================================================================
+# v2.24.0: PM-FEAT-047 (BLA Claims & Rights), PM-FEAT-048 (Power, DMX & Carbon),
+#          Cross-Cutting UI/Vault/Doctor/Telemetry Hardening & Product Council
+# ==============================================================================
+class TestV224RightsClaimsAndPowerDmx:
+    """Verifies v2.24.0 PM-FEAT-047, PM-FEAT-048, P0-P2 cross-cutting fixes, and Product Council >= 90.0."""
+
+    def test_pm_feat_047_rights_claims_math_auditor_healing_and_exports(self, tmp_path: Path):
+        import csv
+        import json
+        from omni_director import (
+            ClaimRiskTierEnum,
+            ClearanceApprovalStatusEnum,
+            DOMAIN_ARCHETYPES,
+            LegalDisclaimerSuperSpec,
+            MasterRightsClaimsManifest,
+            SceneRightsClaimsSpec,
+            compile_clean_omni_prompt,
+            compile_rights_claims_manifest,
+            compute_disclaimer_min_hold_sec,
+            evaluate_disclaimer_readability,
+            export_rights_claims_bundle,
+            format_rights_claims_token,
+            get_domain_rights_claims_profile,
+            heal_omni_scene_prompt,
+            hydrate_rights_claims_and_power_dmx_specs,
+            synthesize_custom_bible,
+        )
+        from omni_director.cli import handle_export
+        from omni_director.tools.otio_coherence import compile_otio_coherence_manifest
+
+        # 1. All 6 domain archetypes hydrate cleanly with zero blocked scenes
+        domain_prompts = {
+            "automotive_robotics": "High-speed electric hypercar autonomous robotic assembly line",
+            "culinary_asmr": "Artisanal Japanese culinary matcha sifting and ceramic whisk ASMR",
+            "luxury_fashion": "Haute couture silk velvet runway parfum atelier campaign",
+            "kinetic_action": "Parkour stunt athlete sprinting across neon rooftops",
+            "tech_hardware": "Quantum silicon processor wafer cleanroom hardware reveal",
+            "architectural_sanctuary": "Biophilic solarpunk bamboo pavilion architectural sanctuary",
+        }
+        for domain in DOMAIN_ARCHETYPES:
+            prof = get_domain_rights_claims_profile(domain)
+            assert prof["regulatory_body"]
+            b = synthesize_custom_bible(raw_prompt=domain_prompts[domain])
+            assert isinstance(b.master_rights_claims, MasterRightsClaimsManifest)
+            b.master_rights_claims = None
+            for s in b.scenes:
+                s.rights_claims_spec = None
+            hydrate_rights_claims_and_power_dmx_specs(b)
+            assert isinstance(b.master_rights_claims, MasterRightsClaimsManifest)
+            assert b.master_rights_claims.blocked_scenes_count == 0
+            assert b.master_rights_claims.total_claims_count >= len(b.scenes)
+            assert all(isinstance(s.rights_claims_spec, SceneRightsClaimsSpec) for s in b.scenes)
+
+        # 2. Clearcast / FTC deterministic readability math
+        wc, min_hold = compute_disclaimer_min_hold_sec(" ".join(["word"] * 15))
+        assert wc == 15
+        assert min_hold == 6.0  # max(2.0, 15/3 + 1.0)
+        fail_super = evaluate_disclaimer_readability(
+            " ".join(["word"] * 15),
+            allocated_hold_sec=0.8,
+            font_height_pct_frame=1.5,
+        )
+        assert fail_super.rendered_px_1080p == 16.2
+        assert fail_super.readability_passed is False
+        assert fail_super.approval_status == ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD
+
+        # 3. Auditor failure + self-healing convergence + clean prompt stripping
+        ikea = get_preset_bible("ikea-asmr")
+        sc0 = ikea.scenes[0].model_copy(deep=True)
+        sc0.rights_claims_spec = SceneRightsClaimsSpec(
+            scene_index=1,
+            scene_title=sc0.scene_title,
+            regulatory_framework="FTC / Clearcast",
+            disclaimers=[
+                LegalDisclaimerSuperSpec(
+                    super_id="SUP-TEST-01",
+                    scene_index=1,
+                    claim_text=" ".join(["claim"] * 15),
+                    substantiation_doc_ref="DOC-TEST-001",
+                    risk_tier=ClaimRiskTierEnum.MODERATE_COMPARATIVE,
+                    word_count=15,
+                    required_min_hold_sec=6.0,
+                    allocated_hold_sec=0.8,
+                    font_height_pct_frame=1.5,
+                    rendered_px_1080p=16.2,
+                    readability_passed=False,
+                    approval_status=ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD,
+                )
+            ],
+            talent_rights_refs=["Hero Talent"],
+            music_cue_id="CUE-01",
+            hold_time_deficit_sec=5.2,
+            clearance_status=ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD,
+            rights_token="[RIGHTS_CLAIMS: FTC|SUP-TEST-01|BLOCKED]",
+        )
+        audit_fail = audit_omni_scene_prompt(sc0, bible=ikea, auto_heal=False)
+        assert audit_fail.rights_claims_compliant is False
+
+        healed_sc, healed_audit = heal_omni_scene_prompt(sc0, bible=ikea)
+        assert healed_audit.rights_claims_compliant is True
+        assert healed_sc.rights_claims_spec.disclaimers[0].readability_passed is True
+        assert healed_sc.rights_claims_spec.disclaimers[0].rendered_px_1080p >= 30.0
+        assert healed_sc.rights_claims_spec.clearance_status == ClearanceApprovalStatusEnum.CLEARED
+
+        tok = format_rights_claims_token(healed_sc.rights_claims_spec)
+        assert tok.startswith("[RIGHTS_CLAIMS:")
+        cleaned = compile_clean_omni_prompt(f"A smooth wide tracking shot. {tok}")
+        assert "[RIGHTS_CLAIMS:" not in cleaned
+
+        # 4. OTIO coherence check on legal super margin
+        otio_man = compile_otio_coherence_manifest(ikea)
+        assert otio_man.conflicts_count == 0
+        assert otio_man.coherence_score == 100.0
+
+        # 5. Bundle & CLI exports produce all 4 deliverables cleanly
+        bundle_dir = tmp_path / "rights_bundle"
+        exported = export_rights_claims_bundle(ikea, bundle_dir)
+        expected_files = {
+            "rights_claims_manifest.json",
+            "legal_supers_clearance.csv",
+            "music_talent_licensing_schedule.csv",
+            "bla_clearcast_compliance_report.md",
+        }
+        assert {p.name for p in exported.values()} == expected_files
+        for fpath in exported.values():
+            assert fpath.is_file() and fpath.stat().st_size > 0
+        manifest_data = json.loads((bundle_dir / "rights_claims_manifest.json").read_text(encoding="utf-8"))
+        assert manifest_data["blocked_scenes_count"] == 0
+        with (bundle_dir / "legal_supers_clearance.csv").open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+            assert len(rows) >= len(ikea.scenes)
+
+        cli_dir = tmp_path / "cli_rights"
+        assert handle_export(["--preset", "ikea-asmr", "--format", "rights-claims", "-o", str(cli_dir)]) == 0
+        for fname in expected_files:
+            assert (cli_dir / fname).is_file()
+
+    def test_pm_feat_048_power_dmx_carbon_math_auditor_healing_and_exports(self, tmp_path: Path):
+        import csv
+        import json
+        from omni_director import (
+            DOMAIN_ARCHETYPES,
+            DmxPatchChannelSpec,
+            DmxProtocolEnum,
+            MasterPowerDmxSustainabilityManifest,
+            PhaseLoadBalanceSpec,
+            PowerSourceTypeEnum,
+            ScenePowerDmxSpec,
+            VoltageSystemEnum,
+            allocate_dmx512_patches,
+            balance_three_phase_loads,
+            compile_clean_omni_prompt,
+            compute_scene_carbon_telemetry,
+            detect_dmx_collisions,
+            export_power_dmx_bundle,
+            format_power_dmx_token,
+            get_domain_power_dmx_profile,
+            heal_omni_scene_prompt,
+            hydrate_rights_claims_and_power_dmx_specs,
+            synthesize_custom_bible,
+        )
+        from omni_director.cli import handle_export
+
+        # 1. All 6 domain archetypes hydrate cleanly with zero DMX collisions and NEC safety
+        domain_prompts = {
+            "automotive_robotics": "High-speed electric hypercar autonomous robotic assembly line",
+            "culinary_asmr": "Artisanal Japanese culinary matcha sifting and ceramic whisk ASMR",
+            "luxury_fashion": "Haute couture silk velvet runway parfum atelier campaign",
+            "kinetic_action": "Parkour stunt athlete sprinting across neon rooftops",
+            "tech_hardware": "Quantum silicon processor wafer cleanroom hardware reveal",
+            "architectural_sanctuary": "Biophilic solarpunk bamboo pavilion architectural sanctuary",
+        }
+        for domain in DOMAIN_ARCHETYPES:
+            prof = get_domain_power_dmx_profile(domain)
+            assert prof["power_source"]
+            b = synthesize_custom_bible(raw_prompt=domain_prompts[domain])
+            hydrate_rights_claims_and_power_dmx_specs(b)
+            assert isinstance(b.master_power_dmx, MasterPowerDmxSustainabilityManifest)
+            assert b.master_power_dmx.total_dmx_collisions == 0
+            assert b.master_power_dmx.all_phases_nec_safe is True
+            assert b.master_power_dmx.carbon_savings_pct >= 0.0
+            assert all(isinstance(s.power_dmx_spec, ScenePowerDmxSpec) for s in b.scenes)
+
+        # 2. Deterministic 3-phase LPT balancing, DMX512 collision-free allocation & carbon math
+        leg_map, balance = balance_three_phase_loads(
+            [("FX-1", 1800.0), ("FX-2", 1800.0), ("FX-3", 1800.0), ("FX-4", 600.0), ("FX-5", 600.0), ("FX-6", 600.0)],
+            VoltageSystemEnum.V208_THREE_PHASE_WYE,
+            feeder_amps=100.0,
+        )
+        assert set(leg_map.values()) <= {"A", "B", "C"}
+        assert balance.breaker_safe is True
+        assert balance.total_kva > 0.0
+
+        patches, collisions = allocate_dmx512_patches(
+            [{"fixture_id": f"F{i}", "fixture_name": f"SkyPanel {i}", "channel_footprint": 16, "watt_draw": 450.0} for i in range(40)],
+            scene_index=1,
+            default_protocol=DmxProtocolEnum.SACN_E1_31,
+        )
+        assert collisions == 0
+        assert max(p.dmx_universe for p in patches) >= 2  # 40 * 16 = 640 > 512 wraps cleanly to universe 2
+
+        kwh_bess, co2_bess, co2_diesel = compute_scene_carbon_telemetry(6000.0, PowerSourceTypeEnum.BESS_LITHIUM_BATTERY, shoot_hours_est=2.5)
+        assert kwh_bess == 15.0
+        assert co2_bess < co2_diesel
+
+        # 3. Overlapping DMX / unbalanced breaker failure -> self-healing convergence -> clean prompt stripping
+        ikea = get_preset_bible("ikea-asmr")
+        bad_patches = [
+            DmxPatchChannelSpec(
+                fixture_id="FIX-A", fixture_name="Key LED", scene_index=1, dmx_universe=1,
+                start_channel=1, channel_footprint=16, end_channel=16,
+                protocol=DmxProtocolEnum.DMX512_A_5PIN, watt_draw=600.0, assigned_phase_leg="A",
+            ),
+            DmxPatchChannelSpec(
+                fixture_id="FIX-B", fixture_name="Fill LED", scene_index=1, dmx_universe=1,
+                start_channel=10, channel_footprint=16, end_channel=25,
+                protocol=DmxProtocolEnum.DMX512_A_5PIN, watt_draw=600.0, assigned_phase_leg="A",
+            ),
+        ]
+        assert detect_dmx_collisions(bad_patches) >= 1
+        sc0 = ikea.scenes[0].model_copy(deep=True)
+        sc0.power_dmx_spec = ScenePowerDmxSpec(
+            scene_index=1,
+            scene_title=sc0.scene_title,
+            voltage_system=VoltageSystemEnum.V208_THREE_PHASE_WYE,
+            power_source=PowerSourceTypeEnum.BESS_LITHIUM_BATTERY,
+            lighting_watts=1200.0,
+            vp_led_watts=0.0,
+            moco_aux_watts=0.0,
+            total_watts=1200.0,
+            phase_balance=PhaseLoadBalanceSpec(
+                leg_a_amps=95.0, leg_b_amps=0.0, leg_c_amps=0.0, neutral_estimate_amps=95.0,
+                phase_imbalance_pct=100.0, total_kva=11.4, nec_80pct_headroom_pct=-18.75, breaker_safe=False,
+            ),
+            dmx_patches=bad_patches,
+            dmx_collision_count=1,
+            scene_kwh=3.0,
+            scene_co2e_kg=0.24,
+            power_dmx_token="[POWER_DMX: COLLISION]",
+        )
+        audit_fail = audit_omni_scene_prompt(sc0, bible=ikea, auto_heal=False)
+        assert audit_fail.power_dmx_compliant is False
+
+        healed_sc, healed_audit = heal_omni_scene_prompt(sc0, bible=ikea)
+        assert healed_audit.power_dmx_compliant is True
+        assert healed_sc.power_dmx_spec.dmx_collision_count == 0
+        assert healed_sc.power_dmx_spec.phase_balance.breaker_safe is True
+
+        tok = format_power_dmx_token(healed_sc.power_dmx_spec)
+        assert tok.startswith("[POWER_DMX:")
+        cleaned = compile_clean_omni_prompt(f"Clean key light glide. {tok}")
+        assert "[POWER_DMX:" not in cleaned
+
+        # 4. Bundle & CLI exports produce all 4 deliverables cleanly
+        bundle_dir = tmp_path / "power_bundle"
+        exported = export_power_dmx_bundle(ikea, bundle_dir)
+        expected_files = {
+            "power_dmx_sustainability.json",
+            "dmx512_universe_patch.csv",
+            "power_load_phase_schedule.csv",
+            "green_production_carbon_audit.md",
+        }
+        assert {p.name for p in exported.values()} == expected_files
+        for fpath in exported.values():
+            assert fpath.is_file() and fpath.stat().st_size > 0
+        manifest_data = json.loads((bundle_dir / "power_dmx_sustainability.json").read_text(encoding="utf-8"))
+        assert manifest_data["total_dmx_collisions"] == 0
+        with (bundle_dir / "dmx512_universe_patch.csv").open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+            assert len(rows) >= 1
+
+        cli_dir = tmp_path / "cli_power"
+        assert handle_export(["--preset", "ikea-asmr", "--format", "power-dmx", "-o", str(cli_dir)]) == 0
+        for fname in expected_files:
+            assert (cli_dir / fname).is_file()
+
+    def test_v224_cross_cutting_fixes_huds_telemetry_vault_doctor_and_council_48_features(self, tmp_path: Path):
+        import json
+        import re
+        import omni_director
+        from omni_director import (
+            ProductCouncilOrchestrator,
+            ProductManagerAgent,
+            build_v224_hud_bundle,
+            compile_storyboard_html,
+            export_all_nle_artifacts,
+            run_doctor,
+            verify_bundle_checksums,
+        )
+        from omni_director.cli import handle_export
+        from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS, SECRET_PATTERN
+        from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP, classify_artifact_department
+
+        assert omni_director.__version__ == "2.24.0"
+
+        # 1. P1/P2 Exact BagIt Vault parity & telemetry SAFE_KEYS
+        assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
+        for k in ("rights_token", "compliance_token", "rights_claims_token", "power_dmx_token", "sustainability_token"):
+            assert k in SAFE_KEYS
+        assert classify_artifact_department("green_production_carbon_audit.md").value == "05_Legal_Safety_QC"
+        assert classify_artifact_department("power_dmx_sustainability.json").value == "02_Camera_Optics_VP"
+        assert classify_artifact_department("rights_claims_manifest.json").value == "05_Legal_Safety_QC"
+
+        # 2. P1 CLI -f all emits all 8 new artifacts + SAFE_KEYS telemetry without [REDACTED]
+        run_dir = tmp_path / "pipeline_v224"
+        pipe_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(run_dir), dry_run=True, render_video=False)
+        tel_raw = (run_dir / "telemetry.json").read_text(encoding="utf-8")
+        assert not SECRET_PATTERN.search(tel_raw)
+        tel_data = json.loads(tel_raw)
+        meta = tel_data["metadata"]
+        audit_sum = tel_data["audit_summary"]
+        for k in (
+            "rights_claims_total_claims",
+            "rights_claims_blocked_scenes",
+            "rights_claims_buyout_total_usd",
+            "rights_claims_compliant",
+            "power_dmx_total_kva",
+            "power_dmx_phase_imbalance_pct",
+            "power_dmx_co2e_kg",
+            "power_dmx_dmx_collisions",
+            "power_dmx_compliant",
+        ):
+            assert k in meta and meta[k] != "[REDACTED]"
+            assert k in audit_sum and audit_sum[k] != "[REDACTED]"
+        ok_chk, errs_chk = verify_bundle_checksums(run_dir)
+        assert ok_chk is True and errs_chk == [], f"Checksum error: {errs_chk}"
+
+        all_out = tmp_path / "cli_all_v224"
+        assert handle_export(["--preset", "ikea-asmr", "-f", "all", "-o", str(all_out)]) == 0
+        expected_dept_map = {
+            "rights_claims_manifest.json": "05_Legal_Safety_QC",
+            "legal_supers_clearance.csv": "05_Legal_Safety_QC",
+            "music_talent_licensing_schedule.csv": "05_Legal_Safety_QC",
+            "bla_clearcast_compliance_report.md": "05_Legal_Safety_QC",
+            "power_dmx_sustainability.json": "02_Camera_Optics_VP",
+            "dmx512_universe_patch.csv": "02_Camera_Optics_VP",
+            "power_load_phase_schedule.csv": "02_Camera_Optics_VP",
+            "green_production_carbon_audit.md": "05_Legal_Safety_QC",
+        }
+        vault_manifest = json.loads((all_out / "archive_vault_manifest.json").read_text(encoding="utf-8"))
+        entries_by_name = {e["filename"]: e for e in vault_manifest["entries"]}
+        for fname, dept in expected_dept_map.items():
+            assert (all_out / fname).is_file() and (all_out / fname).stat().st_size > 0
+            assert entries_by_name[fname]["vault_department"] == dept
+            assert entries_by_name[fname]["present_on_disk"] is True
+
+        # 3. P0 HUD infrastructure: toast z-index >= 10200, registerHudModal, __omniPlayheadListeners, v224 HUDs [$] & [*]
+        ikea = get_preset_bible("ikea-asmr")
+        v224_hud = build_v224_hud_bundle(ikea)
+        assert "v224RightsClaimsModal" in v224_hud["html"]
+        assert "v224PowerDmxModal" in v224_hud["html"]
+
+        html_dir = tmp_path / "hud_v224"
+        html = compile_storyboard_html(pipe_bundle, html_dir).read_text(encoding="utf-8")
+        for marker in (
+            'id="v224RightsClaimsModal"',
+            'id="btn-v224-rights-claims"',
+            'id="v224-rights-claims-svg"',
+            'id="v224PowerDmxModal"',
+            'id="btn-v224-power-dmx"',
+            'id="v224-power-dmx-svg"',
+            "toggleV224RightsClaimsHUD",
+            "toggleV224PowerDmxHUD",
+            "window.registerHudModal",
+            "window.__omniPlayheadListeners",
+            "window.showToast",
+            "z-index: 10200;",
+            "'rightsclaims'",
+            "'powerdmx'",
+        ):
+            assert marker in html, f"Missing HTML marker: {marker}"
+        assert not re.search(r"\b(?:alert|confirm|prompt)\s*\(", html)
+
+        kd_match = re.search(r"window\.addEventListener\(['\"]keydown['\"].*?^\s*\}\);", html, re.DOTALL | re.MULTILINE)
+        assert kd_match is not None
+        kd_block = kd_match.group(0)
+        bound_literals = re.findall(r"e\.key\s*===\s*['\"]([^'\"]+)['\"]", kd_block)
+        assert len(bound_literals) == len(set(bound_literals)), f"Duplicate hotkeys: {bound_literals}"
+        assert "$" in bound_literals and "*" in bound_literals
+
+        # 4. ProductManagerAgent (48 proposals ending with PM-FEAT-047 & PM-FEAT-048), Council >= 90.0 across 4 presets, run_doctor()
+        pm = ProductManagerAgent()
+        proposals = pm.inspect_product(ikea)
+        assert len(proposals) == 48
+        assert all(p.status == "implemented" for p in proposals)
+        assert [p.feature_id for p in proposals[-2:]] == ["PM-FEAT-047", "PM-FEAT-048"]
+
+        orchestrator = ProductCouncilOrchestrator()
+        for preset_name in ("ikea-asmr", "sephora-pulse", "sephora-extension-40s", "kinetic-fabric"):
+            p_bible = get_preset_bible(preset_name)
+            p_dir = tmp_path / f"council_v224_{preset_name}"
+            p_bundle = ProductionBundle(bible=p_bible, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[])
+            compile_storyboard_html(p_bundle, p_dir)
+            export_all_nle_artifacts(p_bible, p_dir, fps=24)
+            rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
+            assert rep.version == "2.24.0"
+            assert rep.passed is True
+            assert rep.critical_findings_count == 0
+            assert rep.overall_score >= 90.0
+
+        doc = run_doctor()
+        assert doc.version == "2.24.0"
+        assert doc.passed is True
+        assert doc.exit_code == 0
+        check_names = {c.name for c in doc.checks}
+        assert {"ffmpeg_binary", "artifact_telemetry_parity"} <= check_names

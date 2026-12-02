@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.23.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator.
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -91,6 +91,50 @@ def _inject_v223_toolbar_launchers(toolbar_html: str) -> str:
     return updated
 
 
+def _inject_v224_toolbar_launchers(toolbar_html: str, v224_bundle: Dict[str, str]) -> str:
+    """Injects v2.24.0 Rights & Claims [$] (Prep) and Power & DMX [*] (Camera) launchers."""
+    updated = toolbar_html
+    if 'id="btn-v224-rights-claims"' not in updated and v224_bundle.get("btn_rights_claims"):
+        updated = re.sub(
+            r'(<button[^>]*id="dept-toggle-prep"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
+            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
+            updated,
+            count=1,
+            flags=re.DOTALL,
+        )
+        updated = re.sub(
+            r'(<div[^>]*id="dept-tray-prep"[^>]*>.*?)(          </div>)',
+            lambda m: f"{m.group(1)}{v224_bundle['btn_rights_claims']}\n{m.group(2)}",
+            updated,
+            count=1,
+            flags=re.DOTALL,
+        )
+
+    if 'id="btn-v224-power-dmx"' not in updated and v224_bundle.get("btn_power_dmx"):
+        updated = re.sub(
+            r'(<button[^>]*id="dept-toggle-camera"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
+            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
+            updated,
+            count=1,
+            flags=re.DOTALL,
+        )
+        updated = re.sub(
+            r'(<div[^>]*id="dept-tray-camera"[^>]*>.*?)(          </div>)',
+            lambda m: f"{m.group(1)}{v224_bundle['btn_power_dmx']}\n{m.group(2)}",
+            updated,
+            count=1,
+            flags=re.DOTALL,
+        )
+
+    if "[$] Rights/Claims" not in updated and 'class="hud-hotkeys"' in updated:
+        updated = updated.replace(
+            "[^] Script Sup · ",
+            "[$] Rights/Claims · [*] Power/DMX · [^] Script Sup · ",
+            1,
+        )
+    return updated
+
+
 
 def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") -> str:
     """Renders plate value into self-contained HTML (inline SVG or base64 img).
@@ -142,9 +186,6 @@ def _parse_scene_times(scene: ScenePromptSpec, scene_idx: int, total_scenes: int
     end_sec = scene_idx * per_scene
     return start_sec, end_sec
 
-
-import re
-from typing import Optional, Any
 
 def _categorize_audio_cue(text: str, scene: Optional[Any] = None) -> str:
     """Categorizes diegetic audio into [Dialogue], [SFX], [Ambience], or [Music]."""
@@ -1367,6 +1408,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v221 import build_v221_hud_bundle
     from omni_director.tools.html_hud_v222 import build_v222_hud_bundle
     from omni_director.tools.html_hud_v223 import build_v223_hud_bundle
+    from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1440,6 +1482,12 @@ def compile_storyboard_html(
     v223_css = v223_bundle["css"]
     v223_modals_html = v223_bundle["html"]
     v223_js = v223_bundle["js"]
+
+    v224_bundle = build_v224_hud_bundle(bible, scenes_payload=scenes_payload)
+    v212_toolbar_html = _inject_v224_toolbar_launchers(v212_toolbar_html, v224_bundle)
+    v224_css = v224_bundle["css"]
+    v224_modals_html = v224_bundle["html"]
+    v224_js = v224_bundle["js"]
     
 
     # Serialize bible for client-side export
@@ -1504,7 +1552,7 @@ def compile_storyboard_html(
       padding: 12px 20px;
       border-radius: 6px;
       box-shadow: 0 8px 30px rgba(0, 240, 255, 0.25);
-      z-index: 9999;
+      z-index: 10200;
       opacity: 0;
       transform: translateY(12px);
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -5005,6 +5053,7 @@ def compile_storyboard_html(
     {v221_css}
     {v222_css}
     {v223_css}
+    {v224_css}
   </style>
 </head>
 <body>
@@ -5024,6 +5073,7 @@ def compile_storyboard_html(
         <span class="meta-tag">REGIME: <strong>{bible.creative_regime.value.split(':')[0]}</strong></span>
         <span class="meta-tag">RUNTIME: <strong>{total_runtime_sec}s</strong></span>
         <span class="meta-tag">MODE: <strong>{bible.storytelling_mode.value.split(':')[0]}</strong></span>
+        <span class="meta-tag">VER: <strong>v{_html_escape(str(__version__))}</strong></span>
       </div>
       <div class="model-pills" aria-label="2026 Model Matrix Configuration">
         <span class="model-pill">gemini-4-argon</span>
@@ -6612,6 +6662,7 @@ def compile_storyboard_html(
 {v221_modals_html}
 {v222_modals_html}
 {v223_modals_html}
+{v224_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -6658,16 +6709,28 @@ def compile_storyboard_html(
     const MASTER_BIBLE = {bible_json_escaped};
 
     // Non-blocking toast notification helper without blocking dialogs
-    function showToast(message) {{
+    function showToast(message, type) {{
       const toast = document.getElementById('cinema-toast');
       if (!toast) return;
       toast.innerText = message;
+      if (type) toast.setAttribute('data-toast-type', String(type));
+      else toast.removeAttribute('data-toast-type');
       toast.classList.add('show');
       clearTimeout(toast._timeout);
       toast._timeout = setTimeout(() => {{
         toast.classList.remove('show');
       }}, 2400);
     }}
+    window.showToast = showToast;
+    window.__omniHudModals = window.__omniHudModals || [];
+    window.registerHudModal = function(entry) {{
+      if (!entry || !entry.id) return false;
+      const idx = window.__omniHudModals.findIndex((m) => m.id === entry.id);
+      if (idx >= 0) window.__omniHudModals[idx] = entry;
+      else window.__omniHudModals.push(entry);
+      return true;
+    }};
+    window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
 
     function fallbackCopyText(text) {{
       const textArea = document.createElement("textarea");
@@ -8196,6 +8259,15 @@ def compile_storyboard_html(
       if (infoEl) infoEl.innerText = tSec.toFixed(1) + 's / ' + TOTAL_RUNTIME.toFixed(1) + 's (24fps)';
 
       updateActiveElements(tSec);
+      const activeCardEl = document.querySelector('.scene-card.active-scene');
+      const activeSceneIdx = activeCardEl ? parseInt(activeCardEl.getAttribute('data-scene-index') || '1', 10) : 1;
+      if (Array.isArray(window.__omniPlayheadListeners)) {{
+        window.__omniPlayheadListeners.forEach((fn) => {{
+          if (typeof fn === 'function') {{
+            try {{ fn({{ sceneIndex: activeSceneIdx, timeSec: tSec, frame: currentFrame }}); }} catch (_e) {{}}
+          }}
+        }});
+      }}
       updateMoCoFromTimeline(currentFrame / (TOTAL_FRAMES || 1));
       if (typeof updateBlockingFromTimeline === 'function') updateBlockingFromTimeline(tSec);
       if (typeof updateReviewFromTimeline === 'function') updateReviewFromTimeline(tSec);
@@ -9238,6 +9310,22 @@ def compile_storyboard_html(
     {v221_js}
     {v222_js}
     {v223_js}
+    {v224_js}
+
+    function _closeRegisteredHudModals(exceptKey) {{
+      if (!Array.isArray(window.__omniHudModals)) return false;
+      let closedAny = false;
+      for (let i = 0; i < window.__omniHudModals.length; i += 1) {{
+        const m = window.__omniHudModals[i];
+        if (m && m.id !== exceptKey && typeof m.isOpenFn === 'function' && m.isOpenFn()) {{
+          closedAny = true;
+          if (typeof m.closeFn === 'function') {{
+            try {{ m.closeFn(); }} catch (_e) {{}}
+          }}
+        }}
+      }}
+      return closedAny;
+    }}
 
     function closeSecondaryOpenHUDs() {{
       const exceptKey = arguments.length ? arguments[0] : '';
@@ -9270,7 +9358,10 @@ def compile_storyboard_html(
       const promptABOpen = (typeof v222PromptABOpen !== 'undefined') && v222PromptABOpen;
       const scriptSupervisorOpen = (typeof v223ScriptSupervisorOpen !== 'undefined') && v223ScriptSupervisorOpen;
       const foleyMeOpen = (typeof v223FoleyMeOpen !== 'undefined') && v223FoleyMeOpen;
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen;
+      const rightsClaimsOpen = (typeof v224RightsClaimsOpen !== 'undefined') && v224RightsClaimsOpen;
+      const powerDmxOpen = (typeof v224PowerDmxOpen !== 'undefined') && v224PowerDmxOpen;
+      const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && typeof m.isOpenFn === 'function' && m.isOpenFn());
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9311,15 +9402,19 @@ def compile_storyboard_html(
       if (exceptKey !== 'promptab' && promptABOpen && typeof toggleV222PromptABHUD === 'function') toggleV222PromptABHUD(false);
       if (exceptKey !== 'scriptsupervisor' && scriptSupervisorOpen && typeof toggleV223ScriptSupervisorHUD === 'function') toggleV223ScriptSupervisorHUD(false);
       if (exceptKey !== 'foleyme' && foleyMeOpen && typeof toggleV223FoleyMeHUD === 'function') toggleV223FoleyMeHUD(false);
+      if (exceptKey !== 'rightsclaims' && rightsClaimsOpen && typeof toggleV224RightsClaimsHUD === 'function') toggleV224RightsClaimsHUD(false);
+      if (exceptKey !== 'powerdmx' && powerDmxOpen && typeof toggleV224PowerDmxHUD === 'function') toggleV224PowerDmxHUD(false);
+      if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
 
-    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, Escape)
+    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, Escape)
     window.addEventListener('keydown', (e) => {{
       if (e.key === 'Tab' && typeof _handleModalTabFocusTrap === 'function' && _handleModalTabFocusTrap(e)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') {{
-        const anyModal = closeSecondaryOpenHUDs() || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen);
+        const regOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && typeof m.isOpenFn === 'function' && m.isOpenFn());
+        const anyModal = closeSecondaryOpenHUDs() || regOpen || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen) || (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen) || (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen);
         if (isReframeHUDOpen) toggleReframeHUD();
         if (isQcHUDOpen) toggleQcHUD();
         if (isBlockingHUDOpen) toggleBlockingHUD();
@@ -9347,6 +9442,9 @@ def compile_storyboard_html(
         if (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen && typeof toggleV222PromptABHUD === "function") toggleV222PromptABHUD(false);
         if (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen && typeof toggleV223ScriptSupervisorHUD === "function") toggleV223ScriptSupervisorHUD(false);
         if (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen && typeof toggleV223FoleyMeHUD === "function") toggleV223FoleyMeHUD(false);
+        if (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen && typeof toggleV224RightsClaimsHUD === "function") toggleV224RightsClaimsHUD(false);
+        if (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen && typeof toggleV224PowerDmxHUD === "function") toggleV224PowerDmxHUD(false);
+        _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
         else if (!anyModal && openDeptGroupId) closeAllDeptGroups(true);
@@ -9413,6 +9511,8 @@ def compile_storyboard_html(
       else if (e.key === '%' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV222PromptABHUD === 'function') toggleV222PromptABHUD(); }}
       else if (e.key === '^' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV223ScriptSupervisorHUD === 'function') toggleV223ScriptSupervisorHUD(); }}
       else if (e.key === '&' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV223FoleyMeHUD === 'function') toggleV223FoleyMeHUD(); }}
+      else if (e.key === '$' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV224RightsClaimsHUD === 'function') toggleV224RightsClaimsHUD(); }}
+      else if (e.key === '*' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV224PowerDmxHUD === 'function') toggleV224PowerDmxHUD(); }}
     }});
 
     // Initialize first frame and default look
@@ -9429,6 +9529,7 @@ def compile_storyboard_html(
       if (typeof initV221HUDs === 'function') initV221HUDs();
       if (typeof initV222HUDs === 'function') initV222HUDs();
       if (typeof initV223HUDs === 'function') initV223HUDs();
+      if (typeof initV224HUDs === 'function') initV224HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

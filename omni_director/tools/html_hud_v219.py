@@ -735,7 +735,7 @@ def build_v219_hud_bundle(
         on_cam = bool(vc.get("on_cam_lip_sync", False))
         sync_badge = '<span class="v219-badge v219-badge-pass">ON-CAM LIP-SYNC</span>' if on_cam else '<span class="v219-badge v219-badge-info">OFF-CAM VO</span>'
         viseme_rows_html.append(
-            f'<tr>'
+            f'<tr data-v219-scene="{int(vc.get("scene_index", 1))}">'
             f'<td><strong>S{int(vc.get("scene_index", 1)):02d}</strong><br><code class="v219-code">{html_escape(str(vc.get("smpte_in", "")))}</code></td>'
             f'<td><strong>{html_escape(str(vc.get("speaker", "")))}</strong><br><span class="v219-sub">{html_escape(str(vc.get("dialogue_line", "")))}</span></td>'
             f'<td><span class="v219-badge v219-badge-pass">{wps_val:.2f} WPS (&le;2.5)</span></td>'
@@ -751,7 +751,7 @@ def build_v219_hud_bundle(
         bar_pct = max(12.0, min(100.0, (atten_abs / 15.0) * 100.0))
         s_idx = int(de.get("scene_index", 1))
         duck_bars_html.append(
-            f'<div class="v219-duck-row">'
+            f'<div class="v219-duck-row" data-v219-scene="{s_idx}">'
             f'<span class="v219-duck-label">S{s_idx:02d} · {html_escape(str(de.get("smpte_in", "")))}</span>'
             f'<div class="v219-duck-track" role="img" aria-label="Scene {s_idx} BGM ducking {float(de.get("attenuation_db", -9.5)):.1f} dB">'
             f'<div class="v219-duck-fill" style="width:{bar_pct:.1f}%;"></div>'
@@ -1221,9 +1221,13 @@ def build_v219_hud_bundle(
         .replace(/'/g, '&#39;');
     }
 
-    function _v219ShowToast(msg) {
+    function _v219ShowToast(msg, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, type);
+        return;
+      }
       if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast(msg, type);
         return;
       }
       const toast = document.createElement('div');
@@ -1237,7 +1241,7 @@ def build_v219_hud_bundle(
       toast.style.padding = '10px 16px';
       toast.style.borderRadius = '6px';
       toast.style.border = '1px solid #38BDF8';
-      toast.style.zIndex = '20000';
+      toast.style.zIndex = '10200';
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 2600);
     }
@@ -1285,7 +1289,9 @@ def build_v219_hud_bundle(
       });
     }
 
-    function renderDuckingEnvelopeSvg() {
+    let _v219ActiveScene = null;
+    function renderDuckingEnvelopeSvg(activeSceneIdx) {
+      if (activeSceneIdx !== undefined) _v219ActiveScene = activeSceneIdx;
       const svg = document.getElementById('v219-ducking-svg');
       if (!svg) return;
       while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -1300,7 +1306,7 @@ def build_v219_hud_bundle(
       // Baseline 0 dB reference line
       svg.appendChild(_v219SvgEl('line', { x1: 24, y1: 28, x2: W - 24, y2: 28, stroke: '#475569', 'stroke-width': 1, 'stroke-dasharray': '4,3' }));
       const refLbl = _v219SvgEl('text', { x: 24, y: 20, fill: '#E2E8F0', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10 });
-      refLbl.textContent = '0 dB Attenuation (BGM Nominal -14 LUFS) · SNR +' + Number(V219_VOICE_DUCKING_STATE.snr_db || 14.5).toFixed(1) + ' dB';
+      refLbl.textContent = '0 dB Attenuation (BGM Nominal -14 LUFS) · SNR +' + Number(V219_VOICE_DUCKING_STATE.snr_db || 14.5).toFixed(1) + ' dB' + (_v219ActiveScene ? (' · Playhead S' + String(_v219ActiveScene).padStart(2, '0')) : '');
       svg.appendChild(refLbl);
 
       const padX = 24;
@@ -1314,12 +1320,13 @@ def build_v219_hud_bundle(
         const barH = Math.max(18, Math.round((attenAbs / 16) * 86));
         const barY = 30;
         const isDucked = attenAbs >= 4.0;
+        const isPlayhead = _v219ActiveScene !== null && Number(seg.scene_index) === Number(_v219ActiveScene);
         const fillCol = isDucked ? '#FACC15' : '#38BDF8';
 
         svg.appendChild(_v219SvgEl('rect', {
           x: x, y: barY, width: barW, height: barH, rx: 4,
-          fill: fillCol, 'fill-opacity': isDucked ? '0.88' : '0.55',
-          stroke: '#F8FAFC', 'stroke-width': 0.8
+          fill: fillCol, 'fill-opacity': isPlayhead ? '1.0' : (isDucked ? '0.88' : '0.55'),
+          stroke: isPlayhead ? '#00F0FF' : '#F8FAFC', 'stroke-width': isPlayhead ? 2.2 : 0.8
         }));
 
         const lblTop = _v219SvgEl('text', {
@@ -1486,6 +1493,23 @@ def build_v219_hud_bundle(
           if (e.target === voiceModal) toggleVoiceDuckingHUD(false);
         });
       }
+      window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
+      window.__omniPlayheadListeners.push((evt) => {
+        const sIdx = Number(evt && typeof evt === 'object' ? evt.sceneIndex : evt);
+        if (!sIdx || Number.isNaN(sIdx)) return;
+        if (isVoiceDuckingHUDOpen) {
+          document.querySelectorAll('#v219-viseme-cues-tbody tr[data-v219-scene]').forEach((tr) => {
+            tr.style.outline = Number(tr.getAttribute('data-v219-scene')) === sIdx ? '1px solid #00F0FF' : '';
+            tr.style.background = Number(tr.getAttribute('data-v219-scene')) === sIdx ? 'rgba(0, 240, 255, 0.10)' : '';
+          });
+          document.querySelectorAll('#v219-duck-css-bars .v219-duck-row[data-v219-scene]').forEach((row) => {
+            row.style.borderColor = Number(row.getAttribute('data-v219-scene')) === sIdx ? '#00F0FF' : '#334155';
+          });
+          const tel = document.getElementById('v219-duck-telemetry');
+          if (tel) tel.textContent = 'Playhead Sync: Scene ' + String(sIdx).padStart(2, '0') + ' active in sidechain envelope.';
+          renderDuckingEnvelopeSvg(sIdx);
+        }
+      });
       renderDuckingEnvelopeSvg();
     };
 

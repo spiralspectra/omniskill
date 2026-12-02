@@ -5556,6 +5556,375 @@ def hydrate_script_supervisor_and_foley_me_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-047: Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance
+# ==============================================================================
+
+_DOMAIN_RIGHTS_CLAIMS_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "regulatory_body": "FTC / EPA / NHTSA",
+        "regulatory_framework": "FTC / EPA / NHTSA Safety & EV Range Substantiation",
+        "risk_tier": "high_regulated_substantiated",
+        "claim_template": "Closed course. Professional driver. Prototype vehicle shown.",
+        "tail_claim_template": "Closed course. Prototype.",
+        "ev_range_footnote": "EPA-estimated EV range varies by trim, driving conditions, and ambient temperature.",
+        "substantiation_doc_ref": "SUBST-AUTO-EPA-NHTSA-2026-01",
+        "font_height_pct_frame": 3.0,
+        "territories": ["global_digital", "north_america_broadcast", "eu_uk_clearcast"],
+        "talent_role": "SAG-AFTRA Hero Precision Driver",
+        "union_status": "SAG-AFTRA Commercial Principal Buyout",
+        "talent_buyout_usd": 4800.0,
+        "talent_term_months": 24,
+        "expiry_date": "2028-12-31",
+        "music_rights_type": "sync_and_master_licensed",
+        "pro_society": "ASCAP",
+        "sync_fee_usd": 3200.0,
+        "master_fee_usd": 3200.0,
+    },
+    "culinary_asmr": {
+        "regulatory_body": "FDA / ASA / FTC",
+        "regulatory_framework": "FDA / ASA Food Advertising & Serving Substantiation",
+        "risk_tier": "moderate_comparative",
+        "claim_template": "Prepared with real food ingredients. Serving suggestion.",
+        "tail_claim_template": "Real food. Suggestion.",
+        "substantiation_doc_ref": "SUBST-CUL-FDA-ASA-2026-01",
+        "font_height_pct_frame": 3.0,
+        "territories": ["global_digital", "north_america_broadcast"],
+        "talent_role": "Culinary Hand Model / Food Stylist",
+        "union_status": "Non-Union / AI Composite Disclosure",
+        "talent_buyout_usd": 1800.0,
+        "talent_term_months": 18,
+        "expiry_date": "2028-06-30",
+        "music_rights_type": "original_commissioned_work_for_hire",
+        "pro_society": "BMI",
+        "sync_fee_usd": 1200.0,
+        "master_fee_usd": 1200.0,
+    },
+    "luxury_fashion": {
+        "regulatory_body": "EU Green Claims / FTC / ARPP",
+        "regulatory_framework": "EU Green Claims & FTC Made-in-Origin Substantiation",
+        "risk_tier": "moderate_comparative",
+        "claim_template": "Verified atelier origin and responsible materials. Boutique availability varies.",
+        "tail_claim_template": "Verified atelier origin.",
+        "substantiation_doc_ref": "SUBST-LUX-EUGREEN-FTC-2026-01",
+        "font_height_pct_frame": 2.9,
+        "territories": ["global_digital", "cinema_theatrical", "eu_uk_clearcast"],
+        "talent_role": "Principal Editorial Runway Model",
+        "union_status": "SAG-AFTRA / EU AI Act Art. 50 Cleared",
+        "talent_buyout_usd": 6800.0,
+        "talent_term_months": 12,
+        "expiry_date": "2027-12-31",
+        "music_rights_type": "sync_and_master_licensed",
+        "pro_society": "PRS / SACEM",
+        "sync_fee_usd": 3600.0,
+        "master_fee_usd": 3600.0,
+    },
+    "kinetic_action": {
+        "regulatory_body": "FTC / Clearcast / SAG-AFTRA",
+        "regulatory_framework": "FTC / Clearcast Stunt Safety & Athletic Apparel Substantiation",
+        "risk_tier": "high_regulated_substantiated",
+        "claim_template": "Controlled wire-rigged sequence. Professional athletes.",
+        "tail_claim_template": "Supervised stunt athletes.",
+        "substantiation_doc_ref": "SUBST-ACT-APPAREL-2026-01",
+        "font_height_pct_frame": 3.2,
+        "territories": ["global_digital", "north_america_broadcast", "apac_social_ott"],
+        "talent_role": "Stunt Athlete / Wire-Rig Performer",
+        "union_status": "SAG-AFTRA Commercial Stunt Scale",
+        "talent_buyout_usd": 5200.0,
+        "talent_term_months": 24,
+        "expiry_date": "2028-12-31",
+        "music_rights_type": "sync_and_master_licensed",
+        "pro_society": "ASCAP",
+        "sync_fee_usd": 2800.0,
+        "master_fee_usd": 2800.0,
+    },
+    "tech_hardware": {
+        "regulatory_body": "FTC / NAD / Clearcast",
+        "regulatory_framework": "FTC / NAD Tech Benchmark & Launch Embargo",
+        "risk_tier": "high_regulated_substantiated",
+        "claim_template": "Screen images simulated. Battery life varies by configuration.",
+        "tail_claim_template": "Screen images simulated.",
+        "substantiation_doc_ref": "SUBST-TECH-LAB-BENCHMARK-2026-01",
+        "embargo_lift_date": "2026-10-15",
+        "font_height_pct_frame": 3.0,
+        "territories": ["global_digital", "north_america_broadcast", "apac_social_ott"],
+        "talent_role": "Studio Hardware Specialist Voiceover",
+        "union_status": "Non-Union / AI Composite Disclosure",
+        "talent_buyout_usd": 2200.0,
+        "talent_term_months": 24,
+        "expiry_date": "2028-12-31",
+        "music_rights_type": "original_commissioned_work_for_hire",
+        "pro_society": "BMI",
+        "sync_fee_usd": 1800.0,
+        "master_fee_usd": 1800.0,
+    },
+    "architectural_sanctuary": {
+        "regulatory_body": "LEED / BREEAM / ASA",
+        "regulatory_framework": "LEED / BREEAM Acoustic & Sustainability Substantiation",
+        "risk_tier": "low_observational",
+        "claim_template": "LEED and BREEAM certified sanctuary. Architectural staging shown.",
+        "tail_claim_template": "LEED certified sanctuary.",
+        "substantiation_doc_ref": "SUBST-ARCH-LEED-BREEAM-2026-01",
+        "property_release_ref": "PROP-IP-ARCH-2026-01",
+        "font_height_pct_frame": 3.0,
+        "territories": ["global_digital", "eu_uk_clearcast"],
+        "talent_role": "Architectural Property IP & Ambient Resident",
+        "union_status": "Architectural Property Release / Non-Union",
+        "talent_buyout_usd": 1600.0,
+        "talent_term_months": 24,
+        "expiry_date": "2028-12-31",
+        "music_rights_type": "royalty_free_production_library",
+        "pro_society": "ASCAP",
+        "sync_fee_usd": 950.0,
+        "master_fee_usd": 950.0,
+    },
+}
+
+
+def get_domain_rights_claims_profile(
+    domain_or_bible: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Commercial Rights, Legal Disclaimer Supers, and Music/Talent Clearance profile (PM-FEAT-047)."""
+    resolved = _normalize_domain_key(
+        domain_or_bible if domain_or_bible is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_RIGHTS_CLAIMS_CALIBRATIONS[resolved])
+    out["territories"] = list(out["territories"])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-048: Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry
+# ==============================================================================
+
+_DOMAIN_POWER_DMX_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "voltage_system": "v208_three_phase_wye",
+        "power_source": "hvo100_renewable_diesel_gen",
+        "dmx_protocol": "sacn_e1_31",
+        "feeder_amps": 200.0,
+        "shoot_hours_per_scene": 2.5,
+        "default_moco_watts": 1800.0,
+        "target_certification_tier": "ema_gold_seal",
+        "distribution_note": "208V 3-phase wye HVO100 plant with 150A/200A feeder headroom and sACN E1.31.",
+    },
+    "culinary_asmr": {
+        "voltage_system": "v120_single_phase",
+        "power_source": "bess_lithium_battery",
+        "dmx_protocol": "dmx512_a_5pin",
+        "feeder_amps": 200.0,
+        "shoot_hours_per_scene": 2.0,
+        "default_moco_watts": 1200.0,
+        "acoustic_floor_dba": 0.0,
+        "target_certification_tier": "ema_gold_seal",
+        "distribution_note": "Silent 0 dBA BESS battery, 120V single-phase, low-draw CRI 98 tubes, DMX512-A 5-pin.",
+    },
+    "luxury_fashion": {
+        "voltage_system": "v400_eu_three_phase",
+        "power_source": "studio_grid_clean",
+        "dmx_protocol": "artnet_4",
+        "feeder_amps": 100.0,
+        "shoot_hours_per_scene": 2.2,
+        "default_moco_watts": 1350.0,
+        "target_certification_tier": "albert_3_star",
+        "distribution_note": "400V EU 3-phase clean studio grid with Art-Net 4 and Albert 3-Star sustainability target.",
+    },
+    "kinetic_action": {
+        "voltage_system": "v208_three_phase_wye",
+        "power_source": "hvo100_renewable_diesel_gen",
+        "dmx_protocol": "crmx_wireless",
+        "feeder_amps": 150.0,
+        "shoot_hours_per_scene": 2.5,
+        "default_moco_watts": 1650.0,
+        "target_certification_tier": "ema_gold_seal",
+        "distribution_note": "208V 3-phase HVO100 mobile tow-plant with CRMX wireless DMX.",
+    },
+    "tech_hardware": {
+        "voltage_system": "v208_three_phase_wye",
+        "power_source": "studio_grid_clean",
+        "dmx_protocol": "sacn_e1_31",
+        "feeder_amps": 100.0,
+        "shoot_hours_per_scene": 2.0,
+        "default_moco_watts": 1400.0,
+        "target_certification_tier": "ema_gold_seal",
+        "distribution_note": "208V 3-phase flicker-free conditioned studio grid, sACN E1.31, EMA Gold Seal target.",
+    },
+    "architectural_sanctuary": {
+        "voltage_system": "v230_240_eu_single",
+        "power_source": "bess_lithium_battery",
+        "dmx_protocol": "crmx_wireless",
+        "feeder_amps": 100.0,
+        "shoot_hours_per_scene": 2.5,
+        "default_moco_watts": 1200.0,
+        "target_certification_tier": "ema_gold_seal",
+        "distribution_note": "230/240V EU single-phase solar-assisted BESS battery cart with CRMX wireless DMX.",
+    },
+}
+
+
+def get_domain_power_dmx_profile(
+    domain_or_bible: Union[MasterProductionBible, CommercialDomain, DomainArchetype, str] = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Set Power Load, DMX512 protocol, and Carbon Sustainability profile (PM-FEAT-048)."""
+    resolved = _normalize_domain_key(
+        domain_or_bible if domain_or_bible is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_POWER_DMX_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_rights_claims_specs(
+    bible: MasterProductionBible,
+    rights_claims_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Commercial Rights & Legal Supers specs (PM-FEAT-047)."""
+    arch = _normalize_domain_key(bible)
+    resolved_rc = rights_claims_profile or get_domain_rights_claims_profile(arch)
+
+    if not getattr(bible, "master_rights_claims", None):
+        try:
+            from omni_director.tools.rights_claims_clearance import (
+                compile_rights_claims_manifest,
+                evaluate_disclaimer_readability,
+                format_rights_claims_token,
+            )
+            from omni_director.schemas import ClearanceApprovalStatusEnum
+
+            manifest = compile_rights_claims_manifest(bible, domain_profile=resolved_rc)
+            # Fit short tail scenes with endcards (e.g. 5s scene - 2.8s endcard = 2.2s window) to <= 3-word Clearcast super
+            gfx = getattr(bible, "master_motion_graphics", None)
+            endcard = getattr(gfx, "endcard", None) if gfx is not None else None
+            endcard_tail_idx = int(getattr(endcard, "reserved_tail_scene_index", 0) or 0) if endcard else 0
+            endcard_dur_sec = float(getattr(endcard, "duration_sec", 0.0) or 0.0) if endcard else 0.0
+            scenes = list(getattr(bible, "scenes", None) or [])
+            total_scenes = max(1, len(scenes))
+            total_runtime = float(getattr(bible, "total_runtime_seconds", 32) or 32)
+            tail_claim = str(resolved_rc.get("tail_claim_template") or "See full terms.")
+            for idx, sc_c in enumerate(list(getattr(manifest, "scene_clearances", None) or []), 1):
+                sc_idx = int(getattr(sc_c, "scene_index", idx) or idx)
+                sc_obj = scenes[idx - 1] if idx - 1 < len(scenes) else None
+                ts = str(getattr(sc_obj, "timestamp_range", "") or "")
+                mmss = re.findall(r"(\d{1,2}):(\d{2})", ts)
+                if len(mmss) >= 2:
+                    t0 = int(mmss[0][0]) * 60 + int(mmss[0][1])
+                    t1 = int(mmss[1][0]) * 60 + int(mmss[1][1])
+                    sc_dur = max(2.0, round(float(t1 - t0), 2)) if t1 > t0 else max(2.0, round(total_runtime / total_scenes, 2))
+                else:
+                    nums = [float(m.group(1)) for m in re.finditer(r"(\d+(?:\.\d+)?)\s*s\b", ts, re.IGNORECASE)]
+                    sc_dur = (
+                        max(2.0, round(nums[1] - nums[0], 2))
+                        if len(nums) >= 2 and nums[1] > nums[0]
+                        else max(2.0, round(total_runtime / total_scenes, 2))
+                    )
+                is_tail = endcard is not None and (endcard_tail_idx == sc_idx or idx == len(scenes))
+                avail_w = max(2.0, round(sc_dur - endcard_dur_sec, 2)) if (is_tail and sc_dur > endcard_dur_sec) else sc_dur
+                needs_tail_fit = any(
+                    float(getattr(d, "required_min_hold_sec", 2.0) or 2.0) > avail_w + 0.01
+                    or float(getattr(d, "allocated_hold_sec", 2.0) or 2.0) > avail_w + 0.01
+                    for d in list(getattr(sc_c, "disclaimers", None) or [])
+                )
+                if needs_tail_fit and sc_c.disclaimers:
+                    fitted = []
+                    for d in sc_c.disclaimers:
+                        d_copy = d.model_copy(deep=True)
+                        d_copy.claim_text = tail_claim
+                        fitted.append(
+                            evaluate_disclaimer_readability(
+                                d_copy,
+                                allocated_hold_sec=round(max(2.0, min(avail_w, 2.2)), 2),
+                            )
+                        )
+                    sc_c.disclaimers = fitted
+                    sc_c.hold_time_deficit_sec = round(
+                        sum(max(0.0, d.required_min_hold_sec - d.allocated_hold_sec) for d in fitted),
+                        2,
+                    )
+                    if sc_c.hold_time_deficit_sec <= 0.0 and all(d.readability_passed for d in fitted):
+                        sc_c.clearance_status = ClearanceApprovalStatusEnum.CLEARED
+                    sc_c.rights_token = format_rights_claims_token(sc_c)
+            manifest.total_claims_count = sum(len(c.disclaimers) for c in manifest.scene_clearances)
+            manifest.readable_supers_count = sum(
+                1 for c in manifest.scene_clearances for d in c.disclaimers if d.readability_passed
+            )
+            manifest.blocked_scenes_count = sum(
+                1
+                for c in manifest.scene_clearances
+                if c.clearance_status == ClearanceApprovalStatusEnum.BLOCKED_INSUFFICIENT_HOLD
+            )
+            manifest.compliance_token = (
+                f"[RIGHTS_CLAIMS_MASTER: claims={manifest.total_claims_count} | "
+                f"readable={manifest.readable_supers_count}/{manifest.total_claims_count} | "
+                f"blocked={manifest.blocked_scenes_count} | "
+                f"buyout=${manifest.total_talent_buyout_usd + manifest.total_music_licensing_usd:.0f} | "
+                f"exp={manifest.earliest_expiry_date}]"
+            )
+            bible.master_rights_claims = manifest
+        except ImportError:
+            pass
+
+    master_rc = getattr(bible, "master_rights_claims", None)
+    rc_list = list(getattr(master_rc, "scene_clearances", None) or []) if master_rc is not None else []
+    rc_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in rc_list}
+
+    for idx, scene in enumerate(getattr(bible, "scenes", None) or [], 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "rights_claims_spec", None) and master_rc is not None:
+            matched_rc = rc_by_sc.get(sc_idx)
+            if matched_rc is None and len(rc_list) >= idx:
+                matched_rc = rc_list[idx - 1]
+            if matched_rc is not None:
+                scene.rights_claims_spec = matched_rc.model_copy(deep=True)
+
+    return bible
+
+
+def hydrate_power_dmx_specs(
+    bible: MasterProductionBible,
+    power_dmx_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Set Power Load, DMX512 & Sustainability specs (PM-FEAT-048)."""
+    arch = _normalize_domain_key(bible)
+    resolved_pd = power_dmx_profile or get_domain_power_dmx_profile(arch)
+
+    if not getattr(bible, "master_power_dmx", None):
+        try:
+            from omni_director.tools.power_dmx_sustainability import compile_power_dmx_manifest
+
+            bible.master_power_dmx = compile_power_dmx_manifest(
+                bible, domain_profile=resolved_pd
+            )
+        except ImportError:
+            pass
+
+    master_pd = getattr(bible, "master_power_dmx", None)
+    pd_list = list(getattr(master_pd, "scene_specs", None) or []) if master_pd is not None else []
+    pd_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in pd_list}
+
+    for idx, scene in enumerate(getattr(bible, "scenes", None) or [], 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "power_dmx_spec", None) and master_pd is not None:
+            matched_pd = pd_by_sc.get(sc_idx)
+            if matched_pd is None and len(pd_list) >= idx:
+                matched_pd = pd_list[idx - 1]
+            if matched_pd is not None:
+                scene.power_dmx_spec = matched_pd.model_copy(deep=True)
+
+    return bible
+
+
+def hydrate_rights_claims_and_power_dmx_specs(
+    bible: MasterProductionBible,
+    rights_claims_profile: Optional[Dict[str, Any]] = None,
+    power_dmx_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Rights & Claims (PM-FEAT-047) and Power & DMX Sustainability (PM-FEAT-048) specs."""
+    hydrate_rights_claims_specs(bible, rights_claims_profile=rights_claims_profile)
+    hydrate_power_dmx_specs(bible, power_dmx_profile=power_dmx_profile)
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -6280,6 +6649,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         script_supervisor_profile=get_domain_script_supervisor_profile(arch),
         foley_me_profile=get_domain_foley_me_profile(arch),
     )
+    hydrate_rights_claims_and_power_dmx_specs(
+        bible,
+        rights_claims_profile=get_domain_rights_claims_profile(arch),
+        power_dmx_profile=get_domain_power_dmx_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -6548,6 +6922,8 @@ def create_bible(
         bible.master_prompt_ab = None
         bible.master_script_supervisor = None
         bible.master_foley_me = None
+        bible.master_rights_claims = None
+        bible.master_power_dmx = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -6569,6 +6945,8 @@ def create_bible(
             sc.prompt_ab_spec = None
             sc.script_supervisor_spec = None
             sc.foley_me_spec = None
+            sc.rights_claims_spec = None
+            sc.power_dmx_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(
