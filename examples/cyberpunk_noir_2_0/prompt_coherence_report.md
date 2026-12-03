@@ -1,9 +1,9 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Benchmark Version**: `2.24.0`
+- **Benchmark Version**: `2.25.0`
 - **Variants Evaluated**: `6`
-- **Mean Baseline Score**: `95.69`
-- **Mean Winner Score**: `97.76` (`+2.08` pts lift)
+- **Mean Baseline Score**: `96.19`
+- **Mean Winner Score**: `98.26` (`+2.08` pts lift)
 - **Mean Attention Efficiency**: `96.8 / 100.0`
 - **Cross-Department Conflicts**: `4` (Critical: `0`)
 
@@ -11,8 +11,8 @@
 
 | Scene | Winner Variant | Strategy | Baseline | Winner | Lift | Attn Eff | Overhead | CRAFT Entropy | Conflicts | Risk |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| SC01 (Cyberpunk Neon-Lit High-Speed Electric M - Initiation) | `SC01_V_C` | `conflict_reconciled` | 96.06 | 98.18 | +2.12 | 98.3 | 0.0% | 0.961 | 2 | `optimal` |
-| SC02 (Cyberpunk Neon-Lit High-Speed Electric M - Climax) | `SC02_V_C` | `conflict_reconciled` | 95.31 | 97.34 | +2.03 | 95.2 | 0.0% | 0.894 | 2 | `optimal` |
+| SC01 (Cyberpunk Neon-Lit High-Speed Electric M - Initiation) | `SC01_V_C` | `conflict_reconciled` | 96.56 | 98.68 | +2.12 | 98.3 | 0.0% | 0.961 | 2 | `optimal` |
+| SC02 (Cyberpunk Neon-Lit High-Speed Electric M - Climax) | `SC02_V_C` | `conflict_reconciled` | 95.81 | 97.84 | +2.03 | 95.2 | 0.0% | 0.894 | 2 | `optimal` |
 
 ## Detected Cross-Department Conflicts
 

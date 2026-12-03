@@ -402,6 +402,50 @@
               "check_id": "CHK-07-C2PA-SAFETY",
               "delta": "c2pa_ok=True, legacy_hit=False, qc_legal_ok=True, safety_ok=True"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_vfx_turnover_vs_editorial_aicp:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-08-VFX-TURNOVER-PLATES",
+              "delta": "All VFX turnover handles (>=8f), .chan/cleanplates, and AICP bid aligned"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_insurance_wrap_vs_risk_budget:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-09-INSURANCE-WRAP-VARIANCE",
+              "delta": "All required COI/E&O endorsements cleared and wrap variance within contingency"
+            }
           }
         ],
         "metadata": {}
@@ -1048,7 +1092,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.24.0",
+      "omni_version": "2.25.0",
       "domain_archetype": "architectural_sanctuary",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 240

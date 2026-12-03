@@ -1,0 +1,140 @@
+{
+  "project_title": "Solarpunk Architectural Sanctuary Featur",
+  "manifest_version": "2.25.0",
+  "domain_key": "architectural_sanctuary",
+  "coi_policies": [
+    {
+      "policy_type": "GENERAL_LIABILITY",
+      "required_limit_usd": 3000000.0,
+      "premium_estimate_usd": 1450.0,
+      "additional_insured_entity": "Architectural Sanctuary Sanctuary / Municipal Film Office",
+      "linked_risk_source": "master_location_scout",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "EQUIPMENT_FLOATER",
+      "required_limit_usd": 1250000.0,
+      "premium_estimate_usd": 920.0,
+      "additional_insured_entity": "Camera, Grip & Lighting Vendor House",
+      "linked_risk_source": "master_aicp_bid (Section E)",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "AVIATION_DRONE_UAV",
+      "required_limit_usd": 5000000.0,
+      "premium_estimate_usd": 850.0,
+      "additional_insured_entity": "FAA Part 107 Flight Operations & Property Owner",
+      "linked_risk_source": "master_drone_flight",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "STUNT_PYRO_ENDORSEMENT",
+      "required_limit_usd": 5000000.0,
+      "premium_estimate_usd": 1250.0,
+      "additional_insured_entity": "Stunt Coordinator & Fire Marshal Authority",
+      "linked_risk_source": "master_safety_risk",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "ERRORS_AND_OMISSIONS_EO",
+      "required_limit_usd": 2000000.0,
+      "premium_estimate_usd": 1000.0,
+      "additional_insured_entity": "Agency of Record & Broadcast Clearcast Network",
+      "linked_risk_source": "master_c2pa_provenance + master_rights_claims",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    }
+  ],
+  "all_coi_eo_cleared": true,
+  "open_coi_blocks_count": 0,
+  "guild_fringes": [
+    {
+      "union": "IATSE_AICP",
+      "signatory_active": true,
+      "gross_scale_wages_usd": 128000.0,
+      "pension_health_rate_pct": 15.0,
+      "payroll_tax_fringe_pct": 8.5,
+      "overtime_exposure_hours": 0.0,
+      "fringe_total_usd": 30080.0
+    },
+    {
+      "union": "NON_UNION_COMMERCIAL",
+      "signatory_active": true,
+      "gross_scale_wages_usd": 2520.0,
+      "pension_health_rate_pct": 0.0,
+      "payroll_tax_fringe_pct": 11.0,
+      "overtime_exposure_hours": 0.0,
+      "fringe_total_usd": 277.2
+    }
+  ],
+  "total_fringe_usd": 30357.2,
+  "variance_lines": [
+    {
+      "category": "AICP_BASE_PRODUCTION",
+      "budgeted_usd": 115650.0,
+      "actual_committed_usd": 114030.9,
+      "variance_usd": -1619.1,
+      "variance_pct": -1.4,
+      "owner": "Line Producer"
+    },
+    {
+      "category": "GUILD_FRINGES",
+      "budgeted_usd": 30080.0,
+      "actual_committed_usd": 30357.2,
+      "variance_usd": 277.2,
+      "variance_pct": 0.92,
+      "owner": "Payroll Accountant"
+    },
+    {
+      "category": "VFX_VENDOR_TURNOVER",
+      "budgeted_usd": 4940.0,
+      "actual_committed_usd": 1995.0,
+      "variance_usd": -2945.0,
+      "variance_pct": -59.62,
+      "owner": "VFX Producer"
+    },
+    {
+      "category": "RIGHTS_TALENT_MUSIC_BUYOUT",
+      "budgeted_usd": 5000.0,
+      "actual_committed_usd": 3500.0,
+      "variance_usd": -1500.0,
+      "variance_pct": -30.0,
+      "owner": "Business Affairs"
+    },
+    {
+      "category": "RENDER_AI_COMPUTE",
+      "budgeted_usd": 50.0,
+      "actual_committed_usd": 0.0,
+      "variance_usd": -50.0,
+      "variance_pct": -100.0,
+      "owner": "AI Technical Director"
+    },
+    {
+      "category": "INSURANCE_COI_EO",
+      "budgeted_usd": 4979.52,
+      "actual_committed_usd": 5470.0,
+      "variance_usd": 490.48,
+      "variance_pct": 9.85,
+      "owner": "Production Risk / Broker"
+    },
+    {
+      "category": "DPR_DELAY_CONTINGENCY",
+      "budgeted_usd": 18467.79,
+      "actual_committed_usd": 0.0,
+      "variance_usd": -18467.79,
+      "variance_pct": -100.0,
+      "owner": "1st AD / UPM"
+    }
+  ],
+  "total_budgeted_usd": 179167.31,
+  "total_actual_committed_usd": 155353.1,
+  "net_variance_usd": -23814.21,
+  "net_variance_pct": -13.29,
+  "contingency_buffer_pct": 10.0,
+  "wrap_status": "UNDER_BUDGET",
+  "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$30,357 | actual=$155,353 | var=-13.3% | status=UNDER_BUDGET]"
+}

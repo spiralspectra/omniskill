@@ -50,6 +50,8 @@ from omni_director.presets import (
     get_domain_foley_me_profile,
     get_domain_rights_claims_profile,
     get_domain_power_dmx_profile,
+    get_domain_vfx_turnover_profile,
+    get_domain_insurance_wrap_profile,
 )
 from omni_director.schemas import (
     StorytellingMode,
@@ -66,6 +68,7 @@ from omni_director.schemas import (
     SENIOR_PM_PERSONA_PROMPT,
     SolarWindowSuitabilityEnum,
     SpatialClearanceStatusEnum,
+    WrapVarianceStatusEnum,
     load_bible_from_json,
     __version__,
 )
@@ -101,6 +104,68 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"\b3\.1\b", re.IGNORECASE),
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
+
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.25.0.
+# Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
+REQUIRED_HUD_HOTKEYS = (
+    ("v212", "animatic_hotkeys_wn", (
+        ("W", r"e\.key\s*===\s*['\"][wW]['\"]", "Blocking HUD"),
+        ("N", r"e\.key\s*===\s*['\"][nN]['\"]", "Client Review HUD"),
+    )),
+    ("v213", "animatic_hotkeys_yz", (
+        ("Y", r"e\.key\s*===\s*['\"][yY]['\"]", "C2PA Provenance HUD"),
+        ("Z", r"e\.key\s*===\s*['\"][zZ]['\"]", "On-Set Safety JSA HUD"),
+    )),
+    ("v214", "animatic_hotkeys_ij", (
+        ("I", r"e\.key\s*===\s*['\"][iI]['\"]", "Localization & ADR HUD"),
+        ("J", r"e\.key\s*===\s*['\"][jJ]['\"]", "Editorial Spotting HUD"),
+    )),
+    ("v215", "animatic_hotkeys_s3d_ad_palette", (
+        ("]", r"""e\.key\s*===\s*(?:'\]'|"\]")""", "S3D Spatial Video HUD"),
+        ("[", r"""e\.key\s*===\s*(?:'\['|"\[")""", "Accessibility & AD HUD"),
+        ("/", r"""e\.key\s*===\s*(?:'/'|"/")""", "HUD Command Palette"),
+    )),
+    ("v216", "animatic_hotkeys_art_econ", (
+        ("\\", r"""e\.key\s*===\s*(?:'\\\\'|"\\\\")""", "Art & Wardrobe Continuity HUD"),
+        (";", r"""e\.key\s*===\s*(?:';'|";")""", "Render Economics HUD"),
+    )),
+    ("v217", "animatic_hotkeys_eq_quote", (
+        ("=", r"""e\.key\s*===\s*(?:'='|"=")""", "Motion Graphics Studio HUD"),
+        ("'", r"""e\.key\s*===\s*(?:"'"|'\\'')""", "OTIO Coherence Matrix HUD"),
+    )),
+    ("v218", "animatic_hotkeys_backtick_minus", (
+        ("`", r"""e\.key\s*===\s*(?:'`'|"`")""", "Live-Render Jobs HUD"),
+        ("-", r"""e\.key\s*===\s*(?:'-'|"-")""", "Director Pitch Treatment HUD"),
+    )),
+    ("v219", "animatic_hotkeys_braces", (
+        ("}", r"""e\.key\s*===\s*(?:'\}'|"\}"|'}'|"\}")""", "IMF/DCP Mastering HUD"),
+        ("{", r"""e\.key\s*===\s*(?:'\{'|"\{")""", "Voice Casting & Ducking HUD"),
+    )),
+    ("v220", "animatic_hotkeys_plus_colon", (
+        ("+", r"""e\.key\s*===\s*(?:'\+'|"\+")""", "Colorist Scopes HUD"),
+        (":", r"""e\.key\s*===\s*(?:'\:'|"\:"|':'|":")""", "RFC 8493 Archive Vault HUD"),
+    )),
+    ("v221", "animatic_hotkeys_at_tilde", (
+        ("@", r"""e\.key\s*===\s*(?:'@'|"@")""", "Location Scout & Solar HUD"),
+        ("~", r"""e\.key\s*===\s*(?:'~'|"~")""", "OpenUSD 3D Stage HUD"),
+    )),
+    ("v222", "animatic_hotkeys_hash_pct", (
+        ("#", r"""e\.key\s*===\s*(?:'#'|"#")""", "VFX Matchmove HUD"),
+        ("%", r"""e\.key\s*===\s*(?:'%'|"%")""", "Prompt A/B Coherence HUD"),
+    )),
+    ("v223", "animatic_hotkeys_caret_amp", (
+        ("^", r"""e\.key\s*===\s*(?:'\^'|"\^")""", "Script Supervisor & Dailies HUD"),
+        ("&", r"""e\.key\s*===\s*(?:'&'|"&")""", "Foley & M&E QC HUD"),
+    )),
+    ("v224", "animatic_hotkeys_dollar_star", (
+        ("$", r"""e\.key\s*===\s*(?:'\$'|"\$")""", "Rights & Claims HUD"),
+        ("*", r"""e\.key\s*===\s*(?:'\*'|"\*")""", "Set Power & DMX512 HUD"),
+    )),
+    ("v225", "animatic_hotkeys_bang_underscore", (
+        ("!", r"""e\.key\s*===\s*(?:'!'|"!")""", "VFX Shot Turnover HUD"),
+        ("_", r"""e\.key\s*===\s*(?:'_'|"_")""", "Insurance COI & Wrap Variance HUD"),
+    )),
+)
 
 
 def _extract_js_function_body(html_text: str, fn_name: str) -> str:
@@ -1483,6 +1548,86 @@ class ProductManagerAgent(BaseAgent):
                 priority="P0",
                 status="implemented",
             ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-049",
+                title="VFX Shot Turnover, Plate Pull List (ALE) & Vendor Bid Reconciliation Engine",
+                problem_statement=(
+                    f"VFX supervisors, post producers, and editorial conform teams{project_ctx} "
+                    "lack deterministic SMPTE Avid Log Exchange (ALE) plate pull lists with >=8f head/tail frame handles, "
+                    "ACEScg 16-bit half-EXR color-pipeline specs, on-set reference plate checklists (HDRI, Macbeth, cleanplate, "
+                    "LiDAR, matchmove .chan), and ShotGrid vendor manday/rate reconciliation against AICP Section K VFX caps."
+                ),
+                proposed_solution=(
+                    "Implement VfxComplexityTierEnum, VfxShotTurnoverSpec, and MasterVfxTurnoverManifest schemas "
+                    "(master_vfx_turnover / scene.vfx_turnover_spec); omni_director.tools.vfx_turnover "
+                    "(format_vfx_turnover_token, synthesize_vfx_turnover_manifest, compile_vfx_turnover_manifest, "
+                    "export_vfx_turnover_json, export_vfx_pull_list_ale, export_vfx_shotgrid_bids_csv, "
+                    "export_vfx_turnover_brief_md, export_vfx_turnover_bundle); 6-domain calibration via "
+                    "get_domain_vfx_turnover_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); "
+                    "[VFX_TURNOVER: ...] telemetry token stripping; OTIO cross-department VFX_TURNOVER_VS_EDITORIAL_AICP "
+                    "coherence check; and the VFX Shot Turnover HUD (#v225VfxTurnoverModal, #btn-v225-vfx-turnover, "
+                    "#v225-vfx-timeline-svg)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/vfx_turnover.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v225.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-050",
+                title="Production Insurance (COI/E&O), Guild Signatory Fringe & Wrap Actualization Ledger",
+                problem_statement=(
+                    f"Executive producers, line producers, and agency business affairs teams{project_ctx} "
+                    "lack automated Certificate of Insurance (COI) & Errors and Omissions (E&O) endorsement verification "
+                    "(General Liability, Equipment Floater, Aviation/Drone UAV, Stunt/Pyro), signatory guild fringe "
+                    "calculations (SAG-AFTRA, IATSE/AICP, DGA), and wrap cost actualization variance tracking against contingency."
+                ),
+                proposed_solution=(
+                    "Implement InsuranceCoverageTypeEnum, GuildSignatoryUnionEnum, WrapVarianceStatusEnum, "
+                    "CoiPolicyRequirement, GuildFringeBreakdown, WrapCostVarianceLine, and MasterInsuranceWrapManifest "
+                    "schemas (master_insurance_wrap); omni_director.tools.insurance_wrap_actuals "
+                    "(format_insurance_wrap_token, synthesize_insurance_wrap_manifest, compile_insurance_wrap_manifest, "
+                    "export_insurance_wrap_json, export_wrap_actuals_variance_csv, export_guild_fringe_coi_checklist_md, "
+                    "export_insurance_wrap_bundle); 6-domain calibration via get_domain_insurance_wrap_profile() & "
+                    "hydrate_vfx_turnover_and_insurance_wrap_specs(); [INSURANCE_WRAP: ...] telemetry token stripping; "
+                    "OTIO cross-department INSURANCE_WRAP_VS_RISK_BUDGET coherence check; and the Insurance COI & Wrap "
+                    "Variance HUD (#v225InsuranceWrapModal, #btn-v225-insurance-wrap, #v225-wrap-variance-svg)."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/insurance_wrap_actuals.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v225.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
         ]
 
     def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
@@ -2846,14 +2991,32 @@ class ProductCouncilOrchestrator(BaseAgent):
                         details={"archive_vault_artifacts": av_items},
                     ))
             elif has_full_nle_exports:
-                findings.append(CouncilFinding(
-                    severity=CouncilFindingSeverity.MEDIUM,
-                    category="archive_vault_delivery",
-                    message="NLE exports present on disk without PM-FEAT-040 Archive Vault deliverables (archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md).",
-                    suggested_fix="Run export_archive_vault_bundle() or export_all_nle_artifacts().",
-                    details={"missing_artifacts": av_candidates},
-                ))
-                score -= 1.0
+                av_spec_ctx = getattr(bible, "master_archive_vault", None) if bible is not None else None
+                av_hydrated = bool(
+                    av_spec_ctx is not None
+                    and getattr(av_spec_ctx, "bag_id", None)
+                    and "." in str(getattr(av_spec_ctx, "payload_oxum", "") or "")
+                    and getattr(av_spec_ctx, "entries", None)
+                )
+                if av_hydrated:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="archive_vault_delivery",
+                        message=(
+                            "RFC 8493 BagIt Archive Vault manifest hydrated on bible "
+                            "(disk export deferred until post-council SHA-256 finalization)."
+                        ),
+                        details={"bag_id": str(getattr(av_spec_ctx, "bag_id", ""))},
+                    ))
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="archive_vault_delivery",
+                        message="NLE exports present on disk without PM-FEAT-040 Archive Vault deliverables (archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, agency_delivery_readme.md).",
+                        suggested_fix="Run export_archive_vault_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": av_candidates},
+                    ))
+                    score -= 1.0
 
             # Verify Location Scouting, Solar Ephemeris, Acoustic Floor & Power/Permit deliverables (PM-FEAT-041)
             ls_candidates = [
@@ -3499,6 +3662,201 @@ class ProductCouncilOrchestrator(BaseAgent):
                         ),
                         suggested_fix="Run export_power_dmx_bundle() or export_all_nle_artifacts().",
                         details={"missing_artifacts": pd_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify VFX Shot Turnover, Handle-Pull ALE & Vendor Bid deliverables (PM-FEAT-049)
+            vt_candidates = [
+                "vfx_turnover_manifest.json",
+                "vfx_pull_list.ale",
+                "vfx_shotgrid_bids.csv",
+                "vfx_turnover_brief.md",
+            ]
+            vt_items = [name for name in vt_candidates if (eval_dir / name).is_file()]
+            if vt_items:
+                missing_vt = [name for name in vt_candidates if name not in vt_items]
+                vt_invalid_reasons: List[str] = []
+                if (eval_dir / "vfx_turnover_manifest.json").is_file():
+                    try:
+                        vt_doc = json.loads((eval_dir / "vfx_turnover_manifest.json").read_text(encoding="utf-8"))
+                        vt_shots = vt_doc.get("shot_specs") if isinstance(vt_doc, dict) else None
+                        vt_total = vt_doc.get("total_vfx_shots") if isinstance(vt_doc, dict) else None
+                        vt_handles = vt_doc.get("default_handles_frames") if isinstance(vt_doc, dict) else None
+                        vt_budget_ok = vt_doc.get("within_aicp_vfx_budget") if isinstance(vt_doc, dict) else None
+                        if (
+                            not isinstance(vt_doc, dict)
+                            or not isinstance(vt_shots, list)
+                            or not vt_shots
+                            or int(vt_total or 0) < 1
+                            or int(vt_handles or 0) < 8
+                            or vt_budget_ok is False
+                        ):
+                            vt_invalid_reasons.append(
+                                "vfx_turnover_manifest.json missing shot_specs, handles >= 8f, or exceeded AICP VFX budget."
+                            )
+                    except Exception as exc:
+                        vt_invalid_reasons.append(f"Invalid JSON in vfx_turnover_manifest.json: {exc}")
+                if (eval_dir / "vfx_pull_list.ale").is_file():
+                    try:
+                        ale_txt = (eval_dir / "vfx_pull_list.ale").read_text(encoding="utf-8")
+                        if not all(sec in ale_txt for sec in ("Heading", "Column", "Data")):
+                            vt_invalid_reasons.append("vfx_pull_list.ale missing required ALE Heading/Column/Data sections.")
+                    except Exception as exc:
+                        vt_invalid_reasons.append(f"Failed reading vfx_pull_list.ale: {exc}")
+                if (eval_dir / "vfx_shotgrid_bids.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "vfx_shotgrid_bids.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            vt_invalid_reasons.append("vfx_shotgrid_bids.csv missing data rows.")
+                    except Exception as exc:
+                        vt_invalid_reasons.append(f"Failed reading vfx_shotgrid_bids.csv: {exc}")
+                if (eval_dir / "vfx_turnover_brief.md").is_file() and not (
+                    eval_dir / "vfx_turnover_brief.md"
+                ).read_text(encoding="utf-8").strip():
+                    vt_invalid_reasons.append("vfx_turnover_brief.md is empty.")
+                if vt_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="vfx_turnover_delivery",
+                        message=" ".join(vt_invalid_reasons),
+                        suggested_fix="Regenerate VFX Turnover deliverables via export_vfx_turnover_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_vt and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="vfx_turnover_delivery",
+                        message=(
+                            f"Partial VFX Turnover deliverables on disk ({', '.join(vt_items)}); "
+                            f"missing: {', '.join(missing_vt)}."
+                        ),
+                        suggested_fix="Run export_vfx_turnover_bundle() or export_all_nle_artifacts() to export all PM-FEAT-049 artifacts.",
+                        details={"vfx_turnover_artifacts": vt_items, "missing_artifacts": missing_vt},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="vfx_turnover_delivery",
+                        message=f"VFX Shot Turnover, Handle-Pull ALE & Vendor Bid deliverables verified on disk: {', '.join(vt_items)}.",
+                        details={"vfx_turnover_artifacts": vt_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_has_vt = "export_vfx_turnover_bundle" in inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                except Exception:
+                    _nle_has_vt = False
+                if _nle_has_vt:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="vfx_turnover_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-049 VFX Turnover deliverables "
+                            "(vfx_turnover_manifest.json, vfx_pull_list.ale, vfx_shotgrid_bids.csv, vfx_turnover_brief.md)."
+                        ),
+                        suggested_fix="Run export_vfx_turnover_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": vt_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Production Insurance COI, Guild Fringe & Wrap Actualization deliverables (PM-FEAT-050)
+            iw_candidates = [
+                "insurance_wrap_manifest.json",
+                "wrap_actuals_variance.csv",
+                "guild_fringe_coi_checklist.md",
+            ]
+            iw_items = [name for name in iw_candidates if (eval_dir / name).is_file()]
+            if iw_items:
+                missing_iw = [name for name in iw_candidates if name not in iw_items]
+                iw_invalid_reasons: List[str] = []
+                if (eval_dir / "insurance_wrap_manifest.json").is_file():
+                    try:
+                        iw_doc = json.loads((eval_dir / "insurance_wrap_manifest.json").read_text(encoding="utf-8"))
+                        iw_cois = iw_doc.get("coi_policies") if isinstance(iw_doc, dict) else None
+                        iw_lines = iw_doc.get("variance_lines") if isinstance(iw_doc, dict) else None
+                        iw_cleared = iw_doc.get("all_coi_eo_cleared") if isinstance(iw_doc, dict) else None
+                        iw_blocks = iw_doc.get("open_coi_blocks_count") if isinstance(iw_doc, dict) else None
+                        iw_status = str((iw_doc or {}).get("wrap_status", "") or "")
+                        if (
+                            not isinstance(iw_doc, dict)
+                            or not isinstance(iw_cois, list)
+                            or not iw_cois
+                            or not isinstance(iw_lines, list)
+                            or not iw_lines
+                            or iw_cleared is False
+                            or (iw_blocks is not None and int(iw_blocks) > 0)
+                            or iw_status == WrapVarianceStatusEnum.OVERRUN_HOLD.value
+                        ):
+                            iw_invalid_reasons.append(
+                                "insurance_wrap_manifest.json missing COI/variance lines or failed COI/E&O / wrap status gate."
+                            )
+                    except Exception as exc:
+                        iw_invalid_reasons.append(f"Invalid JSON in insurance_wrap_manifest.json: {exc}")
+                if (eval_dir / "wrap_actuals_variance.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "wrap_actuals_variance.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            iw_invalid_reasons.append("wrap_actuals_variance.csv missing data rows.")
+                    except Exception as exc:
+                        iw_invalid_reasons.append(f"Failed reading wrap_actuals_variance.csv: {exc}")
+                if (eval_dir / "guild_fringe_coi_checklist.md").is_file() and not (
+                    eval_dir / "guild_fringe_coi_checklist.md"
+                ).read_text(encoding="utf-8").strip():
+                    iw_invalid_reasons.append("guild_fringe_coi_checklist.md is empty.")
+                if iw_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="insurance_wrap_delivery",
+                        message=" ".join(iw_invalid_reasons),
+                        suggested_fix="Regenerate Insurance & Wrap Actuals deliverables via export_insurance_wrap_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_iw and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="insurance_wrap_delivery",
+                        message=(
+                            f"Partial Insurance & Wrap Actuals deliverables on disk ({', '.join(iw_items)}); "
+                            f"missing: {', '.join(missing_iw)}."
+                        ),
+                        suggested_fix="Run export_insurance_wrap_bundle() or export_all_nle_artifacts() to export all PM-FEAT-050 artifacts.",
+                        details={"insurance_wrap_artifacts": iw_items, "missing_artifacts": missing_iw},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="insurance_wrap_delivery",
+                        message=f"Insurance COI, Guild Fringe & Wrap Variance deliverables verified on disk: {', '.join(iw_items)}.",
+                        details={"insurance_wrap_artifacts": iw_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_has_iw = "export_insurance_wrap_bundle" in inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                except Exception:
+                    _nle_has_iw = False
+                if _nle_has_iw:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="insurance_wrap_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-050 Insurance & Wrap deliverables "
+                            "(insurance_wrap_manifest.json, wrap_actuals_variance.csv, guild_fringe_coi_checklist.md)."
+                        ),
+                        suggested_fix="Run export_insurance_wrap_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": iw_candidates},
                     ))
                     score -= 1.0
 
@@ -4317,6 +4675,96 @@ class ProductCouncilOrchestrator(BaseAgent):
                         "total_kwh": pd_kwh,
                         "total_co2e_kg": pd_co2e,
                         "carbon_savings_pct": pd_savings,
+                    },
+                ))
+
+        # Verify PM-FEAT-049 (VFX Shot Turnover) & PM-FEAT-050 (Insurance COI & Wrap Variance) schemas
+        vt_spec = getattr(bible, "master_vfx_turnover", None)
+        if vt_spec is not None:
+            vt_shots = list(getattr(vt_spec, "shot_specs", None) or [])
+            vt_total = int(getattr(vt_spec, "total_vfx_shots", 0) or 0)
+            vt_handles = int(getattr(vt_spec, "default_handles_frames", 0) or 0)
+            vt_missing_refs = int(getattr(vt_spec, "missing_reference_plates_count", 0) or 0)
+            vt_budget_ok = bool(getattr(vt_spec, "within_aicp_vfx_budget", False))
+            vt_bid = float(getattr(vt_spec, "total_vendor_bid_usd", 0.0) or 0.0)
+            vt_bad_handles = [
+                str(getattr(sh, "shot_id", f"sc_{idx}"))
+                for idx, sh in enumerate(vt_shots, 1)
+                if int(getattr(sh, "head_handle_frames", 0) or 0) < 8
+                or int(getattr(sh, "tail_handle_frames", 0) or 0) < 8
+            ]
+            if not vt_shots or vt_total < 1 or vt_handles < 8 or vt_bad_handles or vt_missing_refs > 0 or not vt_budget_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="vfx_turnover_schema",
+                    message=(
+                        f"MasterVfxTurnoverManifest invalid (shots={len(vt_shots)}, total={vt_total}, "
+                        f"handles={vt_handles}f, bad_handles={vt_bad_handles[:3]}, missing_refs={vt_missing_refs}, "
+                        f"within_aicp_vfx_budget={vt_budget_ok})."
+                    ),
+                    suggested_fix="Hydrate master_vfx_turnover via synthesize_vfx_turnover_manifest() with >= 8f handles and complete ref plates.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="vfx_turnover_schema",
+                    message=(
+                        f"MasterVfxTurnoverManifest verified (shots={vt_total}, handles=+{vt_handles}f, "
+                        f"vendor_bid=${vt_bid:,.2f}, within_aicp_vfx_budget={vt_budget_ok})."
+                    ),
+                    details={
+                        "total_vfx_shots": vt_total,
+                        "default_handles_frames": vt_handles,
+                        "total_vendor_bid_usd": vt_bid,
+                        "within_aicp_vfx_budget": vt_budget_ok,
+                    },
+                ))
+
+        iw_spec = getattr(bible, "master_insurance_wrap", None)
+        if iw_spec is not None:
+            iw_cois = list(getattr(iw_spec, "coi_policies", None) or [])
+            iw_fringes = list(getattr(iw_spec, "guild_fringes", None) or [])
+            iw_lines = list(getattr(iw_spec, "variance_lines", None) or [])
+            iw_cleared = bool(getattr(iw_spec, "all_coi_eo_cleared", False))
+            iw_blocks = int(getattr(iw_spec, "open_coi_blocks_count", 0) or 0)
+            raw_ws = getattr(iw_spec, "wrap_status", WrapVarianceStatusEnum.WITHIN_CONTINGENCY)
+            iw_status = str(getattr(raw_ws, "value", raw_ws) or "")
+            iw_var_pct = float(getattr(iw_spec, "net_variance_pct", 0.0) or 0.0)
+            if (
+                not iw_cois
+                or not iw_fringes
+                or not iw_lines
+                or not iw_cleared
+                or iw_blocks > 0
+                or iw_status == WrapVarianceStatusEnum.OVERRUN_HOLD.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="insurance_wrap_schema",
+                    message=(
+                        f"MasterInsuranceWrapManifest invalid (coi_policies={len(iw_cois)}, fringes={len(iw_fringes)}, "
+                        f"variance_lines={len(iw_lines)}, all_coi_eo_cleared={iw_cleared}, "
+                        f"open_blocks={iw_blocks}, wrap_status={iw_status})."
+                    ),
+                    suggested_fix="Hydrate master_insurance_wrap via synthesize_insurance_wrap_manifest() with cleared COI/E&O and bounded wrap variance.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="insurance_wrap_schema",
+                    message=(
+                        f"MasterInsuranceWrapManifest verified (coi={len(iw_cois)} cleared, fringes={len(iw_fringes)}, "
+                        f"wrap_status={iw_status}, variance={iw_var_pct:+.2f}%)."
+                    ),
+                    details={
+                        "coi_policies_count": len(iw_cois),
+                        "guild_fringes_count": len(iw_fringes),
+                        "variance_lines_count": len(iw_lines),
+                        "all_coi_eo_cleared": iw_cleared,
+                        "wrap_status": iw_status,
+                        "net_variance_pct": iw_var_pct,
                     },
                 ))
 
@@ -5935,6 +6383,121 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify PM-FEAT-049 (VFX Shot Turnover) & PM-FEAT-050 (Insurance COI & Wrap Variance) token stripping & contracts
+        v225_strip_failed: List[int] = []
+        v225_tokens = (
+            "[VFX_TURNOVER:",
+            "[VFX-TURNOVER:",
+            "[VFX_TURNOVER_MASTER:",
+            "[VFX-TURNOVER-MASTER:",
+            "[INSURANCE_WRAP:",
+            "[INSURANCE-WRAP:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v225_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v225_tokens):
+                    v225_strip_failed.append(sc.scene_index)
+        # Also verify synthetic round-trip stripping of [VFX_TURNOVER: ...] and [INSURANCE_WRAP: ...]
+        synthetic_probe = compile_clean_omni_prompt(
+            "Camera glides cleanly. [VFX_TURNOVER: shot=SH_001_010 | handles=+8f/+8f] "
+            "[INSURANCE_WRAP: coi=CLEARED | wrap=WITHIN_CONTINGENCY]"
+        )
+        if "[VFX_TURNOVER:" in synthetic_probe or "[INSURANCE_WRAP:" in synthetic_probe:
+            if 0 not in v225_strip_failed:
+                v225_strip_failed.append(0)
+
+        if v225_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="vfx_turnover_insurance_wrap_strip_failed",
+                message=(
+                    f"Scene(s) {v225_strip_failed} failed to cleanly strip "
+                    "[VFX_TURNOVER:]/[INSURANCE_WRAP:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.25 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        bad_handle_scenes: List[int] = []
+        for sc in bible.scenes:
+            sc_vt = getattr(sc, "vfx_turnover_spec", None)
+            if sc_vt is not None:
+                h_f = int(getattr(sc_vt, "head_handle_frames", 0) or 0)
+                t_f = int(getattr(sc_vt, "tail_handle_frames", 0) or 0)
+                if h_f < 8 or t_f < 8:
+                    bad_handle_scenes.append(int(getattr(sc, "scene_index", 0) or 0))
+        if bad_handle_scenes:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="vfx_turnover_handles_failed",
+                message=f"Scene(s) {bad_handle_scenes} have vfx_turnover_spec head/tail handles < 8 frames.",
+                suggested_fix="Ensure vfx_turnover_spec.head_handle_frames >= 8 and tail_handle_frames >= 8.",
+            ))
+            penalty_points += 2.0
+
+        vt_spec = getattr(bible, "master_vfx_turnover", None)
+        if vt_spec is not None:
+            vt_shots = list(getattr(vt_spec, "shot_specs", None) or [])
+            vt_total = int(getattr(vt_spec, "total_vfx_shots", 0) or 0)
+            vt_handles_ok = all(
+                int(getattr(sh, "head_handle_frames", 0) or 0) >= 8
+                and int(getattr(sh, "tail_handle_frames", 0) or 0) >= 8
+                for sh in vt_shots
+            )
+            vt_missing_refs = int(getattr(vt_spec, "missing_reference_plates_count", 0) or 0)
+            vt_budget_ok = bool(getattr(vt_spec, "within_aicp_vfx_budget", False))
+            if not vt_shots or vt_total < 1 or not vt_handles_ok or vt_missing_refs > 0 or not vt_budget_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="vfx_turnover_compliance_failed",
+                    message=(
+                        f"MasterVfxTurnoverManifest failed handle/budget invariants "
+                        f"(shots={vt_total}, handles_ok={vt_handles_ok}, missing_refs={vt_missing_refs}, "
+                        f"within_aicp_vfx_budget={vt_budget_ok})."
+                    ),
+                    suggested_fix="Ensure >= 8f head/tail handles, zero missing reference plates, and vendor bid <= AICP VFX cap.",
+                ))
+                penalty_points += 2.0
+            elif not v225_strip_failed and not bad_handle_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="vfx_turnover_schema_compliance",
+                    message=(
+                        f"VFX Shot Turnover & Handle-Pull contract verified "
+                        f"(shots={vt_total}, handles>=8f, missing_refs={vt_missing_refs}, within_budget={vt_budget_ok})."
+                    ),
+                ))
+
+        iw_spec = getattr(bible, "master_insurance_wrap", None)
+        if iw_spec is not None:
+            iw_cois = list(getattr(iw_spec, "coi_policies", None) or [])
+            iw_cleared = bool(getattr(iw_spec, "all_coi_eo_cleared", False))
+            iw_blocks = int(getattr(iw_spec, "open_coi_blocks_count", 0) or 0)
+            raw_ws = getattr(iw_spec, "wrap_status", WrapVarianceStatusEnum.WITHIN_CONTINGENCY)
+            iw_status = str(getattr(raw_ws, "value", raw_ws) or "")
+            if not iw_cois or not iw_cleared or iw_blocks > 0 or iw_status == WrapVarianceStatusEnum.OVERRUN_HOLD.value:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="insurance_wrap_compliance_failed",
+                    message=(
+                        f"MasterInsuranceWrapManifest failed COI/wrap invariants "
+                        f"(coi={len(iw_cois)}, cleared={iw_cleared}, open_blocks={iw_blocks}, wrap_status={iw_status})."
+                    ),
+                    suggested_fix="Ensure all required COI/E&O policies are cleared and wrap variance is within contingency.",
+                ))
+                penalty_points += 2.0
+            elif not v225_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="insurance_wrap_schema_compliance",
+                    message=(
+                        f"Production Insurance COI & Wrap Variance contract verified "
+                        f"(coi={len(iw_cois)}, cleared={iw_cleared}, wrap_status={iw_status})."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -6346,6 +6909,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_rights_claims_and_power_dmx_compliance",
                     message=f"Bundle audit_reports verified rights_claims_compliant=True and power_dmx_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_vt_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "vfx_turnover_compliant",
+                        (getattr(rep, "details", None) or {}).get("vfx_turnover_compliant", True),
+                    )
+                )
+            ]
+            non_iw_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "insurance_wrap_compliant",
+                        (getattr(rep, "details", None) or {}).get("insurance_wrap_compliant", True),
+                    )
+                )
+            ]
+            if non_vt_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_vfx_turnover_non_compliant",
+                    message=f"Bundle audit_reports flagged vfx_turnover_compliant=False on scene(s): {non_vt_scenes}.",
+                    suggested_fix="Ensure >= 8f handles, complete reference plates, and [VFX_TURNOVER:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_iw_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_insurance_wrap_non_compliant",
+                    message=f"Bundle audit_reports flagged insurance_wrap_compliant=False on scene(s): {non_iw_scenes}.",
+                    suggested_fix="Resolve open COI/E&O holds, wrap overrun holds, or [INSURANCE_WRAP:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_vt_scenes and not non_iw_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_vfx_turnover_and_insurance_wrap_compliance",
+                    message=f"Bundle audit_reports verified vfx_turnover_compliant=True and insurance_wrap_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -8104,6 +8711,105 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify VFX Shot Turnover & Vendor Bid Domain Calibration (PM-FEAT-049)
+        vt_spec = getattr(bible, "master_vfx_turnover", None)
+        if vt_spec is not None:
+            expected_vt = get_domain_vfx_turnover_profile(bible)
+            expected_handles = int(expected_vt.get("default_handles_frames", 8) or 8)
+            actual_handles = int(getattr(vt_spec, "default_handles_frames", 0) or 0)
+            vt_total = int(getattr(vt_spec, "total_vfx_shots", 0) or 0)
+            vt_budget_ok = bool(getattr(vt_spec, "within_aicp_vfx_budget", False))
+            vt_missing_refs = int(getattr(vt_spec, "missing_reference_plates_count", 0) or 0)
+            vt_bid = float(getattr(vt_spec, "total_vendor_bid_usd", 0.0) or 0.0)
+            if (
+                vt_total < 1
+                or not vt_budget_ok
+                or actual_handles < 8
+                or actual_handles != expected_handles
+                or vt_missing_refs > 0
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_vfx_turnover_calibration",
+                    message=(
+                        f"MasterVfxTurnoverManifest misaligned for domain '{detected_domain}' "
+                        f"(shots={vt_total}, within_aicp_vfx_budget={vt_budget_ok}, "
+                        f"handles={actual_handles}f vs {expected_handles}f, missing_refs={vt_missing_refs})."
+                    ),
+                    suggested_fix="Calibrate master_vfx_turnover via get_domain_vfx_turnover_profile() within AICP VFX budget and >=8f handles.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_vfx_turnover_calibration",
+                    message=(
+                        f"VFX Shot Turnover & Vendor Bid calibrated for '{detected_domain}' "
+                        f"(shots={vt_total}, handles=+{actual_handles}f, bid=${vt_bid:,.2f}, within_budget={vt_budget_ok})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "total_vfx_shots": vt_total,
+                        "default_handles_frames": actual_handles,
+                        "within_aicp_vfx_budget": vt_budget_ok,
+                        "total_vendor_bid_usd": vt_bid,
+                    },
+                ))
+
+        # Verify Production Insurance COI, Guild Fringe & Wrap Readiness (PM-FEAT-050)
+        iw_spec = getattr(bible, "master_insurance_wrap", None)
+        if iw_spec is not None:
+            expected_iw = get_domain_insurance_wrap_profile(bible)
+            expected_union = str(
+                getattr(expected_iw.get("primary_union"), "value", expected_iw.get("primary_union", "")) or ""
+            ).lower()
+            iw_cois = list(getattr(iw_spec, "coi_policies", None) or [])
+            iw_fringes = list(getattr(iw_spec, "guild_fringes", None) or [])
+            iw_cleared = bool(getattr(iw_spec, "all_coi_eo_cleared", False))
+            iw_blocks = int(getattr(iw_spec, "open_coi_blocks_count", 0) or 0)
+            raw_ws = getattr(iw_spec, "wrap_status", WrapVarianceStatusEnum.WITHIN_CONTINGENCY)
+            iw_status = str(getattr(raw_ws, "value", raw_ws) or "")
+            iw_var_pct = float(getattr(iw_spec, "net_variance_pct", 0.0) or 0.0)
+            iw_unions = {
+                str(getattr(getattr(g, "union", None), "value", getattr(g, "union", "")) or "").lower()
+                for g in iw_fringes
+            }
+            union_ok = (not expected_union) or (not iw_unions) or (expected_union in iw_unions)
+            if (
+                not iw_cois
+                or not iw_cleared
+                or iw_blocks > 0
+                or iw_status == WrapVarianceStatusEnum.OVERRUN_HOLD.value
+                or not union_ok
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_insurance_wrap_calibration",
+                    message=(
+                        f"MasterInsuranceWrapManifest failed production readiness for domain '{detected_domain}' "
+                        f"(coi_cleared={iw_cleared}, open_blocks={iw_blocks}, wrap_status={iw_status}, "
+                        f"expected_union={expected_union}, actual_unions={sorted(iw_unions)})."
+                    ),
+                    suggested_fix="Calibrate master_insurance_wrap via get_domain_insurance_wrap_profile() with cleared COI/E&O and no OVERRUN_HOLD.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_insurance_wrap_calibration",
+                    message=(
+                        f"Production Insurance COI, Guild Fringe & Wrap Readiness calibrated for '{detected_domain}' "
+                        f"(coi_cleared={iw_cleared}, wrap_status={iw_status}, variance={iw_var_pct:+.2f}%)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "all_coi_eo_cleared": iw_cleared,
+                        "open_coi_blocks_count": iw_blocks,
+                        "wrap_status": iw_status,
+                        "net_variance_pct": iw_var_pct,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -9126,6 +9832,52 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Set Power Load, DMX512 & Carbon Sustainability HUD verified (#btn-v224-power-dmx / #v224PowerDmxModal / #v224-power-dmx-svg / Command Palette 'powerdmx').",
                             ))
 
+                    # PM-FEAT-049 VFX Shot Turnover & Plate Pull List HUD [!] check (validated when full animatic or v2.25 markers are present)
+                    if 'id="btn-v224-rights-claims"' in html_content or any(m in html_content for m in ("v225VfxTurnoverModal", "btn-v225-vfx-turnover", "v225-vfx-timeline-svg")):
+                        has_vt_hud = (
+                            'id="v225VfxTurnoverModal"' in html_content
+                            and 'id="btn-v225-vfx-turnover"' in html_content
+                            and 'id="v225-vfx-timeline-svg"' in html_content
+                            and "id: 'vfxturnover'" in html_content
+                        )
+                        if not has_vt_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_vfx_turnover_hud",
+                                message="Compiled storyboard HTML lacks complete VFX Shot Turnover HUD controls (#v225VfxTurnoverModal, #btn-v225-vfx-turnover, #v225-vfx-timeline-svg, Command Palette 'vfxturnover').",
+                                suggested_fix="Ensure compile_storyboard_html renders #v225VfxTurnoverModal, #btn-v225-vfx-turnover [!], #v225-vfx-timeline-svg, and Command Palette 'vfxturnover'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_vfx_turnover_hud",
+                                message="VFX Shot Turnover & Plate Pull List HUD verified (#btn-v225-vfx-turnover / #v225VfxTurnoverModal / #v225-vfx-timeline-svg / Command Palette 'vfxturnover').",
+                            ))
+
+                    # PM-FEAT-050 Production Insurance COI, Guild Fringe & Wrap Variance HUD [_] check (validated when full animatic or v2.25 markers are present)
+                    if 'id="btn-v224-power-dmx"' in html_content or any(m in html_content for m in ("v225InsuranceWrapModal", "btn-v225-insurance-wrap", "v225-wrap-variance-svg")):
+                        has_iw_hud = (
+                            'id="v225InsuranceWrapModal"' in html_content
+                            and 'id="btn-v225-insurance-wrap"' in html_content
+                            and 'id="v225-wrap-variance-svg"' in html_content
+                            and "id: 'insurancewrap'" in html_content
+                        )
+                        if not has_iw_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_insurance_wrap_hud",
+                                message="Compiled storyboard HTML lacks complete Insurance COI & Wrap Variance HUD controls (#v225InsuranceWrapModal, #btn-v225-insurance-wrap, #v225-wrap-variance-svg, Command Palette 'insurancewrap').",
+                                suggested_fix="Ensure compile_storyboard_html renders #v225InsuranceWrapModal, #btn-v225-insurance-wrap [_], #v225-wrap-variance-svg, and Command Palette 'insurancewrap'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_insurance_wrap_hud",
+                                message="Production Insurance COI, Guild Fringe & Wrap Variance HUD verified (#btn-v225-insurance-wrap / #v225InsuranceWrapModal / #v225-wrap-variance-svg / Command Palette 'insurancewrap').",
+                            ))
+
                     # Cross-cutting registerHudModal registry check (when present in HTML)
                     if "registerHudModal" in html_content:
                         has_reg_def = (
@@ -9242,203 +9994,37 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message=f"Zero duplicate JS keydown hotkey bindings verified across {len(seen_keys)} key checks.",
                             ))
 
-                        has_w_key = bool(re.search(r"e\.key\s*===\s*['\"][wW]['\"]", kd_block))
-                        has_n_key = bool(re.search(r"e\.key\s*===\s*['\"][nN]['\"]", kd_block))
-                        if not (has_w_key and has_n_key):
-                            missing_hk = []
-                            if not has_w_key:
-                                missing_hk.append("W")
-                            if not has_n_key:
-                                missing_hk.append("N")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_wn",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_hk)}.",
-                                suggested_fix="Bind W (Blocking HUD) and N (Client Review HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_wn",
-                                message="Blocking [W] and Client Review [N] keyboard hotkeys verified.",
-                            ))
-
-                        has_y_key = bool(re.search(r"e\.key\s*===\s*['\"][yY]['\"]", kd_block))
-                        has_z_key = bool(re.search(r"e\.key\s*===\s*['\"][zZ]['\"]", kd_block))
-                        if not (has_y_key and has_z_key):
-                            missing_yz = []
-                            if not has_y_key:
-                                missing_yz.append("Y")
-                            if not has_z_key:
-                                missing_yz.append("Z")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_yz",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_yz)}.",
-                                suggested_fix="Bind Y (C2PA Provenance HUD) and Z (On-Set Safety HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_yz",
-                                message="C2PA Provenance [Y] and On-Set Safety JSA [Z] keyboard hotkeys verified.",
-                            ))
-
-                        has_i_key = bool(re.search(r"e\.key\s*===\s*['\"][iI]['\"]", kd_block))
-                        has_j_key = bool(re.search(r"e\.key\s*===\s*['\"][jJ]['\"]", kd_block))
-                        if not (has_i_key and has_j_key):
-                            missing_ij = []
-                            if not has_i_key:
-                                missing_ij.append("I")
-                            if not has_j_key:
-                                missing_ij.append("J")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_ij",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_ij)}.",
-                                suggested_fix="Bind I (Localization HUD) and J (Editorial Spotting HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_ij",
-                                message="Localization & ADR [I] and Editorial Spotting [J] keyboard hotkeys verified.",
-                            ))
-
-                        has_eq_key = bool(re.search(r"""e\.key\s*===\s*(?:'='|"=")""", kd_block))
-                        has_quote_key = bool(re.search(r"""e\.key\s*===\s*(?:"'"|'\\'')""", kd_block))
-                        if not (has_eq_key and has_quote_key):
-                            missing_eq_quote = []
-                            if not has_eq_key:
-                                missing_eq_quote.append("=")
-                            if not has_quote_key:
-                                missing_eq_quote.append("'")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_eq_quote",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_eq_quote)}.",
-                                suggested_fix="Bind = (Motion Graphics Studio HUD) and ' (OTIO Coherence Matrix HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_eq_quote",
-                                message="Motion Graphics Studio [=] and OTIO Coherence Matrix ['] global keyboard hotkeys verified.",
-                            ))
-
-                        has_backtick_key = bool(re.search(r"""e\.key\s*===\s*(?:'`'|"`")""", kd_block))
-                        has_minus_key = bool(re.search(r"""e\.key\s*===\s*(?:'-'|"-")""", kd_block))
-                        if not (has_backtick_key and has_minus_key):
-                            missing_bm = []
-                            if not has_backtick_key:
-                                missing_bm.append("`")
-                            if not has_minus_key:
-                                missing_bm.append("-")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_backtick_minus",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_bm)}.",
-                                suggested_fix="Bind ` (Live-Render Jobs HUD) and - (Director Pitch Treatment HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_backtick_minus",
-                                message="Live-Render Jobs [`] and Director Pitch Treatment [-] global keyboard hotkeys verified.",
-                            ))
-
-                        has_rbrace_key = bool(re.search(r"""e\.key\s*===\s*(?:'\}'|"\}")""", kd_block))
-                        has_lbrace_key = bool(re.search(r"""e\.key\s*===\s*(?:'\{'|"\{")""", kd_block))
-                        if not (has_rbrace_key and has_lbrace_key):
-                            missing_braces = []
-                            if not has_rbrace_key:
-                                missing_braces.append("}")
-                            if not has_lbrace_key:
-                                missing_braces.append("{")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_braces",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_braces)}.",
-                                suggested_fix="Bind } (IMF/DCP Mastering HUD) and { (Voice Casting & Ducking HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_braces",
-                                message="IMF/DCP Mastering [}] and Voice Casting & Ducking [{] global keyboard hotkeys verified.",
-                            ))
-
-                        has_plus_key = bool(re.search(r"""e\.key\s*===\s*(?:'\+'|"\+")""", kd_block))
-                        has_colon_key = bool(re.search(r"""e\.key\s*===\s*(?:'\:'|"\:"|':'|":")""", kd_block))
-                        if not (has_plus_key and has_colon_key):
-                            missing_pc = []
-                            if not has_plus_key:
-                                missing_pc.append("+")
-                            if not has_colon_key:
-                                missing_pc.append(":")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_plus_colon",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_pc)}.",
-                                suggested_fix="Bind + (Colorist Scopes HUD) and : (RFC 8493 Archive Vault HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_plus_colon",
-                                message="Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.",
-                            ))
-
-                        has_hash_key = bool(re.search(r"""e\.key\s*===\s*(?:'#'|"#")""", kd_block))
-                        has_pct_key = bool(re.search(r"""e\.key\s*===\s*(?:'%'|"%")""", kd_block))
-                        if not (has_hash_key and has_pct_key):
-                            missing_hp = []
-                            if not has_hash_key:
-                                missing_hp.append("#")
-                            if not has_pct_key:
-                                missing_hp.append("%")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_hash_pct",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_hp)}.",
-                                suggested_fix="Bind # (VFX Matchmove HUD) and % (Prompt A/B Coherence HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_hash_pct",
-                                message="VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.",
-                            ))
-
-                        has_caret_key = bool(re.search(r"""e\.key\s*===\s*(?:'\^'|"\^")""", kd_block))
-                        has_amp_key = bool(re.search(r"""e\.key\s*===\s*(?:'&'|"&")""", kd_block))
-                        if not (has_caret_key and has_amp_key):
-                            missing_ca = []
-                            if not has_caret_key:
-                                missing_ca.append("^")
-                            if not has_amp_key:
-                                missing_ca.append("&")
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.LOW,
-                                category="animatic_hotkeys_caret_amp",
-                                message=f"Global keydown handler missing required hotkey binding(s): {', '.join(missing_ca)}.",
-                                suggested_fix="Bind ^ (Script Supervisor & Dailies HUD) and & (Foley & M&E QC HUD) in global keydown listener.",
-                            ))
-                            score -= 0.5
-                        else:
-                            findings.append(CouncilFinding(
-                                severity=CouncilFindingSeverity.INFO,
-                                category="animatic_hotkeys_caret_amp",
-                                message="Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.",
-                            ))
+                        for version_tag, category, hotkey_specs in REQUIRED_HUD_HOTKEYS:
+                            missing_hk = [
+                                key_label
+                                for key_label, key_pattern, _ in hotkey_specs
+                                if not re.search(key_pattern, kd_block)
+                            ]
+                            if missing_hk:
+                                bind_desc = ", ".join(
+                                    f"{key_label} ({hud_label})"
+                                    for key_label, _, hud_label in hotkey_specs
+                                )
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category=category,
+                                    message=(
+                                        f"Global keydown handler ({version_tag}) missing required hotkey binding(s): "
+                                        f"{', '.join(missing_hk)}."
+                                    ),
+                                    suggested_fix=f"Bind {bind_desc} in global keydown listener.",
+                                ))
+                                score -= 0.5
+                            else:
+                                verified_desc = ", ".join(
+                                    f"{hud_label} [{key_label}]"
+                                    for key_label, _, hud_label in hotkey_specs
+                                )
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category=category,
+                                    message=f"{verified_desc} global keyboard hotkeys verified ({version_tag}).",
+                                ))
 
                         esc_idx = kd_block.find("e.key === 'Escape'")
                         if esc_idx == -1:
@@ -9482,6 +10068,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("v223FoleyMeModal", ("v223FoleyMeOpen", "toggleV223FoleyMeHUD", "v223FoleyMeModal")),
                             ("v224RightsClaimsModal", ("v224RightsClaimsOpen", "isV224RightsClaimsOpen", "toggleV224RightsClaimsHUD", "v224RightsClaimsModal")),
                             ("v224PowerDmxModal", ("v224PowerDmxOpen", "isV224PowerDmxOpen", "toggleV224PowerDmxHUD", "v224PowerDmxModal")),
+                            ("v225VfxTurnoverModal", ("_closeRegisteredHudModals", "v225VfxTurnoverOpen", "toggleV225VfxTurnoverHUD", "v225VfxTurnoverModal")),
+                            ("v225InsuranceWrapModal", ("_closeRegisteredHudModals", "v225InsuranceWrapOpen", "toggleV225InsuranceWrapHUD", "v225InsuranceWrapModal")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -9569,6 +10157,54 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_power_dmx_safety",
                     message=f"Set Power & DMX telemetry verified (dmx_collisions={pd_cols}, nec_safe={pd_safe}).",
+                ))
+
+        # Verify PM-FEAT-049 (VFX Turnover Handles & Cap) & PM-FEAT-050 (COI/E&O & Wrap Variance) UX telemetry
+        vt_ux = getattr(bible, "master_vfx_turnover", None)
+        if vt_ux is not None:
+            vt_handles = int(getattr(vt_ux, "default_handles_frames", 0) or 0)
+            vt_missing_refs = int(getattr(vt_ux, "missing_reference_plates_count", 0) or 0)
+            vt_budget_ok = bool(getattr(vt_ux, "within_aicp_vfx_budget", False))
+            if vt_handles < 8 or vt_missing_refs > 0 or not vt_budget_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_vfx_turnover_readiness",
+                    message=(
+                        f"VFX Shot Turnover telemetry flagged issue (handles={vt_handles}f, "
+                        f"missing_refs={vt_missing_refs}, within_aicp_vfx_budget={vt_budget_ok})."
+                    ),
+                    suggested_fix="Ensure >= 8f handles, complete reference plates, and vendor bid within AICP VFX cap.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_vfx_turnover_readiness",
+                    message=f"VFX Shot Turnover telemetry verified (handles=+{vt_handles}f, missing_refs={vt_missing_refs}, within_budget={vt_budget_ok}).",
+                ))
+
+        iw_ux = getattr(bible, "master_insurance_wrap", None)
+        if iw_ux is not None:
+            iw_cleared = bool(getattr(iw_ux, "all_coi_eo_cleared", False))
+            iw_blocks = int(getattr(iw_ux, "open_coi_blocks_count", 0) or 0)
+            raw_ws = getattr(iw_ux, "wrap_status", WrapVarianceStatusEnum.WITHIN_CONTINGENCY)
+            iw_status = str(getattr(raw_ws, "value", raw_ws) or "")
+            if not iw_cleared or iw_blocks > 0 or iw_status == WrapVarianceStatusEnum.OVERRUN_HOLD.value:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_insurance_wrap_readiness",
+                    message=(
+                        f"Insurance COI & Wrap Variance telemetry flagged issue (coi_cleared={iw_cleared}, "
+                        f"open_blocks={iw_blocks}, wrap_status={iw_status})."
+                    ),
+                    suggested_fix="Resolve open COI/E&O blocks and wrap cost overrun holds prior to shoot wrap.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_insurance_wrap_readiness",
+                    message=f"Insurance COI & Wrap Variance telemetry verified (coi_cleared={iw_cleared}, wrap_status={iw_status}).",
                 ))
 
         score = max(0.0, min(25.0, round(score, 2)))

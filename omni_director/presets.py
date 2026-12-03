@@ -53,6 +53,7 @@ from omni_director.schemas import (
     GateWeavePhysicsSpec,
     GimbalOrientationSpec,
     GrainPhysicsSpec,
+    GuildSignatoryUnionEnum,
     HalationPhysicsSpec,
     HdrMasteringDisplaySpec,
     HdrMetadataSpec,
@@ -117,6 +118,7 @@ from omni_director.schemas import (
     SyntheticDisclosureTier,
     TalentLikenessRecordSpec,
     ToneMappingOperator,
+    VfxComplexityTierEnum,
     VfxCompositingManifestSpec,
     VfxLayerChannelSpec,
     VfxRenderPassType,
@@ -5925,6 +5927,371 @@ def hydrate_rights_claims_and_power_dmx_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-049: VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid
+# ==============================================================================
+
+_DOMAIN_VFX_TURNOVER_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "default_handles_frames": 12,
+        "primary_complexity_tier": VfxComplexityTierEnum.CG_ASSET_INTEGRATION,
+        "secondary_complexity_tier": VfxComplexityTierEnum.PAINT_RIG_REMOVAL,
+        "complexity_tier": VfxComplexityTierEnum.CG_ASSET_INTEGRATION,
+        "blended_day_rate_usd": 1550.0,
+        "base_mandays_per_shot": 1.4,
+        "base_mandays": 1.4,
+        "requires_hdri_dome": True,
+        "requires_macbeth_chart": True,
+        "requires_cleanplate": True,
+        "requires_lidar_scan": True,
+        "requires_matchmove_chan": True,
+        "vendor_department": "3D / Matchmove & Compositing",
+        "delivery_milestone": "FINAL_EXR",
+        "task_summary": "Vehicle rig paint-out, specular reflection cleanup, and LiDAR ground-plane integration",
+    },
+    "culinary_asmr": {
+        "default_handles_frames": 8,
+        "primary_complexity_tier": VfxComplexityTierEnum.PAINT_RIG_REMOVAL,
+        "secondary_complexity_tier": VfxComplexityTierEnum.COMP_CLEANUP,
+        "complexity_tier": VfxComplexityTierEnum.PAINT_RIG_REMOVAL,
+        "blended_day_rate_usd": 950.0,
+        "base_mandays_per_shot": 0.8,
+        "base_mandays": 0.8,
+        "requires_hdri_dome": False,
+        "requires_macbeth_chart": True,
+        "requires_cleanplate": True,
+        "requires_lidar_scan": False,
+        "requires_matchmove_chan": False,
+        "vendor_department": "2D Paint & Tabletop Prep",
+        "delivery_milestone": "FINAL_EXR",
+        "task_summary": "Motion-rig mount removal, macro condensation enhancement, and dust/blemish paint-out",
+    },
+    "luxury_fashion": {
+        "default_handles_frames": 10,
+        "primary_complexity_tier": VfxComplexityTierEnum.COMP_CLEANUP,
+        "secondary_complexity_tier": VfxComplexityTierEnum.PAINT_RIG_REMOVAL,
+        "complexity_tier": VfxComplexityTierEnum.COMP_CLEANUP,
+        "blended_day_rate_usd": 1250.0,
+        "base_mandays_per_shot": 1.2,
+        "base_mandays": 1.2,
+        "requires_hdri_dome": True,
+        "requires_macbeth_chart": True,
+        "requires_cleanplate": True,
+        "requires_lidar_scan": False,
+        "requires_matchmove_chan": True,
+        "vendor_department": "Beauty & Lookdev Compositing",
+        "delivery_milestone": "FINAL_EXR",
+        "task_summary": "Set seam cleanup, specular fabric lookdev balance, and subtle atmospheric depth pass",
+    },
+    "kinetic_action": {
+        "default_handles_frames": 12,
+        "primary_complexity_tier": VfxComplexityTierEnum.FX_SIM_HERO,
+        "secondary_complexity_tier": VfxComplexityTierEnum.CG_ASSET_INTEGRATION,
+        "complexity_tier": VfxComplexityTierEnum.FX_SIM_HERO,
+        "blended_day_rate_usd": 1650.0,
+        "base_mandays_per_shot": 1.35,
+        "base_mandays": 1.35,
+        "requires_hdri_dome": True,
+        "requires_macbeth_chart": True,
+        "requires_cleanplate": True,
+        "requires_lidar_scan": True,
+        "requires_matchmove_chan": True,
+        "vendor_department": "FX Simulation & Compositing",
+        "delivery_milestone": "FINAL_EXR",
+        "task_summary": "Wire/harness removal, dynamic debris/particulate sim enhancement, and deep Z-comp",
+    },
+    "tech_hardware": {
+        "default_handles_frames": 10,
+        "primary_complexity_tier": VfxComplexityTierEnum.SCREEN_INSERT_2D,
+        "secondary_complexity_tier": VfxComplexityTierEnum.COMP_CLEANUP,
+        "complexity_tier": VfxComplexityTierEnum.SCREEN_INSERT_2D,
+        "blended_day_rate_usd": 1350.0,
+        "base_mandays_per_shot": 1.15,
+        "base_mandays": 1.15,
+        "requires_hdri_dome": True,
+        "requires_macbeth_chart": True,
+        "requires_cleanplate": True,
+        "requires_lidar_scan": False,
+        "requires_matchmove_chan": True,
+        "vendor_department": "2D Screen Comp & Tracking",
+        "delivery_milestone": "FINAL_EXR",
+        "task_summary": "Planar UI screen replacement, anodized chassis specular match, and micro-scratch paint",
+    },
+    "architectural_sanctuary": {
+        "default_handles_frames": 8,
+        "primary_complexity_tier": VfxComplexityTierEnum.COMP_CLEANUP,
+        "secondary_complexity_tier": VfxComplexityTierEnum.PAINT_RIG_REMOVAL,
+        "complexity_tier": VfxComplexityTierEnum.COMP_CLEANUP,
+        "blended_day_rate_usd": 1050.0,
+        "base_mandays_per_shot": 0.95,
+        "base_mandays": 0.95,
+        "requires_hdri_dome": True,
+        "requires_macbeth_chart": True,
+        "requires_cleanplate": True,
+        "requires_lidar_scan": False,
+        "requires_matchmove_chan": False,
+        "vendor_department": "Environment Prep & Compositing",
+        "delivery_milestone": "FINAL_EXR",
+        "task_summary": "Fixture reflection cleanup, exterior window sky replacement, and atmospheric light-shaft balance",
+    },
+}
+
+
+def get_domain_vfx_turnover_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated VFX Shot Turnover, Handle-Pull & Vendor Bid profile across the 6 archetypes (PM-FEAT-049)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_VFX_TURNOVER_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-050: Production Insurance COI, Guild Fringe & Wrap Cost Variance
+# ==============================================================================
+
+_DOMAIN_INSURANCE_WRAP_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "gl_limit_usd": 5_000_000.0,
+        "gl_premium_usd": 2150.0,
+        "equip_limit_usd": 2_000_000.0,
+        "equip_premium_usd": 1350.0,
+        "eo_limit_usd": 3_000_000.0,
+        "eo_premium_usd": 1250.0,
+        "require_drone_uav": True,
+        "include_drone_uav": True,
+        "require_stunt_pyro": True,
+        "include_stunt_pyro": True,
+        "require_eo": True,
+        "primary_union": GuildSignatoryUnionEnum.IATSE_AICP,
+        "secondary_unions": [
+            GuildSignatoryUnionEnum.DGA_COMMERCIAL,
+            GuildSignatoryUnionEnum.SAG_AFTRA_COMMERCIAL,
+        ],
+        "include_dga": True,
+        "include_sag": True,
+        "include_iatse": True,
+        "fringe_rate_pct": 26.5,
+        "base_prod_drift_pct": -1.2,
+        "contingency_buffer_pct": 10.0,
+        "additional_insured_entity": "Automotive OEM Brand, Proving Ground Authority & Agency of Record",
+    },
+    "culinary_asmr": {
+        "gl_limit_usd": 2_000_000.0,
+        "gl_premium_usd": 1250.0,
+        "equip_limit_usd": 1_000_000.0,
+        "equip_premium_usd": 850.0,
+        "eo_limit_usd": 2_000_000.0,
+        "eo_premium_usd": 950.0,
+        "require_drone_uav": False,
+        "include_drone_uav": False,
+        "require_stunt_pyro": False,
+        "include_stunt_pyro": False,
+        "require_eo": True,
+        "primary_union": GuildSignatoryUnionEnum.NON_UNION_COMMERCIAL,
+        "secondary_unions": [],
+        "include_dga": False,
+        "include_sag": False,
+        "include_iatse": False,
+        "fringe_rate_pct": 10.5,
+        "base_prod_drift_pct": -1.8,
+        "contingency_buffer_pct": 10.0,
+        "additional_insured_entity": "Culinary Tabletop Stage Host & Brand Client",
+    },
+    "luxury_fashion": {
+        "gl_limit_usd": 5_000_000.0,
+        "gl_premium_usd": 1850.0,
+        "equip_limit_usd": 1_500_000.0,
+        "equip_premium_usd": 1150.0,
+        "eo_limit_usd": 3_000_000.0,
+        "eo_premium_usd": 1200.0,
+        "require_drone_uav": False,
+        "include_drone_uav": False,
+        "require_stunt_pyro": False,
+        "include_stunt_pyro": False,
+        "require_eo": True,
+        "primary_union": GuildSignatoryUnionEnum.IATSE_AICP,
+        "secondary_unions": [
+            GuildSignatoryUnionEnum.DGA_COMMERCIAL,
+            GuildSignatoryUnionEnum.SAG_AFTRA_COMMERCIAL,
+        ],
+        "include_dga": True,
+        "include_sag": True,
+        "include_iatse": True,
+        "fringe_rate_pct": 25.5,
+        "base_prod_drift_pct": -0.8,
+        "contingency_buffer_pct": 10.0,
+        "additional_insured_entity": "Maison Fashion House, Soundstage Studio & Agency of Record",
+    },
+    "kinetic_action": {
+        "gl_limit_usd": 5_000_000.0,
+        "gl_premium_usd": 2250.0,
+        "equip_limit_usd": 2_000_000.0,
+        "equip_premium_usd": 1400.0,
+        "eo_limit_usd": 3_000_000.0,
+        "eo_premium_usd": 1250.0,
+        "require_drone_uav": True,
+        "include_drone_uav": True,
+        "require_stunt_pyro": True,
+        "include_stunt_pyro": True,
+        "require_eo": True,
+        "primary_union": GuildSignatoryUnionEnum.IATSE_AICP,
+        "secondary_unions": [
+            GuildSignatoryUnionEnum.DGA_COMMERCIAL,
+            GuildSignatoryUnionEnum.SAG_AFTRA_COMMERCIAL,
+        ],
+        "include_dga": True,
+        "include_sag": True,
+        "include_iatse": True,
+        "fringe_rate_pct": 26.5,
+        "base_prod_drift_pct": -0.5,
+        "contingency_buffer_pct": 12.5,
+        "additional_insured_entity": "Athletic Brand, Municipal Film Office & Stunt Rigging Authority",
+    },
+    "tech_hardware": {
+        "gl_limit_usd": 3_000_000.0,
+        "gl_premium_usd": 1550.0,
+        "equip_limit_usd": 1_500_000.0,
+        "equip_premium_usd": 1050.0,
+        "eo_limit_usd": 3_000_000.0,
+        "eo_premium_usd": 1150.0,
+        "require_drone_uav": False,
+        "include_drone_uav": False,
+        "require_stunt_pyro": False,
+        "include_stunt_pyro": False,
+        "require_eo": True,
+        "primary_union": GuildSignatoryUnionEnum.IATSE_AICP,
+        "secondary_unions": [GuildSignatoryUnionEnum.DGA_COMMERCIAL],
+        "include_dga": True,
+        "include_sag": False,
+        "include_iatse": True,
+        "fringe_rate_pct": 24.5,
+        "base_prod_drift_pct": -1.5,
+        "contingency_buffer_pct": 10.0,
+        "additional_insured_entity": "Hardware OEM Brand, Cleanroom Stage & Agency of Record",
+    },
+    "architectural_sanctuary": {
+        "gl_limit_usd": 3_000_000.0,
+        "gl_premium_usd": 1450.0,
+        "equip_limit_usd": 1_250_000.0,
+        "equip_premium_usd": 920.0,
+        "eo_limit_usd": 2_000_000.0,
+        "eo_premium_usd": 1000.0,
+        "require_drone_uav": False,
+        "include_drone_uav": False,
+        "require_stunt_pyro": False,
+        "include_stunt_pyro": False,
+        "require_eo": True,
+        "primary_union": GuildSignatoryUnionEnum.IATSE_AICP,
+        "secondary_unions": [],
+        "include_dga": False,
+        "include_sag": False,
+        "include_iatse": True,
+        "fringe_rate_pct": 23.5,
+        "base_prod_drift_pct": -1.4,
+        "contingency_buffer_pct": 10.0,
+        "additional_insured_entity": "Architectural Property Owner, Studio Stage & Brand Client",
+    },
+}
+
+
+def get_domain_insurance_wrap_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Production Insurance COI, Guild Fringe & Wrap Variance profile across the 6 archetypes (PM-FEAT-050)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_INSURANCE_WRAP_CALIBRATIONS[resolved])
+    out["secondary_unions"] = list(out["secondary_unions"])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_vfx_turnover_and_insurance_wrap_specs(
+    bible: MasterProductionBible,
+    vfx_turnover_profile: Optional[Dict[str, Any]] = None,
+    insurance_wrap_profile: Optional[Dict[str, Any]] = None,
+    fps: float = 24.0,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene VFX Turnover (PM-FEAT-049) and Insurance Wrap (PM-FEAT-050) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_vfx = vfx_turnover_profile or get_domain_vfx_turnover_profile(arch)
+    resolved_iw = insurance_wrap_profile or get_domain_insurance_wrap_profile(arch)
+
+    existing_vfx = getattr(bible, "master_vfx_turnover", None)
+    if existing_vfx is None or not getattr(existing_vfx, "shot_specs", None):
+        try:
+            from omni_director.tools.vfx_turnover import synthesize_vfx_turnover_manifest
+
+            bible.master_vfx_turnover = synthesize_vfx_turnover_manifest(
+                bible,
+                fps=fps,
+                domain_profile=resolved_vfx,
+            )
+        except ImportError:
+            pass
+
+    master_vfx = getattr(bible, "master_vfx_turnover", None)
+    shot_list = list(getattr(master_vfx, "shot_specs", None) or []) if master_vfx is not None else []
+    shots_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in shot_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "vfx_turnover_spec", None) and master_vfx is not None:
+            matched_shot = shots_by_sc.get(sc_idx)
+            if matched_shot is None and len(shot_list) >= idx:
+                matched_shot = shot_list[idx - 1]
+            if matched_shot is not None:
+                scene.vfx_turnover_spec = matched_shot.model_copy(deep=True)
+
+    existing_iw = getattr(bible, "master_insurance_wrap", None)
+    if existing_iw is None or not (
+        getattr(existing_iw, "variance_lines", None) or getattr(existing_iw, "coi_policies", None)
+    ):
+        try:
+            from omni_director.tools.insurance_wrap_actuals import synthesize_insurance_wrap_manifest
+
+            bible.master_insurance_wrap = synthesize_insurance_wrap_manifest(
+                bible,
+                domain_profile=resolved_iw,
+            )
+        except ImportError:
+            pass
+
+    master_iw = getattr(bible, "master_insurance_wrap", None)
+    if master_iw is not None and scenes:
+        total_actual = float(getattr(master_iw, "total_actual_committed_usd", 0.0) or 0.0)
+        variance_lines = list(getattr(master_iw, "variance_lines", None) or [])
+        vfx_line_actual = next(
+            (
+                float(getattr(ln, "actual_committed_usd", 0.0) or 0.0)
+                for ln in variance_lines
+                if getattr(ln, "category", "") == "VFX_VENDOR_TURNOVER"
+            ),
+            0.0,
+        )
+        non_vfx_share = max(0.0, total_actual - vfx_line_actual) / len(scenes)
+        shot_costs = [
+            float(getattr(getattr(sc, "vfx_turnover_spec", None), "estimated_shot_cost_usd", 0.0) or 0.0)
+            for sc in scenes
+        ]
+        shot_costs_sum = sum(shot_costs)
+        for idx, scene in enumerate(scenes):
+            if getattr(scene, "scene_wrap_exposure_usd", None) is None:
+                if shot_costs_sum > 0.0:
+                    vfx_share = vfx_line_actual * (shot_costs[idx] / shot_costs_sum)
+                else:
+                    vfx_share = vfx_line_actual / len(scenes)
+                scene.scene_wrap_exposure_usd = round(max(0.0, non_vfx_share + vfx_share), 2)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -6654,6 +7021,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         rights_claims_profile=get_domain_rights_claims_profile(arch),
         power_dmx_profile=get_domain_power_dmx_profile(arch),
     )
+    hydrate_vfx_turnover_and_insurance_wrap_specs(
+        bible,
+        vfx_turnover_profile=get_domain_vfx_turnover_profile(arch),
+        insurance_wrap_profile=get_domain_insurance_wrap_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -6924,6 +7296,8 @@ def create_bible(
         bible.master_foley_me = None
         bible.master_rights_claims = None
         bible.master_power_dmx = None
+        bible.master_vfx_turnover = None
+        bible.master_insurance_wrap = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -6947,6 +7321,8 @@ def create_bible(
             sc.foley_me_spec = None
             sc.rights_claims_spec = None
             sc.power_dmx_spec = None
+            sc.vfx_turnover_spec = None
+            sc.scene_wrap_exposure_usd = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

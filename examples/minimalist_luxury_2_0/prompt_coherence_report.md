@@ -1,9 +1,9 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Minimalist Luxury Haute Couture Silk Vel
 
-- **Benchmark Version**: `2.24.0`
+- **Benchmark Version**: `2.25.0`
 - **Variants Evaluated**: `6`
-- **Mean Baseline Score**: `94.25`
-- **Mean Winner Score**: `97.31` (`+3.06` pts lift)
+- **Mean Baseline Score**: `94.75`
+- **Mean Winner Score**: `97.81` (`+3.06` pts lift)
 - **Mean Attention Efficiency**: `93.0 / 100.0`
 - **Cross-Department Conflicts**: `4` (Critical: `0`)
 
@@ -11,8 +11,8 @@
 
 | Scene | Winner Variant | Strategy | Baseline | Winner | Lift | Attn Eff | Overhead | CRAFT Entropy | Conflicts | Risk |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| SC01 (Minimalist Luxury Haute Couture Silk Vel - Initiation) | `SC01_V_C` | `conflict_reconciled` | 95.09 | 97.05 | +1.96 | 96.3 | 0.0% | 0.919 | 2 | `optimal` |
-| SC02 (Minimalist Luxury Haute Couture Silk Vel - Climax) | `SC02_V_C` | `conflict_reconciled` | 93.42 | 97.58 | +4.16 | 89.7 | 0.0% | 0.771 | 2 | `optimal` |
+| SC01 (Minimalist Luxury Haute Couture Silk Vel - Initiation) | `SC01_V_C` | `conflict_reconciled` | 95.59 | 97.55 | +1.96 | 96.3 | 0.0% | 0.919 | 2 | `optimal` |
+| SC02 (Minimalist Luxury Haute Couture Silk Vel - Climax) | `SC02_V_C` | `conflict_reconciled` | 93.92 | 98.08 | +4.16 | 89.7 | 0.0% | 0.771 | 2 | `optimal` |
 
 ## Detected Cross-Department Conflicts
 

@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — The Kinetic Fabric: Grounded Innovation
 
-- **Manifest Version**: `2.24.0`
+- **Manifest Version**: `2.25.0`
 - **Domain Archetype**: `kinetic_action`
 - **Regulatory Body**: `FTC / Clearcast / SAG-AFTRA`
 - **Total Legal Claims**: `4` (`4` readable >= 30.0px @ 1080p)

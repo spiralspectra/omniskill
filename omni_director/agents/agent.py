@@ -129,6 +129,14 @@ from omni_director.tools.power_dmx_sustainability import (
     compile_power_dmx_manifest,
     format_power_dmx_token,
 )
+from omni_director.tools.vfx_turnover import (
+    format_vfx_turnover_token,
+    synthesize_vfx_turnover_manifest,
+)
+from omni_director.tools.insurance_wrap_actuals import (
+    format_insurance_wrap_token,
+    synthesize_insurance_wrap_manifest,
+)
 from omni_director.schemas import (
     ActionBeatSpec,
     AspectRatio,
@@ -165,6 +173,7 @@ from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
     _format_foley_me_token_safe,
+    _format_insurance_wrap_token_safe,
     _format_location_scout_token_safe,
     _format_matchmove_token_safe,
     _format_power_dmx_token_safe,
@@ -172,6 +181,7 @@ from omni_director.tools.prompt_auditor import (
     _format_rights_claims_token_safe,
     _format_script_supervisor_token_safe,
     _format_usd_stage_token_safe,
+    _format_vfx_turnover_token_safe,
     audit_omni_scene_prompt,
     heal_omni_scene_prompt,
 )
@@ -524,6 +534,8 @@ def synthesize_custom_bible(
     bible.master_foley_me = None
     bible.master_rights_claims = None
     bible.master_power_dmx = None
+    bible.master_vfx_turnover = None
+    bible.master_insurance_wrap = None
     bible.master_otio_coherence = None
     for sc in bible.scenes:
         sc.imf_dcp_profile = None
@@ -538,6 +550,8 @@ def synthesize_custom_bible(
         sc.foley_me_spec = None
         sc.rights_claims_spec = None
         sc.power_dmx_spec = None
+        sc.vfx_turnover_spec = None
+        sc.scene_wrap_exposure_usd = None
         sc.otio_sync_token = None
     _backfill_production_specs(
         bible,
@@ -926,35 +940,22 @@ def _backfill_production_specs(
     vd_profile = vd_fn(arch) if callable(vd_fn) else get_domain_voice_ducking_profile(arch)
     hydrate_imf_dcp_and_voice_ducking_specs(bible, imf_profile, vd_profile)
 
-    # PM-FEAT-039 & PM-FEAT-040: Digital Colorimetry Scopes & RFC 8493 BagIt Archive Vault
+    # PM-FEAT-039: Digital Colorimetry Scopes (hydrated before VFX turnover; Archive Vault PM-FEAT-040 runs after PM-FEAT-050)
     cs_prof_fn = getattr(_presets_mod, "get_domain_color_scopes_profile", None)
-    av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
-    hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
     cs_profile = cs_prof_fn(arch) if callable(cs_prof_fn) else None
-    av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
-    if callable(hydrate_cs_av_fn):
-        hydrate_cs_av_fn(bible, cs_profile, av_profile)
-    else:
-        if not getattr(bible, "master_color_scopes", None):
-            bible.master_color_scopes = compile_color_scopes_manifest(bible, domain_profile=cs_profile)
-        if not getattr(bible, "master_archive_vault", None):
-            bible.master_archive_vault = compile_archive_vault_manifest(bible, domain_profile=av_profile)
-        master_cs = getattr(bible, "master_color_scopes", None)
-        master_av = getattr(bible, "master_archive_vault", None)
-        if master_cs is not None:
-            cs_by_sc = {
-                int(getattr(sp, "scene_index", 0) or 0): sp
-                for sp in list(getattr(master_cs, "scene_scopes", None) or [])
-            }
-            for sc in bible.scenes:
-                if not getattr(sc, "color_scopes_spec", None):
-                    matched_cs = cs_by_sc.get(int(sc.scene_index))
-                    if matched_cs is not None:
-                        sc.color_scopes_spec = matched_cs.model_copy(deep=True)
-        if master_av is not None:
-            for sc in bible.scenes:
-                if not getattr(sc, "archive_vault_token", None):
-                    sc.archive_vault_token = format_archive_vault_token(master_av, sc.scene_index)
+    if not getattr(bible, "master_color_scopes", None):
+        bible.master_color_scopes = compile_color_scopes_manifest(bible, domain_profile=cs_profile)
+    master_cs = getattr(bible, "master_color_scopes", None)
+    if master_cs is not None:
+        cs_by_sc = {
+            int(getattr(sp, "scene_index", 0) or 0): sp
+            for sp in list(getattr(master_cs, "scene_scopes", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "color_scopes_spec", None):
+                matched_cs = cs_by_sc.get(int(sc.scene_index))
+                if matched_cs is not None:
+                    sc.color_scopes_spec = matched_cs.model_copy(deep=True)
 
     # PM-FEAT-041 & PM-FEAT-042: Location Scout & OpenUSD (.usda) 3D Pre-Vis Stage
     ls_prof_fn = getattr(_presets_mod, "get_domain_location_scout_profile", None)
@@ -1204,8 +1205,85 @@ def _backfill_production_specs(
                     if matched_pd is not None:
                         sc.power_dmx_spec = matched_pd.model_copy(deep=True)
 
+    # PM-FEAT-049 & PM-FEAT-050: VFX Shot Turnover & Insurance COI / Guild Fringe / Wrap Variance
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    vt_prof_fn = getattr(_presets_mod, "get_domain_vfx_turnover_profile", None)
+    iw_prof_fn = getattr(_presets_mod, "get_domain_insurance_wrap_profile", None)
+    hydrate_vt_iw_fn = getattr(_presets_mod, "hydrate_vfx_turnover_and_insurance_wrap_specs", None)
+    vt_profile = vt_prof_fn(arch) if callable(vt_prof_fn) else None
+    iw_profile = iw_prof_fn(arch) if callable(iw_prof_fn) else None
+    if callable(hydrate_vt_iw_fn):
+        try:
+            hydrate_vt_iw_fn(
+                bible,
+                vfx_turnover_profile=vt_profile,
+                insurance_wrap_profile=iw_profile,
+            )
+        except TypeError:
+            hydrate_vt_iw_fn(bible)
+    else:
+        if not getattr(bible, "master_vfx_turnover", None):
+            bible.master_vfx_turnover = synthesize_vfx_turnover_manifest(
+                bible, domain_profile=vt_profile
+            )
+        master_vt = getattr(bible, "master_vfx_turnover", None)
+        if master_vt is not None:
+            vt_by_sc = {
+                int(getattr(sp, "scene_index", 0) or 0): sp
+                for sp in list(getattr(master_vt, "shot_specs", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "vfx_turnover_spec", None):
+                    matched_vt = vt_by_sc.get(int(sc.scene_index))
+                    if matched_vt is not None:
+                        sc.vfx_turnover_spec = matched_vt.model_copy(deep=True)
+        if not getattr(bible, "master_insurance_wrap", None):
+            bible.master_insurance_wrap = synthesize_insurance_wrap_manifest(
+                bible, domain_profile=iw_profile
+            )
+        master_iw = getattr(bible, "master_insurance_wrap", None)
+        if master_iw is not None and bible.scenes:
+            total_actual = float(getattr(master_iw, "total_actual_committed_usd", 0.0) or 0.0)
+            v_lines = list(getattr(master_iw, "variance_lines", None) or [])
+            vfx_line_actual = next(
+                (
+                    float(getattr(ln, "actual_committed_usd", 0.0) or 0.0)
+                    for ln in v_lines
+                    if getattr(ln, "category", "") == "VFX_VENDOR_TURNOVER"
+                ),
+                0.0,
+            )
+            non_vfx_share = max(0.0, total_actual - vfx_line_actual) / len(bible.scenes)
+            shot_costs = [
+                float(getattr(getattr(sc, "vfx_turnover_spec", None), "estimated_shot_cost_usd", 0.0) or 0.0)
+                for sc in bible.scenes
+            ]
+            shot_costs_sum = sum(shot_costs)
+            for idx_sc, sc in enumerate(bible.scenes):
+                if getattr(sc, "scene_wrap_exposure_usd", None) is None:
+                    if shot_costs_sum > 0.0:
+                        vfx_share = vfx_line_actual * (shot_costs[idx_sc] / shot_costs_sum)
+                    else:
+                        vfx_share = vfx_line_actual / len(bible.scenes)
+                    sc.scene_wrap_exposure_usd = round(max(0.0, non_vfx_share + vfx_share), 2)
+
+    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049 & PM-FEAT-050)
+    av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
+    hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
+    av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
+    if callable(hydrate_cs_av_fn):
+        hydrate_cs_av_fn(bible, cs_profile, av_profile)
+    else:
+        if not getattr(bible, "master_archive_vault", None):
+            bible.master_archive_vault = compile_archive_vault_manifest(bible, domain_profile=av_profile)
+        master_av = getattr(bible, "master_archive_vault", None)
+        if master_av is not None:
+            for sc in bible.scenes:
+                if not getattr(sc, "archive_vault_token", None):
+                    sc.archive_vault_token = format_archive_vault_token(master_av, sc.scene_index)
+
     # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest
-    # Hydrated LAST after PM-FEAT-035..048 so OTIO reconciliation sees every domain manifest.
+    # Hydrated LAST after PM-FEAT-035..050 so OTIO reconciliation sees every domain manifest.
     if not getattr(bible, "master_otio_coherence", None):
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
@@ -1231,6 +1309,7 @@ def _backfill_production_specs(
                     "reframe_manifest",
                     "master_rights_claims",
                     "master_power_dmx",
+                    "master_vfx_turnover",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1249,6 +1328,7 @@ def _backfill_production_specs(
                         "motion_graphics_spec",
                         "rights_claims_spec",
                         "power_dmx_spec",
+                        "vfx_turnover_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -1825,6 +1905,33 @@ class ScenePromptAgent(BaseAgent):
                     if pd_spec is not None and not getattr(pd_spec, "power_dmx_token", ""):
                         pd_spec.power_dmx_token = pd_token
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {pd_token}."
+
+            # Ensure PM-FEAT-049 [VFX_TURNOVER: ...] token is attached
+            master_vt = getattr(bible, "master_vfx_turnover", None)
+            vt_spec = getattr(scene, "vfx_turnover_spec", None)
+            if vt_spec is None and master_vt is not None:
+                for sc_vt in (getattr(master_vt, "shot_specs", None) or []):
+                    if getattr(sc_vt, "scene_index", None) == scene.scene_index:
+                        vt_spec = sc_vt.model_copy(deep=True)
+                        scene.vfx_turnover_spec = vt_spec
+                        break
+            if (master_vt is not None or vt_spec is not None) and not re.search(
+                r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                vt_token = _format_vfx_turnover_token_safe(scene, bible)
+                if vt_token:
+                    if vt_spec is not None and not getattr(vt_spec, "vfx_token", ""):
+                        vt_spec.vfx_token = vt_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {vt_token}."
+
+            # Ensure PM-FEAT-050 [INSURANCE_WRAP: ...] token is attached
+            master_iw = getattr(bible, "master_insurance_wrap", None)
+            if master_iw is not None and not re.search(
+                r"\[INSURANCE[-_ ]WRAP:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                iw_token = _format_insurance_wrap_token_safe(bible)
+                if iw_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {iw_token}."
         return context
 
 
@@ -2075,6 +2182,23 @@ class PromptAuditorAgent(BaseAgent):
                 and not re.search(r"\[POWER[-_ ]DMX:?", scene.omni_prose_prompt, re.IGNORECASE)
             )
             pd_compliance_fail = not getattr(result, "power_dmx_compliant", True)
+            vt_spec = getattr(scene, "vfx_turnover_spec", None)
+            needs_vt_token = bool(
+                (vt_spec is not None or getattr(bible, "master_vfx_turnover", None) is not None)
+                and not re.search(
+                    r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+                )
+            )
+            vt_compliance_fail = not (getattr(result, "details", None) or {}).get(
+                "vfx_turnover_compliant", True
+            )
+            needs_iw_token = bool(
+                getattr(bible, "master_insurance_wrap", None) is not None
+                and not re.search(r"\[INSURANCE[-_ ]WRAP:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            iw_compliance_fail = not (getattr(result, "details", None) or {}).get(
+                "insurance_wrap_compliant", True
+            )
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2127,6 +2251,10 @@ class PromptAuditorAgent(BaseAgent):
                 or rc_compliance_fail
                 or needs_pd_token
                 or pd_compliance_fail
+                or needs_vt_token
+                or vt_compliance_fail
+                or needs_iw_token
+                or iw_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -2766,6 +2894,15 @@ class DirectorPipeline:
             if rc_manifest is not None
             else True
         )
+        rights_claims_token = (
+            str(getattr(rc_manifest, "compliance_token", "") or "")
+            if rc_manifest is not None
+            else ""
+        )
+        if not rights_claims_token and rc_manifest is not None:
+            rc_clearances = list(getattr(rc_manifest, "scene_clearances", None) or [])
+            if rc_clearances:
+                rights_claims_token = format_rights_claims_token(rc_clearances[0])
 
         pd_manifest = getattr(bible, "master_power_dmx", None)
         pd_scenes = list(getattr(pd_manifest, "scene_specs", None) or []) if pd_manifest is not None else []
@@ -2817,6 +2954,74 @@ class DirectorPipeline:
             )
             if pd_manifest is not None
             else True
+        )
+        power_dmx_token = (
+            str(getattr(pd_manifest, "sustainability_token", "") or "")
+            if pd_manifest is not None
+            else ""
+        )
+        if not power_dmx_token and pd_scenes:
+            power_dmx_token = format_power_dmx_token(pd_scenes[0])
+
+        # PM-FEAT-049 & PM-FEAT-050 telemetry metrics
+        vt_manifest = getattr(bible, "master_vfx_turnover", None)
+        vfx_turnover_token = (
+            str(getattr(vt_manifest, "turnover_token", "") or "")
+            if vt_manifest is not None
+            else ""
+        )
+        if not vfx_turnover_token and vt_manifest is not None:
+            vt_shots = list(getattr(vt_manifest, "shot_specs", None) or [])
+            if vt_shots:
+                vfx_turnover_token = format_vfx_turnover_token(vt_shots[0])
+        vfx_total_shots = (
+            int(getattr(vt_manifest, "total_vfx_shots", 0) or 0)
+            if vt_manifest is not None
+            else 0
+        )
+        vfx_total_mandays = (
+            round(float(getattr(vt_manifest, "total_mandays", 0.0) or 0.0), 2)
+            if vt_manifest is not None
+            else 0.0
+        )
+        vfx_vendor_bid_usd = (
+            round(float(getattr(vt_manifest, "total_vendor_bid_usd", 0.0) or 0.0), 2)
+            if vt_manifest is not None
+            else 0.0
+        )
+
+        iw_manifest = getattr(bible, "master_insurance_wrap", None)
+        insurance_wrap_token = (
+            str(getattr(iw_manifest, "wrap_compliance_token", "") or "")
+            if iw_manifest is not None
+            else ""
+        )
+        if not insurance_wrap_token and iw_manifest is not None:
+            insurance_wrap_token = format_insurance_wrap_token(iw_manifest)
+        coi_policies_cleared = (
+            sum(
+                1
+                for p in (getattr(iw_manifest, "coi_policies", None) or [])
+                if bool(getattr(p, "endorsement_cleared", True))
+            )
+            if iw_manifest is not None
+            else 0
+        )
+        wrap_actual_committed_usd = (
+            round(float(getattr(iw_manifest, "total_actual_committed_usd", 0.0) or 0.0), 2)
+            if iw_manifest is not None
+            else 0.0
+        )
+        wrap_variance_pct = (
+            round(float(getattr(iw_manifest, "net_variance_pct", 0.0) or 0.0), 2)
+            if iw_manifest is not None
+            else 0.0
+        )
+        raw_wrap_status = getattr(iw_manifest, "wrap_status", None) if iw_manifest is not None else None
+        wrap_status = (
+            str(getattr(raw_wrap_status, "value", raw_wrap_status) or "UNDER_BUDGET")
+            if iw_manifest is not None
+            else "UNDER_BUDGET"
         )
 
         metrics = {
@@ -2875,15 +3080,26 @@ class DirectorPipeline:
             "max_dialogue_bleed_dbfs": max_dialogue_bleed_dbfs,
             "me_gate_passed": me_gate_passed,
             "me_compliant_scenes": me_compliant_scenes,
+            "rights_claims_token": rights_claims_token,
             "rights_claims_total_claims": rights_claims_total_claims,
             "rights_claims_blocked_scenes": rights_claims_blocked_scenes,
             "rights_claims_buyout_total_usd": rights_claims_buyout_total_usd,
             "rights_claims_compliant": rights_claims_compliant,
+            "power_dmx_token": power_dmx_token,
             "power_dmx_total_kva": power_dmx_total_kva,
             "power_dmx_phase_imbalance_pct": power_dmx_phase_imbalance_pct,
             "power_dmx_co2e_kg": power_dmx_co2e_kg,
             "power_dmx_dmx_collisions": power_dmx_dmx_collisions,
             "power_dmx_compliant": power_dmx_compliant,
+            "vfx_turnover_token": vfx_turnover_token,
+            "vfx_total_shots": vfx_total_shots,
+            "vfx_total_mandays": vfx_total_mandays,
+            "vfx_vendor_bid_usd": vfx_vendor_bid_usd,
+            "insurance_wrap_token": insurance_wrap_token,
+            "coi_policies_cleared": coi_policies_cleared,
+            "wrap_actual_committed_usd": wrap_actual_committed_usd,
+            "wrap_variance_pct": wrap_variance_pct,
+            "wrap_status": wrap_status,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — SEPHORA: London Pulse (Midnight Velvet)
 
-- **Manifest Version**: `2.24.0`
+- **Manifest Version**: `2.25.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Total Script Eighths**: `4/8 pp`
 - **Circled Prints**: `4` across `8` setups

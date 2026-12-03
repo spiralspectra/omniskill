@@ -29,109 +29,133 @@ def _escape_js_template_literal(text: str) -> str:
     return re.sub(r"</(script)", r"<\/\1", escaped, flags=re.IGNORECASE)
 
 
-def _inject_v223_toolbar_launchers(toolbar_html: str) -> str:
-    """Injects v2.23.0 Script Supervisor [^] and Foley/M&E QC [&] launchers into departmental toolbar trays."""
+def append_hud_toolbar_launcher(
+    toolbar_html: str,
+    dept: str,
+    btn_id: str,
+    button_html: str,
+    hotkey_label: str = "",
+) -> str:
+    """Declaratively appends a HUD launcher button into a department tray, increments its count, and updates hotkeys."""
     updated = toolbar_html
-    if 'id="btn-v223-foley-me"' not in updated:
-        updated = re.sub(
-            r'(<button[^>]*id="dept-toggle-audio"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
+    if btn_id and button_html and f'id="{btn_id}"' not in updated:
+        toggle_re = re.compile(
+            r'(<button[^>]*\bid="'
+            + re.escape(f"dept-toggle-{dept}")
+            + r'"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
+            flags=re.DOTALL,
+        )
+        updated = toggle_re.sub(
             lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
             updated,
             count=1,
-            flags=re.DOTALL,
         )
-        foley_btn = (
-            '            <button type="button" class="btn-dof" id="btn-v223-foley-me" '
-            'onclick="toggleV223FoleyMeHUD()" '
-            'aria-label="Foley Contact-Frame Sync and International M&amp;E Stem QC HUD [&amp;]" '
-            'aria-expanded="false" aria-controls="v223FoleyMeModal" '
-            'title="Foley Contact &amp; International M&amp;E QC (&amp;)">\n'
-            '              🔊 Foley &amp; M&amp;E [&amp;]\n'
-            '            </button>'
-        )
-        updated = re.sub(
-            r'(<div[^>]*id="dept-tray-audio"[^>]*>.*?)(          </div>)',
-            lambda m: f"{m.group(1)}{foley_btn}\n{m.group(2)}",
-            updated,
-            count=1,
+
+        tray_re = re.compile(
+            r'(<div[^>]*\bid="'
+            + re.escape(f"dept-tray-{dept}")
+            + r'"[^>]*>(?:(?!<div\b).)*?)([ \t]*</div>)',
             flags=re.DOTALL,
         )
 
-    if 'id="btn-v223-script-supervisor"' not in updated:
-        updated = re.sub(
-            r'(<button[^>]*id="dept-toggle-prep"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
-            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
-            updated,
-            count=1,
-            flags=re.DOTALL,
-        )
-        ss_btn = (
-            '            <button type="button" class="btn-dit-lut" id="btn-v223-script-supervisor" '
-            'onclick="toggleV223ScriptSupervisorHUD()" '
-            'aria-label="Script Supervisor, Lined Script and C2C Dailies Ledger HUD [^]" '
-            'aria-expanded="false" aria-controls="v223ScriptSupervisorModal" '
-            'title="Script Supervisor &amp; Dailies Ledger (^)">\n'
-            '              📋 Script Sup [^]\n'
-            '            </button>'
-        )
-        updated = re.sub(
-            r'(<div[^>]*id="dept-tray-prep"[^>]*>.*?)(          </div>)',
-            lambda m: f"{m.group(1)}{ss_btn}\n{m.group(2)}",
-            updated,
-            count=1,
+        def _insert_btn(match: re.Match[str]) -> str:
+            prefix = match.group(1)
+            sep = "" if prefix.endswith("\n") else "\n"
+            return f"{prefix}{sep}{button_html.rstrip()}\n{match.group(2)}"
+
+        updated = tray_re.sub(_insert_btn, updated, count=1)
+
+    if hotkey_label and hotkey_label not in updated and 'class="hud-hotkeys"' in updated:
+        hotkeys_re = re.compile(
+            r'(<span[^>]*\bclass="hud-hotkeys"[^>]*>\s*)(.*?)(</span>)',
             flags=re.DOTALL,
         )
 
-    if "[^] Script Sup" not in updated and 'class="hud-hotkeys"' in updated:
-        updated = updated.replace(
-            "[%] Prompt A/B · ",
-            "[^] Script Sup · [&amp;] Foley M&amp;E · [%] Prompt A/B · ",
-            1,
-        )
+        def _insert_hotkey(match: re.Match[str]) -> str:
+            prefix, body, suffix = match.group(1), match.group(2), match.group(3)
+            stripped = body.rstrip()
+            trailing = body[len(stripped):]
+            if stripped:
+                return f"{prefix}{stripped} · {hotkey_label}{trailing}{suffix}"
+            return f"{prefix}{hotkey_label}{trailing}{suffix}"
+
+        updated = hotkeys_re.sub(_insert_hotkey, updated, count=1)
+
+    return updated
+
+
+def _inject_v223_toolbar_launchers(toolbar_html: str) -> str:
+    """Injects Script Supervisor [^] and Foley/M&E QC [&] launchers into departmental toolbar trays."""
+    foley_btn = (
+        '            <button type="button" class="btn-dof" id="btn-v223-foley-me" '
+        'onclick="toggleV223FoleyMeHUD()" '
+        'aria-label="Foley Contact-Frame Sync and International M&amp;E Stem QC HUD [&amp;]" '
+        'aria-expanded="false" aria-controls="v223FoleyMeModal" '
+        'title="Foley Contact &amp; International M&amp;E QC (&amp;)">\n'
+        '              🔊 Foley &amp; M&amp;E [&amp;]\n'
+        '            </button>'
+    )
+    ss_btn = (
+        '            <button type="button" class="btn-dit-lut" id="btn-v223-script-supervisor" '
+        'onclick="toggleV223ScriptSupervisorHUD()" '
+        'aria-label="Script Supervisor, Lined Script and C2C Dailies Ledger HUD [^]" '
+        'aria-expanded="false" aria-controls="v223ScriptSupervisorModal" '
+        'title="Script Supervisor &amp; Dailies Ledger (^)">\n'
+        '              📋 Script Sup [^]\n'
+        '            </button>'
+    )
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="audio",
+        btn_id="btn-v223-foley-me",
+        button_html=foley_btn,
+        hotkey_label="[&amp;] Foley M&amp;E",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="prep",
+        btn_id="btn-v223-script-supervisor",
+        button_html=ss_btn,
+        hotkey_label="[^] Script Sup",
+    )
     return updated
 
 
 def _inject_v224_toolbar_launchers(toolbar_html: str, v224_bundle: Dict[str, str]) -> str:
-    """Injects v2.24.0 Rights & Claims [$] (Prep) and Power & DMX [*] (Camera) launchers."""
-    updated = toolbar_html
-    if 'id="btn-v224-rights-claims"' not in updated and v224_bundle.get("btn_rights_claims"):
-        updated = re.sub(
-            r'(<button[^>]*id="dept-toggle-prep"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
-            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
-            updated,
-            count=1,
-            flags=re.DOTALL,
-        )
-        updated = re.sub(
-            r'(<div[^>]*id="dept-tray-prep"[^>]*>.*?)(          </div>)',
-            lambda m: f"{m.group(1)}{v224_bundle['btn_rights_claims']}\n{m.group(2)}",
-            updated,
-            count=1,
-            flags=re.DOTALL,
-        )
+    """Injects Rights & Claims [$] (Prep) and Power & DMX [*] (Camera) launchers."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="prep",
+        btn_id="btn-v224-rights-claims",
+        button_html=v224_bundle.get("btn_rights_claims", ""),
+        hotkey_label="[$] Rights/Claims",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="camera",
+        btn_id="btn-v224-power-dmx",
+        button_html=v224_bundle.get("btn_power_dmx", ""),
+        hotkey_label="[*] Power/DMX",
+    )
+    return updated
 
-    if 'id="btn-v224-power-dmx"' not in updated and v224_bundle.get("btn_power_dmx"):
-        updated = re.sub(
-            r'(<button[^>]*id="dept-toggle-camera"[^>]*>.*?<span class="dept-count">)(\d+)(</span>)',
-            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
-            updated,
-            count=1,
-            flags=re.DOTALL,
-        )
-        updated = re.sub(
-            r'(<div[^>]*id="dept-tray-camera"[^>]*>.*?)(          </div>)',
-            lambda m: f"{m.group(1)}{v224_bundle['btn_power_dmx']}\n{m.group(2)}",
-            updated,
-            count=1,
-            flags=re.DOTALL,
-        )
 
-    if "[$] Rights/Claims" not in updated and 'class="hud-hotkeys"' in updated:
-        updated = updated.replace(
-            "[^] Script Sup · ",
-            "[$] Rights/Claims · [*] Power/DMX · [^] Script Sup · ",
-            1,
-        )
+def _inject_v225_toolbar_launchers(toolbar_html: str, v225_bundle: Dict[str, str]) -> str:
+    """Injects VFX Turnover [!] (Delivery) and Insurance COI & Wrap [_] (Prep) launchers."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="delivery",
+        btn_id="btn-v225-vfx-turnover",
+        button_html=v225_bundle.get("btn_vfx_turnover", ""),
+        hotkey_label="[!] VFX Turnover",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="prep",
+        btn_id="btn-v225-insurance-wrap",
+        button_html=v225_bundle.get("btn_insurance_wrap", ""),
+        hotkey_label="[_] COI &amp; Wrap",
+    )
     return updated
 
 
@@ -1409,6 +1433,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v222 import build_v222_hud_bundle
     from omni_director.tools.html_hud_v223 import build_v223_hud_bundle
     from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
+    from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1488,6 +1513,12 @@ def compile_storyboard_html(
     v224_css = v224_bundle["css"]
     v224_modals_html = v224_bundle["html"]
     v224_js = v224_bundle["js"]
+
+    v225_bundle = build_v225_hud_bundle(bible, scenes_payload=scenes_payload)
+    v212_toolbar_html = _inject_v225_toolbar_launchers(v212_toolbar_html, v225_bundle)
+    v225_css = v225_bundle["css"]
+    v225_modals_html = v225_bundle["modals_html"]
+    v225_js = v225_bundle["scripts_html"]
     
 
     # Serialize bible for client-side export
@@ -5054,6 +5085,7 @@ def compile_storyboard_html(
     {v222_css}
     {v223_css}
     {v224_css}
+    {v225_css}
   </style>
 </head>
 <body>
@@ -6663,6 +6695,7 @@ def compile_storyboard_html(
 {v222_modals_html}
 {v223_modals_html}
 {v224_modals_html}
+{v225_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9311,6 +9344,7 @@ def compile_storyboard_html(
     {v222_js}
     {v223_js}
     {v224_js}
+    {v225_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       if (!Array.isArray(window.__omniHudModals)) return false;
@@ -9360,8 +9394,10 @@ def compile_storyboard_html(
       const foleyMeOpen = (typeof v223FoleyMeOpen !== 'undefined') && v223FoleyMeOpen;
       const rightsClaimsOpen = (typeof v224RightsClaimsOpen !== 'undefined') && v224RightsClaimsOpen;
       const powerDmxOpen = (typeof v224PowerDmxOpen !== 'undefined') && v224PowerDmxOpen;
+      const vfxTurnoverOpen = (typeof v225VfxTurnoverOpen !== 'undefined') && v225VfxTurnoverOpen;
+      const insuranceWrapOpen = (typeof v225InsuranceWrapOpen !== 'undefined') && v225InsuranceWrapOpen;
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && typeof m.isOpenFn === 'function' && m.isOpenFn());
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9404,17 +9440,19 @@ def compile_storyboard_html(
       if (exceptKey !== 'foleyme' && foleyMeOpen && typeof toggleV223FoleyMeHUD === 'function') toggleV223FoleyMeHUD(false);
       if (exceptKey !== 'rightsclaims' && rightsClaimsOpen && typeof toggleV224RightsClaimsHUD === 'function') toggleV224RightsClaimsHUD(false);
       if (exceptKey !== 'powerdmx' && powerDmxOpen && typeof toggleV224PowerDmxHUD === 'function') toggleV224PowerDmxHUD(false);
+      if (exceptKey !== 'vfxturnover' && vfxTurnoverOpen && typeof toggleV225VfxTurnoverHUD === 'function') toggleV225VfxTurnoverHUD(false);
+      if (exceptKey !== 'insurancewrap' && insuranceWrapOpen && typeof toggleV225InsuranceWrapHUD === 'function') toggleV225InsuranceWrapHUD(false);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
 
-    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, Escape)
+    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, !, _, Escape)
     window.addEventListener('keydown', (e) => {{
       if (e.key === 'Tab' && typeof _handleModalTabFocusTrap === 'function' && _handleModalTabFocusTrap(e)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') {{
         const regOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && typeof m.isOpenFn === 'function' && m.isOpenFn());
-        const anyModal = closeSecondaryOpenHUDs() || regOpen || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen) || (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen) || (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen);
+        const anyModal = closeSecondaryOpenHUDs() || regOpen || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen) || (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen) || (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen) || (typeof v225VfxTurnoverOpen !== "undefined" && v225VfxTurnoverOpen) || (typeof v225InsuranceWrapOpen !== "undefined" && v225InsuranceWrapOpen);
         if (isReframeHUDOpen) toggleReframeHUD();
         if (isQcHUDOpen) toggleQcHUD();
         if (isBlockingHUDOpen) toggleBlockingHUD();
@@ -9444,6 +9482,8 @@ def compile_storyboard_html(
         if (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen && typeof toggleV223FoleyMeHUD === "function") toggleV223FoleyMeHUD(false);
         if (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen && typeof toggleV224RightsClaimsHUD === "function") toggleV224RightsClaimsHUD(false);
         if (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen && typeof toggleV224PowerDmxHUD === "function") toggleV224PowerDmxHUD(false);
+        if (typeof v225VfxTurnoverOpen !== "undefined" && v225VfxTurnoverOpen && typeof toggleV225VfxTurnoverHUD === "function") toggleV225VfxTurnoverHUD(false);
+        if (typeof v225InsuranceWrapOpen !== "undefined" && v225InsuranceWrapOpen && typeof toggleV225InsuranceWrapHUD === "function") toggleV225InsuranceWrapHUD(false);
         _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
@@ -9513,6 +9553,8 @@ def compile_storyboard_html(
       else if (e.key === '&' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV223FoleyMeHUD === 'function') toggleV223FoleyMeHUD(); }}
       else if (e.key === '$' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV224RightsClaimsHUD === 'function') toggleV224RightsClaimsHUD(); }}
       else if (e.key === '*' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV224PowerDmxHUD === 'function') toggleV224PowerDmxHUD(); }}
+      else if (e.key === '!' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV225VfxTurnoverHUD === 'function') toggleV225VfxTurnoverHUD(); }}
+      else if (e.key === '_' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV225InsuranceWrapHUD === 'function') toggleV225InsuranceWrapHUD(); }}
     }});
 
     // Initialize first frame and default look
@@ -9530,6 +9572,7 @@ def compile_storyboard_html(
       if (typeof initV222HUDs === 'function') initV222HUDs();
       if (typeof initV223HUDs === 'function') initV223HUDs();
       if (typeof initV224HUDs === 'function') initV224HUDs();
+      if (typeof initV225HUDs === 'function') initV225HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

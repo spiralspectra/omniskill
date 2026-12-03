@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Manifest Version**: `2.24.0`
+- **Manifest Version**: `2.25.0`
 - **Domain Archetype**: `automotive_robotics`
 - **Total Script Eighths**: `2/8 pp`
 - **Circled Prints**: `2` across `4` setups

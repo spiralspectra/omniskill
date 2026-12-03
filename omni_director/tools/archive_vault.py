@@ -263,6 +263,15 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "dmx512_universe_patch.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
     "power_load_phase_schedule.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
     "green_production_carbon_audit.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-049: VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid
+    "vfx_turnover_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "vfx_pull_list.ale": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "vfx_shotgrid_bids.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "vfx_turnover_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-050: Production Insurance COI, Guild Fringe & Wrap Cost Variance
+    "insurance_wrap_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "wrap_actuals_variance.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "guild_fringe_coi_checklist.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {

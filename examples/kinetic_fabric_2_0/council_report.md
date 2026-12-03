@@ -1,6 +1,6 @@
 # Product Council Audit Report: The Kinetic Fabric: Grounded Innovation
 
-**Version**: 2.24.0 | **Timestamp**: `2026-12-02T10:17:47.872861+00:00`
+**Version**: 2.25.0 | **Timestamp**: `2026-12-03T09:44:30.084085+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 65 | FDE review completed with score 25.0/25.0. 65 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 46 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 44 | Strategist review completed with score 25.0/25.0 (Domain: kinetic_action). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 59 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 69 | FDE review completed with score 25.0/25.0. 69 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 49 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 46 | Strategist review completed with score 25.0/25.0 (Domain: kinetic_action). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 68 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -55,6 +55,8 @@
 - [INFO] **foley_me_delivery**: Foley Contact-Frame & International M&E deliverables verified on disk: foley_me_manifest.json, foley_cue_sheet.csv, daw_track_sheet.csv, me_international_qc_report.md.
 - [INFO] **rights_claims_delivery**: Rights, Legal Supers & Licensing deliverables verified on disk: rights_claims_manifest.json, legal_supers_clearance.csv, music_talent_licensing_schedule.csv, bla_clearcast_compliance_report.md.
 - [INFO] **power_dmx_delivery**: Power Load, DMX512 Patch & Carbon Sustainability deliverables verified on disk: power_dmx_sustainability.json, dmx512_universe_patch.csv, power_load_phase_schedule.csv, green_production_carbon_audit.md.
+- [INFO] **vfx_turnover_delivery**: VFX Shot Turnover, Handle-Pull ALE & Vendor Bid deliverables verified on disk: vfx_turnover_manifest.json, vfx_pull_list.ale, vfx_shotgrid_bids.csv, vfx_turnover_brief.md.
+- [INFO] **insurance_wrap_delivery**: Insurance COI, Guild Fringe & Wrap Variance deliverables verified on disk: insurance_wrap_manifest.json, wrap_actuals_variance.csv, guild_fringe_coi_checklist.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (4 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 4 scenes, manifest_signed=True).
@@ -66,13 +68,13 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (4 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=16).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (4 cues, max_wpm=107.1, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=e72962467334..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=fb25767f14aa..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (4 job(s), 2026 Model Matrix compliant, overall_qa_score=94.3, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-fb6586d0a3, 12 board(s), domain=kinetic_action).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-9f0cd7ee2a93, assets=14 with 64-char SHA-256 digests, cpls=10).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=1, scene_profiles=4, monotonic_keyframes=16).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-23f30d02, scene_scopes=4, mean_dE2000=1.86).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-52370e71, oxum=613090.177, entries=177 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-e45e0208, oxum=642761.184, entries=184 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Aerodynamic Wind Tunnel Test Lab, solar_points=15, peak=131.9kW, gen=189.7kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=45, min_clearance=1.79m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.233, solve_passed=True).
@@ -81,6 +83,8 @@
 - [INFO] **foley_me_schema**: MasterFoleyMeManifest verified (scenes=4, tracks=6, cues=20, max_bleed=-74.46dBFS <= -60.0, me_gate_passed=True).
 - [INFO] **rights_claims_schema**: MasterRightsClaimsManifest verified (scenes=4, claims=4, readable=4/4, blocked=0, c2pa_ok=True, music_ok=True).
 - [INFO] **power_dmx_schema**: MasterPowerDmxSustainabilityManifest verified (scenes=4, dmx_collisions=0, nec_safe=True, co2e=6.272kg, savings=85.9%).
+- [INFO] **vfx_turnover_schema**: MasterVfxTurnoverManifest verified (shots=4, handles=+12f, vendor_bid=$8,910.00, within_aicp_vfx_budget=True).
+- [INFO] **insurance_wrap_schema**: MasterInsuranceWrapManifest verified (coi=5 cleared, fringes=3, wrap_status=UNDER_BUDGET, variance=-11.73%).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -108,7 +112,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=250.0 Mbps <= 250.0 Mbps, assets=14, cpls=10).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=3.00, EV jump ceiling=0.75 stops, mean_dE2000=1.86).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-52370e71, oxum=613090.177, artifacts=177).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-e45e0208, oxum=642761.184, artifacts=184).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Aerodynamic Wind Tunnel Test Lab, solar_points=15, peak=131.9kW, gen=189.7kVA, max_dBA=46.6<=54.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=4, rmse_px=0.233, solve_passed=True).
@@ -117,6 +121,8 @@
 - [INFO] **foley_me_schema_compliance**: Foley Contact-Frame & International M&E contract verified (scenes=4, max_bleed=-74.46dBFS <= -60.0, me_gate_passed=True).
 - [INFO] **rights_claims_schema_compliance**: Commercial Rights & Legal Supers contract verified (scenes=4, readable=4/4, blocked=0, c2pa_ok=True).
 - [INFO] **power_dmx_schema_compliance**: Set Power Load, DMX512 & Sustainability contract verified (scenes=4, collisions=0, nec_safe=True, co2e=6.272kg).
+- [INFO] **vfx_turnover_schema_compliance**: VFX Shot Turnover & Handle-Pull contract verified (shots=4, handles>=8f, missing_refs=0, within_budget=True).
+- [INFO] **insurance_wrap_schema_compliance**: Production Insurance COI & Wrap Variance contract verified (coi=5, cleared=True, wrap_status=UNDER_BUDGET).
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 4 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 4 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 4 scene(s).
@@ -129,6 +135,7 @@
 - [INFO] **audit_report_matchmove_and_prompt_ab_compliance**: Bundle audit_reports verified matchmove_compliant=True and prompt_ab_compliant=True across 4 scene(s).
 - [INFO] **audit_report_script_supervisor_and_foley_me_compliance**: Bundle audit_reports verified script_supervisor_compliant=True and foley_me_compliant=True across 4 scene(s).
 - [INFO] **audit_report_rights_claims_and_power_dmx_compliance**: Bundle audit_reports verified rights_claims_compliant=True and power_dmx_compliant=True across 4 scene(s).
+- [INFO] **audit_report_vfx_turnover_and_insurance_wrap_compliance**: Bundle audit_reports verified vfx_turnover_compliant=True and insurance_wrap_compliant=True across 4 scene(s).
 
 ### COUNCIL-STRATEGIST
 - [INFO] **domain_color_grading**: Deterministic ASC CDL look preset aligned: 'ColorLookPreset.TEAL_AND_ORANGE_BLOCKBUSTER' for domain 'kinetic_action'.
@@ -165,7 +172,7 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'kinetic_action' (profile=ST_2067_21_App2E, cpls=10, deduplicated_picture_reuse_pct=90.0%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'kinetic_action' (register=TENOR, music_duck=-9.5 dB, ad_ducking_kfs=16).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'kinetic_action' (std=bt2020_pq, dE2000<=3.00, EV<=0.75).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'kinetic_action' (retention_tier=campaign_2_year, rights_expiry=2028-12-01).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'kinetic_action' (retention_tier=campaign_2_year, rights_expiry=2028-12-02).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'kinetic_action' (env=led_volume_hybrid, permit=special_pyro_aerial_21day, ceiling=54.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'kinetic_action' (up_axis=Y, min_stage_clearance_m=1.79m >= 1.00m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'kinetic_action' (shutter=global_shutter, rmse=0.233px <= 0.65px).
@@ -174,6 +181,8 @@
 - [INFO] **domain_foley_me_calibration**: Foley & International M&E calibrated for 'kinetic_action' (surface=wet_asphalt, max_bleed=-74.46dBFS <= -60.0, me_gate_passed=True).
 - [INFO] **domain_rights_claims_calibration**: Commercial Rights & Legal Supers calibrated for 'kinetic_action' (reg=FTC / Clearcast / SAG-AFTRA, claims=4/4, blocked=0, c2pa_aligned=True).
 - [INFO] **domain_power_dmx_calibration**: Power Load, DMX512 & Carbon Sustainability calibrated for 'kinetic_action' (source=hvo100_renewable_diesel_gen, voltage=v208_three_phase_wye, dmx_col=0, nec_safe=True, savings=85.9%, tier=ema_gold_seal).
+- [INFO] **domain_vfx_turnover_calibration**: VFX Shot Turnover & Vendor Bid calibrated for 'kinetic_action' (shots=4, handles=+12f, bid=$8,910.00, within_budget=True).
+- [INFO] **domain_insurance_wrap_calibration**: Production Insurance COI, Guild Fringe & Wrap Readiness calibrated for 'kinetic_action' (coi_cleared=True, wrap_status=UNDER_BUDGET, variance=-11.73%).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'kinetic_action' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -219,23 +228,32 @@
 - [INFO] **animatic_foley_me_hud**: Foley Contact-Frame & International M&E QC HUD verified (#btn-v223-foley-me / #v223FoleyMeModal / #v223-foley-me-svg / Command Palette 'foleyme').
 - [INFO] **animatic_rights_claims_hud**: Rights, Legal Supers & Licensing HUD verified (#btn-v224-rights-claims / #v224RightsClaimsModal / #v224-rights-claims-svg / Command Palette 'rightsclaims').
 - [INFO] **animatic_power_dmx_hud**: Set Power Load, DMX512 & Carbon Sustainability HUD verified (#btn-v224-power-dmx / #v224PowerDmxModal / #v224-power-dmx-svg / Command Palette 'powerdmx').
+- [INFO] **animatic_vfx_turnover_hud**: VFX Shot Turnover & Plate Pull List HUD verified (#btn-v225-vfx-turnover / #v225VfxTurnoverModal / #v225-vfx-timeline-svg / Command Palette 'vfxturnover').
+- [INFO] **animatic_insurance_wrap_hud**: Production Insurance COI, Guild Fringe & Wrap Variance HUD verified (#btn-v225-insurance-wrap / #v225InsuranceWrapModal / #v225-wrap-variance-svg / Command Palette 'insurancewrap').
 - [INFO] **animatic_register_hud_modal**: Cross-cutting registerHudModal registry verified in compiled animatic.
 - [INFO] **animatic_zindex_layering**: Cross-cutting modal/HUD CSS z-index layering verified positive.
 - [INFO] **animatic_departmental_toolbar**: Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).
 - [INFO] **animatic_blocking_dialogs**: Zero blocking JS dialog calls (alert/confirm/prompt) verified.
-- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 78 key checks.
-- [INFO] **animatic_hotkeys_wn**: Blocking [W] and Client Review [N] keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_yz**: C2PA Provenance [Y] and On-Set Safety JSA [Z] keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_ij**: Localization & ADR [I] and Editorial Spotting [J] keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_eq_quote**: Motion Graphics Studio [=] and OTIO Coherence Matrix ['] global keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_backtick_minus**: Live-Render Jobs [`] and Director Pitch Treatment [-] global keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_braces**: IMF/DCP Mastering [}] and Voice Casting & Ducking [{] global keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_plus_colon**: Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_hash_pct**: VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.
-- [INFO] **animatic_hotkeys_caret_amp**: Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.
+- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 80 key checks.
+- [INFO] **animatic_hotkeys_wn**: Blocking HUD [W], Client Review HUD [N] global keyboard hotkeys verified (v212).
+- [INFO] **animatic_hotkeys_yz**: C2PA Provenance HUD [Y], On-Set Safety JSA HUD [Z] global keyboard hotkeys verified (v213).
+- [INFO] **animatic_hotkeys_ij**: Localization & ADR HUD [I], Editorial Spotting HUD [J] global keyboard hotkeys verified (v214).
+- [INFO] **animatic_hotkeys_s3d_ad_palette**: S3D Spatial Video HUD []], Accessibility & AD HUD [[], HUD Command Palette [/] global keyboard hotkeys verified (v215).
+- [INFO] **animatic_hotkeys_art_econ**: Art & Wardrobe Continuity HUD [\], Render Economics HUD [;] global keyboard hotkeys verified (v216).
+- [INFO] **animatic_hotkeys_eq_quote**: Motion Graphics Studio HUD [=], OTIO Coherence Matrix HUD ['] global keyboard hotkeys verified (v217).
+- [INFO] **animatic_hotkeys_backtick_minus**: Live-Render Jobs HUD [`], Director Pitch Treatment HUD [-] global keyboard hotkeys verified (v218).
+- [INFO] **animatic_hotkeys_braces**: IMF/DCP Mastering HUD [}], Voice Casting & Ducking HUD [{] global keyboard hotkeys verified (v219).
+- [INFO] **animatic_hotkeys_plus_colon**: Colorist Scopes HUD [+], RFC 8493 Archive Vault HUD [:] global keyboard hotkeys verified (v220).
+- [INFO] **animatic_hotkeys_at_tilde**: Location Scout & Solar HUD [@], OpenUSD 3D Stage HUD [~] global keyboard hotkeys verified (v221).
+- [INFO] **animatic_hotkeys_hash_pct**: VFX Matchmove HUD [#], Prompt A/B Coherence HUD [%] global keyboard hotkeys verified (v222).
+- [INFO] **animatic_hotkeys_caret_amp**: Script Supervisor & Dailies HUD [^], Foley & M&E QC HUD [&] global keyboard hotkeys verified (v223).
+- [INFO] **animatic_hotkeys_dollar_star**: Rights & Claims HUD [$], Set Power & DMX512 HUD [*] global keyboard hotkeys verified (v224).
+- [INFO] **animatic_hotkeys_bang_underscore**: VFX Shot Turnover HUD [!], Insurance COI & Wrap Variance HUD [_] global keyboard hotkeys verified (v225).
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($366,307.24 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (4/4 >= 30.0px, blocked=0).
 - [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
+- [INFO] **ux_vfx_turnover_readiness**: VFX Shot Turnover telemetry verified (handles=+12f, missing_refs=0, within_budget=True).
+- [INFO] **ux_insurance_wrap_readiness**: Insurance COI & Wrap Variance telemetry verified (coi_cleared=True, wrap_status=UNDER_BUDGET).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -291,3 +309,5 @@
 | `PM-FEAT-046` | **P0** | `implemented` | **Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix**: Implement FoleySurfaceMaterialEnum, FoleySyncClassEnum, MeBleedStatusEnum, FoleyContactCueSpec, DawTrackBusSpec, SceneMeDeliverySpec, and MasterFoleyMeManifest schemas (master_foley_me / scene.foley_me_spec); omni_director.tools.foley_me_delivery (compile_foley_me_manifest, compute_foley_contact_frames, estimate_dialogue_bleed_isolation_db, compute_me_stem_lufs, export_foley_me_json, export_foley_cue_sheet_csv, export_daw_track_sheet_csv, export_me_qc_report_md, export_foley_me_bundle); 6-domain calibration via get_domain_foley_me_profile() & hydrate_script_supervisor_and_foley_me_specs(); [FOLEY-ME: ...] telemetry token stripping; and the Foley Contact-Frame & International M&E QC HUD [&] (#v223FoleyMeModal, #btn-v223-foley-me, #v223-foley-me-svg). | `omni_director/schemas.py`, `omni_director/tools/foley_me_delivery.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v212.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v223.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-047` | **P0** | `implemented` | **Commercial Rights, Legal Disclaimer Supers & Music/Talent Clearance Engine**: Implement ClaimRiskTierEnum, ClearanceApprovalStatusEnum, MediaUsageTerritoryEnum, MusicRightsTypeEnum, LegalDisclaimerSuperSpec, TalentUsageRightSpec, MusicSyncLicenseSpec, SceneRightsClaimsSpec, and MasterRightsClaimsManifest schemas (master_rights_claims / scene.rights_claims_spec); omni_director.tools.rights_claims_clearance (compute_disclaimer_min_hold_sec, evaluate_disclaimer_readability, compile_rights_claims_manifest, export_rights_claims_json, export_legal_supers_csv, export_music_talent_licensing_csv, export_bla_clearcast_report_md, export_rights_claims_bundle); 6-domain calibration via get_domain_rights_claims_profile() & hydrate_rights_claims_and_power_dmx_specs(); [RIGHTS_CLAIMS: ...] telemetry token stripping; and the Rights & Claims HUD (#v224RightsClaimsModal, #btn-v224-rights-claims). | `omni_director/schemas.py`, `omni_director/tools/rights_claims_clearance.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v224.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
 | `PM-FEAT-048` | **P0** | `implemented` | **Set Power Load, DMX512 Patching & Carbon Sustainability Telemetry Engine**: Implement PowerSourceTypeEnum, VoltageSystemEnum, DmxProtocolEnum, GreenCertificationTierEnum, DmxPatchChannelSpec, PhaseLoadBalanceSpec, ScenePowerDmxSpec, and MasterPowerDmxSustainabilityManifest schemas (master_power_dmx / scene.power_dmx_spec); omni_director.tools.power_dmx_sustainability (balance_three_phase_loads, allocate_dmx512_patches, detect_dmx_collisions, compute_scene_carbon_telemetry, compile_power_dmx_manifest, export_power_dmx_json, export_dmx_patch_csv, export_power_phase_csv, export_carbon_audit_md, export_power_dmx_bundle); 6-domain calibration via get_domain_power_dmx_profile() & hydrate_rights_claims_and_power_dmx_specs(); [POWER_DMX: ...] telemetry token stripping; and the Set Power & DMX512 Sustainability HUD (#v224PowerDmxModal, #btn-v224-power-dmx). | `omni_director/schemas.py`, `omni_director/tools/power_dmx_sustainability.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v216.py`, `omni_director/tools/html_hud_v224.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py` |
+| `PM-FEAT-049` | **P0** | `implemented` | **VFX Shot Turnover, Plate Pull List (ALE) & Vendor Bid Reconciliation Engine**: Implement VfxComplexityTierEnum, VfxShotTurnoverSpec, and MasterVfxTurnoverManifest schemas (master_vfx_turnover / scene.vfx_turnover_spec); omni_director.tools.vfx_turnover (format_vfx_turnover_token, synthesize_vfx_turnover_manifest, compile_vfx_turnover_manifest, export_vfx_turnover_json, export_vfx_pull_list_ale, export_vfx_shotgrid_bids_csv, export_vfx_turnover_brief_md, export_vfx_turnover_bundle); 6-domain calibration via get_domain_vfx_turnover_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); [VFX_TURNOVER: ...] telemetry token stripping; OTIO cross-department VFX_TURNOVER_VS_EDITORIAL_AICP coherence check; and the VFX Shot Turnover HUD (#v225VfxTurnoverModal, #btn-v225-vfx-turnover, #v225-vfx-timeline-svg). | `omni_director/schemas.py`, `omni_director/tools/vfx_turnover.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v225.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
+| `PM-FEAT-050` | **P0** | `implemented` | **Production Insurance (COI/E&O), Guild Signatory Fringe & Wrap Actualization Ledger**: Implement InsuranceCoverageTypeEnum, GuildSignatoryUnionEnum, WrapVarianceStatusEnum, CoiPolicyRequirement, GuildFringeBreakdown, WrapCostVarianceLine, and MasterInsuranceWrapManifest schemas (master_insurance_wrap); omni_director.tools.insurance_wrap_actuals (format_insurance_wrap_token, synthesize_insurance_wrap_manifest, compile_insurance_wrap_manifest, export_insurance_wrap_json, export_wrap_actuals_variance_csv, export_guild_fringe_coi_checklist_md, export_insurance_wrap_bundle); 6-domain calibration via get_domain_insurance_wrap_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); [INSURANCE_WRAP: ...] telemetry token stripping; OTIO cross-department INSURANCE_WRAP_VS_RISK_BUDGET coherence check; and the Insurance COI & Wrap Variance HUD (#v225InsuranceWrapModal, #btn-v225-insurance-wrap, #v225-wrap-variance-svg). | `omni_director/schemas.py`, `omni_director/tools/insurance_wrap_actuals.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v225.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |

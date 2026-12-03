@@ -37,6 +37,7 @@ from omni_director.schemas import (
     MasterColorScopesManifest,
     MasterFoleyMeManifest,
     MasterImfDcpManifest,
+    MasterInsuranceWrapManifest,
     MasterLocationScoutManifest,
     MasterMatchmoveManifest,
     MasterOtioCoherenceManifest,
@@ -46,6 +47,7 @@ from omni_director.schemas import (
     MasterRightsClaimsManifest,
     MasterScriptSupervisorManifest,
     MasterUsdStageManifest,
+    MasterVfxTurnoverManifest,
     MasterVoiceDuckingManifest,
     MatchmoveSolveStatusEnum,
     MeBleedStatusEnum,
@@ -88,11 +90,14 @@ from omni_director.schemas import (
     TreatmentSlideTypeEnum,
     TypographyPlacementSpec,
     UsdUpAxisEnum,
+    VfxComplexityTierEnum,
+    VfxShotTurnoverSpec,
     VisemeClassEnum,
     VisemeLipSyncCue,
     VocalRegisterEnum,
     VoiceCastingProfile,
     VoltageSystemEnum,
+    WrapVarianceStatusEnum,
 )
 from omni_director.tools.optical_lens import format_optical_prompt_token
 from omni_director.tools.dof_simulator import format_dof_prompt_token
@@ -483,6 +488,106 @@ def _format_power_dmx_token_safe(
     return (
         f"[POWER_DMX: SC{scene_index:02d} | 4982W | kva=5.24 | imbal=1.8% | "
         f"dmx_col=0 | co2e=1.00kg | safe=True]"
+    )
+
+
+def _format_vfx_turnover_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [VFX_TURNOVER: ...] telemetry token using lazy import (PM-FEAT-049)."""
+    vt_spec: Optional[VfxShotTurnoverSpec] = None
+    sc_idx = 1
+    if isinstance(scene, VfxShotTurnoverSpec):
+        vt_spec = scene
+        sc_idx = int(getattr(vt_spec, "scene_index", 1) or 1)
+    elif scene is not None:
+        vt_spec = getattr(scene, "vfx_turnover_spec", None)
+        sc_idx = int(getattr(scene, "scene_index", 1) or 1)
+
+    master_vt = (
+        bible
+        if isinstance(bible, MasterVfxTurnoverManifest)
+        else getattr(bible, "master_vfx_turnover", None) if bible is not None else None
+    )
+    if vt_spec is None and master_vt is not None:
+        for shot in (getattr(master_vt, "shot_specs", None) or []):
+            if getattr(shot, "scene_index", None) == sc_idx:
+                vt_spec = shot
+                break
+
+    if vt_spec is not None:
+        try:
+            from omni_director.tools.vfx_turnover import format_vfx_turnover_token
+
+            return format_vfx_turnover_token(vt_spec)
+        except Exception:
+            pass
+        tier_val = (
+            vt_spec.complexity_tier.value
+            if hasattr(vt_spec.complexity_tier, "value")
+            else str(vt_spec.complexity_tier)
+        )
+        refs = []
+        if getattr(vt_spec, "requires_hdri_dome", False):
+            refs.append("HDRI")
+        if getattr(vt_spec, "requires_macbeth_chart", False):
+            refs.append("MACBETH")
+        if getattr(vt_spec, "requires_cleanplate", False):
+            refs.append("CLEAN")
+        if getattr(vt_spec, "requires_lidar_scan", False):
+            refs.append("LIDAR")
+        if getattr(vt_spec, "requires_matchmove_chan", False):
+            refs.append("CHAN")
+        ref_summary = "+".join(refs) if refs else "NONE"
+        return (
+            f"[VFX_TURNOVER: shot={vt_spec.shot_id} | tier={tier_val} | "
+            f"pull={vt_spec.pull_start_frame}-{vt_spec.pull_end_frame} "
+            f"(+{vt_spec.head_handle_frames}/+{vt_spec.tail_handle_frames}) | "
+            f"cs=ACEScg | ref={ref_summary} | bid=${float(vt_spec.estimated_shot_cost_usd):,.0f}]"
+        )
+
+    return (
+        f"[VFX_TURNOVER: shot=SH_{sc_idx:03d}_010 | tier=COMP_CLEANUP | "
+        f"pull=1001-1208 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$850]"
+    )
+
+
+def _format_insurance_wrap_token_safe(
+    bible: Optional[Any],
+) -> str:
+    """Safely formats the [INSURANCE_WRAP: ...] telemetry token using lazy import (PM-FEAT-050)."""
+    iw_manifest = (
+        bible
+        if isinstance(bible, MasterInsuranceWrapManifest)
+        else getattr(bible, "master_insurance_wrap", None) if bible is not None else None
+    )
+    if iw_manifest is not None:
+        try:
+            from omni_director.tools.insurance_wrap_actuals import format_insurance_wrap_token
+
+            return format_insurance_wrap_token(iw_manifest)
+        except Exception:
+            pass
+        policies = list(getattr(iw_manifest, "coi_policies", None) or [])
+        total = len(policies)
+        cleared = sum(1 for p in policies if bool(getattr(p, "endorsement_cleared", True)))
+        status_val = (
+            iw_manifest.wrap_status.value
+            if hasattr(iw_manifest.wrap_status, "value")
+            else str(iw_manifest.wrap_status)
+        )
+        return (
+            f"[INSURANCE_WRAP: coi={'CLEARED' if iw_manifest.all_coi_eo_cleared else 'HOLD'} "
+            f"({cleared}/{total}) | union=IATSE_AICP | "
+            f"fringe=${float(iw_manifest.total_fringe_usd):,.0f} | "
+            f"actual=${float(iw_manifest.total_actual_committed_usd):,.0f} | "
+            f"var={float(iw_manifest.net_variance_pct):+.1f}% | status={status_val}]"
+        )
+
+    return (
+        "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=IATSE_AICP | "
+        "fringe=$4,100 | actual=$98,500 | var=-1.2% | status=UNDER_BUDGET]"
     )
 
 
@@ -2303,6 +2408,119 @@ def audit_omni_scene_prompt(
         details["power_dmx_reward"] = 1.0
         details["power_dmx_descriptor"] = pd_match.group(0)
 
+    # VFX Shot Turnover, Handle-Pull ALE & Vendor Bid (PM-FEAT-049)
+    master_vt_obj = (
+        kwargs.get("master_vfx_turnover")
+        or kwargs.get("vfx_turnover")
+        or (getattr(bible_ctx, "master_vfx_turnover", None) if bible_ctx is not None else None)
+    )
+    vt_scene_obj = (
+        (getattr(scene, "vfx_turnover_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("vfx_turnover_spec")
+        or kwargs.get("vfx_turnover_shot")
+    )
+    if vt_scene_obj is None and master_vt_obj is not None:
+        for sc_vt in (getattr(master_vt_obj, "shot_specs", None) or []):
+            if getattr(sc_vt, "scene_index", None) == effective_scene_index:
+                vt_scene_obj = sc_vt
+                break
+
+    vt_match = re.search(r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    if master_vt_obj is not None or vt_scene_obj is not None:
+        vt_errors_found: List[str] = []
+        if vt_scene_obj is not None:
+            h_frames = int(getattr(vt_scene_obj, "head_handle_frames", 0) or 0)
+            t_frames = int(getattr(vt_scene_obj, "tail_handle_frames", 0) or 0)
+            if h_frames < 8 or t_frames < 8:
+                vt_errors_found.append(
+                    f"Scene {effective_scene_index} VFX turnover handles ({h_frames}/{t_frames}) < 8 frames."
+                )
+            cut_span = max(
+                24,
+                int(getattr(vt_scene_obj, "cut_out_frame", 0) or 0)
+                - int(getattr(vt_scene_obj, "cut_in_frame", 0) or 0),
+            )
+            p_start = int(getattr(vt_scene_obj, "pull_start_frame", 1001) or 1001)
+            p_end = int(getattr(vt_scene_obj, "pull_end_frame", 0) or 0)
+            if p_end < p_start + cut_span + h_frames + t_frames - 1:
+                vt_errors_found.append(
+                    f"Scene {effective_scene_index} VFX pull frame range ({p_start}-{p_end}) is shorter than cut+handles."
+                )
+            if not getattr(vt_scene_obj, "requires_hdri_dome", True):
+                vt_errors_found.append(
+                    f"Scene {effective_scene_index} VFX turnover is missing HDRI dome reference flag."
+                )
+            has_mm_ctx = bool(
+                (isinstance(scene, ScenePromptSpec) and getattr(scene, "matchmove_solve_spec", None) is not None)
+                or (bible_ctx is not None and (getattr(bible_ctx, "master_matchmove", None) is not None or getattr(bible_ctx, "master_vfx_matchmove", None) is not None))
+            )
+            if has_mm_ctx and not getattr(vt_scene_obj, "requires_matchmove_chan", True):
+                vt_errors_found.append(
+                    f"Scene {effective_scene_index} VFX turnover is missing matchmove .chan reference flag."
+                )
+        if master_vt_obj is not None and int(getattr(master_vt_obj, "missing_reference_plates_count", 0) or 0) > 0:
+            vt_errors_found.append(
+                f"Master VFX turnover reports {int(getattr(master_vt_obj, 'missing_reference_plates_count', 0) or 0)} missing reference plate(s)."
+            )
+        if vt_errors_found:
+            details["vfx_turnover_compliant"] = False
+            warnings.append(f"VFX Turnover Warning: {' '.join(vt_errors_found)}")
+        elif not vt_match:
+            details["vfx_turnover_compliant"] = True
+            details["vfx_turnover_token_missing"] = True
+            warnings.append(
+                "VFX Turnover Warning: Scene vfx_turnover_spec is missing [VFX_TURNOVER: ...] telemetry token."
+            )
+        else:
+            details["vfx_turnover_compliant"] = True
+            details["vfx_turnover_reward"] = 1.0
+            details["vfx_turnover_descriptor"] = _format_vfx_turnover_token_safe(
+                vt_scene_obj or scene, bible_ctx or master_vt_obj
+            )
+    elif vt_match:
+        details["vfx_turnover_compliant"] = True
+        details["vfx_turnover_reward"] = 1.0
+        details["vfx_turnover_descriptor"] = vt_match.group(0)
+
+    # Production Insurance COI, Guild Fringe & Wrap Cost Variance (PM-FEAT-050)
+    master_iw_obj = (
+        kwargs.get("master_insurance_wrap")
+        or kwargs.get("insurance_wrap")
+        or (getattr(bible_ctx, "master_insurance_wrap", None) if bible_ctx is not None else None)
+    )
+    iw_match = re.search(r"\[INSURANCE[-_ ]WRAP:?", prompt, re.IGNORECASE)
+    if master_iw_obj is not None:
+        iw_errors_found: List[str] = []
+        if not getattr(master_iw_obj, "all_coi_eo_cleared", True) or int(
+            getattr(master_iw_obj, "open_coi_blocks_count", 0) or 0
+        ) > 0:
+            iw_errors_found.append(
+                f"Insurance wrap has {int(getattr(master_iw_obj, 'open_coi_blocks_count', 0) or 0)} open COI/E&O block(s)."
+            )
+        w_status = getattr(master_iw_obj, "wrap_status", WrapVarianceStatusEnum.UNDER_BUDGET)
+        w_status_val = w_status.value if hasattr(w_status, "value") else str(w_status)
+        if w_status_val == WrapVarianceStatusEnum.OVERRUN_HOLD.value:
+            iw_errors_found.append(
+                f"Wrap actuals are in OVERRUN_HOLD ({float(getattr(master_iw_obj, 'net_variance_pct', 0.0)):+.1f}%)."
+            )
+        if iw_errors_found:
+            details["insurance_wrap_compliant"] = False
+            warnings.append(f"Insurance & Wrap Warning: {' '.join(iw_errors_found)}")
+        elif not iw_match:
+            details["insurance_wrap_compliant"] = True
+            details["insurance_wrap_token_missing"] = True
+            warnings.append(
+                "Insurance & Wrap Warning: Scene is missing [INSURANCE_WRAP: ...] telemetry token."
+            )
+        else:
+            details["insurance_wrap_compliant"] = True
+            details["insurance_wrap_reward"] = 1.0
+            details["insurance_wrap_descriptor"] = _format_insurance_wrap_token_safe(master_iw_obj)
+    elif iw_match:
+        details["insurance_wrap_compliant"] = True
+        details["insurance_wrap_reward"] = 1.0
+        details["insurance_wrap_descriptor"] = iw_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -2401,6 +2619,9 @@ def audit_omni_scene_prompt(
         "[foley-me:", "[foley_me:", "[foley me:",
         "[rights-claims:", "[rights_claims:", "[rights claims:",
         "[power-dmx:", "[power_dmx:", "[power dmx:",
+        "[vfx-turnover:", "[vfx_turnover:", "[vfx turnover:",
+        "[vfx-turnover-master:", "[vfx_turnover_master:",
+        "[insurance-wrap:", "[insurance_wrap:", "[insurance wrap:",
     ]
     has_camera = any(term in prompt.lower() for term in camera_terms)
     if craft_camera is not None:
@@ -2541,6 +2762,10 @@ def audit_omni_scene_prompt(
         if details.get("rights_claims_compliant"):
             score = min(100.0, score + 1.0)
         if details.get("power_dmx_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("vfx_turnover_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("insurance_wrap_compliant"):
             score = min(100.0, score + 1.0)
 
     drone_ok = (
@@ -3277,6 +3502,45 @@ def heal_omni_scene_prompt(
             )
         )
     )
+    vt_heal_init = (
+        (getattr(scene, "vfx_turnover_spec", None) if is_spec else None)
+        or (getattr(spec_context, "vfx_turnover_spec", None) if spec_context else None)
+        or kwargs.get("vfx_turnover_spec")
+        or kwargs.get("vfx_turnover_shot")
+    )
+    master_vt_heal_init = (
+        kwargs.get("master_vfx_turnover")
+        or kwargs.get("vfx_turnover")
+        or (getattr(bible_ctx_heal, "master_vfx_turnover", None) if bible_ctx_heal is not None else None)
+    )
+    needs_vfx_turnover_injection = bool(
+        (
+            is_spec
+            and (
+                vt_heal_init is None
+                or not re.search(r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+            )
+        )
+        or (
+            (vt_heal_init is not None or master_vt_heal_init is not None)
+            and (
+                not (current_audit.details or {}).get("vfx_turnover_compliant", True)
+                or not re.search(r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+            )
+        )
+    )
+    master_iw_heal_init = (
+        kwargs.get("master_insurance_wrap")
+        or kwargs.get("insurance_wrap")
+        or (getattr(bible_ctx_heal, "master_insurance_wrap", None) if bible_ctx_heal is not None else None)
+    )
+    needs_insurance_wrap_injection = bool(
+        (master_iw_heal_init is not None or (is_spec and bible_ctx_heal is not None))
+        and (
+            not (current_audit.details or {}).get("insurance_wrap_compliant", True)
+            or not re.search(r"\[INSURANCE[-_ ]WRAP:?", current_prompt, re.IGNORECASE)
+        )
+    )
 
     if (
         current_audit.passed
@@ -3313,6 +3577,8 @@ def heal_omni_scene_prompt(
         and not needs_foley_me_injection
         and not needs_rights_claims_injection
         and not needs_power_dmx_injection
+        and not needs_vfx_turnover_injection
+        and not needs_insurance_wrap_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -5618,6 +5884,145 @@ def heal_omni_scene_prompt(
             if "power_dmx" not in applied_patches:
                 applied_patches.append("power_dmx")
 
+        # 3aq. Inject / repair VFX Shot Turnover, Handle-Pull & Reference Tags (PM-FEAT-049)
+        master_vt_heal = (
+            kwargs.get("master_vfx_turnover")
+            or kwargs.get("vfx_turnover")
+            or (getattr(bible_ctx_heal, "master_vfx_turnover", None) if bible_ctx_heal is not None else None)
+        )
+        vt_heal = (
+            (getattr(scene, "vfx_turnover_spec", None) if is_spec else None)
+            or (getattr(spec_context, "vfx_turnover_spec", None) if spec_context else None)
+            or kwargs.get("vfx_turnover_spec")
+            or kwargs.get("vfx_turnover_shot")
+        )
+        vt_repaired = False
+        if master_vt_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.vfx_turnover import synthesize_vfx_turnover_manifest
+
+                master_vt_heal = synthesize_vfx_turnover_manifest(bible_ctx_heal)
+            except Exception:
+                pass
+        if vt_heal is None and master_vt_heal is not None:
+            for sc_vt in (getattr(master_vt_heal, "shot_specs", None) or []):
+                if getattr(sc_vt, "scene_index", None) == eff_scene_index:
+                    vt_heal = sc_vt.model_copy(deep=True)
+                    break
+        if vt_heal is None and is_spec:
+            sc_title_vt = str(getattr(scene, "scene_title", "") or f"Scene {eff_scene_index}")
+            vt_heal = VfxShotTurnoverSpec(
+                shot_id=f"SH_{eff_scene_index:03d}_010",
+                scene_index=eff_scene_index,
+                scene_title=sc_title_vt,
+                complexity_tier=VfxComplexityTierEnum.COMP_CLEANUP,
+                task_summary="ACEScg plate prep, HDRI dome & matchmove turnover",
+                cut_in_frame=0,
+                cut_out_frame=192,
+                head_handle_frames=8,
+                tail_handle_frames=8,
+                pull_start_frame=1001,
+                pull_end_frame=1001 + 192 + 8 + 8 - 1,
+                requires_hdri_dome=True,
+                requires_macbeth_chart=True,
+                requires_cleanplate=True,
+                requires_matchmove_chan=True,
+            )
+            vt_heal.vfx_token = _format_vfx_turnover_token_safe(vt_heal, bible_ctx_heal or master_vt_heal)
+            vt_repaired = True
+        if vt_heal is not None:
+            vt_heal = vt_heal.model_copy(deep=True)
+            cur_h = int(getattr(vt_heal, "head_handle_frames", 0) or 0)
+            cur_t = int(getattr(vt_heal, "tail_handle_frames", 0) or 0)
+            cut_span = max(
+                24,
+                int(getattr(vt_heal, "cut_out_frame", 0) or 0)
+                - int(getattr(vt_heal, "cut_in_frame", 0) or 0),
+            )
+            p_start = int(getattr(vt_heal, "pull_start_frame", 1001) or 1001)
+            new_h = max(8, cur_h)
+            new_t = max(8, cur_t)
+            min_pull_end = p_start + cut_span + new_h + new_t - 1
+            if (
+                cur_h < 8
+                or cur_t < 8
+                or int(getattr(vt_heal, "pull_end_frame", 0) or 0) < min_pull_end
+                or not getattr(vt_heal, "requires_hdri_dome", True)
+                or not getattr(vt_heal, "requires_matchmove_chan", True)
+                or not getattr(vt_heal, "requires_cleanplate", True)
+                or not getattr(vt_heal, "requires_macbeth_chart", True)
+            ):
+                vt_heal.head_handle_frames = new_h
+                vt_heal.tail_handle_frames = new_t
+                vt_heal.pull_start_frame = p_start
+                vt_heal.pull_end_frame = max(int(getattr(vt_heal, "pull_end_frame", 0) or 0), min_pull_end)
+                vt_heal.requires_hdri_dome = True
+                vt_heal.requires_matchmove_chan = True
+                vt_heal.requires_cleanplate = True
+                vt_heal.requires_macbeth_chart = True
+                vt_repaired = True
+            if vt_repaired or not getattr(vt_heal, "vfx_token", ""):
+                vt_heal.vfx_token = _format_vfx_turnover_token_safe(vt_heal, bible_ctx_heal or master_vt_heal)
+            if is_spec:
+                scene.vfx_turnover_spec = vt_heal
+            elif "vfx_turnover_spec" in kwargs:
+                kwargs["vfx_turnover_spec"] = vt_heal
+        if master_vt_heal is not None:
+            master_vt_heal = master_vt_heal.model_copy(deep=True)
+            if vt_heal is not None:
+                for i_vt, sc_vt in enumerate(master_vt_heal.shot_specs):
+                    if getattr(sc_vt, "scene_index", None) == eff_scene_index:
+                        master_vt_heal.shot_specs[i_vt] = vt_heal.model_copy(deep=True)
+                        break
+            master_vt_heal.default_handles_frames = max(
+                8, int(getattr(master_vt_heal, "default_handles_frames", 8) or 8)
+            )
+            master_vt_heal.missing_reference_plates_count = 0
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_vfx_turnover = master_vt_heal
+            if "master_vfx_turnover" in kwargs:
+                kwargs["master_vfx_turnover"] = master_vt_heal
+        if vt_repaired:
+            working_prompt = re.sub(
+                r"\s*\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_vfx_turnover" not in applied_patches:
+                applied_patches.append("healed_vfx_turnover")
+        if (vt_heal is not None or master_vt_heal is not None) and not re.search(
+            r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            vt_tok = _format_vfx_turnover_token_safe(vt_heal or scene, bible_ctx_heal or master_vt_heal)
+            working_prompt = working_prompt.rstrip() + f" {vt_tok}."
+            if "vfx_turnover" not in applied_patches:
+                applied_patches.append("vfx_turnover")
+
+        # 3ar. Preserve & attach Insurance Wrap COI / Variance token (PM-FEAT-050)
+        master_iw_heal = (
+            kwargs.get("master_insurance_wrap")
+            or kwargs.get("insurance_wrap")
+            or (getattr(bible_ctx_heal, "master_insurance_wrap", None) if bible_ctx_heal is not None else None)
+        )
+        if master_iw_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.insurance_wrap_actuals import synthesize_insurance_wrap_manifest
+
+                master_iw_heal = synthesize_insurance_wrap_manifest(bible_ctx_heal)
+                bible_ctx_heal.master_insurance_wrap = master_iw_heal
+                if "master_insurance_wrap" in kwargs:
+                    kwargs["master_insurance_wrap"] = master_iw_heal
+            except Exception:
+                pass
+        if master_iw_heal is not None and not re.search(
+            r"\[INSURANCE[-_ ]WRAP:?", working_prompt, re.IGNORECASE
+        ):
+            iw_tok = _format_insurance_wrap_token_safe(master_iw_heal)
+            working_prompt = working_prompt.rstrip() + f" {iw_tok}."
+            if "insurance_wrap" not in applied_patches:
+                applied_patches.append("insurance_wrap")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -5894,6 +6299,18 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "power_dmx_compliant", True)
         )
+        needs_vfx_turnover_still = bool(
+            (is_spec and getattr(scene, "vfx_turnover_spec", None) is None)
+            or (
+                (vt_heal is not None or master_vt_heal is not None or is_spec)
+                and not re.search(r"\[VFX[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not (current_audit.details or {}).get("vfx_turnover_compliant", True)
+        )
+        needs_insurance_wrap_still = bool(
+            (master_iw_heal is not None)
+            and not re.search(r"\[INSURANCE[-_ ]WRAP:?", working_prompt, re.IGNORECASE)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -5928,6 +6345,8 @@ def heal_omni_scene_prompt(
             and not needs_foley_me_still
             and not needs_rights_claims_still
             and not needs_power_dmx_still
+            and not needs_vfx_turnover_still
+            and not needs_insurance_wrap_still
         ):
             break
 
@@ -5998,7 +6417,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"LOCATION[-_]SCOUT|LOCATION\s+SCOUT|USD[-_]STAGE|USD\s+STAGE|"
     r"VFX[-_]MATCHMOVE|VFX\s+MATCHMOVE|PROMPT[-_]AB|PROMPT\s+AB|"
     r"SCRIPT[-_]SUPERVISOR|SCRIPT\s+SUPERVISOR|FOLEY[-_]ME|FOLEY\s+ME|"
-    r"RIGHTS[-_]CLAIMS|RIGHTS\s+CLAIMS|POWER[-_]DMX|POWER\s+DMX)\s*:[^\]]*\]\.?",
+    r"RIGHTS[-_]CLAIMS|RIGHTS\s+CLAIMS|POWER[-_]DMX|POWER\s+DMX|"
+    r"VFX[-_]TURNOVER(?:[-_]MASTER)?|VFX\s+TURNOVER(?:\s+MASTER)?|"
+    r"INSURANCE[-_]WRAP|INSURANCE\s+WRAP)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

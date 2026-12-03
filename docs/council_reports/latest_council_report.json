@@ -1,6 +1,6 @@
 {
-  "version": "2.24.0",
-  "timestamp": "2026-12-02T10:17:44.617183+00:00",
+  "version": "2.25.0",
+  "timestamp": "2026-12-03T09:44:27.061399+00:00",
   "doctor_passed": true,
   "gates_passed": true,
   "pm_persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
@@ -869,13 +869,63 @@
       ],
       "priority": "P0",
       "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-049",
+      "title": "VFX Shot Turnover, Plate Pull List (ALE) & Vendor Bid Reconciliation Engine",
+      "problem_statement": "VFX supervisors, post producers, and editorial conform teams lack deterministic SMPTE Avid Log Exchange (ALE) plate pull lists with >=8f head/tail frame handles, ACEScg 16-bit half-EXR color-pipeline specs, on-set reference plate checklists (HDRI, Macbeth, cleanplate, LiDAR, matchmove .chan), and ShotGrid vendor manday/rate reconciliation against AICP Section K VFX caps.",
+      "proposed_solution": "Implement VfxComplexityTierEnum, VfxShotTurnoverSpec, and MasterVfxTurnoverManifest schemas (master_vfx_turnover / scene.vfx_turnover_spec); omni_director.tools.vfx_turnover (format_vfx_turnover_token, synthesize_vfx_turnover_manifest, compile_vfx_turnover_manifest, export_vfx_turnover_json, export_vfx_pull_list_ale, export_vfx_shotgrid_bids_csv, export_vfx_turnover_brief_md, export_vfx_turnover_bundle); 6-domain calibration via get_domain_vfx_turnover_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); [VFX_TURNOVER: ...] telemetry token stripping; OTIO cross-department VFX_TURNOVER_VS_EDITORIAL_AICP coherence check; and the VFX Shot Turnover HUD (#v225VfxTurnoverModal, #btn-v225-vfx-turnover, #v225-vfx-timeline-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/vfx_turnover.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v225.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-050",
+      "title": "Production Insurance (COI/E&O), Guild Signatory Fringe & Wrap Actualization Ledger",
+      "problem_statement": "Executive producers, line producers, and agency business affairs teams lack automated Certificate of Insurance (COI) & Errors and Omissions (E&O) endorsement verification (General Liability, Equipment Floater, Aviation/Drone UAV, Stunt/Pyro), signatory guild fringe calculations (SAG-AFTRA, IATSE/AICP, DGA), and wrap cost actualization variance tracking against contingency.",
+      "proposed_solution": "Implement InsuranceCoverageTypeEnum, GuildSignatoryUnionEnum, WrapVarianceStatusEnum, CoiPolicyRequirement, GuildFringeBreakdown, WrapCostVarianceLine, and MasterInsuranceWrapManifest schemas (master_insurance_wrap); omni_director.tools.insurance_wrap_actuals (format_insurance_wrap_token, synthesize_insurance_wrap_manifest, compile_insurance_wrap_manifest, export_insurance_wrap_json, export_wrap_actuals_variance_csv, export_guild_fringe_coi_checklist_md, export_insurance_wrap_bundle); 6-domain calibration via get_domain_insurance_wrap_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); [INSURANCE_WRAP: ...] telemetry token stripping; OTIO cross-department INSURANCE_WRAP_VS_RISK_BUDGET coherence check; and the Insurance COI & Wrap Variance HUD (#v225InsuranceWrapModal, #btn-v225-insurance-wrap, #v225-wrap-variance-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/insurance_wrap_actuals.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v225.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
     }
   ],
   "metrics": {
-    "average_council_score": 100.0,
+    "average_council_score": 99.8,
     "minimum_scene_score": 100.0,
     "showcase_bundles_evaluated": 10,
-    "pm_features_implemented": 48
+    "pm_features_implemented": 50
   },
   "bundles": [
     {
@@ -926,6 +976,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -970,6 +1021,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -1061,13 +1113,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -1118,6 +1175,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -1162,6 +1220,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -1255,13 +1314,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -1312,6 +1376,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -1356,6 +1421,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -1449,13 +1515,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -1506,6 +1577,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -1550,6 +1622,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -1643,13 +1716,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -1700,6 +1778,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -1744,6 +1823,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -1837,13 +1917,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -1892,6 +1977,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -1935,6 +2021,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -2026,13 +2113,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -2081,6 +2173,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -2124,6 +2217,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -2215,13 +2309,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -2270,6 +2369,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -2313,6 +2413,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -2406,20 +2507,25 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
       "bundle_name": "culinary_matcha_asmr_2_0",
       "path": "examples/culinary_matcha_asmr_2_0",
       "domain_archetype": "culinary_asmr",
-      "council_score": 100.0,
+      "council_score": 98.0,
       "passed": true,
       "critical_findings_count": 0,
       "scene_scores": [
@@ -2461,6 +2567,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -2504,6 +2611,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -2597,13 +2705,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     },
     {
@@ -2652,6 +2765,7 @@
         "client_signoff_report_md",
         "coherence_matrix_json",
         "coherence_readiness_report_md",
+        "coi_fringe_md",
         "color_continuity_scopes_json",
         "continuity_log_csv",
         "continuity_manifest_json",
@@ -2695,6 +2809,7 @@
         "hdr10_json",
         "hlg_xml",
         "imf_dcp_manifest_json",
+        "insurance_wrap_json",
         "json",
         "legal_supers_clearance_csv",
         "lens",
@@ -2788,13 +2903,18 @@
         "tech_scout_report_md",
         "timeline_split_edits_edl",
         "usd_stage_manifest_json",
+        "vfx_bids_csv",
         "vfx_compositing_manifest.json",
         "vfx_matchmove_manifest_json",
+        "vfx_pull_ale",
+        "vfx_turnover_json",
+        "vfx_turnover_md",
         "voice_casting_script_json",
         "vp",
         "vtt",
         "wardrobe_prop_bible_json",
-        "webaudio_spatial_panner.json"
+        "webaudio_spatial_panner.json",
+        "wrap_actuals_csv"
       ]
     }
   ]

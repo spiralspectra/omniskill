@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — SEPHORA: London Pulse (Midnight Velvet)
 
-- **Manifest Version**: `2.24.0`
+- **Manifest Version**: `2.25.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Regulatory Body**: `EU Green Claims / FTC / ARPP`
 - **Total Legal Claims**: `4` (`4` readable >= 30.0px @ 1080p)

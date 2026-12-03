@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Artisanal Japanese Culinary Ceremonial M
 
-- **Manifest Version**: `2.24.0`
+- **Manifest Version**: `2.25.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Primary Power Source**: `bess_lithium_battery`
 - **Recommended Generator / BESS Capacity**: `19.52 kVA` / `62.73 kWh`

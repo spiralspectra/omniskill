@@ -594,6 +594,37 @@ from omni_director.tools.html_hud_v224 import (
     synthesize_v224_power_dmx_state,
     synthesize_v224_rights_claims_state,
 )
+from omni_director.tools.vfx_turnover import (
+    DEFAULT_PULL_START_FRAME,
+    DEFAULT_WORKING_COLORSPACE,
+    MIN_HANDLE_FRAMES,
+    compile_vfx_turnover_manifest,
+    export_vfx_pull_list_ale,
+    export_vfx_shotgrid_bids_csv,
+    export_vfx_turnover_brief_md,
+    export_vfx_turnover_bundle,
+    export_vfx_turnover_json,
+    format_vfx_turnover_token,
+    synthesize_vfx_turnover_manifest,
+)
+from omni_director.tools.insurance_wrap_actuals import (
+    VARIANCE_CATEGORIES,
+    compile_insurance_wrap_manifest,
+    export_guild_fringe_coi_checklist_md,
+    export_insurance_wrap_bundle,
+    export_insurance_wrap_json,
+    export_wrap_actuals_variance_csv,
+    format_insurance_wrap_token,
+    synthesize_insurance_wrap_manifest,
+)
+from omni_director.tools.html_hud_v225 import (
+    build_v225_hud_bundle,
+    build_v225_hud_css,
+    build_v225_hud_html,
+    build_v225_hud_js,
+    synthesize_v225_insurance_wrap_state,
+    synthesize_v225_vfx_turnover_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -1125,5 +1156,33 @@ __all__ = [
     "synthesize_v224_rights_claims_state",
     "synthesize_v224_power_dmx_state",
     "build_v224_hud_bundle",
+    # VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid (PM-FEAT-049)
+    "DEFAULT_PULL_START_FRAME",
+    "MIN_HANDLE_FRAMES",
+    "DEFAULT_WORKING_COLORSPACE",
+    "format_vfx_turnover_token",
+    "synthesize_vfx_turnover_manifest",
+    "compile_vfx_turnover_manifest",
+    "export_vfx_turnover_json",
+    "export_vfx_pull_list_ale",
+    "export_vfx_shotgrid_bids_csv",
+    "export_vfx_turnover_brief_md",
+    "export_vfx_turnover_bundle",
+    # Production Insurance COI, Guild Fringe & Wrap Cost Variance (PM-FEAT-050)
+    "VARIANCE_CATEGORIES",
+    "format_insurance_wrap_token",
+    "synthesize_insurance_wrap_manifest",
+    "compile_insurance_wrap_manifest",
+    "export_insurance_wrap_json",
+    "export_wrap_actuals_variance_csv",
+    "export_guild_fringe_coi_checklist_md",
+    "export_insurance_wrap_bundle",
+    # Dark-Room Cinema v2.25.0 HUD (PM-FEAT-049 & PM-FEAT-050)
+    "synthesize_v225_vfx_turnover_state",
+    "synthesize_v225_insurance_wrap_state",
+    "build_v225_hud_css",
+    "build_v225_hud_html",
+    "build_v225_hud_js",
+    "build_v225_hud_bundle",
 ]
 

@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `6051b25bd052d6a6396353a60c674f6d049b17dee8f9da452bd2127f17afa128`
+- **OTIO SHA-256**: `858ded083745d3ec53a0dc6958c4d54a1a95309f863b13f03ee005f15216556b`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 4 | 19 | 768 |
+| `V1_Picture_Master` | Video | 4 | 21 | 768 |
 | `V2_VFX_GFX_Overlay` | Video | 4 | 4 | 768 |
 | `A1_Dialogue` | Audio | 0 | 0 | 768 |
 | `A2_Foley_SFX` | Audio | 4 | 0 | 768 |
@@ -29,3 +29,5 @@
 | `CHK-05-MODEB-ECONOMICS` | `mode_b_vs_runtime_economics` | `PASS` | 32s / $16.59 | Mode B <= 40s & est <= $25.00 | None |
 | `CHK-06-AICP-COMPUTE` | `aicp_post_vs_render_compute` | `PASS` | $24700.00 | >= $16.59 | None |
 | `CHK-07-C2PA-SAFETY` | `c2pa_vs_cast_safety` | `PASS` | CLEARED | 2026 Model Matrix + consents + QC + JSA cleared | None |
+| `CHK-08-VFX-TURNOVER-PLATES` | `vfx_turnover_vs_editorial_aicp` | `PASS` | 4 shots / $6,000 vs $7,410 | handles >= 8f, .chan & cleanplates synced, bid <= $7,410 | None |
+| `CHK-09-INSURANCE-WRAP-VARIANCE` | `insurance_wrap_vs_risk_budget` | `PASS` | coi_cleared=True, status=UNDER_BUDGET | all_coi_eo_cleared=True & wrap_status != OVERRUN_HOLD | None |

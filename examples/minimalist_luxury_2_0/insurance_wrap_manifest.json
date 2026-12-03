@@ -1,0 +1,149 @@
+{
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "manifest_version": "2.25.0",
+  "domain_key": "luxury_fashion",
+  "coi_policies": [
+    {
+      "policy_type": "GENERAL_LIABILITY",
+      "required_limit_usd": 5000000.0,
+      "premium_estimate_usd": 1850.0,
+      "additional_insured_entity": "Luxury Fashion Sanctuary / Municipal Film Office",
+      "linked_risk_source": "master_location_scout",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "EQUIPMENT_FLOATER",
+      "required_limit_usd": 1500000.0,
+      "premium_estimate_usd": 1150.0,
+      "additional_insured_entity": "Camera, Grip & Lighting Vendor House",
+      "linked_risk_source": "master_aicp_bid (Section E)",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "AVIATION_DRONE_UAV",
+      "required_limit_usd": 5000000.0,
+      "premium_estimate_usd": 850.0,
+      "additional_insured_entity": "FAA Part 107 Flight Operations & Property Owner",
+      "linked_risk_source": "master_drone_flight",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "STUNT_PYRO_ENDORSEMENT",
+      "required_limit_usd": 5000000.0,
+      "premium_estimate_usd": 1250.0,
+      "additional_insured_entity": "Stunt Coordinator & Fire Marshal Authority",
+      "linked_risk_source": "master_safety_risk",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    },
+    {
+      "policy_type": "ERRORS_AND_OMISSIONS_EO",
+      "required_limit_usd": 3000000.0,
+      "premium_estimate_usd": 1200.0,
+      "additional_insured_entity": "Agency of Record & Broadcast Clearcast Network",
+      "linked_risk_source": "master_c2pa_provenance + master_rights_claims",
+      "endorsement_cleared": true,
+      "blocking_reason": ""
+    }
+  ],
+  "all_coi_eo_cleared": true,
+  "open_coi_blocks_count": 0,
+  "guild_fringes": [
+    {
+      "union": "DGA_COMMERCIAL",
+      "signatory_active": true,
+      "gross_scale_wages_usd": 18000.0,
+      "pension_health_rate_pct": 18.5,
+      "payroll_tax_fringe_pct": 10.5,
+      "overtime_exposure_hours": 0.0,
+      "fringe_total_usd": 5220.0
+    },
+    {
+      "union": "IATSE_AICP",
+      "signatory_active": true,
+      "gross_scale_wages_usd": 236000.0,
+      "pension_health_rate_pct": 15.0,
+      "payroll_tax_fringe_pct": 8.5,
+      "overtime_exposure_hours": 0.0,
+      "fringe_total_usd": 55460.0
+    },
+    {
+      "union": "SAG_AFTRA_COMMERCIAL",
+      "signatory_active": true,
+      "gross_scale_wages_usd": 4200.0,
+      "pension_health_rate_pct": 19.0,
+      "payroll_tax_fringe_pct": 9.5,
+      "overtime_exposure_hours": 0.0,
+      "fringe_total_usd": 1197.0
+    }
+  ],
+  "total_fringe_usd": 61877.0,
+  "variance_lines": [
+    {
+      "category": "AICP_BASE_PRODUCTION",
+      "budgeted_usd": 207595.0,
+      "actual_committed_usd": 205934.24,
+      "variance_usd": -1660.76,
+      "variance_pct": -0.8,
+      "owner": "Line Producer"
+    },
+    {
+      "category": "GUILD_FRINGES",
+      "budgeted_usd": 55460.0,
+      "actual_committed_usd": 61877.0,
+      "variance_usd": 6417.0,
+      "variance_pct": 11.57,
+      "owner": "Payroll Accountant"
+    },
+    {
+      "category": "VFX_VENDOR_TURNOVER",
+      "budgeted_usd": 7410.0,
+      "actual_committed_usd": 3000.0,
+      "variance_usd": -4410.0,
+      "variance_pct": -59.51,
+      "owner": "VFX Producer"
+    },
+    {
+      "category": "RIGHTS_TALENT_MUSIC_BUYOUT",
+      "budgeted_usd": 17290.0,
+      "actual_committed_usd": 14000.0,
+      "variance_usd": -3290.0,
+      "variance_pct": -19.03,
+      "owner": "Business Affairs"
+    },
+    {
+      "category": "RENDER_AI_COMPUTE",
+      "budgeted_usd": 50.0,
+      "actual_committed_usd": 0.0,
+      "variance_usd": -50.0,
+      "variance_pct": -100.0,
+      "owner": "AI Technical Director"
+    },
+    {
+      "category": "INSURANCE_COI_EO",
+      "budgeted_usd": 9208.16,
+      "actual_committed_usd": 6300.0,
+      "variance_usd": -2908.16,
+      "variance_pct": -31.58,
+      "owner": "Production Risk / Broker"
+    },
+    {
+      "category": "DPR_DELAY_CONTINGENCY",
+      "budgeted_usd": 34150.76,
+      "actual_committed_usd": 0.0,
+      "variance_usd": -34150.76,
+      "variance_pct": -100.0,
+      "owner": "1st AD / UPM"
+    }
+  ],
+  "total_budgeted_usd": 331163.92,
+  "total_actual_committed_usd": 291111.24,
+  "net_variance_usd": -40052.68,
+  "net_variance_pct": -12.09,
+  "contingency_buffer_pct": 10.0,
+  "wrap_status": "UNDER_BUDGET",
+  "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$291,111 | var=-12.1% | status=UNDER_BUDGET]"
+}

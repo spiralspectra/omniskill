@@ -117,6 +117,15 @@ SAFE_KEYS = {
     "rights_claims_token",
     "power_dmx_token",
     "sustainability_token",
+    "vfx_turnover_token",
+    "vfx_total_shots",
+    "vfx_total_mandays",
+    "vfx_vendor_bid_usd",
+    "insurance_wrap_token",
+    "coi_policies_cleared",
+    "wrap_actual_committed_usd",
+    "wrap_variance_pct",
+    "wrap_status",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -344,6 +353,15 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "dmx512_universe_patch.csv",
     "power_load_phase_schedule.csv",
     "green_production_carbon_audit.md",
+    # PM-FEAT-049: VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid
+    "vfx_turnover_manifest.json",
+    "vfx_pull_list.ale",
+    "vfx_shotgrid_bids.csv",
+    "vfx_turnover_brief.md",
+    # PM-FEAT-050: Production Insurance COI, Guild Fringe & Wrap Cost Variance
+    "insurance_wrap_manifest.json",
+    "wrap_actuals_variance.csv",
+    "guild_fringe_coi_checklist.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

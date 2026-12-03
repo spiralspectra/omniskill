@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.24.0`
+- **Manifest Version**: `2.25.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Primary Power Source**: `bess_lithium_battery`
 - **Recommended Generator / BESS Capacity**: `19.44 kVA` / `78.03 kWh`

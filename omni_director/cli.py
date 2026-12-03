@@ -217,7 +217,6 @@ def handle_council(args_list: List[str]) -> int:
         if telemetry_obj is None:
             from omni_director.telemetry import RuntimeTelemetry
             telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
-        telemetry_obj.write_manifest(output_path)
         bundle.telemetry = telemetry_obj.to_dict()
         bundle_json_file = Path(bundle.bundle_json_path) if bundle.bundle_json_path else (output_path / "production_bundle.json")
         bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
@@ -360,7 +359,7 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), and RFC 8493 BagIt archive vault packages (archive-vault)")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), and production insurance COI, guild fringe & wrap actuals variance (insurance-wrap) through v2.25.0")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff generation")
@@ -389,8 +388,10 @@ def handle_export(args_list: List[str]) -> int:
             "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
             "rights-claims", "rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md",
             "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
+            "vfx-turnover", "vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md",
+            "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -551,6 +552,17 @@ def handle_export(args_list: List[str]) -> int:
     pd_group.add_argument("--dmx-patch-csv", action="store_true", help="Export DMX512 universe & channel patch schedule CSV (dmx512_universe_patch.csv)")
     pd_group.add_argument("--power-phase-csv", action="store_true", help="Export 3-phase electrical leg balance & NEC 80%% headroom schedule CSV (power_load_phase_schedule.csv)")
     pd_group.add_argument("--carbon-audit-md", action="store_true", help="Export Green Production Carbon & Electrical Distribution audit report Markdown (green_production_carbon_audit.md)")
+    vt_group = parser.add_argument_group("Export Subsystem: VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid (PM-FEAT-049)")
+    vt_group.add_argument("--vfx-turnover", action="store_true", help="Export full VFX Shot Turnover bundle (vfx_turnover_manifest.json, vfx_pull_list.ale, vfx_shotgrid_bids.csv, vfx_turnover_brief.md)")
+    vt_group.add_argument("--vfx-turnover-json", action="store_true", help="Export VFX Shot Turnover manifest JSON (vfx_turnover_manifest.json)")
+    vt_group.add_argument("--vfx-pull-ale", action="store_true", help="Export Avid Log Exchange VFX pull list ALE (vfx_pull_list.ale)")
+    vt_group.add_argument("--vfx-bids-csv", action="store_true", help="Export ShotGrid/ftrack VFX shot pulls & vendor bids CSV (vfx_shotgrid_bids.csv)")
+    vt_group.add_argument("--vfx-turnover-md", action="store_true", help="Export executive VFX Turnover & AICP Section K brief Markdown (vfx_turnover_brief.md)")
+    iw_group = parser.add_argument_group("Export Subsystem: Production Insurance COI, Guild Fringe & Wrap Cost Variance (PM-FEAT-050)")
+    iw_group.add_argument("--insurance-wrap", action="store_true", help="Export full Production Insurance COI, Guild Fringe & Wrap Cost Variance bundle (insurance_wrap_manifest.json, wrap_actuals_variance.csv, guild_fringe_coi_checklist.md)")
+    iw_group.add_argument("--insurance-wrap-json", action="store_true", help="Export Production Insurance COI & Wrap Variance manifest JSON (insurance_wrap_manifest.json)")
+    iw_group.add_argument("--wrap-actuals-csv", action="store_true", help="Export 7-category AICP budget vs actual wrap variance CSV (wrap_actuals_variance.csv)")
+    iw_group.add_argument("--coi-fringe-md", action="store_true", help="Export COI endorsement clearance & guild fringe wrap report Markdown (guild_fringe_coi_checklist.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -1007,6 +1019,55 @@ def handle_export(args_list: List[str]) -> int:
             p = export_carbon_audit_md(bible, out_dir, manifest=manifest)
             exported_files["green_production_carbon_audit_md"] = str(p.resolve())
 
+    def _write_vfx_turnover_artifact(kind: str) -> None:
+        from omni_director.tools.vfx_turnover import (
+            compile_vfx_turnover_manifest,
+            export_vfx_pull_list_ale,
+            export_vfx_shotgrid_bids_csv,
+            export_vfx_turnover_brief_md,
+            export_vfx_turnover_json,
+        )
+        manifest = getattr(bible, "master_vfx_turnover", None) or compile_vfx_turnover_manifest(
+            bible, fps=float(args.fps)
+        )
+        if kind == "vfx-turnover-json":
+            p = out_dir / "vfx_turnover_manifest.json"
+            p.write_text(export_vfx_turnover_json(manifest), encoding="utf-8")
+            exported_files["vfx_turnover_json"] = str(p.resolve())
+        elif kind == "vfx-pull-ale":
+            p = out_dir / "vfx_pull_list.ale"
+            p.write_text(export_vfx_pull_list_ale(manifest, fps=float(args.fps)), encoding="utf-8")
+            exported_files["vfx_pull_ale"] = str(p.resolve())
+        elif kind == "vfx-bids-csv":
+            p = out_dir / "vfx_shotgrid_bids.csv"
+            p.write_text(export_vfx_shotgrid_bids_csv(manifest), encoding="utf-8")
+            exported_files["vfx_bids_csv"] = str(p.resolve())
+        elif kind == "vfx-turnover-md":
+            p = out_dir / "vfx_turnover_brief.md"
+            p.write_text(export_vfx_turnover_brief_md(manifest), encoding="utf-8")
+            exported_files["vfx_turnover_md"] = str(p.resolve())
+
+    def _write_insurance_wrap_artifact(kind: str) -> None:
+        from omni_director.tools.insurance_wrap_actuals import (
+            compile_insurance_wrap_manifest,
+            export_guild_fringe_coi_checklist_md,
+            export_insurance_wrap_json,
+            export_wrap_actuals_variance_csv,
+        )
+        manifest = getattr(bible, "master_insurance_wrap", None) or compile_insurance_wrap_manifest(bible)
+        if kind == "insurance-wrap-json":
+            p = out_dir / "insurance_wrap_manifest.json"
+            p.write_text(export_insurance_wrap_json(manifest), encoding="utf-8")
+            exported_files["insurance_wrap_json"] = str(p.resolve())
+        elif kind == "wrap-actuals-csv":
+            p = out_dir / "wrap_actuals_variance.csv"
+            p.write_text(export_wrap_actuals_variance_csv(manifest), encoding="utf-8")
+            exported_files["wrap_actuals_csv"] = str(p.resolve())
+        elif kind == "coi-fringe-md":
+            p = out_dir / "guild_fringe_coi_checklist.md"
+            p.write_text(export_guild_fringe_coi_checklist_md(manifest), encoding="utf-8")
+            exported_files["coi_fringe_md"] = str(p.resolve())
+
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
         srt_path = out_dir / "subtitles.srt"
@@ -1248,6 +1309,18 @@ def handle_export(args_list: List[str]) -> int:
         exported_files.update({k: str(Path(v).resolve()) for k, v in pd_files.items()})
     elif fmt in ("power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md"):
         _write_power_dmx_artifact(fmt)
+    elif fmt == "vfx-turnover":
+        from omni_director.tools.vfx_turnover import export_vfx_turnover_bundle
+        vt_files = export_vfx_turnover_bundle(bible, out_dir, fps=float(args.fps))
+        exported_files.update({k: str(Path(v).resolve()) for k, v in vt_files.items()})
+    elif fmt in ("vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md"):
+        _write_vfx_turnover_artifact(fmt)
+    elif fmt == "insurance-wrap":
+        from omni_director.tools.insurance_wrap_actuals import export_insurance_wrap_bundle
+        iw_files = export_insurance_wrap_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in iw_files.items()})
+    elif fmt in ("insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md"):
+        _write_insurance_wrap_artifact(fmt)
 
     # Process explicit granular artifact flags if requested (guarded against redundant --format all overwrites)
     if args.dof_chart and fmt not in ("all", "dof"):
@@ -1773,6 +1846,32 @@ def handle_export(args_list: List[str]) -> int:
             _write_power_dmx_artifact("power-phase-csv")
         if args.carbon_audit_md and fmt != "carbon-audit-md":
             _write_power_dmx_artifact("carbon-audit-md")
+    if args.vfx_turnover and fmt not in ("all", "vfx-turnover"):
+        from omni_director.tools.vfx_turnover import export_vfx_turnover_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_vfx_turnover_bundle(bible, out_dir, fps=float(args.fps)).items()}
+        )
+    elif not args.vfx_turnover and fmt not in ("all", "vfx-turnover"):
+        if args.vfx_turnover_json and fmt != "vfx-turnover-json":
+            _write_vfx_turnover_artifact("vfx-turnover-json")
+        if args.vfx_pull_ale and fmt != "vfx-pull-ale":
+            _write_vfx_turnover_artifact("vfx-pull-ale")
+        if args.vfx_bids_csv and fmt != "vfx-bids-csv":
+            _write_vfx_turnover_artifact("vfx-bids-csv")
+        if args.vfx_turnover_md and fmt != "vfx-turnover-md":
+            _write_vfx_turnover_artifact("vfx-turnover-md")
+    if args.insurance_wrap and fmt not in ("all", "insurance-wrap"):
+        from omni_director.tools.insurance_wrap_actuals import export_insurance_wrap_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_insurance_wrap_bundle(bible, out_dir).items()}
+        )
+    elif not args.insurance_wrap and fmt not in ("all", "insurance-wrap"):
+        if args.insurance_wrap_json and fmt != "insurance-wrap-json":
+            _write_insurance_wrap_artifact("insurance-wrap-json")
+        if args.wrap_actuals_csv and fmt != "wrap-actuals-csv":
+            _write_insurance_wrap_artifact("wrap-actuals-csv")
+        if args.coi_fringe_md and fmt != "coi-fringe-md":
+            _write_insurance_wrap_artifact("coi-fringe-md")
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()
@@ -2349,7 +2448,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             from omni_director.tools.nle_export import export_all_nle_artifacts
             out_p = Path(args.output_dir)
             run_fps = getattr(args, "fps", 24)
-            export_all_nle_artifacts(bundle.bible, out_p, fps=run_fps)
+            export_all_nle_artifacts(bundle.bible, out_p, fps=run_fps, include_archive_vault=False)
             (out_p / "subtitles.srt").write_text(compile_subtitles_srt(bundle.bible, fps=run_fps), encoding="utf-8")
             (out_p / "subtitles.vtt").write_text(compile_subtitles_vtt(bundle.bible), encoding="utf-8")
 
@@ -2358,11 +2457,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 from omni_director.telemetry import RuntimeTelemetry
                 telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
 
-            # Refresh telemetry manifest before council audit so all NLE exports are SHA-256 verified
-            telemetry_obj.write_manifest(out_p)
-            bundle.telemetry = telemetry_obj.to_dict()
-
             if defer_council_until_after_nle:
+                # Refresh telemetry manifest before council audit so all NLE exports are SHA-256 verified
+                telemetry_obj.write_manifest(out_p)
                 orchestrator = ProductCouncilOrchestrator(config=pipeline.config)
                 with telemetry_obj.record_stage("product_council"):
                     council_rep = orchestrator.audit(bundle, output_dir=out_p)
@@ -2377,8 +2474,6 @@ def main(argv: Optional[list[str]] = None) -> int:
                     council_md_path.write_text(
                         orchestrator.generate_markdown_report(council_rep), encoding="utf-8"
                     )
-                telemetry_obj.write_manifest(out_p)
-                bundle.telemetry = telemetry_obj.to_dict()
 
             bundle_json_file = (
                 Path(bundle.bundle_json_path)
@@ -2406,6 +2501,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             except Exception as av_exc:
                 logger.warning("Archive vault refresh skipped during --export-nle finalization: %s", av_exc)
 
+            bundle.telemetry = telemetry_obj.to_dict()
             bundle_json_file.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
             telemetry_obj.write_manifest(out_p)
             bundle.telemetry = telemetry_obj.to_dict()

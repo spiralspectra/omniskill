@@ -1,7 +1,7 @@
 {
-  "version": "2.24.0",
+  "version": "2.25.0",
   "project_title": "Advanced Quantum Computing Silicon Proce",
-  "timestamp": "2026-12-02T10:17:51.789798+00:00",
+  "timestamp": "2026-12-03T09:44:33.955814+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -571,6 +571,35 @@
         },
         {
           "severity": "info",
+          "category": "vfx_turnover_delivery",
+          "message": "VFX Shot Turnover, Handle-Pull ALE & Vendor Bid deliverables verified on disk: vfx_turnover_manifest.json, vfx_pull_list.ale, vfx_shotgrid_bids.csv, vfx_turnover_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "vfx_turnover_artifacts": [
+              "vfx_turnover_manifest.json",
+              "vfx_pull_list.ale",
+              "vfx_shotgrid_bids.csv",
+              "vfx_turnover_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "insurance_wrap_delivery",
+          "message": "Insurance COI, Guild Fringe & Wrap Variance deliverables verified on disk: insurance_wrap_manifest.json, wrap_actuals_variance.csv, guild_fringe_coi_checklist.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "insurance_wrap_artifacts": [
+              "insurance_wrap_manifest.json",
+              "wrap_actuals_variance.csv",
+              "guild_fringe_coi_checklist.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -699,13 +728,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=41496105caa8..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=7df83c77b0e8..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "41496105caa8"
+            "otio_sha256_prefix": "7df83c77b0e8"
           }
         },
         {
@@ -772,13 +801,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-def6efcd, oxum=613090.177, entries=177 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-6716fb06, oxum=642761.184, entries=184 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-def6efcd",
-            "payload_oxum": "613090.177",
-            "entries_count": 177
+            "bag_id": "bag-6716fb06",
+            "payload_oxum": "642761.184",
+            "entries_count": 184
           }
         },
         {
@@ -884,9 +913,37 @@
             "total_co2e_kg": 10.562,
             "carbon_savings_pct": 78.46
           }
+        },
+        {
+          "severity": "info",
+          "category": "vfx_turnover_schema",
+          "message": "MasterVfxTurnoverManifest verified (shots=2, handles=+10f, vendor_bid=$3,105.00, within_aicp_vfx_budget=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "total_vfx_shots": 2,
+            "default_handles_frames": 10,
+            "total_vendor_bid_usd": 3105.0,
+            "within_aicp_vfx_budget": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "insurance_wrap_schema",
+          "message": "MasterInsuranceWrapManifest verified (coi=5 cleared, fringes=3, wrap_status=UNDER_BUDGET, variance=-10.10%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "coi_policies_count": 5,
+            "guild_fringes_count": 3,
+            "variance_lines_count": 7,
+            "all_coi_eo_cleared": true,
+            "wrap_status": "UNDER_BUDGET",
+            "net_variance_pct": -10.1
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 65 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 69 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1133,7 +1190,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-def6efcd, oxum=613090.177, artifacts=177).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-6716fb06, oxum=642761.184, artifacts=184).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1198,6 +1255,22 @@
           "severity": "info",
           "category": "power_dmx_schema_compliance",
           "message": "Set Power Load, DMX512 & Sustainability contract verified (scenes=2, collisions=0, nec_safe=True, co2e=10.562kg).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "vfx_turnover_schema_compliance",
+          "message": "VFX Shot Turnover & Handle-Pull contract verified (shots=2, handles>=8f, missing_refs=0, within_budget=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "insurance_wrap_schema_compliance",
+          "message": "Production Insurance COI & Wrap Variance contract verified (coi=5, cleared=True, wrap_status=UNDER_BUDGET).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1294,6 +1367,14 @@
           "severity": "info",
           "category": "audit_report_rights_claims_and_power_dmx_compliance",
           "message": "Bundle audit_reports verified rights_claims_compliant=True and power_dmx_compliant=True across 2 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_vfx_turnover_and_insurance_wrap_compliance",
+          "message": "Bundle audit_reports verified vfx_turnover_compliant=True and insurance_wrap_compliant=True across 2 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1753,13 +1834,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-01).",
+          "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-02).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "tech_hardware",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-01"
+            "rights_expiry_iso": "2028-12-02"
           }
         },
         {
@@ -1866,6 +1947,34 @@
             "all_phases_nec_safe": true,
             "carbon_savings_pct": 78.46,
             "green_certification_tier": "ema_gold_seal"
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_vfx_turnover_calibration",
+          "message": "VFX Shot Turnover & Vendor Bid calibrated for 'tech_hardware' (shots=2, handles=+10f, bid=$3,105.00, within_budget=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "tech_hardware",
+            "total_vfx_shots": 2,
+            "default_handles_frames": 10,
+            "within_aicp_vfx_budget": true,
+            "total_vendor_bid_usd": 3105.0
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_insurance_wrap_calibration",
+          "message": "Production Insurance COI, Guild Fringe & Wrap Readiness calibrated for 'tech_hardware' (coi_cleared=True, wrap_status=UNDER_BUDGET, variance=-10.10%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "tech_hardware",
+            "all_coi_eo_cleared": true,
+            "open_coi_blocks_count": 0,
+            "wrap_status": "UNDER_BUDGET",
+            "net_variance_pct": -10.1
           }
         },
         {
@@ -2226,6 +2335,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_vfx_turnover_hud",
+          "message": "VFX Shot Turnover & Plate Pull List HUD verified (#btn-v225-vfx-turnover / #v225VfxTurnoverModal / #v225-vfx-timeline-svg / Command Palette 'vfxturnover').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_insurance_wrap_hud",
+          "message": "Production Insurance COI, Guild Fringe & Wrap Variance HUD verified (#btn-v225-insurance-wrap / #v225InsuranceWrapModal / #v225-wrap-variance-svg / Command Palette 'insurancewrap').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_register_hud_modal",
           "message": "Cross-cutting registerHudModal registry verified in compiled animatic.",
           "remediation": null,
@@ -2259,7 +2384,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 78 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 80 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2267,7 +2392,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_wn",
-          "message": "Blocking [W] and Client Review [N] keyboard hotkeys verified.",
+          "message": "Blocking HUD [W], Client Review HUD [N] global keyboard hotkeys verified (v212).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2275,7 +2400,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_yz",
-          "message": "C2PA Provenance [Y] and On-Set Safety JSA [Z] keyboard hotkeys verified.",
+          "message": "C2PA Provenance HUD [Y], On-Set Safety JSA HUD [Z] global keyboard hotkeys verified (v213).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2283,7 +2408,23 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_ij",
-          "message": "Localization & ADR [I] and Editorial Spotting [J] keyboard hotkeys verified.",
+          "message": "Localization & ADR HUD [I], Editorial Spotting HUD [J] global keyboard hotkeys verified (v214).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_s3d_ad_palette",
+          "message": "S3D Spatial Video HUD []], Accessibility & AD HUD [[], HUD Command Palette [/] global keyboard hotkeys verified (v215).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_art_econ",
+          "message": "Art & Wardrobe Continuity HUD [\\], Render Economics HUD [;] global keyboard hotkeys verified (v216).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2291,7 +2432,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_eq_quote",
-          "message": "Motion Graphics Studio [=] and OTIO Coherence Matrix ['] global keyboard hotkeys verified.",
+          "message": "Motion Graphics Studio HUD [=], OTIO Coherence Matrix HUD ['] global keyboard hotkeys verified (v217).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2299,7 +2440,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_backtick_minus",
-          "message": "Live-Render Jobs [`] and Director Pitch Treatment [-] global keyboard hotkeys verified.",
+          "message": "Live-Render Jobs HUD [`], Director Pitch Treatment HUD [-] global keyboard hotkeys verified (v218).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2307,7 +2448,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_braces",
-          "message": "IMF/DCP Mastering [}] and Voice Casting & Ducking [{] global keyboard hotkeys verified.",
+          "message": "IMF/DCP Mastering HUD [}], Voice Casting & Ducking HUD [{] global keyboard hotkeys verified (v219).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2315,7 +2456,15 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_plus_colon",
-          "message": "Colorist Scopes [+] and RFC 8493 Archive Vault [:] global keyboard hotkeys verified.",
+          "message": "Colorist Scopes HUD [+], RFC 8493 Archive Vault HUD [:] global keyboard hotkeys verified (v220).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_at_tilde",
+          "message": "Location Scout & Solar HUD [@], OpenUSD 3D Stage HUD [~] global keyboard hotkeys verified (v221).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2323,7 +2472,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_hash_pct",
-          "message": "VFX Matchmove [#] and Prompt A/B Coherence [%] global keyboard hotkeys verified.",
+          "message": "VFX Matchmove HUD [#], Prompt A/B Coherence HUD [%] global keyboard hotkeys verified (v222).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2331,7 +2480,23 @@
         {
           "severity": "info",
           "category": "animatic_hotkeys_caret_amp",
-          "message": "Script Supervisor [^] and Foley & M&E QC [&] global keyboard hotkeys verified.",
+          "message": "Script Supervisor & Dailies HUD [^], Foley & M&E QC HUD [&] global keyboard hotkeys verified (v223).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_dollar_star",
+          "message": "Rights & Claims HUD [$], Set Power & DMX512 HUD [*] global keyboard hotkeys verified (v224).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_bang_underscore",
+          "message": "VFX Shot Turnover HUD [!], Insurance COI & Wrap Variance HUD [_] global keyboard hotkeys verified (v225).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2356,6 +2521,22 @@
           "severity": "info",
           "category": "ux_power_dmx_safety",
           "message": "Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_vfx_turnover_readiness",
+          "message": "VFX Shot Turnover telemetry verified (handles=+10f, missing_refs=0, within_budget=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_insurance_wrap_readiness",
+          "message": "Insurance COI & Wrap Variance telemetry verified (coi_cleared=True, wrap_status=UNDER_BUDGET).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3228,6 +3409,56 @@
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",
         "omni_director/cli.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-049",
+      "title": "VFX Shot Turnover, Plate Pull List (ALE) & Vendor Bid Reconciliation Engine",
+      "problem_statement": "VFX supervisors, post producers, and editorial conform teams for 'Advanced Quantum Computing Silicon Proce' lack deterministic SMPTE Avid Log Exchange (ALE) plate pull lists with >=8f head/tail frame handles, ACEScg 16-bit half-EXR color-pipeline specs, on-set reference plate checklists (HDRI, Macbeth, cleanplate, LiDAR, matchmove .chan), and ShotGrid vendor manday/rate reconciliation against AICP Section K VFX caps.",
+      "proposed_solution": "Implement VfxComplexityTierEnum, VfxShotTurnoverSpec, and MasterVfxTurnoverManifest schemas (master_vfx_turnover / scene.vfx_turnover_spec); omni_director.tools.vfx_turnover (format_vfx_turnover_token, synthesize_vfx_turnover_manifest, compile_vfx_turnover_manifest, export_vfx_turnover_json, export_vfx_pull_list_ale, export_vfx_shotgrid_bids_csv, export_vfx_turnover_brief_md, export_vfx_turnover_bundle); 6-domain calibration via get_domain_vfx_turnover_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); [VFX_TURNOVER: ...] telemetry token stripping; OTIO cross-department VFX_TURNOVER_VS_EDITORIAL_AICP coherence check; and the VFX Shot Turnover HUD (#v225VfxTurnoverModal, #btn-v225-vfx-turnover, #v225-vfx-timeline-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/vfx_turnover.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v225.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-050",
+      "title": "Production Insurance (COI/E&O), Guild Signatory Fringe & Wrap Actualization Ledger",
+      "problem_statement": "Executive producers, line producers, and agency business affairs teams for 'Advanced Quantum Computing Silicon Proce' lack automated Certificate of Insurance (COI) & Errors and Omissions (E&O) endorsement verification (General Liability, Equipment Floater, Aviation/Drone UAV, Stunt/Pyro), signatory guild fringe calculations (SAG-AFTRA, IATSE/AICP, DGA), and wrap cost actualization variance tracking against contingency.",
+      "proposed_solution": "Implement InsuranceCoverageTypeEnum, GuildSignatoryUnionEnum, WrapVarianceStatusEnum, CoiPolicyRequirement, GuildFringeBreakdown, WrapCostVarianceLine, and MasterInsuranceWrapManifest schemas (master_insurance_wrap); omni_director.tools.insurance_wrap_actuals (format_insurance_wrap_token, synthesize_insurance_wrap_manifest, compile_insurance_wrap_manifest, export_insurance_wrap_json, export_wrap_actuals_variance_csv, export_guild_fringe_coi_checklist_md, export_insurance_wrap_bundle); 6-domain calibration via get_domain_insurance_wrap_profile() & hydrate_vfx_turnover_and_insurance_wrap_specs(); [INSURANCE_WRAP: ...] telemetry token stripping; OTIO cross-department INSURANCE_WRAP_VS_RISK_BUDGET coherence check; and the Insurance COI & Wrap Variance HUD (#v225InsuranceWrapModal, #btn-v225-insurance-wrap, #v225-wrap-variance-svg).",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/insurance_wrap_actuals.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v225.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
       ],
       "priority": "P0",
       "status": "implemented"

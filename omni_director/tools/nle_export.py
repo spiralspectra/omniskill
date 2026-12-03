@@ -689,6 +689,18 @@ def export_all_nle_artifacts(
     except Exception as exc:
         logger.warning("Power/DMX sustainability bundle export skipped: %s", exc)
 
+    try:
+        from omni_director.tools.vfx_turnover import export_vfx_turnover_bundle
+        res.update({k: str(v) for k, v in export_vfx_turnover_bundle(bible, out_path, fps=fps).items()})
+    except Exception as exc:
+        logger.warning("VFX turnover bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.insurance_wrap_actuals import export_insurance_wrap_bundle
+        res.update({k: str(v) for k, v in export_insurance_wrap_bundle(bible, out_path).items()})
+    except Exception as exc:
+        logger.warning("Insurance & wrap variance bundle export skipped: %s", exc)
+
     if include_archive_vault:
         try:
             from omni_director.tools.archive_vault import (

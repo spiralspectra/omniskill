@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 19,
+      "marker_count": 21,
       "total_frames_24fps": 768
     },
     {
@@ -139,12 +139,36 @@
       "expected_bound": "2026 Model Matrix + consents + QC + JSA cleared",
       "auto_reconcilable": false,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-08-VFX-TURNOVER-PLATES",
+      "pair": "vfx_turnover_vs_editorial_aicp",
+      "status": "pass",
+      "source_spec": "master_vfx_turnover (PM-FEAT-049)",
+      "target_spec": "editorial_timeline / master_matchmove / master_aicp_bid (Section K)",
+      "delta_summary": "All VFX turnover handles (>=8f), .chan/cleanplates, and AICP bid aligned",
+      "measured_value": "4 shots / $8,910 vs $9,880",
+      "expected_bound": "handles >= 8f, .chan & cleanplates synced, bid <= $9,880",
+      "auto_reconcilable": false,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-09-INSURANCE-WRAP-VARIANCE",
+      "pair": "insurance_wrap_vs_risk_budget",
+      "status": "pass",
+      "source_spec": "master_insurance_wrap (PM-FEAT-050)",
+      "target_spec": "master_drone_flight / master_safety_risk / master_c2pa_provenance / master_aicp_bid",
+      "delta_summary": "All required COI/E&O endorsements cleared and wrap variance within contingency",
+      "measured_value": "coi_cleared=True, status=UNDER_BUDGET",
+      "expected_bound": "all_coi_eo_cleared=True & wrap_status != OVERRUN_HOLD",
+      "auto_reconcilable": false,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "e72962467334263cdcd94abbffa6388f1b9782ada422658bab8f3e32c690e128",
+  "otio_sha256": "fb25767f14aaf25ced02319fa7e089138105c84c80fcd9052d27f0884f318151",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=e72962467334][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=fb25767f14aa][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

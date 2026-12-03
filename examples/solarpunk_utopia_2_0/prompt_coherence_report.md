@@ -1,9 +1,9 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Solarpunk Architectural Sanctuary Featur
 
-- **Benchmark Version**: `2.24.0`
+- **Benchmark Version**: `2.25.0`
 - **Variants Evaluated**: `6`
-- **Mean Baseline Score**: `97.19`
-- **Mean Winner Score**: `98.37` (`+1.18` pts lift)
+- **Mean Baseline Score**: `97.69`
+- **Mean Winner Score**: `98.87` (`+1.18` pts lift)
 - **Mean Attention Efficiency**: `98.8 / 100.0`
 - **Cross-Department Conflicts**: `2` (Critical: `0`)
 
@@ -11,8 +11,8 @@
 
 | Scene | Winner Variant | Strategy | Baseline | Winner | Lift | Attn Eff | Overhead | CRAFT Entropy | Conflicts | Risk |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| SC01 (Solarpunk Architectural Sanctuary Featur - Initiation) | `SC01_V_C` | `conflict_reconciled` | 97.25 | 98.62 | +1.37 | 99.0 | 0.0% | 0.978 | 1 | `optimal` |
-| SC02 (Solarpunk Architectural Sanctuary Featur - Climax) | `SC02_V_C` | `conflict_reconciled` | 97.14 | 98.12 | +0.98 | 98.5 | 0.0% | 0.968 | 1 | `optimal` |
+| SC01 (Solarpunk Architectural Sanctuary Featur - Initiation) | `SC01_V_C` | `conflict_reconciled` | 97.75 | 99.12 | +1.37 | 99.0 | 0.0% | 0.978 | 1 | `optimal` |
+| SC02 (Solarpunk Architectural Sanctuary Featur - Climax) | `SC02_V_C` | `conflict_reconciled` | 97.64 | 98.62 | +0.98 | 98.5 | 0.0% | 0.968 | 1 | `optimal` |
 
 ## Detected Cross-Department Conflicts
 

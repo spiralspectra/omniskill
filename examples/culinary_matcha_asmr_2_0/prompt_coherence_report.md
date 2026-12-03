@@ -1,9 +1,9 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Artisanal Japanese Culinary Ceremonial M
 
-- **Benchmark Version**: `2.24.0`
+- **Benchmark Version**: `2.25.0`
 - **Variants Evaluated**: `6`
-- **Mean Baseline Score**: `92.80`
-- **Mean Winner Score**: `96.69` (`+3.90` pts lift)
+- **Mean Baseline Score**: `93.30`
+- **Mean Winner Score**: `97.19` (`+3.90` pts lift)
 - **Mean Attention Efficiency**: `97.2 / 100.0`
 - **Cross-Department Conflicts**: `4` (Critical: `2`)
 
@@ -11,8 +11,8 @@
 
 | Scene | Winner Variant | Strategy | Baseline | Winner | Lift | Attn Eff | Overhead | CRAFT Entropy | Conflicts | Risk |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| SC01 (Artisanal Japanese Culinary Ceremonial M - Initiation) | `SC01_V_C` | `conflict_reconciled` | 92.98 | 96.93 | +3.95 | 97.9 | 0.0% | 0.954 | 2 | `optimal` |
-| SC02 (Artisanal Japanese Culinary Ceremonial M - Climax) | `SC02_V_C` | `conflict_reconciled` | 92.61 | 96.46 | +3.85 | 96.5 | 0.0% | 0.921 | 2 | `optimal` |
+| SC01 (Artisanal Japanese Culinary Ceremonial M - Initiation) | `SC01_V_C` | `conflict_reconciled` | 93.48 | 97.43 | +3.95 | 97.9 | 0.0% | 0.954 | 2 | `optimal` |
+| SC02 (Artisanal Japanese Culinary Ceremonial M - Climax) | `SC02_V_C` | `conflict_reconciled` | 93.11 | 96.96 | +3.85 | 96.5 | 0.0% | 0.921 | 2 | `optimal` |
 
 ## Detected Cross-Department Conflicts
 

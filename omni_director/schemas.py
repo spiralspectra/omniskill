@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.24.0"
+__version__ = "2.25.0"
 
 
 class RegimeType(str, Enum):
@@ -3343,6 +3343,8 @@ class CoherenceDomainPairEnum(str, Enum):
     MODE_B_VS_RUNTIME_ECONOMICS = "mode_b_vs_runtime_economics"
     AICP_POST_VS_RENDER_COMPUTE = "aicp_post_vs_render_compute"
     C2PA_VS_CAST_SAFETY = "c2pa_vs_cast_safety"
+    VFX_TURNOVER_VS_EDITORIAL_AICP = "vfx_turnover_vs_editorial_aicp"
+    INSURANCE_WRAP_VS_RISK_BUDGET = "insurance_wrap_vs_risk_budget"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -4563,6 +4565,149 @@ class MasterPowerDmxSustainabilityManifest(BaseModel):
     sustainability_token: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-049: VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid
+# ==============================================================================
+
+
+class VfxComplexityTierEnum(str, Enum):
+    """VFX shot complexity tier for handle-pull & vendor bid estimation (PM-FEAT-049)."""
+    PAINT_RIG_REMOVAL = "PAINT_RIG_REMOVAL"
+    SCREEN_INSERT_2D = "SCREEN_INSERT_2D"
+    COMP_CLEANUP = "COMP_CLEANUP"
+    CG_ASSET_INTEGRATION = "CG_ASSET_INTEGRATION"
+    FX_SIM_HERO = "FX_SIM_HERO"
+
+
+class VfxShotTurnoverSpec(BaseModel):
+    """Per-shot VFX turnover specification, frame handles & vendor bid estimate (PM-FEAT-049)."""
+    shot_id: str
+    scene_index: int
+    scene_title: str = ""
+    complexity_tier: VfxComplexityTierEnum
+    task_summary: str = ""
+    cut_in_frame: int = 0
+    cut_out_frame: int = 144
+    head_handle_frames: int = 8
+    tail_handle_frames: int = 8
+    pull_start_frame: int = 1001
+    pull_end_frame: int = 1160
+    source_tc_in: str = "01:00:00:00"
+    source_tc_out: str = "01:00:06:00"
+    source_tape_name: str = "A001C001"
+    working_colorspace: str = "ACEScg / AP1 16-bit Half EXR"
+    plate_resolution: str = "4096x2160"
+    requires_hdri_dome: bool = True
+    requires_macbeth_chart: bool = True
+    requires_cleanplate: bool = True
+    requires_lidar_scan: bool = False
+    requires_matchmove_chan: bool = True
+    estimated_mandays: float = 2.0
+    blended_day_rate_usd: float = 1200.0
+    estimated_shot_cost_usd: float = 2400.0
+    vendor_department: str = "Compositing"
+    delivery_milestone: str = "FINAL_EXR"
+    vfx_token: str = ""
+
+
+class MasterVfxTurnoverManifest(BaseModel):
+    """Master VFX Shot Turnover, Handle-Pull ALE & Vendor Bid Manifest (PM-FEAT-049)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_key: str = "architectural_sanctuary"
+    default_handles_frames: int = 8
+    shot_specs: List[VfxShotTurnoverSpec] = Field(default_factory=list)
+    total_vfx_shots: int = 0
+    total_mandays: float = 0.0
+    total_vendor_bid_usd: float = 0.0
+    aicp_vfx_allocation_usd: float = 0.0
+    bid_vs_aicp_delta_usd: float = 0.0
+    within_aicp_vfx_budget: bool = True
+    missing_reference_plates_count: int = 0
+    turnover_token: str = ""
+
+
+# ==============================================================================
+# PM-FEAT-050: Production Insurance COI, Guild Fringe & Wrap Cost Variance
+# ==============================================================================
+
+
+class InsuranceCoverageTypeEnum(str, Enum):
+    """Production insurance policy & endorsement classification (PM-FEAT-050)."""
+    GENERAL_LIABILITY = "GENERAL_LIABILITY"
+    EQUIPMENT_FLOATER = "EQUIPMENT_FLOATER"
+    AVIATION_DRONE_UAV = "AVIATION_DRONE_UAV"
+    STUNT_PYRO_ENDORSEMENT = "STUNT_PYRO_ENDORSEMENT"
+    ERRORS_AND_OMISSIONS_EO = "ERRORS_AND_OMISSIONS_EO"
+
+
+class GuildSignatoryUnionEnum(str, Enum):
+    """Commercial union/guild signatory classification (PM-FEAT-050)."""
+    NON_UNION_COMMERCIAL = "NON_UNION_COMMERCIAL"
+    SAG_AFTRA_COMMERCIAL = "SAG_AFTRA_COMMERCIAL"
+    IATSE_AICP = "IATSE_AICP"
+    DGA_COMMERCIAL = "DGA_COMMERCIAL"
+
+
+class WrapVarianceStatusEnum(str, Enum):
+    """Wrap actuals vs AICP contingency variance status (PM-FEAT-050)."""
+    UNDER_BUDGET = "UNDER_BUDGET"
+    WITHIN_CONTINGENCY = "WITHIN_CONTINGENCY"
+    OVERRUN_HOLD = "OVERRUN_HOLD"
+
+
+class CoiPolicyRequirement(BaseModel):
+    """Certificate of Insurance (COI) & endorsement clearance requirement (PM-FEAT-050)."""
+    policy_type: InsuranceCoverageTypeEnum
+    required_limit_usd: float
+    premium_estimate_usd: float
+    additional_insured_entity: str
+    linked_risk_source: str
+    endorsement_cleared: bool = True
+    blocking_reason: str = ""
+
+
+class GuildFringeBreakdown(BaseModel):
+    """Union/guild signatory P&H and payroll tax fringe calculation (PM-FEAT-050)."""
+    union: GuildSignatoryUnionEnum
+    signatory_active: bool = True
+    gross_scale_wages_usd: float = 0.0
+    pension_health_rate_pct: float = 0.0
+    payroll_tax_fringe_pct: float = 0.0
+    overtime_exposure_hours: float = 0.0
+    fringe_total_usd: float = 0.0
+
+
+class WrapCostVarianceLine(BaseModel):
+    """AICP category budget vs actual committed wrap variance line item (PM-FEAT-050)."""
+    category: str
+    budgeted_usd: float = 0.0
+    actual_committed_usd: float = 0.0
+    variance_usd: float = 0.0
+    variance_pct: float = 0.0
+    owner: str = "Line Producer"
+
+
+class MasterInsuranceWrapManifest(BaseModel):
+    """Master Production Insurance, COI, Guild Fringe & Wrap Cost Variance Manifest (PM-FEAT-050)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_key: str = "architectural_sanctuary"
+    coi_policies: List[CoiPolicyRequirement] = Field(default_factory=list)
+    all_coi_eo_cleared: bool = True
+    open_coi_blocks_count: int = 0
+    guild_fringes: List[GuildFringeBreakdown] = Field(default_factory=list)
+    total_fringe_usd: float = 0.0
+    variance_lines: List[WrapCostVarianceLine] = Field(default_factory=list)
+    total_budgeted_usd: float = 0.0
+    total_actual_committed_usd: float = 0.0
+    net_variance_usd: float = 0.0
+    net_variance_pct: float = 0.0
+    contingency_buffer_pct: float = 10.0
+    wrap_status: WrapVarianceStatusEnum = WrapVarianceStatusEnum.WITHIN_CONTINGENCY
+    wrap_compliance_token: str = ""
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -4790,6 +4935,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("power_dmx_spec", "power_dmx", "dmx_power_spec"),
         description="Scene set power load, DMX512 patch map & carbon telemetry spec (PM-FEAT-048)"
+    )
+    vfx_turnover_spec: Optional[VfxShotTurnoverSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("vfx_turnover_spec", "vfx_turnover", "vfx_shot_turnover"),
+        description="Scene VFX shot turnover, handle-pull & vendor bid spec (PM-FEAT-049)"
+    )
+    scene_wrap_exposure_usd: Optional[float] = Field(
+        default=None,
+        validation_alias=AliasChoices("scene_wrap_exposure_usd", "wrap_exposure_usd"),
+        description="Scene production insurance wrap & cost variance exposure in USD (PM-FEAT-050)"
     )
 
     @model_validator(mode="before")
@@ -5221,6 +5376,30 @@ class ScenePromptSpec(BaseModel):
     def dmx_power_spec(self, value: Optional[ScenePowerDmxSpec]) -> None:
         self.power_dmx_spec = value
 
+    @property
+    def vfx_turnover(self) -> Optional[VfxShotTurnoverSpec]:
+        return self.vfx_turnover_spec
+
+    @vfx_turnover.setter
+    def vfx_turnover(self, value: Optional[VfxShotTurnoverSpec]) -> None:
+        self.vfx_turnover_spec = value
+
+    @property
+    def vfx_shot_turnover(self) -> Optional[VfxShotTurnoverSpec]:
+        return self.vfx_turnover_spec
+
+    @vfx_shot_turnover.setter
+    def vfx_shot_turnover(self, value: Optional[VfxShotTurnoverSpec]) -> None:
+        self.vfx_turnover_spec = value
+
+    @property
+    def wrap_exposure_usd(self) -> Optional[float]:
+        return self.scene_wrap_exposure_usd
+
+    @wrap_exposure_usd.setter
+    def wrap_exposure_usd(self, value: Optional[float]) -> None:
+        self.scene_wrap_exposure_usd = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -5276,6 +5455,12 @@ class ScenePromptSpec(BaseModel):
         if name in ("power_dmx", "dmx_power_spec"):
             super().__setattr__("power_dmx_spec", value)
             return
+        if name in ("vfx_turnover", "vfx_shot_turnover"):
+            super().__setattr__("vfx_turnover_spec", value)
+            return
+        if name == "wrap_exposure_usd":
+            super().__setattr__("scene_wrap_exposure_usd", value)
+            return
         super().__setattr__(name, value)
 
     @field_validator("action_beats")
@@ -5291,7 +5476,7 @@ class ScenePromptSpec(BaseModel):
 
 class MasterProductionBible(BaseModel):
     """Master Production Bible (Single Source of Truth 2.0)."""
-    version: str = Field(default=__version__, description="Omni Director schema version")
+    version: str = Field(default_factory=lambda: __version__, description="Omni Director schema version")
     project_title: str
     logline: str
     creative_regime: RegimeType
@@ -5638,6 +5823,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_power_dmx", "power_dmx_sustainability", "power_dmx"),
         description="Master Set Power Load, DMX512 Patching & Carbon Sustainability Manifest (PM-FEAT-048)"
     )
+    master_vfx_turnover: Optional[MasterVfxTurnoverManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_vfx_turnover", "vfx_turnover_manifest", "vfx_turnover"),
+        description="Master VFX Shot Turnover, Handle-Pull ALE & Vendor Bid Manifest (PM-FEAT-049)"
+    )
+    master_insurance_wrap: Optional[MasterInsuranceWrapManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_insurance_wrap", "insurance_wrap_manifest", "insurance_wrap"),
+        description="Master Production Insurance, COI, Guild Fringe & Wrap Cost Variance Manifest (PM-FEAT-050)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -5857,6 +6052,10 @@ class MasterProductionBible(BaseModel):
             "rights_claims": "master_rights_claims",
             "power_dmx_sustainability": "master_power_dmx",
             "power_dmx": "master_power_dmx",
+            "vfx_turnover_manifest": "master_vfx_turnover",
+            "vfx_turnover": "master_vfx_turnover",
+            "insurance_wrap_manifest": "master_insurance_wrap",
+            "insurance_wrap": "master_insurance_wrap",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -6147,6 +6346,38 @@ class MasterProductionBible(BaseModel):
     @power_dmx.setter
     def power_dmx(self, value: Optional[MasterPowerDmxSustainabilityManifest]) -> None:
         super().__setattr__("master_power_dmx", value)
+
+    @property
+    def vfx_turnover_manifest(self) -> Optional[MasterVfxTurnoverManifest]:
+        return self.master_vfx_turnover
+
+    @vfx_turnover_manifest.setter
+    def vfx_turnover_manifest(self, value: Optional[MasterVfxTurnoverManifest]) -> None:
+        super().__setattr__("master_vfx_turnover", value)
+
+    @property
+    def vfx_turnover(self) -> Optional[MasterVfxTurnoverManifest]:
+        return self.master_vfx_turnover
+
+    @vfx_turnover.setter
+    def vfx_turnover(self, value: Optional[MasterVfxTurnoverManifest]) -> None:
+        super().__setattr__("master_vfx_turnover", value)
+
+    @property
+    def insurance_wrap_manifest(self) -> Optional[MasterInsuranceWrapManifest]:
+        return self.master_insurance_wrap
+
+    @insurance_wrap_manifest.setter
+    def insurance_wrap_manifest(self, value: Optional[MasterInsuranceWrapManifest]) -> None:
+        super().__setattr__("master_insurance_wrap", value)
+
+    @property
+    def insurance_wrap(self) -> Optional[MasterInsuranceWrapManifest]:
+        return self.master_insurance_wrap
+
+    @insurance_wrap.setter
+    def insurance_wrap(self, value: Optional[MasterInsuranceWrapManifest]) -> None:
+        super().__setattr__("master_insurance_wrap", value)
 
 
     @property
@@ -6759,6 +6990,18 @@ __all__ = [
     "PhaseLoadBalanceSpec",
     "ScenePowerDmxSpec",
     "MasterPowerDmxSustainabilityManifest",
+    # PM-FEAT-049: VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid
+    "VfxComplexityTierEnum",
+    "VfxShotTurnoverSpec",
+    "MasterVfxTurnoverManifest",
+    # PM-FEAT-050: Production Insurance COI, Guild Fringe & Wrap Cost Variance
+    "InsuranceCoverageTypeEnum",
+    "GuildSignatoryUnionEnum",
+    "WrapVarianceStatusEnum",
+    "CoiPolicyRequirement",
+    "GuildFringeBreakdown",
+    "WrapCostVarianceLine",
+    "MasterInsuranceWrapManifest",
     "load_bible_from_json",
 ]
 

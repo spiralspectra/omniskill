@@ -1,4 +1,4 @@
-# Omni Movie Director v2.24.0 (`omni-movie-director`)
+# Omni Movie Director v2.25.0 (`omni-movie-director`)
 
 > **Autonomous ADK 2.0 Multi-Agent Cinematic Production Suite for Gemini Omni 1.1**  
 > *Target Repository*: [https://github.com/spiralspectra/omniskill](https://github.com/spiralspectra/omniskill)  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Executive Overview & v2.24.0 Evolution
+## 1. Executive Overview & v2.25.0 Evolution
 
-**Omni Movie Director v2.24.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 48 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry deliverables (`PM-FEAT-001` through `PM-FEAT-048`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
+**Omni Movie Director v2.25.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 50 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry, VFX turnover, and insurance/wrap deliverables (`PM-FEAT-001` through `PM-FEAT-050`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
 
-### Key Architectural Pillars in v2.24.0
+### Key Architectural Pillars in v2.25.0
 - **Single Source of Truth (`MasterProductionBible`)**: Sealed once by the Lead Creative Director (`CreativeDirectorAgent`) and enforced immutably across every downstream agent and exporter.
 - **Autonomous Product Council (`ProductCouncilOrchestrator`)**: Senior Product Manager (`ProductManagerAgent`) plus a four-persona governance board (`council-fde`, `council-agent-engineer`, `council-strategist`, `council-ux-designer`) scoring production bundles against a 100-point rubric (`>= 88.0` pass threshold, `>= 90.0` showcase standard).
 - **FDE Preflight Doctor (`run_doctor`)**: Deep diagnostic validation verifying Python `>=3.11`, package dependencies, strict 2026 Model Matrix compliance, and output directory permissions prior to pipeline execution.
@@ -111,7 +111,7 @@ Every generated scene prompt must pass the 7-Point Prompt Auditor (`omni_directo
 
 ---
 
-## 6. Production Engineering Suite (`PM-FEAT-001` through `PM-FEAT-046`)
+## 6. Production Engineering Suite (`PM-FEAT-001` through `PM-FEAT-050`)
 
 | ID | Feature Suite | Tool Module | Key Artifacts & Capabilities |
 |---|---|---|---|
@@ -161,6 +161,10 @@ Every generated scene prompt must pass the 7-Point Prompt Auditor (`omni_directo
 | `PM-FEAT-044` | **Multi-Variant Prompt A/B Experimentation, Attention-Budget & Cross-Dept Coherence Harness** | `tools/prompt_ab_harness.py` + `html_hud_v222.py` | `prompt_ab_benchmark.json`, `prompt_variant_matrix.csv`, `prompt_coherence_report.md`, 5-pillar CRAFT Shannon entropy profiler, 6-axis cross-dept contradiction reconciliation, A/B/C scoring, Prompt A/B HUD `[%]` |
 | `PM-FEAT-045` | **On-Set Script Supervisor Continuity, Camera Mag/Dailies Ledger & DPR Engine** | `tools/script_supervisor.py` + `html_hud_v223.py` | `dailies_c2c_manifest.json`, `camera_sound_report.csv`, `script_supervisor_facing_pages.md`, `daily_progress_report.md`, 1/8-page timing, RAID/LTO offload math, 360m meal penalty gate, Script Supervisor HUD `[^]` |
 | `PM-FEAT-046` | **Foley Contact-Frame Cue Sheet, International M&E Split QC & DAW Track Matrix** | `tools/foley_me_delivery.py` + `html_hud_v223.py` | `foley_me_manifest.json`, `foley_cue_sheet.csv`, `daw_track_sheet.csv`, `me_international_qc_report.md`, SMPTE contact frames, `<= -60.0 dBFS` bleed floor QC, 6-bus DAW matrix, Foley & M&E HUD `[&]` |
+| `PM-FEAT-047` | **BLA Claims Substantiation, Legal Supers & Talent/Music Rights Clearance** | `tools/rights_claims_clearance.py` + `html_hud_v224.py` | `rights_claims_manifest.json`, `legal_supers_clearance.csv`, `music_talent_licensing_schedule.csv`, `bla_clearcast_compliance_report.md`, Clearcast/FTC hold-time & `>= 30px` scanline audit, BLA Rights HUD `[$]` |
+| `PM-FEAT-048` | **3-Phase Power Distribution, DMX512 Patch & Carbon Sustainability Telemetry** | `tools/power_dmx_sustainability.py` + `html_hud_v224.py` | `power_dmx_sustainability.json`, `dmx512_universe_patch.csv`, `power_load_phase_schedule.csv`, `green_production_carbon_audit.md`, LPT 3-phase balancing, NEC 80% breaker margin, `kgCO2e` audit, Power/DMX HUD `[*]` |
+| `PM-FEAT-049` | **VFX Shot Turnover, Handle-Pull ALE & ShotGrid Vendor Bid Engine** | `tools/vfx_turnover.py` + `html_hud_v225.py` | `vfx_turnover_manifest.json`, `vfx_pull_list.ale`, `vfx_shotgrid_bids.csv`, `vfx_turnover_brief.md`, 1001-based ACEScg EXR handle-pull math, reference plate checklist, AICP Section K bid reconciliation, VFX Turnover HUD `[!]` |
+| `PM-FEAT-050` | **Production Insurance COI/E&O, Guild Fringe & Wrap Cost Variance** | `tools/insurance_wrap_actuals.py` + `html_hud_v225.py` | `insurance_wrap_manifest.json`, `wrap_actuals_variance.csv`, `guild_fringe_coi_checklist.md`, COI endorsement gates, SAG-AFTRA/IATSE/DGA P&H fringe math, 7-category wrap budget vs actuals waterfall, Insurance & Wrap HUD `[_]` |
 
 ---
 
@@ -234,7 +238,7 @@ omni verify-bundle output/ikea_asmr
 ### Post-Production & Compliance Exporter (`omni export`)
 `omni export` supports `--fps` (default `24`), `--refresh-telemetry` (and automatic `telemetry.json` SHA-256 refresh when `telemetry.json` is already present in `--output-dir`), and all `--format` choices (render compute budget ceilings are configured via `--max-render-usd` on `omni` / `omni run` or `OMNI_MAX_RENDER_USD`, default `50.0`):
 
-- **Core & Post**: `all`, `edl`, `fcpxml`, `csv`, `md`, `srt`, `vtt`, `cdl`, `stems`, `lens`, `vp`, `moco`, `lighting`, `dof`, `lut`, `spatial`, `vfx`, `hdr`, `stripboard`, `film`, `slate`, `drone`, `aicp`, `reframe`, `qc`, `continuity`, `review`, `c2pa`, `safety`, `i18n`, `spotting`, `s3d`, `ad`, `ad-vtt`, `art-dept`, `economics`, `motion-graphics`, `mogrt-json`, `supers-ass`, `endcard-md`, `coherence`, `otio`, `coherence-json`, `coherence-md`, `render-jobs`, `render-manifest`, `take-qa`, `rough-cut`, `treatment`, `lookbook`, `treatment-md`, `treatment-json`, `imf-dcp`, `imf-assetmap`, `imf-pkl`, `imf-cpl`, `dcp-spec`, `voice-ducking`, `voice-cast`, `ducking-csv`, `viseme-md`, `color-scopes`, `scopes-json`, `shot-match-csv`, `scopes-md`, `archive-vault`, `bagit-txt`, `bag-info`, `bag-manifest`, `vault-json`, `delivery-readme`, `location-scout`, `scout-json`, `solar-csv`, `tech-scout-md`, `usd-stage`, `usda`, `usd-json`, `rigging-md`
+- **Core & Post**: `all`, `edl`, `fcpxml`, `csv`, `md`, `srt`, `vtt`, `cdl`, `stems`, `lens`, `vp`, `moco`, `lighting`, `dof`, `lut`, `spatial`, `vfx`, `hdr`, `stripboard`, `film`, `slate`, `drone`, `aicp`, `reframe`, `qc`, `continuity`, `review`, `c2pa`, `safety`, `i18n`, `spotting`, `s3d`, `ad`, `ad-vtt`, `art-dept`, `economics`, `motion-graphics`, `mogrt-json`, `supers-ass`, `endcard-md`, `coherence`, `otio`, `coherence-json`, `coherence-md`, `render-jobs`, `render-manifest`, `take-qa`, `rough-cut`, `treatment`, `lookbook`, `treatment-md`, `treatment-json`, `imf-dcp`, `imf-assetmap`, `imf-pkl`, `imf-cpl`, `dcp-spec`, `voice-ducking`, `voice-cast`, `ducking-csv`, `viseme-md`, `color-scopes`, `scopes-json`, `shot-match-csv`, `scopes-md`, `archive-vault`, `bagit-txt`, `bag-info`, `bag-manifest`, `vault-json`, `delivery-readme`, `location-scout`, `scout-json`, `solar-csv`, `tech-scout-md`, `usd-stage`, `usda`, `usd-json`, `rigging-md`, `matchmove-bundle`, `vfx-matchmove`, `matchmove-json`, `camera-chan`, `distortion-csv`, `lens-grid-md`, `prompt-ab-bundle`, `prompt-ab`, `prompt-ab-json`, `prompt-variant-csv`, `prompt-coherence-md`, `script-supervisor`, `dailies`, `facing-pages`, `dpr`, `dailies-json`, `camera-sound-csv`, `facing-pages-md`, `dpr-md`, `foley-me`, `foley`, `me-stems`, `daw-tracks`, `foley-me-json`, `foley-cue-csv`, `daw-track-csv`, `me-qc-md`, `rights-claims`, `rights-claims-json`, `legal-supers-csv`, `licensing-csv`, `bla-report-md`, `power-dmx`, `power-dmx-json`, `dmx-patch-csv`, `power-phase-csv`, `carbon-audit-md`, `vfx-turnover`, `vfx-turnover-json`, `vfx-pull-ale`, `vfx-bids-csv`, `vfx-turnover-md`, `insurance-wrap`, `insurance-wrap-json`, `wrap-actuals-csv`, `coi-fringe-md`
 
 ```bash
 # Export full post-production & compliance suite at 24fps
@@ -302,8 +306,8 @@ python3 scripts/run_daily_council.py
 ```
 omniskill/
 ├── AGENTS.md                       # Constitutional law & 2026 Model Matrix invariants
-├── CHANGELOG.md                    # Release history through v2.24.0
-├── README.md                       # v2.24.0 documentation
+├── CHANGELOG.md                    # Release history through v2.25.0
+├── README.md                       # v2.25.0 documentation
 ├── pyproject.toml                  # Package configuration & dependencies
 ├── .env.example                    # Environment credentials template
 ├── omni_director/                  # Core ADK 2.0 Package
@@ -337,6 +341,7 @@ omniskill/
 │       ├── html_hud_v222.py        # VFX Matchmove [#] & Prompt A/B Benchmark [%] HUDs
 │       ├── html_hud_v223.py        # Script Supervisor [^] & Foley M&E QC [&] HUDs
 │       ├── html_hud_v224.py        # BLA Rights/Claims [$] & 3-Phase Power/DMX/Carbon [*] HUDs
+│       ├── html_hud_v225.py        # VFX Turnover [!] & Insurance COI/Wrap Variance [_] HUDs
 │       ├── nle_export.py           # Unified NLE & department bundle exporter
 │       ├── c2pa_provenance.py      # C2PA Content Credentials & Consent (PM-FEAT-025)
 │       ├── safety_risk.py          # On-Set Safety Risk & JSA Engine (PM-FEAT-026)
@@ -360,6 +365,8 @@ omniskill/
 │       ├── foley_me_delivery.py    # Foley Contact-Frame & International M&E QC (PM-FEAT-046)
 │       ├── rights_claims_clearance.py # BLA Claims, Clearcast & Rights Clearance (PM-FEAT-047)
 │       ├── power_dmx_sustainability.py # 3-Phase Power, DMX512 & Carbon Telemetry (PM-FEAT-048)
+│       ├── vfx_turnover.py         # VFX Shot Turnover, Pull ALE & ShotGrid Bids (PM-FEAT-049)
+│       ├── insurance_wrap_actuals.py # Production Insurance COI, Guild Fringe & Wrap Variance (PM-FEAT-050)
 │       └── ...                     # Specialized tools (PM-FEAT-002..024, 031..032)
 ├── skills/
 │   ├── gemini-omni-prompting/      # 7-Point Gemini Omni Prompting Specification

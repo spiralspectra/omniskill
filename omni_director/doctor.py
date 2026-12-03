@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.24.0"
+    DEFAULT_DOCTOR_VERSION = "2.25.0"
 
 
 class CheckStatus(str, Enum):
@@ -294,19 +294,58 @@ def run_doctor(
 
     # 9. Startup telemetry SAFE_KEYS, KNOWN_PRODUCTION_ARTIFACTS, and BagIt vault parity check
     try:
-        from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS
+        from omni_director.telemetry import (
+            DISCOVERABLE_ARTIFACT_EXTENSIONS,
+            KNOWN_PRODUCTION_ARTIFACTS,
+            SAFE_KEYS,
+        )
         from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP
 
         required_safe_tokens = (
+            # PM-FEAT-047
             "rights_token",
             "compliance_token",
             "rights_claims_token",
+            # PM-FEAT-048
             "power_dmx_token",
             "sustainability_token",
+            # PM-FEAT-049
+            "vfx_turnover_token",
+            "vfx_total_shots",
+            "vfx_total_mandays",
+            "vfx_vendor_bid_usd",
+            # PM-FEAT-050
+            "insurance_wrap_token",
+            "coi_policies_cleared",
+            "wrap_actual_committed_usd",
+            "wrap_variance_pct",
+            "wrap_status",
+        )
+        required_recent_artifacts = (
+            # PM-FEAT-047
+            "rights_claims_manifest.json",
+            # PM-FEAT-048
+            "power_dmx_sustainability.json",
+            # PM-FEAT-049
+            "vfx_turnover_manifest.json",
+            "vfx_pull_list.ale",
+            "vfx_shotgrid_bids.csv",
+            "vfx_turnover_brief.md",
+            # PM-FEAT-050
+            "insurance_wrap_manifest.json",
+            "wrap_actuals_variance.csv",
+            "guild_fringe_coi_checklist.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
         known_lower = {a.lower() for a in KNOWN_PRODUCTION_ARTIFACTS}
+        missing_recent_artifacts = [
+            a for a in required_recent_artifacts
+            if a not in KNOWN_PRODUCTION_ARTIFACTS and a.lower() not in known_lower
+        ]
+        missing_extensions = [
+            ext for ext in (".ale",) if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
+        ]
         missing_from_vault = [
             a for a in KNOWN_PRODUCTION_ARTIFACTS
             if a not in EXACT_ARTIFACT_DEPARTMENT_MAP and a.lower() not in vault_lower
@@ -315,7 +354,13 @@ def run_doctor(
             k for k in EXACT_ARTIFACT_DEPARTMENT_MAP
             if k not in KNOWN_PRODUCTION_ARTIFACTS and k.lower() not in known_lower
         ]
-        if not missing_safe_keys and not missing_from_vault and not extra_in_vault:
+        if (
+            not missing_safe_keys
+            and not missing_recent_artifacts
+            and not missing_extensions
+            and not missing_from_vault
+            and not extra_in_vault
+        ):
             checks.append(DiagnosticCheck(
                 name="artifact_telemetry_parity",
                 status=CheckStatus.PASS,
@@ -333,6 +378,10 @@ def run_doctor(
             issues = []
             if missing_safe_keys:
                 issues.append(f"missing SAFE_KEYS: {', '.join(missing_safe_keys)}")
+            if missing_recent_artifacts:
+                issues.append(f"missing KNOWN_PRODUCTION_ARTIFACTS: {', '.join(missing_recent_artifacts)}")
+            if missing_extensions:
+                issues.append(f"missing DISCOVERABLE_ARTIFACT_EXTENSIONS: {', '.join(missing_extensions)}")
             if missing_from_vault:
                 issues.append(f"unmapped artifacts in EXACT_ARTIFACT_DEPARTMENT_MAP: {', '.join(missing_from_vault)}")
             if extra_in_vault:
@@ -344,6 +393,8 @@ def run_doctor(
                 remediation="Align telemetry.SAFE_KEYS, telemetry.KNOWN_PRODUCTION_ARTIFACTS, and archive_vault.EXACT_ARTIFACT_DEPARTMENT_MAP.",
                 details={
                     "missing_safe_keys": missing_safe_keys,
+                    "missing_recent_artifacts": missing_recent_artifacts,
+                    "missing_extensions": missing_extensions,
                     "missing_from_vault": missing_from_vault,
                     "extra_in_vault": extra_in_vault,
                 },

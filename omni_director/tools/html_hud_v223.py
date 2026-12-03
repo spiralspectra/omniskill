@@ -1786,6 +1786,20 @@ def build_v223_hud_js(
           if (e.target === fmModal) toggleV223FoleyMeHUD(false);
         });
       }
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'scriptsupervisor',
+          toggleFn: window.toggleV223ScriptSupervisorHUD,
+          closeFn: () => window.toggleV223ScriptSupervisorHUD(false),
+          isOpenFn: () => Boolean(window.v223ScriptSupervisorOpen)
+        });
+        window.registerHudModal({
+          id: 'foleyme',
+          toggleFn: window.toggleV223FoleyMeHUD,
+          closeFn: () => window.toggleV223FoleyMeHUD(false),
+          isOpenFn: () => Boolean(window.v223FoleyMeOpen)
+        });
+      }
       window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];
       window.__omniPlayheadListeners.push((evt) => {
         const sIdx = Number(evt && typeof evt === 'object' ? evt.sceneIndex : evt);

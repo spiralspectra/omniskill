@@ -1358,12 +1358,17 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
 
     let _v222Initialized = false;
 
-    if (typeof V216_HUD_COMMANDS !== 'undefined' && Array.isArray(V216_HUD_COMMANDS)) {
+    const _v222CmdMM = { id: 'matchmove', name: 'Optical Matchmove, Lens Distortion & Camera Tracker', dept: 'VFX', key: '#', fn: 'toggleV222MatchmoveHUD' };
+    const _v222CmdAB = { id: 'promptab', name: 'Prompt A/B/C Matrix, CRAFT Budget & Contradiction Resolver', dept: 'Delivery', key: '%', fn: 'toggleV222PromptABHUD' };
+    if (typeof window.registerHudCommand === 'function') {
+      window.registerHudCommand(_v222CmdMM);
+      window.registerHudCommand(_v222CmdAB);
+    } else if (typeof V216_HUD_COMMANDS !== 'undefined' && Array.isArray(V216_HUD_COMMANDS)) {
       if (!V216_HUD_COMMANDS.some((c) => c.id === 'matchmove')) {
-        V216_HUD_COMMANDS.push({ id: 'matchmove', name: 'Optical Matchmove, Lens Distortion & Camera Tracker', dept: 'VFX', key: '#', fn: 'toggleV222MatchmoveHUD' });
+        V216_HUD_COMMANDS.push(_v222CmdMM);
       }
       if (!V216_HUD_COMMANDS.some((c) => c.id === 'promptab')) {
-        V216_HUD_COMMANDS.push({ id: 'promptab', name: 'Prompt A/B/C Matrix, CRAFT Budget & Contradiction Resolver', dept: 'Delivery', key: '%', fn: 'toggleV222PromptABHUD' });
+        V216_HUD_COMMANDS.push(_v222CmdAB);
       }
     }
 
@@ -1925,6 +1930,20 @@ def build_v222_hud_bundle(bible: Any, scenes_payload: Any = None) -> Dict[str, s
       if (abModal) {
         abModal.addEventListener('click', (e) => {
           if (e.target === abModal) toggleV222PromptABHUD(false);
+        });
+      }
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'matchmove',
+          toggleFn: window.toggleV222MatchmoveHUD,
+          closeFn: () => window.toggleV222MatchmoveHUD(false),
+          isOpenFn: () => Boolean(window.v222MatchmoveOpen)
+        });
+        window.registerHudModal({
+          id: 'promptab',
+          toggleFn: window.toggleV222PromptABHUD,
+          closeFn: () => window.toggleV222PromptABHUD(false),
+          isOpenFn: () => Boolean(window.v222PromptABOpen)
         });
       }
       window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];

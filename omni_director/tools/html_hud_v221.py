@@ -1089,12 +1089,17 @@ def build_v221_hud_bundle(
 
     let _v221Initialized = false;
 
-    if (typeof V216_HUD_COMMANDS !== 'undefined' && Array.isArray(V216_HUD_COMMANDS)) {
+    const _v221CmdLS = { id: 'locationscout', name: 'Location Scout, Solar Ephemeris & Permit Planner', dept: 'Prep', key: '@', fn: 'toggleLocationScoutHUD' };
+    const _v221CmdUSD = { id: 'usdstage', name: 'OpenUSD (.usda) 3D Stage & Collision Gate', dept: 'Camera', key: '~', fn: 'toggleUsdStageHUD' };
+    if (typeof window.registerHudCommand === 'function') {
+      window.registerHudCommand(_v221CmdLS);
+      window.registerHudCommand(_v221CmdUSD);
+    } else if (typeof V216_HUD_COMMANDS !== 'undefined' && Array.isArray(V216_HUD_COMMANDS)) {
       if (!V216_HUD_COMMANDS.some((c) => c.id === 'locationscout')) {
-        V216_HUD_COMMANDS.push({ id: 'locationscout', name: 'Location Scout, Solar Ephemeris & Permit Planner', dept: 'Prep', key: '@', fn: 'toggleLocationScoutHUD' });
+        V216_HUD_COMMANDS.push(_v221CmdLS);
       }
       if (!V216_HUD_COMMANDS.some((c) => c.id === 'usdstage')) {
-        V216_HUD_COMMANDS.push({ id: 'usdstage', name: 'OpenUSD (.usda) 3D Stage & Collision Gate', dept: 'Camera', key: '~', fn: 'toggleUsdStageHUD' });
+        V216_HUD_COMMANDS.push(_v221CmdUSD);
       }
     }
 
@@ -1673,6 +1678,20 @@ def build_v221_hud_bundle(
       if (usdModal) {
         usdModal.addEventListener('click', (e) => {
           if (e.target === usdModal) toggleUsdStageHUD(false);
+        });
+      }
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'locationscout',
+          toggleFn: window.toggleLocationScoutHUD,
+          closeFn: () => window.toggleLocationScoutHUD(false),
+          isOpenFn: () => Boolean(window.isLocationScoutHUDOpen)
+        });
+        window.registerHudModal({
+          id: 'usdstage',
+          toggleFn: window.toggleUsdStageHUD,
+          closeFn: () => window.toggleUsdStageHUD(false),
+          isOpenFn: () => Boolean(window.isUsdStageHUDOpen)
         });
       }
       window.__omniPlayheadListeners = window.__omniPlayheadListeners || [];

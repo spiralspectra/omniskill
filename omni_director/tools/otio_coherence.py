@@ -26,11 +26,13 @@ from omni_director.schemas import (
     CoherenceCheckStatusEnum,
     CoherenceDomainPairEnum,
     CrossDeptCoherenceCheck,
+    InsuranceCoverageTypeEnum,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
     OtioTrackSummarySpec,
     ScenePromptSpec,
     StorytellingMode,
+    WrapVarianceStatusEnum,
     __version__,
 )
 from omni_director.tools.dialogue import _extract_spoken_words
@@ -48,6 +50,7 @@ from omni_director.tools.rights_claims_clearance import (
     evaluate_disclaimer_readability,
     format_rights_claims_token,
 )
+from omni_director.tools.vfx_turnover import format_vfx_turnover_token
 
 OTIO_TRACK_NAMES = (
     "V1_Picture_Master",
@@ -68,6 +71,9 @@ DEFAULT_COHERENCE_TOLERANCES: Dict[str, float] = {
     "max_bridge_sec": 3.0,
     "max_wpm": 180.0,
     "mode_b_max_sec": 40.0,
+    "min_vfx_handle_frames": 8.0,
+    "vfx_frame_delta_max": 2.0,
+    "vfx_bid_overrun_tol_pct": 0.0,
 }
 
 
@@ -274,7 +280,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 7 cross-department coherence pairs and returns structured check findings."""
+    """Evaluates all 9 cross-department coherence pairs and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -605,6 +611,217 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 8. VFX_TURNOVER_VS_EDITORIAL_AICP (CHK-08-VFX-TURNOVER-PLATES)
+    vfx_turnover = getattr(bible, "master_vfx_turnover", None) or getattr(bible, "vfx_turnover", None)
+    matchmove = (
+        getattr(bible, "master_vfx_matchmove", None)
+        or getattr(bible, "master_matchmove", None)
+        or getattr(bible, "vfx_matchmove", None)
+    )
+    mm_solves_by_sc: Dict[int, Any] = {
+        int(getattr(slv, "scene_index", 0) or 0): slv
+        for slv in list(getattr(matchmove, "scene_solves", None) or [])
+    }
+    fps_val = 24.0
+    total_scenes_vt = max(1, len(scenes))
+    total_runtime_vt = float(getattr(bible, "total_runtime_seconds", total_scenes_vt * 8.0) or (total_scenes_vt * 8.0))
+    expected_frames_by_sc: Dict[int, int] = {}
+    for idx_vt, sc_vt in enumerate(scenes, start=1):
+        sc_idx_vt = int(getattr(sc_vt, "scene_index", idx_vt) or idx_vt)
+        s_sec, e_sec = _parse_scene_window(sc_vt, idx_vt, total_scenes_vt, total_runtime_vt)
+        expected_frames_by_sc[sc_idx_vt] = max(24, int(round(max(1.0, e_sec - s_sec) * fps_val)))
+
+    min_handles = int(round(tol["min_vfx_handle_frames"]))
+    frame_delta_max = float(tol["vfx_frame_delta_max"])
+    vfx_sync_issues: List[str] = []
+    vfx_bid_conflict = False
+    vfx_bid_warn = False
+
+    if vfx_turnover is not None:
+        shots_vt = list(getattr(vfx_turnover, "shot_specs", None) or [])
+        if int(getattr(vfx_turnover, "missing_reference_plates_count", 0) or 0) > 0:
+            vfx_sync_issues.append(
+                f"missing_reference_plates={int(getattr(vfx_turnover, 'missing_reference_plates_count', 0) or 0)}"
+            )
+        if not shots_vt and scenes:
+            vfx_sync_issues.append("shot_specs empty for active scenes")
+        for shot in shots_vt:
+            sh_sc_idx = int(getattr(shot, "scene_index", 0) or 0)
+            head_h = int(getattr(shot, "head_handle_frames", 0) or 0)
+            tail_h = int(getattr(shot, "tail_handle_frames", 0) or 0)
+            if head_h < min_handles or tail_h < min_handles:
+                vfx_sync_issues.append(f"{shot.shot_id} handles {head_h}/{tail_h} < {min_handles}")
+            cut_span = max(0, int(getattr(shot, "cut_out_frame", 0) or 0) - int(getattr(shot, "cut_in_frame", 0) or 0))
+            exp_frames = expected_frames_by_sc.get(sh_sc_idx)
+            if exp_frames is not None and abs(cut_span - exp_frames) > frame_delta_max:
+                vfx_sync_issues.append(f"{shot.shot_id} cut={cut_span}f vs editorial={exp_frames}f")
+            p_start = int(getattr(shot, "pull_start_frame", 1001) or 1001)
+            p_end = int(getattr(shot, "pull_end_frame", 0) or 0)
+            if p_end < p_start + cut_span + head_h + tail_h - 1:
+                vfx_sync_issues.append(f"{shot.shot_id} pull_span < cut+handles")
+            sc_obj = next(
+                (s for s in scenes if int(getattr(s, "scene_index", 0) or 0) == sh_sc_idx),
+                None,
+            )
+            has_mm = bool(
+                matchmove is not None
+                or sh_sc_idx in mm_solves_by_sc
+                or (sc_obj is not None and getattr(sc_obj, "matchmove_solve_spec", None) is not None)
+            )
+            if has_mm and not bool(getattr(shot, "requires_matchmove_chan", True)):
+                vfx_sync_issues.append(f"{shot.shot_id} requires_matchmove_chan=False with active matchmove")
+            if not bool(getattr(shot, "requires_cleanplate", True)):
+                vfx_sync_issues.append(f"{shot.shot_id} requires_cleanplate=False")
+
+        total_bid = float(getattr(vfx_turnover, "total_vendor_bid_usd", 0.0) or 0.0)
+        aicp_vfx_alloc = float(getattr(vfx_turnover, "aicp_vfx_allocation_usd", 0.0) or 0.0)
+        if total_bid > aicp_vfx_alloc + 0.01:
+            overrun_pct = ((total_bid - aicp_vfx_alloc) / aicp_vfx_alloc * 100.0) if aicp_vfx_alloc > 0 else 100.0
+            if overrun_pct > tol["vfx_bid_overrun_tol_pct"]:
+                vfx_bid_conflict = True
+            else:
+                vfx_bid_warn = True
+        vfx_measured = (
+            f"{len(shots_vt)} shots / ${total_bid:,.0f} vs ${aicp_vfx_alloc:,.0f}"
+        )
+        vfx_expected = f"handles >= {min_handles}f, .chan & cleanplates synced, bid <= ${aicp_vfx_alloc:,.0f}"
+    else:
+        vfx_measured = "N/A"
+        vfx_expected = f"handles >= {min_handles}f & bid within AICP Section K"
+
+    if vfx_sync_issues or vfx_bid_conflict:
+        vfx_status = CoherenceCheckStatusEnum.CONFLICT
+    elif vfx_bid_warn:
+        vfx_status = CoherenceCheckStatusEnum.WARN
+    else:
+        vfx_status = CoherenceCheckStatusEnum.PASS
+
+    vfx_auto_reconcilable = bool(vfx_sync_issues and not vfx_bid_conflict and not vfx_bid_warn)
+    vfx_rem_parts: List[str] = []
+    if vfx_sync_issues:
+        vfx_rem_parts.append("Sync VFX shot handles (>=8f), frame durations, cleanplate & .chan flags.")
+    if vfx_bid_conflict or vfx_bid_warn:
+        vfx_rem_parts.append("Increase AICP Section K VFX allocation or reduce vendor shot complexity/mandays.")
+
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-08-VFX-TURNOVER-PLATES",
+            pair=CoherenceDomainPairEnum.VFX_TURNOVER_VS_EDITORIAL_AICP,
+            status=vfx_status,
+            source_spec="master_vfx_turnover (PM-FEAT-049)",
+            target_spec="editorial_timeline / master_matchmove / master_aicp_bid (Section K)",
+            delta_summary=(
+                "; ".join(vfx_sync_issues)
+                if vfx_sync_issues
+                else (
+                    "Vendor VFX bid exceeds AICP VFX allocation"
+                    if (vfx_bid_conflict or vfx_bid_warn)
+                    else (
+                        "All VFX turnover handles (>=8f), .chan/cleanplates, and AICP bid aligned"
+                        if vfx_turnover is not None
+                        else "master_vfx_turnover omitted (no turnover conflict)"
+                    )
+                )
+            ),
+            measured_value=vfx_measured,
+            expected_bound=vfx_expected,
+            auto_reconcilable=vfx_auto_reconcilable,
+            remediation_action=" ".join(vfx_rem_parts),
+        )
+    )
+
+    # 9. INSURANCE_WRAP_VS_RISK_BUDGET (CHK-09-INSURANCE-WRAP-VARIANCE)
+    iw = getattr(bible, "master_insurance_wrap", None) or getattr(bible, "insurance_wrap", None)
+    master_drone = (
+        getattr(bible, "master_drone_flight", None)
+        or getattr(bible, "master_drone_spec", None)
+        or getattr(bible, "drone_flight", None)
+    )
+    scene_drones = [getattr(s, "drone_flight", None) for s in scenes if getattr(s, "drone_flight", None) is not None]
+    drone_active = bool(master_drone is not None or scene_drones)
+
+    safety_risk = getattr(bible, "master_safety_risk", None) or getattr(bible, "safety_risk", None)
+    jsa_hazards_active = False
+    jsa_uncleared = False
+    if safety_risk is not None:
+        s_open = int(getattr(safety_risk, "open_holds_count", 0) or 0)
+        s_mit = bool(getattr(safety_risk, "all_hazards_mitigated", True))
+        s_signoff = str(getattr(getattr(safety_risk, "signoff_status", None), "value", getattr(safety_risk, "signoff_status", "cleared")) or "cleared").lower()
+        s_lvl = str(getattr(getattr(safety_risk, "overall_risk_level", None), "value", getattr(safety_risk, "overall_risk_level", "low")) or "low").lower()
+        s_specs = list(getattr(safety_risk, "scene_safety_specs", None) or [])
+        has_stunt_pyro = any(
+            bool(getattr(ss, "stunt_coordinator_required", False))
+            or bool(getattr(ss, "pyro_permit_required", False))
+            for ss in s_specs
+        )
+        if has_stunt_pyro or s_lvl in ("high", "critical") or s_open > 0 or not s_mit or s_signoff == "hold_required":
+            jsa_hazards_active = True
+        if s_open > 0 or not s_mit or s_signoff == "hold_required":
+            jsa_uncleared = True
+
+    rc_manifest_chk = getattr(bible, "master_rights_claims", None) or getattr(bible, "rights_claims", None)
+    rights_or_c2pa_active = bool(c2pa is not None or rc_manifest_chk is not None)
+
+    iw_issues: List[str] = []
+    if iw is not None:
+        policies_by_type = {
+            getattr(p, "policy_type", None): p
+            for p in list(getattr(iw, "coi_policies", None) or [])
+        }
+        if drone_active:
+            uav_pol = policies_by_type.get(InsuranceCoverageTypeEnum.AVIATION_DRONE_UAV)
+            if uav_pol is None or not bool(getattr(uav_pol, "endorsement_cleared", False)):
+                iw_issues.append("UAV COI endorsement missing or uncleared for active drone activity")
+        if jsa_hazards_active:
+            stunt_pol = policies_by_type.get(InsuranceCoverageTypeEnum.STUNT_PYRO_ENDORSEMENT)
+            if stunt_pol is None or not bool(getattr(stunt_pol, "endorsement_cleared", False)) or jsa_uncleared:
+                iw_issues.append("Stunt/Pyro COI endorsement or JSA hazard clearance held")
+        if rights_or_c2pa_active:
+            eo_pol = policies_by_type.get(InsuranceCoverageTypeEnum.ERRORS_AND_OMISSIONS_EO)
+            rc_blocked = int(getattr(rc_manifest_chk, "blocked_scenes_count", 0) or 0) if rc_manifest_chk is not None else 0
+            if eo_pol is None or not bool(getattr(eo_pol, "endorsement_cleared", False)) or not c2pa_ok or rc_blocked > 0:
+                iw_issues.append("E&O COI endorsement held (C2PA likeness or rights clearance unresolved)")
+        if not bool(getattr(iw, "all_coi_eo_cleared", True)) or int(getattr(iw, "open_coi_blocks_count", 0) or 0) > 0:
+            if not any("COI" in msg for msg in iw_issues):
+                iw_issues.append(f"open_coi_blocks_count={int(getattr(iw, 'open_coi_blocks_count', 0) or 0)}")
+        w_status = getattr(iw, "wrap_status", WrapVarianceStatusEnum.UNDER_BUDGET)
+        w_status_val = w_status.value if hasattr(w_status, "value") else str(w_status)
+        if w_status_val == WrapVarianceStatusEnum.OVERRUN_HOLD.value:
+            iw_issues.append(
+                f"wrap_status=OVERRUN_HOLD (net_variance={float(getattr(iw, 'net_variance_pct', 0.0)):+.1f}%)"
+            )
+        iw_measured = f"coi_cleared={bool(getattr(iw, 'all_coi_eo_cleared', True))}, status={w_status_val}"
+    else:
+        iw_measured = "N/A"
+
+    iw_conflict = bool(iw_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-09-INSURANCE-WRAP-VARIANCE",
+            pair=CoherenceDomainPairEnum.INSURANCE_WRAP_VS_RISK_BUDGET,
+            status=CoherenceCheckStatusEnum.CONFLICT if iw_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_insurance_wrap (PM-FEAT-050)",
+            target_spec="master_drone_flight / master_safety_risk / master_c2pa_provenance / master_aicp_bid",
+            delta_summary=(
+                "; ".join(iw_issues)
+                if iw_issues
+                else (
+                    "All required COI/E&O endorsements cleared and wrap variance within contingency"
+                    if iw is not None
+                    else "master_insurance_wrap omitted (no insurance/wrap hold)"
+                )
+            ),
+            measured_value=iw_measured,
+            expected_bound="all_coi_eo_cleared=True & wrap_status != OVERRUN_HOLD",
+            auto_reconcilable=False,
+            remediation_action=(
+                "Clear blocking COI/E&O endorsements, resolve JSA/FAA/C2PA holds, or approve overage budget addendum."
+                if iw_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -881,6 +1098,73 @@ def reconcile_cross_department_conflicts(
             f"savings={pd_manifest.carbon_savings_pct:.1f}% | "
             f"tier={pd_manifest.green_certification_tier.value} | "
             f"dmx_col={pd_manifest.total_dmx_collisions} | safe={pd_manifest.all_phases_nec_safe}]"
+        )
+
+    # 4d. Align PM-FEAT-049 VFX Turnover handles (>=8f), frame durations, cleanplate & .chan flags
+    vt_manifest = getattr(reconciled, "master_vfx_turnover", None)
+    mm_manifest_rec = (
+        getattr(reconciled, "master_vfx_matchmove", None)
+        or getattr(reconciled, "master_matchmove", None)
+        or getattr(reconciled, "vfx_matchmove", None)
+    )
+    mm_solves_rec = {
+        int(getattr(slv, "scene_index", 0) or 0): slv
+        for slv in list(getattr(mm_manifest_rec, "scene_solves", None) or [])
+    }
+    min_h_rec = int(round(tol.get("min_vfx_handle_frames", 8.0)))
+    fps_rec = 24.0
+    if vt_manifest is not None:
+        cum_frame_rec = 0
+        expected_win_by_sc: Dict[int, Tuple[int, int]] = {}
+        for idx_vt, sc_vt in enumerate(scenes_rec, start=1):
+            sc_idx_vt = int(getattr(sc_vt, "scene_index", idx_vt) or idx_vt)
+            s_sec, e_sec = _parse_scene_window(sc_vt, idx_vt, total_scenes_rec, total_runtime_rec)
+            dur_f = max(24, int(round(max(1.0, e_sec - s_sec) * fps_rec)))
+            expected_win_by_sc[sc_idx_vt] = (cum_frame_rec, cum_frame_rec + dur_f)
+            cum_frame_rec += dur_f
+
+        vt_shots_by_sc: Dict[int, Any] = {}
+        for shot in list(getattr(vt_manifest, "shot_specs", None) or []):
+            sh_sc_idx = int(getattr(shot, "scene_index", 0) or 0)
+            shot.head_handle_frames = max(min_h_rec, int(getattr(shot, "head_handle_frames", 0) or 0))
+            shot.tail_handle_frames = max(min_h_rec, int(getattr(shot, "tail_handle_frames", 0) or 0))
+            if sh_sc_idx in expected_win_by_sc:
+                c_in, c_out = expected_win_by_sc[sh_sc_idx]
+                shot.cut_in_frame = c_in
+                shot.cut_out_frame = c_out
+            cut_span = max(24, int(shot.cut_out_frame) - int(shot.cut_in_frame))
+            p_start = int(getattr(shot, "pull_start_frame", 1001) or 1001)
+            shot.pull_start_frame = p_start
+            shot.pull_end_frame = p_start + cut_span + shot.head_handle_frames + shot.tail_handle_frames - 1
+            sc_match = next(
+                (s for s in scenes_rec if int(getattr(s, "scene_index", 0) or 0) == sh_sc_idx),
+                None,
+            )
+            if (
+                mm_manifest_rec is not None
+                or sh_sc_idx in mm_solves_rec
+                or (sc_match is not None and getattr(sc_match, "matchmove_solve_spec", None) is not None)
+            ):
+                shot.requires_matchmove_chan = True
+            shot.requires_cleanplate = True
+            shot.vfx_token = format_vfx_turnover_token(shot)
+            vt_shots_by_sc[sh_sc_idx] = shot
+
+        for sc_vt in scenes_rec:
+            sc_idx_vt = int(getattr(sc_vt, "scene_index", 0) or 0)
+            if sc_idx_vt in vt_shots_by_sc and getattr(sc_vt, "vfx_turnover_spec", None) is not None:
+                sc_vt.vfx_turnover_spec = vt_shots_by_sc[sc_idx_vt].model_copy(deep=True)
+
+        vt_manifest.default_handles_frames = max(min_h_rec, int(getattr(vt_manifest, "default_handles_frames", 8) or 8))
+        vt_manifest.missing_reference_plates_count = 0
+        within_vfx_b = bool(vt_manifest.total_vendor_bid_usd <= vt_manifest.aicp_vfx_allocation_usd)
+        vt_manifest.within_aicp_vfx_budget = within_vfx_b
+        vt_manifest.bid_vs_aicp_delta_usd = round(vt_manifest.total_vendor_bid_usd - vt_manifest.aicp_vfx_allocation_usd, 2)
+        vt_manifest.turnover_token = (
+            f"[VFX_TURNOVER_MASTER: shots={vt_manifest.total_vfx_shots} | mandays={vt_manifest.total_mandays:.2f} | "
+            f"bid=${vt_manifest.total_vendor_bid_usd:,.0f} | aicp=${vt_manifest.aicp_vfx_allocation_usd:,.0f} | "
+            f"delta={vt_manifest.bid_vs_aicp_delta_usd:+,.0f} | budget={'PASS' if within_vfx_b else 'OVER'} | "
+            f"missing_refs=0]"
         )
 
     return reconciled
@@ -1243,6 +1527,7 @@ def compile_otio_coherence_manifest(
             "master_motion_graphics",
             "master_rights_claims",
             "master_power_dmx",
+            "master_vfx_turnover",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -1251,7 +1536,7 @@ def compile_otio_coherence_manifest(
             list(getattr(working_bible, "scenes", None) or []),
             list(getattr(bible, "scenes", None) or []),
         ):
-            for sc_attr in ("dof_spec", "rights_claims_spec", "power_dmx_spec"):
+            for sc_attr in ("dof_spec", "rights_claims_spec", "power_dmx_spec", "vfx_turnover_spec"):
                 sc_val = getattr(src_sc, sc_attr, None)
                 if sc_val is not None:
                     setattr(dst_sc, sc_attr, sc_val)
