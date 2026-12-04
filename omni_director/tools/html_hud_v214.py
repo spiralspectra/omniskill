@@ -1800,6 +1800,14 @@ def build_v214_hud_bundle(
         });
       }
       selectLocalizationLocale(activeLocalizationLocale);
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'localization',
+          toggleFn: toggleLocalizationHUD,
+          closeFn: () => toggleLocalizationHUD(false),
+          isOpenFn: () => Boolean(isLocalizationHUDOpen)
+        });
+      }
     }
 
     function downloadLocalizationJSON() {
@@ -2038,6 +2046,14 @@ def build_v214_hud_bundle(
         });
       }
       highlightSpottingBridge(activeSpottingBridgeIdx, 0);
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'spotting',
+          toggleFn: toggleSpottingHUD,
+          closeFn: () => toggleSpottingHUD(false),
+          isOpenFn: () => Boolean(isSpottingHUDOpen)
+        });
+      }
     }
 
     function downloadSpottingJSON() {

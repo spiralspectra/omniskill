@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.25.0"
+__version__ = "2.26.0"
 
 
 class RegimeType(str, Enum):
@@ -3345,6 +3345,8 @@ class CoherenceDomainPairEnum(str, Enum):
     C2PA_VS_CAST_SAFETY = "c2pa_vs_cast_safety"
     VFX_TURNOVER_VS_EDITORIAL_AICP = "vfx_turnover_vs_editorial_aicp"
     INSURANCE_WRAP_VS_RISK_BUDGET = "insurance_wrap_vs_risk_budget"
+    EDITORIAL_CONFORM_VS_VFX_QC_TIMECODE = "editorial_conform_vs_vfx_qc_timecode"
+    BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC = "brand_guardrail_vs_review_patch_sync"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -4708,6 +4710,202 @@ class MasterInsuranceWrapManifest(BaseModel):
     wrap_compliance_token: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-051: Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking
+# ==============================================================================
+
+
+class TrafficDestinationEnum(str, Enum):
+    """Commercial broadcast and digital trafficking destination profiles (PM-FEAT-051)."""
+    LINEAR_BROADCAST = "linear_broadcast"
+    CTV_STREAMING = "ctv_streaming"
+    YOUTUBE_INSTREAM = "youtube_instream"
+    SOCIAL_VERTICAL_9X16 = "social_vertical_9x16"
+    THEATRICAL_PRESHOW = "theatrical_preshow"
+
+
+class TimecodeBaseEnum(str, Enum):
+    """Timecode base convention across NLE, Broadcast FFOA, and VFX pulls (PM-FEAT-051)."""
+    ZERO_BASED_NLE = "zero_based_nle"
+    FFOA_01_HOUR = "ffoa_01_hour"
+    VFX_1001_PULL = "vfx_1001_pull"
+
+
+class ConformCheckStatusEnum(str, Enum):
+    """Editorial conform frame-lock verification status (PM-FEAT-051)."""
+    LOCKED = "locked"
+    WARNING = "warning"
+    DRIFT_BLOCKED = "drift_blocked"
+
+
+class AdServerStandardEnum(str, Enum):
+    """Ad-serving and broadcast metadata signaling standards (PM-FEAT-051)."""
+    VAST_4_2 = "vast_4_2"
+    SCTE_35 = "scte_35"
+    AD_ID_CLEARCAST = "ad_id_clearcast"
+
+
+class TimecodeConformOffsetSpec(BaseModel):
+    """Per-scene mapping between NLE 00:00, Broadcast FFOA 01:00, and VFX 1001 pulls (PM-FEAT-051)."""
+    scene_index: int = Field(..., ge=1)
+    nle_tc_in: str
+    nle_tc_out: str
+    ffoa_tc_in: str
+    ffoa_tc_out: str
+    vfx_pull_start_frame: int = Field(default=1001, ge=1001)
+    vfx_pull_end_frame: int = Field(default=1192, ge=1001)
+    promoted_take_id: str = ""
+    drift_frames: int = 0
+    status: ConformCheckStatusEnum = ConformCheckStatusEnum.LOCKED
+
+
+class ChannelMezzanineProfileSpec(BaseModel):
+    """Channel-specific deliverable mezzanine transcode & loudness spec (PM-FEAT-051)."""
+    destination: TrafficDestinationEnum
+    ad_id_code: str
+    resolution_px: str
+    aspect_ratio: str
+    codec_container: str
+    video_bitrate_mbps: float = Field(default=25.0, gt=0.0)
+    audio_lufs_target: float = -24.0
+    safe_title_pct: float = 90.0
+    ffmpeg_transcode_cmd: str = ""
+    clearcast_arpp_required: bool = True
+
+
+class VastTrackingBeaconSpec(BaseModel):
+    """IAB VAST 4.2 quartile/impression tracking beacon specification (PM-FEAT-051)."""
+    event_name: str
+    offset_sec: float = Field(default=0.0, ge=0.0)
+    tracking_url_template: str
+
+
+class SceneConformLockSpec(BaseModel):
+    """Per-scene NLE/VFX/Audio/Subtitle frame-lock parity audit (PM-FEAT-051)."""
+    scene_number: int = Field(..., ge=1)
+    nle_duration_frames: int = Field(..., ge=1)
+    vfx_cut_frames: int = Field(..., ge=1)
+    audio_stem_frames: int = Field(..., ge=1)
+    subtitle_span_ok: bool = True
+    frame_delta: int = 0
+    conform_status: ConformCheckStatusEnum = ConformCheckStatusEnum.LOCKED
+
+
+class MasterEditorialConformManifest(BaseModel):
+    """Master Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking Manifest (PM-FEAT-051)."""
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_key: str = "general"
+    ad_id_root: str = ""
+    head_slate_tc: str = "00:59:50:00"
+    two_pop_tc: str = "00:59:58:00"
+    ffoa_tc: str = "01:00:00:00"
+    scte35_splice_pts_ticks: int = 0
+    total_program_frames: int = Field(default=0, ge=0)
+    max_drift_frames: int = Field(default=0, ge=0)
+    conform_locked: bool = True
+    timecode_offsets: List[TimecodeConformOffsetSpec] = Field(default_factory=list)
+    mezzanine_profiles: List[ChannelMezzanineProfileSpec] = Field(default_factory=list)
+    vast_beacons: List[VastTrackingBeaconSpec] = Field(default_factory=list)
+    scene_locks: List[SceneConformLockSpec] = Field(default_factory=list)
+
+
+# ==============================================================================
+# PM-FEAT-052: Brand Safety Guardrails, Delta-E Color Lock & Client Revision Patch Engine
+# ==============================================================================
+
+
+class BrandSafetySeverityEnum(str, Enum):
+    """Severity level for automated brand safety guardrail checks (PM-FEAT-052)."""
+    PASS = "pass"
+    ADVISORY = "advisory"
+    VIOLATION_BLOCK = "violation_block"
+
+
+class BrandRuleCategoryEnum(str, Enum):
+    """Brand compliance rule categories enforced before render/delivery (PM-FEAT-052)."""
+    PALETTE_DELTA_E = "palette_delta_e"
+    FORBIDDEN_TERM = "forbidden_term"
+    HERO_SCREEN_TIME = "hero_screen_time"
+    ENDCARD_HOLD = "endcard_hold"
+    CLAIMS_REGULATORY = "claims_regulatory"
+
+
+class RevisionPatchTargetEnum(str, Enum):
+    """Target field modified by a structured client revision patch operation (PM-FEAT-052)."""
+    SCENE_DURATION = "scene_duration"
+    OPTICAL_LENS = "optical_lens"
+    LIGHTING_KELVIN = "lighting_kelvin"
+    PROMPT_COPY = "prompt_copy"
+    AUDIO_LUFS = "audio_lufs"
+    BRAND_PALETTE = "brand_palette"
+
+
+class PatchStatusEnum(str, Enum):
+    """Lifecycle status of a client revision patch operation (PM-FEAT-052)."""
+    PROPOSED = "proposed"
+    APPLIED = "applied"
+    REVERTED = "reverted"
+
+
+class BrandGuidelineRuleSpec(BaseModel):
+    """Brand safety & color/copy/hold guardrail rule definition (PM-FEAT-052)."""
+    rule_id: str
+    category: BrandRuleCategoryEnum
+    max_delta_e: float = 3.5
+    forbidden_terms: List[str] = Field(default_factory=list)
+    min_hero_sec: float = 1.5
+    min_endcard_hold_sec: float = 1.5
+    primary_brand_hex: str = "#D4AF37"
+
+
+class BrandSafetyViolationSpec(BaseModel):
+    """Per-scene brand safety violation or advisory finding (PM-FEAT-052)."""
+    violation_id: str
+    scene_number: int = Field(..., ge=1)
+    rule_category: BrandRuleCategoryEnum
+    severity: BrandSafetySeverityEnum
+    measured_value: str
+    expected_bound: str
+    remediation_patch_hint: str = ""
+
+
+class RevisionPatchOperationSpec(BaseModel):
+    """Structured reversible revision patch derived from client review notes (PM-FEAT-052)."""
+    patch_id: str
+    source_review_note_id: Optional[str] = None
+    scene_number: int = Field(..., ge=1)
+    target_field: RevisionPatchTargetEnum
+    old_value: str
+    new_value: str
+    rationale: str = ""
+    status: PatchStatusEnum = PatchStatusEnum.PROPOSED
+
+
+class PatchBlastRadiusSpec(BaseModel):
+    """Cross-department cost, runtime, and OTIO blast radius of applied patches (PM-FEAT-052)."""
+    delta_runtime_sec: float = 0.0
+    delta_aicp_usd: float = 0.0
+    delta_compute_usd: float = 0.0
+    delta_vfx_bid_usd: float = 0.0
+    delta_wrap_variance_usd: float = 0.0
+    otio_checks_impacted: List[str] = Field(default_factory=list)
+    requires_re_render: bool = False
+
+
+class MasterBrandRevisionManifest(BaseModel):
+    """Master Brand Safety Guardrails, Delta-E Color Lock & Client Revision Patch Manifest (PM-FEAT-052)."""
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    revision_tag: str = "rev-01"
+    domain_key: str = "general"
+    brand_safety_score: float = Field(default=100.0, ge=0.0, le=100.0)
+    blocking_violations_count: int = Field(default=0, ge=0)
+    brand_rules: List[BrandGuidelineRuleSpec] = Field(default_factory=list)
+    violations: List[BrandSafetyViolationSpec] = Field(default_factory=list)
+    patch_operations: List[RevisionPatchOperationSpec] = Field(default_factory=list)
+    blast_radius: PatchBlastRadiusSpec = Field(default_factory=PatchBlastRadiusSpec)
+    rollback_snapshot_sha256: str = ""
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -4945,6 +5143,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("scene_wrap_exposure_usd", "wrap_exposure_usd"),
         description="Scene production insurance wrap & cost variance exposure in USD (PM-FEAT-050)"
+    )
+    conform_lock_spec: Optional[SceneConformLockSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("conform_lock_spec", "conform_lock"),
+        description="Scene editorial conform & FFOA timecode lock specification (PM-FEAT-051)"
+    )
+    brand_safety_spec: Optional[BrandSafetyViolationSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("brand_safety_spec", "brand_guard_spec"),
+        description="Scene brand safety guardrail evaluation or violation specification (PM-FEAT-052)"
     )
 
     @model_validator(mode="before")
@@ -5400,6 +5608,22 @@ class ScenePromptSpec(BaseModel):
     def wrap_exposure_usd(self, value: Optional[float]) -> None:
         self.scene_wrap_exposure_usd = value
 
+    @property
+    def conform_lock(self) -> Optional[SceneConformLockSpec]:
+        return self.conform_lock_spec
+
+    @conform_lock.setter
+    def conform_lock(self, value: Optional[SceneConformLockSpec]) -> None:
+        self.conform_lock_spec = value
+
+    @property
+    def brand_guard_spec(self) -> Optional[BrandSafetyViolationSpec]:
+        return self.brand_safety_spec
+
+    @brand_guard_spec.setter
+    def brand_guard_spec(self, value: Optional[BrandSafetyViolationSpec]) -> None:
+        self.brand_safety_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -5460,6 +5684,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "wrap_exposure_usd":
             super().__setattr__("scene_wrap_exposure_usd", value)
+            return
+        if name == "conform_lock":
+            super().__setattr__("conform_lock_spec", value)
+            return
+        if name == "brand_guard_spec":
+            super().__setattr__("brand_safety_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -5833,6 +6063,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_insurance_wrap", "insurance_wrap_manifest", "insurance_wrap"),
         description="Master Production Insurance, COI, Guild Fringe & Wrap Cost Variance Manifest (PM-FEAT-050)"
     )
+    master_editorial_conform: Optional[MasterEditorialConformManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_editorial_conform", "editorial_conform", "editorial_conform_manifest"),
+        description="Master Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking Manifest (PM-FEAT-051)"
+    )
+    master_brand_revision: Optional[MasterBrandRevisionManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_brand_revision", "brand_revision", "brand_revision_manifest"),
+        description="Master Brand Safety Guardrails, Delta-E Color Lock & Client Revision Patch Manifest (PM-FEAT-052)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -6056,6 +6296,10 @@ class MasterProductionBible(BaseModel):
             "vfx_turnover": "master_vfx_turnover",
             "insurance_wrap_manifest": "master_insurance_wrap",
             "insurance_wrap": "master_insurance_wrap",
+            "editorial_conform": "master_editorial_conform",
+            "editorial_conform_manifest": "master_editorial_conform",
+            "brand_revision": "master_brand_revision",
+            "brand_revision_manifest": "master_brand_revision",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -6379,6 +6623,38 @@ class MasterProductionBible(BaseModel):
     def insurance_wrap(self, value: Optional[MasterInsuranceWrapManifest]) -> None:
         super().__setattr__("master_insurance_wrap", value)
 
+    @property
+    def editorial_conform(self) -> Optional[MasterEditorialConformManifest]:
+        return self.master_editorial_conform
+
+    @editorial_conform.setter
+    def editorial_conform(self, value: Optional[MasterEditorialConformManifest]) -> None:
+        super().__setattr__("master_editorial_conform", value)
+
+    @property
+    def editorial_conform_manifest(self) -> Optional[MasterEditorialConformManifest]:
+        return self.master_editorial_conform
+
+    @editorial_conform_manifest.setter
+    def editorial_conform_manifest(self, value: Optional[MasterEditorialConformManifest]) -> None:
+        super().__setattr__("master_editorial_conform", value)
+
+    @property
+    def brand_revision(self) -> Optional[MasterBrandRevisionManifest]:
+        return self.master_brand_revision
+
+    @brand_revision.setter
+    def brand_revision(self, value: Optional[MasterBrandRevisionManifest]) -> None:
+        super().__setattr__("master_brand_revision", value)
+
+    @property
+    def brand_revision_manifest(self) -> Optional[MasterBrandRevisionManifest]:
+        return self.master_brand_revision
+
+    @brand_revision_manifest.setter
+    def brand_revision_manifest(self, value: Optional[MasterBrandRevisionManifest]) -> None:
+        super().__setattr__("master_brand_revision", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -6434,6 +6710,8 @@ class AuditResult(BaseModel):
     foley_me_compliant: bool = True
     rights_claims_compliant: bool = True
     power_dmx_compliant: bool = True
+    conform_lock_compliant: bool = True
+    brand_guard_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -7002,6 +7280,26 @@ __all__ = [
     "GuildFringeBreakdown",
     "WrapCostVarianceLine",
     "MasterInsuranceWrapManifest",
+    # PM-FEAT-051: Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking
+    "TrafficDestinationEnum",
+    "TimecodeBaseEnum",
+    "ConformCheckStatusEnum",
+    "AdServerStandardEnum",
+    "TimecodeConformOffsetSpec",
+    "ChannelMezzanineProfileSpec",
+    "VastTrackingBeaconSpec",
+    "SceneConformLockSpec",
+    "MasterEditorialConformManifest",
+    # PM-FEAT-052: Brand Safety Guardrails, Delta-E Color Lock & Client Revision Patch Engine
+    "BrandSafetySeverityEnum",
+    "BrandRuleCategoryEnum",
+    "RevisionPatchTargetEnum",
+    "PatchStatusEnum",
+    "BrandGuidelineRuleSpec",
+    "BrandSafetyViolationSpec",
+    "RevisionPatchOperationSpec",
+    "PatchBlastRadiusSpec",
+    "MasterBrandRevisionManifest",
     "load_bible_from_json",
 ]
 

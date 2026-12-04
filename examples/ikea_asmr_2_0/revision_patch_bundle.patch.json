@@ -1,0 +1,59 @@
+{
+  "manifest_version": "2.26.0",
+  "revision_tag": "rev-01",
+  "domain_key": "architectural_sanctuary",
+  "rollback_snapshot_sha256": "bd81b1d8fd375fd31b3861f9125b8c439df358d236322abf4770a4127ba9e6e0",
+  "brand_safety_score": 100.0,
+  "blocking_violations_count": 0,
+  "patch_operations": [
+    {
+      "patch_id": "PATCH-001",
+      "source_review_note_id": "REV-ARCH-S01-01",
+      "scene_number": 1,
+      "target_field": "prompt_copy",
+      "old_value": "A locked-off wide-angle architectural shot captures an empty, pr",
+      "new_value": "Review Edit Delta [Scene 1 'The Awakening Box' @ 00:00:03:05]: Refine camera framing and blocking centered at frame coordinates (0.50, 0.46): Architectural wide-to-medium axial reveal and plumb vertical perspective verified. Preserve <image_1> character identity and <image_2> environment invariants.",
+      "rationale": "Architectural wide-to-medium axial reveal and plumb vertical perspective verified.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-002",
+      "source_review_note_id": "REV-ARCH-S02-01",
+      "scene_number": 2,
+      "target_field": "lighting_kelvin",
+      "old_value": "5600K",
+      "new_value": "4800K",
+      "rationale": "Daylight shaft balance across pale ash flooring and matte limewashed walls approved.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-003",
+      "source_review_note_id": "REV-ARCH-S03-01",
+      "scene_number": 3,
+      "target_field": "brand_palette",
+      "old_value": "#1E293B",
+      "new_value": "#1E293B",
+      "rationale": "Bespoke furniture geometry, textile drape, and brand color palette fidelity signed off.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-004",
+      "source_review_note_id": "REV-ARCH-S04-01",
+      "scene_number": 4,
+      "target_field": "audio_lufs",
+      "old_value": "-23.0 LUFS",
+      "new_value": "-24.0 LUFS",
+      "rationale": "Acoustic room-tone transition from resonant space to dampened sanctuary cleared.",
+      "status": "proposed"
+    }
+  ],
+  "blast_radius": {
+    "delta_runtime_sec": 0.0,
+    "delta_aicp_usd": 0.0,
+    "delta_compute_usd": 0.0,
+    "delta_vfx_bid_usd": 0.0,
+    "delta_wrap_variance_usd": 0.0,
+    "otio_checks_impacted": [],
+    "requires_re_render": false
+  }
+}

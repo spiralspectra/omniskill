@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import csv
+import inspect
 import io
 import logging
 import re
 from pathlib import Path
-from typing import Dict, Tuple, Union
+from typing import Any, Dict, Tuple, Union
 from xml.sax.saxutils import escape as xml_escape
 
 from omni_director.schemas import MasterProductionBible, ScenePromptSpec
@@ -48,7 +49,62 @@ def _parse_scene_window(
     return start_sec, end_sec
 
 
-def export_cmx3600_edl(bible: MasterProductionBible, fps: int = 24) -> str:
+def _resolve_edl_clip_name(bible: MasterProductionBible, scene: ScenePromptSpec) -> str:
+    """Resolve promoted take clip name from bible.master_render_jobs, falling back to scene plate."""
+    fallback = f"SCENE_{scene.scene_index:02d}_PLATE.MP4"
+    master_jobs = getattr(bible, "master_render_jobs", None)
+    if master_jobs is None:
+        return fallback
+
+    jobs = getattr(master_jobs, "jobs", None) or []
+    matched_job: Any = None
+    for job in jobs:
+        if int(getattr(job, "scene_index", 0) or 0) == int(scene.scene_index):
+            matched_job = job
+            break
+    if matched_job is None:
+        return fallback
+
+    promoted_take_id = ""
+    take_scorecards = list(getattr(matched_job, "take_scorecards", None) or [])
+    for card in take_scorecards:
+        if getattr(card, "promoted_hero", False):
+            promoted_take_id = str(getattr(card, "take_id", "") or "").strip()
+            break
+
+    qa_card = getattr(matched_job, "qa_scorecard", None)
+    if not promoted_take_id and qa_card is not None and getattr(qa_card, "promoted_hero", False):
+        promoted_take_id = str(
+            getattr(qa_card, "take_id", "") or getattr(matched_job, "selected_take_id", "") or ""
+        ).strip()
+
+    # Support lightweight job specs without scorecard sub-objects if selected_take_id/output_media_path is set
+    has_scorecards = bool(take_scorecards) or qa_card is not None
+    media_path = str(getattr(matched_job, "output_media_path", "") or "").strip()
+    if not promoted_take_id and not has_scorecards:
+        promoted_take_id = str(getattr(matched_job, "selected_take_id", "") or "").strip()
+
+    if promoted_take_id:
+        if media_path:
+            media_name = Path(media_path).name
+            if promoted_take_id.lower() in media_name.lower():
+                return media_name.upper()
+            if not media_name.lower().startswith("rendered_scene_"):
+                p = Path(media_name)
+                return f"{p.stem}_{promoted_take_id}{p.suffix or '.MP4'}".upper()
+        return f"SCENE_{scene.scene_index:02d}_{promoted_take_id}.MP4".upper()
+
+    if not has_scorecards and media_path:
+        return Path(media_path).name.upper()
+
+    return fallback
+
+
+def export_cmx3600_edl(
+    bible: MasterProductionBible,
+    fps: int = 24,
+    ffoa_offset_sec: float = 0.0,
+) -> str:
     """Generate an industry-standard CMX 3600 Edit Decision List (.edl) at 24fps."""
     lines = [
         f"TITLE: {bible.project_title.upper()[:60]}",
@@ -58,6 +114,7 @@ def export_cmx3600_edl(bible: MasterProductionBible, fps: int = 24) -> str:
 
     total_scenes = max(1, len(bible.scenes))
     total_runtime = float(getattr(bible, "total_runtime_seconds", 32) or 32)
+    offset_sec = max(0.0, float(ffoa_offset_sec or 0.0))
 
     for idx, scene in enumerate(bible.scenes, start=1):
         edit_num = f"{idx:03d}"
@@ -68,17 +125,18 @@ def export_cmx3600_edl(bible: MasterProductionBible, fps: int = 24) -> str:
 
         src_in = _seconds_to_smpte_frames(0.0, fps=fps)
         src_out = _seconds_to_smpte_frames(dur_sec, fps=fps)
-        rec_in = _seconds_to_smpte_frames(rec_start_sec, fps=fps)
-        rec_out = _seconds_to_smpte_frames(rec_end_sec, fps=fps)
+        rec_in = _seconds_to_smpte_frames(rec_start_sec + offset_sec, fps=fps)
+        rec_out = _seconds_to_smpte_frames(rec_end_sec + offset_sec, fps=fps)
 
         cam = scene.craft_camera
         focal = cam.focal_length_mm if cam else 35
         rig = cam.rig_type if cam else "Locked-off Tripod"
         comp = cam.composition if cam else "Centered Hero Framing"
         anchor = cam.action_anchor if cam else scene.scene_title
+        clip_name = _resolve_edl_clip_name(bible, scene)
 
         lines.append(f"{edit_num}  AX       V     C        {src_in} {src_out} {rec_in} {rec_out}")
-        lines.append(f"* FROM CLIP NAME: SCENE_{scene.scene_index:02d}_PLATE.MP4")
+        lines.append(f"* FROM CLIP NAME: {clip_name}")
         lines.append(f"* COMMENT: CRAFT CAMERA: {focal}mm {rig} | {comp}")
         lines.append(f"* ACTION ANCHOR: {anchor}")
         lines.append("")
@@ -94,6 +152,46 @@ def export_cmx3600_edl(bible: MasterProductionBible, fps: int = 24) -> str:
         edl_text = embed_cdl_in_edl(edl_text, bible)
 
     return edl_text
+
+
+def _resolve_fcpxml_format_params(bible: MasterProductionBible, fps: int) -> Tuple[str, int, int, str]:
+    """Resolve FCPXML format name, width, height, and colorSpace from bible aspect_ratio & HDR spec."""
+    aspect_raw = getattr(bible, "aspect_ratio", "16:9")
+    aspect_val = (aspect_raw.value if hasattr(aspect_raw, "value") else str(aspect_raw or "16:9")).strip()
+
+    if aspect_val == "9:16":
+        format_name, width, height = f"FFVideoFormat1080x1920p{fps}", 1080, 1920
+    elif aspect_val == "2.39:1":
+        format_name, width, height = f"FFVideoFormat1920x804p{fps}", 1920, 804
+    elif aspect_val == "1:1":
+        format_name, width, height = f"FFVideoFormat1080x1080p{fps}", 1080, 1080
+    else:
+        format_name, width, height = f"FFVideoFormat1080p{fps}", 1920, 1080
+
+    hdr_obj = getattr(bible, "master_hdr", None)
+    if hdr_obj is None:
+        hdr_obj = getattr(bible, "master_hdr_spec", None) or getattr(bible, "hdr_spec", None)
+
+    color_space = "1-1-1 (Rec. 709)"
+    if hdr_obj is True:
+        color_space = "9-16-9 (Rec. 2020 PQ)"
+    elif hdr_obj is not None and hdr_obj is not False:
+        if isinstance(hdr_obj, dict):
+            tf_raw = hdr_obj.get("transfer_function", "") or hdr_obj.get("standard", "")
+            gamut_raw = hdr_obj.get("target_gamut", "") or hdr_obj.get("color_space", "")
+        else:
+            tf_raw = getattr(hdr_obj, "transfer_function", "") or getattr(hdr_obj, "standard", "")
+            gamut_raw = getattr(hdr_obj, "target_gamut", "") or getattr(hdr_obj, "color_space", "")
+        tf_val = (tf_raw.value if hasattr(tf_raw, "value") else str(tf_raw or "")).lower()
+        gamut_val = (gamut_raw.value if hasattr(gamut_raw, "value") else str(gamut_raw or "")).lower()
+        if "hlg" in tf_val or "b67" in tf_val:
+            color_space = "9-18-9 (Rec. 2020 HLG)"
+        elif "pq" in tf_val or "2084" in tf_val or "hdr10" in tf_val or "bt_2020" in gamut_val or "bt2020" in gamut_val:
+            color_space = "9-16-9 (Rec. 2020 PQ)"
+        elif "dci_p3" in gamut_val or "p3" in gamut_val:
+            color_space = "5-1-6 (Display P3)"
+
+    return format_name, width, height, color_space
 
 
 def export_fcpxml(bible: MasterProductionBible, fps: int = 24) -> str:
@@ -131,10 +229,11 @@ def export_fcpxml(bible: MasterProductionBible, fps: int = 24) -> str:
             beat_in_bar = (beat_idx % bar_len) + 1
             beat_markers.append((beat_idx, bar, beat_in_bar, seq_frame, str(tc_str)))
 
+    fmt_name, fmt_width, fmt_height, fmt_colorspace = _resolve_fcpxml_format_params(bible, fps)
     resources_xml = [
-        f'        <format id="r1" name="FFVideoFormat1080p{fps}" '
-        f'frameDuration="1/{fps}s" width="1920" height="1080" '
-        f'colorSpace="1-1-1 (Rec. 709)"/>'
+        f'        <format id="r1" name="{fmt_name}" '
+        f'frameDuration="1/{fps}s" width="{fmt_width}" height="{fmt_height}" '
+        f'colorSpace="{xml_escape(fmt_colorspace)}"/>'
     ]
     spine_xml = []
 
@@ -700,6 +799,26 @@ def export_all_nle_artifacts(
         res.update({k: str(v) for k, v in export_insurance_wrap_bundle(bible, out_path).items()})
     except Exception as exc:
         logger.warning("Insurance & wrap variance bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.editorial_conform import export_editorial_conform_bundle
+        ec_kwargs = {"fps": fps} if "fps" in inspect.signature(export_editorial_conform_bundle).parameters else {}
+        res.update({k: str(v) for k, v in export_editorial_conform_bundle(bible, out_path, **ec_kwargs).items()})
+    except Exception as exc:
+        logger.warning("Editorial conform bundle export skipped: %s", exc)
+
+    try:
+        try:
+            from omni_director.tools.brand_revision_engine import export_brand_revision_bundle
+        except ImportError:
+            try:
+                from omni_director.tools.brand_revision import export_brand_revision_bundle
+            except ImportError:
+                from omni_director.tools.editorial_conform import export_brand_revision_bundle
+        br_kwargs = {"fps": fps} if "fps" in inspect.signature(export_brand_revision_bundle).parameters else {}
+        res.update({k: str(v) for k, v in export_brand_revision_bundle(bible, out_path, **br_kwargs).items()})
+    except Exception as exc:
+        logger.warning("Brand revision bundle export skipped: %s", exc)
 
     if include_archive_vault:
         try:

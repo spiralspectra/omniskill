@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import mimetypes
+import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -272,6 +273,17 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "insurance_wrap_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "wrap_actuals_variance.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "guild_fringe_coi_checklist.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-051: Editorial Conform, VAST 4.2 Ad Tagging & Channel Trafficking
+    "editorial_conform_manifest.json": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "vast_4_2_ad_tag.xml": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "conform_reconciliation_edl.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "channel_trafficking_matrix.csv": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "editorial_conform_brief.md": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-052: Brand Safety Scorecard & Revision Patch Engine
+    "brand_revision_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "brand_safety_scorecard.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "revision_patch_audit.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "revision_patch_bundle.patch.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -453,7 +465,8 @@ def compile_archive_vault_manifest(
                 if not p.is_file():
                     continue
                 rel = p.relative_to(out_path).as_posix()
-                if any(part.startswith(".") for part in Path(rel).parts):
+                rel_parts = Path(rel).parts
+                if any(part.startswith(".") for part in rel_parts) or "bagit_payload" in rel_parts:
                     continue
                 if p.name.lower() in _BAG_TAG_FILENAMES or ".tmp_" in p.name or p.name.endswith((".tmp", ".bak")):
                     continue
@@ -649,10 +662,78 @@ def export_agency_delivery_readme_md(
     return "\n".join(lines)
 
 
+def _stage_bagit_payload_tree(
+    out_path: Path,
+    manifest: MasterArchiveVaultManifest,
+    bible: Optional[MasterProductionBible] = None,
+) -> Path:
+    """Stages on-disk payload files into output_dir/bagit_payload/data/<dept>/<file> with RFC 8493 manifests."""
+    bag_root = out_path / "bagit_payload"
+    data_root = bag_root / "data"
+    if bag_root.exists():
+        shutil.rmtree(bag_root)
+    data_root.mkdir(parents=True, exist_ok=True)
+
+    staged_lines: List[str] = []
+    staged_bytes = 0
+    staged_count = 0
+
+    for entry in manifest.entries:
+        src_file = (out_path / entry.filename).resolve()
+        try:
+            src_file.relative_to(out_path.resolve())
+        except ValueError:
+            continue
+        if not src_file.is_file():
+            continue
+        dept_val = (
+            entry.vault_department.value
+            if hasattr(entry.vault_department, "value")
+            else str(entry.vault_department)
+        )
+        rel_payload = Path("data") / dept_val / entry.filename
+        dst_file = bag_root / rel_payload
+        dst_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_file, dst_file)
+
+        raw_bytes = dst_file.read_bytes()
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        staged_bytes += len(raw_bytes)
+        staged_count += 1
+        staged_lines.append(f"{digest}  {rel_payload.as_posix()}")
+
+    staged_oxum = f"{staged_bytes}.{staged_count}"
+    staged_manifest = manifest.model_copy(
+        update={
+            "payload_oxum": staged_oxum,
+            "total_payload_bytes": staged_bytes,
+            "total_artifacts": staged_count,
+            "verified_artifacts": staged_count,
+        }
+    )
+
+    bagit_file = bag_root / "bagit.txt"
+    bag_info_file = bag_root / "bag-info.txt"
+    manifest_file = bag_root / "manifest-sha256.txt"
+    tagmanifest_file = bag_root / "tagmanifest-sha256.txt"
+
+    bagit_file.write_text(export_bagit_txt(), encoding="utf-8")
+    bag_info_file.write_text(export_bag_info_txt(staged_manifest, bible), encoding="utf-8")
+    manifest_file.write_text(("\n".join(staged_lines) + "\n") if staged_lines else "", encoding="utf-8")
+
+    tag_lines = []
+    for tag_file in (bagit_file, bag_info_file, manifest_file):
+        tag_digest = hashlib.sha256(tag_file.read_bytes()).hexdigest()
+        tag_lines.append(f"{tag_digest}  {tag_file.name}")
+    tagmanifest_file.write_text("\n".join(tag_lines) + "\n", encoding="utf-8")
+    return bag_root
+
+
 def export_archive_vault_bundle(
     bible: MasterProductionBible,
     output_dir: Union[str, Path],
     manifest: Optional[MasterArchiveVaultManifest] = None,
+    stage_payload: bool = False,
 ) -> Dict[str, Path]:
     """Writes archive_vault_manifest.json, bagit.txt, bag-info.txt, manifest-sha256.txt, and agency_delivery_readme.md."""
     out_path = Path(output_dir)
@@ -672,6 +753,9 @@ def export_archive_vault_bundle(
     bag_info_path.write_text(export_bag_info_txt(resolved, bible), encoding="utf-8")
     sha_path.write_text(export_manifest_sha256_txt(resolved), encoding="utf-8")
     readme_path.write_text(export_agency_delivery_readme_md(resolved, bible), encoding="utf-8")
+
+    if stage_payload:
+        _stage_bagit_payload_tree(out_path, resolved, bible)
 
     return {
         "archive_vault_manifest_json": json_path,

@@ -1,7 +1,7 @@
 {
-  "version": "2.25.0",
+  "version": "2.26.0",
   "project_title": "The Kinetic Fabric: Grounded Innovation",
-  "timestamp": "2026-12-03T09:44:30.084085+00:00",
+  "timestamp": "2026-12-04T09:42:08.354864+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -600,6 +600,37 @@
         },
         {
           "severity": "info",
+          "category": "editorial_conform_delivery",
+          "message": "Online Editorial Conform & VAST 4.2 deliverables verified on disk: editorial_conform_manifest.json, vast_4_2_ad_tag.xml, conform_reconciliation_edl.edl, channel_trafficking_matrix.csv, editorial_conform_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "editorial_conform_artifacts": [
+              "editorial_conform_manifest.json",
+              "vast_4_2_ad_tag.xml",
+              "conform_reconciliation_edl.edl",
+              "channel_trafficking_matrix.csv",
+              "editorial_conform_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "brand_revision_delivery",
+          "message": "Brand Safety Guardrails & Revision Patch deliverables verified on disk: brand_revision_manifest.json, brand_safety_scorecard.csv, revision_patch_audit.md, revision_patch_bundle.patch.json.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "brand_revision_artifacts": [
+              "brand_revision_manifest.json",
+              "brand_safety_scorecard.csv",
+              "revision_patch_audit.md",
+              "revision_patch_bundle.patch.json"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -728,13 +759,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=fb25767f14aa..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=2324404205bd..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "fb25767f14aa"
+            "otio_sha256_prefix": "2324404205bd"
           }
         },
         {
@@ -801,13 +832,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-e45e0208, oxum=642761.184, entries=184 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-247d519c, oxum=675617.193, entries=193 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-e45e0208",
-            "payload_oxum": "642761.184",
-            "entries_count": 184
+            "bag_id": "bag-247d519c",
+            "payload_oxum": "675617.193",
+            "entries_count": 193
           }
         },
         {
@@ -941,9 +972,36 @@
             "wrap_status": "UNDER_BUDGET",
             "net_variance_pct": -11.73
           }
+        },
+        {
+          "severity": "info",
+          "category": "editorial_conform_schema",
+          "message": "MasterEditorialConformManifest verified (ad_id=KINA3258905H, conform_locked=True, drift=0f, profiles=5, beacons=6).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "ad_id_root": "KINA3258905H",
+            "conform_locked": true,
+            "max_drift_frames": 0,
+            "mezzanine_profiles_count": 5,
+            "scene_locks_count": 4
+          }
+        },
+        {
+          "severity": "info",
+          "category": "brand_revision_schema",
+          "message": "MasterBrandRevisionManifest verified (rev=rev-01, score=100.0, blocking=0, rules=5).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "revision_tag": "rev-01",
+            "brand_safety_score": 100.0,
+            "blocking_violations_count": 0,
+            "brand_rules_count": 5
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 69 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 73 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1210,7 +1268,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-e45e0208, oxum=642761.184, artifacts=184).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-247d519c, oxum=675617.193, artifacts=193).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1291,6 +1349,22 @@
           "severity": "info",
           "category": "insurance_wrap_schema_compliance",
           "message": "Production Insurance COI & Wrap Variance contract verified (coi=5, cleared=True, wrap_status=UNDER_BUDGET).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "editorial_conform_schema_compliance",
+          "message": "Online Editorial Conform contract verified (conform_locked=True, drift=0f, profiles=5, locks=4).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "brand_revision_schema_compliance",
+          "message": "Brand Safety Guardrails & Revision Patch contract verified (score=100.0, blocking=0).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1395,6 +1469,14 @@
           "severity": "info",
           "category": "audit_report_vfx_turnover_and_insurance_wrap_compliance",
           "message": "Bundle audit_reports verified vfx_turnover_compliant=True and insurance_wrap_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_conform_lock_and_brand_guard_compliance",
+          "message": "Bundle audit_reports verified conform_lock_compliant=True and brand_guard_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1854,13 +1936,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'kinetic_action' (retention_tier=campaign_2_year, rights_expiry=2028-12-02).",
+          "message": "RFC 8493 Archive Vault calibrated for 'kinetic_action' (retention_tier=campaign_2_year, rights_expiry=2028-12-03).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "kinetic_action",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-02"
+            "rights_expiry_iso": "2028-12-03"
           }
         },
         {
@@ -1995,6 +2077,32 @@
             "open_coi_blocks_count": 0,
             "wrap_status": "UNDER_BUDGET",
             "net_variance_pct": -11.73
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_editorial_conform_calibration",
+          "message": "Editorial Conform & Channel Trafficking calibrated for 'kinetic_action' (ad_id=KINA3258905H, conform_locked=True, drift=0f, profiles=5).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "kinetic_action",
+            "conform_locked": true,
+            "max_drift_frames": 0,
+            "mezzanine_profiles_count": 5
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_brand_guardrail_calibration",
+          "message": "Brand Safety Guardrails & Revision Patch calibrated for 'kinetic_action' (score=100.0, blocking=0, max_dE_target=3.5).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "kinetic_action",
+            "brand_safety_score": 100.0,
+            "blocking_violations_count": 0,
+            "brand_rules_count": 5
           }
         },
         {
@@ -2371,6 +2479,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_editorial_conform_hud",
+          "message": "Online Editorial Conform & VAST 4.2 HUD verified (#btn-v226-editorial-conform / #v226EditorialConformModal / #v226-conform-timeline-svg / Command Palette 'editorialconform').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_brand_revision_hud",
+          "message": "Brand-Safety Guardrails & Revision Patch HUD verified (#btn-v226-brand-revision / #v226BrandRevisionModal / #v226-brand-guard-svg / Command Palette 'brandrevision').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_register_hud_modal",
           "message": "Cross-cutting registerHudModal registry verified in compiled animatic.",
           "remediation": null,
@@ -2404,7 +2528,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 80 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 82 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2523,6 +2647,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_parens",
+          "message": "Online Editorial Conform HUD [(], Brand-Safety & Revision Patch HUD [)] global keyboard hotkeys verified (v226).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($366,307.24 matches master_aicp_bid).",
           "remediation": null,
@@ -2557,6 +2689,22 @@
           "severity": "info",
           "category": "ux_insurance_wrap_readiness",
           "message": "Insurance COI & Wrap Variance telemetry verified (coi_cleared=True, wrap_status=UNDER_BUDGET).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_editorial_conform_readiness",
+          "message": "Editorial Conform & Channel Trafficking telemetry verified (conform_locked=True, drift=0f, profiles=5).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_brand_revision_readiness",
+          "message": "Brand Safety Guardrails & Revision telemetry verified (score=100.0, blocking=0).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3472,6 +3620,56 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v225.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-051",
+      "title": "Online Editorial Conform, Broadcast Ad-ID, 3-Base Timecode & VAST 4.2 Trafficking",
+      "problem_statement": "Online conform editors, trafficking producers, and ad-ops teams for 'The Kinetic Fabric: Grounded Innovation' lack deterministic 3-base timecode reconciliation across zero-based NLE timelines, 01:00:00:00 Broadcast FFOA masters (with 00:59:50:00 head slate & 00:59:58:00 2-pop), and 1001+ EXR VFX pulls, alongside VAST 4.2 XML ad tags, SCTE-35 splice points, and channel-specific FFmpeg mezzanine transcode commands.",
+      "proposed_solution": "Implement TrafficDestinationEnum, TimecodeBaseEnum, ConformCheckStatusEnum, AdServerStandardEnum, TimecodeConformOffsetSpec, ChannelMezzanineProfileSpec, VastTrackingBeaconSpec, SceneConformLockSpec, and MasterEditorialConformManifest schemas (master_editorial_conform / scene.conform_lock_spec); omni_director.tools.editorial_conform (format_editorial_conform_token, synthesize_editorial_conform_manifest, compile_editorial_conform_manifest, export_editorial_conform_json, export_vast_4_2_xml, export_conform_reconciliation_edl, export_channel_trafficking_matrix_csv, export_editorial_conform_brief_md, export_editorial_conform_bundle); 6-domain calibration via get_domain_editorial_conform_profile(); [CONFORM_LOCK: ...] telemetry token stripping; OTIO EDITORIAL_CONFORM_VS_VFX_QC_TIMECODE coherence check; and the Online Editorial Conform HUD (#v226EditorialConformModal, #btn-v226-editorial-conform, #v226-conform-timeline-svg, hotkey '(').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/editorial_conform.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v226.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-052",
+      "title": "Brand Safety Guardrails, CIEDE2000 Delta-E Color Lock & Client Revision Patch Engine",
+      "problem_statement": "Brand stewards, agency creative directors, and finishing producers for 'The Kinetic Fabric: Grounded Innovation' lack automated perceptual CIEDE2000 Delta-E color swatch guardrails, prohibited/regulatory lexicon checks, hero/end-card hold duration gates, and reversible client review patch operations with full cross-department cost, runtime, and OTIO blast-radius simulation.",
+      "proposed_solution": "Implement BrandSafetySeverityEnum, BrandRuleCategoryEnum, RevisionPatchTargetEnum, PatchStatusEnum, BrandGuidelineRuleSpec, BrandSafetyViolationSpec, RevisionPatchOperationSpec, PatchBlastRadiusSpec, and MasterBrandRevisionManifest schemas (master_brand_revision / scene.brand_safety_spec); omni_director.tools.brand_revision_engine (compute_hex_delta_e, evaluate_brand_safety_guardrails, parse_review_notes_to_patches, apply_revision_patches, synthesize_brand_revision_manifest, format_brand_revision_token, export_brand_revision_bundle); 6-domain calibration via get_domain_brand_guardrail_profile(); [BRAND_GUARD: ...] telemetry token stripping; OTIO BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC coherence check; and the Brand-Safety & Revision Patch HUD (#v226BrandRevisionModal, #btn-v226-brand-revision, #v226-brand-guard-svg, hotkey ')').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/brand_revision_engine.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v226.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

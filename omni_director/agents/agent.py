@@ -137,6 +137,14 @@ from omni_director.tools.insurance_wrap_actuals import (
     format_insurance_wrap_token,
     synthesize_insurance_wrap_manifest,
 )
+from omni_director.tools.editorial_conform import (
+    format_editorial_conform_token,
+    synthesize_editorial_conform_manifest,
+)
+from omni_director.tools.brand_revision_engine import (
+    format_brand_revision_token,
+    synthesize_brand_revision_manifest,
+)
 from omni_director.schemas import (
     ActionBeatSpec,
     AspectRatio,
@@ -172,6 +180,8 @@ from omni_director.tools.html_compiler import compile_storyboard_html
 from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
+    _format_brand_guard_token_safe,
+    _format_conform_lock_token_safe,
     _format_foley_me_token_safe,
     _format_insurance_wrap_token_safe,
     _format_location_scout_token_safe,
@@ -536,6 +546,8 @@ def synthesize_custom_bible(
     bible.master_power_dmx = None
     bible.master_vfx_turnover = None
     bible.master_insurance_wrap = None
+    bible.master_editorial_conform = None
+    bible.master_brand_revision = None
     bible.master_otio_coherence = None
     for sc in bible.scenes:
         sc.imf_dcp_profile = None
@@ -552,6 +564,8 @@ def synthesize_custom_bible(
         sc.power_dmx_spec = None
         sc.vfx_turnover_spec = None
         sc.scene_wrap_exposure_usd = None
+        sc.conform_lock_spec = None
+        sc.brand_safety_spec = None
         sc.otio_sync_token = None
     _backfill_production_specs(
         bible,
@@ -1207,6 +1221,7 @@ def _backfill_production_specs(
 
     # PM-FEAT-049 & PM-FEAT-050: VFX Shot Turnover & Insurance COI / Guild Fringe / Wrap Variance
     # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    iw_was_missing = not bool(getattr(bible, "master_insurance_wrap", None))
     vt_prof_fn = getattr(_presets_mod, "get_domain_vfx_turnover_profile", None)
     iw_prof_fn = getattr(_presets_mod, "get_domain_insurance_wrap_profile", None)
     hydrate_vt_iw_fn = getattr(_presets_mod, "hydrate_vfx_turnover_and_insurance_wrap_specs", None)
@@ -1267,7 +1282,51 @@ def _backfill_production_specs(
                         vfx_share = vfx_line_actual / len(bible.scenes)
                     sc.scene_wrap_exposure_usd = round(max(0.0, non_vfx_share + vfx_share), 2)
 
-    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049 & PM-FEAT-050)
+    # PM-FEAT-051 & PM-FEAT-052: Editorial Conform & Brand Safety Guardrails / Revision Patch Engine
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    ec_prof_fn = getattr(_presets_mod, "get_domain_editorial_conform_profile", None)
+    br_prof_fn = getattr(_presets_mod, "get_domain_brand_guardrail_profile", None)
+    hydrate_ec_br_fn = getattr(_presets_mod, "hydrate_editorial_conform_and_brand_revision_specs", None)
+    ec_profile = ec_prof_fn(arch) if callable(ec_prof_fn) else None
+    br_profile = br_prof_fn(arch) if callable(br_prof_fn) else None
+    if callable(hydrate_ec_br_fn):
+        try:
+            hydrate_ec_br_fn(
+                bible,
+                conform_profile=ec_profile,
+                brand_profile=br_profile,
+            )
+        except TypeError:
+            hydrate_ec_br_fn(bible)
+    else:
+        if not getattr(bible, "master_editorial_conform", None):
+            bible.master_editorial_conform = synthesize_editorial_conform_manifest(
+                bible, domain_profile=ec_profile
+            )
+        master_ec = getattr(bible, "master_editorial_conform", None)
+        if master_ec is not None:
+            ec_by_sc = {
+                int(getattr(sl, "scene_number", 0) or 0): sl
+                for sl in list(getattr(master_ec, "scene_locks", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "conform_lock_spec", None):
+                    matched_ec = ec_by_sc.get(int(sc.scene_index))
+                    if matched_ec is not None:
+                        sc.conform_lock_spec = matched_ec.model_copy(deep=True)
+        if not getattr(bible, "master_brand_revision", None):
+            bible.master_brand_revision = synthesize_brand_revision_manifest(bible)
+        master_br = getattr(bible, "master_brand_revision", None)
+        if master_br is not None:
+            viol_by_sc = {
+                int(getattr(v, "scene_number", 0) or 0): v
+                for v in list(getattr(master_br, "violations", None) or [])
+            }
+            for sc in bible.scenes:
+                if not getattr(sc, "brand_safety_spec", None) and int(sc.scene_index) in viol_by_sc:
+                    sc.brand_safety_spec = viol_by_sc[int(sc.scene_index)].model_copy(deep=True)
+
+    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..052)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
     av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
@@ -1283,8 +1342,23 @@ def _backfill_production_specs(
                     sc.archive_vault_token = format_archive_vault_token(master_av, sc.scene_index)
 
     # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest
-    # Hydrated LAST after PM-FEAT-035..050 so OTIO reconciliation sees every domain manifest.
+    # Hydrated LAST after PM-FEAT-035..052 so OTIO reconciliation sees every domain manifest.
+    def _wrap_input_snapshot(b: MasterProductionBible) -> str:
+        parts = []
+        for attr in ("master_vfx_turnover", "master_rights_claims", "master_power_dmx"):
+            obj = getattr(b, attr, None)
+            if obj is None:
+                parts.append(f"{attr}:null")
+            elif hasattr(obj, "model_dump_json"):
+                parts.append(f"{attr}:{obj.model_dump_json()}")
+            else:
+                parts.append(f"{attr}:{json.dumps(obj, sort_keys=True, default=str)}")
+        return "|".join(parts)
+
+    pre_otio_wrap_snap = _wrap_input_snapshot(bible)
+    otio_ran = False
     if not getattr(bible, "master_otio_coherence", None):
+        otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
             otio_res = otio_fn(bible)
@@ -1310,6 +1384,8 @@ def _backfill_production_specs(
                     "master_rights_claims",
                     "master_power_dmx",
                     "master_vfx_turnover",
+                    "master_editorial_conform",
+                    "master_brand_revision",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1329,6 +1405,8 @@ def _backfill_production_specs(
                         "rights_claims_spec",
                         "power_dmx_spec",
                         "vfx_turnover_spec",
+                        "conform_lock_spec",
+                        "brand_safety_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -1345,6 +1423,36 @@ def _backfill_production_specs(
             bible.master_otio_coherence = compile_otio_coherence_manifest(
                 bible, auto_reconcile=True
             )
+
+    # PM finding #2 fix: refresh master_insurance_wrap & scene_wrap_exposure_usd if OTIO
+    # reconciliation mutated upstream vfx_turnover / rights_claims / power_dmx specs.
+    post_otio_wrap_snap = _wrap_input_snapshot(bible)
+    if otio_ran and (iw_was_missing or post_otio_wrap_snap != pre_otio_wrap_snap):
+        refreshed_iw = synthesize_insurance_wrap_manifest(bible, domain_profile=iw_profile)
+        bible.master_insurance_wrap = refreshed_iw
+        if bible.scenes:
+            total_actual = float(getattr(refreshed_iw, "total_actual_committed_usd", 0.0) or 0.0)
+            v_lines = list(getattr(refreshed_iw, "variance_lines", None) or [])
+            vfx_line_actual = next(
+                (
+                    float(getattr(ln, "actual_committed_usd", 0.0) or 0.0)
+                    for ln in v_lines
+                    if getattr(ln, "category", "") == "VFX_VENDOR_TURNOVER"
+                ),
+                0.0,
+            )
+            non_vfx_share = max(0.0, total_actual - vfx_line_actual) / len(bible.scenes)
+            shot_costs = [
+                float(getattr(getattr(sc, "vfx_turnover_spec", None), "estimated_shot_cost_usd", 0.0) or 0.0)
+                for sc in bible.scenes
+            ]
+            shot_costs_sum = sum(shot_costs)
+            for idx_sc, sc in enumerate(bible.scenes):
+                if shot_costs_sum > 0.0:
+                    vfx_share = vfx_line_actual * (shot_costs[idx_sc] / shot_costs_sum)
+                else:
+                    vfx_share = vfx_line_actual / len(bible.scenes)
+                sc.scene_wrap_exposure_usd = round(max(0.0, non_vfx_share + vfx_share), 2)
 
     otio_manifest = getattr(bible, "master_otio_coherence", None)
     if otio_manifest is not None:
@@ -1932,6 +2040,32 @@ class ScenePromptAgent(BaseAgent):
                 iw_token = _format_insurance_wrap_token_safe(bible)
                 if iw_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {iw_token}."
+
+            # Ensure PM-FEAT-051 [CONFORM_LOCK: ...] token is attached
+            master_ec = getattr(bible, "master_editorial_conform", None)
+            ec_spec = getattr(scene, "conform_lock_spec", None)
+            if ec_spec is None and master_ec is not None:
+                for sc_ec in (getattr(master_ec, "scene_locks", None) or []):
+                    if getattr(sc_ec, "scene_number", None) == scene.scene_index:
+                        ec_spec = sc_ec.model_copy(deep=True)
+                        scene.conform_lock_spec = ec_spec
+                        break
+            if (master_ec is not None or ec_spec is not None) and not re.search(
+                r"\[CONFORM[-_ ]LOCK:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                ec_token = _format_conform_lock_token_safe(ec_spec or scene, bible)
+                if ec_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ec_token}."
+
+            # Ensure PM-FEAT-052 [BRAND_GUARD: ...] token is attached
+            master_br = getattr(bible, "master_brand_revision", None)
+            br_spec = getattr(scene, "brand_safety_spec", None)
+            if (master_br is not None or br_spec is not None) and not re.search(
+                r"\[BRAND[-_ ]GUARD:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                br_token = _format_brand_guard_token_safe(bible, scene)
+                if br_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {br_token}."
         return context
 
 
@@ -2199,6 +2333,18 @@ class PromptAuditorAgent(BaseAgent):
             iw_compliance_fail = not (getattr(result, "details", None) or {}).get(
                 "insurance_wrap_compliant", True
             )
+            ec_spec = getattr(scene, "conform_lock_spec", None)
+            needs_ec_token = bool(
+                (ec_spec is not None or getattr(bible, "master_editorial_conform", None) is not None)
+                and not re.search(r"\[CONFORM[-_ ]LOCK:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            ec_compliance_fail = not getattr(result, "conform_lock_compliant", True)
+            br_spec = getattr(scene, "brand_safety_spec", None)
+            needs_br_token = bool(
+                (br_spec is not None or getattr(bible, "master_brand_revision", None) is not None)
+                and not re.search(r"\[BRAND[-_ ]GUARD:?", scene.omni_prose_prompt, re.IGNORECASE)
+            )
+            br_compliance_fail = not getattr(result, "brand_guard_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2255,6 +2401,10 @@ class PromptAuditorAgent(BaseAgent):
                 or vt_compliance_fail
                 or needs_iw_token
                 or iw_compliance_fail
+                or needs_ec_token
+                or ec_compliance_fail
+                or needs_br_token
+                or br_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -3024,6 +3174,63 @@ class DirectorPipeline:
             else "UNDER_BUDGET"
         )
 
+        # PM-FEAT-051 & PM-FEAT-052 telemetry metrics
+        ec_manifest = getattr(bible, "master_editorial_conform", None)
+        editorial_conform_enabled = bool(ec_manifest is not None)
+        conform_drift_frames = (
+            int(getattr(ec_manifest, "max_drift_frames", 0) or 0)
+            if ec_manifest is not None
+            else 0
+        )
+        vast_tag_validated = bool(
+            ec_manifest is not None and len(getattr(ec_manifest, "vast_beacons", None) or []) > 0
+        )
+        trafficking_channels_count = (
+            len(getattr(ec_manifest, "mezzanine_profiles", None) or [])
+            if ec_manifest is not None
+            else 0
+        )
+        ad_id_slate_locked = bool(
+            ec_manifest is not None
+            and bool(getattr(ec_manifest, "ad_id_root", ""))
+            and bool(getattr(ec_manifest, "conform_locked", False))
+        )
+        editorial_conform_token = format_editorial_conform_token(bible) if bible is not None else ""
+
+        br_manifest = getattr(bible, "master_brand_revision", None)
+        brand_safety_score = (
+            round(float(getattr(br_manifest, "brand_safety_score", 100.0) or 0.0), 2)
+            if br_manifest is not None
+            else 100.0
+        )
+        brand_violations_count = (
+            int(getattr(br_manifest, "blocking_violations_count", 0) or 0)
+            if br_manifest is not None
+            else 0
+        )
+        revision_patches_applied = (
+            sum(
+                1
+                for op in (getattr(br_manifest, "patch_operations", None) or [])
+                if str(getattr(getattr(op, "status", None), "value", getattr(op, "status", ""))).lower()
+                == "applied"
+            )
+            if br_manifest is not None
+            else 0
+        )
+        _blast = getattr(br_manifest, "blast_radius", None) if br_manifest is not None else None
+        patch_aicp_delta_usd = (
+            round(float(getattr(_blast, "delta_aicp_usd", 0.0) or 0.0), 2)
+            if _blast is not None
+            else 0.0
+        )
+        patch_runtime_delta_sec = (
+            round(float(getattr(_blast, "delta_runtime_sec", 0.0) or 0.0), 2)
+            if _blast is not None
+            else 0.0
+        )
+        brand_revision_token = format_brand_revision_token(bible) if bible is not None else ""
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -3100,6 +3307,18 @@ class DirectorPipeline:
             "wrap_actual_committed_usd": wrap_actual_committed_usd,
             "wrap_variance_pct": wrap_variance_pct,
             "wrap_status": wrap_status,
+            "editorial_conform_enabled": editorial_conform_enabled,
+            "conform_drift_frames": conform_drift_frames,
+            "vast_tag_validated": vast_tag_validated,
+            "trafficking_channels_count": trafficking_channels_count,
+            "ad_id_slate_locked": ad_id_slate_locked,
+            "editorial_conform_token": editorial_conform_token,
+            "brand_safety_score": brand_safety_score,
+            "brand_violations_count": brand_violations_count,
+            "revision_patches_applied": revision_patches_applied,
+            "patch_aicp_delta_usd": patch_aicp_delta_usd,
+            "patch_runtime_delta_sec": patch_runtime_delta_sec,
+            "brand_revision_token": brand_revision_token,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

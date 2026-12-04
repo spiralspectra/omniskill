@@ -1,0 +1,103 @@
+{
+  "manifest_version": "2.26.0",
+  "revision_tag": "rev-01",
+  "domain_key": "automotive_robotics",
+  "brand_safety_score": 100.0,
+  "blocking_violations_count": 0,
+  "brand_rules": [
+    {
+      "rule_id": "BR-001",
+      "category": "palette_delta_e",
+      "max_delta_e": 3.0,
+      "forbidden_terms": [],
+      "min_hero_sec": 1.5,
+      "min_endcard_hold_sec": 1.5,
+      "primary_brand_hex": "#0B0E14"
+    },
+    {
+      "rule_id": "BR-002",
+      "category": "forbidden_term",
+      "max_delta_e": 3.5,
+      "forbidden_terms": [
+        "unbreakable",
+        "reckless",
+        "clearance sale",
+        "guaranteed miracle",
+        "100% cure",
+        "illegal street race",
+        "zero side effects",
+        "zero braking distance",
+        "crash-proof"
+      ],
+      "min_hero_sec": 1.5,
+      "min_endcard_hold_sec": 1.5,
+      "primary_brand_hex": "#0B0E14"
+    },
+    {
+      "rule_id": "BR-003",
+      "category": "hero_screen_time",
+      "max_delta_e": 3.5,
+      "forbidden_terms": [],
+      "min_hero_sec": 2.0,
+      "min_endcard_hold_sec": 1.5,
+      "primary_brand_hex": "#0B0E14"
+    },
+    {
+      "rule_id": "BR-004",
+      "category": "endcard_hold",
+      "max_delta_e": 3.5,
+      "forbidden_terms": [],
+      "min_hero_sec": 1.5,
+      "min_endcard_hold_sec": 1.5,
+      "primary_brand_hex": "#0B0E14"
+    },
+    {
+      "rule_id": "BR-005",
+      "category": "claims_regulatory",
+      "max_delta_e": 3.5,
+      "forbidden_terms": [
+        "guaranteed cure",
+        "miracle results",
+        "scientifically proven to cure",
+        "fdapproved miracle",
+        "self-driving without supervision"
+      ],
+      "min_hero_sec": 1.5,
+      "min_endcard_hold_sec": 1.5,
+      "primary_brand_hex": "#0B0E14"
+    }
+  ],
+  "violations": [],
+  "patch_operations": [
+    {
+      "patch_id": "PATCH-001",
+      "source_review_note_id": "REV-AUTO-S01-01",
+      "scene_number": 1,
+      "target_field": "prompt_copy",
+      "old_value": "Wide establishing tracking shot. Cyberpunk neon-lit high-speed e",
+      "new_value": "Review Edit Delta [Scene 1 'Cyberpunk Neon-Lit High-Speed Electric M - Initiation' @ 00:00:02:00]: Refine camera framing and blocking centered at frame coordinates (0.46, 0.50): Russian Arm lateral left-to-right pursuit velocity and low-angle horizon lock verified. Preserve <image_1> character identity and <image_2> environment invariants.",
+      "rationale": "Russian Arm lateral left-to-right pursuit velocity and low-angle horizon lock verified.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-002",
+      "source_review_note_id": "REV-AUTO-S02-01",
+      "scene_number": 2,
+      "target_field": "lighting_kelvin",
+      "old_value": "5600K",
+      "new_value": "4800K",
+      "rationale": "Raytraced wet tarmac neon reflections and carbon-fiber chassis speculars cleared.",
+      "status": "proposed"
+    }
+  ],
+  "blast_radius": {
+    "delta_runtime_sec": 0.0,
+    "delta_aicp_usd": 0.0,
+    "delta_compute_usd": 0.0,
+    "delta_vfx_bid_usd": 0.0,
+    "delta_wrap_variance_usd": 0.0,
+    "otio_checks_impacted": [],
+    "requires_re_render": false
+  },
+  "rollback_snapshot_sha256": "36727fcbc9d5feadf088057c85d0d448a7c3fb34e8cd1c95847df25685183c2c"
+}

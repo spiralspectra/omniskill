@@ -1772,6 +1772,20 @@ def build_v218_hud_bundle(bible: Any, bundle: Any = None) -> Tuple[str, str, str
       }
       renderFrameAnchorSvg();
       renderPitchTreatmentSlide();
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'renderjobs',
+          toggleFn: window.toggleRenderJobsHUD,
+          closeFn: () => window.toggleRenderJobsHUD(false),
+          isOpenFn: () => Boolean(isRenderJobsHUDOpen)
+        });
+        window.registerHudModal({
+          id: 'treatment',
+          toggleFn: window.togglePitchTreatmentHUD,
+          closeFn: () => window.togglePitchTreatmentHUD(false),
+          isOpenFn: () => Boolean(isPitchTreatmentHUDOpen)
+        });
+      }
     };
 
     document.addEventListener('DOMContentLoaded', () => {

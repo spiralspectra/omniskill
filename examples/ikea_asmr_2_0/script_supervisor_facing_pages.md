@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — IKEA: The Living Room Unfolds
 
-- **Manifest Version**: `2.25.0`
+- **Manifest Version**: `2.26.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Total Script Eighths**: `4/8 pp`
 - **Circled Prints**: `4` across `8` setups

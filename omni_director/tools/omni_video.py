@@ -2,11 +2,73 @@
 
 import hashlib
 import os
+import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 from omni_director.config import DirectorConfig
 from omni_director.schemas import MasterProductionBible, ScenePromptSpec, StorytellingMode
 from omni_director.tools.prompt_auditor import compile_clean_omni_prompt
+
+_TERMINAL_INTERACTION_STATUSES = frozenset({
+    "completed",
+    "succeeded",
+    "done",
+    "failed",
+    "error",
+    "cancelled",
+    "canceled",
+})
+
+
+def _get_attr_or_key(obj: Any, key: str, default: Any = None) -> Any:
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
+def _extract_interaction_media(
+    interaction: Any,
+    default_end_frame_path: str,
+) -> Tuple[Optional[str], str]:
+    """Extracts rendered_video_uri and end_frame_path from a GenAI interaction object."""
+    rendered_video_uri: Optional[str] = None
+    for key in ("rendered_video_uri", "video_uri", "media_uri", "uri"):
+        val = _get_attr_or_key(interaction, key)
+        if val:
+            rendered_video_uri = str(val)
+            break
+
+    end_frame_path = str(
+        _get_attr_or_key(interaction, "end_frame_path")
+        or _get_attr_or_key(interaction, "end_frame_uri")
+        or ""
+    ).strip()
+
+    outputs = _get_attr_or_key(interaction, "outputs") or []
+    if isinstance(outputs, (list, tuple)):
+        for item in outputs:
+            mime = str(_get_attr_or_key(item, "mime_type", "") or "").lower()
+            item_type = str(_get_attr_or_key(item, "type", "") or "").lower()
+            item_uri = (
+                _get_attr_or_key(item, "video_uri")
+                or _get_attr_or_key(item, "file_uri")
+                or _get_attr_or_key(item, "uri")
+                or _get_attr_or_key(_get_attr_or_key(item, "file"), "uri")
+            )
+            if not rendered_video_uri and item_uri and (
+                mime.startswith("video/") or item_type in ("video", "file", "media") or not mime.startswith("image/")
+            ):
+                rendered_video_uri = str(item_uri)
+            if not end_frame_path:
+                ef_val = _get_attr_or_key(item, "end_frame_path") or _get_attr_or_key(item, "end_frame_uri")
+                if ef_val:
+                    end_frame_path = str(ef_val)
+                elif item_uri and (mime.startswith("image/") or item_type == "image"):
+                    end_frame_path = str(item_uri)
+
+    return rendered_video_uri, (end_frame_path or default_end_frame_path)
 
 
 def _deterministic_scene_seed(scene: ScenePromptSpec, take_tag: str = "") -> int:
@@ -96,6 +158,9 @@ class GeminiOmniVideoEngine:
         reference_plate_paths: Optional[Dict[str, str]] = None,
         scene_filter: Optional[List[int]] = None,
         promote_take: Optional[Dict[int, str]] = None,
+        poll_max_attempts: int = 3,
+        poll_interval_sec: float = 1.0,
+        sleep_fn: Optional[Callable[[float], None]] = None,
     ) -> List[Dict[str, Any]]:
         """Renders video scenes according to the MasterProductionBible and storytelling mode."""
         if not self.config.dry_run:
@@ -134,6 +199,9 @@ class GeminiOmniVideoEngine:
             reference_plate_paths,
             scene_filter=scene_filter,
             promote_take=promote_take,
+            poll_max_attempts=poll_max_attempts,
+            poll_interval_sec=poll_interval_sec,
+            sleep_fn=sleep_fn,
         )
 
     def _simulate_dry_run_render(
@@ -198,23 +266,29 @@ class GeminiOmniVideoEngine:
         reference_plate_paths: Optional[Dict[str, str]] = None,
         scene_filter: Optional[List[int]] = None,
         promote_take: Optional[Dict[int, str]] = None,
+        poll_max_attempts: int = 3,
+        poll_interval_sec: float = 1.0,
+        sleep_fn: Optional[Callable[[float], None]] = None,
+        client: Optional[Any] = None,
     ) -> List[Dict[str, Any]]:
-        """Invokes Google GenAI SDK client.interactions.create for live video generation."""
-        try:
-            from google import genai
-            client = genai.Client(api_key=self.config.api_key)
-        except Exception:
-            # Fall back gracefully to simulation if SDK connection fails
-            return self._simulate_dry_run_render(
-                bible,
-                reference_plate_paths,
-                scene_filter=scene_filter,
-                promote_take=promote_take,
-            )
+        """Invokes Google GenAI SDK client.interactions.create with bounded polling for live video generation."""
+        if client is None:
+            try:
+                from google import genai
+                client = genai.Client(api_key=self.config.api_key)
+            except Exception:
+                # Fall back gracefully to simulation if SDK connection fails
+                return self._simulate_dry_run_render(
+                    bible,
+                    reference_plate_paths,
+                    scene_filter=scene_filter,
+                    promote_take=promote_take,
+                )
 
         results: List[Dict[str, Any]] = []
         prev_interaction_id: Optional[str] = None
         is_mode_b = bible.storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        sleeper = sleep_fn or time.sleep
 
         for scene in bible.scenes:
             params = self._resolve_scene_render_params(scene, bible, promote_take=promote_take)
@@ -251,16 +325,39 @@ class GeminiOmniVideoEngine:
                     kwargs["previous_interaction_id"] = effective_prev_id
 
                 interaction = client.interactions.create(**kwargs)
-                interaction_id = getattr(interaction, "id", f"live-{scene.scene_index}")
+                interaction_id = str(_get_attr_or_key(interaction, "id") or f"live-{scene.scene_index}")
+                raw_status = str(_get_attr_or_key(interaction, "status", "") or "").strip().lower()
+
+                poll_attempts = 0
+                if (
+                    raw_status
+                    and raw_status not in _TERMINAL_INTERACTION_STATUSES
+                    and hasattr(getattr(client, "interactions", None), "get")
+                ):
+                    for _ in range(max(0, int(poll_max_attempts))):
+                        if poll_interval_sec > 0:
+                            sleeper(poll_interval_sec)
+                        poll_attempts += 1
+                        interaction = client.interactions.get(interaction_id)
+                        raw_status = str(_get_attr_or_key(interaction, "status", "") or "").strip().lower()
+                        if raw_status in _TERMINAL_INTERACTION_STATUSES:
+                            break
+
+                rendered_video_uri, resolved_end_frame_path = _extract_interaction_media(
+                    interaction,
+                    params["end_frame_path"],
+                )
                 record: Dict[str, Any] = {
                     "scene_index": scene.scene_index,
                     "interaction_id": interaction_id,
-                    "status": "submitted",
+                    "status": raw_status or "submitted",
                     "model": self.config.video_model,
                     "mode": bible.storytelling_mode.value,
                     "seed": seed,
                     "selected_take_id": params["selected_take_id"],
-                    "end_frame_path": params["end_frame_path"],
+                    "end_frame_path": resolved_end_frame_path,
+                    "rendered_video_uri": rendered_video_uri,
+                    "poll_attempts": poll_attempts,
                     "clean_prose_prompt": clean_prompt,
                     "bound_references": bound_references[:3],
                 }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.2">
+  <Ad id="ARCH6680829H" sequence="1">
+    <InLine>
+      <AdSystem version="2.26.0">Omni-Director AdTrafficking Engine</AdSystem>
+      <AdTitle>IKEA: The Living Room Unfolds</AdTitle>
+      <Impression id="omni-imp-01">https://track.omni-adserver.example/vast42/imp?ad_id=ARCH6680829H&amp;cb=[CACHEBUSTING]</Impression>
+      <UniversalAdId idRegistry="Ad-ID" idValue="ARCH6680829H">ARCH6680829H</UniversalAdId>
+      <Creatives>
+        <Creative id="CR-ARCH6680829H" sequence="1">
+          <Linear skipoffset="00:00:05">
+            <Duration>00:00:32</Duration>
+            <TrackingEvents>
+              <Tracking event="start">https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&amp;event=start&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="firstQuartile" offset="00:00:08">https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&amp;event=firstQuartile&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="midpoint" offset="00:00:16">https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&amp;event=midpoint&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="thirdQuartile" offset="00:00:24">https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&amp;event=thirdQuartile&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="complete">https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&amp;event=complete&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="skip" offset="00:00:05">https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&amp;event=skip&amp;cb=[CACHEBUSTING]</Tracking>
+            </TrackingEvents>
+            <MediaFiles>
+              <MediaFile id="ARCH6680829H" delivery="progressive" type="application/mxf" width="1920" height="1080" codec="MXF OP1a / ProRes 422 HQ" bitrate="50000">https://cdn.omni-adserver.example/mezzanine/ARCH6680829H_linear_broadcast.mxf</MediaFile>
+              <MediaFile id="ARCH6680829HC" delivery="progressive" type="video/mp4" width="1920" height="1080" codec="MP4 / H.264 High@L4.1" bitrate="15000">https://cdn.omni-adserver.example/mezzanine/ARCH6680829HC_ctv_streaming.mp4</MediaFile>
+              <MediaFile id="ARCH6680829HY" delivery="progressive" type="video/mp4" width="1920" height="1080" codec="MP4 / H.264 High@L4.2" bitrate="20000">https://cdn.omni-adserver.example/mezzanine/ARCH6680829HY_youtube_instream.mp4</MediaFile>
+              <MediaFile id="ARCH6680829HV" delivery="progressive" type="video/mp4" width="1080" height="1920" codec="MP4 / H.264 High@L4.1" bitrate="12000">https://cdn.omni-adserver.example/mezzanine/ARCH6680829HV_social_vertical_9x16.mp4</MediaFile>
+            </MediaFiles>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

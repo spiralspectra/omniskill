@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.25.0`
+- **Manifest Version**: `2.26.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Default Frame Handles**: `+8 / +8` frames
 - **Total VFX Shots / Mandays**: `2` shots / `1.90` mandays

@@ -1277,6 +1277,14 @@ def build_v213_hud_bundle(
 
     function initC2paHUD() {{
       highlightC2paScene(activeC2paSceneIdx);
+      if (typeof window.registerHudModal === 'function') {{
+        window.registerHudModal({{
+          id: 'c2pa',
+          toggleFn: toggleC2paHUD,
+          closeFn: () => toggleC2paHUD(false),
+          isOpenFn: () => Boolean(isC2paHUDOpen)
+        }});
+      }}
     }}
 
     function downloadC2paJSON() {{
@@ -1403,6 +1411,14 @@ def build_v213_hud_bundle(
 
     function initSafetyHUD() {{
       highlightSafetyScene(activeSafetySceneIdx);
+      if (typeof window.registerHudModal === 'function') {{
+        window.registerHudModal({{
+          id: 'safety',
+          toggleFn: toggleSafetyHUD,
+          closeFn: () => toggleSafetyHUD(false),
+          isOpenFn: () => Boolean(isSafetyHUDOpen)
+        }});
+      }}
     }}
 
     function downloadSafetyMD() {{

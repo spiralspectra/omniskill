@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 7 production contract pairs without external runtime dependencies:
+coherence gate evaluating 11 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -9,6 +9,10 @@ coherence gate evaluating 7 production contract pairs without external runtime d
 5. Mode B Continuity vs Runtime & Render Economics (`mode_b_vs_runtime_economics`)
 6. AICP Post Allocation vs Render Compute (`aicp_post_vs_render_compute`)
 7. C2PA Provenance vs Cast & Safety JSA (`c2pa_vs_cast_safety`)
+8. VFX Turnover vs Editorial & AICP Section K (`vfx_turnover_vs_editorial_aicp`)
+9. Insurance Wrap & COI vs Risk & Budget (`insurance_wrap_vs_risk_budget`)
+10. Editorial Conform vs VFX & Broadcast QC Timecode (`editorial_conform_vs_vfx_qc_timecode`)
+11. Brand Guardrails vs Client Review Patch Sync (`brand_guardrail_vs_review_patch_sync`)
 """
 
 from __future__ import annotations
@@ -22,16 +26,21 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.config import FORBIDDEN_LEGACY_PATTERNS
 from omni_director.presets import classify_brief_domain
 from omni_director.schemas import (
+    BrandSafetySeverityEnum,
     ClearanceApprovalStatusEnum,
     CoherenceCheckStatusEnum,
     CoherenceDomainPairEnum,
+    ConformCheckStatusEnum,
     CrossDeptCoherenceCheck,
     InsuranceCoverageTypeEnum,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
     OtioTrackSummarySpec,
+    PatchStatusEnum,
+    RevisionPatchTargetEnum,
     ScenePromptSpec,
     StorytellingMode,
+    TrafficDestinationEnum,
     WrapVarianceStatusEnum,
     __version__,
 )
@@ -280,7 +289,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 9 cross-department coherence pairs and returns structured check findings."""
+    """Evaluates all 11 cross-department coherence pairs and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -822,6 +831,166 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 10. EDITORIAL_CONFORM_VS_VFX_QC_TIMECODE (CHK-10-EDITORIAL-CONFORM-TIMECODE)
+    ec = getattr(bible, "master_editorial_conform", None) or getattr(bible, "editorial_conform", None)
+    ec_issues: List[str] = []
+    if ec is not None:
+        ec_max_drift = int(getattr(ec, "max_drift_frames", 0) or 0)
+        ec_locked = bool(getattr(ec, "conform_locked", True))
+        if ec_max_drift > 0:
+            ec_issues.append(f"max_drift_frames={ec_max_drift}f")
+        if not ec_locked:
+            ec_issues.append("conform_locked=False")
+
+        ec_locks = list(getattr(ec, "scene_locks", None) or [])
+        ec_offsets_by_sc = {
+            int(getattr(off, "scene_index", 0) or 0): off
+            for off in list(getattr(ec, "timecode_offsets", None) or [])
+        }
+        vt_shots_by_sc = {
+            int(getattr(sh, "scene_index", 0) or 0): sh
+            for sh in list(getattr(vfx_turnover, "shot_specs", None) or [])
+        }
+        for sl in ec_locks:
+            sc_num = int(getattr(sl, "scene_number", 0) or 0)
+            f_delta = int(getattr(sl, "frame_delta", 0) or 0)
+            st_val = getattr(getattr(sl, "conform_status", None), "value", getattr(sl, "conform_status", "locked"))
+            if f_delta != 0:
+                ec_issues.append(f"SC{sc_num:02d} frame_delta={f_delta}f")
+            if str(st_val) == ConformCheckStatusEnum.DRIFT_BLOCKED.value:
+                ec_issues.append(f"SC{sc_num:02d} status=drift_blocked")
+            if not bool(getattr(sl, "subtitle_span_ok", True)):
+                ec_issues.append(f"SC{sc_num:02d} subtitle_span_ok=False")
+            exp_f = expected_frames_by_sc.get(sc_num)
+            if exp_f is not None and abs(int(getattr(sl, "nle_duration_frames", 0) or 0) - exp_f) > 0:
+                ec_issues.append(f"SC{sc_num:02d} nle={sl.nle_duration_frames}f vs timeline={exp_f}f")
+            vt_sh = vt_shots_by_sc.get(sc_num)
+            if vt_sh is not None:
+                vt_span = max(1, int(vt_sh.cut_out_frame) - int(vt_sh.cut_in_frame))
+                if int(getattr(sl, "vfx_cut_frames", 0) or 0) != vt_span:
+                    ec_issues.append(f"SC{sc_num:02d} conform vfx={sl.vfx_cut_frames}f vs turnover={vt_span}f")
+                off_obj = ec_offsets_by_sc.get(sc_num)
+                if off_obj is not None and (
+                    int(getattr(off_obj, "vfx_pull_start_frame", 1001) or 1001) != int(vt_sh.pull_start_frame)
+                    or int(getattr(off_obj, "vfx_pull_end_frame", 1001) or 1001) != int(vt_sh.pull_end_frame)
+                ):
+                    ec_issues.append(f"SC{sc_num:02d} 1001-pull mismatch vs vfx_turnover")
+
+        if qc is not None and getattr(qc, "loudness_compliance", None) is not None:
+            qc_lufs = float(qc.loudness_compliance.target_integrated_lufs)
+            for mp in list(getattr(ec, "mezzanine_profiles", None) or []):
+                mp_dest = getattr(mp, "destination", None)
+                if mp_dest in (TrafficDestinationEnum.LINEAR_BROADCAST, TrafficDestinationEnum.CTV_STREAMING):
+                    if abs(float(getattr(mp, "audio_lufs_target", -24.0)) - qc_lufs) > tol["lufs_delta_max"]:
+                        ec_issues.append(
+                            f"{mp_dest.value} lufs={mp.audio_lufs_target:.1f} vs qc={qc_lufs:.1f}"
+                        )
+        ec_measured = f"max_drift={ec_max_drift}f, locked={ec_locked}, scenes={len(ec_locks)}"
+    else:
+        ec_measured = "N/A"
+
+    ec_conflict = bool(ec_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-10-EDITORIAL-CONFORM-TIMECODE",
+            pair=CoherenceDomainPairEnum.EDITORIAL_CONFORM_VS_VFX_QC_TIMECODE,
+            status=CoherenceCheckStatusEnum.CONFLICT if ec_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_editorial_conform (PM-FEAT-051)",
+            target_spec="master_vfx_turnover / master_broadcast_qc / editorial_timeline",
+            delta_summary=(
+                "; ".join(ec_issues)
+                if ec_issues
+                else (
+                    "NLE (00:00), FFOA (01:00), VFX (1001-pull), and Broadcast QC loudness locked at 0f drift"
+                    if ec is not None
+                    else "master_editorial_conform omitted (no conform drift)"
+                )
+            ),
+            measured_value=ec_measured,
+            expected_bound="max_drift_frames=0 & conform_locked=True & VFX/QC aligned",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Re-sync master_editorial_conform 3-base offsets and mezzanine LUFS against master_vfx_turnover & broadcast QC."
+                if ec_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 11. BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC (CHK-11-BRAND-GUARDRAIL-PATCH-SYNC)
+    br = getattr(bible, "master_brand_revision", None) or getattr(bible, "brand_revision", None)
+    br_issues: List[str] = []
+    if br is not None:
+        br_blocks = int(getattr(br, "blocking_violations_count", 0) or 0)
+        viols_list = list(getattr(br, "violations", None) or [])
+        block_viols = sum(
+            1
+            for v in viols_list
+            if getattr(getattr(v, "severity", None), "value", getattr(v, "severity", "")) == BrandSafetySeverityEnum.VIOLATION_BLOCK.value
+        )
+        sc_block_viols = sum(
+            1
+            for sc in scenes
+            if getattr(getattr(getattr(sc, "brand_safety_spec", None), "severity", None), "value", "")
+            == BrandSafetySeverityEnum.VIOLATION_BLOCK.value
+        )
+        effective_blocks = max(br_blocks, block_viols, sc_block_viols)
+        if effective_blocks > 0:
+            br_issues.append(f"blocking_violations={effective_blocks}")
+
+        # Verify APPLIED patches remain synced with live bible state
+        palette_upper = {str(c).strip().upper() for c in list(getattr(bible, "color_palette", None) or []) if c}
+        applied_ops = [
+            op
+            for op in list(getattr(br, "patch_operations", None) or [])
+            if getattr(getattr(op, "status", None), "value", getattr(op, "status", "")) == PatchStatusEnum.APPLIED.value
+        ]
+        if applied_ops and not str(getattr(br, "rollback_snapshot_sha256", "") or "").strip():
+            br_issues.append("applied revision patches missing rollback_snapshot_sha256")
+        last_palette_op = next(
+            (op for op in reversed(applied_ops) if getattr(op, "target_field", None) == RevisionPatchTargetEnum.BRAND_PALETTE),
+            None,
+        )
+        if last_palette_op is not None:
+            m_hex = re.search(r"#?[0-9a-fA-F]{6}", str(getattr(last_palette_op, "new_value", "") or ""))
+            if m_hex:
+                norm_h = f"#{m_hex.group(0).lstrip('#').upper()}"
+                if palette_upper and norm_h not in palette_upper:
+                    br_issues.append(f"applied palette patch {norm_h} missing from bible.color_palette")
+
+        br_score = float(getattr(br, "brand_safety_score", 100.0) or 100.0)
+        br_measured = f"score={br_score:.1f}, blocks={effective_blocks}, applied_patches={len(applied_ops)}"
+    else:
+        br_measured = "N/A"
+
+    br_conflict = bool(br_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-11-BRAND-GUARDRAIL-PATCH-SYNC",
+            pair=CoherenceDomainPairEnum.BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC,
+            status=CoherenceCheckStatusEnum.CONFLICT if br_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_brand_revision (PM-FEAT-052)",
+            target_spec="scenes / color_palette / client_review_patches",
+            delta_summary=(
+                "; ".join(br_issues)
+                if br_issues
+                else (
+                    "Zero blocking brand safety violations and all applied client revision patches synced"
+                    if br is not None
+                    else "master_brand_revision omitted (no brand guardrail hold)"
+                )
+            ),
+            measured_value=br_measured,
+            expected_bound="blocking_violations_count=0 & applied patches synced",
+            auto_reconcilable=False,
+            remediation_action=(
+                "Apply structured client revision patches or heal scene prompt/palette to clear blocking brand violations."
+                if br_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -1166,6 +1335,36 @@ def reconcile_cross_department_conflicts(
             f"delta={vt_manifest.bid_vs_aicp_delta_usd:+,.0f} | budget={'PASS' if within_vfx_b else 'OVER'} | "
             f"missing_refs=0]"
         )
+
+    # 4e. Align PM-FEAT-051 MasterEditorialConformManifest against reconciled timeline, VFX turnover, and QC
+    ec_manifest = getattr(reconciled, "master_editorial_conform", None) or getattr(reconciled, "editorial_conform", None)
+    if ec_manifest is not None:
+        try:
+            from omni_director.tools.editorial_conform import synthesize_editorial_conform_manifest
+
+            preserved_profile: Dict[str, Any] = {}
+            if getattr(ec_manifest, "ad_id_root", ""):
+                preserved_profile["ad_id_root"] = ec_manifest.ad_id_root
+            existing_dests = [
+                getattr(mp, "destination", None)
+                for mp in list(getattr(ec_manifest, "mezzanine_profiles", None) or [])
+                if getattr(mp, "destination", None) is not None
+            ]
+            if existing_dests:
+                preserved_profile["destinations"] = existing_dests
+            rebuilt_ec = synthesize_editorial_conform_manifest(
+                reconciled,
+                domain_profile=preserved_profile or None,
+                fps=24,
+            )
+            reconciled.master_editorial_conform = rebuilt_ec
+            locks_by_sc = {sl.scene_number: sl for sl in rebuilt_ec.scene_locks}
+            for idx_ec, sc_ec in enumerate(scenes_rec, start=1):
+                sc_idx_ec = int(getattr(sc_ec, "scene_index", idx_ec) or idx_ec)
+                if sc_idx_ec in locks_by_sc:
+                    sc_ec.conform_lock_spec = locks_by_sc[sc_idx_ec].model_copy(deep=True)
+        except Exception:
+            pass
 
     return reconciled
 
@@ -1528,6 +1727,8 @@ def compile_otio_coherence_manifest(
             "master_rights_claims",
             "master_power_dmx",
             "master_vfx_turnover",
+            "master_editorial_conform",
+            "master_brand_revision",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -1536,7 +1737,14 @@ def compile_otio_coherence_manifest(
             list(getattr(working_bible, "scenes", None) or []),
             list(getattr(bible, "scenes", None) or []),
         ):
-            for sc_attr in ("dof_spec", "rights_claims_spec", "power_dmx_spec", "vfx_turnover_spec"):
+            for sc_attr in (
+                "dof_spec",
+                "rights_claims_spec",
+                "power_dmx_spec",
+                "vfx_turnover_spec",
+                "conform_lock_spec",
+                "brand_safety_spec",
+            ):
                 sc_val = getattr(src_sc, sc_attr, None)
                 if sc_val is not None:
                     setattr(dst_sc, sc_attr, sc_val)
@@ -1601,7 +1809,7 @@ def export_coherence_readiness_md(manifest: MasterOtioCoherenceManifest) -> str:
         f"- **Shoot-Day Ready**: `{manifest.shoot_day_ready}`",
         f"- **OTIO SHA-256**: `{manifest.otio_sha256}`",
         "",
-        "## 7-Track OpenTimelineIO Assembly",
+        f"## {len(manifest.tracks)}-Track OpenTimelineIO Assembly",
         "| Track | Kind | Clips | Markers | Frames (24fps) |",
         "|---|---|---|---|---|",
     ]
@@ -1612,7 +1820,7 @@ def export_coherence_readiness_md(manifest: MasterOtioCoherenceManifest) -> str:
     lines.extend(
         [
             "",
-            "## 7-Pair Cross-Department Coherence Matrix",
+            f"## {len(manifest.coherence_checks)}-Pair Cross-Department Coherence Matrix",
             "| Check ID | Pair | Status | Measured | Bound | Remediation |",
             "|---|---|---|---|---|---|",
         ]

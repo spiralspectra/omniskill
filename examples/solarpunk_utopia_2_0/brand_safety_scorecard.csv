@@ -1,0 +1,6 @@
+record_type,id,scene_number,category,severity,measured_value,expected_bound,remediation_patch_hint
+RULE,BR-001,0,palette_delta_e,pass,#1C1917,delta_e<=3.50,-
+RULE,BR-002,0,forbidden_term,pass,#1C1917,forbidden_terms=8,-
+RULE,BR-003,0,hero_screen_time,pass,#1C1917,min_sec>=2.00,-
+RULE,BR-004,0,endcard_hold,pass,#1C1917,min_hold>=1.50,-
+RULE,BR-005,0,claims_regulatory,pass,#1C1917,forbidden_terms=5,-

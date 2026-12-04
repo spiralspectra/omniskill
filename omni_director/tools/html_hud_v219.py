@@ -1511,6 +1511,20 @@ def build_v219_hud_bundle(
         }
       });
       renderDuckingEnvelopeSvg();
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'imfdcp',
+          toggleFn: window.toggleImfDcpHUD,
+          closeFn: () => window.toggleImfDcpHUD(false),
+          isOpenFn: () => Boolean(isImfDcpHUDOpen)
+        });
+        window.registerHudModal({
+          id: 'voiceducking',
+          toggleFn: window.toggleVoiceDuckingHUD,
+          closeFn: () => window.toggleVoiceDuckingHUD(false),
+          isOpenFn: () => Boolean(isVoiceDuckingHUDOpen)
+        });
+      }
     };
 
     document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,39 @@
+{
+  "manifest_version": "2.26.0",
+  "revision_tag": "rev-01",
+  "domain_key": "tech_hardware",
+  "rollback_snapshot_sha256": "a5d9dcf143f2da0ccee22d701af5c6606e102a9642257d9840ed35d894530c2d",
+  "brand_safety_score": 100.0,
+  "blocking_violations_count": 0,
+  "patch_operations": [
+    {
+      "patch_id": "PATCH-001",
+      "source_review_note_id": "REV-TECH-S01-01",
+      "scene_number": 1,
+      "target_field": "lighting_kelvin",
+      "old_value": "5600K",
+      "new_value": "6000K",
+      "rationale": "Cleanroom 6000K precision rim highlight across chamfered metal edges verified.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-002",
+      "source_review_note_id": "REV-TECH-S02-01",
+      "scene_number": 2,
+      "target_field": "prompt_copy",
+      "old_value": "Continuation of Scene 1 following the subject. Continuation of A",
+      "new_value": "Review Edit Delta [Scene 2 'Advanced Quantum Computing Silicon Proce - Climax' @ 00:00:07:00]: Refine camera framing and blocking centered at frame coordinates (0.50, 0.48): Hero industrial design proportions and display UI sharpness signed off. Preserve <image_1> character identity and <image_2> environment invariants.",
+      "rationale": "Hero industrial design proportions and display UI sharpness signed off.",
+      "status": "proposed"
+    }
+  ],
+  "blast_radius": {
+    "delta_runtime_sec": 0.0,
+    "delta_aicp_usd": 0.0,
+    "delta_compute_usd": 0.0,
+    "delta_vfx_bid_usd": 0.0,
+    "delta_wrap_variance_usd": 0.0,
+    "otio_checks_impacted": [],
+    "requires_re_render": false
+  }
+}

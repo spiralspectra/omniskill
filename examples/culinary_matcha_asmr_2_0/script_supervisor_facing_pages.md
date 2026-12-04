@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — Artisanal Japanese Culinary Ceremonial M
 
-- **Manifest Version**: `2.25.0`
+- **Manifest Version**: `2.26.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Total Script Eighths**: `2/8 pp`
 - **Circled Prints**: `2` across `4` setups

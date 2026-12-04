@@ -1,0 +1,140 @@
+{
+  "manifest_version": "2.26.0",
+  "domain_key": "culinary_asmr",
+  "ad_id_root": "CULN3601403H",
+  "head_slate_tc": "00:59:50:00",
+  "two_pop_tc": "00:59:58:00",
+  "ffoa_tc": "01:00:00:00",
+  "scte35_splice_pts_ticks": 324900000,
+  "total_program_frames": 240,
+  "max_drift_frames": 0,
+  "conform_locked": true,
+  "timecode_offsets": [
+    {
+      "scene_index": 1,
+      "nle_tc_in": "00:00:00:00",
+      "nle_tc_out": "00:00:05:00",
+      "ffoa_tc_in": "01:00:00:00",
+      "ffoa_tc_out": "01:00:05:00",
+      "vfx_pull_start_frame": 1001,
+      "vfx_pull_end_frame": 1136,
+      "promoted_take_id": "SC01_T2",
+      "drift_frames": 0,
+      "status": "locked"
+    },
+    {
+      "scene_index": 2,
+      "nle_tc_in": "00:00:05:00",
+      "nle_tc_out": "00:00:10:00",
+      "ffoa_tc_in": "01:00:05:00",
+      "ffoa_tc_out": "01:00:10:00",
+      "vfx_pull_start_frame": 1001,
+      "vfx_pull_end_frame": 1136,
+      "promoted_take_id": "SC02_T3",
+      "drift_frames": 0,
+      "status": "locked"
+    }
+  ],
+  "mezzanine_profiles": [
+    {
+      "destination": "linear_broadcast",
+      "ad_id_code": "CULN3601403H",
+      "resolution_px": "1920x1080",
+      "aspect_ratio": "16:9",
+      "codec_container": "MXF OP1a / ProRes 422 HQ",
+      "video_bitrate_mbps": 50.0,
+      "audio_lufs_target": -23.0,
+      "safe_title_pct": 90.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i artisanal_japanese_culinary_ceremonial_m_master.mov -vf \"scale=1920:1080,fps=24\" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af \"loudnorm=I=-23.0:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 -metadata title=\"CULN3601403H\" -t 10.00 artisanal_japanese_culinary_ceremonial_m_CULN3601403H_linear.mxf",
+      "clearcast_arpp_required": true
+    },
+    {
+      "destination": "ctv_streaming",
+      "ad_id_code": "CULN3601403HC",
+      "resolution_px": "1920x1080",
+      "aspect_ratio": "16:9",
+      "codec_container": "MP4 / H.264 High@L4.1",
+      "video_bitrate_mbps": 15.0,
+      "audio_lufs_target": -23.0,
+      "safe_title_pct": 93.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i artisanal_japanese_culinary_ceremonial_m_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 15M -pix_fmt yuv420p -af \"loudnorm=I=-23.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"CULN3601403HC\" -t 10.00 artisanal_japanese_culinary_ceremonial_m_CULN3601403HC_ctv_streaming.mp4",
+      "clearcast_arpp_required": true
+    },
+    {
+      "destination": "youtube_instream",
+      "ad_id_code": "CULN3601403HY",
+      "resolution_px": "1920x1080",
+      "aspect_ratio": "16:9",
+      "codec_container": "MP4 / H.264 High@L4.2",
+      "video_bitrate_mbps": 20.0,
+      "audio_lufs_target": -14.0,
+      "safe_title_pct": 93.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i artisanal_japanese_culinary_ceremonial_m_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 20M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"CULN3601403HY\" -t 10.00 artisanal_japanese_culinary_ceremonial_m_CULN3601403HY_youtube_instream.mp4",
+      "clearcast_arpp_required": false
+    },
+    {
+      "destination": "social_vertical_9x16",
+      "ad_id_code": "CULN3601403HV",
+      "resolution_px": "1080x1920",
+      "aspect_ratio": "9:16",
+      "codec_container": "MP4 / H.264 High@L4.1",
+      "video_bitrate_mbps": 12.0,
+      "audio_lufs_target": -14.0,
+      "safe_title_pct": 90.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i artisanal_japanese_culinary_ceremonial_m_master.mov -vf \"crop=ih*9/16:ih,scale=1080:1920,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 12M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=11\" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -metadata title=\"CULN3601403HV\" -t 10.00 artisanal_japanese_culinary_ceremonial_m_CULN3601403HV_9x16.mp4",
+      "clearcast_arpp_required": false
+    }
+  ],
+  "vast_beacons": [
+    {
+      "event_name": "start",
+      "offset_sec": 0.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&event=start&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "firstQuartile",
+      "offset_sec": 2.5,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&event=firstQuartile&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "midpoint",
+      "offset_sec": 5.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&event=midpoint&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "thirdQuartile",
+      "offset_sec": 7.5,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&event=thirdQuartile&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "complete",
+      "offset_sec": 10.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&event=complete&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "skip",
+      "offset_sec": 2.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&event=skip&cb=[CACHEBUSTING]"
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_number": 1,
+      "nle_duration_frames": 120,
+      "vfx_cut_frames": 120,
+      "audio_stem_frames": 120,
+      "subtitle_span_ok": true,
+      "frame_delta": 0,
+      "conform_status": "locked"
+    },
+    {
+      "scene_number": 2,
+      "nle_duration_frames": 120,
+      "vfx_cut_frames": 120,
+      "audio_stem_frames": 120,
+      "subtitle_span_ok": true,
+      "frame_delta": 0,
+      "conform_status": "locked"
+    }
+  ]
+}

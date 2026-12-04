@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.25.0`
+- **Manifest Version**: `2.26.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Regulatory Body**: `LEED / BREEAM / ASA`
 - **Total Legal Claims**: `2` (`2` readable >= 30.0px @ 1080p)

@@ -1,0 +1,59 @@
+{
+  "manifest_version": "2.26.0",
+  "revision_tag": "rev-01",
+  "domain_key": "kinetic_action",
+  "rollback_snapshot_sha256": "3d6b435280cf837e3d5eabb2fa463a0c52893ef7bca1b668125325f00ec54b2b",
+  "brand_safety_score": 100.0,
+  "blocking_violations_count": 0,
+  "patch_operations": [
+    {
+      "patch_id": "PATCH-001",
+      "source_review_note_id": "REV-KINE-S01-01",
+      "scene_number": 1,
+      "target_field": "scene_duration",
+      "old_value": "8s",
+      "new_value": "10s",
+      "rationale": "1.0x real-time kinetic contact chain and match-on-action axis continuity verified.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-002",
+      "source_review_note_id": "REV-KINE-S02-01",
+      "scene_number": 2,
+      "target_field": "prompt_copy",
+      "old_value": "The camera executes a smooth backward robotic dolly move at 1.0x",
+      "new_value": "Review Edit Delta [Scene 2 'The Airflow Ignition' @ 00:00:11:05]: Refine camera framing and blocking centered at frame coordinates (0.46, 0.46): 90-degree shutter motion clarity and aerodynamic streamline particles cleared. Preserve <image_1> character identity and <image_2> environment invariants.",
+      "rationale": "90-degree shutter motion clarity and aerodynamic streamline particles cleared.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-003",
+      "source_review_note_id": "REV-KINE-S03-01",
+      "scene_number": 3,
+      "target_field": "audio_lufs",
+      "old_value": "-23.0 LUFS",
+      "new_value": "-24.0 LUFS",
+      "rationale": "Transient impact foley punch and percussive score lock verified at -24 LKFS.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-004",
+      "source_review_note_id": "REV-KINE-S04-01",
+      "scene_number": 4,
+      "target_field": "prompt_copy",
+      "old_value": "The camera punches in smoothly on the fabric center from the fro",
+      "new_value": "Review Edit Delta [Scene 4 'The Deceleration & The Form Lock' @ 00:00:27:05]: Refine camera framing and blocking centered at frame coordinates (0.50, 0.44): Performance textile tension and hero brand mark legible across all social crops. Preserve <image_1> character identity and <image_2> environment invariants.",
+      "rationale": "Performance textile tension and hero brand mark legible across all social crops.",
+      "status": "proposed"
+    }
+  ],
+  "blast_radius": {
+    "delta_runtime_sec": 0.0,
+    "delta_aicp_usd": 0.0,
+    "delta_compute_usd": 0.0,
+    "delta_vfx_bid_usd": 0.0,
+    "delta_wrap_variance_usd": 0.0,
+    "otio_checks_impacted": [],
+    "requires_re_render": false
+  }
+}

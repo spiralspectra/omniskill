@@ -1,6 +1,6 @@
 # Production Insurance COI, Guild Fringe & Wrap Variance Report — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Manifest Version**: `2.25.0`
+- **Manifest Version**: `2.26.0`
 - **Domain Archetype**: `automotive_robotics`
 - **All COI / E&O Endorsements Cleared**: `True` (`0` open block(s))
 - **Total Guild Fringes**: `$64,791.00`

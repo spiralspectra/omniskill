@@ -17,6 +17,9 @@ from omni_director.schemas import (
     AspectRatio,
     AudioBridgeType,
     AudioStemMixerSpec,
+    BrandGuidelineRuleSpec,
+    BrandRuleCategoryEnum,
+    BrandSafetySeverityEnum,
     BroadcastLoudnessStandard,
     BroadcastTraffickingSlateSpec,
     C2paActionType,
@@ -118,6 +121,7 @@ from omni_director.schemas import (
     SyntheticDisclosureTier,
     TalentLikenessRecordSpec,
     ToneMappingOperator,
+    TrafficDestinationEnum,
     VfxComplexityTierEnum,
     VfxCompositingManifestSpec,
     VfxLayerChannelSpec,
@@ -6292,6 +6296,379 @@ def hydrate_vfx_turnover_and_insurance_wrap_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-051: Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking
+# ==============================================================================
+
+_DOMAIN_EDITORIAL_CONFORM_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "ad_id_prefix": "AUTO",
+        "default_handles_frames": 12,
+        "clearcast_arpp_required": True,
+        "broadcast_lufs": -24.0,
+        "destinations": [
+            TrafficDestinationEnum.LINEAR_BROADCAST,
+            TrafficDestinationEnum.CTV_STREAMING,
+            TrafficDestinationEnum.YOUTUBE_INSTREAM,
+            TrafficDestinationEnum.SOCIAL_VERTICAL_9X16,
+            TrafficDestinationEnum.THEATRICAL_PRESHOW,
+        ],
+        "rationale": "Full Tier-1 broadcast, CTV VAST 4.2, social 9:16, and theatrical DCP mezzanine trafficking with 12f VFX handles.",
+    },
+    "culinary_asmr": {
+        "ad_id_prefix": "CULN",
+        "default_handles_frames": 8,
+        "clearcast_arpp_required": True,
+        "broadcast_lufs": -24.0,
+        "destinations": [
+            TrafficDestinationEnum.LINEAR_BROADCAST,
+            TrafficDestinationEnum.CTV_STREAMING,
+            TrafficDestinationEnum.YOUTUBE_INSTREAM,
+            TrafficDestinationEnum.SOCIAL_VERTICAL_9X16,
+        ],
+        "rationale": "Tabletop CTV, linear, YouTube InStream, and social 9:16 mezzanine delivery with ATSC A/85 loudness lock.",
+    },
+    "luxury_fashion": {
+        "ad_id_prefix": "LUXF",
+        "default_handles_frames": 10,
+        "clearcast_arpp_required": True,
+        "broadcast_lufs": -24.0,
+        "destinations": [
+            TrafficDestinationEnum.LINEAR_BROADCAST,
+            TrafficDestinationEnum.CTV_STREAMING,
+            TrafficDestinationEnum.YOUTUBE_INSTREAM,
+            TrafficDestinationEnum.SOCIAL_VERTICAL_9X16,
+            TrafficDestinationEnum.THEATRICAL_PRESHOW,
+        ],
+        "rationale": "Global maison luxury campaign across 9:16 vertical flagship social, CTV, linear, and cinema pre-show.",
+    },
+    "kinetic_action": {
+        "ad_id_prefix": "KINA",
+        "default_handles_frames": 12,
+        "clearcast_arpp_required": True,
+        "broadcast_lufs": -24.0,
+        "destinations": [
+            TrafficDestinationEnum.LINEAR_BROADCAST,
+            TrafficDestinationEnum.CTV_STREAMING,
+            TrafficDestinationEnum.YOUTUBE_INSTREAM,
+            TrafficDestinationEnum.SOCIAL_VERTICAL_9X16,
+            TrafficDestinationEnum.THEATRICAL_PRESHOW,
+        ],
+        "rationale": "High-impact sports/stunt broadcast and CTV mezzanine with 12f VFX handle parity and SCTE-35 splice lock.",
+    },
+    "tech_hardware": {
+        "ad_id_prefix": "TECH",
+        "default_handles_frames": 10,
+        "clearcast_arpp_required": True,
+        "broadcast_lufs": -24.0,
+        "destinations": [
+            TrafficDestinationEnum.LINEAR_BROADCAST,
+            TrafficDestinationEnum.CTV_STREAMING,
+            TrafficDestinationEnum.YOUTUBE_INSTREAM,
+            TrafficDestinationEnum.SOCIAL_VERTICAL_9X16,
+        ],
+        "rationale": "Global product keynote CTV, YouTube InStream, linear, and vertical mezzanine package with 10f VFX handles.",
+    },
+    "architectural_sanctuary": {
+        "ad_id_prefix": "ARCH",
+        "default_handles_frames": 8,
+        "clearcast_arpp_required": True,
+        "broadcast_lufs": -24.0,
+        "destinations": [
+            TrafficDestinationEnum.LINEAR_BROADCAST,
+            TrafficDestinationEnum.CTV_STREAMING,
+            TrafficDestinationEnum.YOUTUBE_INSTREAM,
+            TrafficDestinationEnum.SOCIAL_VERTICAL_9X16,
+        ],
+        "rationale": "Architectural home & design spot calibrated for Clearcast/ARPP linear, CTV VAST 4.2, and 9:16 social cutdowns.",
+    },
+}
+
+
+def get_domain_editorial_conform_profile(
+    domain_or_bible: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Broadcast Ad-ID, FFOA Conform & Multi-Channel Mezzanine profile across the 6 archetypes (PM-FEAT-051)."""
+    resolved = _normalize_domain_key(
+        domain_or_bible if domain_or_bible is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_EDITORIAL_CONFORM_CALIBRATIONS[resolved])
+    out["destinations"] = list(out["destinations"])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-052: Brand Safety Guardrails, Delta-E Color Lock & Client Revision Patch Engine
+# ==============================================================================
+
+_DOMAIN_BRAND_GUARDRAIL_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "primary_brand_hex": "#00F0FF",
+        "max_delta_e": 3.0,
+        "min_hero_sec": 2.0,
+        "min_endcard_hold_sec": 1.5,
+        "forbidden_terms": [
+            "unbreakable",
+            "reckless",
+            "illegal street race",
+            "zero braking distance",
+            "crash-proof",
+        ],
+        "regulatory_terms": [
+            "guaranteed cure",
+            "miracle results",
+            "self-driving without supervision",
+        ],
+        "rationale": "Prohibits unsafe driving claims and enforces strict OEM trim Delta-E <= 3.0.",
+    },
+    "culinary_asmr": {
+        "primary_brand_hex": "#D97706",
+        "max_delta_e": 3.5,
+        "min_hero_sec": 2.0,
+        "min_endcard_hold_sec": 1.5,
+        "forbidden_terms": [
+            "unbreakable",
+            "guaranteed miracle",
+            "100% cure",
+            "zero calories guaranteed",
+            "clearance sale",
+        ],
+        "regulatory_terms": [
+            "guaranteed cure",
+            "miracle results",
+            "scientifically proven to cure",
+            "zero side effects",
+        ],
+        "rationale": "Protects food/beverage health claim compliance and warm appetite color accuracy.",
+    },
+    "luxury_fashion": {
+        "primary_brand_hex": "#FF0055",
+        "max_delta_e": 2.5,
+        "min_hero_sec": 2.0,
+        "min_endcard_hold_sec": 1.5,
+        "forbidden_terms": [
+            "clearance sale",
+            "discount bin",
+            "cheap knockoff",
+            "unbreakable",
+            "guaranteed miracle",
+        ],
+        "regulatory_terms": [
+            "guaranteed cure",
+            "miracle results",
+            "scientifically proven to cure",
+            "zero side effects",
+        ],
+        "rationale": "Enforces tight maison Delta-E <= 2.5 lipstick/garment fidelity and prestige copy guardrails.",
+    },
+    "kinetic_action": {
+        "primary_brand_hex": "#38BDF8",
+        "max_delta_e": 3.5,
+        "min_hero_sec": 1.5,
+        "min_endcard_hold_sec": 1.5,
+        "forbidden_terms": [
+            "unbreakable",
+            "reckless",
+            "illegal street race",
+            "zero injury risk",
+            "clearance sale",
+        ],
+        "regulatory_terms": [
+            "guaranteed cure",
+            "miracle results",
+            "zero side effects",
+        ],
+        "rationale": "Guards athletic stunt safety claims while allowing rapid kinetic cuts (>= 1.5s hero beat).",
+    },
+    "tech_hardware": {
+        "primary_brand_hex": "#6366F1",
+        "max_delta_e": 2.5,
+        "min_hero_sec": 2.0,
+        "min_endcard_hold_sec": 1.5,
+        "forbidden_terms": [
+            "unbreakable",
+            "zero latency everywhere",
+            "infinite battery",
+            "clearance sale",
+            "guaranteed miracle",
+        ],
+        "regulatory_terms": [
+            "guaranteed cure",
+            "miracle results",
+            "scientifically proven to cure",
+        ],
+        "rationale": "Enforces hardware industrial finish Delta-E <= 2.5 and prohibits unsubstantiated benchmark superlatives.",
+    },
+    "architectural_sanctuary": {
+        "primary_brand_hex": "#1E293B",
+        "max_delta_e": 3.5,
+        "min_hero_sec": 2.0,
+        "min_endcard_hold_sec": 1.5,
+        "forbidden_terms": [
+            "unbreakable",
+            "clearance sale",
+            "guaranteed miracle",
+            "100% cure",
+            "zero-risk returns",
+        ],
+        "regulatory_terms": [
+            "guaranteed cure",
+            "miracle results",
+            "scientifically proven to cure",
+            "zero side effects",
+        ],
+        "rationale": "Preserves serene brand voice, architectural finish Delta-E <= 3.5, and clean end-card hold.",
+    },
+}
+
+
+def get_domain_brand_guardrail_profile(
+    domain_or_bible: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Brand Safety Guardrail & Delta-E profile across the 6 archetypes (PM-FEAT-052)."""
+    resolved = _normalize_domain_key(
+        domain_or_bible if domain_or_bible is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_BRAND_GUARDRAIL_CALIBRATIONS[resolved])
+    out["forbidden_terms"] = list(out["forbidden_terms"])
+    out["regulatory_terms"] = list(out["regulatory_terms"])
+    if isinstance(domain_or_bible, MasterProductionBible):
+        for sw in list(getattr(domain_or_bible, "color_palette", None) or []):
+            s_clean = str(sw or "").strip()
+            if re.fullmatch(r"#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", s_clean):
+                out["primary_brand_hex"] = s_clean if s_clean.startswith("#") else f"#{s_clean}"
+                break
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_editorial_conform_and_brand_revision_specs(
+    bible: MasterProductionBible,
+    conform_profile: Optional[Dict[str, Any]] = None,
+    brand_profile: Optional[Dict[str, Any]] = None,
+    fps: float = 24.0,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Editorial Conform (PM-FEAT-051) and Brand Revision (PM-FEAT-052) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_conform = conform_profile or get_domain_editorial_conform_profile(arch)
+    resolved_brand = brand_profile or get_domain_brand_guardrail_profile(arch)
+
+    existing_ec = getattr(bible, "master_editorial_conform", None)
+    if existing_ec is None or not getattr(existing_ec, "scene_locks", None):
+        try:
+            from omni_director.tools.editorial_conform import synthesize_editorial_conform_manifest
+
+            bible.master_editorial_conform = synthesize_editorial_conform_manifest(
+                bible,
+                domain_profile=resolved_conform,
+                fps=fps,
+            )
+        except ImportError:
+            pass
+
+    master_ec = getattr(bible, "master_editorial_conform", None)
+    locks_list = list(getattr(master_ec, "scene_locks", None) or []) if master_ec is not None else []
+    locks_by_sc = {int(getattr(sl, "scene_number", 0) or 0): sl for sl in locks_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "conform_lock_spec", None) and master_ec is not None:
+            matched_lock = locks_by_sc.get(sc_idx)
+            if matched_lock is None and len(locks_list) >= idx:
+                matched_lock = locks_list[idx - 1]
+            if matched_lock is not None:
+                scene.conform_lock_spec = matched_lock.model_copy(deep=True)
+
+    existing_br = getattr(bible, "master_brand_revision", None)
+    if existing_br is None or not getattr(existing_br, "brand_rules", None):
+        try:
+            from omni_director.tools.brand_revision_engine import (
+                DEFAULT_FORBIDDEN_TERMS,
+                DEFAULT_REGULATORY_TERMS,
+                synthesize_brand_revision_manifest,
+            )
+
+            primary_hex = str(resolved_brand.get("primary_brand_hex", "#D4AF37") or "#D4AF37")
+            if not bool(resolved_brand.get("override_palette_hex", False)):
+                for sw in list(getattr(bible, "color_palette", None) or []):
+                    s_clean = str(sw or "").strip()
+                    if re.fullmatch(r"#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", s_clean):
+                        primary_hex = (s_clean if s_clean.startswith("#") else f"#{s_clean}").upper()
+                        break
+
+            _sec_pat = re.compile(
+                r"AIza[0-9A-Za-z\-_]+|sk-[0-9A-Za-z\-_]+|ya29\.[0-9A-Za-z\-_]+|ghp_[0-9A-Za-z]+|github_pat_[0-9A-Za-z_]+"
+            )
+            forb_terms = [
+                t
+                for t in dict.fromkeys(list(DEFAULT_FORBIDDEN_TERMS) + list(resolved_brand.get("forbidden_terms", [])))
+                if not _sec_pat.search(str(t))
+            ]
+            reg_terms = [
+                t
+                for t in dict.fromkeys(list(DEFAULT_REGULATORY_TERMS) + list(resolved_brand.get("regulatory_terms", [])))
+                if not _sec_pat.search(str(t))
+            ]
+            rules = [
+                BrandGuidelineRuleSpec(
+                    rule_id="BR-001",
+                    category=BrandRuleCategoryEnum.PALETTE_DELTA_E,
+                    max_delta_e=float(resolved_brand.get("max_delta_e", 3.5)),
+                    primary_brand_hex=primary_hex,
+                ),
+                BrandGuidelineRuleSpec(
+                    rule_id="BR-002",
+                    category=BrandRuleCategoryEnum.FORBIDDEN_TERM,
+                    forbidden_terms=forb_terms,
+                    primary_brand_hex=primary_hex,
+                ),
+                BrandGuidelineRuleSpec(
+                    rule_id="BR-003",
+                    category=BrandRuleCategoryEnum.HERO_SCREEN_TIME,
+                    min_hero_sec=float(resolved_brand.get("min_hero_sec", 1.5)),
+                    primary_brand_hex=primary_hex,
+                ),
+                BrandGuidelineRuleSpec(
+                    rule_id="BR-004",
+                    category=BrandRuleCategoryEnum.ENDCARD_HOLD,
+                    min_endcard_hold_sec=float(resolved_brand.get("min_endcard_hold_sec", 1.5)),
+                    primary_brand_hex=primary_hex,
+                ),
+                BrandGuidelineRuleSpec(
+                    rule_id="BR-005",
+                    category=BrandRuleCategoryEnum.CLAIMS_REGULATORY,
+                    forbidden_terms=reg_terms,
+                    primary_brand_hex=primary_hex,
+                ),
+            ]
+            bible.master_brand_revision = synthesize_brand_revision_manifest(
+                bible,
+                brand_rules=rules,
+            )
+        except ImportError:
+            pass
+
+    master_br = getattr(bible, "master_brand_revision", None)
+    if master_br is not None:
+        viol_by_sc: Dict[int, Any] = {}
+        for v in list(getattr(master_br, "violations", None) or []):
+            v_sc = int(getattr(v, "scene_number", 0) or 0)
+            cur = viol_by_sc.get(v_sc)
+            if cur is None or (
+                getattr(v, "severity", None) == BrandSafetySeverityEnum.VIOLATION_BLOCK
+                and getattr(cur, "severity", None) != BrandSafetySeverityEnum.VIOLATION_BLOCK
+            ):
+                viol_by_sc[v_sc] = v
+        for idx, scene in enumerate(scenes, 1):
+            sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+            if not getattr(scene, "brand_safety_spec", None) and sc_idx in viol_by_sc:
+                scene.brand_safety_spec = viol_by_sc[sc_idx].model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -7026,6 +7403,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         vfx_turnover_profile=get_domain_vfx_turnover_profile(arch),
         insurance_wrap_profile=get_domain_insurance_wrap_profile(arch),
     )
+    hydrate_editorial_conform_and_brand_revision_specs(
+        bible,
+        conform_profile=get_domain_editorial_conform_profile(arch),
+        brand_profile=get_domain_brand_guardrail_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -7298,6 +7680,8 @@ def create_bible(
         bible.master_power_dmx = None
         bible.master_vfx_turnover = None
         bible.master_insurance_wrap = None
+        bible.master_editorial_conform = None
+        bible.master_brand_revision = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -7323,6 +7707,8 @@ def create_bible(
             sc.power_dmx_spec = None
             sc.vfx_turnover_spec = None
             sc.scene_wrap_exposure_usd = None
+            sc.conform_lock_spec = None
+            sc.brand_safety_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

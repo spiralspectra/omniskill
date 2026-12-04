@@ -2094,6 +2094,20 @@ def build_v217_hud_bundle(bible: Any) -> Dict[str, str]:
 
       renderMotionGfxPreview();
       renderOtioTimelineSvg();
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'motiongfx',
+          toggleFn: window.toggleMotionGfxHUD,
+          closeFn: () => window.toggleMotionGfxHUD(false),
+          isOpenFn: () => Boolean(isMotionGfxHUDOpen)
+        });
+        window.registerHudModal({
+          id: 'otio',
+          toggleFn: window.toggleOtioCoherenceHUD,
+          closeFn: () => window.toggleOtioCoherenceHUD(false),
+          isOpenFn: () => Boolean(isOtioCoherenceHUDOpen)
+        });
+      }
     };
 
     document.addEventListener('DOMContentLoaded', () => {

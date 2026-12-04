@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 21,
+      "marker_count": 23,
       "total_frames_24fps": 768
     },
     {
@@ -163,12 +163,36 @@
       "expected_bound": "all_coi_eo_cleared=True & wrap_status != OVERRUN_HOLD",
       "auto_reconcilable": false,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-10-EDITORIAL-CONFORM-TIMECODE",
+      "pair": "editorial_conform_vs_vfx_qc_timecode",
+      "status": "pass",
+      "source_spec": "master_editorial_conform (PM-FEAT-051)",
+      "target_spec": "master_vfx_turnover / master_broadcast_qc / editorial_timeline",
+      "delta_summary": "NLE (00:00), FFOA (01:00), VFX (1001-pull), and Broadcast QC loudness locked at 0f drift",
+      "measured_value": "max_drift=0f, locked=True, scenes=4",
+      "expected_bound": "max_drift_frames=0 & conform_locked=True & VFX/QC aligned",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-11-BRAND-GUARDRAIL-PATCH-SYNC",
+      "pair": "brand_guardrail_vs_review_patch_sync",
+      "status": "pass",
+      "source_spec": "master_brand_revision (PM-FEAT-052)",
+      "target_spec": "scenes / color_palette / client_review_patches",
+      "delta_summary": "Zero blocking brand safety violations and all applied client revision patches synced",
+      "measured_value": "score=100.0, blocks=0, applied_patches=0",
+      "expected_bound": "blocking_violations_count=0 & applied patches synced",
+      "auto_reconcilable": false,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "858ded083745d3ec53a0dc6958c4d54a1a95309f863b13f03ee005f15216556b",
+  "otio_sha256": "76b7d344fcda985af65581440334c7df5dccbbd3c20f196f4ed1f7b5910d1162",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=858ded083745][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=76b7d344fcda][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

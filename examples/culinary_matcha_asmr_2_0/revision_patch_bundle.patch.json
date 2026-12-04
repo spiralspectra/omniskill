@@ -1,0 +1,39 @@
+{
+  "manifest_version": "2.26.0",
+  "revision_tag": "rev-01",
+  "domain_key": "culinary_asmr",
+  "rollback_snapshot_sha256": "df0250533ee342991468dc85668839907cc37618da34bd82b1088a9222f11c5f",
+  "brand_safety_score": 100.0,
+  "blocking_violations_count": 0,
+  "patch_operations": [
+    {
+      "patch_id": "PATCH-001",
+      "source_review_note_id": "REV-CULI-S01-01",
+      "scene_number": 1,
+      "target_field": "lighting_kelvin",
+      "old_value": "5600K",
+      "new_value": "3600K",
+      "rationale": "Warm 3600K tungsten key and tactile steam specular highlights verified for appetite appeal.",
+      "status": "proposed"
+    },
+    {
+      "patch_id": "PATCH-002",
+      "source_review_note_id": "REV-CULI-S02-01",
+      "scene_number": 2,
+      "target_field": "audio_lufs",
+      "old_value": "-23.0 LUFS",
+      "new_value": "-24.0 LUFS",
+      "rationale": "Binaural ASMR sizzle, ceramic clink, and room tone floor verified clean.",
+      "status": "proposed"
+    }
+  ],
+  "blast_radius": {
+    "delta_runtime_sec": 0.0,
+    "delta_aicp_usd": 0.0,
+    "delta_compute_usd": 0.0,
+    "delta_vfx_bid_usd": 0.0,
+    "delta_wrap_variance_usd": 0.0,
+    "otio_checks_impacted": [],
+    "requires_re_render": false
+  }
+}

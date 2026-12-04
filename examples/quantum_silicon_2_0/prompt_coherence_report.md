@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Advanced Quantum Computing Silicon Proce
 
-- **Benchmark Version**: `2.25.0`
+- **Benchmark Version**: `2.26.0`
 - **Variants Evaluated**: `6`
 - **Mean Baseline Score**: `96.69`
 - **Mean Winner Score**: `98.78` (`+2.09` pts lift)

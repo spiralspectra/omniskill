@@ -1633,6 +1633,26 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         });
       }
       renderHudCommandPalette();
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'cmd',
+          toggleFn: window.toggleHudCommandPalette,
+          closeFn: () => window.toggleHudCommandPalette(false),
+          isOpenFn: () => Boolean(isHudCommandPaletteOpen)
+        });
+        window.registerHudModal({
+          id: 'art',
+          toggleFn: window.toggleArtWardrobeHUD,
+          closeFn: () => window.toggleArtWardrobeHUD(false),
+          isOpenFn: () => Boolean(isArtWardrobeHUDOpen)
+        });
+        window.registerHudModal({
+          id: 'econ',
+          toggleFn: window.toggleRenderEconomicsHUD,
+          closeFn: () => window.toggleRenderEconomicsHUD(false),
+          isOpenFn: () => Boolean(isRenderEconomicsHUDOpen)
+        });
+      }
     };
     """
 

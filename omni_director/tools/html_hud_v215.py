@@ -475,7 +475,7 @@ def build_v215_hud_bundle(
         if (!modal) return;
         const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !isS3dHUDOpen;
         if (!shouldOpen && !isS3dHUDOpen) return;
-        if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs();
+        if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('s3d');
         isS3dHUDOpen = shouldOpen;
         if (btn) {{
             btn.classList.toggle('active', shouldOpen);
@@ -501,7 +501,7 @@ def build_v215_hud_bundle(
         if (!modal) return;
         const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !isAccessibilityAdHUDOpen;
         if (!shouldOpen && !isAccessibilityAdHUDOpen) return;
-        if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs();
+        if (shouldOpen && typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('ad');
         isAccessibilityAdHUDOpen = shouldOpen;
         isAccHUDOpen = shouldOpen;
         if (btn) {{
@@ -573,6 +573,14 @@ def build_v215_hud_bundle(
         const btnClose = document.getElementById('btn-s3d-close');
         if (btnClose) btnClose.addEventListener('click', () => toggleS3dHUD(false));
         if (modal) _v215TrapFocus(modal);
+        if (typeof window.registerHudModal === 'function') {{
+            window.registerHudModal({{
+                id: 's3d',
+                toggleFn: window.toggleS3dHUD,
+                closeFn: () => window.toggleS3dHUD(false),
+                isOpenFn: () => Boolean(isS3dHUDOpen)
+            }});
+        }}
     }};
 
     window.initAccessibilityAdHUD = function() {{
@@ -580,6 +588,14 @@ def build_v215_hud_bundle(
         const btnClose = document.getElementById('btn-acc-close');
         if (btnClose) btnClose.addEventListener('click', () => toggleAccessibilityAdHUD(false));
         if (modal) _v215TrapFocus(modal);
+        if (typeof window.registerHudModal === 'function') {{
+            window.registerHudModal({{
+                id: 'ad',
+                toggleFn: window.toggleAccessibilityAdHUD,
+                closeFn: () => window.toggleAccessibilityAdHUD(false),
+                isOpenFn: () => Boolean(isAccessibilityAdHUDOpen)
+            }});
+        }}
 
         const tbody = document.getElementById('acc-cue-tbody');
         if (tbody) {{

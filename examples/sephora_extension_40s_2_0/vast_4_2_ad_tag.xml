@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.2">
+  <Ad id="LUXF0720006H" sequence="1">
+    <InLine>
+      <AdSystem version="2.26.0">Omni-Director AdTrafficking Engine</AdSystem>
+      <AdTitle>SEPHORA: London Pulse (Continuous 40s Oner)</AdTitle>
+      <Impression id="omni-imp-01">https://track.omni-adserver.example/vast42/imp?ad_id=LUXF0720006H&amp;cb=[CACHEBUSTING]</Impression>
+      <UniversalAdId idRegistry="Ad-ID" idValue="LUXF0720006H">LUXF0720006H</UniversalAdId>
+      <Creatives>
+        <Creative id="CR-LUXF0720006H" sequence="1">
+          <Linear skipoffset="00:00:05">
+            <Duration>00:00:40</Duration>
+            <TrackingEvents>
+              <Tracking event="start">https://track.omni-adserver.example/vast42?ad_id=LUXF0720006H&amp;event=start&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="firstQuartile" offset="00:00:10">https://track.omni-adserver.example/vast42?ad_id=LUXF0720006H&amp;event=firstQuartile&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="midpoint" offset="00:00:20">https://track.omni-adserver.example/vast42?ad_id=LUXF0720006H&amp;event=midpoint&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="thirdQuartile" offset="00:00:30">https://track.omni-adserver.example/vast42?ad_id=LUXF0720006H&amp;event=thirdQuartile&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="complete">https://track.omni-adserver.example/vast42?ad_id=LUXF0720006H&amp;event=complete&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="skip" offset="00:00:05">https://track.omni-adserver.example/vast42?ad_id=LUXF0720006H&amp;event=skip&amp;cb=[CACHEBUSTING]</Tracking>
+            </TrackingEvents>
+            <MediaFiles>
+              <MediaFile id="LUXF0720006H" delivery="progressive" type="application/mxf" width="1920" height="1080" codec="MXF OP1a / ProRes 422 HQ" bitrate="50000">https://cdn.omni-adserver.example/mezzanine/LUXF0720006H_linear_broadcast.mxf</MediaFile>
+              <MediaFile id="LUXF0720006HC" delivery="progressive" type="video/mp4" width="1920" height="1080" codec="MP4 / H.264 High@L4.1" bitrate="15000">https://cdn.omni-adserver.example/mezzanine/LUXF0720006HC_ctv_streaming.mp4</MediaFile>
+              <MediaFile id="LUXF0720006HY" delivery="progressive" type="video/mp4" width="1920" height="1080" codec="MP4 / H.264 High@L4.2" bitrate="20000">https://cdn.omni-adserver.example/mezzanine/LUXF0720006HY_youtube_instream.mp4</MediaFile>
+              <MediaFile id="LUXF0720006HV" delivery="progressive" type="video/mp4" width="1080" height="1920" codec="MP4 / H.264 High@L4.1" bitrate="12000">https://cdn.omni-adserver.example/mezzanine/LUXF0720006HV_social_vertical_9x16.mp4</MediaFile>
+              <MediaFile id="LUXF0720006HD" delivery="progressive" type="application/mxf" width="1998" height="1080" codec="SMPTE DCP MXF / JPEG2000" bitrate="250000">https://cdn.omni-adserver.example/mezzanine/LUXF0720006HD_theatrical_preshow.mxf</MediaFile>
+            </MediaFiles>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

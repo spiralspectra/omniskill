@@ -1,0 +1,194 @@
+{
+  "manifest_version": "2.26.0",
+  "domain_key": "luxury_fashion",
+  "ad_id_root": "LUXF8641007H",
+  "head_slate_tc": "00:59:50:00",
+  "two_pop_tc": "00:59:58:00",
+  "ffoa_tc": "01:00:00:00",
+  "scte35_splice_pts_ticks": 326880000,
+  "total_program_frames": 768,
+  "max_drift_frames": 0,
+  "conform_locked": true,
+  "timecode_offsets": [
+    {
+      "scene_index": 1,
+      "nle_tc_in": "00:00:00:00",
+      "nle_tc_out": "00:00:08:00",
+      "ffoa_tc_in": "01:00:00:00",
+      "ffoa_tc_out": "01:00:08:00",
+      "vfx_pull_start_frame": 1001,
+      "vfx_pull_end_frame": 1212,
+      "promoted_take_id": "SC01_T1",
+      "drift_frames": 0,
+      "status": "locked"
+    },
+    {
+      "scene_index": 2,
+      "nle_tc_in": "00:00:08:00",
+      "nle_tc_out": "00:00:16:00",
+      "ffoa_tc_in": "01:00:08:00",
+      "ffoa_tc_out": "01:00:16:00",
+      "vfx_pull_start_frame": 1001,
+      "vfx_pull_end_frame": 1212,
+      "promoted_take_id": "SC02_T1",
+      "drift_frames": 0,
+      "status": "locked"
+    },
+    {
+      "scene_index": 3,
+      "nle_tc_in": "00:00:16:00",
+      "nle_tc_out": "00:00:24:00",
+      "ffoa_tc_in": "01:00:16:00",
+      "ffoa_tc_out": "01:00:24:00",
+      "vfx_pull_start_frame": 1001,
+      "vfx_pull_end_frame": 1212,
+      "promoted_take_id": "SC03_T1",
+      "drift_frames": 0,
+      "status": "locked"
+    },
+    {
+      "scene_index": 4,
+      "nle_tc_in": "00:00:24:00",
+      "nle_tc_out": "00:00:32:00",
+      "ffoa_tc_in": "01:00:24:00",
+      "ffoa_tc_out": "01:00:32:00",
+      "vfx_pull_start_frame": 1001,
+      "vfx_pull_end_frame": 1212,
+      "promoted_take_id": "SC04_T1",
+      "drift_frames": 0,
+      "status": "locked"
+    }
+  ],
+  "mezzanine_profiles": [
+    {
+      "destination": "linear_broadcast",
+      "ad_id_code": "LUXF8641007H",
+      "resolution_px": "1920x1080",
+      "aspect_ratio": "16:9",
+      "codec_container": "MXF OP1a / ProRes 422 HQ",
+      "video_bitrate_mbps": 50.0,
+      "audio_lufs_target": -23.0,
+      "safe_title_pct": 90.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i sephora_london_pulse_midnight_velvet_master.mov -vf \"scale=1920:1080,fps=24\" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af \"loudnorm=I=-23.0:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 -metadata title=\"LUXF8641007H\" -t 32.00 sephora_london_pulse_midnight_velvet_LUXF8641007H_linear.mxf",
+      "clearcast_arpp_required": true
+    },
+    {
+      "destination": "ctv_streaming",
+      "ad_id_code": "LUXF8641007HC",
+      "resolution_px": "1920x1080",
+      "aspect_ratio": "16:9",
+      "codec_container": "MP4 / H.264 High@L4.1",
+      "video_bitrate_mbps": 15.0,
+      "audio_lufs_target": -23.0,
+      "safe_title_pct": 93.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i sephora_london_pulse_midnight_velvet_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 15M -pix_fmt yuv420p -af \"loudnorm=I=-23.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"LUXF8641007HC\" -t 32.00 sephora_london_pulse_midnight_velvet_LUXF8641007HC_ctv_streaming.mp4",
+      "clearcast_arpp_required": true
+    },
+    {
+      "destination": "youtube_instream",
+      "ad_id_code": "LUXF8641007HY",
+      "resolution_px": "1920x1080",
+      "aspect_ratio": "16:9",
+      "codec_container": "MP4 / H.264 High@L4.2",
+      "video_bitrate_mbps": 20.0,
+      "audio_lufs_target": -14.0,
+      "safe_title_pct": 93.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i sephora_london_pulse_midnight_velvet_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 20M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"LUXF8641007HY\" -t 32.00 sephora_london_pulse_midnight_velvet_LUXF8641007HY_youtube_instream.mp4",
+      "clearcast_arpp_required": false
+    },
+    {
+      "destination": "social_vertical_9x16",
+      "ad_id_code": "LUXF8641007HV",
+      "resolution_px": "1080x1920",
+      "aspect_ratio": "9:16",
+      "codec_container": "MP4 / H.264 High@L4.1",
+      "video_bitrate_mbps": 12.0,
+      "audio_lufs_target": -14.0,
+      "safe_title_pct": 90.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i sephora_london_pulse_midnight_velvet_master.mov -vf \"crop=ih*9/16:ih,scale=1080:1920,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 12M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=11\" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -metadata title=\"LUXF8641007HV\" -t 32.00 sephora_london_pulse_midnight_velvet_LUXF8641007HV_9x16.mp4",
+      "clearcast_arpp_required": false
+    },
+    {
+      "destination": "theatrical_preshow",
+      "ad_id_code": "LUXF8641007HD",
+      "resolution_px": "1998x1080",
+      "aspect_ratio": "1.85:1",
+      "codec_container": "SMPTE DCP MXF / JPEG2000",
+      "video_bitrate_mbps": 250.0,
+      "audio_lufs_target": -27.0,
+      "safe_title_pct": 95.0,
+      "ffmpeg_transcode_cmd": "ffmpeg -y -i sephora_london_pulse_midnight_velvet_master.mov -vf \"scale=1998:1080:force_original_aspect_ratio=decrease,pad=1998:1080:(ow-iw)/2:(oh-ih)/2,fps=24\" -c:v libopenjpeg -pix_fmt xyz12le -b:v 250M -af \"loudnorm=I=-27.0:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 -metadata title=\"LUXF8641007HD\" -t 32.00 sephora_london_pulse_midnight_velvet_LUXF8641007HD_dcp.mxf",
+      "clearcast_arpp_required": false
+    }
+  ],
+  "vast_beacons": [
+    {
+      "event_name": "start",
+      "offset_sec": 0.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=LUXF8641007H&event=start&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "firstQuartile",
+      "offset_sec": 8.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=LUXF8641007H&event=firstQuartile&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "midpoint",
+      "offset_sec": 16.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=LUXF8641007H&event=midpoint&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "thirdQuartile",
+      "offset_sec": 24.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=LUXF8641007H&event=thirdQuartile&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "complete",
+      "offset_sec": 32.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=LUXF8641007H&event=complete&cb=[CACHEBUSTING]"
+    },
+    {
+      "event_name": "skip",
+      "offset_sec": 5.0,
+      "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=LUXF8641007H&event=skip&cb=[CACHEBUSTING]"
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_number": 1,
+      "nle_duration_frames": 192,
+      "vfx_cut_frames": 192,
+      "audio_stem_frames": 192,
+      "subtitle_span_ok": true,
+      "frame_delta": 0,
+      "conform_status": "locked"
+    },
+    {
+      "scene_number": 2,
+      "nle_duration_frames": 192,
+      "vfx_cut_frames": 192,
+      "audio_stem_frames": 192,
+      "subtitle_span_ok": true,
+      "frame_delta": 0,
+      "conform_status": "locked"
+    },
+    {
+      "scene_number": 3,
+      "nle_duration_frames": 192,
+      "vfx_cut_frames": 192,
+      "audio_stem_frames": 192,
+      "subtitle_span_ok": true,
+      "frame_delta": 0,
+      "conform_status": "locked"
+    },
+    {
+      "scene_number": 4,
+      "nle_duration_frames": 192,
+      "vfx_cut_frames": 192,
+      "audio_stem_frames": 192,
+      "subtitle_span_ok": true,
+      "frame_delta": 0,
+      "conform_status": "locked"
+    }
+  ]
+}

@@ -159,6 +159,25 @@ def _inject_v225_toolbar_launchers(toolbar_html: str, v225_bundle: Dict[str, str
     return updated
 
 
+def _inject_v226_toolbar_launchers(toolbar_html: str, v226_bundle: Dict[str, str]) -> str:
+    """Injects Online Editorial Conform [(] (Delivery) and Brand-Safety & Revision Patch [)] (Prep/Production) launchers."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="delivery",
+        btn_id="btn-v226-editorial-conform",
+        button_html=v226_bundle.get("btn_editorial_conform", ""),
+        hotkey_label="[(] Conform &amp; VAST",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="prep",
+        btn_id="btn-v226-brand-revision",
+        button_html=v226_bundle.get("btn_brand_revision", ""),
+        hotkey_label="[)] Brand &amp; Patch",
+    )
+    return updated
+
+
 
 def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") -> str:
     """Renders plate value into self-contained HTML (inline SVG or base64 img).
@@ -262,10 +281,12 @@ def compile_storyboard_html(
     output_dir.mkdir(parents=True, exist_ok=True)
     bible = bundle.bible
 
-    # Also save the complete JSON production bundle
+    # Set output paths BEFORE writing production_bundle.json so persisted JSON reflects actual paths
+    html_file = output_dir / "storyboard_preview.html"
     bundle_json_path = output_dir / "production_bundle.json"
-    bundle_json_path.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
+    bundle.storyboard_html_path = str(html_file)
     bundle.bundle_json_path = str(bundle_json_path)
+    bundle_json_path.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
 
     total_runtime_sec = int(getattr(bible, "total_runtime_seconds", 32) or 32)
     total_frames = total_runtime_sec * 24
@@ -1434,6 +1455,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v223 import build_v223_hud_bundle
     from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
     from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
+    from omni_director.tools.html_hud_v226 import build_v226_hud_bundle
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1519,6 +1541,12 @@ def compile_storyboard_html(
     v225_css = v225_bundle["css"]
     v225_modals_html = v225_bundle["modals_html"]
     v225_js = v225_bundle["scripts_html"]
+
+    v226_bundle = build_v226_hud_bundle(bible, scenes_payload=scenes_payload)
+    v212_toolbar_html = _inject_v226_toolbar_launchers(v212_toolbar_html, v226_bundle)
+    v226_css = v226_bundle["css"]
+    v226_modals_html = v226_bundle["modals_html"]
+    v226_js = v226_bundle["scripts_html"]
     
 
     # Serialize bible for client-side export
@@ -5086,6 +5114,7 @@ def compile_storyboard_html(
     {v223_css}
     {v224_css}
     {v225_css}
+    {v226_css}
   </style>
 </head>
 <body>
@@ -6696,6 +6725,7 @@ def compile_storyboard_html(
 {v223_modals_html}
 {v224_modals_html}
 {v225_modals_html}
+{v226_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9345,6 +9375,7 @@ def compile_storyboard_html(
     {v223_js}
     {v224_js}
     {v225_js}
+    {v226_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       if (!Array.isArray(window.__omniHudModals)) return false;
@@ -9396,8 +9427,10 @@ def compile_storyboard_html(
       const powerDmxOpen = (typeof v224PowerDmxOpen !== 'undefined') && v224PowerDmxOpen;
       const vfxTurnoverOpen = (typeof v225VfxTurnoverOpen !== 'undefined') && v225VfxTurnoverOpen;
       const insuranceWrapOpen = (typeof v225InsuranceWrapOpen !== 'undefined') && v225InsuranceWrapOpen;
+      const editorialConformOpen = (typeof v226EditorialConformOpen !== 'undefined') && v226EditorialConformOpen;
+      const brandRevisionOpen = (typeof v226BrandRevisionOpen !== 'undefined') && v226BrandRevisionOpen;
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && typeof m.isOpenFn === 'function' && m.isOpenFn());
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9442,17 +9475,19 @@ def compile_storyboard_html(
       if (exceptKey !== 'powerdmx' && powerDmxOpen && typeof toggleV224PowerDmxHUD === 'function') toggleV224PowerDmxHUD(false);
       if (exceptKey !== 'vfxturnover' && vfxTurnoverOpen && typeof toggleV225VfxTurnoverHUD === 'function') toggleV225VfxTurnoverHUD(false);
       if (exceptKey !== 'insurancewrap' && insuranceWrapOpen && typeof toggleV225InsuranceWrapHUD === 'function') toggleV225InsuranceWrapHUD(false);
+      if (exceptKey !== 'editorialconform' && editorialConformOpen && typeof toggleV226EditorialConformHUD === 'function') toggleV226EditorialConformHUD(false);
+      if (exceptKey !== 'brandrevision' && brandRevisionOpen && typeof toggleV226BrandRevisionHUD === 'function') toggleV226BrandRevisionHUD(false);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
 
-    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, !, _, Escape)
+    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, !, _, (, ), Escape)
     window.addEventListener('keydown', (e) => {{
       if (e.key === 'Tab' && typeof _handleModalTabFocusTrap === 'function' && _handleModalTabFocusTrap(e)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') {{
         const regOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && typeof m.isOpenFn === 'function' && m.isOpenFn());
-        const anyModal = closeSecondaryOpenHUDs() || regOpen || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen) || (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen) || (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen) || (typeof v225VfxTurnoverOpen !== "undefined" && v225VfxTurnoverOpen) || (typeof v225InsuranceWrapOpen !== "undefined" && v225InsuranceWrapOpen);
+        const anyModal = closeSecondaryOpenHUDs() || regOpen || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen) || (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen) || (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen) || (typeof v225VfxTurnoverOpen !== "undefined" && v225VfxTurnoverOpen) || (typeof v225InsuranceWrapOpen !== "undefined" && v225InsuranceWrapOpen) || (typeof v226EditorialConformOpen !== "undefined" && v226EditorialConformOpen) || (typeof v226BrandRevisionOpen !== "undefined" && v226BrandRevisionOpen);
         if (isReframeHUDOpen) toggleReframeHUD();
         if (isQcHUDOpen) toggleQcHUD();
         if (isBlockingHUDOpen) toggleBlockingHUD();
@@ -9484,6 +9519,8 @@ def compile_storyboard_html(
         if (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen && typeof toggleV224PowerDmxHUD === "function") toggleV224PowerDmxHUD(false);
         if (typeof v225VfxTurnoverOpen !== "undefined" && v225VfxTurnoverOpen && typeof toggleV225VfxTurnoverHUD === "function") toggleV225VfxTurnoverHUD(false);
         if (typeof v225InsuranceWrapOpen !== "undefined" && v225InsuranceWrapOpen && typeof toggleV225InsuranceWrapHUD === "function") toggleV225InsuranceWrapHUD(false);
+        if (typeof v226EditorialConformOpen !== "undefined" && v226EditorialConformOpen && typeof toggleV226EditorialConformHUD === "function") toggleV226EditorialConformHUD(false);
+        if (typeof v226BrandRevisionOpen !== "undefined" && v226BrandRevisionOpen && typeof toggleV226BrandRevisionHUD === "function") toggleV226BrandRevisionHUD(false);
         _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
@@ -9555,6 +9592,8 @@ def compile_storyboard_html(
       else if (e.key === '*' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV224PowerDmxHUD === 'function') toggleV224PowerDmxHUD(); }}
       else if (e.key === '!' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV225VfxTurnoverHUD === 'function') toggleV225VfxTurnoverHUD(); }}
       else if (e.key === '_' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV225InsuranceWrapHUD === 'function') toggleV225InsuranceWrapHUD(); }}
+      else if (e.key === '(' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV226EditorialConformHUD === 'function') toggleV226EditorialConformHUD(); }}
+      else if (e.key === ')' && !e.metaKey && !e.ctrlKey && !e.altKey) {{ e.preventDefault(); if (typeof toggleV226BrandRevisionHUD === 'function') toggleV226BrandRevisionHUD(); }}
     }});
 
     // Initialize first frame and default look
@@ -9573,6 +9612,7 @@ def compile_storyboard_html(
       if (typeof initV223HUDs === 'function') initV223HUDs();
       if (typeof initV224HUDs === 'function') initV224HUDs();
       if (typeof initV225HUDs === 'function') initV225HUDs();
+      if (typeof initV226HUDs === 'function') initV226HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});
@@ -9598,7 +9638,6 @@ def compile_storyboard_html(
 </body>
 </html>"""
 
-    html_file = output_dir / "storyboard_preview.html"
     html_file.write_text(html_content, encoding="utf-8")
     bundle.storyboard_html_path = str(html_file)
     return html_file

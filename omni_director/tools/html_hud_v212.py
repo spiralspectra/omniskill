@@ -1485,6 +1485,14 @@ def build_v212_hud_bundle(
 
     function initBlockingHUD() {{
       highlightBlockingScene(activeBlockingSceneIdx);
+      if (typeof window.registerHudModal === 'function') {{
+        window.registerHudModal({{
+          id: 'blocking',
+          toggleFn: toggleBlockingHUD,
+          closeFn: () => toggleBlockingHUD(false),
+          isOpenFn: () => Boolean(isBlockingHUDOpen)
+        }});
+      }}
     }}
 
     function _triggerBlobDownload(content, mimeType, filename, toastMsg) {{
@@ -1933,6 +1941,14 @@ def build_v212_hud_bundle(
 
     function initReviewHUD() {{
       renderReviewHUD();
+      if (typeof window.registerHudModal === 'function') {{
+        window.registerHudModal({{
+          id: 'review',
+          toggleFn: toggleReviewHUD,
+          closeFn: () => toggleReviewHUD(false),
+          isOpenFn: () => Boolean(isReviewHUDOpen)
+        }});
+      }}
     }}
 
     function _buildDynamicReviewEDL() {{

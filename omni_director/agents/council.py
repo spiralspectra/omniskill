@@ -52,8 +52,12 @@ from omni_director.presets import (
     get_domain_power_dmx_profile,
     get_domain_vfx_turnover_profile,
     get_domain_insurance_wrap_profile,
+    get_domain_editorial_conform_profile,
+    get_domain_brand_guardrail_profile,
 )
 from omni_director.schemas import (
+    BrandSafetySeverityEnum,
+    ConformCheckStatusEnum,
     StorytellingMode,
     CouncilFinding,
     CouncilFindingSeverity,
@@ -105,7 +109,7 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.25.0.
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.26.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -164,6 +168,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v225", "animatic_hotkeys_bang_underscore", (
         ("!", r"""e\.key\s*===\s*(?:'!'|"!")""", "VFX Shot Turnover HUD"),
         ("_", r"""e\.key\s*===\s*(?:'_'|"_")""", "Insurance COI & Wrap Variance HUD"),
+    )),
+    ("v226", "animatic_hotkeys_parens", (
+        ("(", r"""e\.key\s*===\s*(?:'\('|"\()""", "Online Editorial Conform HUD"),
+        (")", r"""e\.key\s*===\s*(?:'\)'|"\))""", "Brand-Safety & Revision Patch HUD"),
     )),
 )
 
@@ -1617,6 +1625,90 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v225.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-051",
+                title="Online Editorial Conform, Broadcast Ad-ID, 3-Base Timecode & VAST 4.2 Trafficking",
+                problem_statement=(
+                    f"Online conform editors, trafficking producers, and ad-ops teams{project_ctx} "
+                    "lack deterministic 3-base timecode reconciliation across zero-based NLE timelines, "
+                    "01:00:00:00 Broadcast FFOA masters (with 00:59:50:00 head slate & 00:59:58:00 2-pop), "
+                    "and 1001+ EXR VFX pulls, alongside VAST 4.2 XML ad tags, SCTE-35 splice points, and "
+                    "channel-specific FFmpeg mezzanine transcode commands."
+                ),
+                proposed_solution=(
+                    "Implement TrafficDestinationEnum, TimecodeBaseEnum, ConformCheckStatusEnum, "
+                    "AdServerStandardEnum, TimecodeConformOffsetSpec, ChannelMezzanineProfileSpec, "
+                    "VastTrackingBeaconSpec, SceneConformLockSpec, and MasterEditorialConformManifest schemas "
+                    "(master_editorial_conform / scene.conform_lock_spec); omni_director.tools.editorial_conform "
+                    "(format_editorial_conform_token, synthesize_editorial_conform_manifest, "
+                    "compile_editorial_conform_manifest, export_editorial_conform_json, export_vast_4_2_xml, "
+                    "export_conform_reconciliation_edl, export_channel_trafficking_matrix_csv, "
+                    "export_editorial_conform_brief_md, export_editorial_conform_bundle); 6-domain calibration via "
+                    "get_domain_editorial_conform_profile(); [CONFORM_LOCK: ...] telemetry token stripping; OTIO "
+                    "EDITORIAL_CONFORM_VS_VFX_QC_TIMECODE coherence check; and the Online Editorial Conform HUD "
+                    "(#v226EditorialConformModal, #btn-v226-editorial-conform, #v226-conform-timeline-svg, hotkey '(')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/editorial_conform.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v226.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-052",
+                title="Brand Safety Guardrails, CIEDE2000 Delta-E Color Lock & Client Revision Patch Engine",
+                problem_statement=(
+                    f"Brand stewards, agency creative directors, and finishing producers{project_ctx} "
+                    "lack automated perceptual CIEDE2000 Delta-E color swatch guardrails, prohibited/regulatory "
+                    "lexicon checks, hero/end-card hold duration gates, and reversible client review patch "
+                    "operations with full cross-department cost, runtime, and OTIO blast-radius simulation."
+                ),
+                proposed_solution=(
+                    "Implement BrandSafetySeverityEnum, BrandRuleCategoryEnum, RevisionPatchTargetEnum, "
+                    "PatchStatusEnum, BrandGuidelineRuleSpec, BrandSafetyViolationSpec, "
+                    "RevisionPatchOperationSpec, PatchBlastRadiusSpec, and MasterBrandRevisionManifest schemas "
+                    "(master_brand_revision / scene.brand_safety_spec); omni_director.tools.brand_revision_engine "
+                    "(compute_hex_delta_e, evaluate_brand_safety_guardrails, parse_review_notes_to_patches, "
+                    "apply_revision_patches, synthesize_brand_revision_manifest, format_brand_revision_token, "
+                    "export_brand_revision_bundle); 6-domain calibration via get_domain_brand_guardrail_profile(); "
+                    "[BRAND_GUARD: ...] telemetry token stripping; OTIO BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC "
+                    "coherence check; and the Brand-Safety & Revision Patch HUD (#v226BrandRevisionModal, "
+                    "#btn-v226-brand-revision, #v226-brand-guard-svg, hotkey ')')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/brand_revision_engine.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v226.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -3860,6 +3952,222 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Online Editorial Conform, FFOA Timecode & VAST 4.2 deliverables (PM-FEAT-051)
+            ec_candidates = [
+                "editorial_conform_manifest.json",
+                "vast_4_2_ad_tag.xml",
+                "conform_reconciliation_edl.edl",
+                "channel_trafficking_matrix.csv",
+                "editorial_conform_brief.md",
+            ]
+            ec_items = [name for name in ec_candidates if (eval_dir / name).is_file()]
+            if ec_items:
+                missing_ec = [name for name in ec_candidates if name not in ec_items]
+                ec_invalid_reasons: List[str] = []
+                if (eval_dir / "editorial_conform_manifest.json").is_file():
+                    try:
+                        ec_doc = json.loads((eval_dir / "editorial_conform_manifest.json").read_text(encoding="utf-8"))
+                        ec_locked = ec_doc.get("conform_locked") if isinstance(ec_doc, dict) else None
+                        ec_drift = ec_doc.get("max_drift_frames") if isinstance(ec_doc, dict) else None
+                        ec_profiles = ec_doc.get("mezzanine_profiles") if isinstance(ec_doc, dict) else None
+                        ec_locks = ec_doc.get("scene_locks") if isinstance(ec_doc, dict) else None
+                        if (
+                            not isinstance(ec_doc, dict)
+                            or ec_locked is not True
+                            or int(ec_drift or 0) > 0
+                            or not isinstance(ec_profiles, list)
+                            or not ec_profiles
+                            or not isinstance(ec_locks, list)
+                            or not ec_locks
+                        ):
+                            ec_invalid_reasons.append(
+                                "editorial_conform_manifest.json failed conform_locked, max_drift_frames==0, or mezzanine_profiles/scene_locks gate."
+                            )
+                    except Exception as exc:
+                        ec_invalid_reasons.append(f"Invalid JSON in editorial_conform_manifest.json: {exc}")
+                if (eval_dir / "vast_4_2_ad_tag.xml").is_file():
+                    try:
+                        vast_xml_text = (eval_dir / "vast_4_2_ad_tag.xml").read_text(encoding="utf-8")
+                        vast_root = ET.fromstring(vast_xml_text)
+                        if vast_root.tag.upper() != "VAST":
+                            ec_invalid_reasons.append(f"vast_4_2_ad_tag.xml unexpected root tag '{vast_root.tag}' (expected VAST).")
+                    except Exception as exc:
+                        ec_invalid_reasons.append(f"Invalid XML in vast_4_2_ad_tag.xml: {exc}")
+                if (eval_dir / "conform_reconciliation_edl.edl").is_file():
+                    try:
+                        edl_txt = (eval_dir / "conform_reconciliation_edl.edl").read_text(encoding="utf-8")
+                        if "TITLE:" not in edl_txt or not edl_txt.strip():
+                            ec_invalid_reasons.append("conform_reconciliation_edl.edl missing TITLE header or content.")
+                    except Exception as exc:
+                        ec_invalid_reasons.append(f"Failed reading conform_reconciliation_edl.edl: {exc}")
+                if (eval_dir / "channel_trafficking_matrix.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "channel_trafficking_matrix.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            ec_invalid_reasons.append("channel_trafficking_matrix.csv missing data rows.")
+                    except Exception as exc:
+                        ec_invalid_reasons.append(f"Failed reading channel_trafficking_matrix.csv: {exc}")
+                if (eval_dir / "editorial_conform_brief.md").is_file() and not (
+                    eval_dir / "editorial_conform_brief.md"
+                ).read_text(encoding="utf-8").strip():
+                    ec_invalid_reasons.append("editorial_conform_brief.md is empty.")
+                if ec_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="editorial_conform_delivery",
+                        message=" ".join(ec_invalid_reasons),
+                        suggested_fix="Regenerate Editorial Conform deliverables via export_editorial_conform_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_ec and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="editorial_conform_delivery",
+                        message=(
+                            f"Partial Editorial Conform deliverables on disk ({', '.join(ec_items)}); "
+                            f"missing: {', '.join(missing_ec)}."
+                        ),
+                        suggested_fix="Run export_editorial_conform_bundle() or export_all_nle_artifacts() to export all PM-FEAT-051 artifacts.",
+                        details={"editorial_conform_artifacts": ec_items, "missing_artifacts": missing_ec},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="editorial_conform_delivery",
+                        message=f"Online Editorial Conform & VAST 4.2 deliverables verified on disk: {', '.join(ec_items)}.",
+                        details={"editorial_conform_artifacts": ec_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_has_ec = "export_editorial_conform_bundle" in inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                except Exception:
+                    _nle_has_ec = False
+                if _nle_has_ec:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="editorial_conform_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-051 Editorial Conform deliverables "
+                            "(editorial_conform_manifest.json, vast_4_2_ad_tag.xml, conform_reconciliation_edl.edl, "
+                            "channel_trafficking_matrix.csv, editorial_conform_brief.md)."
+                        ),
+                        suggested_fix="Run export_editorial_conform_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": ec_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Brand Safety Guardrails & Client Revision Patch deliverables (PM-FEAT-052)
+            br_candidates = [
+                "brand_revision_manifest.json",
+                "brand_safety_scorecard.csv",
+                "revision_patch_audit.md",
+                "revision_patch_bundle.patch.json",
+            ]
+            br_items = [name for name in br_candidates if (eval_dir / name).is_file()]
+            if br_items:
+                missing_br = [name for name in br_candidates if name not in br_items]
+                br_invalid_reasons: List[str] = []
+                if (eval_dir / "brand_revision_manifest.json").is_file():
+                    try:
+                        br_doc = json.loads((eval_dir / "brand_revision_manifest.json").read_text(encoding="utf-8"))
+                        br_score = br_doc.get("brand_safety_score") if isinstance(br_doc, dict) else None
+                        br_blocks = br_doc.get("blocking_violations_count") if isinstance(br_doc, dict) else None
+                        br_rules = br_doc.get("brand_rules") if isinstance(br_doc, dict) else None
+                        if (
+                            not isinstance(br_doc, dict)
+                            or br_score is None
+                            or float(br_score) < 90.0
+                            or (br_blocks is not None and int(br_blocks) > 0)
+                            or not isinstance(br_rules, list)
+                            or not br_rules
+                        ):
+                            br_invalid_reasons.append(
+                                "brand_revision_manifest.json failed brand_safety_score >= 90.0, blocking_violations_count == 0, or brand_rules check."
+                            )
+                    except Exception as exc:
+                        br_invalid_reasons.append(f"Invalid JSON in brand_revision_manifest.json: {exc}")
+                if (eval_dir / "brand_safety_scorecard.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "brand_safety_scorecard.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            br_invalid_reasons.append("brand_safety_scorecard.csv missing data rows.")
+                    except Exception as exc:
+                        br_invalid_reasons.append(f"Failed reading brand_safety_scorecard.csv: {exc}")
+                if (eval_dir / "revision_patch_audit.md").is_file() and not (
+                    eval_dir / "revision_patch_audit.md"
+                ).read_text(encoding="utf-8").strip():
+                    br_invalid_reasons.append("revision_patch_audit.md is empty.")
+                if (eval_dir / "revision_patch_bundle.patch.json").is_file():
+                    try:
+                        pb_doc = json.loads((eval_dir / "revision_patch_bundle.patch.json").read_text(encoding="utf-8"))
+                        if (
+                            not isinstance(pb_doc, dict)
+                            or not isinstance(pb_doc.get("patch_operations"), list)
+                            or not str(pb_doc.get("rollback_snapshot_sha256", "") or "").strip()
+                        ):
+                            br_invalid_reasons.append(
+                                "revision_patch_bundle.patch.json missing patch_operations or rollback_snapshot_sha256."
+                            )
+                    except Exception as exc:
+                        br_invalid_reasons.append(f"Invalid JSON in revision_patch_bundle.patch.json: {exc}")
+                if br_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="brand_revision_delivery",
+                        message=" ".join(br_invalid_reasons),
+                        suggested_fix="Regenerate Brand Safety & Revision Patch deliverables via export_brand_revision_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_br and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="brand_revision_delivery",
+                        message=(
+                            f"Partial Brand Safety & Revision deliverables on disk ({', '.join(br_items)}); "
+                            f"missing: {', '.join(missing_br)}."
+                        ),
+                        suggested_fix="Run export_brand_revision_bundle() or export_all_nle_artifacts() to export all PM-FEAT-052 artifacts.",
+                        details={"brand_revision_artifacts": br_items, "missing_artifacts": missing_br},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="brand_revision_delivery",
+                        message=f"Brand Safety Guardrails & Revision Patch deliverables verified on disk: {', '.join(br_items)}.",
+                        details={"brand_revision_artifacts": br_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_has_br = "export_brand_revision_bundle" in inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                except Exception:
+                    _nle_has_br = False
+                if _nle_has_br:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="brand_revision_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-052 Brand Safety & Revision deliverables "
+                            "(brand_revision_manifest.json, brand_safety_scorecard.csv, revision_patch_audit.md, revision_patch_bundle.patch.json)."
+                        ),
+                        suggested_fix="Run export_brand_revision_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": br_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -4765,6 +5073,74 @@ class ProductCouncilOrchestrator(BaseAgent):
                         "all_coi_eo_cleared": iw_cleared,
                         "wrap_status": iw_status,
                         "net_variance_pct": iw_var_pct,
+                    },
+                ))
+
+        # Verify PM-FEAT-051 (Editorial Conform) & PM-FEAT-052 (Brand Revision) schemas
+        ec_spec = getattr(bible, "master_editorial_conform", None)
+        if ec_spec is not None:
+            ec_locked = bool(getattr(ec_spec, "conform_locked", False))
+            ec_drift = int(getattr(ec_spec, "max_drift_frames", 0) or 0)
+            ec_profiles = list(getattr(ec_spec, "mezzanine_profiles", None) or [])
+            ec_locks = list(getattr(ec_spec, "scene_locks", None) or [])
+            ec_beacons = list(getattr(ec_spec, "vast_beacons", None) or [])
+            if not ec_locked or ec_drift > 0 or not ec_profiles or not ec_locks:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="editorial_conform_schema",
+                    message=(
+                        f"MasterEditorialConformManifest invalid (conform_locked={ec_locked}, "
+                        f"max_drift_frames={ec_drift}, profiles={len(ec_profiles)}, locks={len(ec_locks)})."
+                    ),
+                    suggested_fix="Hydrate master_editorial_conform via synthesize_editorial_conform_manifest() with 0-frame drift.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="editorial_conform_schema",
+                    message=(
+                        f"MasterEditorialConformManifest verified (ad_id={getattr(ec_spec, 'ad_id_root', '')}, "
+                        f"conform_locked={ec_locked}, drift={ec_drift}f, profiles={len(ec_profiles)}, beacons={len(ec_beacons)})."
+                    ),
+                    details={
+                        "ad_id_root": getattr(ec_spec, "ad_id_root", ""),
+                        "conform_locked": ec_locked,
+                        "max_drift_frames": ec_drift,
+                        "mezzanine_profiles_count": len(ec_profiles),
+                        "scene_locks_count": len(ec_locks),
+                    },
+                ))
+
+        br_spec = getattr(bible, "master_brand_revision", None)
+        if br_spec is not None:
+            br_score = float(getattr(br_spec, "brand_safety_score", 0.0) or 0.0)
+            br_blocks = int(getattr(br_spec, "blocking_violations_count", 0) or 0)
+            br_rules = list(getattr(br_spec, "brand_rules", None) or [])
+            if br_blocks > 0 or br_score < 90.0 or not br_rules:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="brand_revision_schema",
+                    message=(
+                        f"MasterBrandRevisionManifest invalid (brand_safety_score={br_score:.1f}, "
+                        f"blocking_violations={br_blocks}, rules={len(br_rules)})."
+                    ),
+                    suggested_fix="Hydrate master_brand_revision via synthesize_brand_revision_manifest() with 0 blocking violations.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="brand_revision_schema",
+                    message=(
+                        f"MasterBrandRevisionManifest verified (rev={getattr(br_spec, 'revision_tag', 'rev-01')}, "
+                        f"score={br_score:.1f}, blocking={br_blocks}, rules={len(br_rules)})."
+                    ),
+                    details={
+                        "revision_tag": getattr(br_spec, "revision_tag", "rev-01"),
+                        "brand_safety_score": br_score,
+                        "blocking_violations_count": br_blocks,
+                        "brand_rules_count": len(br_rules),
                     },
                 ))
 
@@ -6498,6 +6874,91 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify v2.26.0 [CONFORM_LOCK: ...] and [BRAND_GUARD: ...] token stripping & schema contracts
+        v226_strip_failed: List[int] = []
+        v226_tokens = (
+            "[CONFORM_LOCK:",
+            "[CONFORM-LOCK:",
+            "[BRAND_GUARD:",
+            "[BRAND-GUARD:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v226_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v226_tokens):
+                    v226_strip_failed.append(sc.scene_index)
+        synthetic_v226_probe = compile_clean_omni_prompt(
+            "Camera tracks cleanly. [CONFORM_LOCK: SC01 | ad_id=OMNI26001H | ffoa=01:00:00:00 | delta=0f] "
+            "[BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | status=PASS]"
+        )
+        if "[CONFORM_LOCK:" in synthetic_v226_probe or "[BRAND_GUARD:" in synthetic_v226_probe:
+            if 0 not in v226_strip_failed:
+                v226_strip_failed.append(0)
+        if v226_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="editorial_conform_brand_guard_strip_failed",
+                message=(
+                    f"Scene(s) {v226_strip_failed} failed to cleanly strip "
+                    "[CONFORM_LOCK:]/[BRAND_GUARD:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.26 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        ec_spec = getattr(bible, "master_editorial_conform", None)
+        if ec_spec is not None:
+            ec_locked = bool(getattr(ec_spec, "conform_locked", False))
+            ec_drift = int(getattr(ec_spec, "max_drift_frames", 0) or 0)
+            ec_profiles = list(getattr(ec_spec, "mezzanine_profiles", None) or [])
+            ec_locks = list(getattr(ec_spec, "scene_locks", None) or [])
+            if not ec_locked or ec_drift > 0 or not ec_profiles or not ec_locks:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="editorial_conform_compliance_failed",
+                    message=(
+                        f"MasterEditorialConformManifest failed conform/drift invariants "
+                        f"(conform_locked={ec_locked}, max_drift_frames={ec_drift}, profiles={len(ec_profiles)}, locks={len(ec_locks)})."
+                    ),
+                    suggested_fix="Ensure editorial conform is locked with 0-frame drift and complete mezzanine profiles.",
+                ))
+                penalty_points += 2.0
+            elif not v226_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="editorial_conform_schema_compliance",
+                    message=(
+                        f"Online Editorial Conform contract verified "
+                        f"(conform_locked={ec_locked}, drift={ec_drift}f, profiles={len(ec_profiles)}, locks={len(ec_locks)})."
+                    ),
+                ))
+
+        br_spec = getattr(bible, "master_brand_revision", None)
+        if br_spec is not None:
+            br_score = float(getattr(br_spec, "brand_safety_score", 0.0) or 0.0)
+            br_blocks = int(getattr(br_spec, "blocking_violations_count", 0) or 0)
+            if br_blocks > 0 or br_score < 90.0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="brand_revision_compliance_failed",
+                    message=(
+                        f"MasterBrandRevisionManifest failed guardrail invariants "
+                        f"(brand_safety_score={br_score:.1f}, blocking_violations_count={br_blocks})."
+                    ),
+                    suggested_fix="Resolve blocking brand safety violations via heal_omni_scene_prompt() or apply_revision_patches().",
+                ))
+                penalty_points += 2.0
+            elif not v226_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="brand_revision_schema_compliance",
+                    message=(
+                        f"Brand Safety Guardrails & Revision Patch contract verified "
+                        f"(score={br_score:.1f}, blocking={br_blocks})."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -6953,6 +7414,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_vfx_turnover_and_insurance_wrap_compliance",
                     message=f"Bundle audit_reports verified vfx_turnover_compliant=True and insurance_wrap_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_ec_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "conform_lock_compliant",
+                        (getattr(rep, "details", None) or {}).get("conform_lock_compliant", True),
+                    )
+                )
+            ]
+            non_br_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "brand_guard_compliant",
+                        (getattr(rep, "details", None) or {}).get("brand_guard_compliant", True),
+                    )
+                )
+            ]
+            if non_ec_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_conform_lock_non_compliant",
+                    message=f"Bundle audit_reports flagged conform_lock_compliant=False on scene(s): {non_ec_scenes}.",
+                    suggested_fix="Resolve frame drift, subtitle span issues, or [CONFORM_LOCK:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_br_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_brand_guard_non_compliant",
+                    message=f"Bundle audit_reports flagged brand_guard_compliant=False on scene(s): {non_br_scenes}.",
+                    suggested_fix="Strip forbidden terms, resolve Delta-E blocks, and attach [BRAND_GUARD:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_ec_scenes and not non_br_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_conform_lock_and_brand_guard_compliance",
+                    message=f"Bundle audit_reports verified conform_lock_compliant=True and brand_guard_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -8810,6 +9315,87 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Online Editorial Conform & Multi-Channel Mezzanine Calibration (PM-FEAT-051)
+        ec_spec = getattr(bible, "master_editorial_conform", None)
+        if ec_spec is not None:
+            expected_ec = get_domain_editorial_conform_profile(bible)
+            expected_dests = {
+                str(getattr(d, "value", d) or "").lower()
+                for d in list(expected_ec.get("destinations") or [])
+            }
+            ec_locked = bool(getattr(ec_spec, "conform_locked", False))
+            ec_drift = int(getattr(ec_spec, "max_drift_frames", 0) or 0)
+            ec_profiles = list(getattr(ec_spec, "mezzanine_profiles", None) or [])
+            actual_dests = {
+                str(getattr(getattr(p, "destination", None), "value", getattr(p, "destination", "")) or "").lower()
+                for p in ec_profiles
+            }
+            dests_ok = (not expected_dests) or bool(expected_dests & actual_dests)
+            if not ec_locked or ec_drift != 0 or not ec_profiles or not dests_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_editorial_conform_calibration",
+                    message=(
+                        f"MasterEditorialConformManifest misaligned for domain '{detected_domain}' "
+                        f"(conform_locked={ec_locked}, max_drift_frames={ec_drift}, "
+                        f"profiles={len(ec_profiles)}, dests={sorted(actual_dests)})."
+                    ),
+                    suggested_fix="Calibrate master_editorial_conform via get_domain_editorial_conform_profile() with 0-frame drift.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_editorial_conform_calibration",
+                    message=(
+                        f"Editorial Conform & Channel Trafficking calibrated for '{detected_domain}' "
+                        f"(ad_id={getattr(ec_spec, 'ad_id_root', '')}, conform_locked={ec_locked}, "
+                        f"drift={ec_drift}f, profiles={len(ec_profiles)})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "conform_locked": ec_locked,
+                        "max_drift_frames": ec_drift,
+                        "mezzanine_profiles_count": len(ec_profiles),
+                    },
+                ))
+
+        # Verify Brand Safety Guardrails & Revision Patch Calibration (PM-FEAT-052)
+        br_spec = getattr(bible, "master_brand_revision", None)
+        if br_spec is not None:
+            expected_br = get_domain_brand_guardrail_profile(bible)
+            expected_max_de = float(expected_br.get("max_delta_e", 3.5) or 3.5)
+            br_score = float(getattr(br_spec, "brand_safety_score", 0.0) or 0.0)
+            br_blocks = int(getattr(br_spec, "blocking_violations_count", 0) or 0)
+            br_rules = list(getattr(br_spec, "brand_rules", None) or [])
+            if br_blocks != 0 or br_score < 90.0 or not br_rules:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_brand_guardrail_calibration",
+                    message=(
+                        f"MasterBrandRevisionManifest failed brand safety readiness for domain '{detected_domain}' "
+                        f"(blocking_violations_count={br_blocks}, brand_safety_score={br_score:.1f}, "
+                        f"expected_max_delta_e={expected_max_de:.1f})."
+                    ),
+                    suggested_fix="Calibrate master_brand_revision via get_domain_brand_guardrail_profile() with 0 blocking violations.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_brand_guardrail_calibration",
+                    message=(
+                        f"Brand Safety Guardrails & Revision Patch calibrated for '{detected_domain}' "
+                        f"(score={br_score:.1f}, blocking={br_blocks}, max_dE_target={expected_max_de:.1f})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "brand_safety_score": br_score,
+                        "blocking_violations_count": br_blocks,
+                        "brand_rules_count": len(br_rules),
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -9878,6 +10464,52 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Production Insurance COI, Guild Fringe & Wrap Variance HUD verified (#btn-v225-insurance-wrap / #v225InsuranceWrapModal / #v225-wrap-variance-svg / Command Palette 'insurancewrap').",
                             ))
 
+                    # PM-FEAT-051 Online Editorial Conform & VAST 4.2 HUD [(] check (validated when full animatic or v2.26 markers are present)
+                    if 'id="btn-v225-vfx-turnover"' in html_content or any(m in html_content for m in ("v226EditorialConformModal", "btn-v226-editorial-conform", "v226-conform-timeline-svg")):
+                        has_ec_hud = (
+                            'id="v226EditorialConformModal"' in html_content
+                            and 'id="btn-v226-editorial-conform"' in html_content
+                            and 'id="v226-conform-timeline-svg"' in html_content
+                            and "id: 'editorialconform'" in html_content
+                        )
+                        if not has_ec_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_editorial_conform_hud",
+                                message="Compiled storyboard HTML lacks complete Online Editorial Conform HUD controls (#v226EditorialConformModal, #btn-v226-editorial-conform, #v226-conform-timeline-svg, Command Palette 'editorialconform').",
+                                suggested_fix="Ensure compile_storyboard_html renders #v226EditorialConformModal, #btn-v226-editorial-conform [(], #v226-conform-timeline-svg, and Command Palette 'editorialconform'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_editorial_conform_hud",
+                                message="Online Editorial Conform & VAST 4.2 HUD verified (#btn-v226-editorial-conform / #v226EditorialConformModal / #v226-conform-timeline-svg / Command Palette 'editorialconform').",
+                            ))
+
+                    # PM-FEAT-052 Brand-Safety Guardrails & Revision Patch HUD [)] check (validated when full animatic or v2.26 markers are present)
+                    if 'id="btn-v225-insurance-wrap"' in html_content or any(m in html_content for m in ("v226BrandRevisionModal", "btn-v226-brand-revision", "v226-brand-guard-svg")):
+                        has_br_hud = (
+                            'id="v226BrandRevisionModal"' in html_content
+                            and 'id="btn-v226-brand-revision"' in html_content
+                            and 'id="v226-brand-guard-svg"' in html_content
+                            and "id: 'brandrevision'" in html_content
+                        )
+                        if not has_br_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_brand_revision_hud",
+                                message="Compiled storyboard HTML lacks complete Brand-Safety & Revision Patch HUD controls (#v226BrandRevisionModal, #btn-v226-brand-revision, #v226-brand-guard-svg, Command Palette 'brandrevision').",
+                                suggested_fix="Ensure compile_storyboard_html renders #v226BrandRevisionModal, #btn-v226-brand-revision [)], #v226-brand-guard-svg, and Command Palette 'brandrevision'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_brand_revision_hud",
+                                message="Brand-Safety Guardrails & Revision Patch HUD verified (#btn-v226-brand-revision / #v226BrandRevisionModal / #v226-brand-guard-svg / Command Palette 'brandrevision').",
+                            ))
+
                     # Cross-cutting registerHudModal registry check (when present in HTML)
                     if "registerHudModal" in html_content:
                         has_reg_def = (
@@ -10070,6 +10702,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("v224PowerDmxModal", ("v224PowerDmxOpen", "isV224PowerDmxOpen", "toggleV224PowerDmxHUD", "v224PowerDmxModal")),
                             ("v225VfxTurnoverModal", ("_closeRegisteredHudModals", "v225VfxTurnoverOpen", "toggleV225VfxTurnoverHUD", "v225VfxTurnoverModal")),
                             ("v225InsuranceWrapModal", ("_closeRegisteredHudModals", "v225InsuranceWrapOpen", "toggleV225InsuranceWrapHUD", "v225InsuranceWrapModal")),
+                            ("v226EditorialConformModal", ("_closeRegisteredHudModals", "v226EditorialConformOpen", "toggleV226EditorialConformHUD", "v226EditorialConformModal")),
+                            ("v226BrandRevisionModal", ("_closeRegisteredHudModals", "v226BrandRevisionOpen", "toggleV226BrandRevisionHUD", "v226BrandRevisionModal")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -10205,6 +10839,58 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_insurance_wrap_readiness",
                     message=f"Insurance COI & Wrap Variance telemetry verified (coi_cleared={iw_cleared}, wrap_status={iw_status}).",
+                ))
+
+        # Verify PM-FEAT-051 (Editorial Conform) & PM-FEAT-052 (Brand Safety Guardrails) UX telemetry
+        ec_ux = getattr(bible, "master_editorial_conform", None)
+        if ec_ux is not None:
+            ec_locked = bool(getattr(ec_ux, "conform_locked", False))
+            ec_drift = int(getattr(ec_ux, "max_drift_frames", 0) or 0)
+            ec_profiles = list(getattr(ec_ux, "mezzanine_profiles", None) or [])
+            if not ec_locked or ec_drift > 0 or not ec_profiles:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_editorial_conform_readiness",
+                    message=(
+                        f"Editorial Conform telemetry flagged issue (conform_locked={ec_locked}, "
+                        f"max_drift_frames={ec_drift}, profiles={len(ec_profiles)})."
+                    ),
+                    suggested_fix="Lock editorial conform with 0-frame drift and complete multi-channel mezzanine profiles.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_editorial_conform_readiness",
+                    message=(
+                        f"Editorial Conform & Channel Trafficking telemetry verified "
+                        f"(conform_locked={ec_locked}, drift={ec_drift}f, profiles={len(ec_profiles)})."
+                    ),
+                ))
+
+        br_ux = getattr(bible, "master_brand_revision", None)
+        if br_ux is not None:
+            br_score = float(getattr(br_ux, "brand_safety_score", 0.0) or 0.0)
+            br_blocks = int(getattr(br_ux, "blocking_violations_count", 0) or 0)
+            if br_blocks > 0 or br_score < 90.0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_brand_revision_readiness",
+                    message=(
+                        f"Brand Safety & Revision telemetry flagged issue (brand_safety_score={br_score:.1f}, "
+                        f"blocking_violations_count={br_blocks})."
+                    ),
+                    suggested_fix="Resolve blocking brand safety violations and restore brand_safety_score >= 90.0.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_brand_revision_readiness",
+                    message=(
+                        f"Brand Safety Guardrails & Revision telemetry verified "
+                        f"(score={br_score:.1f}, blocking={br_blocks})."
+                    ),
                 ))
 
         score = max(0.0, min(25.0, round(score, 2)))

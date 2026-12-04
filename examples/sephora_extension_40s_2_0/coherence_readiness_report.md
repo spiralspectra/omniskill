@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `59e705d442edb7c7a6e93d287c5890abf9521302f077d1888e8a5bfc76d8fa42`
+- **OTIO SHA-256**: `0a2d3dac0ba4bc2a0913c4f45a872df39fc50520999f2d831447dabd8db61dbd`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 4 | 21 | 960 |
+| `V1_Picture_Master` | Video | 4 | 23 | 960 |
 | `V2_VFX_GFX_Overlay` | Video | 4 | 4 | 960 |
 | `A1_Dialogue` | Audio | 0 | 0 | 960 |
 | `A2_Foley_SFX` | Audio | 4 | 0 | 960 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 4 | 3 | 1020 |
 | `A5_Audio_Description` | Audio | 4 | 4 | 960 |
 
-## 7-Pair Cross-Department Coherence Matrix
+## 11-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 0.0T | <= 12.0mm / <= 1.5T | None |
@@ -31,3 +31,5 @@
 | `CHK-07-C2PA-SAFETY` | `c2pa_vs_cast_safety` | `PASS` | CLEARED | 2026 Model Matrix + consents + QC + JSA cleared | None |
 | `CHK-08-VFX-TURNOVER-PLATES` | `vfx_turnover_vs_editorial_aicp` | `PASS` | 4 shots / $6,000 vs $7,410 | handles >= 8f, .chan & cleanplates synced, bid <= $7,410 | None |
 | `CHK-09-INSURANCE-WRAP-VARIANCE` | `insurance_wrap_vs_risk_budget` | `PASS` | coi_cleared=True, status=UNDER_BUDGET | all_coi_eo_cleared=True & wrap_status != OVERRUN_HOLD | None |
+| `CHK-10-EDITORIAL-CONFORM-TIMECODE` | `editorial_conform_vs_vfx_qc_timecode` | `PASS` | max_drift=0f, locked=True, scenes=4 | max_drift_frames=0 & conform_locked=True & VFX/QC aligned | None |
+| `CHK-11-BRAND-GUARDRAIL-PATCH-SYNC` | `brand_guardrail_vs_review_patch_sync` | `PASS` | score=100.0, blocks=0, applied_patches=0 | blocking_violations_count=0 & applied patches synced | None |

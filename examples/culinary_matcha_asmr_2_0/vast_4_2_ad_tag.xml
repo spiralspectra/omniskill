@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.2">
+  <Ad id="CULN3601403H" sequence="1">
+    <InLine>
+      <AdSystem version="2.26.0">Omni-Director AdTrafficking Engine</AdSystem>
+      <AdTitle>Artisanal Japanese Culinary Ceremonial M</AdTitle>
+      <Impression id="omni-imp-01">https://track.omni-adserver.example/vast42/imp?ad_id=CULN3601403H&amp;cb=[CACHEBUSTING]</Impression>
+      <UniversalAdId idRegistry="Ad-ID" idValue="CULN3601403H">CULN3601403H</UniversalAdId>
+      <Creatives>
+        <Creative id="CR-CULN3601403H" sequence="1">
+          <Linear skipoffset="00:00:02">
+            <Duration>00:00:10</Duration>
+            <TrackingEvents>
+              <Tracking event="start">https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&amp;event=start&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="firstQuartile" offset="00:00:02">https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&amp;event=firstQuartile&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="midpoint" offset="00:00:05">https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&amp;event=midpoint&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="thirdQuartile" offset="00:00:08">https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&amp;event=thirdQuartile&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="complete">https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&amp;event=complete&amp;cb=[CACHEBUSTING]</Tracking>
+              <Tracking event="skip" offset="00:00:02">https://track.omni-adserver.example/vast42?ad_id=CULN3601403H&amp;event=skip&amp;cb=[CACHEBUSTING]</Tracking>
+            </TrackingEvents>
+            <MediaFiles>
+              <MediaFile id="CULN3601403H" delivery="progressive" type="application/mxf" width="1920" height="1080" codec="MXF OP1a / ProRes 422 HQ" bitrate="50000">https://cdn.omni-adserver.example/mezzanine/CULN3601403H_linear_broadcast.mxf</MediaFile>
+              <MediaFile id="CULN3601403HC" delivery="progressive" type="video/mp4" width="1920" height="1080" codec="MP4 / H.264 High@L4.1" bitrate="15000">https://cdn.omni-adserver.example/mezzanine/CULN3601403HC_ctv_streaming.mp4</MediaFile>
+              <MediaFile id="CULN3601403HY" delivery="progressive" type="video/mp4" width="1920" height="1080" codec="MP4 / H.264 High@L4.2" bitrate="20000">https://cdn.omni-adserver.example/mezzanine/CULN3601403HY_youtube_instream.mp4</MediaFile>
+              <MediaFile id="CULN3601403HV" delivery="progressive" type="video/mp4" width="1080" height="1920" codec="MP4 / H.264 High@L4.1" bitrate="12000">https://cdn.omni-adserver.example/mezzanine/CULN3601403HV_social_vertical_9x16.mp4</MediaFile>
+            </MediaFiles>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

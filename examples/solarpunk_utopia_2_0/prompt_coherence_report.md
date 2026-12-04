@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Solarpunk Architectural Sanctuary Featur
 
-- **Benchmark Version**: `2.25.0`
+- **Benchmark Version**: `2.26.0`
 - **Variants Evaluated**: `6`
 - **Mean Baseline Score**: `97.69`
 - **Mean Winner Score**: `98.87` (`+1.18` pts lift)

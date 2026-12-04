@@ -1602,6 +1602,20 @@ def build_v220_hud_bundle(
       renderV220ScopesSvg();
       window.updateV220AbWipe();
       renderV220VaultSvg();
+      if (typeof window.registerHudModal === 'function') {
+        window.registerHudModal({
+          id: 'colorscopes',
+          toggleFn: window.toggleColorScopesHUD,
+          closeFn: () => window.toggleColorScopesHUD(false),
+          isOpenFn: () => Boolean(isColorScopesHUDOpen)
+        });
+        window.registerHudModal({
+          id: 'archivevault',
+          toggleFn: window.toggleArchiveVaultHUD,
+          closeFn: () => window.toggleArchiveVaultHUD(false),
+          isOpenFn: () => Boolean(isArchiveVaultHUDOpen)
+        });
+      }
     };
 
     document.addEventListener('DOMContentLoaded', () => {

@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.25.0"
+    DEFAULT_DOCTOR_VERSION = "2.26.0"
 
 
 class CheckStatus(str, Enum):
@@ -320,6 +320,20 @@ def run_doctor(
             "wrap_actual_committed_usd",
             "wrap_variance_pct",
             "wrap_status",
+            # PM-FEAT-051
+            "editorial_conform_enabled",
+            "conform_drift_frames",
+            "vast_tag_validated",
+            "trafficking_channels_count",
+            "ad_id_slate_locked",
+            "editorial_conform_token",
+            # PM-FEAT-052
+            "brand_safety_score",
+            "brand_violations_count",
+            "revision_patches_applied",
+            "patch_aicp_delta_usd",
+            "patch_runtime_delta_sec",
+            "brand_revision_token",
         )
         required_recent_artifacts = (
             # PM-FEAT-047
@@ -335,6 +349,17 @@ def run_doctor(
             "insurance_wrap_manifest.json",
             "wrap_actuals_variance.csv",
             "guild_fringe_coi_checklist.md",
+            # PM-FEAT-051
+            "editorial_conform_manifest.json",
+            "vast_4_2_ad_tag.xml",
+            "conform_reconciliation_edl.edl",
+            "channel_trafficking_matrix.csv",
+            "editorial_conform_brief.md",
+            # PM-FEAT-052
+            "brand_revision_manifest.json",
+            "brand_safety_scorecard.csv",
+            "revision_patch_audit.md",
+            "revision_patch_bundle.patch.json",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}

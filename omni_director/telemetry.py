@@ -126,10 +126,24 @@ SAFE_KEYS = {
     "wrap_actual_committed_usd",
     "wrap_variance_pct",
     "wrap_status",
+    # PM-FEAT-051: Editorial Conform, VAST 4.2 & Trafficking
+    "editorial_conform_enabled",
+    "conform_drift_frames",
+    "vast_tag_validated",
+    "trafficking_channels_count",
+    "ad_id_slate_locked",
+    "editorial_conform_token",
+    # PM-FEAT-052: Brand Safety Scorecard & Revision Patch Engine
+    "brand_safety_score",
+    "brand_violations_count",
+    "revision_patches_applied",
+    "patch_aicp_delta_usd",
+    "patch_runtime_delta_sec",
+    "brand_revision_token",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
-    r"AIza[0-9A-Za-z\-_]+|sk-[0-9A-Za-z\-_]+|ya29\.[0-9A-Za-z\-_]+|ghp_[0-9A-Za-z]+|github_pat_[0-9A-Za-z_]+"
+    r"AIza[0-9A-Za-z\-_]+|(?<![A-Za-z0-9_\-])sk-[0-9A-Za-z\-_]{6,}|ya29\.[0-9A-Za-z\-_]+|ghp_[0-9A-Za-z]+|github_pat_[0-9A-Za-z_]+"
 )
 
 KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
@@ -362,10 +376,22 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "insurance_wrap_manifest.json",
     "wrap_actuals_variance.csv",
     "guild_fringe_coi_checklist.md",
+    # PM-FEAT-051: Editorial Conform, VAST 4.2 Ad Tagging & Channel Trafficking
+    "editorial_conform_manifest.json",
+    "vast_4_2_ad_tag.xml",
+    "conform_reconciliation_edl.edl",
+    "channel_trafficking_matrix.csv",
+    "editorial_conform_brief.md",
+    # PM-FEAT-052: Brand Safety Scorecard & Revision Patch Engine
+    "brand_revision_manifest.json",
+    "brand_safety_scorecard.csv",
+    "revision_patch_audit.md",
+    "revision_patch_bundle.patch.json",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".json",
+    ".patch.json",
     ".html",
     ".svg",
     ".cube",

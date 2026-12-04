@@ -85,7 +85,7 @@ def _lazy_compile_vfx_turnover(bible: Any) -> Dict[str, Any]:
 def _lazy_compile_insurance_wrap(bible: Any) -> Dict[str, Any]:
     """Invokes backend PM-FEAT-050 Insurance & Wrap compiler if available."""
     try:
-        from omni_director.tools.insurance_wrap import compile_insurance_wrap_manifest
+        from omni_director.tools.insurance_wrap_actuals import compile_insurance_wrap_manifest
 
         compiled = _to_plain(compile_insurance_wrap_manifest(bible))
         if isinstance(compiled, dict) and (compiled.get("variance_lines") or compiled.get("coi_policies")):
@@ -334,29 +334,29 @@ def synthesize_v225_insurance_wrap_state(
         {
             "union": "DGA_COMMERCIAL",
             "signatory_active": True,
-            "gross_scale_wages_usd": 17800.0,
-            "pension_health_rate_pct": 16.5,
-            "payroll_tax_fringe_pct": 9.5,
+            "gross_scale_wages_usd": 18000.0,
+            "pension_health_rate_pct": 18.5,
+            "payroll_tax_fringe_pct": 10.5,
             "overtime_exposure_hours": 0.0,
-            "fringe_total_usd": 4628.0,
+            "fringe_total_usd": 5220.0,
         },
         {
             "union": "IATSE_AICP",
             "signatory_active": True,
-            "gross_scale_wages_usd": round(9400.0 * max(1, min(3, scene_cnt)), 2),
-            "pension_health_rate_pct": 14.0,
-            "payroll_tax_fringe_pct": 9.5,
+            "gross_scale_wages_usd": 16000.0,
+            "pension_health_rate_pct": 15.0,
+            "payroll_tax_fringe_pct": 8.5,
             "overtime_exposure_hours": 1.5,
-            "fringe_total_usd": round(9400.0 * max(1, min(3, scene_cnt)) * 0.235, 2),
+            "fringe_total_usd": round(16000.0 * 0.235 + 1.5 * 165.0, 2),
         },
         {
             "union": "SAG_AFTRA_COMMERCIAL",
             "signatory_active": True,
-            "gross_scale_wages_usd": 4800.0,
-            "pension_health_rate_pct": 21.0,
+            "gross_scale_wages_usd": 4200.0,
+            "pension_health_rate_pct": 19.0,
             "payroll_tax_fringe_pct": 9.5,
             "overtime_exposure_hours": 0.0,
-            "fringe_total_usd": 1464.0,
+            "fringe_total_usd": 1197.0,
         },
     ]
     total_fringe_usd = round(sum(float(g["fringe_total_usd"]) for g in guild_fringes), 2)
@@ -364,44 +364,60 @@ def synthesize_v225_insurance_wrap_state(
 
     variance_lines: List[Dict[str, Any]] = [
         {
-            "category": "A/B · Production Crew & DGA/IATSE Labor",
-            "budgeted_usd": 36500.0,
-            "actual_committed_usd": 37450.0,
-            "variance_usd": 950.0,
-            "variance_pct": 2.6,
+            "category": "AICP_BASE_PRODUCTION",
+            "budgeted_usd": 78500.0,
+            "actual_committed_usd": 77401.0,
+            "variance_usd": -1099.0,
+            "variance_pct": -1.4,
             "owner": "Line Producer",
         },
         {
-            "category": "C/F · Stage, Locations & Permits",
-            "budgeted_usd": 14000.0,
-            "actual_committed_usd": 13420.0,
-            "variance_usd": -580.0,
-            "variance_pct": -4.14,
-            "owner": "Location Manager",
+            "category": "GUILD_FRINGES",
+            "budgeted_usd": round(total_fringe_usd * 1.04, 2),
+            "actual_committed_usd": total_fringe_usd,
+            "variance_usd": round(total_fringe_usd - round(total_fringe_usd * 1.04, 2), 2),
+            "variance_pct": -3.85,
+            "owner": "Payroll Accountant",
         },
         {
-            "category": "E · Camera, MoCo & Lighting/BESS",
-            "budgeted_usd": 18500.0,
-            "actual_committed_usd": 19240.0,
-            "variance_usd": 740.0,
-            "variance_pct": 4.0,
-            "owner": "DP / Gaffer",
+            "category": "VFX_VENDOR_TURNOVER",
+            "budgeted_usd": 6200.0,
+            "actual_committed_usd": 5950.0,
+            "variance_usd": -250.0,
+            "variance_pct": -4.03,
+            "owner": "VFX Producer",
         },
         {
-            "category": "J/K/L · Editorial, VFX Turnover & M&E Mix",
-            "budgeted_usd": 21000.0,
-            "actual_committed_usd": 20350.0,
-            "variance_usd": -650.0,
-            "variance_pct": -3.1,
-            "owner": "Post Producer",
+            "category": "RIGHTS_TALENT_MUSIC_BUYOUT",
+            "budgeted_usd": 6386.0,
+            "actual_committed_usd": 6200.0,
+            "variance_usd": -186.0,
+            "variance_pct": -2.91,
+            "owner": "Business Affairs",
         },
         {
-            "category": "M · Production Insurance COI & Guild Fringes",
-            "budgeted_usd": round(total_fringe_usd + coi_premium_total + 400.0, 2),
-            "actual_committed_usd": round(total_fringe_usd + coi_premium_total, 2),
-            "variance_usd": -400.0,
-            "variance_pct": -2.4,
-            "owner": "Production Accountant",
+            "category": "RENDER_AI_COMPUTE",
+            "budgeted_usd": 50.0,
+            "actual_committed_usd": 12.5,
+            "variance_usd": -37.5,
+            "variance_pct": -75.0,
+            "owner": "AI Technical Director",
+        },
+        {
+            "category": "INSURANCE_COI_EO",
+            "budgeted_usd": round(max(coi_premium_total * 1.04, 3000.0), 2),
+            "actual_committed_usd": coi_premium_total,
+            "variance_usd": round(coi_premium_total - round(max(coi_premium_total * 1.04, 3000.0), 2), 2),
+            "variance_pct": -3.85,
+            "owner": "Production Risk / Broker",
+        },
+        {
+            "category": "DPR_DELAY_CONTINGENCY",
+            "budgeted_usd": 9200.0,
+            "actual_committed_usd": 0.0,
+            "variance_usd": -9200.0,
+            "variance_pct": -100.0,
+            "owner": "1st AD / UPM",
         },
     ]
 
@@ -1296,8 +1312,8 @@ def build_v225_hud_js(
       bLblR.textContent = '+' + contPct.toFixed(0) + '%';
       svg.appendChild(bLblR);
 
-      vLines.slice(0, 6).forEach((vl, idx) => {
-        const y = 54 + idx * 33;
+      vLines.slice(0, 7).forEach((vl, idx) => {
+        const y = 52 + idx * 29;
         const isFocused = activeIdx === null || activeIdx === idx;
         const catTxt = _v225SvgEl('text', { x: 24, y: y + 14, fill: isFocused ? '#F8FAFC' : '#64748B', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9, 'font-weight': 700 });
         catTxt.textContent = String(vl.category || '').slice(0, 26);

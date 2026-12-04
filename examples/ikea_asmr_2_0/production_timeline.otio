@@ -678,6 +678,50 @@
               "check_id": "CHK-09-INSURANCE-WRAP-VARIANCE",
               "delta": "All required COI/E&O endorsements cleared and wrap variance within contingency"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_editorial_conform_vs_vfx_qc_timecode:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-10-EDITORIAL-CONFORM-TIMECODE",
+              "delta": "NLE (00:00), FFOA (01:00), VFX (1001-pull), and Broadcast QC loudness locked at 0f drift"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_brand_guardrail_vs_review_patch_sync:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-11-BRAND-GUARDRAIL-PATCH-SYNC",
+              "delta": "Zero blocking brand safety violations and all applied client revision patches synced"
+            }
           }
         ],
         "metadata": {}
@@ -1914,7 +1958,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.25.0",
+      "omni_version": "2.26.0",
       "domain_archetype": "architectural_sanctuary",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 768

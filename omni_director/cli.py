@@ -254,6 +254,59 @@ def handle_council(args_list: List[str]) -> int:
     return 0
 
 
+def _load_and_apply_patch_file(
+    bible: MasterProductionBible,
+    patch_path: str,
+    *,
+    err_stream: bool = False,
+) -> tuple[MasterProductionBible, Any]:
+    """Loads revision patches from JSON, applies them with rehydration, and prints blast-radius summary."""
+    from omni_director.schemas import RevisionPatchOperationSpec
+    from omni_director.tools.brand_revision_engine import apply_revision_patches
+
+    p = Path(patch_path)
+    if not p.exists() or not p.is_file():
+        raise FileNotFoundError(f"Patch file does not exist at '{patch_path}'")
+
+    raw_data = json.loads(p.read_text(encoding="utf-8"))
+    if isinstance(raw_data, list):
+        raw_ops = raw_data
+    elif isinstance(raw_data, dict):
+        if "patch_operations" in raw_data and isinstance(raw_data["patch_operations"], list):
+            raw_ops = raw_data["patch_operations"]
+        elif "operations" in raw_data and isinstance(raw_data["operations"], list):
+            raw_ops = raw_data["operations"]
+        elif "patches" in raw_data and isinstance(raw_data["patches"], list):
+            raw_ops = raw_data["patches"]
+        elif "target_field" in raw_data:
+            raw_ops = [raw_data]
+        else:
+            raise ValueError(
+                f"Patch JSON '{patch_path}' must be a list of patch operations or contain 'patch_operations'."
+            )
+    else:
+        raise ValueError(f"Unsupported JSON root type in patch file '{patch_path}'")
+
+    ops = [RevisionPatchOperationSpec.model_validate(item) for item in raw_ops]
+    updated_bible, br_manifest = apply_revision_patches(bible, ops, rehydrate=True)
+
+    br = br_manifest.blast_radius
+    stream = sys.stderr if err_stream else sys.stdout
+    print(
+        f"Applied {len(br_manifest.patch_operations)} revision patch(es) "
+        f"[{br_manifest.revision_tag}]: "
+        f"brand_safety_score={br_manifest.brand_safety_score:.1f}/100.0, "
+        f"blocking_violations={br_manifest.blocking_violations_count}, "
+        f"delta_runtime={br.delta_runtime_sec:+.2f}s, "
+        f"delta_aicp=${br.delta_aicp_usd:+,.2f}, "
+        f"delta_compute=${br.delta_compute_usd:+,.4f}, "
+        f"otio_impacted={','.join(br.otio_checks_impacted) or 'none'}, "
+        f"requires_re_render={br.requires_re_render}",
+        file=stream,
+    )
+    return updated_bible, br_manifest
+
+
 def handle_export(args_list: List[str]) -> int:
     """Exports NLE timeline, shot list CSV, call sheet MD, and SRT/VTT subtitles for a preset or Bible file."""
     from omni_director.tools.dialogue import compile_subtitles_srt, compile_subtitles_vtt
@@ -359,10 +412,11 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), and production insurance COI, guild fringe & wrap actuals variance (insurance-wrap) through v2.25.0")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), and brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch) through v2.26.0")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff generation")
+    parser.add_argument("--apply-patch", type=str, default=None, help="Path to RevisionPatchOperationSpec JSON or revision_patch_bundle.patch.json to apply with rehydration before export")
     parser.add_argument(
         "--format",
         "-f",
@@ -390,8 +444,10 @@ def handle_export(args_list: List[str]) -> int:
             "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
             "vfx-turnover", "vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md",
             "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
+            "conform", "vast-xml", "conform-edl", "editorial-conform",
+            "brand-guardrail", "revision-patch", "brand-revision",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -563,6 +619,16 @@ def handle_export(args_list: List[str]) -> int:
     iw_group.add_argument("--insurance-wrap-json", action="store_true", help="Export Production Insurance COI & Wrap Variance manifest JSON (insurance_wrap_manifest.json)")
     iw_group.add_argument("--wrap-actuals-csv", action="store_true", help="Export 7-category AICP budget vs actual wrap variance CSV (wrap_actuals_variance.csv)")
     iw_group.add_argument("--coi-fringe-md", action="store_true", help="Export COI endorsement clearance & guild fringe wrap report Markdown (guild_fringe_coi_checklist.md)")
+    ec_group = parser.add_argument_group("Export Subsystem: Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking (PM-FEAT-051)")
+    ec_group.add_argument("--export-editorial-conform", action="store_true", help="Export full Editorial Conform, VAST 4.2 & Channel Trafficking bundle")
+    ec_group.add_argument("--editorial-conform", action="store_true", help="Alias for --export-editorial-conform")
+    ec_group.add_argument("--vast-xml", action="store_true", help="Export IAB VAST 4.2 ad tag XML (vast_4_2_ad_tag.xml)")
+    ec_group.add_argument("--conform-edl", action="store_true", help="Export FFOA 01:00:00:00 reconciliation EDL (conform_reconciliation_edl.edl)")
+    br_group = parser.add_argument_group("Export Subsystem: Brand Safety Guardrails & Client Revision Patch Engine (PM-FEAT-052)")
+    br_group.add_argument("--export-brand-revision", action="store_true", help="Export full Brand Safety Scorecard & Revision Patch bundle")
+    br_group.add_argument("--brand-revision", action="store_true", help="Alias for --export-brand-revision")
+    br_group.add_argument("--brand-guardrail", action="store_true", help="Export Brand Safety Guardrail scorecard CSV (brand_safety_scorecard.csv)")
+    br_group.add_argument("--revision-patch", action="store_true", help="Export Reversible Client Revision Patch bundle JSON (revision_patch_bundle.patch.json)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -601,6 +667,15 @@ def handle_export(args_list: List[str]) -> int:
             bible = bible.model_copy(
                 update={"localization_manifest": compile_localization_manifest(bible, locales=target_locales)}
             )
+
+    if args.apply_patch:
+        try:
+            bible, _ = _load_and_apply_patch_file(
+                bible, args.apply_patch, err_stream=bool(args.json)
+            )
+        except Exception as exc:
+            print(f"Error applying revision patch '{args.apply_patch}': {exc}", file=sys.stderr)
+            return 1
 
     exported_files: Dict[str, str] = {}
     fmt = args.format.lower()
@@ -1068,6 +1143,87 @@ def handle_export(args_list: List[str]) -> int:
             p.write_text(export_guild_fringe_coi_checklist_md(manifest), encoding="utf-8")
             exported_files["coi_fringe_md"] = str(p.resolve())
 
+    def _export_editorial_conform_bundle_guarded() -> bool:
+        try:
+            from omni_director.tools import editorial_conform as ec_mod
+        except ImportError as exc:
+            print(f"Error: Editorial Conform module not available: {exc}", file=sys.stderr)
+            return False
+        export_fn = getattr(ec_mod, "export_editorial_conform_bundle")
+        ec_kwargs = {"fps": int(args.fps)} if "fps" in inspect.signature(export_fn).parameters else {}
+        ec_files = export_fn(bible, out_dir, **ec_kwargs)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in ec_files.items()})
+        return True
+
+    def _write_editorial_conform_artifact(kind: str) -> bool:
+        try:
+            from omni_director.tools import editorial_conform as ec_mod
+        except ImportError as exc:
+            print(f"Error: Editorial Conform module not available: {exc}", file=sys.stderr)
+            return False
+
+        manifest = getattr(bible, "master_editorial_conform", None)
+        if manifest is None:
+            comp_fn = getattr(ec_mod, "compile_editorial_conform_manifest", None) or getattr(
+                ec_mod, "synthesize_editorial_conform_manifest", None
+            )
+            if comp_fn is not None:
+                c_kwargs = {"fps": int(args.fps)} if "fps" in inspect.signature(comp_fn).parameters else {}
+                manifest = comp_fn(bible, **c_kwargs)
+
+        if kind == "vast-xml":
+            for fn_name in ("export_vast_4_2_ad_tag_xml", "export_vast_4_2_xml", "export_vast_xml"):
+                fn = getattr(ec_mod, fn_name, None)
+                if fn is not None:
+                    sig_params = inspect.signature(fn).parameters
+                    if "bible" in sig_params:
+                        text = fn(bible, manifest=manifest) if "manifest" in sig_params else fn(bible)
+                    elif manifest is not None:
+                        text = fn(manifest)
+                    else:
+                        continue
+                    p = out_dir / "vast_4_2_ad_tag.xml"
+                    p.write_text(text, encoding="utf-8")
+                    exported_files["vast_4_2_ad_tag_xml"] = str(p.resolve())
+                    return True
+        elif kind == "conform-edl":
+            for fn_name in ("export_conform_reconciliation_edl", "export_conform_edl"):
+                fn = getattr(ec_mod, fn_name, None)
+                if fn is not None:
+                    sig_params = inspect.signature(fn).parameters
+                    edl_kwargs: Dict[str, Any] = {}
+                    if "fps" in sig_params:
+                        edl_kwargs["fps"] = int(args.fps)
+                    if "manifest" in sig_params and manifest is not None:
+                        edl_kwargs["manifest"] = manifest
+                        text = fn(bible, **edl_kwargs) if "bible" in sig_params else fn(manifest)
+                    elif "bible" in sig_params:
+                        text = fn(bible, **edl_kwargs)
+                    else:
+                        text = fn(manifest if manifest is not None else bible)
+                    p = out_dir / "conform_reconciliation_edl.edl"
+                    p.write_text(text, encoding="utf-8")
+                    exported_files["conform_reconciliation_edl"] = str(p.resolve())
+                    return True
+
+        return _export_editorial_conform_bundle_guarded()
+
+    def _write_brand_revision_artifact(kind: str) -> None:
+        from omni_director.tools.brand_revision_engine import (
+            compile_brand_revision_manifest,
+            export_brand_safety_scorecard_csv,
+            export_revision_patch_bundle_json,
+        )
+        manifest = getattr(bible, "master_brand_revision", None) or compile_brand_revision_manifest(bible)
+        if kind == "brand-guardrail":
+            p = out_dir / "brand_safety_scorecard.csv"
+            p.write_text(export_brand_safety_scorecard_csv(manifest), encoding="utf-8")
+            exported_files["brand_safety_csv"] = str(p.resolve())
+        elif kind == "revision-patch":
+            p = out_dir / "revision_patch_bundle.patch.json"
+            p.write_text(export_revision_patch_bundle_json(manifest), encoding="utf-8")
+            exported_files["revision_patch_bundle_json"] = str(p.resolve())
+
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
         srt_path = out_dir / "subtitles.srt"
@@ -1321,6 +1477,18 @@ def handle_export(args_list: List[str]) -> int:
         exported_files.update({k: str(Path(v).resolve()) for k, v in iw_files.items()})
     elif fmt in ("insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md"):
         _write_insurance_wrap_artifact(fmt)
+    elif fmt in ("conform", "editorial-conform"):
+        if not _export_editorial_conform_bundle_guarded():
+            return 1
+    elif fmt in ("vast-xml", "conform-edl"):
+        if not _write_editorial_conform_artifact(fmt):
+            return 1
+    elif fmt == "brand-revision":
+        from omni_director.tools.brand_revision_engine import export_brand_revision_bundle
+        br_files = export_brand_revision_bundle(bible, out_dir)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in br_files.items()})
+    elif fmt in ("brand-guardrail", "revision-patch"):
+        _write_brand_revision_artifact(fmt)
 
     # Process explicit granular artifact flags if requested (guarded against redundant --format all overwrites)
     if args.dof_chart and fmt not in ("all", "dof"):
@@ -1872,6 +2040,28 @@ def handle_export(args_list: List[str]) -> int:
             _write_insurance_wrap_artifact("wrap-actuals-csv")
         if args.coi_fringe_md and fmt != "coi-fringe-md":
             _write_insurance_wrap_artifact("coi-fringe-md")
+    ec_bundle_flag = bool(args.export_editorial_conform or args.editorial_conform)
+    if ec_bundle_flag and fmt not in ("all", "conform", "editorial-conform"):
+        if not _export_editorial_conform_bundle_guarded():
+            return 1
+    elif not ec_bundle_flag and fmt not in ("all", "conform", "editorial-conform"):
+        if args.vast_xml and fmt != "vast-xml":
+            if not _write_editorial_conform_artifact("vast-xml"):
+                return 1
+        if args.conform_edl and fmt != "conform-edl":
+            if not _write_editorial_conform_artifact("conform-edl"):
+                return 1
+    br_bundle_flag = bool(args.export_brand_revision or args.brand_revision)
+    if br_bundle_flag and fmt not in ("all", "brand-revision"):
+        from omni_director.tools.brand_revision_engine import export_brand_revision_bundle
+        exported_files.update(
+            {k: str(Path(v).resolve()) for k, v in export_brand_revision_bundle(bible, out_dir).items()}
+        )
+    elif not br_bundle_flag and fmt not in ("all", "brand-revision"):
+        if args.brand_guardrail and fmt != "brand-guardrail":
+            _write_brand_revision_artifact("brand-guardrail")
+        if args.revision_patch and fmt != "revision-patch":
+            _write_brand_revision_artifact("revision-patch")
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()
@@ -2265,6 +2455,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         default=[],
         help="Scene index or comma-separated scene indices to retry during render orchestration (e.g. 2 or 1,3).",
     )
+    parser.add_argument(
+        "--apply-patch",
+        type=str,
+        default=None,
+        help="Path to RevisionPatchOperationSpec JSON or revision_patch_bundle.patch.json to apply with rehydration.",
+    )
 
     args = parser.parse_args(args_list)
 
@@ -2406,6 +2602,12 @@ def main(argv: Optional[list[str]] = None) -> int:
             elif "retry_scenes" in run_sig.parameters:
                 extra_run_kwargs["retry_scenes"] = retry_scenes_list
 
+        if args.apply_patch and (loaded_bible is not None or (args.preset and not raw_prompt)):
+            base_bible = loaded_bible if loaded_bible is not None else get_preset_bible(args.preset)
+            loaded_bible, _ = _load_and_apply_patch_file(
+                base_bible, args.apply_patch, err_stream=bool(args.json)
+            )
+
         if loaded_bible:
             bundle = pipeline.run_from_bible(
                 bible=loaded_bible,
@@ -2427,6 +2629,24 @@ def main(argv: Optional[list[str]] = None) -> int:
                 run_council=(False if defer_council_until_after_nle else run_council),
                 **extra_run_kwargs,
             )
+            if args.apply_patch:
+                patched_bible, _ = _load_and_apply_patch_file(
+                    bundle.bible, args.apply_patch, err_stream=bool(args.json)
+                )
+                bundle.bible = patched_bible
+                out_p_patch = Path(args.output_dir)
+                bundle_json_p = (
+                    Path(bundle.bundle_json_path)
+                    if getattr(bundle, "bundle_json_path", None)
+                    else (out_p_patch / "production_bundle.json")
+                )
+                bundle_json_p.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
+                if getattr(bundle, "storyboard_html_path", None):
+                    try:
+                        from omni_director.tools.html_compiler import compile_storyboard_html
+                        compile_storyboard_html(bundle, bundle.storyboard_html_path)
+                    except Exception as html_exc:
+                        logger.warning("Storyboard HTML refresh after --apply-patch skipped: %s", html_exc)
 
         if promote_take_map and "promote_take" not in extra_run_kwargs:
             master_jobs = getattr(bundle.bible, "master_render_jobs", None)

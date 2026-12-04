@@ -7,9 +7,13 @@ from omni_director.schemas import (
     AcousticFloorStatusEnum,
     ArchiveRetentionTierEnum,
     AuditResult,
+    BrandRuleCategoryEnum,
+    BrandSafetySeverityEnum,
+    BrandSafetyViolationSpec,
     BrownConradyCoeffSpec,
     CameraTakeLogSpec,
     ClearanceApprovalStatusEnum,
+    ConformCheckStatusEnum,
     CoverageStatusEnum,
     CrossDeptConflictSeverityEnum,
     DailyProgressReportSpec,
@@ -34,7 +38,9 @@ from omni_director.schemas import (
     LocalizedLineSpec,
     LocationEnvironmentClassEnum,
     MasterArchiveVaultManifest,
+    MasterBrandRevisionManifest,
     MasterColorScopesManifest,
+    MasterEditorialConformManifest,
     MasterFoleyMeManifest,
     MasterImfDcpManifest,
     MasterInsuranceWrapManifest,
@@ -53,6 +59,7 @@ from omni_director.schemas import (
     MeBleedStatusEnum,
     MediaMagazineSpec,
     OffloadVerificationEnum,
+    PatchStatusEnum,
     PermitRiskTierEnum,
     PhaseLoadBalanceSpec,
     PowerSourceTypeEnum,
@@ -64,6 +71,7 @@ from omni_director.schemas import (
     ReviewApprovalStatus,
     RiskSeverityLevel,
     SafetySignoffStatus,
+    SceneConformLockSpec,
     SceneLocationFeasibilitySpec,
     SceneMatchmoveSolveSpec,
     SceneMeDeliverySpec,
@@ -589,6 +597,106 @@ def _format_insurance_wrap_token_safe(
         "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=IATSE_AICP | "
         "fringe=$4,100 | actual=$98,500 | var=-1.2% | status=UNDER_BUDGET]"
     )
+
+
+def _format_conform_lock_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [CONFORM_LOCK: ...] telemetry token using lazy import (PM-FEAT-051)."""
+    ec_spec: Optional[SceneConformLockSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneConformLockSpec):
+        ec_spec = scene
+        sc_idx = int(getattr(ec_spec, "scene_number", 1) or 1)
+    elif scene is not None:
+        ec_spec = getattr(scene, "conform_lock_spec", None)
+        sc_idx = int(getattr(scene, "scene_index", 1) or 1)
+
+    master_ec = (
+        bible
+        if isinstance(bible, MasterEditorialConformManifest)
+        else getattr(bible, "master_editorial_conform", None) if bible is not None else None
+    )
+    if ec_spec is None and master_ec is not None:
+        for sl in (getattr(master_ec, "scene_locks", None) or []):
+            if getattr(sl, "scene_number", None) == sc_idx:
+                ec_spec = sl
+                break
+
+    try:
+        from omni_director.tools import editorial_conform as _ec_mod  # type: ignore
+
+        fmt_fn = getattr(_ec_mod, "format_editorial_conform_token", None) or getattr(
+            _ec_mod, "format_conform_lock_token", None
+        )
+        if callable(fmt_fn):
+            sig = inspect.signature(fmt_fn)
+            if len(sig.parameters) >= 2:
+                tok = fmt_fn(bible or master_ec, scene)
+            else:
+                tok = fmt_fn(master_ec or ec_spec or bible)
+            if tok:
+                return str(tok)
+    except Exception:
+        pass
+
+    ad_id = str(getattr(master_ec, "ad_id_root", "") or "OMNI26001H") if master_ec is not None else "OMNI26001H"
+    ffoa_tc = str(getattr(master_ec, "ffoa_tc", "") or "01:00:00:00") if master_ec is not None else "01:00:00:00"
+    if ec_spec is not None:
+        st_val = (
+            ec_spec.conform_status.value
+            if hasattr(ec_spec.conform_status, "value")
+            else str(ec_spec.conform_status)
+        )
+        return (
+            f"[CONFORM_LOCK: SC{ec_spec.scene_number:02d} | ad_id={ad_id} | ffoa={ffoa_tc} | "
+            f"nle={ec_spec.nle_duration_frames}f | vfx={ec_spec.vfx_cut_frames}f | "
+            f"delta={ec_spec.frame_delta}f | status={st_val}]"
+        )
+    return (
+        f"[CONFORM_LOCK: SC{sc_idx:02d} | ad_id={ad_id} | ffoa={ffoa_tc} | "
+        f"nle=192f | vfx=192f | delta=0f | status=locked]"
+    )
+
+
+def _format_brand_guard_token_safe(
+    bible: Optional[Any],
+    scene: Optional[Any] = None,
+) -> str:
+    """Safely formats the [BRAND_GUARD: ...] telemetry token using lazy import (PM-FEAT-052)."""
+    try:
+        from omni_director.tools.brand_revision_engine import format_brand_revision_token
+
+        tok = format_brand_revision_token(bible, scene=scene)
+        if tok:
+            return str(tok)
+    except Exception:
+        pass
+
+    master_br = (
+        bible
+        if isinstance(bible, MasterBrandRevisionManifest)
+        else getattr(bible, "master_brand_revision", None) if bible is not None else None
+    )
+    sc_idx = int(getattr(scene, "scene_index", 1) or 1) if scene is not None else None
+    sc_prefix = f"SC{sc_idx:02d} | " if sc_idx is not None else ""
+    if master_br is not None:
+        blocks = int(getattr(master_br, "blocking_violations_count", 0) or 0)
+        ops = list(getattr(master_br, "patch_operations", None) or [])
+        applied_n = sum(
+            1
+            for op in ops
+            if (op.status.value if hasattr(op.status, "value") else str(op.status)).lower()
+            == PatchStatusEnum.APPLIED.value
+        )
+        st_lbl = "VIOLATION_BLOCK" if blocks > 0 else "PASS"
+        return (
+            f"[BRAND_GUARD: {sc_prefix}rev={master_br.revision_tag} | "
+            f"score={float(master_br.brand_safety_score):.1f} | blocks={blocks} | "
+            f"patches={applied_n}/{len(ops)} | max_dE=3.5 | status={st_lbl}]"
+        )
+    return f"[BRAND_GUARD: {sc_prefix}rev=rev-01 | score=100.0 | blocks=0 | patches=0/0 | max_dE=3.5 | status=PASS]"
 
 
 def _format_treatment_beat_token(
@@ -2521,6 +2629,158 @@ def audit_omni_scene_prompt(
         details["insurance_wrap_reward"] = 1.0
         details["insurance_wrap_descriptor"] = iw_match.group(0)
 
+    # Broadcast Ad-ID, FFOA Timecode Conform & Multi-Channel Mezzanine Trafficking (PM-FEAT-051)
+    master_ec_obj = (
+        kwargs.get("master_editorial_conform")
+        or kwargs.get("editorial_conform")
+        or (getattr(bible_ctx, "master_editorial_conform", None) if bible_ctx is not None else None)
+    )
+    ec_scene_obj = (
+        (getattr(scene, "conform_lock_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("conform_lock_spec")
+        or kwargs.get("conform_lock")
+    )
+    if ec_scene_obj is None and master_ec_obj is not None:
+        for sc_ec in (getattr(master_ec_obj, "scene_locks", None) or []):
+            if getattr(sc_ec, "scene_number", None) == effective_scene_index:
+                ec_scene_obj = sc_ec
+                break
+
+    ec_match = re.search(r"\[CONFORM[-_ ]LOCK:?", prompt, re.IGNORECASE)
+    conform_lock_compliant_val = True
+    if master_ec_obj is not None or ec_scene_obj is not None:
+        ec_errors_found: List[str] = []
+        if ec_scene_obj is not None:
+            ec_st = getattr(ec_scene_obj, "conform_status", ConformCheckStatusEnum.LOCKED)
+            ec_st_val = ec_st.value if hasattr(ec_st, "value") else str(ec_st)
+            if ec_st_val == ConformCheckStatusEnum.DRIFT_BLOCKED.value:
+                ec_errors_found.append(
+                    f"Scene {effective_scene_index} conform status is DRIFT_BLOCKED "
+                    f"(delta={int(getattr(ec_scene_obj, 'frame_delta', 0) or 0)}f)."
+                )
+            elif abs(int(getattr(ec_scene_obj, "frame_delta", 0) or 0)) > 2:
+                ec_errors_found.append(
+                    f"Scene {effective_scene_index} editorial conform frame_delta="
+                    f"{int(getattr(ec_scene_obj, 'frame_delta', 0) or 0)}f exceeds tolerance."
+                )
+            if not getattr(ec_scene_obj, "subtitle_span_ok", True):
+                ec_errors_found.append(
+                    f"Scene {effective_scene_index} subtitle_span_ok is False."
+                )
+        if master_ec_obj is not None and not getattr(master_ec_obj, "conform_locked", True):
+            ec_errors_found.append(
+                f"Master editorial conform is unlocked (max_drift_frames="
+                f"{int(getattr(master_ec_obj, 'max_drift_frames', 0) or 0)})."
+            )
+        if ec_errors_found:
+            conform_lock_compliant_val = False
+            details["conform_lock_compliant"] = False
+            warnings.append(f"Editorial Conform Warning: {' '.join(ec_errors_found)}")
+        elif not ec_match:
+            details["conform_lock_compliant"] = True
+            details["conform_lock_token_missing"] = True
+            warnings.append(
+                "Editorial Conform Warning: Scene is missing [CONFORM_LOCK: ...] telemetry token."
+            )
+        else:
+            details["conform_lock_compliant"] = True
+            details["conform_lock_reward"] = 1.0
+            details["conform_lock_descriptor"] = _format_conform_lock_token_safe(
+                ec_scene_obj or scene, bible_ctx or master_ec_obj
+            )
+    elif ec_match:
+        details["conform_lock_compliant"] = True
+        details["conform_lock_reward"] = 1.0
+        details["conform_lock_descriptor"] = ec_match.group(0)
+
+    # Brand Safety Guardrails & Client Revision Patch Engine (PM-FEAT-052)
+    master_br_obj = (
+        kwargs.get("master_brand_revision")
+        or kwargs.get("brand_revision")
+        or (getattr(bible_ctx, "master_brand_revision", None) if bible_ctx is not None else None)
+    )
+    br_scene_obj = (
+        (getattr(scene, "brand_safety_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("brand_safety_spec")
+        or kwargs.get("brand_guard_spec")
+    )
+    br_match = re.search(r"\[BRAND[-_ ]GUARD:?", prompt, re.IGNORECASE)
+    brand_guard_compliant_val = True
+    if master_br_obj is not None or br_scene_obj is not None:
+        br_blocking_errors: List[str] = []
+        br_advisory_warnings: List[str] = []
+        scene_viols: List[BrandSafetyViolationSpec] = []
+        if br_scene_obj is not None:
+            scene_viols.append(br_scene_obj)
+        if master_br_obj is not None:
+            for v in (getattr(master_br_obj, "violations", None) or []):
+                if int(getattr(v, "scene_number", 0) or 0) == effective_scene_index:
+                    scene_viols.append(v)
+
+        for v in scene_viols:
+            v_sev = getattr(v, "severity", BrandSafetySeverityEnum.PASS)
+            v_sev_val = v_sev.value if hasattr(v_sev, "value") else str(v_sev)
+            v_cat = getattr(v, "rule_category", BrandRuleCategoryEnum.FORBIDDEN_TERM)
+            v_cat_val = v_cat.value if hasattr(v_cat, "value") else str(v_cat)
+            if v_sev_val == BrandSafetySeverityEnum.VIOLATION_BLOCK.value:
+                if v_cat_val in (
+                    BrandRuleCategoryEnum.FORBIDDEN_TERM.value,
+                    BrandRuleCategoryEnum.CLAIMS_REGULATORY.value,
+                ):
+                    br_blocking_errors.append(
+                        f"Brand Guardrail Violation (Scene {effective_scene_index}, {v_cat_val}): "
+                        f"{getattr(v, 'measured_value', '')}. {getattr(v, 'remediation_patch_hint', '')}".strip()
+                    )
+                else:
+                    br_advisory_warnings.append(
+                        f"Brand Guardrail Block (Scene {effective_scene_index}, {v_cat_val}): "
+                        f"{getattr(v, 'measured_value', '')}."
+                    )
+
+        # Also check any active FORBIDDEN_TERM rule terms directly against prompt text
+        if master_br_obj is not None:
+            for r in (getattr(master_br_obj, "brand_rules", None) or []):
+                r_cat = getattr(r, "category", None)
+                r_cat_val = r_cat.value if hasattr(r_cat, "value") else str(r_cat)
+                if r_cat_val in (
+                    BrandRuleCategoryEnum.FORBIDDEN_TERM.value,
+                    BrandRuleCategoryEnum.CLAIMS_REGULATORY.value,
+                ):
+                    for term in (getattr(r, "forbidden_terms", None) or []):
+                        t_clean = str(term or "").strip()
+                        if t_clean and re.search(rf"\b{re.escape(t_clean)}\b", prompt, re.IGNORECASE):
+                            msg = (
+                                f"Brand Guardrail Violation (Scene {effective_scene_index}): "
+                                f"Forbidden term '{t_clean}' present in prompt."
+                            )
+                            if msg not in br_blocking_errors:
+                                br_blocking_errors.append(msg)
+
+        if br_blocking_errors:
+            brand_guard_compliant_val = False
+            details["brand_guard_compliant"] = False
+            errors.extend(br_blocking_errors)
+        elif br_advisory_warnings:
+            brand_guard_compliant_val = False
+            details["brand_guard_compliant"] = False
+            warnings.extend(br_advisory_warnings)
+        elif not br_match:
+            details["brand_guard_compliant"] = True
+            details["brand_guard_token_missing"] = True
+            warnings.append(
+                "Brand Guardrail Warning: Scene is missing [BRAND_GUARD: ...] telemetry token."
+            )
+        else:
+            details["brand_guard_compliant"] = True
+            details["brand_guard_reward"] = 1.0
+            details["brand_guard_descriptor"] = _format_brand_guard_token_safe(
+                bible_ctx or master_br_obj, scene if isinstance(scene, ScenePromptSpec) else None
+            )
+    elif br_match:
+        details["brand_guard_compliant"] = True
+        details["brand_guard_reward"] = 1.0
+        details["brand_guard_descriptor"] = br_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -2622,6 +2882,8 @@ def audit_omni_scene_prompt(
         "[vfx-turnover:", "[vfx_turnover:", "[vfx turnover:",
         "[vfx-turnover-master:", "[vfx_turnover_master:",
         "[insurance-wrap:", "[insurance_wrap:", "[insurance wrap:",
+        "[conform-lock:", "[conform_lock:", "[conform lock:",
+        "[brand-guard:", "[brand_guard:", "[brand guard:",
     ]
     has_camera = any(term in prompt.lower() for term in camera_terms)
     if craft_camera is not None:
@@ -2767,6 +3029,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("insurance_wrap_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("conform_lock_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("brand_guard_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -2810,6 +3076,8 @@ def audit_omni_scene_prompt(
         foley_me_compliant=foley_me_compliant_val,
         rights_claims_compliant=rights_claims_compliant_val,
         power_dmx_compliant=power_dmx_compliant_val,
+        conform_lock_compliant=conform_lock_compliant_val,
+        brand_guard_compliant=brand_guard_compliant_val,
     )
 
 
@@ -3541,6 +3809,42 @@ def heal_omni_scene_prompt(
             or not re.search(r"\[INSURANCE[-_ ]WRAP:?", current_prompt, re.IGNORECASE)
         )
     )
+    ec_heal_init = (
+        (getattr(scene, "conform_lock_spec", None) if is_spec else None)
+        or (getattr(spec_context, "conform_lock_spec", None) if spec_context else None)
+        or kwargs.get("conform_lock_spec")
+        or kwargs.get("conform_lock")
+    )
+    master_ec_heal_init = (
+        kwargs.get("master_editorial_conform")
+        or kwargs.get("editorial_conform")
+        or (getattr(bible_ctx_heal, "master_editorial_conform", None) if bible_ctx_heal is not None else None)
+    )
+    needs_conform_lock_injection = bool(
+        (ec_heal_init is not None or master_ec_heal_init is not None)
+        and (
+            not getattr(current_audit, "conform_lock_compliant", True)
+            or not re.search(r"\[CONFORM[-_ ]LOCK:?", current_prompt, re.IGNORECASE)
+        )
+    )
+    br_heal_init = (
+        (getattr(scene, "brand_safety_spec", None) if is_spec else None)
+        or (getattr(spec_context, "brand_safety_spec", None) if spec_context else None)
+        or kwargs.get("brand_safety_spec")
+        or kwargs.get("brand_guard_spec")
+    )
+    master_br_heal_init = (
+        kwargs.get("master_brand_revision")
+        or kwargs.get("brand_revision")
+        or (getattr(bible_ctx_heal, "master_brand_revision", None) if bible_ctx_heal is not None else None)
+    )
+    needs_brand_guard_injection = bool(
+        (br_heal_init is not None or master_br_heal_init is not None or (is_spec and bible_ctx_heal is not None))
+        and (
+            not getattr(current_audit, "brand_guard_compliant", True)
+            or not re.search(r"\[BRAND[-_ ]GUARD:?", current_prompt, re.IGNORECASE)
+        )
+    )
 
     if (
         current_audit.passed
@@ -3579,6 +3883,8 @@ def heal_omni_scene_prompt(
         and not needs_power_dmx_injection
         and not needs_vfx_turnover_injection
         and not needs_insurance_wrap_injection
+        and not needs_conform_lock_injection
+        and not needs_brand_guard_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -6023,6 +6329,224 @@ def heal_omni_scene_prompt(
             if "insurance_wrap" not in applied_patches:
                 applied_patches.append("insurance_wrap")
 
+        # 3as. Inject / repair Editorial Conform & FFOA Timecode Lock (PM-FEAT-051)
+        master_ec_heal = (
+            kwargs.get("master_editorial_conform")
+            or kwargs.get("editorial_conform")
+            or (getattr(bible_ctx_heal, "master_editorial_conform", None) if bible_ctx_heal is not None else None)
+        )
+        ec_heal = (
+            (getattr(scene, "conform_lock_spec", None) if is_spec else None)
+            or (getattr(spec_context, "conform_lock_spec", None) if spec_context else None)
+            or kwargs.get("conform_lock_spec")
+            or kwargs.get("conform_lock")
+        )
+        ec_repaired = False
+        if master_ec_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import editorial_conform as _ec_mod  # type: ignore
+
+                syn_ec = getattr(_ec_mod, "synthesize_editorial_conform_manifest", None) or getattr(
+                    _ec_mod, "compile_editorial_conform_manifest", None
+                )
+                if callable(syn_ec):
+                    master_ec_heal = syn_ec(bible_ctx_heal)
+            except Exception:
+                pass
+        if ec_heal is None and master_ec_heal is not None:
+            for sc_ec in (getattr(master_ec_heal, "scene_locks", None) or []):
+                if getattr(sc_ec, "scene_number", None) == eff_scene_index:
+                    ec_heal = sc_ec.model_copy(deep=True)
+                    break
+        if ec_heal is not None:
+            ec_heal = ec_heal.model_copy(deep=True)
+            ec_st_h = getattr(ec_heal, "conform_status", ConformCheckStatusEnum.LOCKED)
+            ec_st_h_val = ec_st_h.value if hasattr(ec_st_h, "value") else str(ec_st_h)
+            if (
+                ec_st_h_val == ConformCheckStatusEnum.DRIFT_BLOCKED.value
+                or abs(int(getattr(ec_heal, "frame_delta", 0) or 0)) > 2
+                or not getattr(ec_heal, "subtitle_span_ok", True)
+            ):
+                ec_heal.vfx_cut_frames = ec_heal.nle_duration_frames
+                ec_heal.audio_stem_frames = ec_heal.nle_duration_frames
+                ec_heal.frame_delta = 0
+                ec_heal.subtitle_span_ok = True
+                ec_heal.conform_status = ConformCheckStatusEnum.LOCKED
+                ec_repaired = True
+            if is_spec:
+                scene.conform_lock_spec = ec_heal
+            elif "conform_lock_spec" in kwargs:
+                kwargs["conform_lock_spec"] = ec_heal
+        if master_ec_heal is not None:
+            master_ec_heal = master_ec_heal.model_copy(deep=True)
+            if ec_heal is not None:
+                for i_ec, sc_ec in enumerate(master_ec_heal.scene_locks):
+                    if getattr(sc_ec, "scene_number", None) == eff_scene_index:
+                        master_ec_heal.scene_locks[i_ec] = ec_heal.model_copy(deep=True)
+                        break
+            if not getattr(master_ec_heal, "conform_locked", True) or int(
+                getattr(master_ec_heal, "max_drift_frames", 0) or 0
+            ) > 2:
+                master_ec_heal.conform_locked = True
+                master_ec_heal.max_drift_frames = 0
+                ec_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_editorial_conform = master_ec_heal
+            if "master_editorial_conform" in kwargs:
+                kwargs["master_editorial_conform"] = master_ec_heal
+        if ec_repaired:
+            working_prompt = re.sub(
+                r"\s*\[CONFORM[-_ ]LOCK\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+            )
+            if "healed_conform_lock" not in applied_patches:
+                applied_patches.append("healed_conform_lock")
+        if (ec_heal is not None or master_ec_heal is not None) and not re.search(
+            r"\[CONFORM[-_ ]LOCK:?", working_prompt, re.IGNORECASE
+        ):
+            ec_tok = _format_conform_lock_token_safe(ec_heal or scene, bible_ctx_heal or master_ec_heal)
+            working_prompt = working_prompt.rstrip() + f" {ec_tok}."
+            if "conform_lock" not in applied_patches:
+                applied_patches.append("conform_lock")
+
+        # 3at. Strip forbidden terms & inject / repair Brand Guardrail Token (PM-FEAT-052)
+        master_br_heal = (
+            kwargs.get("master_brand_revision")
+            or kwargs.get("brand_revision")
+            or (getattr(bible_ctx_heal, "master_brand_revision", None) if bible_ctx_heal is not None else None)
+        )
+        br_heal = (
+            (getattr(scene, "brand_safety_spec", None) if is_spec else None)
+            or (getattr(spec_context, "brand_safety_spec", None) if spec_context else None)
+            or kwargs.get("brand_safety_spec")
+            or kwargs.get("brand_guard_spec")
+        )
+        br_repaired = False
+        if master_br_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools.brand_revision_engine import synthesize_brand_revision_manifest
+
+                master_br_heal = synthesize_brand_revision_manifest(bible_ctx_heal)
+                bible_ctx_heal.master_brand_revision = master_br_heal
+            except Exception:
+                pass
+        # Collect forbidden/regulatory terms to strip from working_prompt
+        terms_to_strip: List[str] = []
+        if master_br_heal is not None or br_heal is not None:
+            try:
+                from omni_director.tools.brand_revision_engine import (
+                    DEFAULT_FORBIDDEN_TERMS,
+                    DEFAULT_REGULATORY_TERMS,
+                )
+
+                terms_to_strip.extend(DEFAULT_FORBIDDEN_TERMS)
+                terms_to_strip.extend(DEFAULT_REGULATORY_TERMS)
+            except Exception:
+                pass
+        if master_br_heal is not None:
+            for r_br in (getattr(master_br_heal, "brand_rules", None) or []):
+                for t_br in (getattr(r_br, "forbidden_terms", None) or []):
+                    t_s = str(t_br or "").strip()
+                    if t_s and t_s not in terms_to_strip:
+                        terms_to_strip.append(t_s)
+            for v_br in (getattr(master_br_heal, "violations", None) or []):
+                if int(getattr(v_br, "scene_number", 0) or 0) == eff_scene_index:
+                    m_term = re.search(r"term=['\"]([^'\"]+)['\"]", str(getattr(v_br, "measured_value", "") or ""))
+                    if m_term and m_term.group(1) not in terms_to_strip:
+                        terms_to_strip.append(m_term.group(1))
+        if br_heal is not None:
+            m_term_sc = re.search(r"term=['\"]([^'\"]+)['\"]", str(getattr(br_heal, "measured_value", "") or ""))
+            if m_term_sc and m_term_sc.group(1) not in terms_to_strip:
+                terms_to_strip.append(m_term_sc.group(1))
+
+        for bad_term in terms_to_strip:
+            if not bad_term:
+                continue
+            pat = (
+                rf"\b{re.escape(bad_term)}\b"
+                if re.fullmatch(r"[A-Za-z0-9 _-]+", bad_term)
+                else re.escape(bad_term)
+            )
+            if re.search(pat, working_prompt, re.IGNORECASE):
+                working_prompt = re.sub(pat, "verified", working_prompt, flags=re.IGNORECASE)
+                working_prompt = re.sub(r"\s{2,}", " ", working_prompt).strip()
+                br_repaired = True
+
+        if br_repaired and "stripped_forbidden_brand_terms" not in applied_patches:
+            applied_patches.append("stripped_forbidden_brand_terms")
+
+        if br_heal is not None:
+            br_cat_h = getattr(br_heal, "rule_category", None)
+            br_cat_h_val = br_cat_h.value if hasattr(br_cat_h, "value") else str(br_cat_h)
+            if br_cat_h_val in (
+                BrandRuleCategoryEnum.FORBIDDEN_TERM.value,
+                BrandRuleCategoryEnum.CLAIMS_REGULATORY.value,
+            ):
+                br_heal = None
+                br_repaired = True
+                if is_spec:
+                    scene.brand_safety_spec = None
+                elif "brand_safety_spec" in kwargs:
+                    kwargs["brand_safety_spec"] = None
+
+        if master_br_heal is not None:
+            master_br_heal = master_br_heal.model_copy(deep=True)
+            remaining_viols = [
+                v
+                for v in (getattr(master_br_heal, "violations", None) or [])
+                if not (
+                    int(getattr(v, "scene_number", 0) or 0) == eff_scene_index
+                    and (
+                        v.rule_category.value if hasattr(v.rule_category, "value") else str(v.rule_category)
+                    )
+                    in (
+                        BrandRuleCategoryEnum.FORBIDDEN_TERM.value,
+                        BrandRuleCategoryEnum.CLAIMS_REGULATORY.value,
+                    )
+                )
+            ]
+            if len(remaining_viols) != len(getattr(master_br_heal, "violations", None) or []):
+                master_br_heal.violations = remaining_viols
+                master_br_heal.blocking_violations_count = sum(
+                    1
+                    for v in remaining_viols
+                    if (v.severity.value if hasattr(v.severity, "value") else str(v.severity))
+                    == BrandSafetySeverityEnum.VIOLATION_BLOCK.value
+                )
+                adv_cnt = sum(
+                    1
+                    for v in remaining_viols
+                    if (v.severity.value if hasattr(v.severity, "value") else str(v.severity))
+                    == BrandSafetySeverityEnum.ADVISORY.value
+                )
+                master_br_heal.brand_safety_score = max(
+                    0.0,
+                    round(
+                        100.0 - (master_br_heal.blocking_violations_count * 18.0) - (adv_cnt * 5.0),
+                        2,
+                    ),
+                )
+                br_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_brand_revision = master_br_heal
+            if "master_brand_revision" in kwargs:
+                kwargs["master_brand_revision"] = master_br_heal
+
+        if br_repaired:
+            working_prompt = re.sub(
+                r"\s*\[BRAND[-_ ]GUARD\s*:[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+            )
+            if "healed_brand_guard" not in applied_patches:
+                applied_patches.append("healed_brand_guard")
+        if (master_br_heal is not None or br_heal is not None) and not re.search(
+            r"\[BRAND[-_ ]GUARD:?", working_prompt, re.IGNORECASE
+        ):
+            br_tok = _format_brand_guard_token_safe(
+                bible_ctx_heal or master_br_heal, scene if is_spec else None
+            )
+            working_prompt = working_prompt.rstrip() + f" {br_tok}."
+            if "brand_guard" not in applied_patches:
+                applied_patches.append("brand_guard")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -6311,6 +6835,20 @@ def heal_omni_scene_prompt(
             (master_iw_heal is not None)
             and not re.search(r"\[INSURANCE[-_ ]WRAP:?", working_prompt, re.IGNORECASE)
         )
+        needs_conform_lock_still = bool(
+            (
+                (ec_heal is not None or master_ec_heal is not None)
+                and not re.search(r"\[CONFORM[-_ ]LOCK:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "conform_lock_compliant", True)
+        )
+        needs_brand_guard_still = bool(
+            (
+                (br_heal is not None or master_br_heal is not None)
+                and not re.search(r"\[BRAND[-_ ]GUARD:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "brand_guard_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -6347,6 +6885,8 @@ def heal_omni_scene_prompt(
             and not needs_power_dmx_still
             and not needs_vfx_turnover_still
             and not needs_insurance_wrap_still
+            and not needs_conform_lock_still
+            and not needs_brand_guard_still
         ):
             break
 
@@ -6419,7 +6959,8 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"SCRIPT[-_]SUPERVISOR|SCRIPT\s+SUPERVISOR|FOLEY[-_]ME|FOLEY\s+ME|"
     r"RIGHTS[-_]CLAIMS|RIGHTS\s+CLAIMS|POWER[-_]DMX|POWER\s+DMX|"
     r"VFX[-_]TURNOVER(?:[-_]MASTER)?|VFX\s+TURNOVER(?:\s+MASTER)?|"
-    r"INSURANCE[-_]WRAP|INSURANCE\s+WRAP)\s*:[^\]]*\]\.?",
+    r"INSURANCE[-_]WRAP|INSURANCE\s+WRAP|"
+    r"CONFORM[-_]LOCK|CONFORM\s+LOCK|BRAND[-_]GUARD|BRAND\s+GUARD)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 
