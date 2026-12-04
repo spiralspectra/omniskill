@@ -1,6 +1,6 @@
 # Product Council Audit Report: IKEA: The Living Room Unfolds
 
-**Version**: 2.26.0 | **Timestamp**: `2026-12-04T09:42:05.359537+00:00`
+**Version**: 2.26.0 | **Timestamp**: `2026-12-04T09:53:02.120750+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 

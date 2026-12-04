@@ -1003,6 +1003,13 @@ from omni_director.tools import (
     export_revision_patch_audit_md,
     export_revision_patch_bundle_json,
     export_brand_revision_bundle,
+    # Dark-Room Cinema v2.26.0 HUD (PM-FEAT-051 & PM-FEAT-052)
+    synthesize_v226_editorial_conform_state,
+    synthesize_v226_brand_revision_state,
+    build_v226_hud_css,
+    build_v226_hud_html,
+    build_v226_hud_js,
+    build_v226_hud_bundle,
 )
 from omni_director.tools.motion_graphics import (
     compile_motion_graphics_manifest,
@@ -2018,6 +2025,13 @@ __all__ = [
     "export_revision_patch_audit_md",
     "export_revision_patch_bundle_json",
     "export_brand_revision_bundle",
+    # Dark-Room Cinema v2.26.0 HUD (PM-FEAT-051 & PM-FEAT-052)
+    "synthesize_v226_editorial_conform_state",
+    "synthesize_v226_brand_revision_state",
+    "build_v226_hud_css",
+    "build_v226_hud_html",
+    "build_v226_hud_js",
+    "build_v226_hud_bundle",
     # Prompt Auditor Clean Prose & Inter-Scene Continuity
     "audit_bible_inter_scene_continuity",
     "compile_clean_omni_prompt",

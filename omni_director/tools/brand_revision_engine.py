@@ -30,8 +30,12 @@ from omni_director.schemas import (
     PatchStatusEnum,
     RevisionPatchOperationSpec,
     RevisionPatchTargetEnum,
+    StorytellingMode,
     __version__,
 )
+
+MIN_SCENE_DURATION_SEC: int = 4
+MAX_SCENE_DURATION_SEC: int = 20
 
 DEFAULT_FORBIDDEN_TERMS: Tuple[str, ...] = (
     "unbreakable",
@@ -476,6 +480,32 @@ def _infer_patch_target(target_param: str, comment: str, edit_delta: str) -> Rev
     return RevisionPatchTargetEnum.PROMPT_COPY
 
 
+def _read_fixture_kelvin(fix: Any, default: int = 5600) -> int:
+    """Reads correlated color temperature from a StudioLightFixtureSpec (cct_kelvin) or dict."""
+    if isinstance(fix, dict):
+        val = fix.get("cct_kelvin", fix.get("color_temp_kelvin", default))
+    elif hasattr(fix, "cct_kelvin"):
+        val = getattr(fix, "cct_kelvin", default)
+    elif hasattr(fix, "color_temp_kelvin"):
+        val = getattr(fix, "color_temp_kelvin", default)
+    else:
+        val = default
+    return int(val or default)
+
+
+def _write_fixture_kelvin(fix: Any, new_k: int) -> None:
+    """Updates correlated color temperature on a StudioLightFixtureSpec (cct_kelvin) or dict."""
+    if isinstance(fix, dict):
+        if "cct_kelvin" in fix or "color_temp_kelvin" not in fix:
+            fix["cct_kelvin"] = new_k
+        else:
+            fix["color_temp_kelvin"] = new_k
+    elif hasattr(fix, "cct_kelvin"):
+        fix.cct_kelvin = new_k
+    elif hasattr(fix, "color_temp_kelvin"):
+        fix.color_temp_kelvin = new_k
+
+
 def _extract_scene_old_new_values(
     bible: Any,
     scene: Any,
@@ -488,9 +518,12 @@ def _extract_scene_old_new_values(
         cur_dur = int(round(_estimate_scene_duration_sec(scene, bible)))
         m_sec = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:s|sec|seconds?)\b", corpus, re.IGNORECASE)
         if m_sec:
-            new_dur = max(4, min(15, int(round(float(m_sec.group(1))))))
+            new_dur = max(
+                MIN_SCENE_DURATION_SEC,
+                min(MAX_SCENE_DURATION_SEC, int(round(float(m_sec.group(1))))),
+            )
         else:
-            new_dur = min(12, cur_dur + 2) if cur_dur < 10 else cur_dur
+            new_dur = min(MAX_SCENE_DURATION_SEC, cur_dur + 2) if cur_dur < 10 else cur_dur
         return f"{cur_dur}s", f"{new_dur}s"
 
     if target_field == RevisionPatchTargetEnum.OPTICAL_LENS:
@@ -507,7 +540,7 @@ def _extract_scene_old_new_values(
     if target_field == RevisionPatchTargetEnum.LIGHTING_KELVIN:
         rig = _get(scene, "lighting_rig", None) or _get(bible, "master_lighting_rig", None)
         fixtures = list(_get(rig, "fixtures", None) or [])
-        cur_k = int(_get(fixtures[0], "color_temp_kelvin", 5600) or 5600) if fixtures else 5600
+        cur_k = _read_fixture_kelvin(fixtures[0], 5600) if fixtures else 5600
         m_k = re.search(r"\b(2\d{3}|3\d{3}|4\d{3}|5\d{3}|6\d{3}|7\d{3})\s*k?\b", corpus, re.IGNORECASE)
         if m_k:
             new_k = int(m_k.group(1))
@@ -641,18 +674,79 @@ def _compute_bible_sha256(bible: Any) -> str:
 
 
 def _recalculate_sequential_timestamps(bible: MasterProductionBible, patched_scene_idx: int, new_dur_sec: int) -> None:
-    """Updates scene timestamp_range sequentially and updates total_runtime_seconds."""
-    cursor = 0
-    for sc in bible.scenes:
+    """Updates scene timestamp_range sequentially while enforcing Mode B 40s ceiling and preserving extension labels."""
+    scenes = list(bible.scenes or [])
+    if not scenes:
+        return
+
+    durations: List[int] = []
+    for sc in scenes:
         cur_dur = int(round(_estimate_scene_duration_sec(sc, bible)))
-        dur = new_dur_sec if sc.scene_index == patched_scene_idx else max(4, cur_dur)
+        dur = (
+            max(MIN_SCENE_DURATION_SEC, min(MAX_SCENE_DURATION_SEC, new_dur_sec))
+            if sc.scene_index == patched_scene_idx
+            else max(MIN_SCENE_DURATION_SEC, cur_dur)
+        )
+        durations.append(dur)
+
+    is_mode_b = getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+    if is_mode_b and sum(durations) > 40:
+        max_cap = 40
+        n_scenes = len(scenes)
+        if n_scenes == 1:
+            durations[0] = min(max_cap, durations[0])
+        else:
+            patched_pos = next((i for i, sc in enumerate(scenes) if sc.scene_index == patched_scene_idx), None)
+            if patched_pos is not None:
+                max_patched = max(MIN_SCENE_DURATION_SEC, max_cap - MIN_SCENE_DURATION_SEC * (n_scenes - 1))
+                patched_dur = min(durations[patched_pos], max_patched)
+                remaining_budget = max_cap - patched_dur
+                other_indices = [i for i in range(n_scenes) if i != patched_pos]
+                other_sum = max(1, sum(durations[i] for i in other_indices))
+                scaled: Dict[int, int] = {patched_pos: patched_dur}
+                for i in other_indices:
+                    prop = int(math.floor(remaining_budget * (durations[i] / other_sum)))
+                    scaled[i] = max(MIN_SCENE_DURATION_SEC, prop)
+                while sum(scaled.values()) > max_cap:
+                    reducible = [i for i in other_indices if scaled[i] > MIN_SCENE_DURATION_SEC]
+                    if not reducible:
+                        if scaled[patched_pos] > MIN_SCENE_DURATION_SEC:
+                            scaled[patched_pos] -= 1
+                        else:
+                            break
+                    else:
+                        tallest = max(reducible, key=lambda idx: scaled[idx])
+                        scaled[tallest] -= 1
+                while sum(scaled.values()) < max_cap:
+                    add_target = max(other_indices, key=lambda idx: durations[idx] - scaled[idx])
+                    scaled[add_target] += 1
+                durations = [scaled[i] for i in range(n_scenes)]
+            else:
+                total_cur = max(1, sum(durations))
+                durations = [max(MIN_SCENE_DURATION_SEC, int(math.floor(max_cap * (d / total_cur)))) for d in durations]
+                while sum(durations) > max_cap:
+                    tallest = max(range(n_scenes), key=lambda idx: durations[idx])
+                    if durations[tallest] <= MIN_SCENE_DURATION_SEC:
+                        break
+                    durations[tallest] -= 1
+
+    cursor = 0
+    for sc, dur in zip(scenes, durations):
         start_m, start_s = divmod(cursor, 60)
         end_cursor = cursor + dur
         end_m, end_s = divmod(end_cursor, 60)
-        if not re.search(r"\+10s|extension", sc.timestamp_range or "", re.IGNORECASE):
-            sc.timestamp_range = f"{start_m:02d}:{start_s:02d} - {end_m:02d}:{end_s:02d}"
+        new_span = f"{start_m:02d}:{start_s:02d} - {end_m:02d}:{end_s:02d}"
+        cur_ts = str(sc.timestamp_range or "").strip()
+        if _TIME_RANGE_RE.search(cur_ts):
+            sc.timestamp_range = _TIME_RANGE_RE.sub(new_span, cur_ts, count=1)
+        elif re.search(r"\+\s*\d*s|extension", cur_ts, re.IGNORECASE):
+            sc.timestamp_range = f"+{dur}s extension ({new_span})"
+        else:
+            sc.timestamp_range = new_span
         cursor = end_cursor
-    bible.total_runtime_seconds = max(8, min(60, cursor))
+
+    ceiling = 40 if is_mode_b else 60
+    bible.total_runtime_seconds = max(8, min(ceiling, cursor))
 
 
 def _rehydrate_downstream_specs(bible: MasterProductionBible) -> None:
@@ -771,7 +865,10 @@ def apply_revision_patches(
         if tf == RevisionPatchTargetEnum.SCENE_DURATION:
             m_num = re.search(r"(\d+(?:\.\d+)?)", str(op.new_value or ""))
             if m_num:
-                new_dur = max(4, min(20, int(round(float(m_num.group(1))))))
+                new_dur = max(
+                    MIN_SCENE_DURATION_SEC,
+                    min(MAX_SCENE_DURATION_SEC, int(round(float(m_num.group(1))))),
+                )
                 _recalculate_sequential_timestamps(updated, sc.scene_index, new_dur)
                 requires_re_render = True
                 _add_check("CHK-05")
@@ -796,10 +893,10 @@ def apply_revision_patches(
                 new_k = max(2000, min(10000, int(m_k.group(1))))
                 if sc.lighting_rig is not None and sc.lighting_rig.fixtures:
                     for fix in sc.lighting_rig.fixtures:
-                        fix.color_temp_kelvin = new_k
+                        _write_fixture_kelvin(fix, new_k)
                 elif updated.master_lighting_rig is not None and updated.master_lighting_rig.fixtures:
                     for fix in updated.master_lighting_rig.fixtures:
-                        fix.color_temp_kelvin = new_k
+                        _write_fixture_kelvin(fix, new_k)
                 if sc.blocking_spec is not None and hasattr(sc.blocking_spec, "color_temp_kelvin"):
                     sc.blocking_spec.color_temp_kelvin = new_k
                 requires_re_render = True
@@ -828,6 +925,10 @@ def apply_revision_patches(
                     updated.master_audio_mixer.master_lufs_target = new_lufs
                 if sc.foley_me_spec is not None:
                     sc.foley_me_spec.me_lufs_integrated = new_lufs
+                qc_obj = getattr(updated, "master_broadcast_qc", None)
+                if qc_obj is not None and getattr(qc_obj, "loudness_compliance", None) is not None:
+                    qc_obj.loudness_compliance.target_integrated_lufs = new_lufs
+                    qc_obj.loudness_compliance.measured_integrated_lufs = new_lufs
                 _add_check("CHK-03")
 
         elif tf == RevisionPatchTargetEnum.BRAND_PALETTE:
@@ -886,10 +987,10 @@ def apply_revision_patches(
                 new_k = max(2000, min(10000, int(m_k.group(1))))
                 if target_sc.lighting_rig is not None and target_sc.lighting_rig.fixtures:
                     for fix in target_sc.lighting_rig.fixtures:
-                        fix.color_temp_kelvin = new_k
+                        _write_fixture_kelvin(fix, new_k)
                 elif target_bible.master_lighting_rig is not None and target_bible.master_lighting_rig.fixtures:
                     for fix in target_bible.master_lighting_rig.fixtures:
-                        fix.color_temp_kelvin = new_k
+                        _write_fixture_kelvin(fix, new_k)
                 if target_sc.blocking_spec is not None and hasattr(target_sc.blocking_spec, "color_temp_kelvin"):
                     target_sc.blocking_spec.color_temp_kelvin = new_k
         elif p_tf == RevisionPatchTargetEnum.AUDIO_LUFS:
@@ -900,6 +1001,10 @@ def apply_revision_patches(
                     target_bible.master_audio_mixer.master_lufs_target = new_lufs
                 if target_sc.foley_me_spec is not None:
                     target_sc.foley_me_spec.me_lufs_integrated = new_lufs
+                qc_obj = getattr(target_bible, "master_broadcast_qc", None)
+                if qc_obj is not None and getattr(qc_obj, "loudness_compliance", None) is not None:
+                    qc_obj.loudness_compliance.target_integrated_lufs = new_lufs
+                    qc_obj.loudness_compliance.measured_integrated_lufs = new_lufs
 
     if rehydrate:
         _rehydrate_downstream_specs(updated)

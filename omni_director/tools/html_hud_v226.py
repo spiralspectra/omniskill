@@ -81,12 +81,73 @@ def _parse_hex_rgb(hex_color: str) -> Tuple[int, int, int]:
         return (24, 28, 38)
 
 
-def _approx_delta_e(hex_a: str, hex_b: str) -> float:
+def _smpte_to_frames(tc_str: str, fps: int = 24) -> int:
+    """Converts HH:MM:SS:FF SMPTE timecode to total frames."""
+    parts = [int(p) for p in re.findall(r"\d+", str(tc_str or ""))[:4]]
+    if len(parts) != 4:
+        return 0
+    hh, mm, ss, ff = parts
+    return ((hh * 3600) + (mm * 60) + ss) * max(1, int(fps)) + ff
+
+
+def _compute_hex_delta_e(hex_a: str, hex_b: str) -> float:
+    """Computes CIEDE2000 Delta-E using brand_revision_engine when available."""
+    try:
+        from omni_director.tools.brand_revision_engine import compute_hex_delta_e
+
+        return round(float(compute_hex_delta_e(hex_a, hex_b)), 4)
+    except Exception:
+        pass
     r1, g1, b1 = _parse_hex_rgb(hex_a)
     r2, g2, b2 = _parse_hex_rgb(hex_b)
-    # Perceptual weighted RGB approximation mapped onto CIEDE2000-like scale
     dist = (((r1 - r2) * 0.30) ** 2 + ((g1 - g2) * 0.59) ** 2 + ((b1 - b2) * 0.11) ** 2) ** 0.5
-    return round(min(25.0, dist / 6.5), 2)
+    return round(min(25.0, dist / 6.5), 4)
+
+
+def _extract_scene_duration_sec(sc: Dict[str, Any]) -> float:
+    dur = sc.get("duration_seconds")
+    if dur is not None:
+        return max(1.0, float(dur))
+    ts = str(sc.get("timestamp_range") or "")
+    m = re.search(r"(\d+):(\d+)\s*[-–—]\s*(\d+):(\d+)", ts)
+    if m:
+        start_s = int(m.group(1)) * 60 + int(m.group(2))
+        end_s = int(m.group(3)) * 60 + int(m.group(4))
+        if end_s > start_s:
+            return float(end_s - start_s)
+    return 6.0
+
+
+def _extract_scene_kelvin(sc: Dict[str, Any], bible: Any) -> int:
+    for container in (sc.get("lighting_rig"), _to_plain(_get_field(bible, "master_lighting_rig", None))):
+        if isinstance(container, dict):
+            fixtures = container.get("fixtures") or []
+            if isinstance(fixtures, list) and fixtures and isinstance(fixtures[0], dict):
+                k = fixtures[0].get("color_temp_kelvin") or fixtures[0].get("cct_kelvin")
+                if k is not None:
+                    return int(k)
+    k_direct = sc.get("cct_kelvin") or sc.get("color_temp_kelvin")
+    if k_direct is not None:
+        return int(k_direct)
+    return 4800
+
+
+def _extract_scene_lens(sc: Dict[str, Any]) -> str:
+    craft_cam = sc.get("craft_camera")
+    if isinstance(craft_cam, dict):
+        mm = craft_cam.get("focal_length_mm")
+        if mm is None and isinstance(craft_cam.get("optical_lens"), dict):
+            mm = craft_cam["optical_lens"].get("focal_length_mm")
+        if mm is not None:
+            return f"{int(round(float(mm)))}mm"
+    opt = sc.get("optical_lens")
+    if isinstance(opt, dict) and opt.get("focal_length_mm") is not None:
+        return f"{int(round(float(opt['focal_length_mm'])))}mm"
+    raw = sc.get("focal_length_mm") or sc.get("focal_length") or sc.get("lens_mm")
+    if raw is not None:
+        s_raw = str(raw).strip()
+        return s_raw if s_raw.endswith("mm") else f"{s_raw}mm"
+    return "35mm"
 
 
 def _lazy_compile_editorial_conform(bible: Any) -> Dict[str, Any]:
@@ -95,7 +156,13 @@ def _lazy_compile_editorial_conform(bible: Any) -> Dict[str, Any]:
         from omni_director.tools.editorial_conform import compile_editorial_conform_manifest
 
         compiled = _to_plain(compile_editorial_conform_manifest(bible))
-        if isinstance(compiled, dict) and (compiled.get("scene_conforms") or compiled.get("destination_profiles")):
+        if isinstance(compiled, dict) and (
+            compiled.get("timecode_offsets")
+            or compiled.get("scene_locks")
+            or compiled.get("mezzanine_profiles")
+            or compiled.get("scene_conforms")
+            or compiled.get("destination_profiles")
+        ):
             return compiled
     except Exception:
         pass
@@ -221,6 +288,11 @@ def synthesize_v226_editorial_conform_state(
     project_title = str(_get_field(bible, "project_title", "Omni Production") or "Omni Production")
     project_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", project_title.lower()).strip("_") or "omni_production"
     fps = 24
+    scenes = _normalize_scene_list(bible, scenes_payload)
+    scene_title_map = {
+        int(sc.get("scene_index", idx + 1) or (idx + 1)): str(sc.get("scene_title") or f"Scene {idx + 1}")
+        for idx, sc in enumerate(scenes)
+    }
 
     raw_existing = (
         existing_conform
@@ -229,14 +301,16 @@ def synthesize_v226_editorial_conform_state(
         or _get_field(bible, "editorial_conform", None)
     )
     plain = _to_plain(raw_existing)
-    if not isinstance(plain, dict) or not plain.get("scene_conforms"):
+    if not isinstance(plain, dict) or not (
+        plain.get("timecode_offsets") or plain.get("scene_locks") or plain.get("scene_conforms")
+    ):
         compiled = _lazy_compile_editorial_conform(bible)
         if compiled:
             plain = compiled
         else:
             plain = {}
 
-    if plain and plain.get("scene_conforms"):
+    if plain and (plain.get("timecode_offsets") or plain.get("scene_locks") or plain.get("scene_conforms")):
         result = dict(plain)
         result.setdefault("project_title", project_title)
         result.setdefault("project_slug", project_slug)
@@ -246,12 +320,152 @@ def synthesize_v226_editorial_conform_state(
         result.setdefault("ffoa_tc", "01:00:00:00")
         result.setdefault("nle_base_tc", "00:00:00:00")
         result.setdefault("exr_start_frame", 1001)
+
+        locks_by_scene: Dict[int, Dict[str, Any]] = {}
+        for lk in list(result.get("scene_locks") or []):
+            if isinstance(lk, dict):
+                s_num = int(lk.get("scene_number", 0) or 0)
+                if s_num:
+                    locks_by_scene[s_num] = lk
+
+        scene_conforms = list(result.get("scene_conforms") or [])
+        if not scene_conforms and result.get("timecode_offsets"):
+            for idx, off in enumerate(list(result.get("timecode_offsets") or [])):
+                if not isinstance(off, dict):
+                    continue
+                s_idx = int(off.get("scene_index", idx + 1) or (idx + 1))
+                lk = locks_by_scene.get(s_idx, {})
+                nle_tc_in = str(off.get("nle_tc_in") or "00:00:00:00")
+                nle_tc_out = str(off.get("nle_tc_out") or "00:00:06:00")
+                ffoa_tc_in = str(off.get("ffoa_tc_in") or "01:00:00:00")
+                ffoa_tc_out = str(off.get("ffoa_tc_out") or "01:00:06:00")
+                nle_in_f = _smpte_to_frames(nle_tc_in, fps=fps)
+                nle_out_f = _smpte_to_frames(nle_tc_out, fps=fps)
+                dur_frames = int(lk.get("nle_duration_frames") or max(24, nle_out_f - nle_in_f))
+                if nle_out_f <= nle_in_f:
+                    nle_out_f = nle_in_f + dur_frames
+                drift_val = int(
+                    off.get("drift_frames")
+                    if off.get("drift_frames") is not None
+                    else (lk.get("frame_delta") if lk.get("frame_delta") is not None else 0)
+                )
+                raw_status = str(
+                    off.get("status") or lk.get("conform_status") or ("LOCKED" if drift_val == 0 else "DRIFT_BLOCKED")
+                ).upper()
+                take_id = str(off.get("promoted_take_id") or "").strip()
+                tape_name = take_id or f"A{s_idx:03d}C001"
+                scene_conforms.append(
+                    {
+                        "scene_index": s_idx,
+                        "scene_title": scene_title_map.get(s_idx, f"Scene {s_idx}"),
+                        "duration_seconds": round(dur_frames / float(fps), 2),
+                        "duration_frames": dur_frames,
+                        "nle_in_frame": nle_in_f,
+                        "nle_out_frame": nle_out_f,
+                        "nle_tc_in": nle_tc_in,
+                        "nle_tc_out": nle_tc_out,
+                        "program_tc_in": ffoa_tc_in,
+                        "program_tc_out": ffoa_tc_out,
+                        "exr_frame_start": int(off.get("vfx_pull_start_frame", 1001) or 1001),
+                        "exr_frame_end": int(off.get("vfx_pull_end_frame", 1001 + dur_frames - 1) or (1001 + dur_frames - 1)),
+                        "exr_handles": 8,
+                        "promoted_take_id": take_id,
+                        "source_tape": tape_name,
+                        "clip_name": f"{project_slug}_SC{s_idx:02d}_{tape_name}.exr",
+                        "drift_frames": drift_val,
+                        "conform_status": raw_status,
+                    }
+                )
+        elif not scene_conforms and locks_by_scene:
+            cursor_f = 0
+            for s_idx in sorted(locks_by_scene):
+                lk = locks_by_scene[s_idx]
+                dur_frames = int(lk.get("nle_duration_frames", 144) or 144)
+                drift_val = int(lk.get("frame_delta", 0) or 0)
+                raw_status = str(lk.get("conform_status") or ("LOCKED" if drift_val == 0 else "DRIFT_BLOCKED")).upper()
+                scene_conforms.append(
+                    {
+                        "scene_index": s_idx,
+                        "scene_title": scene_title_map.get(s_idx, f"Scene {s_idx}"),
+                        "duration_seconds": round(dur_frames / float(fps), 2),
+                        "duration_frames": dur_frames,
+                        "nle_in_frame": cursor_f,
+                        "nle_out_frame": cursor_f + dur_frames,
+                        "nle_tc_in": _frames_to_smpte(cursor_f, fps=fps, base_hour=0),
+                        "nle_tc_out": _frames_to_smpte(cursor_f + dur_frames, fps=fps, base_hour=0),
+                        "program_tc_in": _frames_to_smpte(cursor_f, fps=fps, base_hour=1),
+                        "program_tc_out": _frames_to_smpte(cursor_f + dur_frames, fps=fps, base_hour=1),
+                        "exr_frame_start": 1001,
+                        "exr_frame_end": 1001 + dur_frames - 1,
+                        "exr_handles": 8,
+                        "source_tape": f"A{s_idx:03d}C001",
+                        "clip_name": f"{project_slug}_SC{s_idx:02d}_A{s_idx:03d}C001.exr",
+                        "drift_frames": drift_val,
+                        "conform_status": raw_status,
+                    }
+                )
+                cursor_f += dur_frames
+
+        result["scene_conforms"] = scene_conforms
+        total_frames = int(
+            result.get("total_program_frames")
+            or result.get("total_frames")
+            or sum(int(sc.get("duration_frames", 0) or 0) for sc in scene_conforms)
+            or 768
+        )
+        result["total_frames"] = max(24, total_frames)
+        total_runtime_sec = round(result["total_frames"] / float(fps), 2)
+        result["total_runtime_seconds"] = float(result.get("total_runtime_seconds") or total_runtime_sec)
+        result["lfoa_tc"] = str(result.get("lfoa_tc") or _frames_to_smpte(result["total_frames"], fps=fps, base_hour=1))
+        result["ad_id"] = str(result.get("ad_id_root") or result.get("ad_id") or f"OMNI-{_sha256_hex(project_title)[:8].upper()}")
+
+        computed_max_drift = max((abs(int(sc.get("drift_frames", 0) or 0)) for sc in scene_conforms), default=0)
+        raw_max_drift = result.get("max_drift_frames")
+        max_drift = int(raw_max_drift) if raw_max_drift is not None else computed_max_drift
+        result["drift_frames"] = max(max_drift, computed_max_drift)
+        raw_locked = result.get("conform_locked")
+        conform_locked = bool(raw_locked) if raw_locked is not None else (result["drift_frames"] == 0)
+        result["conform_locked"] = conform_locked
+        any_blocked = any("BLOCK" in str(sc.get("conform_status", "")).upper() for sc in scene_conforms)
+        if conform_locked and result["drift_frames"] == 0 and not any_blocked:
+            result["reconciliation_status"] = "CONFORM_LOCKED"
+        elif any_blocked or not conform_locked:
+            result["reconciliation_status"] = "DRIFT_BLOCKED"
+        else:
+            result["reconciliation_status"] = "DRIFT_WARN"
+
+        if not result.get("destination_profiles") and result.get("mezzanine_profiles"):
+            dest_profiles: List[Dict[str, Any]] = []
+            for mp in list(result.get("mezzanine_profiles") or []):
+                if not isinstance(mp, dict):
+                    continue
+                d_id = str(mp.get("destination") or "linear_broadcast")
+                d_label = f"{d_id.replace('_', ' ').title()} ({mp.get('codec_container', 'Mezzanine')})"
+                lufs = float(mp.get("audio_lufs_target", -24.0) or -24.0)
+                dest_profiles.append(
+                    {
+                        "id": d_id,
+                        "label": d_label,
+                        "ad_id_code": str(mp.get("ad_id_code") or result["ad_id"]),
+                        "container": str(mp.get("codec_container") or "MP4"),
+                        "video_codec": str(mp.get("codec_container") or "H.264"),
+                        "resolution": str(mp.get("resolution_px") or "1920x1080"),
+                        "aspect_ratio": str(mp.get("aspect_ratio") or "16:9"),
+                        "loudness_target": f"{lufs:.1f} LKFS",
+                        "color_space": "Rec.709",
+                        "bitrate_mbps": float(mp.get("video_bitrate_mbps", 25.0) or 25.0),
+                        "ffmpeg_cmd": str(mp.get("ffmpeg_transcode_cmd") or f"ffmpeg -i {project_slug}_master.mov {project_slug}_{d_id}.mp4"),
+                    }
+                )
+            if dest_profiles:
+                result["destination_profiles"] = dest_profiles
+
         if not result.get("destination_profiles"):
-            rt = float(result.get("total_runtime_seconds", _get_field(bible, "total_runtime_seconds", 32.0)) or 32.0)
-            result["destination_profiles"] = _build_default_destination_profiles(project_slug, rt)
+            result["destination_profiles"] = _build_default_destination_profiles(project_slug, result["total_runtime_seconds"])
+
         result["editorial_conform_sha256"] = str(
             result.get("editorial_conform_sha256")
-            or _sha256_hex(f"editorial_conform:{project_title}:{len(result.get('scene_conforms', []))}")
+            or _sha256_hex(f"editorial_conform:{project_title}:{result['total_frames']}:{result['drift_frames']}")
         )
         return result
 
@@ -351,30 +565,42 @@ def synthesize_v226_brand_revision_state(
     palette = _to_plain(_get_field(bible, "color_palette", None)) or ["#0E1017", "#00F0FF", "#FFB800", "#F8FAFC"]
     if not isinstance(palette, list) or not palette:
         palette = ["#0E1017", "#00F0FF", "#FFB800", "#F8FAFC"]
-    palette = [str(c) for c in palette[:6]]
+    palette = [str(c).upper() for c in palette[:6]]
+
+    brand_rules = list(plain.get("brand_rules") or []) if isinstance(plain, dict) else []
+    palette_rule = next(
+        (
+            r for r in brand_rules
+            if isinstance(r, dict) and str(r.get("category", "")).lower() in ("palette_delta_e", "brandrulecategoryenum.palette_delta_e")
+        ),
+        None,
+    )
+    primary_brand_hex = str(
+        (palette_rule.get("primary_brand_hex") if isinstance(palette_rule, dict) else None)
+        or (brand_rules[0].get("primary_brand_hex") if brand_rules and isinstance(brand_rules[0], dict) else None)
+        or palette[0]
+    ).upper()
+    delta_e_threshold = float(
+        (palette_rule.get("max_delta_e") if isinstance(palette_rule, dict) else None)
+        or 3.5
+    )
 
     brand_swatches: List[Dict[str, Any]] = []
-    for idx, target_hex in enumerate(palette):
-        r, g, b = _parse_hex_rgb(target_hex)
-        drift = (idx % 3) * 3 - 2
-        mr = max(0, min(255, r + drift))
-        mg = max(0, min(255, g - drift))
-        mb = max(0, min(255, b + (1 if idx % 2 == 0 else -1)))
-        measured_hex = f"#{mr:02X}{mg:02X}{mb:02X}"
-        de = _approx_delta_e(target_hex, measured_hex)
+    for idx, scene_hex in enumerate(palette):
+        de = round(_compute_hex_delta_e(primary_brand_hex, scene_hex), 2)
         brand_swatches.append(
             {
                 "slot": f"BRAND-SW-{idx + 1:02d}",
                 "role": ["Primary Ground", "Hero Accent", "Warm Highlight", "Text / Spec", "Secondary Fill", "Trim"][idx % 6],
-                "target_hex": target_hex.upper(),
-                "measured_hex": measured_hex,
+                "target_hex": primary_brand_hex,
+                "measured_hex": scene_hex,
                 "delta_e": de,
-                "threshold_delta_e": 2.5,
-                "passed": de <= 2.5,
+                "threshold_delta_e": delta_e_threshold,
+                "passed": de <= delta_e_threshold,
             }
         )
 
-    prohibited_terms = ("cheap", "knockoff", "guaranteed cure", "miracle", "unlimited free")
+    prohibited_terms = ("unbreakable", "reckless", "clearance sale", "guaranteed miracle", "100% cure", "miracle")
     fallback_violations: List[Dict[str, Any]] = []
     scene_snapshots: List[Dict[str, Any]] = []
     warn_count = 0
@@ -383,9 +609,9 @@ def synthesize_v226_brand_revision_state(
     for idx, sc in enumerate(scenes):
         s_idx = int(sc.get("scene_index", idx + 1) or (idx + 1))
         s_title = str(sc.get("scene_title") or f"Scene {s_idx}")
-        dur_sec = max(1.0, float(sc.get("duration_seconds", 6.0) or 6.0))
-        kelvin = int(sc.get("cct_kelvin", 4800 if idx % 2 == 0 else 3200) or 4800)
-        lens_mm = str(sc.get("focal_length", sc.get("lens_mm", "35mm")) or "35mm")
+        dur_sec = _extract_scene_duration_sec(sc)
+        kelvin = _extract_scene_kelvin(sc, bible)
+        lens_mm = _extract_scene_lens(sc)
         prose = str(sc.get("omni_prose_prompt") or f"Scene {s_idx} cinematic coverage with locked hero branding.")
         prose_lower = prose.lower()
 
@@ -398,25 +624,29 @@ def synthesize_v226_brand_revision_state(
             sev = "FAIL"
             fail_count += 1
             detail = f"Prohibited lexicon detected: {', '.join(lex_hits)}"
-            category = "PROHIBITED_LEXICON"
-        elif de_val > 2.5 or kelvin_drift > 1800:
+            category = "FORBIDDEN_TERM"
+        elif de_val > delta_e_threshold or kelvin_drift > 1800:
             sev = "WARN"
             warn_count += 1
             detail = f"Chromatic/CCT watch: ΔE={de_val:.2f}, CCT={kelvin}K (target 3200-5600K)"
-            category = "CHROMATIC_DELTA_E"
+            category = "PALETTE_DELTA_E"
         else:
             sev = "PASS"
-            detail = f"ΔE={de_val:.2f} (<=2.5) · CCT {kelvin}K · Brand claims & logo safe"
+            detail = f"ΔE={de_val:.2f} (<={delta_e_threshold:.1f}) · CCT {kelvin}K · Brand claims & logo safe"
             category = "BRAND_COMPLIANCE"
 
         fallback_violations.append(
             {
                 "scene_index": s_idx,
+                "scene_number": s_idx,
                 "scene_title": s_title,
                 "category": category,
+                "rule_category": category.lower(),
                 "severity": sev,
                 "delta_e": de_val,
                 "kelvin_cct": kelvin,
+                "measured_value": f"ΔE={de_val:.2f}, CCT={kelvin}K",
+                "expected_bound": f"ΔE<={delta_e_threshold:.1f}",
                 "detail": detail,
                 "remediation": "Adjust Kelvin CCT / swatch or apply revision patch" if sev != "PASS" else "Verified",
             }
@@ -447,46 +677,73 @@ def synthesize_v226_brand_revision_state(
             or result.get("base_bible_sha256")
             or base_bible_sha
         )
-        result["compliance_score"] = float(
-            result.get("brand_safety_score", result.get("compliance_score", 94.0)) or 94.0
-        )
+        raw_score = result.get("brand_safety_score")
+        if raw_score is None:
+            raw_score = result.get("compliance_score")
+        result["compliance_score"] = float(raw_score if raw_score is not None else 94.0)
         result.setdefault("brand_swatches", brand_swatches)
         result.setdefault("scene_snapshots", scene_snapshots)
-        result.setdefault("delta_e_threshold", 2.5)
+        result.setdefault("delta_e_threshold", delta_e_threshold)
         result.setdefault("fps", 24)
 
         raw_viols = list(result.get("violations") or [])
+        raw_block = result.get("blocking_violations_count")
         if raw_viols:
             norm_viols: List[Dict[str, Any]] = []
             c_fail = 0
             c_warn = 0
             for v in raw_viols:
-                s_idx = int(v.get("scene_index", 1) or 1)
-                raw_sev = str(v.get("severity", "PASS")).upper()
-                sev_lbl = "FAIL" if ("BLOCK" in raw_sev or raw_sev == "FAIL") else ("WARN" if "WARN" in raw_sev else "PASS")
+                if not isinstance(v, dict):
+                    continue
+                s_idx = int(v.get("scene_number") or v.get("scene_index") or 1)
+                raw_sev = str(v.get("severity", "pass")).upper()
+                sev_lbl = (
+                    "FAIL"
+                    if ("VIOLATION_BLOCK" in raw_sev or "BLOCK" in raw_sev or raw_sev == "FAIL")
+                    else ("WARN" if ("ADVISORY" in raw_sev or "WARN" in raw_sev) else "PASS")
+                )
                 if sev_lbl == "FAIL":
                     c_fail += 1
                 elif sev_lbl == "WARN":
                     c_warn += 1
                 snap = next((sn for sn in scene_snapshots if sn["scene_index"] == s_idx), {})
+                rule_cat = str(v.get("rule_category") or v.get("category") or "brand_safety")
+                measured = str(v.get("measured_value") or "").strip()
+                expected = str(v.get("expected_bound") or "").strip()
+                remed = str(v.get("remediation_patch_hint") or v.get("suggested_fix") or v.get("remediation") or "Apply revision patch")
+                detail_str = str(v.get("message") or v.get("detail") or "").strip()
+                if not detail_str:
+                    if measured and expected:
+                        detail_str = f"Measured: {measured} · Bound: {expected}"
+                    elif measured:
+                        detail_str = f"Measured: {measured}"
+                    else:
+                        detail_str = "Brand guardrail violation"
+                de_match = re.search(r"delta_e\s*=\s*(\d+(?:\.\d+)?)", measured, re.IGNORECASE)
+                viol_de = float(de_match.group(1)) if de_match else float(v.get("delta_e", snap.get("delta_e", 0.0)) or 0.0)
                 norm_viols.append(
                     {
+                        "violation_id": str(v.get("violation_id") or ""),
                         "scene_index": s_idx,
+                        "scene_number": s_idx,
                         "scene_title": str(v.get("scene_title") or snap.get("scene_title") or f"Scene {s_idx}"),
-                        "category": str(v.get("category") or "BRAND_SAFETY"),
+                        "category": rule_cat.upper(),
+                        "rule_category": rule_cat,
                         "severity": sev_lbl,
-                        "delta_e": float(v.get("delta_e", snap.get("delta_e", 1.2)) or 1.2),
+                        "delta_e": viol_de,
                         "kelvin_cct": int(v.get("kelvin_cct", snap.get("kelvin_cct", 4800)) or 4800),
-                        "detail": str(v.get("message") or v.get("detail") or "Brand guardrail check"),
-                        "remediation": str(v.get("suggested_fix") or v.get("remediation") or "Apply revision patch"),
+                        "measured_value": measured,
+                        "expected_bound": expected,
+                        "detail": detail_str,
+                        "remediation": remed,
                     }
                 )
             result["violations"] = norm_viols
-            result["fail_count"] = int(result.get("blocking_violations_count", c_fail) or c_fail)
+            result["fail_count"] = int(raw_block) if raw_block is not None else c_fail
             result["warn_count"] = c_warn
         else:
             result["violations"] = fallback_violations
-            result["fail_count"] = int(result.get("blocking_violations_count", fail_count) or fail_count)
+            result["fail_count"] = int(raw_block) if raw_block is not None else fail_count
             result["warn_count"] = warn_count
 
         result["gate_status"] = (
@@ -496,7 +753,7 @@ def synthesize_v226_brand_revision_state(
         )
         result["brand_revision_sha256"] = str(
             result.get("brand_revision_sha256")
-            or _sha256_hex(f"brand_revision:{project_title}:{result['compliance_score']}")
+            or _sha256_hex(f"brand_revision:{project_title}:{result['compliance_score']}:{result['fail_count']}")
         )
         return result
 
@@ -510,7 +767,7 @@ def synthesize_v226_brand_revision_state(
         "gate_status": "PASS" if fail_count == 0 and score >= 88.0 else ("WARN" if fail_count == 0 else "HOLD"),
         "fail_count": fail_count,
         "warn_count": warn_count,
-        "delta_e_threshold": 2.5,
+        "delta_e_threshold": delta_e_threshold,
         "brand_swatches": brand_swatches,
         "violations": fallback_violations,
         "scene_snapshots": scene_snapshots,
@@ -853,6 +1110,10 @@ def build_v226_hud_html(
     conform_rows: List[str] = []
     for sc in scene_conforms:
         s_idx = int(sc.get("scene_index", 1))
+        c_stat = str(sc.get("conform_status", "LOCKED")).upper()
+        c_drift = int(sc.get("drift_frames", 0) or 0)
+        c_cls = "v226-badge-pass" if ("LOCKED" in c_stat and c_drift == 0) else ("v226-badge-fail" if "BLOCK" in c_stat else "v226-badge-warn")
+        c_lbl = f"{c_stat} ({c_drift:+d}f)" if c_drift != 0 else c_stat
         conform_rows.append(
             f'<tr data-v226-conform-scene="{s_idx}">'
             f'<td><strong class="v226-code">SC{s_idx:02d}</strong>'
@@ -861,12 +1122,12 @@ def build_v226_hud_html(
             f'<td><code class="v226-code">{html_escape(str(sc.get("program_tc_in", "01:00:00:00")))} → {html_escape(str(sc.get("program_tc_out", "01:00:06:00")))}</code></td>'
             f'<td><code class="v226-code">{int(sc.get("exr_frame_start", 1001))}–{int(sc.get("exr_frame_end", 1144))} (+{int(sc.get("exr_handles", 8))}f)</code>'
             f'<div class="v226-sub">{html_escape(str(sc.get("clip_name", "")))}</div></td>'
-            f'<td><span class="v226-badge v226-badge-pass">{html_escape(str(sc.get("conform_status", "LOCKED")))}</span></td>'
+            f'<td><span class="v226-badge {c_cls}">{html_escape(c_lbl)}</span></td>'
             f'</tr>'
         )
     conform_tbody_html = "\n".join(conform_rows)
     rec_status = str(conform_state.get("reconciliation_status", "CONFORM_LOCKED"))
-    rec_cls = "v226-badge-pass" if "LOCKED" in rec_status or "PASS" in rec_status else "v226-badge-warn"
+    rec_cls = "v226-badge-pass" if "LOCKED" in rec_status or "PASS" in rec_status else ("v226-badge-fail" if "BLOCK" in rec_status else "v226-badge-warn")
 
     # PM-FEAT-052: Brand-Safety Guardrails & Revision Patch
     violations = brand_state.get("violations") or []
@@ -881,6 +1142,14 @@ def build_v226_hud_html(
         for i, sn in enumerate(snapshots)
     )
     first_snap = snapshots[0] if snapshots else {"duration_seconds": 6.0, "kelvin_cct": 4800, "lens_mm": "35mm", "prompt_excerpt": ""}
+    first_lens = str(first_snap.get("lens_mm") or "35mm")
+    lens_choices = ["18mm", "24mm", "35mm", "50mm", "85mm", "100mm Macro"]
+    if first_lens not in lens_choices:
+        lens_choices.insert(0, first_lens)
+    lens_opts_html = "\n".join(
+        f'<option value="{html_escape(lc)}"{" selected" if lc == first_lens else ""}>{html_escape(lc)}</option>'
+        for lc in lens_choices
+    )
 
     violation_rows: List[str] = []
     for v in violations:
@@ -1017,12 +1286,7 @@ def build_v226_hud_html(
           <div class="v226-field">
             <label for="v226-patch-lens-select" class="v226-sub"><strong>Lens Focal Override</strong></label>
             <select id="v226-patch-lens-select" class="v226-select" onchange="simulateV226RevisionBlastRadius()">
-              <option value="18mm">18mm Wide</option>
-              <option value="24mm">24mm Master</option>
-              <option value="35mm" selected>35mm Standard</option>
-              <option value="50mm">50mm Portrait</option>
-              <option value="85mm">85mm Tele</option>
-              <option value="100mm Macro">100mm Macro</option>
+              {lens_opts_html}
             </select>
           </div>
         </div>
@@ -1419,7 +1683,16 @@ def build_v226_hud_js(
       const draft = _v226PatchDrafts[sIdx] || {};
       if (durEl) durEl.value = draft.duration_seconds != null ? draft.duration_seconds : Number(base.duration_seconds || 6.0);
       if (kelEl) kelEl.value = draft.kelvin_cct != null ? draft.kelvin_cct : Number(base.kelvin_cct || 4800);
-      if (lensEl) lensEl.value = draft.lens_mm || String(base.lens_mm || '35mm');
+      if (lensEl) {
+        const targetLens = draft.lens_mm || String(base.lens_mm || '35mm');
+        if (!Array.from(lensEl.options).some((o) => o.value === targetLens)) {
+          const opt = document.createElement('option');
+          opt.value = targetLens;
+          opt.textContent = targetLens;
+          lensEl.appendChild(opt);
+        }
+        lensEl.value = targetLens;
+      }
       if (prEl) prEl.value = draft.prompt_override != null ? draft.prompt_override : String(base.prompt_excerpt || '');
       window.simulateV226RevisionBlastRadius();
     };
@@ -1630,7 +1903,63 @@ def build_v226_hud_js(
     };
 
     window.downloadV226RevisionPatchJson = function() {
+      const snaps = V226_BRAND_STATE.scene_snapshots || [];
       const patches = Object.keys(_v226PatchDrafts).map((k) => _v226PatchDrafts[k]);
+      const patchOperations = [];
+      patches.forEach((d) => {
+        const sNum = Math.max(1, Number(d.scene_index || 1));
+        const base = snaps.find((s) => Number(s.scene_index) === sNum) || {};
+        const scPad = String(sNum).padStart(2, '0');
+        if (Math.abs(Number(d.duration_seconds || 6.0) - Number(base.duration_seconds || 6.0)) > 0.01) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-DURATION',
+            scene_number: sNum,
+            target_field: 'scene_duration',
+            old_value: String(Number(base.duration_seconds || 6.0)) + 's',
+            new_value: String(Number(d.duration_seconds)) + 's',
+            rationale: 'UX Simulator duration override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+        if (Math.abs(Number(d.kelvin_cct || 4800) - Number(base.kelvin_cct || 4800)) >= 1) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-KELVIN',
+            scene_number: sNum,
+            target_field: 'lighting_kelvin',
+            old_value: String(Number(base.kelvin_cct || 4800)) + 'K',
+            new_value: String(Number(d.kelvin_cct)) + 'K',
+            rationale: 'UX Simulator lighting Kelvin CCT override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+        if (String(d.lens_mm || '') !== String(base.lens_mm || '35mm')) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-LENS',
+            scene_number: sNum,
+            target_field: 'optical_lens',
+            old_value: String(base.lens_mm || '35mm'),
+            new_value: String(d.lens_mm),
+            rationale: 'UX Simulator focal length override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+        if (String(d.prompt_override || '').trim() !== String(base.prompt_excerpt || '').trim()) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-PROMPT',
+            scene_number: sNum,
+            target_field: 'prompt_copy',
+            old_value: String(base.prompt_excerpt || ''),
+            new_value: String(d.prompt_override || ''),
+            rationale: 'UX Simulator prompt copy override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+      });
+      if (!patchOperations.length && Array.isArray(V226_BRAND_STATE.patch_operations)) {
+        V226_BRAND_STATE.patch_operations.forEach((op) => {
+          if (op && op.target_field) patchOperations.push(op);
+        });
+      }
       const payload = {
         patch_version: '2.26.0',
         project_title: V226_BRAND_STATE.project_title,
@@ -1643,6 +1972,7 @@ def build_v226_hud_js(
           estimated_aicp_cost_delta_usd: _v226SimCostDelta,
           simulated_compliance_score: _v226SimComplianceScore
         },
+        patch_operations: patchOperations,
         scene_patches: patches
       };
       _v226DownloadBlob(

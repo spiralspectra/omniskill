@@ -12771,16 +12771,16 @@
         <div class="v226-badge-group">
           <span class="v226-badge v226-badge-pass" id="v226-conform-status-badge">CONFORM_LOCKED (Drift: 0f)</span>
           <span class="v226-badge v226-badge-info">Slate: 00:59:50:00 · 2-Pop: 00:59:58:00</span>
-          <span class="v226-badge v226-badge-info">FFOA: 01:00:00:00 · LFOA: 01:00:24:00</span>
-          <span class="v226-badge v226-badge-info">Ad-ID: OMNI-552CC13E · VAST 4.2</span>
+          <span class="v226-badge v226-badge-info">FFOA: 01:00:00:00 · LFOA: 01:00:32:00</span>
+          <span class="v226-badge v226-badge-info">Ad-ID: ARCH6680829H · VAST 4.2</span>
         </div>
-        <span class="v226-sub">SHA-256: <strong class="v226-code">f7687481f92347</strong></span>
+        <span class="v226-sub">SHA-256: <strong class="v226-code">6a4bfad1639803</strong></span>
       </div>
 
       <h3 class="v226-section-title">3-Base Editorial Timecode Ruler (NLE 00:00:00:00 / Program 01:00:00:00 + Slate &amp; 2-Pop / 1001 EXR Pulls)</h3>
       <div class="v226-svg-frame">
         <div class="v226-controls-bar">
-          <span class="v226-code" id="v226-conform-readout" aria-live="polite">Playhead Sync Ready · 4 Conformed Events · 576 Frames @ 24fps</span>
+          <span class="v226-code" id="v226-conform-readout" aria-live="polite">Playhead Sync Ready · 4 Conformed Events · 768 Frames @ 24fps</span>
           <span class="v226-sub">Synced live with Playhead Scrubber</span>
         </div>
         <svg id="v226-conform-timeline-svg" viewBox="0 0 920 275" role="img" aria-label="3-Base Timecode Ruler aligning 00:00:00:00 NLE timeline, 00:59:50:00 Head Slate and 01:00:00:00 FFOA with 2-Pop, and 1001 EXR VFX pulls per scene"></svg>
@@ -12792,17 +12792,16 @@
           <div class="v226-ctrl-group">
             <label for="v226-conform-dest-select" class="v226-sub"><strong>Destination Mezzanine:</strong></label>
             <select id="v226-conform-dest-select" class="v226-select" onchange="updateV226ConformDestination()">
-              <option value="linear_broadcast">Linear Broadcast (XDCAM HD422 / ProRes 422 HQ)</option>
-<option value="ctv_streaming">CTV Streaming (VAST 4.2 Mezzanine + 15M MP4)</option>
-<option value="youtube_instream">YouTube InStream (1080p24 High Bitrate)</option>
-<option value="social_9_16">Social 9:16 (Reels / TikTok / Shorts)</option>
-<option value="theatrical_preshow">Theatrical Pre-Show (2K DCI Flat JPEG2000)</option>
+              <option value="linear_broadcast">Linear Broadcast (MXF OP1a / ProRes 422 HQ)</option>
+<option value="ctv_streaming">Ctv Streaming (MP4 / H.264 High@L4.1)</option>
+<option value="youtube_instream">Youtube Instream (MP4 / H.264 High@L4.2)</option>
+<option value="social_vertical_9x16">Social Vertical 9X16 (MP4 / H.264 High@L4.1)</option>
             </select>
           </div>
-          <span class="v226-code" id="v226-dest-spec-summary">1920x1080 · -24.0 LKFS / -2.0 dBTP (ATSC A/85)</span>
+          <span class="v226-code" id="v226-dest-spec-summary">1920x1080 · -23.0 LKFS</span>
         </div>
         <div class="v226-cmd-box">
-          <pre class="v226-cmd-pre" id="v226-ffmpeg-cmd-code">ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf &quot;scale=1920:1080,fps=24&quot; -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af &quot;loudnorm=I=-24:TP=-2.0:LRA=7&quot; -c:a pcm_s24le -ar 48000 -t 24.00 ikea_the_living_room_unfolds_linear_broadcast_mezzanine.mov</pre>
+          <pre class="v226-cmd-pre" id="v226-ffmpeg-cmd-code">ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf &quot;scale=1920:1080,fps=24&quot; -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af &quot;loudnorm=I=-23.0:TP=-2.0:LRA=7&quot; -c:a pcm_s24le -ar 48000 -metadata title=&quot;ARCH6680829H&quot; -t 32.00 ikea_the_living_room_unfolds_ARCH6680829H_linear.mxf</pre>
           <button type="button" class="v226-dl-btn" id="btn-v226-copy-ffmpeg" onclick="copyV226FfmpegCommand()">Copy ffmpeg Command</button>
         </div>
       </div>
@@ -12819,10 +12818,10 @@
           </tr>
         </thead>
         <tbody id="v226-conform-scenes-tbody">
-          <tr data-v226-conform-scene="1"><td><strong class="v226-code">SC01</strong><div class="v226-sub">The Awakening Box</div></td><td><code class="v226-code">00:00:00:00 → 00:00:06:00</code></td><td><code class="v226-code">01:00:00:00 → 01:00:06:00</code></td><td><code class="v226-code">1001–1144 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC01_A001C001.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
-<tr data-v226-conform-scene="2"><td><strong class="v226-code">SC02</strong><div class="v226-sub">The Hyper-Kinetic Self-Assembly</div></td><td><code class="v226-code">00:00:06:00 → 00:00:12:00</code></td><td><code class="v226-code">01:00:06:00 → 01:00:12:00</code></td><td><code class="v226-code">1001–1144 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC02_A002C001.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
-<tr data-v226-conform-scene="3"><td><strong class="v226-code">SC03</strong><div class="v226-sub">Upholstery &amp; Soft Architecture</div></td><td><code class="v226-code">00:00:12:00 → 00:00:18:00</code></td><td><code class="v226-code">01:00:12:00 → 01:00:18:00</code></td><td><code class="v226-code">1001–1144 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC03_A003C001.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
-<tr data-v226-conform-scene="4"><td><strong class="v226-code">SC04</strong><div class="v226-sub">The Final Flourish &amp; The ASMR Stillness</div></td><td><code class="v226-code">00:00:18:00 → 00:00:24:00</code></td><td><code class="v226-code">01:00:18:00 → 01:00:24:00</code></td><td><code class="v226-code">1001–1144 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC04_A004C001.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
+          <tr data-v226-conform-scene="1"><td><strong class="v226-code">SC01</strong><div class="v226-sub">The Awakening Box</div></td><td><code class="v226-code">00:00:00:00 → 00:00:08:00</code></td><td><code class="v226-code">01:00:00:00 → 01:00:08:00</code></td><td><code class="v226-code">1001–1208 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC01_SC01_T1.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
+<tr data-v226-conform-scene="2"><td><strong class="v226-code">SC02</strong><div class="v226-sub">The Hyper-Kinetic Self-Assembly</div></td><td><code class="v226-code">00:00:08:00 → 00:00:16:00</code></td><td><code class="v226-code">01:00:08:00 → 01:00:16:00</code></td><td><code class="v226-code">1001–1208 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC02_SC02_T2.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
+<tr data-v226-conform-scene="3"><td><strong class="v226-code">SC03</strong><div class="v226-sub">Upholstery &amp; Soft Architecture</div></td><td><code class="v226-code">00:00:16:00 → 00:00:24:00</code></td><td><code class="v226-code">01:00:16:00 → 01:00:24:00</code></td><td><code class="v226-code">1001–1208 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC03_SC03_T2.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
+<tr data-v226-conform-scene="4"><td><strong class="v226-code">SC04</strong><div class="v226-sub">The Final Flourish &amp; The ASMR Stillness</div></td><td><code class="v226-code">00:00:24:00 → 00:00:32:00</code></td><td><code class="v226-code">01:00:24:00 → 01:00:32:00</code></td><td><code class="v226-code">1001–1208 (+8f)</code><div class="v226-sub">ikea_the_living_room_unfolds_SC04_SC04_T1.exr</div></td><td><span class="v226-badge v226-badge-pass">LOCKED</span></td></tr>
         </tbody>
       </table>
 
@@ -12841,7 +12840,7 @@
     <div class="v226-modal-header">
       <div>
         <h2 id="v226BrandRevisionTitle" class="v226-modal-title">Brand-Safety Guardrails &amp; Revision Patch Simulator</h2>
-        <span class="v226-modal-sub">IKEA: The Living Room Unfolds · CIEDE2000 ΔE Swatch Audit (&le;2.5) &amp; Live Blast-Radius Patch Builder [)]</span>
+        <span class="v226-modal-sub">IKEA: The Living Room Unfolds · CIEDE2000 ΔE Swatch Audit (&le;3.5) &amp; Live Blast-Radius Patch Builder [)]</span>
       </div>
       <button type="button" class="v226-close-btn" id="v226BrandRevisionCloseBtn" onclick="toggleV226BrandRevisionHUD(false)" aria-label="Close Brand-Safety Guardrails and Revision Patch Simulator HUD">Close [Esc]</button>
     </div>
@@ -12849,10 +12848,10 @@
       <div class="v226-kpi-row">
         <div class="v226-badge-group">
           <span class="v226-badge v226-badge-pass" id="v226-brand-gate-badge">Compliance: 100.0/100 (PASS)</span>
-          <span class="v226-badge v226-badge-info" id="v226-brand-de-badge">ΔE Threshold: &le;2.5</span>
-          <span class="v226-badge v226-badge-pass" id="v226-brand-violations-badge">Fails: 0 · Warnings: 0</span>
+          <span class="v226-badge v226-badge-info" id="v226-brand-de-badge">ΔE Threshold: &le;3.5</span>
+          <span class="v226-badge v226-badge-pass" id="v226-brand-violations-badge">Fails: 0 · Warnings: 3</span>
         </div>
-        <span class="v226-sub">Base SHA-256: <strong class="v226-code">bd81b1d8fd375f</strong></span>
+        <span class="v226-sub">Base SHA-256: <strong class="v226-code">df4d34e18e3a1b</strong></span>
       </div>
 
       <h3 class="v226-section-title">Brand Palette ΔE Swatch Comparison, Compliance Gauge &amp; Blast-Radius Preview</h3>
@@ -12874,21 +12873,21 @@
           </div>
           <div class="v226-field">
             <label for="v226-patch-duration-input" class="v226-sub"><strong>Duration Override (sec)</strong></label>
-            <input id="v226-patch-duration-input" class="v226-input" type="number" min="1" max="30" step="0.5" value="6.0" oninput="simulateV226RevisionBlastRadius()" />
+            <input id="v226-patch-duration-input" class="v226-input" type="number" min="1" max="30" step="0.5" value="8.0" oninput="simulateV226RevisionBlastRadius()" />
           </div>
           <div class="v226-field">
             <label for="v226-patch-kelvin-input" class="v226-sub"><strong>Kelvin CCT Override (K)</strong></label>
-            <input id="v226-patch-kelvin-input" class="v226-input" type="number" min="2400" max="7500" step="100" value="4800" oninput="simulateV226RevisionBlastRadius()" />
+            <input id="v226-patch-kelvin-input" class="v226-input" type="number" min="2400" max="7500" step="100" value="5600" oninput="simulateV226RevisionBlastRadius()" />
           </div>
           <div class="v226-field">
             <label for="v226-patch-lens-select" class="v226-sub"><strong>Lens Focal Override</strong></label>
             <select id="v226-patch-lens-select" class="v226-select" onchange="simulateV226RevisionBlastRadius()">
-              <option value="18mm">18mm Wide</option>
-              <option value="24mm">24mm Master</option>
-              <option value="35mm" selected>35mm Standard</option>
-              <option value="50mm">50mm Portrait</option>
-              <option value="85mm">85mm Tele</option>
-              <option value="100mm Macro">100mm Macro</option>
+              <option value="18mm">18mm</option>
+<option value="24mm" selected>24mm</option>
+<option value="35mm">35mm</option>
+<option value="50mm">50mm</option>
+<option value="85mm">85mm</option>
+<option value="100mm Macro">100mm Macro</option>
             </select>
           </div>
         </div>
@@ -12914,10 +12913,10 @@
           </tr>
         </thead>
         <tbody id="v226-brand-violations-tbody">
-          <tr data-v226-brand-scene="1"><td><strong class="v226-code">SC01</strong><div class="v226-sub">The Awakening Box</div></td><td><span class="v226-code">BRAND_COMPLIANCE</span></td><td><code class="v226-code">ΔE 0.20 · 4800K</code></td><td><span class="v226-sub">ΔE=0.20 (&lt;=2.5) · CCT 4800K · Brand claims &amp; logo safe</span></td><td><span class="v226-badge v226-badge-pass">PASS</span></td></tr>
-<tr data-v226-brand-scene="2"><td><strong class="v226-code">SC02</strong><div class="v226-sub">The Hyper-Kinetic Self-Assembly</div></td><td><span class="v226-code">BRAND_COMPLIANCE</span></td><td><code class="v226-code">ΔE 0.10 · 3200K</code></td><td><span class="v226-sub">ΔE=0.10 (&lt;=2.5) · CCT 3200K · Brand claims &amp; logo safe</span></td><td><span class="v226-badge v226-badge-pass">PASS</span></td></tr>
-<tr data-v226-brand-scene="3"><td><strong class="v226-code">SC03</strong><div class="v226-sub">Upholstery &amp; Soft Architecture</div></td><td><span class="v226-code">BRAND_COMPLIANCE</span></td><td><code class="v226-code">ΔE 0.41 · 4800K</code></td><td><span class="v226-sub">ΔE=0.41 (&lt;=2.5) · CCT 4800K · Brand claims &amp; logo safe</span></td><td><span class="v226-badge v226-badge-pass">PASS</span></td></tr>
-<tr data-v226-brand-scene="4"><td><strong class="v226-code">SC04</strong><div class="v226-sub">The Final Flourish &amp; The ASMR Stillness</div></td><td><span class="v226-code">BRAND_COMPLIANCE</span></td><td><code class="v226-code">ΔE 0.20 · 3200K</code></td><td><span class="v226-sub">ΔE=0.20 (&lt;=2.5) · CCT 3200K · Brand claims &amp; logo safe</span></td><td><span class="v226-badge v226-badge-pass">PASS</span></td></tr>
+          <tr data-v226-brand-scene="1"><td><strong class="v226-code">SC01</strong><div class="v226-sub">The Awakening Box</div></td><td><span class="v226-code">BRAND_COMPLIANCE</span></td><td><code class="v226-code">ΔE 0.00 · 5600K</code></td><td><span class="v226-sub">ΔE=0.00 (&lt;=3.5) · CCT 5600K · Brand claims &amp; logo safe</span></td><td><span class="v226-badge v226-badge-pass">PASS</span></td></tr>
+<tr data-v226-brand-scene="2"><td><strong class="v226-code">SC02</strong><div class="v226-sub">The Hyper-Kinetic Self-Assembly</div></td><td><span class="v226-code">PALETTE_DELTA_E</span></td><td><code class="v226-code">ΔE 64.91 · 5600K</code></td><td><span class="v226-sub">Chromatic/CCT watch: ΔE=64.91, CCT=5600K (target 3200-5600K)</span></td><td><span class="v226-badge v226-badge-warn">WARN</span></td></tr>
+<tr data-v226-brand-scene="3"><td><strong class="v226-code">SC03</strong><div class="v226-sub">Upholstery &amp; Soft Architecture</div></td><td><span class="v226-code">PALETTE_DELTA_E</span></td><td><code class="v226-code">ΔE 33.78 · 5600K</code></td><td><span class="v226-sub">Chromatic/CCT watch: ΔE=33.78, CCT=5600K (target 3200-5600K)</span></td><td><span class="v226-badge v226-badge-warn">WARN</span></td></tr>
+<tr data-v226-brand-scene="4"><td><strong class="v226-code">SC04</strong><div class="v226-sub">The Final Flourish &amp; The ASMR Stillness</div></td><td><span class="v226-code">PALETTE_DELTA_E</span></td><td><code class="v226-code">ΔE 75.37 · 5600K</code></td><td><span class="v226-sub">Chromatic/CCT watch: ΔE=75.37, CCT=5600K (target 3200-5600K)</span></td><td><span class="v226-badge v226-badge-warn">WARN</span></td></tr>
         </tbody>
       </table>
 
@@ -23187,7 +23186,7 @@
     "asc_mhl": {
       "mhl_version": "2.0",
       "project_title": "IKEA: The Living Room Unfolds",
-      "creation_date": "2026-12-04T09:42:03.638810+00:00",
+      "creation_date": "2026-12-04T09:53:00.540440+00:00",
       "hash_entries": [
         {
           "file_path": "A01_01_take01.mov",
@@ -23195,7 +23194,7 @@
           "xxhash64": "116de09e405ac0a7",
           "sha1": "0420f0191db0eca96fb4174d7dd36763efe8ed71",
           "md5": "189ee4916e3ce3795f3af3f8ad7beb3e",
-          "hash_timestamp": "2026-12-04T09:42:03.638785+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540412+00:00"
         },
         {
           "file_path": "A02_02_take01.mov",
@@ -23203,7 +23202,7 @@
           "xxhash64": "65da3e9659353f79",
           "sha1": "5b699bf53f60773432d1739ca6b6618aca2016b7",
           "md5": "fddbd29da0b614c19452c22c9b1fd0aa",
-          "hash_timestamp": "2026-12-04T09:42:03.638798+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540427+00:00"
         },
         {
           "file_path": "A03_03_take01.mov",
@@ -23211,7 +23210,7 @@
           "xxhash64": "80e9d5736f05de08",
           "sha1": "ff09d786bfefe0fb787dccff133ca0c7412179ed",
           "md5": "51c36097246233a267d718f5bb190687",
-          "hash_timestamp": "2026-12-04T09:42:03.638804+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540433+00:00"
         },
         {
           "file_path": "A04_04_take01.mov",
@@ -23219,7 +23218,7 @@
           "xxhash64": "fa964778483c3aee",
           "sha1": "64e1d72cbcd997f78f96d5337053d52cad31a894",
           "md5": "9de0463a02f54d28c17bddd56c0ec916",
-          "hash_timestamp": "2026-12-04T09:42:03.638808+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540437+00:00"
         }
       ]
     }
@@ -23317,7 +23316,7 @@
     "asc_mhl": {
       "mhl_version": "2.0",
       "project_title": "IKEA: The Living Room Unfolds",
-      "creation_date": "2026-12-04T09:42:03.638810+00:00",
+      "creation_date": "2026-12-04T09:53:00.540440+00:00",
       "hash_entries": [
         {
           "file_path": "A01_01_take01.mov",
@@ -23325,7 +23324,7 @@
           "xxhash64": "116de09e405ac0a7",
           "sha1": "0420f0191db0eca96fb4174d7dd36763efe8ed71",
           "md5": "189ee4916e3ce3795f3af3f8ad7beb3e",
-          "hash_timestamp": "2026-12-04T09:42:03.638785+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540412+00:00"
         },
         {
           "file_path": "A02_02_take01.mov",
@@ -23333,7 +23332,7 @@
           "xxhash64": "65da3e9659353f79",
           "sha1": "5b699bf53f60773432d1739ca6b6618aca2016b7",
           "md5": "fddbd29da0b614c19452c22c9b1fd0aa",
-          "hash_timestamp": "2026-12-04T09:42:03.638798+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540427+00:00"
         },
         {
           "file_path": "A03_03_take01.mov",
@@ -23341,7 +23340,7 @@
           "xxhash64": "80e9d5736f05de08",
           "sha1": "ff09d786bfefe0fb787dccff133ca0c7412179ed",
           "md5": "51c36097246233a267d718f5bb190687",
-          "hash_timestamp": "2026-12-04T09:42:03.638804+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540433+00:00"
         },
         {
           "file_path": "A04_04_take01.mov",
@@ -23349,7 +23348,7 @@
           "xxhash64": "fa964778483c3aee",
           "sha1": "64e1d72cbcd997f78f96d5337053d52cad31a894",
           "md5": "9de0463a02f54d28c17bddd56c0ec916",
-          "hash_timestamp": "2026-12-04T09:42:03.638808+00:00"
+          "hash_timestamp": "2026-12-04T09:53:00.540437+00:00"
         }
       ]
     }
@@ -41966,7 +41965,7 @@
       "otio_checks_impacted": [],
       "requires_re_render": false
     },
-    "rollback_snapshot_sha256": "bd81b1d8fd375fd31b3861f9125b8c439df358d236322abf4770a4127ba9e6e0"
+    "rollback_snapshot_sha256": "df4d34e18e3a1b2a872f0efa91ac360983cc437ca953485c0037eeacf1413af5"
   }
 };
 
@@ -44081,7 +44080,7 @@ Cost-Per-Second (CPS),\$3385.76/sec,,,,,,,,
 
     function downloadMhlXML() {
       const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>
-<hashlist version="2.0" xmlns="urn:ASC:MHL:v2.0"><creatorinfo><creationdate>2026-12-04T09:42:03.638810+00:00</creationdate><project>IKEA: The Living Room Unfolds</project><tool>Omni Movie Director v2.8.0</tool></creatorinfo><hashes><hash><file>A01_01_take01.mov</file><size>104857600</size><xxhash64>116de09e405ac0a7</xxhash64><sha1>0420f0191db0eca96fb4174d7dd36763efe8ed71</sha1><md5>189ee4916e3ce3795f3af3f8ad7beb3e</md5><hashdate>2026-12-04T09:42:03.638785+00:00</hashdate></hash><hash><file>A02_02_take01.mov</file><size>209715200</size><xxhash64>65da3e9659353f79</xxhash64><sha1>5b699bf53f60773432d1739ca6b6618aca2016b7</sha1><md5>fddbd29da0b614c19452c22c9b1fd0aa</md5><hashdate>2026-12-04T09:42:03.638798+00:00</hashdate></hash><hash><file>A03_03_take01.mov</file><size>314572800</size><xxhash64>80e9d5736f05de08</xxhash64><sha1>ff09d786bfefe0fb787dccff133ca0c7412179ed</sha1><md5>51c36097246233a267d718f5bb190687</md5><hashdate>2026-12-04T09:42:03.638804+00:00</hashdate></hash><hash><file>A04_04_take01.mov</file><size>419430400</size><xxhash64>fa964778483c3aee</xxhash64><sha1>64e1d72cbcd997f78f96d5337053d52cad31a894</sha1><md5>9de0463a02f54d28c17bddd56c0ec916</md5><hashdate>2026-12-04T09:42:03.638808+00:00</hashdate></hash></hashes></hashlist>`], { type: 'application/xml;charset=utf-8' });
+<hashlist version="2.0" xmlns="urn:ASC:MHL:v2.0"><creatorinfo><creationdate>2026-12-04T09:53:00.540440+00:00</creationdate><project>IKEA: The Living Room Unfolds</project><tool>Omni Movie Director v2.8.0</tool></creatorinfo><hashes><hash><file>A01_01_take01.mov</file><size>104857600</size><xxhash64>116de09e405ac0a7</xxhash64><sha1>0420f0191db0eca96fb4174d7dd36763efe8ed71</sha1><md5>189ee4916e3ce3795f3af3f8ad7beb3e</md5><hashdate>2026-12-04T09:53:00.540412+00:00</hashdate></hash><hash><file>A02_02_take01.mov</file><size>209715200</size><xxhash64>65da3e9659353f79</xxhash64><sha1>5b699bf53f60773432d1739ca6b6618aca2016b7</sha1><md5>fddbd29da0b614c19452c22c9b1fd0aa</md5><hashdate>2026-12-04T09:53:00.540427+00:00</hashdate></hash><hash><file>A03_03_take01.mov</file><size>314572800</size><xxhash64>80e9d5736f05de08</xxhash64><sha1>ff09d786bfefe0fb787dccff133ca0c7412179ed</sha1><md5>51c36097246233a267d718f5bb190687</md5><hashdate>2026-12-04T09:53:00.540433+00:00</hashdate></hash><hash><file>A04_04_take01.mov</file><size>419430400</size><xxhash64>fa964778483c3aee</xxhash64><sha1>64e1d72cbcd997f78f96d5337053d52cad31a894</sha1><md5>9de0463a02f54d28c17bddd56c0ec916</md5><hashdate>2026-12-04T09:53:00.540437+00:00</hashdate></hash></hashes></hashlist>`], { type: 'application/xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -56190,8 +56189,8 @@ AD-S04-01,4,24.1,27.3,The Final Flourish & The ASMR Stillness: Cool.,2.5,13.982,
     
     
     // v2.26.0 Online Editorial Conform (PM-FEAT-051) & Brand-Safety / Revision Patch (PM-FEAT-052)
-    const V226_CONFORM_STATE = {"project_title": "IKEA: The Living Room Unfolds", "project_slug": "ikea_the_living_room_unfolds", "manifest_version": "2.26.0", "fps": 24, "total_frames": 576, "total_runtime_seconds": 24.0, "nle_base_tc": "00:00:00:00", "head_slate_tc": "00:59:50:00", "two_pop_tc": "00:59:58:00", "ffoa_tc": "01:00:00:00", "lfoa_tc": "01:00:24:00", "exr_start_frame": 1001, "ad_id": "OMNI-552CC13E", "vast_version": "4.2", "reconciliation_status": "CONFORM_LOCKED", "drift_frames": 0, "scene_conforms": [{"scene_index": 1, "scene_title": "The Awakening Box", "duration_seconds": 6.0, "duration_frames": 144, "nle_in_frame": 0, "nle_out_frame": 144, "nle_tc_in": "00:00:00:00", "nle_tc_out": "00:00:06:00", "program_tc_in": "01:00:00:00", "program_tc_out": "01:00:06:00", "exr_frame_start": 1001, "exr_frame_end": 1144, "exr_handles": 8, "source_tape": "A001C001", "clip_name": "ikea_the_living_room_unfolds_SC01_A001C001.exr", "conform_status": "LOCKED"}, {"scene_index": 2, "scene_title": "The Hyper-Kinetic Self-Assembly", "duration_seconds": 6.0, "duration_frames": 144, "nle_in_frame": 144, "nle_out_frame": 288, "nle_tc_in": "00:00:06:00", "nle_tc_out": "00:00:12:00", "program_tc_in": "01:00:06:00", "program_tc_out": "01:00:12:00", "exr_frame_start": 1001, "exr_frame_end": 1144, "exr_handles": 8, "source_tape": "A002C001", "clip_name": "ikea_the_living_room_unfolds_SC02_A002C001.exr", "conform_status": "LOCKED"}, {"scene_index": 3, "scene_title": "Upholstery & Soft Architecture", "duration_seconds": 6.0, "duration_frames": 144, "nle_in_frame": 288, "nle_out_frame": 432, "nle_tc_in": "00:00:12:00", "nle_tc_out": "00:00:18:00", "program_tc_in": "01:00:12:00", "program_tc_out": "01:00:18:00", "exr_frame_start": 1001, "exr_frame_end": 1144, "exr_handles": 8, "source_tape": "A003C001", "clip_name": "ikea_the_living_room_unfolds_SC03_A003C001.exr", "conform_status": "LOCKED"}, {"scene_index": 4, "scene_title": "The Final Flourish & The ASMR Stillness", "duration_seconds": 6.0, "duration_frames": 144, "nle_in_frame": 432, "nle_out_frame": 576, "nle_tc_in": "00:00:18:00", "nle_tc_out": "00:00:24:00", "program_tc_in": "01:00:18:00", "program_tc_out": "01:00:24:00", "exr_frame_start": 1001, "exr_frame_end": 1144, "exr_handles": 8, "source_tape": "A004C001", "clip_name": "ikea_the_living_room_unfolds_SC04_A004C001.exr", "conform_status": "LOCKED"}], "destination_profiles": [{"id": "linear_broadcast", "label": "Linear Broadcast (XDCAM HD422 / ProRes 422 HQ)", "container": "MXF OP1a / MOV", "video_codec": "ProRes 422 HQ / MPEG-2 XDCAM 50M", "resolution": "1920x1080", "fps": "24/29.97", "loudness_target": "-24.0 LKFS / -2.0 dBTP (ATSC A/85)", "color_space": "Rec.709 Gamma 2.4", "bitrate_mbps": 50.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af \"loudnorm=I=-24:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 -t 24.00 ikea_the_living_room_unfolds_linear_broadcast_mezzanine.mov"}, {"id": "ctv_streaming", "label": "CTV Streaming (VAST 4.2 Mezzanine + 15M MP4)", "container": "MP4 (ISO BMFF)", "video_codec": "H.264 High@L4.1 (CABAC)", "resolution": "1920x1080", "fps": "24", "loudness_target": "-24.0 LKFS / -2.0 dBTP (EBU R128)", "color_space": "Rec.709 (1-1-1)", "bitrate_mbps": 15.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 15M -maxrate 18M -bufsize 30M -pix_fmt yuv420p -af \"loudnorm=I=-24:TP=-2.0:LRA=7\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart ikea_the_living_room_unfolds_ctv_vast42_15m.mp4"}, {"id": "youtube_instream", "label": "YouTube InStream (1080p24 High Bitrate)", "container": "MP4 (FastStart)", "video_codec": "H.264 High@L4.2", "resolution": "1920x1080", "fps": "24", "loudness_target": "-14.0 LUFS / -1.0 dBTP", "color_space": "Rec.709 (bt709)", "bitrate_mbps": 20.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.2 -b:v 20M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -af \"loudnorm=I=-14:TP=-1.0:LRA=11\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart ikea_the_living_room_unfolds_youtube_instream.mp4"}, {"id": "social_9_16", "label": "Social 9:16 (Reels / TikTok / Shorts)", "container": "MP4 (Vertical 9:16)", "video_codec": "H.264 High@L4.1", "resolution": "1080x1920", "fps": "24", "loudness_target": "-14.0 LUFS / -1.0 dBTP", "color_space": "Rec.709", "bitrate_mbps": 12.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"crop=ih*9/16:ih,scale=1080:1920,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 12M -pix_fmt yuv420p -af \"loudnorm=I=-14:TP=-1.0:LRA=11\" -c:a aac -b:a 256k -ar 48000 -movflags +faststart ikea_the_living_room_unfolds_social_9x16.mp4"}, {"id": "theatrical_preshow", "label": "Theatrical Pre-Show (2K DCI Flat JPEG2000)", "container": "SMPTE DCP (MXF)", "video_codec": "JPEG2000 XYZ 12-bit 250Mbps", "resolution": "1998x1080", "fps": "24", "loudness_target": "-27.0 LKFS / 82 dBC", "color_space": "XYZ D65 2.6 Gamma", "bitrate_mbps": 250.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1998:1080:force_original_aspect_ratio=decrease,pad=1998:1080:(ow-iw)/2:(oh-ih)/2\" -c:v libopenjpeg -pix_fmt xyz12le -b:v 250M -r 24 -af \"loudnorm=I=-27:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 ikea_the_living_room_unfolds_dci_2k_flat.mxf"}], "editorial_conform_sha256": "f7687481f92347b034b3214423b864aa7387cf2ad19c0c78022eb31488ca7c17"};
-    const V226_BRAND_STATE = {"manifest_version": "2.26.0", "revision_tag": "rev-01", "domain_key": "architectural_sanctuary", "brand_safety_score": 100.0, "blocking_violations_count": 0, "brand_rules": [{"rule_id": "BR-001", "category": "palette_delta_e", "max_delta_e": 3.5, "forbidden_terms": [], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-002", "category": "forbidden_term", "max_delta_e": 3.5, "forbidden_terms": ["unbreakable", "reckless", "clearance sale", "guaranteed miracle", "100% cure", "illegal street race", "zero side effects", "zero-risk returns"], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-003", "category": "hero_screen_time", "max_delta_e": 3.5, "forbidden_terms": [], "min_hero_sec": 2.0, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-004", "category": "endcard_hold", "max_delta_e": 3.5, "forbidden_terms": [], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-005", "category": "claims_regulatory", "max_delta_e": 3.5, "forbidden_terms": ["guaranteed cure", "miracle results", "scientifically proven to cure", "fdapproved miracle", "zero side effects"], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}], "violations": [{"scene_index": 1, "scene_title": "The Awakening Box", "category": "BRAND_COMPLIANCE", "severity": "PASS", "delta_e": 0.2, "kelvin_cct": 4800, "detail": "\u0394E=0.20 (<=2.5) \u00b7 CCT 4800K \u00b7 Brand claims & logo safe", "remediation": "Verified"}, {"scene_index": 2, "scene_title": "The Hyper-Kinetic Self-Assembly", "category": "BRAND_COMPLIANCE", "severity": "PASS", "delta_e": 0.1, "kelvin_cct": 3200, "detail": "\u0394E=0.10 (<=2.5) \u00b7 CCT 3200K \u00b7 Brand claims & logo safe", "remediation": "Verified"}, {"scene_index": 3, "scene_title": "Upholstery & Soft Architecture", "category": "BRAND_COMPLIANCE", "severity": "PASS", "delta_e": 0.41, "kelvin_cct": 4800, "detail": "\u0394E=0.41 (<=2.5) \u00b7 CCT 4800K \u00b7 Brand claims & logo safe", "remediation": "Verified"}, {"scene_index": 4, "scene_title": "The Final Flourish & The ASMR Stillness", "category": "BRAND_COMPLIANCE", "severity": "PASS", "delta_e": 0.2, "kelvin_cct": 3200, "detail": "\u0394E=0.20 (<=2.5) \u00b7 CCT 3200K \u00b7 Brand claims & logo safe", "remediation": "Verified"}], "patch_operations": [{"patch_id": "PATCH-001", "source_review_note_id": "REV-ARCH-S01-01", "scene_number": 1, "target_field": "prompt_copy", "old_value": "A locked-off wide-angle architectural shot captures an empty, pr", "new_value": "Review Edit Delta [Scene 1 'The Awakening Box' @ 00:00:03:05]: Refine camera framing and blocking centered at frame coordinates (0.50, 0.46): Architectural wide-to-medium axial reveal and plumb vertical perspective verified. Preserve <image_1> character identity and <image_2> environment invariants.", "rationale": "Architectural wide-to-medium axial reveal and plumb vertical perspective verified.", "status": "proposed"}, {"patch_id": "PATCH-002", "source_review_note_id": "REV-ARCH-S02-01", "scene_number": 2, "target_field": "lighting_kelvin", "old_value": "5600K", "new_value": "4800K", "rationale": "Daylight shaft balance across pale ash flooring and matte limewashed walls approved.", "status": "proposed"}, {"patch_id": "PATCH-003", "source_review_note_id": "REV-ARCH-S03-01", "scene_number": 3, "target_field": "brand_palette", "old_value": "#1E293B", "new_value": "#1E293B", "rationale": "Bespoke furniture geometry, textile drape, and brand color palette fidelity signed off.", "status": "proposed"}, {"patch_id": "PATCH-004", "source_review_note_id": "REV-ARCH-S04-01", "scene_number": 4, "target_field": "audio_lufs", "old_value": "-23.0 LUFS", "new_value": "-24.0 LUFS", "rationale": "Acoustic room-tone transition from resonant space to dampened sanctuary cleared.", "status": "proposed"}], "blast_radius": {"delta_runtime_sec": 0.0, "delta_aicp_usd": 0.0, "delta_compute_usd": 0.0, "delta_vfx_bid_usd": 0.0, "delta_wrap_variance_usd": 0.0, "otio_checks_impacted": [], "requires_re_render": false}, "rollback_snapshot_sha256": "bd81b1d8fd375fd31b3861f9125b8c439df358d236322abf4770a4127ba9e6e0", "project_title": "IKEA: The Living Room Unfolds", "base_bible_sha256": "bd81b1d8fd375fd31b3861f9125b8c439df358d236322abf4770a4127ba9e6e0", "compliance_score": 100.0, "brand_swatches": [{"slot": "BRAND-SW-01", "role": "Primary Ground", "target_hex": "#1E293B", "measured_hex": "#1C2B3C", "delta_e": 0.2, "threshold_delta_e": 2.5, "passed": true}, {"slot": "BRAND-SW-02", "role": "Hero Accent", "target_hex": "#F59E0B", "measured_hex": "#F69D0A", "delta_e": 0.1, "threshold_delta_e": 2.5, "passed": true}, {"slot": "BRAND-SW-03", "role": "Warm Highlight", "target_hex": "#0284C7", "measured_hex": "#0680C8", "delta_e": 0.41, "threshold_delta_e": 2.5, "passed": true}, {"slot": "BRAND-SW-04", "role": "Text / Spec", "target_hex": "#F8FAFC", "measured_hex": "#F6FCFB", "delta_e": 0.2, "threshold_delta_e": 2.5, "passed": true}], "scene_snapshots": [{"scene_index": 1, "scene_title": "The Awakening Box", "duration_seconds": 6.0, "kelvin_cct": 4800, "lens_mm": "35mm", "prompt_excerpt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matc", "delta_e": 0.2, "aicp_scene_cost_usd": 11100.0}, {"scene_index": 2, "scene_title": "The Hyper-Kinetic Self-Assembly", "duration_seconds": 6.0, "kelvin_cct": 3200, "lens_mm": "35mm", "prompt_excerpt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-", "delta_e": 0.1, "aicp_scene_cost_usd": 11100.0}, {"scene_index": 3, "scene_title": "Upholstery & Soft Architecture", "duration_seconds": 6.0, "kelvin_cct": 4800, "lens_mm": "35mm", "prompt_excerpt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its de", "delta_e": 0.41, "aicp_scene_cost_usd": 11100.0}, {"scene_index": 4, "scene_title": "The Final Flourish & The ASMR Stillness", "duration_seconds": 6.0, "kelvin_cct": 3200, "lens_mm": "35mm", "prompt_excerpt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element\u2014a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>\u2014descends smo", "delta_e": 0.2, "aicp_scene_cost_usd": 11100.0}], "delta_e_threshold": 2.5, "fps": 24, "fail_count": 0, "warn_count": 0, "gate_status": "PASS", "brand_revision_sha256": "45ff2bd5346615c1997d4a1a294ba00c0ccda2fc90716155790a693125b76a30"};
+    const V226_CONFORM_STATE = {"manifest_version": "2.26.0", "domain_key": "architectural_sanctuary", "ad_id_root": "ARCH6680829H", "head_slate_tc": "00:59:50:00", "two_pop_tc": "00:59:58:00", "ffoa_tc": "01:00:00:00", "scte35_splice_pts_ticks": 326880000, "total_program_frames": 768, "max_drift_frames": 0, "conform_locked": true, "timecode_offsets": [{"scene_index": 1, "nle_tc_in": "00:00:00:00", "nle_tc_out": "00:00:08:00", "ffoa_tc_in": "01:00:00:00", "ffoa_tc_out": "01:00:08:00", "vfx_pull_start_frame": 1001, "vfx_pull_end_frame": 1208, "promoted_take_id": "SC01_T1", "drift_frames": 0, "status": "locked"}, {"scene_index": 2, "nle_tc_in": "00:00:08:00", "nle_tc_out": "00:00:16:00", "ffoa_tc_in": "01:00:08:00", "ffoa_tc_out": "01:00:16:00", "vfx_pull_start_frame": 1001, "vfx_pull_end_frame": 1208, "promoted_take_id": "SC02_T2", "drift_frames": 0, "status": "locked"}, {"scene_index": 3, "nle_tc_in": "00:00:16:00", "nle_tc_out": "00:00:24:00", "ffoa_tc_in": "01:00:16:00", "ffoa_tc_out": "01:00:24:00", "vfx_pull_start_frame": 1001, "vfx_pull_end_frame": 1208, "promoted_take_id": "SC03_T2", "drift_frames": 0, "status": "locked"}, {"scene_index": 4, "nle_tc_in": "00:00:24:00", "nle_tc_out": "00:00:32:00", "ffoa_tc_in": "01:00:24:00", "ffoa_tc_out": "01:00:32:00", "vfx_pull_start_frame": 1001, "vfx_pull_end_frame": 1208, "promoted_take_id": "SC04_T1", "drift_frames": 0, "status": "locked"}], "mezzanine_profiles": [{"destination": "linear_broadcast", "ad_id_code": "ARCH6680829H", "resolution_px": "1920x1080", "aspect_ratio": "16:9", "codec_container": "MXF OP1a / ProRes 422 HQ", "video_bitrate_mbps": 50.0, "audio_lufs_target": -23.0, "safe_title_pct": 90.0, "ffmpeg_transcode_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af \"loudnorm=I=-23.0:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 -metadata title=\"ARCH6680829H\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829H_linear.mxf", "clearcast_arpp_required": true}, {"destination": "ctv_streaming", "ad_id_code": "ARCH6680829HC", "resolution_px": "1920x1080", "aspect_ratio": "16:9", "codec_container": "MP4 / H.264 High@L4.1", "video_bitrate_mbps": 15.0, "audio_lufs_target": -23.0, "safe_title_pct": 93.0, "ffmpeg_transcode_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 15M -pix_fmt yuv420p -af \"loudnorm=I=-23.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"ARCH6680829HC\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829HC_ctv_streaming.mp4", "clearcast_arpp_required": true}, {"destination": "youtube_instream", "ad_id_code": "ARCH6680829HY", "resolution_px": "1920x1080", "aspect_ratio": "16:9", "codec_container": "MP4 / H.264 High@L4.2", "video_bitrate_mbps": 20.0, "audio_lufs_target": -14.0, "safe_title_pct": 93.0, "ffmpeg_transcode_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 20M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"ARCH6680829HY\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829HY_youtube_instream.mp4", "clearcast_arpp_required": false}, {"destination": "social_vertical_9x16", "ad_id_code": "ARCH6680829HV", "resolution_px": "1080x1920", "aspect_ratio": "9:16", "codec_container": "MP4 / H.264 High@L4.1", "video_bitrate_mbps": 12.0, "audio_lufs_target": -14.0, "safe_title_pct": 90.0, "ffmpeg_transcode_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"crop=ih*9/16:ih,scale=1080:1920,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 12M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=11\" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -metadata title=\"ARCH6680829HV\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829HV_9x16.mp4", "clearcast_arpp_required": false}], "vast_beacons": [{"event_name": "start", "offset_sec": 0.0, "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&event=start&cb=[CACHEBUSTING]"}, {"event_name": "firstQuartile", "offset_sec": 8.0, "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&event=firstQuartile&cb=[CACHEBUSTING]"}, {"event_name": "midpoint", "offset_sec": 16.0, "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&event=midpoint&cb=[CACHEBUSTING]"}, {"event_name": "thirdQuartile", "offset_sec": 24.0, "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&event=thirdQuartile&cb=[CACHEBUSTING]"}, {"event_name": "complete", "offset_sec": 32.0, "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&event=complete&cb=[CACHEBUSTING]"}, {"event_name": "skip", "offset_sec": 5.0, "tracking_url_template": "https://track.omni-adserver.example/vast42?ad_id=ARCH6680829H&event=skip&cb=[CACHEBUSTING]"}], "scene_locks": [{"scene_number": 1, "nle_duration_frames": 192, "vfx_cut_frames": 192, "audio_stem_frames": 192, "subtitle_span_ok": true, "frame_delta": 0, "conform_status": "locked"}, {"scene_number": 2, "nle_duration_frames": 192, "vfx_cut_frames": 192, "audio_stem_frames": 192, "subtitle_span_ok": true, "frame_delta": 0, "conform_status": "locked"}, {"scene_number": 3, "nle_duration_frames": 192, "vfx_cut_frames": 192, "audio_stem_frames": 192, "subtitle_span_ok": true, "frame_delta": 0, "conform_status": "locked"}, {"scene_number": 4, "nle_duration_frames": 192, "vfx_cut_frames": 192, "audio_stem_frames": 192, "subtitle_span_ok": true, "frame_delta": 0, "conform_status": "locked"}], "project_title": "IKEA: The Living Room Unfolds", "project_slug": "ikea_the_living_room_unfolds", "fps": 24, "nle_base_tc": "00:00:00:00", "exr_start_frame": 1001, "scene_conforms": [{"scene_index": 1, "scene_title": "The Awakening Box", "duration_seconds": 8.0, "duration_frames": 192, "nle_in_frame": 0, "nle_out_frame": 192, "nle_tc_in": "00:00:00:00", "nle_tc_out": "00:00:08:00", "program_tc_in": "01:00:00:00", "program_tc_out": "01:00:08:00", "exr_frame_start": 1001, "exr_frame_end": 1208, "exr_handles": 8, "promoted_take_id": "SC01_T1", "source_tape": "SC01_T1", "clip_name": "ikea_the_living_room_unfolds_SC01_SC01_T1.exr", "drift_frames": 0, "conform_status": "LOCKED"}, {"scene_index": 2, "scene_title": "The Hyper-Kinetic Self-Assembly", "duration_seconds": 8.0, "duration_frames": 192, "nle_in_frame": 192, "nle_out_frame": 384, "nle_tc_in": "00:00:08:00", "nle_tc_out": "00:00:16:00", "program_tc_in": "01:00:08:00", "program_tc_out": "01:00:16:00", "exr_frame_start": 1001, "exr_frame_end": 1208, "exr_handles": 8, "promoted_take_id": "SC02_T2", "source_tape": "SC02_T2", "clip_name": "ikea_the_living_room_unfolds_SC02_SC02_T2.exr", "drift_frames": 0, "conform_status": "LOCKED"}, {"scene_index": 3, "scene_title": "Upholstery & Soft Architecture", "duration_seconds": 8.0, "duration_frames": 192, "nle_in_frame": 384, "nle_out_frame": 576, "nle_tc_in": "00:00:16:00", "nle_tc_out": "00:00:24:00", "program_tc_in": "01:00:16:00", "program_tc_out": "01:00:24:00", "exr_frame_start": 1001, "exr_frame_end": 1208, "exr_handles": 8, "promoted_take_id": "SC03_T2", "source_tape": "SC03_T2", "clip_name": "ikea_the_living_room_unfolds_SC03_SC03_T2.exr", "drift_frames": 0, "conform_status": "LOCKED"}, {"scene_index": 4, "scene_title": "The Final Flourish & The ASMR Stillness", "duration_seconds": 8.0, "duration_frames": 192, "nle_in_frame": 576, "nle_out_frame": 768, "nle_tc_in": "00:00:24:00", "nle_tc_out": "00:00:32:00", "program_tc_in": "01:00:24:00", "program_tc_out": "01:00:32:00", "exr_frame_start": 1001, "exr_frame_end": 1208, "exr_handles": 8, "promoted_take_id": "SC04_T1", "source_tape": "SC04_T1", "clip_name": "ikea_the_living_room_unfolds_SC04_SC04_T1.exr", "drift_frames": 0, "conform_status": "LOCKED"}], "total_frames": 768, "total_runtime_seconds": 32.0, "lfoa_tc": "01:00:32:00", "ad_id": "ARCH6680829H", "drift_frames": 0, "reconciliation_status": "CONFORM_LOCKED", "destination_profiles": [{"id": "linear_broadcast", "label": "Linear Broadcast (MXF OP1a / ProRes 422 HQ)", "ad_id_code": "ARCH6680829H", "container": "MXF OP1a / ProRes 422 HQ", "video_codec": "MXF OP1a / ProRes 422 HQ", "resolution": "1920x1080", "aspect_ratio": "16:9", "loudness_target": "-23.0 LKFS", "color_space": "Rec.709", "bitrate_mbps": 50.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -af \"loudnorm=I=-23.0:TP=-2.0:LRA=7\" -c:a pcm_s24le -ar 48000 -metadata title=\"ARCH6680829H\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829H_linear.mxf"}, {"id": "ctv_streaming", "label": "Ctv Streaming (MP4 / H.264 High@L4.1)", "ad_id_code": "ARCH6680829HC", "container": "MP4 / H.264 High@L4.1", "video_codec": "MP4 / H.264 High@L4.1", "resolution": "1920x1080", "aspect_ratio": "16:9", "loudness_target": "-23.0 LKFS", "color_space": "Rec.709", "bitrate_mbps": 15.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 15M -pix_fmt yuv420p -af \"loudnorm=I=-23.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"ARCH6680829HC\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829HC_ctv_streaming.mp4"}, {"id": "youtube_instream", "label": "Youtube Instream (MP4 / H.264 High@L4.2)", "ad_id_code": "ARCH6680829HY", "container": "MP4 / H.264 High@L4.2", "video_codec": "MP4 / H.264 High@L4.2", "resolution": "1920x1080", "aspect_ratio": "16:9", "loudness_target": "-14.0 LKFS", "color_space": "Rec.709", "bitrate_mbps": 20.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"scale=1920:1080,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 20M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=9\" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title=\"ARCH6680829HY\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829HY_youtube_instream.mp4"}, {"id": "social_vertical_9x16", "label": "Social Vertical 9X16 (MP4 / H.264 High@L4.1)", "ad_id_code": "ARCH6680829HV", "container": "MP4 / H.264 High@L4.1", "video_codec": "MP4 / H.264 High@L4.1", "resolution": "1080x1920", "aspect_ratio": "9:16", "loudness_target": "-14.0 LKFS", "color_space": "Rec.709", "bitrate_mbps": 12.0, "ffmpeg_cmd": "ffmpeg -y -i ikea_the_living_room_unfolds_master.mov -vf \"crop=ih*9/16:ih,scale=1080:1920,fps=24\" -c:v libx264 -profile:v high -level 4.1 -b:v 12M -pix_fmt yuv420p -af \"loudnorm=I=-14.0:TP=-1.0:LRA=11\" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -metadata title=\"ARCH6680829HV\" -t 32.00 ikea_the_living_room_unfolds_ARCH6680829HV_9x16.mp4"}], "editorial_conform_sha256": "6a4bfad1639803fc69c9d14c1a9aff580a45c9ca845144e7b8e7486def1792ef"};
+    const V226_BRAND_STATE = {"manifest_version": "2.26.0", "revision_tag": "rev-01", "domain_key": "architectural_sanctuary", "brand_safety_score": 100.0, "blocking_violations_count": 0, "brand_rules": [{"rule_id": "BR-001", "category": "palette_delta_e", "max_delta_e": 3.5, "forbidden_terms": [], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-002", "category": "forbidden_term", "max_delta_e": 3.5, "forbidden_terms": ["unbreakable", "reckless", "clearance sale", "guaranteed miracle", "100% cure", "illegal street race", "zero side effects", "zero-risk returns"], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-003", "category": "hero_screen_time", "max_delta_e": 3.5, "forbidden_terms": [], "min_hero_sec": 2.0, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-004", "category": "endcard_hold", "max_delta_e": 3.5, "forbidden_terms": [], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}, {"rule_id": "BR-005", "category": "claims_regulatory", "max_delta_e": 3.5, "forbidden_terms": ["guaranteed cure", "miracle results", "scientifically proven to cure", "fdapproved miracle", "zero side effects"], "min_hero_sec": 1.5, "min_endcard_hold_sec": 1.5, "primary_brand_hex": "#1E293B"}], "violations": [{"scene_index": 1, "scene_number": 1, "scene_title": "The Awakening Box", "category": "BRAND_COMPLIANCE", "rule_category": "brand_compliance", "severity": "PASS", "delta_e": 0.0, "kelvin_cct": 5600, "measured_value": "\u0394E=0.00, CCT=5600K", "expected_bound": "\u0394E<=3.5", "detail": "\u0394E=0.00 (<=3.5) \u00b7 CCT 5600K \u00b7 Brand claims & logo safe", "remediation": "Verified"}, {"scene_index": 2, "scene_number": 2, "scene_title": "The Hyper-Kinetic Self-Assembly", "category": "PALETTE_DELTA_E", "rule_category": "palette_delta_e", "severity": "WARN", "delta_e": 64.91, "kelvin_cct": 5600, "measured_value": "\u0394E=64.91, CCT=5600K", "expected_bound": "\u0394E<=3.5", "detail": "Chromatic/CCT watch: \u0394E=64.91, CCT=5600K (target 3200-5600K)", "remediation": "Adjust Kelvin CCT / swatch or apply revision patch"}, {"scene_index": 3, "scene_number": 3, "scene_title": "Upholstery & Soft Architecture", "category": "PALETTE_DELTA_E", "rule_category": "palette_delta_e", "severity": "WARN", "delta_e": 33.78, "kelvin_cct": 5600, "measured_value": "\u0394E=33.78, CCT=5600K", "expected_bound": "\u0394E<=3.5", "detail": "Chromatic/CCT watch: \u0394E=33.78, CCT=5600K (target 3200-5600K)", "remediation": "Adjust Kelvin CCT / swatch or apply revision patch"}, {"scene_index": 4, "scene_number": 4, "scene_title": "The Final Flourish & The ASMR Stillness", "category": "PALETTE_DELTA_E", "rule_category": "palette_delta_e", "severity": "WARN", "delta_e": 75.37, "kelvin_cct": 5600, "measured_value": "\u0394E=75.37, CCT=5600K", "expected_bound": "\u0394E<=3.5", "detail": "Chromatic/CCT watch: \u0394E=75.37, CCT=5600K (target 3200-5600K)", "remediation": "Adjust Kelvin CCT / swatch or apply revision patch"}], "patch_operations": [{"patch_id": "PATCH-001", "source_review_note_id": "REV-ARCH-S01-01", "scene_number": 1, "target_field": "prompt_copy", "old_value": "A locked-off wide-angle architectural shot captures an empty, pr", "new_value": "Review Edit Delta [Scene 1 'The Awakening Box' @ 00:00:03:05]: Refine camera framing and blocking centered at frame coordinates (0.50, 0.46): Architectural wide-to-medium axial reveal and plumb vertical perspective verified. Preserve <image_1> character identity and <image_2> environment invariants.", "rationale": "Architectural wide-to-medium axial reveal and plumb vertical perspective verified.", "status": "proposed"}, {"patch_id": "PATCH-002", "source_review_note_id": "REV-ARCH-S02-01", "scene_number": 2, "target_field": "lighting_kelvin", "old_value": "5600K", "new_value": "4800K", "rationale": "Daylight shaft balance across pale ash flooring and matte limewashed walls approved.", "status": "proposed"}, {"patch_id": "PATCH-003", "source_review_note_id": "REV-ARCH-S03-01", "scene_number": 3, "target_field": "brand_palette", "old_value": "#1E293B", "new_value": "#1E293B", "rationale": "Bespoke furniture geometry, textile drape, and brand color palette fidelity signed off.", "status": "proposed"}, {"patch_id": "PATCH-004", "source_review_note_id": "REV-ARCH-S04-01", "scene_number": 4, "target_field": "audio_lufs", "old_value": "-23.0 LUFS", "new_value": "-24.0 LUFS", "rationale": "Acoustic room-tone transition from resonant space to dampened sanctuary cleared.", "status": "proposed"}], "blast_radius": {"delta_runtime_sec": 0.0, "delta_aicp_usd": 0.0, "delta_compute_usd": 0.0, "delta_vfx_bid_usd": 0.0, "delta_wrap_variance_usd": 0.0, "otio_checks_impacted": [], "requires_re_render": false}, "rollback_snapshot_sha256": "df4d34e18e3a1b2a872f0efa91ac360983cc437ca953485c0037eeacf1413af5", "project_title": "IKEA: The Living Room Unfolds", "base_bible_sha256": "df4d34e18e3a1b2a872f0efa91ac360983cc437ca953485c0037eeacf1413af5", "compliance_score": 100.0, "brand_swatches": [{"slot": "BRAND-SW-01", "role": "Primary Ground", "target_hex": "#1E293B", "measured_hex": "#1E293B", "delta_e": 0.0, "threshold_delta_e": 3.5, "passed": true}, {"slot": "BRAND-SW-02", "role": "Hero Accent", "target_hex": "#1E293B", "measured_hex": "#F59E0B", "delta_e": 64.91, "threshold_delta_e": 3.5, "passed": false}, {"slot": "BRAND-SW-03", "role": "Warm Highlight", "target_hex": "#1E293B", "measured_hex": "#0284C7", "delta_e": 33.78, "threshold_delta_e": 3.5, "passed": false}, {"slot": "BRAND-SW-04", "role": "Text / Spec", "target_hex": "#1E293B", "measured_hex": "#F8FAFC", "delta_e": 75.37, "threshold_delta_e": 3.5, "passed": false}], "scene_snapshots": [{"scene_index": 1, "scene_title": "The Awakening Box", "duration_seconds": 8.0, "kelvin_cct": 5600, "lens_mm": "24mm", "prompt_excerpt": "A locked-off wide-angle architectural shot captures an empty, pristine Scandinavian room with pale blonde ash wood floors and sunlit white walls, based on the spatial layout of <image_2>. In the exact dead-center of the floor rests a sealed kraft cardboard IKEA flat-pack box matc", "delta_e": 0.0, "aicp_scene_cost_usd": 14800.0}, {"scene_index": 2, "scene_title": "The Hyper-Kinetic Self-Assembly", "duration_seconds": 8.0, "kelvin_cct": 5600, "lens_mm": "24mm", "prompt_excerpt": "A locked-off wide-angle architectural shot from the exact same fixed camera position in the empty Scandinavian room. Continuing at 1.0x real-time speed with no slow motion, the cardboard box flaps instantly burst fully open, laying flat on the blonde ash floor. In a rapid, hyper-", "delta_e": 64.91, "aicp_scene_cost_usd": 14800.0}, {"scene_index": 3, "scene_title": "Upholstery & Soft Architecture", "duration_seconds": 8.0, "kelvin_cct": 5600, "lens_mm": "35mm", "prompt_excerpt": "The locked-off wide-angle shot maintains unbroken continuous framing of the evolving Scandinavian room. At natural real-time 1.0x speed, a large textured oat-grey fabric two-seater sofa matching <image_3> unfolds with solid mechanical grace in the center-left living space, its de", "delta_e": 33.78, "aicp_scene_cost_usd": 14800.0}, {"scene_index": 4, "scene_title": "The Final Flourish & The ASMR Stillness", "duration_seconds": 8.0, "kelvin_cct": 5600, "lens_mm": "35mm", "prompt_excerpt": "The fixed wide-angle camera remains perfectly locked on the fully assembled Scandinavian living room under warm morning sunlight. Filmed at real-time 1.0x playback speed, the final missing element\u2014a vibrant mustard-yellow waffle-knit wool throw blanket from <image_3>\u2014descends smo", "delta_e": 75.37, "aicp_scene_cost_usd": 14800.0}], "delta_e_threshold": 3.5, "fps": 24, "fail_count": 0, "warn_count": 3, "gate_status": "PASS", "brand_revision_sha256": "9ee3905dc21d65b52822db226841faab444830fb9fc4db40ab64318518127fdb"};
     window.V226_CONFORM_STATE = V226_CONFORM_STATE;
     window.V226_BRAND_STATE = V226_BRAND_STATE;
 
@@ -56530,7 +56529,16 @@ AD-S04-01,4,24.1,27.3,The Final Flourish & The ASMR Stillness: Cool.,2.5,13.982,
       const draft = _v226PatchDrafts[sIdx] || {};
       if (durEl) durEl.value = draft.duration_seconds != null ? draft.duration_seconds : Number(base.duration_seconds || 6.0);
       if (kelEl) kelEl.value = draft.kelvin_cct != null ? draft.kelvin_cct : Number(base.kelvin_cct || 4800);
-      if (lensEl) lensEl.value = draft.lens_mm || String(base.lens_mm || '35mm');
+      if (lensEl) {
+        const targetLens = draft.lens_mm || String(base.lens_mm || '35mm');
+        if (!Array.from(lensEl.options).some((o) => o.value === targetLens)) {
+          const opt = document.createElement('option');
+          opt.value = targetLens;
+          opt.textContent = targetLens;
+          lensEl.appendChild(opt);
+        }
+        lensEl.value = targetLens;
+      }
       if (prEl) prEl.value = draft.prompt_override != null ? draft.prompt_override : String(base.prompt_excerpt || '');
       window.simulateV226RevisionBlastRadius();
     };
@@ -56741,7 +56749,63 @@ AD-S04-01,4,24.1,27.3,The Final Flourish & The ASMR Stillness: Cool.,2.5,13.982,
     };
 
     window.downloadV226RevisionPatchJson = function() {
+      const snaps = V226_BRAND_STATE.scene_snapshots || [];
       const patches = Object.keys(_v226PatchDrafts).map((k) => _v226PatchDrafts[k]);
+      const patchOperations = [];
+      patches.forEach((d) => {
+        const sNum = Math.max(1, Number(d.scene_index || 1));
+        const base = snaps.find((s) => Number(s.scene_index) === sNum) || {};
+        const scPad = String(sNum).padStart(2, '0');
+        if (Math.abs(Number(d.duration_seconds || 6.0) - Number(base.duration_seconds || 6.0)) > 0.01) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-DURATION',
+            scene_number: sNum,
+            target_field: 'scene_duration',
+            old_value: String(Number(base.duration_seconds || 6.0)) + 's',
+            new_value: String(Number(d.duration_seconds)) + 's',
+            rationale: 'UX Simulator duration override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+        if (Math.abs(Number(d.kelvin_cct || 4800) - Number(base.kelvin_cct || 4800)) >= 1) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-KELVIN',
+            scene_number: sNum,
+            target_field: 'lighting_kelvin',
+            old_value: String(Number(base.kelvin_cct || 4800)) + 'K',
+            new_value: String(Number(d.kelvin_cct)) + 'K',
+            rationale: 'UX Simulator lighting Kelvin CCT override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+        if (String(d.lens_mm || '') !== String(base.lens_mm || '35mm')) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-LENS',
+            scene_number: sNum,
+            target_field: 'optical_lens',
+            old_value: String(base.lens_mm || '35mm'),
+            new_value: String(d.lens_mm),
+            rationale: 'UX Simulator focal length override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+        if (String(d.prompt_override || '').trim() !== String(base.prompt_excerpt || '').trim()) {
+          patchOperations.push({
+            patch_id: 'PATCH-SC' + scPad + '-PROMPT',
+            scene_number: sNum,
+            target_field: 'prompt_copy',
+            old_value: String(base.prompt_excerpt || ''),
+            new_value: String(d.prompt_override || ''),
+            rationale: 'UX Simulator prompt copy override for SC' + scPad,
+            status: 'proposed'
+          });
+        }
+      });
+      if (!patchOperations.length && Array.isArray(V226_BRAND_STATE.patch_operations)) {
+        V226_BRAND_STATE.patch_operations.forEach((op) => {
+          if (op && op.target_field) patchOperations.push(op);
+        });
+      }
       const payload = {
         patch_version: '2.26.0',
         project_title: V226_BRAND_STATE.project_title,
@@ -56754,6 +56818,7 @@ AD-S04-01,4,24.1,27.3,The Final Flourish & The ASMR Stillness: Cool.,2.5,13.982,
           estimated_aicp_cost_delta_usd: _v226SimCostDelta,
           simulated_compliance_score: _v226SimComplianceScore
         },
+        patch_operations: patchOperations,
         scene_patches: patches
       };
       _v226DownloadBlob(

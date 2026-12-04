@@ -13398,3 +13398,187 @@ class TestV226EditorialConformAndBrandRevision:
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
         assert {"ffmpeg_binary", "artifact_telemetry_parity"} <= check_names
+
+    def test_v226_adversary_regression_fixes(self, tmp_path: Path):
+        import json
+        import re
+        import xml.etree.ElementTree as ET
+        import omni_director
+        import omni_director.tools as omni_tools
+        from omni_director import verify_bundle_checksums
+        from omni_director.cli import _load_and_apply_patch_file, main as cli_main
+        from omni_director.schemas import (
+            BrandRuleCategoryEnum,
+            BrandSafetySeverityEnum,
+            BrandSafetyViolationSpec,
+            ConformCheckStatusEnum,
+            RevisionPatchOperationSpec,
+            RevisionPatchTargetEnum,
+        )
+        from omni_director.tools.brand_revision_engine import apply_revision_patches
+        from omni_director.tools.editorial_conform import (
+            _parse_scene_window,
+            export_conform_reconciliation_edl,
+            export_vast_4_2_xml,
+            synthesize_editorial_conform_manifest,
+        )
+        from omni_director.tools.html_hud_v226 import (
+            build_v226_hud_bundle,
+            synthesize_v226_brand_revision_state,
+            synthesize_v226_editorial_conform_state,
+        )
+
+        # 1. LIGHTING_KELVIN (4200) & AUDIO_LUFS (-16.0) on IKEA_ASMR_BIBLE update cct_kelvin & preserve -16.0 in broadcast_qc
+        ikea = get_preset_bible("ikea-asmr")
+        ikea_patches = [
+            RevisionPatchOperationSpec(
+                patch_id="PATCH-ADV-KELVIN",
+                scene_number=1,
+                target_field=RevisionPatchTargetEnum.LIGHTING_KELVIN,
+                old_value="5600K",
+                new_value="4200K",
+            ),
+            RevisionPatchOperationSpec(
+                patch_id="PATCH-ADV-LUFS",
+                scene_number=1,
+                target_field=RevisionPatchTargetEnum.AUDIO_LUFS,
+                old_value="-24.0 LUFS",
+                new_value="-16.0 LUFS",
+            ),
+        ]
+        ikea_patched, _ = apply_revision_patches(ikea, ikea_patches, rehydrate=True)
+        rig = ikea_patched.scenes[0].lighting_rig or ikea_patched.master_lighting_rig
+        assert rig is not None and rig.fixtures
+        assert all(f.cct_kelvin == 4200 for f in rig.fixtures)
+        assert ikea_patched.master_audio_mixer.master_lufs_target == -16.0
+        assert ikea_patched.master_broadcast_qc.loudness_compliance.target_integrated_lufs == -16.0
+
+        # 2. SCENE_DURATION on SEPHORA_EXTENSION_40S_BIBLE keeps Mode B <= 40s & preserves '+10s extension'
+        sephora = get_preset_bible("sephora-extension-40s")
+        sephora_patch = [
+            RevisionPatchOperationSpec(
+                patch_id="PATCH-ADV-MODEB",
+                scene_number=2,
+                target_field=RevisionPatchTargetEnum.SCENE_DURATION,
+                old_value="10s",
+                new_value="14s",
+            )
+        ]
+        sephora_patched, _ = apply_revision_patches(sephora, sephora_patch, rehydrate=True)
+        assert sephora_patched.total_runtime_seconds <= 40
+        assert "+10s extension" in sephora_patched.scenes[1].timestamp_range
+        assert "00:09 - 00:23" in sephora_patched.scenes[1].timestamp_range
+
+        # 3. cli.main(["--prompt", "...", "--apply-patch", ..., "--council", "-o", ...]) updates storyboard_preview.html cleanly & passes checksums
+        cli_patch_file = tmp_path / "adv_cli_patch.json"
+        cli_patch_file.write_text(
+            json.dumps([
+                RevisionPatchOperationSpec(
+                    patch_id="PATCH-ADV-CLI",
+                    scene_number=1,
+                    target_field=RevisionPatchTargetEnum.AUDIO_LUFS,
+                    old_value="-23.0 LUFS",
+                    new_value="-24.0 LUFS",
+                ).model_dump(mode="json")
+            ]),
+            encoding="utf-8",
+        )
+        cli_out_dir = tmp_path / "adv_cli_council"
+        assert cli_main([
+            "--prompt", "Nordic minimalist ceramic kettle on slate countertop",
+            "--apply-patch", str(cli_patch_file),
+            "--council",
+            "-o", str(cli_out_dir),
+        ]) == 0
+        assert (cli_out_dir / "storyboard_preview.html").is_file()
+        ok_chk, errs_chk = verify_bundle_checksums(cli_out_dir)
+        assert ok_chk is True and errs_chk == [], f"Checksum mismatch: {errs_chk}"
+
+        # 4. HUD state synthesis & JS patch_operations compatibility
+        drifted_bible = ikea.model_copy(deep=True)
+        drifted_bible.master_editorial_conform.max_drift_frames = 4
+        drifted_bible.master_editorial_conform.conform_locked = False
+        drifted_bible.master_editorial_conform.scene_locks[0].frame_delta = 4
+        drifted_bible.master_editorial_conform.scene_locks[0].conform_status = ConformCheckStatusEnum.DRIFT_BLOCKED
+        drifted_bible.master_editorial_conform.timecode_offsets[0].drift_frames = 4
+        drifted_bible.master_editorial_conform.timecode_offsets[0].status = ConformCheckStatusEnum.DRIFT_BLOCKED
+        ec_state = synthesize_v226_editorial_conform_state(drifted_bible)
+        assert ec_state["drift_frames"] == 4
+        assert ec_state["reconciliation_status"] == "DRIFT_BLOCKED"
+
+        adv_bible = ikea.model_copy(deep=True)
+        adv_bible.scenes[0].lighting_rig.fixtures[0].cct_kelvin = 3600
+        adv_bible.scenes[0].optical_lens.focal_length_mm = 65
+        adv_bible.master_brand_revision.blocking_violations_count = 0
+        adv_bible.master_brand_revision.violations = [
+            BrandSafetyViolationSpec(
+                violation_id="BRV-ADV-01",
+                scene_number=1,
+                rule_category=BrandRuleCategoryEnum.HERO_SCREEN_TIME,
+                severity=BrandSafetySeverityEnum.ADVISORY,
+                measured_value="1.2s",
+                expected_bound=">=1.5s",
+                remediation_patch_hint="Extend hero hold slightly.",
+            )
+        ]
+        br_state = synthesize_v226_brand_revision_state(adv_bible)
+        assert br_state["fail_count"] == 0
+        assert br_state["warn_count"] == 1
+        assert br_state["scene_snapshots"][0]["kelvin_cct"] == 3600
+        assert br_state["scene_snapshots"][0]["lens_mm"] == "65mm"
+
+        hud_v226 = build_v226_hud_bundle(adv_bible)
+        assert "patch_operations" in hud_v226["js"]
+        hud_patch_file = tmp_path / "hud_exported_patch.json"
+        hud_patch_file.write_text(
+            json.dumps({
+                "revision_tag": "rev-hud-01",
+                "patch_operations": [
+                    {
+                        "patch_id": "PATCH-HUD-01",
+                        "scene_number": 1,
+                        "target_field": "lighting_kelvin",
+                        "old_value": "3600K",
+                        "new_value": "4800K",
+                        "rationale": "HUD exported patch",
+                        "status": "proposed",
+                    }
+                ],
+            }),
+            encoding="utf-8",
+        )
+        hud_patched, hud_manifest = _load_and_apply_patch_file(adv_bible, hud_patch_file)
+        assert hud_manifest.patch_operations[0].status.value == "applied"
+        assert hud_patched.scenes[0].lighting_rig.fixtures[0].cct_kelvin == 4800
+
+        # 5. Re-exports in omni_director and omni_director.tools
+        for sym_name in (
+            "build_v226_hud_bundle",
+            "synthesize_v226_editorial_conform_state",
+            "synthesize_v226_brand_revision_state",
+        ):
+            assert hasattr(omni_director, sym_name), f"Missing in omni_director: {sym_name}"
+            assert hasattr(omni_tools, sym_name), f"Missing in omni_director.tools: {sym_name}"
+
+        # 6. export_vast_4_2_xml(..., fps=30.0), multiline project_title in EDL, and _parse_scene_window HH:MM:SS
+        ec_30_bible = ikea.model_copy(deep=True)
+        ec_30_bible.total_runtime_seconds = 30
+        ec_30_manifest = synthesize_editorial_conform_manifest(ec_30_bible, fps=30.0)
+        ec_30_manifest.total_program_frames = 900  # 30.0s @ 30fps (would be 37.5s @ 24fps)
+        vast_30 = export_vast_4_2_xml(ec_30_bible, manifest=ec_30_manifest, fps=30.0)
+        vast_30_root = ET.fromstring(vast_30)
+        assert vast_30_root.findtext(".//Linear/Duration") == "00:00:30"
+
+        ml_bible = ikea.model_copy(deep=True)
+        ml_bible.project_title = "Line One\nLine Two\r\nLine Three"
+        edl_ml = export_conform_reconciliation_edl(ml_bible)
+        title_line = edl_ml.splitlines()[0]
+        assert title_line.startswith("TITLE: LINE ONE LINE TWO LINE THREE")
+
+        hms_scene = ScenePromptSpec(
+            scene_index=1,
+            timestamp_range="00:01:05 - 00:01:15",
+            scene_title="HMS Check",
+        )
+        t0, t1 = _parse_scene_window(hms_scene, 1, 1, 10.0)
+        assert (t0, t1) == (65.0, 75.0)

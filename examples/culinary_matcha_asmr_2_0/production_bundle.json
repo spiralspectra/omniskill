@@ -5553,7 +5553,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Artisanal Japanese Culinary Ceremonial M",
-        "creation_date": "2026-12-04T09:42:11.638652+00:00",
+        "creation_date": "2026-12-04T09:53:07.879491+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5561,7 +5561,7 @@
             "xxhash64": "9e4da76b3779cac8",
             "sha1": "797042c271b4e7662ecd473a5e8a003233b60094",
             "md5": "20a6cf1e65a6f0462e8eab05bbfc21d0",
-            "hash_timestamp": "2026-12-04T09:42:11.638641+00:00"
+            "hash_timestamp": "2026-12-04T09:53:07.879480+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5569,7 +5569,7 @@
             "xxhash64": "878e85010224a769",
             "sha1": "f55f1b4a8e3e093dc76c0efd5ba1e227dc40e188",
             "md5": "de765bb3eacdf579e0c7116ec82362fe",
-            "hash_timestamp": "2026-12-04T09:42:11.638649+00:00"
+            "hash_timestamp": "2026-12-04T09:53:07.879488+00:00"
           }
         ]
       }
@@ -5625,7 +5625,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Artisanal Japanese Culinary Ceremonial M",
-        "creation_date": "2026-12-04T09:42:11.638652+00:00",
+        "creation_date": "2026-12-04T09:53:07.879491+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5633,7 +5633,7 @@
             "xxhash64": "9e4da76b3779cac8",
             "sha1": "797042c271b4e7662ecd473a5e8a003233b60094",
             "md5": "20a6cf1e65a6f0462e8eab05bbfc21d0",
-            "hash_timestamp": "2026-12-04T09:42:11.638641+00:00"
+            "hash_timestamp": "2026-12-04T09:53:07.879480+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5641,7 +5641,7 @@
             "xxhash64": "878e85010224a769",
             "sha1": "f55f1b4a8e3e093dc76c0efd5ba1e227dc40e188",
             "md5": "de765bb3eacdf579e0c7116ec82362fe",
-            "hash_timestamp": "2026-12-04T09:42:11.638649+00:00"
+            "hash_timestamp": "2026-12-04T09:53:07.879488+00:00"
           }
         ]
       }
@@ -14954,14 +14954,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.6 | dE2000=1.51 | ev_delta=+0.05EV | status=out_of_gamut]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-980a7127",
+      "bag_id": "bag-afe5bd30",
       "bagit_version": "1.0",
-      "payload_oxum": "5361090.192",
+      "payload_oxum": "5369824.192",
       "retention_tier": "agency_90_day",
       "total_artifacts": 192,
       "verified_artifacts": 192,
       "missing_artifacts": 0,
-      "total_payload_bytes": 5361090,
+      "total_payload_bytes": 5369824,
       "estimated_media_footprint_gb": 1.805,
       "rights_expiry_iso": "2027-03-04",
       "vault_summaries": [
@@ -14970,7 +14970,7 @@
           "folder_name": "01_Editorial_Timelines",
           "artifact_count": 43,
           "verified_count": 43,
-          "total_bytes": 97365
+          "total_bytes": 97599
         },
         {
           "department": "02_Camera_Optics_VP",
@@ -14984,7 +14984,7 @@
           "folder_name": "03_Color_VFX_HDR",
           "artifact_count": 37,
           "verified_count": 37,
-          "total_bytes": 3678979
+          "total_bytes": 3686531
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -15005,7 +15005,7 @@
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 13,
           "verified_count": 13,
-          "total_bytes": 1256878
+          "total_bytes": 1257826
         }
       ],
       "entries": [
@@ -15116,7 +15116,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "bdb7e044b9abd1ddfcdc8b32ca7c4d53c05ab824e643fccad262819bed45f4ac",
+          "sha256_digest": "e9a3a8988edb88d8b29edff7ad3828c9f28e3927276d3a05ca406bddcd7d1c88",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15156,7 +15156,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "842eb7d8c1e4ade6341ba66f28e6d8fa0a8383c14d49cf2361ab553627dda394",
+          "sha256_digest": "52a82b655ba2399de12a5f9bb32bffeaa0e763b54bb9b52ae79da29a8efa9c3d",
           "size_bytes": 2807,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15276,8 +15276,8 @@
         {
           "filename": "conform_reconciliation_edl.edl",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "04b505f0810289905378f890f13970afdb01598eb6b65c16f601b41305e4aa80",
-          "size_bytes": 929,
+          "sha256_digest": "e7ecb4b191b1168793a8fd3f1acc89b838b1a95c40b888150d318642b6b8f4d7",
+          "size_bytes": 1163,
           "present_on_disk": true,
           "mime_type": "text/plain"
         },
@@ -15300,7 +15300,7 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "9fcf79a4fe38fc8fd50f9f8bac3c70668d538c69f0e4acd9d3456ff234474b61",
+          "sha256_digest": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
           "size_bytes": 191336,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15308,7 +15308,7 @@
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "9fcf79a4fe38fc8fd50f9f8bac3c70668d538c69f0e4acd9d3456ff234474b61",
+          "sha256_digest": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
           "size_bytes": 191336,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15316,7 +15316,7 @@
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "14d6e4f9d4edcc746c78c2738f872296a8f0f102b1020c694a9e5b69b50cadb4",
+          "sha256_digest": "850a82684dd0ce463ffcd9a7813ab2c23fe961498baa023b01c27b472e3412b1",
           "size_bytes": 94475,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15860,8 +15860,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "27d91656e1451c3ad7b364f0cc6ca55345f18689ed4b35cec2e2a82a49ffad3c",
-          "size_bytes": 843979,
+          "sha256_digest": "9523d00e498b243f90c5ae712c0019180992e279e2c0027844e828078c791526",
+          "size_bytes": 844927,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -16004,7 +16004,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "5e9318c06c3177b614587d70fec69ae28a6ec361d3f7fea3612c482697ea7242",
+          "sha256_digest": "455c3fc572d5fc9e02437605e5891c6bc161f9a73c2525aadf621397cfca99f0",
           "size_bytes": 1958,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16012,7 +16012,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ec813b3c4a9ae9eb72701bc0499819086a1e5ff92d5ad5bcef23e704bf4afbf3",
+          "sha256_digest": "9291b15e6a25007264f267880f5328f8418729822b666ff4b00eed6911c2373b",
           "size_bytes": 1228,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16108,7 +16108,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "afeb29ce44c577a74bcdfecf85c2090bf7f6e329e93a01ccb3f4b8547a672764",
+          "sha256_digest": "fd13116c435d00c12fb2560727701768883f2aed96e3685a3572142bbbaac40a",
           "size_bytes": 2028,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16212,8 +16212,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "d61c76f27a05248d6bd773cdbf5489a004e7340b562d746c355cb8e89521f3ab",
-          "size_bytes": 2451960,
+          "sha256_digest": "44c73c013068820440ab2e95cbc909b8936f7f7d749a7d0b27f00ba141c7be12",
+          "size_bytes": 2459512,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -16547,7 +16547,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-980a7127 | SC01 | tier=agency_90_day | assets=192 | oxum=5361090.192 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-afe5bd30 | SC01 | tier=agency_90_day | assets=192 | oxum=5369824.192 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Culinary Asmr Sanctuary",
@@ -19284,7 +19284,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "df0250533ee342991468dc85668839907cc37618da34bd82b1088a9222f11c5f"
+      "rollback_snapshot_sha256": "58cf3d8a0c1ac85fc91c54458d2d55400988c72f7396faf138846c6cf69af0a0"
     }
   },
   "storyboard_html_path": "examples/culinary_matcha_asmr_2_0/storyboard_preview.html",
@@ -19459,8 +19459,8 @@
         "shutter_angle_reward": 5.0,
         "craft_camera_configured": true,
         "image_refs_detected": [
-          "<image_2>",
-          "<image_1>"
+          "<image_1>",
+          "<image_2>"
         ],
         "healing_history": {
           "applied_patches": [
@@ -19773,9 +19773,9 @@
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "11682712-8709-43be-bdf6-9f8910b2f67d",
+    "session_id": "b6896fa9-9365-44cc-8ba9-dac125361eaa",
     "project_title": "Artisanal Japanese Culinary Ceremonial M",
-    "timestamp": "2026-12-04T09:42:11.635465+00:00",
+    "timestamp": "2026-12-04T09:53:07.876199+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -19785,62 +19785,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-04T09:42:11.635486+00:00",
-        "end_time": "2026-12-04T09:42:11.636215+00:00",
-        "duration_ms": 0.73,
+        "start_time": "2026-12-04T09:53:07.876219+00:00",
+        "end_time": "2026-12-04T09:53:07.876959+00:00",
+        "duration_ms": 0.74,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-04T09:42:11.636230+00:00",
-        "end_time": "2026-12-04T09:42:11.671816+00:00",
-        "duration_ms": 35.58,
+        "start_time": "2026-12-04T09:53:07.876983+00:00",
+        "end_time": "2026-12-04T09:53:07.913091+00:00",
+        "duration_ms": 36.11,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-04T09:42:11.672061+00:00",
-        "end_time": "2026-12-04T09:42:11.673750+00:00",
-        "duration_ms": 1.69,
+        "start_time": "2026-12-04T09:53:07.913314+00:00",
+        "end_time": "2026-12-04T09:53:07.915378+00:00",
+        "duration_ms": 2.06,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-04T09:42:11.673768+00:00",
-        "end_time": "2026-12-04T09:42:11.674371+00:00",
-        "duration_ms": 0.6,
+        "start_time": "2026-12-04T09:53:07.915393+00:00",
+        "end_time": "2026-12-04T09:53:07.915985+00:00",
+        "duration_ms": 0.59,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-04T09:42:11.674381+00:00",
-        "end_time": "2026-12-04T09:42:11.714233+00:00",
-        "duration_ms": 39.85,
+        "start_time": "2026-12-04T09:53:07.915996+00:00",
+        "end_time": "2026-12-04T09:53:07.954921+00:00",
+        "duration_ms": 38.92,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-04T09:42:11.714255+00:00",
-        "end_time": "2026-12-04T09:42:11.714260+00:00",
-        "duration_ms": 0.01,
+        "start_time": "2026-12-04T09:53:07.954939+00:00",
+        "end_time": "2026-12-04T09:53:07.954944+00:00",
+        "duration_ms": 0.0,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-04T09:42:11.714266+00:00",
-        "end_time": "2026-12-04T09:42:11.776110+00:00",
-        "duration_ms": 61.84,
+        "start_time": "2026-12-04T09:53:07.954951+00:00",
+        "end_time": "2026-12-04T09:53:08.002692+00:00",
+        "duration_ms": 47.74,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-04T09:42:12.034576+00:00",
-        "end_time": "2026-12-04T09:42:12.256035+00:00",
-        "duration_ms": 221.46,
+        "start_time": "2026-12-04T09:53:08.272910+00:00",
+        "end_time": "2026-12-04T09:53:08.500146+00:00",
+        "duration_ms": 227.24,
         "details": {}
       }
     ],
-    "total_duration_ms": 361.76,
+    "total_duration_ms": 353.4,
     "audit_summary": {
       "estimated_total_compute_usd": 7.7504,
       "render_budget_ceiling_usd": 50.0,
@@ -20020,10 +20020,10 @@
       "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]"
     },
     "artifact_checksums": {
-      "production_bundle.json": "27d91656e1451c3ad7b364f0cc6ca55345f18689ed4b35cec2e2a82a49ffad3c",
-      "storyboard_preview.html": "d61c76f27a05248d6bd773cdbf5489a004e7340b562d746c355cb8e89521f3ab",
-      "council_report.json": "9fcf79a4fe38fc8fd50f9f8bac3c70668d538c69f0e4acd9d3456ff234474b61",
-      "council_report.md": "14d6e4f9d4edcc746c78c2738f872296a8f0f102b1020c694a9e5b69b50cadb4",
+      "production_bundle.json": "9523d00e498b243f90c5ae712c0019180992e279e2c0027844e828078c791526",
+      "storyboard_preview.html": "44c73c013068820440ab2e95cbc909b8936f7f7d749a7d0b27f00ba141c7be12",
+      "council_report.json": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
+      "council_report.md": "850a82684dd0ce463ffcd9a7813ab2c23fe961498baa023b01c27b472e3412b1",
       "timeline.edl": "9d74c7956bc601f4334806edefbc985832b0ff1cfc6177ae85e10d4a6f86bdff",
       "sequence.fcpxml": "faa3bb49bdb37a5046e3a49aedff8c8933ed34d8272f4a75ac5e4f1a0679dc10",
       "shot_list.csv": "0e706fad976638a8d1159bab3a6bcf0bb87514321aa206f958dac50111e57c68",
@@ -20075,8 +20075,8 @@
       "film_emulation_spec.json": "f3dbcc3ed70f5e39642e358be0238233657b39f909d166045bbcab4d436f2e59",
       "film_stock_shader.dctl": "1ea6862506fc6c86278eaec36ac5ba335b731101ba2c7cddf5c1564f33a2511f",
       "film_stock.ale": "81b997b2dcbf38a121d5170f1d714addea36674da5619acb88acb6f8e2b1e27a",
-      "slate_manifest.json": "afeb29ce44c577a74bcdfecf85c2090bf7f6e329e93a01ccb3f4b8547a672764",
-      "asc_mhl_manifest.xml": "bdb7e044b9abd1ddfcdc8b32ca7c4d53c05ab824e643fccad262819bed45f4ac",
+      "slate_manifest.json": "fd13116c435d00c12fb2560727701768883f2aed96e3685a3572142bbbaac40a",
+      "asc_mhl_manifest.xml": "e9a3a8988edb88d8b29edff7ad3828c9f28e3927276d3a05ca406bddcd7d1c88",
       "clapper_slate_log.csv": "ccf028e61e3f77e7c2df55c893ed3baa533fbe651d0d2fd49d50a6317bb615ce",
       "sound_sync.ale": "f4e39639602ec201831c2f3c17bb5c6b9154e5ff3a3efb297fd318416b624127",
       "flight_path.kml": "0b8b4cdb8d1d493e35e74a6a65d0b3e598f9094f4f4ec20ec8ea2c9a2faea55d",
@@ -20150,11 +20150,11 @@
       "color_continuity_scopes.json": "c7c363c3ba5dde208ed8fc40183a5cc12c43cc0df5ed6ea00920cc2f75bd350d",
       "shot_match_cdl_deltas.csv": "3f8d742f1971971e8aa0ef38d0bcb41c3435d9d5b06e34b7cdc845c159d8e0f5",
       "finishing_scopes_qc.md": "ad244dbcb918570ec62fb82d1d795b845bc9d1030bdbafaadbccd2f0190fd1dd",
-      "archive_vault_manifest.json": "7424b0692b7cf040255cf1bd7f5319d35453510ba871a80b36b0078230c1d3c1",
+      "archive_vault_manifest.json": "6d2ef3424efb4a837117a84a4fc5e3a959d22fe39a16b6a4b331dd4dd2458c23",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "6084cc81316a512ad15e308c45884c90cb049b8efa22cc1958cd4580bdb1a9ac",
-      "manifest-sha256.txt": "3ce50d058526a49a81b03518f564dbde9b88e0b2e8f0328d8cabdbfec8656496",
-      "agency_delivery_readme.md": "ccea6407b76377dbcf64df5ebaf336ff4169caa37ca81037fa3952da9b602d24",
+      "bag-info.txt": "e218b4a9597eeb80ece88112113fc35354cda7dd30e69ceec95d43efe5a8cb56",
+      "manifest-sha256.txt": "d40545d5e8c11df17eaab879e46a9523f2c457aae698da9aed9db91d7e7690bb",
+      "agency_delivery_readme.md": "098f594633d4502c47ea677b1c420903e0968d1a70e45b945e22affcf3b475b8",
       "location_scout_manifest.json": "f97b3157afcd822471dd08edb654679bd208574bf2264042dc24f6f6a45e1761",
       "solar_shoot_windows.csv": "a9819ebe40c0aaa3a9b89a6e1e7c1edc1639298e2aa5ec4641d7ab7f30abf753",
       "tech_scout_report.md": "b536ca5a58f8e2279340756dd281cf4a74ad8362c7dfb52fb785cb27829c3d24",
@@ -20193,14 +20193,14 @@
       "guild_fringe_coi_checklist.md": "65f4976c83433209584e010a93e89cbde0b1d2cb904f14b1e5d6375c801189a4",
       "editorial_conform_manifest.json": "4be5458f928d11ae590a53aa7a0dcb91243929c26f1190ffe914a0ae2414d3ed",
       "vast_4_2_ad_tag.xml": "1a48e17189122c9fbe84ee075844f6762a193d1186040aeffea29946e5d14705",
-      "conform_reconciliation_edl.edl": "04b505f0810289905378f890f13970afdb01598eb6b65c16f601b41305e4aa80",
+      "conform_reconciliation_edl.edl": "e7ecb4b191b1168793a8fd3f1acc89b838b1a95c40b888150d318642b6b8f4d7",
       "channel_trafficking_matrix.csv": "f895a79d2ad3b12e0cb8d8e181106d0f627790c0b332e49a35fd58d5be2cec4e",
       "editorial_conform_brief.md": "17b08b3d16040cde3df159fd77496876f8f2acbb96709502d583f54630fdf308",
-      "brand_revision_manifest.json": "842eb7d8c1e4ade6341ba66f28e6d8fa0a8383c14d49cf2361ab553627dda394",
+      "brand_revision_manifest.json": "52a82b655ba2399de12a5f9bb32bffeaa0e763b54bb9b52ae79da29a8efa9c3d",
       "brand_safety_scorecard.csv": "e3a435e41b358b0c5fa6d0fc42abdcc995227e4263825971896ef2f0fadbdbb2",
-      "revision_patch_audit.md": "5e9318c06c3177b614587d70fec69ae28a6ec361d3f7fea3612c482697ea7242",
-      "revision_patch_bundle.patch.json": "ec813b3c4a9ae9eb72701bc0499819086a1e5ff92d5ad5bcef23e704bf4afbf3",
-      "council_audit_report.json": "9fcf79a4fe38fc8fd50f9f8bac3c70668d538c69f0e4acd9d3456ff234474b61",
+      "revision_patch_audit.md": "455c3fc572d5fc9e02437605e5891c6bc161f9a73c2525aadf621397cfca99f0",
+      "revision_patch_bundle.patch.json": "9291b15e6a25007264f267880f5328f8418729822b666ff4b00eed6911c2373b",
+      "council_audit_report.json": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
       "storyboards/anchor1_character_turnaround.svg": "49ac46caa0989d8e794c7b6a3ad955ef0bdac50829f056bffcac8d0d99327318",
       "storyboards/anchor2_environment_master.svg": "5996c07b6c1d1cc8a7ae5b336a2f98054b926655c1e957d2331bd774287c67bc",
       "storyboards/anchor3_scene_1_keyframe.svg": "e59e554ef651f1f3ca069cec3a26f410cff48ac0b8bda32f0454fd83e4e8d775",
@@ -20222,7 +20222,7 @@
   "council_report": {
     "version": "2.26.0",
     "project_title": "Artisanal Japanese Culinary Ceremonial M",
-    "timestamp": "2026-12-04T09:42:12.250980+00:00",
+    "timestamp": "2026-12-04T09:53:08.494553+00:00",
     "overall_score": 98.0,
     "passed": true,
     "critical_findings_count": 0,

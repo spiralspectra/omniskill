@@ -808,13 +808,7 @@ def export_all_nle_artifacts(
         logger.warning("Editorial conform bundle export skipped: %s", exc)
 
     try:
-        try:
-            from omni_director.tools.brand_revision_engine import export_brand_revision_bundle
-        except ImportError:
-            try:
-                from omni_director.tools.brand_revision import export_brand_revision_bundle
-            except ImportError:
-                from omni_director.tools.editorial_conform import export_brand_revision_bundle
+        from omni_director.tools.brand_revision_engine import export_brand_revision_bundle
         br_kwargs = {"fps": fps} if "fps" in inspect.signature(export_brand_revision_bundle).parameters else {}
         res.update({k: str(v) for k, v in export_brand_revision_bundle(bible, out_path, **br_kwargs).items()})
     except Exception as exc:

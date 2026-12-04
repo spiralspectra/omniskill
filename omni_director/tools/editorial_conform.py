@@ -225,10 +225,18 @@ def _parse_scene_window(
 ) -> Tuple[float, float]:
     """Extracts (start_sec, end_sec) from timestamp_range or proportional runtime fallback."""
     ts = str(_get(scene, "timestamp_range", "") or "")
-    mmss = re.findall(r"(\d{1,2}):(\d{2})", ts)
-    if len(mmss) >= 2:
-        t0 = float(int(mmss[0][0]) * 60 + int(mmss[0][1]))
-        t1 = float(int(mmss[1][0]) * 60 + int(mmss[1][1]))
+    hms_match = re.search(r"(?<![:\d])(\d+):(\d{2}):(\d{2})\s*[-–—]\s*(\d+):(\d{2}):(\d{2})(?![:\d])", ts)
+    if hms_match:
+        h1, m1, s1, h2, m2, s2 = map(int, hms_match.groups())
+        t0 = float(h1 * 3600 + m1 * 60 + s1)
+        t1 = float(h2 * 3600 + m2 * 60 + s2)
+        if t1 > t0:
+            return t0, t1
+    match = re.search(r"(?<![:\d])(\d+):(\d+)\s*[-–—]\s*(\d+):(\d+)(?![:\d])", ts)
+    if match:
+        m1, s1, m2, s2 = map(int, match.groups())
+        t0 = float(m1 * 60 + s1)
+        t1 = float(m2 * 60 + s2)
         if t1 > t0:
             return t0, t1
     sec_nums = [float(m.group(1)) for m in re.finditer(r"(\d+(?:\.\d+)?)\s*s\b", ts, re.IGNORECASE)]
@@ -688,16 +696,19 @@ def export_editorial_conform_json(manifest: MasterEditorialConformManifest) -> s
 def export_vast_4_2_xml(
     bible: Any,
     manifest: Optional[MasterEditorialConformManifest] = None,
+    fps: float = 24.0,
 ) -> str:
     """Exports an IAB VAST 4.2 XML ad tag document parseable by xml.etree.ElementTree."""
-    resolved = _resolve_manifest(bible, manifest)
-    project_title = (
-        str(_get(bible, "project_title", "") or "").strip()
+    fps_val = max(1.0, float(fps or 24.0))
+    resolved = _resolve_manifest(bible, manifest, fps=fps_val)
+    raw_title = (
+        str(_get(bible, "project_title", "") or "")
         if not isinstance(bible, MasterEditorialConformManifest)
         else ""
-    ) or f"Omni Commercial {resolved.ad_id_root}"
+    )
+    project_title = " ".join(raw_title.splitlines()).strip() or f"Omni Commercial {resolved.ad_id_root}"
 
-    total_sec = max(1.0, float(resolved.total_program_frames or 768) / 24.0)
+    total_sec = max(1.0, float(resolved.total_program_frames or int(round(32.0 * fps_val))) / fps_val)
     duration_str = _seconds_to_hms(total_sec)
     skip_beacon = next((b for b in resolved.vast_beacons if b.event_name == "skip"), None)
     skip_offset_str = _seconds_to_hms(float(skip_beacon.offset_sec)) if skip_beacon else "00:00:05"
@@ -773,11 +784,13 @@ def export_conform_reconciliation_edl(
     """Exports an FFOA 01:00:00:00 CMX 3600 EDL with Head Slate (00:59:50:00), 2-pop (00:59:58:00), and promoted take clips."""
     resolved = _resolve_manifest(bible, manifest, fps=fps)
     fps_val = max(1.0, float(fps or 24))
-    title = (
-        str(_get(bible, "project_title", "") or "").strip()
+    raw_title = (
+        str(_get(bible, "project_title", "") or "")
         if not isinstance(bible, MasterEditorialConformManifest)
         else ""
-    ) or f"CONFORM_{resolved.ad_id_root}"
+    )
+    clean_title = " ".join(raw_title.splitlines()).strip()
+    title = clean_title or f"CONFORM_{resolved.ad_id_root}"
 
     scenes_by_idx: Dict[int, Any] = {}
     if not isinstance(bible, MasterEditorialConformManifest):
@@ -791,16 +804,20 @@ def export_conform_reconciliation_edl(
         "",
         f"001  SLATE    V     C        {resolved.head_slate_tc} {resolved.two_pop_tc} {resolved.head_slate_tc} {resolved.two_pop_tc}",
         f"* FROM CLIP NAME: HEAD_SLATE_ADID_{resolved.ad_id_root}.MOV",
-        f"* COMMENT: BROADCAST HEAD SLATE ({resolved.head_slate_tc}) - AD-ID {resolved.ad_id_root}",
+        f"* COMMENT: BROADCAST HEAD SLATE ({resolved.head_slate_tc} - {resolved.two_pop_tc}) - AD-ID {resolved.ad_id_root}",
         "",
         f"002  TWOPOP   AA/V  C        {resolved.two_pop_tc} 00:59:58:01 {resolved.two_pop_tc} 00:59:58:01",
-        f"* FROM CLIP NAME: SMPTE_2POP_1KHZ_MINUS20DBFS.WAV",
-        f"* COMMENT: SYNC 2-POP LEADER AT {resolved.two_pop_tc} (FFOA={resolved.ffoa_tc})",
+        "* FROM CLIP NAME: SMPTE_2POP_1KHZ_MINUS20DBFS.WAV",
+        f"* COMMENT: SYNC 2-POP LEADER ({resolved.two_pop_tc} - 00:59:58:01) PRIOR TO FFOA ({resolved.ffoa_tc})",
+        "",
+        f"003  BL       V     C        00:59:58:01 {resolved.ffoa_tc} 00:59:58:01 {resolved.ffoa_tc}",
+        "* FROM CLIP NAME: SMPTE_BLACK_LEAD_IN.MOV",
+        f"* COMMENT: BLACK LEAD-IN (00:59:58:01 - {resolved.ffoa_tc}) TO FIRST FRAME OF ACTION",
         "",
     ]
 
     lock_by_sc = {sl.scene_number: sl for sl in resolved.scene_locks}
-    for idx, off in enumerate(resolved.timecode_offsets, start=3):
+    for idx, off in enumerate(resolved.timecode_offsets, start=4):
         edit_num = f"{idx:03d}"
         lock = lock_by_sc.get(off.scene_index)
         dur_frames = lock.nle_duration_frames if lock is not None else max(24, int(round(8.0 * fps_val)))
@@ -937,7 +954,7 @@ def export_editorial_conform_bundle(
     md_path = out_path / "editorial_conform_brief.md"
 
     json_path.write_text(export_editorial_conform_json(resolved), encoding="utf-8")
-    vast_path.write_text(export_vast_4_2_xml(bible, manifest=resolved), encoding="utf-8")
+    vast_path.write_text(export_vast_4_2_xml(bible, manifest=resolved, fps=fps), encoding="utf-8")
     edl_path.write_text(export_conform_reconciliation_edl(bible, manifest=resolved, fps=fps), encoding="utf-8")
     csv_path.write_text(export_channel_trafficking_matrix_csv(resolved), encoding="utf-8")
     md_path.write_text(export_editorial_conform_brief_md(resolved), encoding="utf-8")

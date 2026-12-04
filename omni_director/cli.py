@@ -278,6 +278,20 @@ def _load_and_apply_patch_file(
             raw_ops = raw_data["operations"]
         elif "patches" in raw_data and isinstance(raw_data["patches"], list):
             raw_ops = raw_data["patches"]
+        elif "scene_patches" in raw_data and isinstance(raw_data["scene_patches"], list):
+            raw_ops = []
+            for idx, sp in enumerate(raw_data["scene_patches"], start=1):
+                if isinstance(sp, dict) and "target_field" not in sp:
+                    raw_ops.append({
+                        "patch_id": sp.get("patch_id", f"PATCH_{idx:02d}"),
+                        "scene_number": int(sp.get("scene_number") or sp.get("scene_index") or 1),
+                        "target_field": sp.get("field") or sp.get("target") or "prompt_copy",
+                        "old_value": str(sp.get("old_value", "")),
+                        "new_value": str(sp.get("new_value", sp.get("value", ""))),
+                        "rationale": str(sp.get("rationale", sp.get("reason", ""))),
+                    })
+                else:
+                    raw_ops.append(sp)
         elif "target_field" in raw_data:
             raw_ops = [raw_data]
         else:
@@ -2630,23 +2644,58 @@ def main(argv: Optional[list[str]] = None) -> int:
                 **extra_run_kwargs,
             )
             if args.apply_patch:
+                from omni_director.telemetry import RuntimeTelemetry
+                from omni_director.tools.html_compiler import compile_storyboard_html
+                from omni_director.tools.prompt_auditor import audit_omni_scene_prompt
+
                 patched_bible, _ = _load_and_apply_patch_file(
                     bundle.bible, args.apply_patch, err_stream=bool(args.json)
                 )
                 bundle.bible = patched_bible
+                bundle.audit_reports = [
+                    audit_omni_scene_prompt(
+                        sc,
+                        regime=bundle.bible.creative_regime,
+                        storytelling_mode=getattr(bundle.bible, "storytelling_mode", None),
+                        bible=bundle.bible,
+                    )
+                    for sc in bundle.bible.scenes
+                ]
+
                 out_p_patch = Path(args.output_dir)
+                html_out_dir = (
+                    Path(bundle.storyboard_html_path).parent
+                    if getattr(bundle, "storyboard_html_path", None)
+                    else out_p_patch
+                )
+                compile_storyboard_html(bundle, html_out_dir)
+
+                telemetry_obj = getattr(pipeline, "telemetry", None)
+                if telemetry_obj is None:
+                    telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
+                telemetry_obj.write_manifest(out_p_patch)
+
+                if bundle.council_report is not None:
+                    orchestrator = ProductCouncilOrchestrator(config=pipeline.config)
+                    with telemetry_obj.record_stage("product_council"):
+                        council_rep = orchestrator.audit(bundle, output_dir=out_p_patch)
+                    bundle.council_report = council_rep
+                    (out_p_patch / "council_report.json").write_text(
+                        json.dumps(council_rep.model_dump(), indent=2), encoding="utf-8"
+                    )
+                    (out_p_patch / "council_report.md").write_text(
+                        orchestrator.generate_markdown_report(council_rep), encoding="utf-8"
+                    )
+
+                bundle.telemetry = telemetry_obj.to_dict()
                 bundle_json_p = (
                     Path(bundle.bundle_json_path)
                     if getattr(bundle, "bundle_json_path", None)
                     else (out_p_patch / "production_bundle.json")
                 )
                 bundle_json_p.write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
-                if getattr(bundle, "storyboard_html_path", None):
-                    try:
-                        from omni_director.tools.html_compiler import compile_storyboard_html
-                        compile_storyboard_html(bundle, bundle.storyboard_html_path)
-                    except Exception as html_exc:
-                        logger.warning("Storyboard HTML refresh after --apply-patch skipped: %s", html_exc)
+                telemetry_obj.write_manifest(out_p_patch)
+                bundle.telemetry = telemetry_obj.to_dict()
 
         if promote_take_map and "promote_take" not in extra_run_kwargs:
             master_jobs = getattr(bundle.bible, "master_render_jobs", None)

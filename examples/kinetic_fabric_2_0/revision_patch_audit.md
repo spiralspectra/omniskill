@@ -4,7 +4,7 @@
 - **Domain Archetype**: `kinetic_action`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `3d6b435280cf837e3d5eabb2fa463a0c52893ef7bca1b668125325f00ec54b2b`
+- **Rollback Snapshot SHA-256**: `71ca42d3a75e5c8868b6e2065ae5dc98f1231bb8d2893524fc373242e5fe3db3`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

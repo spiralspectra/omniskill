@@ -4,7 +4,7 @@
 - **Domain Archetype**: `architectural_sanctuary`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `bd81b1d8fd375fd31b3861f9125b8c439df358d236322abf4770a4127ba9e6e0`
+- **Rollback Snapshot SHA-256**: `df4d34e18e3a1b2a872f0efa91ac360983cc437ca953485c0037eeacf1413af5`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

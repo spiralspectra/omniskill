@@ -655,6 +655,14 @@ from omni_director.tools.brand_revision_engine import (
     parse_review_notes_to_patches,
     synthesize_brand_revision_manifest,
 )
+from omni_director.tools.html_hud_v226 import (
+    build_v226_hud_bundle,
+    build_v226_hud_css,
+    build_v226_hud_html,
+    build_v226_hud_js,
+    synthesize_v226_brand_revision_state,
+    synthesize_v226_editorial_conform_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -1242,5 +1250,12 @@ __all__ = [
     "export_revision_patch_audit_md",
     "export_revision_patch_bundle_json",
     "export_brand_revision_bundle",
+    # Dark-Room Cinema v2.26.0 HUD (PM-FEAT-051 & PM-FEAT-052)
+    "synthesize_v226_editorial_conform_state",
+    "synthesize_v226_brand_revision_state",
+    "build_v226_hud_css",
+    "build_v226_hud_html",
+    "build_v226_hud_js",
+    "build_v226_hud_bundle",
 ]
 
