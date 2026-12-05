@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 17,
+      "marker_count": 19,
       "total_frames_24fps": 240
     },
     {
@@ -187,12 +187,36 @@
       "expected_bound": "blocking_violations_count=0 & applied patches synced",
       "auto_reconcilable": false,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-12-DCO-MATRIX-RENDER-RIGHTS",
+      "pair": "dco_matrix_vs_render_rights",
+      "status": "pass",
+      "source_spec": "master_dco_matrix (PM-FEAT-053)",
+      "target_spec": "master_render_economics / master_rights_claims",
+      "delta_summary": "DCO variant matrix deduplication and rights clearance verified with 0 blocked variants",
+      "measured_value": "variants=12, dedup_pct=81.2%, blocked=0",
+      "expected_bound": "all_variants_cleared=True & blocked_variants_count=0 & unique<=naive",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM",
+      "pair": "audio_turnover_vs_editorial_conform",
+      "status": "pass",
+      "source_spec": "master_audio_turnover (PM-FEAT-054)",
+      "target_spec": "master_editorial_conform / timeline_24fps",
+      "delta_summary": "Pro Tools AAF/BWF audio turnover handles (>=120f), FFOA, and sample-sync parity locked at 0ms drift",
+      "measured_value": "sr=48000Hz, handle=120f, zero_drift=True",
+      "expected_bound": "audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "c8b1bc660bba6555d2aa42632ca5ae9710cf021731821c9956ac379f1994672f",
+  "otio_sha256": "e6fa7664357dad82806ff0aa773a8db7a0293084a374dfc88cd72616800bb4e5",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=c8b1bc660bba][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=e6fa7664357d][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

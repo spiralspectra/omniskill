@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r_fmt_1" name="FFVideoFormat1080p24" frameDuration="100/2400s" width="1920" height="1080" />
+    <format id="r_fmt_2" name="FFVideoFormat1080x1920p24" frameDuration="100/2400s" width="1080" height="1920" />
+    <format id="r_fmt_3" name="FFVideoFormat1080x1350p24" frameDuration="100/2400s" width="1080" height="1350" />
+    <format id="r_fmt_4" name="FFVideoFormat1080x1080p24" frameDuration="100/2400s" width="1080" height="1080" />
+    <asset id="r_mod_1" name="HOOK-01_Kinetic Cold Open" uid="778a8c244cef4ab1" start="0s" duration="115/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_2" name="HOOK-02_ASMR Macro Reveal" uid="aba8e026d13a99d1" start="0s" duration="103/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_3" name="HOOK-03_Editorial Cut-In Hook" uid="21b55951ca644060" start="0s" duration="127/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_4" name="BODY-01_Modular Unfold Cut (15s)" uid="525b3c7ebff15467" start="0s" duration="288/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_5" name="BODY-02_Sanctuary Acoustic Cut (24s)" uid="1858e9a589262f29" start="0s" duration="384/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_6" name="OFFR-01_Free Room Planner Session" uid="a43eabc015e81809" start="0s" duration="86/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_7" name="OFFR-02_10-Year Structural Warranty" uid="503d2b293a70c4e7" start="0s" duration="74/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_8" name="CTA-01_End-Card: Design Your Space" uid="77c708927f06d0ae" start="0s" duration="67/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_9" name="CTA-02_End-Card: Shop Living Collection" uid="20d2290f2005edde" start="0s" duration="61/24s" hasVideo="1" hasAudio="1" />
+  </resources>
+  <library location="file:///omni_dco/ikea_the_living_room_unfolds.fcpbundle">
+    <event name="DCO-H1B1O1C1 (youtube_abcd 16:9)">
+      <project name="DCO-H1B1O1C1_ARCH6680829H-V01">
+        <sequence format="r_fmt_1" duration="557/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_ARCH6680829H-V01" offset="0/24s" duration="115/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_ARCH6680829H-V01" offset="115/24s" duration="288/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_ARCH6680829H-V01" offset="403/24s" duration="86/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_ARCH6680829H-V01" offset="489/24s" duration="67/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H1B1O2C2 (meta_advantage_plus 9:16)">
+      <project name="DCO-H1B1O2C2_ARCH6680829H-V02">
+        <sequence format="r_fmt_2" duration="539/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_ARCH6680829H-V02" offset="0/24s" duration="115/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_ARCH6680829H-V02" offset="115/24s" duration="288/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_ARCH6680829H-V02" offset="403/24s" duration="74/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_ARCH6680829H-V02" offset="477/24s" duration="61/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H1B2O2C1 (ctv_innovid 16:9)">
+      <project name="DCO-H1B2O2C1_ARCH6680829H-V03">
+        <sequence format="r_fmt_1" duration="641/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_ARCH6680829H-V03" offset="0/24s" duration="115/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_ARCH6680829H-V03" offset="115/24s" duration="384/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_ARCH6680829H-V03" offset="499/24s" duration="74/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_ARCH6680829H-V03" offset="573/24s" duration="67/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H1B2O1C2 (meta_advantage_plus 4:5)">
+      <project name="DCO-H1B2O1C2_ARCH6680829H-V04">
+        <sequence format="r_fmt_3" duration="647/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_ARCH6680829H-V04" offset="0/24s" duration="115/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_ARCH6680829H-V04" offset="115/24s" duration="384/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_ARCH6680829H-V04" offset="499/24s" duration="86/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_ARCH6680829H-V04" offset="585/24s" duration="61/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B1O2C1 (tiktok_smart_creative 9:16)">
+      <project name="DCO-H2B1O2C1_ARCH6680829H-V05">
+        <sequence format="r_fmt_2" duration="533/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_ARCH6680829H-V05" offset="0/24s" duration="103/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_ARCH6680829H-V05" offset="103/24s" duration="288/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_ARCH6680829H-V05" offset="391/24s" duration="74/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_ARCH6680829H-V05" offset="465/24s" duration="67/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B1O1C2 (meta_advantage_plus 1:1)">
+      <project name="DCO-H2B1O1C2_ARCH6680829H-V06">
+        <sequence format="r_fmt_4" duration="539/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_ARCH6680829H-V06" offset="0/24s" duration="103/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_ARCH6680829H-V06" offset="103/24s" duration="288/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_ARCH6680829H-V06" offset="391/24s" duration="86/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_ARCH6680829H-V06" offset="477/24s" duration="61/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B2O1C1 (youtube_abcd 16:9)">
+      <project name="DCO-H2B2O1C1_ARCH6680829H-V07">
+        <sequence format="r_fmt_1" duration="641/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_ARCH6680829H-V07" offset="0/24s" duration="103/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_ARCH6680829H-V07" offset="103/24s" duration="384/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_ARCH6680829H-V07" offset="487/24s" duration="86/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_ARCH6680829H-V07" offset="573/24s" duration="67/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B2O2C2 (meta_advantage_plus 9:16)">
+      <project name="DCO-H2B2O2C2_ARCH6680829H-V08">
+        <sequence format="r_fmt_2" duration="623/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_ARCH6680829H-V08" offset="0/24s" duration="103/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_ARCH6680829H-V08" offset="103/24s" duration="384/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_ARCH6680829H-V08" offset="487/24s" duration="74/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_ARCH6680829H-V08" offset="561/24s" duration="61/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B1O1C1 (ctv_innovid 16:9)">
+      <project name="DCO-H3B1O1C1_ARCH6680829H-V09">
+        <sequence format="r_fmt_1" duration="569/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_ARCH6680829H-V09" offset="0/24s" duration="127/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_ARCH6680829H-V09" offset="127/24s" duration="288/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_ARCH6680829H-V09" offset="415/24s" duration="86/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_ARCH6680829H-V09" offset="501/24s" duration="67/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B1O2C2 (meta_advantage_plus 4:5)">
+      <project name="DCO-H3B1O2C2_ARCH6680829H-V10">
+        <sequence format="r_fmt_3" duration="551/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_ARCH6680829H-V10" offset="0/24s" duration="127/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_ARCH6680829H-V10" offset="127/24s" duration="288/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_ARCH6680829H-V10" offset="415/24s" duration="74/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_ARCH6680829H-V10" offset="489/24s" duration="61/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B2O2C1 (tiktok_smart_creative 9:16)">
+      <project name="DCO-H3B2O2C1_ARCH6680829H-V11">
+        <sequence format="r_fmt_2" duration="653/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_ARCH6680829H-V11" offset="0/24s" duration="127/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_ARCH6680829H-V11" offset="127/24s" duration="384/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_ARCH6680829H-V11" offset="511/24s" duration="74/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_ARCH6680829H-V11" offset="585/24s" duration="67/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B2O1C2 (meta_advantage_plus 1:1)">
+      <project name="DCO-H3B2O1C2_ARCH6680829H-V12">
+        <sequence format="r_fmt_4" duration="659/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_ARCH6680829H-V12" offset="0/24s" duration="127/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_ARCH6680829H-V12" offset="127/24s" duration="384/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_ARCH6680829H-V12" offset="511/24s" duration="86/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_ARCH6680829H-V12" offset="597/24s" duration="61/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

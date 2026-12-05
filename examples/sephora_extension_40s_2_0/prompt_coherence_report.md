@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — SEPHORA: London Pulse (Continuous 40s Oner)
 
-- **Benchmark Version**: `2.26.0`
+- **Benchmark Version**: `2.27.0`
 - **Variants Evaluated**: `12`
 - **Mean Baseline Score**: `90.11`
 - **Mean Winner Score**: `96.16` (`+6.05` pts lift)

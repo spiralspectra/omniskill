@@ -1045,8 +1045,8 @@ def build_v225_hud_js(
     let lastV225IWOpener = null;
     let _v225Initialized = false;
 
-    const _v225CmdVT = { id: 'vfxturnover', name: 'VFX Shot Turnover & Plate Pull List', title: 'VFX Shot Turnover & Plate Pull List', dept: 'Delivery', key: '!', fn: 'toggleV225VfxTurnoverHUD' };
-    const _v225CmdIW = { id: 'insurancewrap', name: 'Insurance COI/E&O, Guild Fringe & Wrap Variance', title: 'Insurance COI/E&O, Guild Fringe & Wrap Variance', dept: 'Prep', key: '_', fn: 'toggleV225InsuranceWrapHUD' };
+    const _v225CmdVT = { id: 'vfxturnover', name: 'VFX Shot Turnover & Plate Pull List', dept: 'Delivery', key: '!', fn: 'toggleV225VfxTurnoverHUD' };
+    const _v225CmdIW = { id: 'insurancewrap', name: 'Insurance COI/E&O, Guild Fringe & Wrap Variance', dept: 'Prep', key: '_', fn: 'toggleV225InsuranceWrapHUD' };
     if (typeof window.registerHudCommand === 'function') {
       window.registerHudCommand(_v225CmdVT);
       window.registerHudCommand(_v225CmdIW);
@@ -1596,6 +1596,13 @@ def build_v225_hud_js(
         iwModal.addEventListener('click', (e) => {
           if (e.target === iwModal) toggleV225InsuranceWrapHUD(false);
         });
+      }
+      if (typeof window.registerHudCommand === 'function') {
+        window.registerHudCommand(_v225CmdVT);
+        window.registerHudCommand(_v225CmdIW);
+      } else if (typeof V216_HUD_COMMANDS !== 'undefined' && Array.isArray(V216_HUD_COMMANDS)) {
+        if (!V216_HUD_COMMANDS.some((c) => c.id === 'vfxturnover')) V216_HUD_COMMANDS.push(_v225CmdVT);
+        if (!V216_HUD_COMMANDS.some((c) => c.id === 'insurancewrap')) V216_HUD_COMMANDS.push(_v225CmdIW);
       }
       if (typeof window.registerHudModal === 'function') {
         window.registerHudModal({

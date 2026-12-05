@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — IKEA: The Living Room Unfolds
 
-- **Manifest Version**: `2.26.0`
+- **Manifest Version**: `2.27.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Primary Power Source**: `bess_lithium_battery`
 - **Recommended Generator / BESS Capacity**: `10.00 kVA` / `64.90 kWh`

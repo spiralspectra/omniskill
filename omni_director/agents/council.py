@@ -25,6 +25,7 @@ from omni_director.config import (
     cfg,
     validate_model_identifier,
 )
+import omni_director.presets as _presets_mod
 from omni_director.presets import (
     DOMAIN_ARCHETYPES,
     classify_brief_domain,
@@ -109,7 +110,7 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.26.0.
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.27.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -172,6 +173,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v226", "animatic_hotkeys_parens", (
         ("(", r"""e\.key\s*===\s*(?:'\('|"\()""", "Online Editorial Conform HUD"),
         (")", r"""e\.key\s*===\s*(?:'\)'|"\))""", "Brand-Safety & Revision Patch HUD"),
+    )),
+    ("v227", "animatic_hotkeys_quote_pipe", (
+        ('"', r"""e\.key\s*===\s*(?:'"'|"\\\"")""", "DCO Campaign Matrix HUD"),
+        ("|", r"""e\.key\s*===\s*(?:'\|'|"\|")""", "Audio AAF Turnover HUD"),
     )),
 )
 
@@ -1709,6 +1714,88 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v226.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-053",
+                title="Multi-Variant DCO Creative Matrix & Compute Deduplication",
+                problem_statement=(
+                    f"Performance marketing teams, media trafficking leads, and render producers{project_ctx} "
+                    "lack a modular Hook x Body x Offer x CTA permutation matrix that deduplicates shared "
+                    "backbone scene renders across Meta Advantage+, YouTube ABCD, TikTok Smart Creative, "
+                    "and CTV Innovid while enforcing per-variant legal-hold and rights clearance gates."
+                ),
+                proposed_solution=(
+                    "Implement DcoModuleRoleEnum, DcoPlatformTargetEnum, DcoCellStatusEnum, "
+                    "DcoCreativeModuleSpec, DcoVariantCellSpec, SceneDcoParticipationSpec, and "
+                    "MasterDcoCampaignMatrixManifest schemas (master_dco_matrix / scene.dco_participation_spec); "
+                    "omni_director.tools.dco_campaign_matrix (format_dco_matrix_token, "
+                    "synthesize_dco_campaign_matrix, export_dco_campaign_matrix_json, "
+                    "export_dco_trafficking_feed_csv, export_dco_variant_assembly_fcpxml, "
+                    "export_dco_campaign_brief_md, export_dco_campaign_bundle); 6-domain calibration via "
+                    "get_domain_dco_matrix_profile(); [DCO_MATRIX: ...] telemetry token stripping; OTIO "
+                    "DCO_MATRIX_VS_RENDER_RIGHTS coherence check; and the DCO Campaign Matrix HUD "
+                    "(#modal-dco-campaign-matrix, #btn-dco-matrix-animatic, #dco-permutation-svg, hotkey '\"')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/dco_campaign_matrix.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v227.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-054",
+                title="Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform",
+                problem_statement=(
+                    f"Re-recording mixers, dialogue editors, and finishing post supervisors{project_ctx} "
+                    "lack an automated Pro Tools AAF/BWF audio turnover specification with >=120-frame "
+                    "audio handles, 2-pop / FFOA sample-rate pull parity, track-to-VCA bus sheets, "
+                    "and picture-lock EDL/Change-List re-conform delta tracking at <=0.5ms drift."
+                ),
+                proposed_solution=(
+                    "Implement AudioTurnoverFormatEnum, SamplePullModeEnum, ReconChangeOpcodeEnum, "
+                    "ProToolsBusMappingSpec, SceneAudioTurnoverSpec, PictureLockReconEventSpec, and "
+                    "MasterAudioTurnoverManifest schemas (master_audio_turnover / scene.audio_turnover_spec); "
+                    "omni_director.tools.audio_aaf_turnover (format_audio_turnover_token, "
+                    "synthesize_audio_turnover_manifest, export_audio_aaf_turnover_json, "
+                    "export_pro_tools_track_sheet_csv, export_picture_lock_changelist_edl, "
+                    "export_audio_turnover_spec_md, export_audio_turnover_bundle); 6-domain calibration via "
+                    "get_domain_audio_turnover_profile(); [AUDIO_TURNOVER: ...] telemetry token stripping; "
+                    "OTIO AUDIO_TURNOVER_VS_EDITORIAL_CONFORM coherence check; and the Audio AAF Turnover HUD "
+                    "(#modal-audio-aaf-turnover, #btn-audio-turnover-animatic, #audio-turnover-recon-svg, hotkey '|')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/audio_aaf_turnover.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v227.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -4168,6 +4255,216 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify DCO Campaign Matrix deliverables (PM-FEAT-053)
+            dco_candidates = [
+                "dco_campaign_matrix.json",
+                "dco_trafficking_feed.csv",
+                "dco_variant_assembly.fcpxml",
+                "dco_campaign_brief.md",
+            ]
+            dco_items = [name for name in dco_candidates if (eval_dir / name).is_file()]
+            if dco_items:
+                missing_dco = [name for name in dco_candidates if name not in dco_items]
+                dco_invalid_reasons: List[str] = []
+                if (eval_dir / "dco_campaign_matrix.json").is_file():
+                    try:
+                        dco_doc = json.loads((eval_dir / "dco_campaign_matrix.json").read_text(encoding="utf-8"))
+                        dco_vars = dco_doc.get("variants") if isinstance(dco_doc, dict) else None
+                        dco_mods = dco_doc.get("modules") if isinstance(dco_doc, dict) else None
+                        dco_cleared = dco_doc.get("all_variants_cleared") if isinstance(dco_doc, dict) else None
+                        dco_blocked = dco_doc.get("blocked_variants_count") if isinstance(dco_doc, dict) else None
+                        if (
+                            not isinstance(dco_doc, dict)
+                            or not isinstance(dco_vars, list)
+                            or not dco_vars
+                            or not isinstance(dco_mods, list)
+                            or not dco_mods
+                            or dco_cleared is False
+                            or (dco_blocked is not None and int(dco_blocked) > 0)
+                        ):
+                            dco_invalid_reasons.append(
+                                "dco_campaign_matrix.json failed variants/modules non-empty, all_variants_cleared, or blocked_variants_count==0 gate."
+                            )
+                    except Exception as exc:
+                        dco_invalid_reasons.append(f"Invalid JSON in dco_campaign_matrix.json: {exc}")
+                if (eval_dir / "dco_trafficking_feed.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "dco_trafficking_feed.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            dco_invalid_reasons.append("dco_trafficking_feed.csv missing data rows.")
+                    except Exception as exc:
+                        dco_invalid_reasons.append(f"Failed reading dco_trafficking_feed.csv: {exc}")
+                if (eval_dir / "dco_variant_assembly.fcpxml").is_file():
+                    try:
+                        fcpxml_txt = (eval_dir / "dco_variant_assembly.fcpxml").read_text(encoding="utf-8").strip()
+                        if not fcpxml_txt or "<fcpxml" not in fcpxml_txt:
+                            dco_invalid_reasons.append("dco_variant_assembly.fcpxml missing <fcpxml> root.")
+                        else:
+                            ET.fromstring(fcpxml_txt)
+                    except Exception as exc:
+                        dco_invalid_reasons.append(f"Invalid XML in dco_variant_assembly.fcpxml: {exc}")
+                if (eval_dir / "dco_campaign_brief.md").is_file() and not (
+                    eval_dir / "dco_campaign_brief.md"
+                ).read_text(encoding="utf-8").strip():
+                    dco_invalid_reasons.append("dco_campaign_brief.md is empty.")
+                if dco_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="dco_campaign_matrix_delivery",
+                        message=" ".join(dco_invalid_reasons),
+                        suggested_fix="Regenerate DCO Campaign Matrix deliverables via export_dco_campaign_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_dco and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="dco_campaign_matrix_delivery",
+                        message=(
+                            f"Partial DCO Campaign Matrix deliverables on disk ({', '.join(dco_items)}); "
+                            f"missing: {', '.join(missing_dco)}."
+                        ),
+                        suggested_fix="Run export_dco_campaign_bundle() or export_all_nle_artifacts() to export all PM-FEAT-053 artifacts.",
+                        details={"dco_matrix_artifacts": dco_items, "missing_artifacts": missing_dco},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="dco_campaign_matrix_delivery",
+                        message=f"DCO Campaign Matrix deliverables verified on disk: {', '.join(dco_items)}.",
+                        details={"dco_matrix_artifacts": dco_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_dco = any(
+                        tok in _nle_src
+                        for tok in ("export_dco_campaign_bundle", "export_dco_matrix_bundle", "dco_campaign_matrix.json")
+                    )
+                except Exception:
+                    _nle_has_dco = False
+                if _nle_has_dco:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="dco_campaign_matrix_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-053 DCO Campaign Matrix deliverables "
+                            "(dco_campaign_matrix.json, dco_trafficking_feed.csv, dco_variant_assembly.fcpxml, dco_campaign_brief.md)."
+                        ),
+                        suggested_fix="Run export_dco_campaign_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": dco_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Pro Tools AAF/OMF Audio Turnover deliverables (PM-FEAT-054)
+            at_candidates = [
+                "audio_aaf_turnover.json",
+                "pro_tools_track_sheet.csv",
+                "picture_lock_changelist.edl",
+                "audio_turnover_spec.md",
+            ]
+            at_items = [name for name in at_candidates if (eval_dir / name).is_file()]
+            if at_items:
+                missing_at = [name for name in at_candidates if name not in at_items]
+                at_invalid_reasons: List[str] = []
+                if (eval_dir / "audio_aaf_turnover.json").is_file():
+                    try:
+                        at_doc = json.loads((eval_dir / "audio_aaf_turnover.json").read_text(encoding="utf-8"))
+                        at_zero = at_doc.get("zero_drift_verified") if isinstance(at_doc, dict) else None
+                        at_handles = at_doc.get("default_audio_handle_frames") if isinstance(at_doc, dict) else None
+                        at_buses = at_doc.get("bus_mappings") if isinstance(at_doc, dict) else None
+                        at_scenes = at_doc.get("scene_specs") if isinstance(at_doc, dict) else None
+                        if (
+                            not isinstance(at_doc, dict)
+                            or at_zero is not True
+                            or at_handles is None
+                            or int(at_handles) < 120
+                            or not isinstance(at_buses, list)
+                            or not at_buses
+                            or not isinstance(at_scenes, list)
+                            or not at_scenes
+                        ):
+                            at_invalid_reasons.append(
+                                "audio_aaf_turnover.json failed zero_drift_verified==True, default_audio_handle_frames>=120, or bus_mappings/scene_specs gate."
+                            )
+                    except Exception as exc:
+                        at_invalid_reasons.append(f"Invalid JSON in audio_aaf_turnover.json: {exc}")
+                if (eval_dir / "pro_tools_track_sheet.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "pro_tools_track_sheet.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            at_invalid_reasons.append("pro_tools_track_sheet.csv missing data rows.")
+                    except Exception as exc:
+                        at_invalid_reasons.append(f"Failed reading pro_tools_track_sheet.csv: {exc}")
+                if (eval_dir / "picture_lock_changelist.edl").is_file() and not (
+                    eval_dir / "picture_lock_changelist.edl"
+                ).read_text(encoding="utf-8").strip():
+                    at_invalid_reasons.append("picture_lock_changelist.edl is empty.")
+                if (eval_dir / "audio_turnover_spec.md").is_file() and not (
+                    eval_dir / "audio_turnover_spec.md"
+                ).read_text(encoding="utf-8").strip():
+                    at_invalid_reasons.append("audio_turnover_spec.md is empty.")
+                if at_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="audio_aaf_turnover_delivery",
+                        message=" ".join(at_invalid_reasons),
+                        suggested_fix="Regenerate Audio AAF Turnover deliverables via export_audio_turnover_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_at and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="audio_aaf_turnover_delivery",
+                        message=(
+                            f"Partial Audio AAF Turnover deliverables on disk ({', '.join(at_items)}); "
+                            f"missing: {', '.join(missing_at)}."
+                        ),
+                        suggested_fix="Run export_audio_turnover_bundle() or export_all_nle_artifacts() to export all PM-FEAT-054 artifacts.",
+                        details={"audio_turnover_artifacts": at_items, "missing_artifacts": missing_at},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="audio_aaf_turnover_delivery",
+                        message=f"Pro Tools AAF/OMF Audio Turnover deliverables verified on disk: {', '.join(at_items)}.",
+                        details={"audio_turnover_artifacts": at_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_at = any(
+                        tok in _nle_src
+                        for tok in ("export_audio_turnover_bundle", "export_audio_aaf_turnover_bundle", "audio_aaf_turnover.json")
+                    )
+                except Exception:
+                    _nle_has_at = False
+                if _nle_has_at:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="audio_aaf_turnover_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-054 Audio AAF Turnover deliverables "
+                            "(audio_aaf_turnover.json, pro_tools_track_sheet.csv, picture_lock_changelist.edl, audio_turnover_spec.md)."
+                        ),
+                        suggested_fix="Run export_audio_turnover_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": at_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -5141,6 +5438,75 @@ class ProductCouncilOrchestrator(BaseAgent):
                         "brand_safety_score": br_score,
                         "blocking_violations_count": br_blocks,
                         "brand_rules_count": len(br_rules),
+                    },
+                ))
+
+        dco_spec = getattr(bible, "master_dco_matrix", None)
+        if dco_spec is not None:
+            dco_cleared = bool(getattr(dco_spec, "all_variants_cleared", False))
+            dco_blocked = int(getattr(dco_spec, "blocked_variants_count", 0) or 0)
+            dco_vars = list(getattr(dco_spec, "variants", None) or [])
+            dco_mods = list(getattr(dco_spec, "modules", None) or [])
+            if not dco_cleared or dco_blocked > 0 or not dco_vars or not dco_mods:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="dco_campaign_matrix_schema",
+                    message=(
+                        f"MasterDcoCampaignMatrixManifest invalid (all_variants_cleared={dco_cleared}, "
+                        f"blocked_variants_count={dco_blocked}, variants={len(dco_vars)}, modules={len(dco_mods)})."
+                    ),
+                    suggested_fix="Hydrate master_dco_matrix via synthesize_dco_campaign_matrix() with 0 blocked variants.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="dco_campaign_matrix_schema",
+                    message=(
+                        f"MasterDcoCampaignMatrixManifest verified (id={getattr(dco_spec, 'campaign_matrix_id', '')}, "
+                        f"variants={len(dco_vars)}, modules={len(dco_mods)}, "
+                        f"dedup_savings={float(getattr(dco_spec, 'deduplicated_compute_savings_pct', 0.0) or 0.0):.1f}%)."
+                    ),
+                    details={
+                        "campaign_matrix_id": getattr(dco_spec, "campaign_matrix_id", ""),
+                        "variants_count": len(dco_vars),
+                        "modules_count": len(dco_mods),
+                        "deduplicated_compute_savings_pct": float(
+                            getattr(dco_spec, "deduplicated_compute_savings_pct", 0.0) or 0.0
+                        ),
+                    },
+                ))
+
+        at_spec = getattr(bible, "master_audio_turnover", None)
+        if at_spec is not None:
+            at_zero = bool(getattr(at_spec, "zero_drift_verified", False))
+            at_handles = int(getattr(at_spec, "default_audio_handle_frames", 0) or 0)
+            at_buses = list(getattr(at_spec, "bus_mappings", None) or [])
+            at_scenes = list(getattr(at_spec, "scene_specs", None) or [])
+            if not at_zero or at_handles < 120 or not at_buses or not at_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audio_aaf_turnover_schema",
+                    message=(
+                        f"MasterAudioTurnoverManifest invalid (zero_drift_verified={at_zero}, "
+                        f"default_audio_handle_frames={at_handles}, buses={len(at_buses)}, scenes={len(at_scenes)})."
+                    ),
+                    suggested_fix="Hydrate master_audio_turnover via synthesize_audio_turnover_manifest() with >=120f handles and zero drift.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audio_aaf_turnover_schema",
+                    message=(
+                        f"MasterAudioTurnoverManifest verified (sr={getattr(at_spec, 'sample_rate_hz', 48000)}Hz, "
+                        f"handles=+{at_handles}f, zero_drift={at_zero}, buses={len(at_buses)}, scenes={len(at_scenes)})."
+                    ),
+                    details={
+                        "sample_rate_hz": int(getattr(at_spec, "sample_rate_hz", 48000) or 48000),
+                        "default_audio_handle_frames": at_handles,
+                        "zero_drift_verified": at_zero,
+                        "bus_mappings_count": len(at_buses),
                     },
                 ))
 
@@ -6959,6 +7325,97 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify v2.27.0 [DCO_MATRIX: ...] and [AUDIO_TURNOVER: ...] token stripping & schema contracts
+        v227_strip_failed: List[int] = []
+        v227_tokens = (
+            "[DCO_MATRIX:",
+            "[DCO-MATRIX:",
+            "[DCO_VARIANT:",
+            "[DCO-VARIANT:",
+            "[AUDIO_TURNOVER:",
+            "[AUDIO-TURNOVER:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v227_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v227_tokens):
+                    v227_strip_failed.append(sc.scene_index)
+        synthetic_v227_probe = compile_clean_omni_prompt(
+            "Camera tracks cleanly. [DCO_MATRIX: SC01 | role=hook | variants=12 | dedup_savings=66.7% | blocked=0] "
+            "[AUDIO_TURNOVER: SC01 | fmt=aaf_linked_bwf | 48000Hz/24b | handles=+120f | drift=0.00ms | zero_drift=True]"
+        )
+        if "[DCO_MATRIX:" in synthetic_v227_probe or "[AUDIO_TURNOVER:" in synthetic_v227_probe:
+            if 0 not in v227_strip_failed:
+                v227_strip_failed.append(0)
+        if v227_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="dco_matrix_audio_turnover_strip_failed",
+                message=(
+                    f"Scene(s) {v227_strip_failed} failed to cleanly strip "
+                    "[DCO_MATRIX:]/[AUDIO_TURNOVER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.27 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        dco_spec_ae = getattr(bible, "master_dco_matrix", None)
+        if dco_spec_ae is not None:
+            dco_cleared_ae = bool(getattr(dco_spec_ae, "all_variants_cleared", False))
+            dco_blocked_ae = int(getattr(dco_spec_ae, "blocked_variants_count", 0) or 0)
+            dco_vars_ae = list(getattr(dco_spec_ae, "variants", None) or [])
+            dco_mods_ae = list(getattr(dco_spec_ae, "modules", None) or [])
+            if not dco_cleared_ae or dco_blocked_ae > 0 or not dco_vars_ae or not dco_mods_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="dco_campaign_matrix_compliance_failed",
+                    message=(
+                        f"MasterDcoCampaignMatrixManifest failed clearance/dedup invariants "
+                        f"(all_variants_cleared={dco_cleared_ae}, blocked={dco_blocked_ae}, "
+                        f"variants={len(dco_vars_ae)}, modules={len(dco_mods_ae)})."
+                    ),
+                    suggested_fix="Ensure DCO variants are cleared via heal_omni_scene_prompt() or reconcile_cross_department_conflicts().",
+                ))
+                penalty_points += 2.0
+            elif not v227_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="dco_campaign_matrix_schema_compliance",
+                    message=(
+                        f"DCO Campaign Matrix contract verified "
+                        f"(variants={len(dco_vars_ae)}, cleared={dco_cleared_ae}, blocked={dco_blocked_ae})."
+                    ),
+                ))
+
+        at_spec_ae = getattr(bible, "master_audio_turnover", None)
+        if at_spec_ae is not None:
+            at_zero_ae = bool(getattr(at_spec_ae, "zero_drift_verified", False))
+            at_handles_ae = int(getattr(at_spec_ae, "default_audio_handle_frames", 0) or 0)
+            at_buses_ae = list(getattr(at_spec_ae, "bus_mappings", None) or [])
+            at_scenes_ae = list(getattr(at_spec_ae, "scene_specs", None) or [])
+            if not at_zero_ae or at_handles_ae < 120 or not at_buses_ae or not at_scenes_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audio_aaf_turnover_compliance_failed",
+                    message=(
+                        f"MasterAudioTurnoverManifest failed handle/drift invariants "
+                        f"(zero_drift_verified={at_zero_ae}, default_audio_handle_frames={at_handles_ae}, "
+                        f"buses={len(at_buses_ae)}, scenes={len(at_scenes_ae)})."
+                    ),
+                    suggested_fix="Ensure >=120f audio handles and zero-drift verification via heal_omni_scene_prompt() or OTIO reconciliation.",
+                ))
+                penalty_points += 2.0
+            elif not v227_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audio_aaf_turnover_schema_compliance",
+                    message=(
+                        f"Pro Tools AAF/OMF Audio Turnover contract verified "
+                        f"(handles=+{at_handles_ae}f, zero_drift={at_zero_ae}, buses={len(at_buses_ae)})."
+                    ),
+                ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -7458,6 +7915,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_conform_lock_and_brand_guard_compliance",
                     message=f"Bundle audit_reports verified conform_lock_compliant=True and brand_guard_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_dco_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "dco_matrix_compliant",
+                        (getattr(rep, "details", None) or {}).get("dco_matrix_compliant", True),
+                    )
+                )
+            ]
+            non_at_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "audio_turnover_compliant",
+                        (getattr(rep, "details", None) or {}).get("audio_turnover_compliant", True),
+                    )
+                )
+            ]
+            if non_dco_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_dco_matrix_non_compliant",
+                    message=f"Bundle audit_reports flagged dco_matrix_compliant=False on scene(s): {non_dco_scenes}.",
+                    suggested_fix="Resolve blocked DCO variants and attach [DCO_MATRIX:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_at_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_audio_turnover_non_compliant",
+                    message=f"Bundle audit_reports flagged audio_turnover_compliant=False on scene(s): {non_at_scenes}.",
+                    suggested_fix="Ensure >=120f audio handles, <=0.5ms drift, and [AUDIO_TURNOVER:] compliance on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_dco_scenes and not non_at_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_dco_matrix_and_audio_turnover_compliance",
+                    message=f"Bundle audit_reports verified dco_matrix_compliant=True and audio_turnover_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -9396,6 +9897,95 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify DCO Campaign Matrix & Compute Deduplication Calibration (PM-FEAT-053)
+        dco_st = getattr(bible, "master_dco_matrix", None)
+        if dco_st is not None:
+            dco_prof_fn = getattr(_presets_mod, "get_domain_dco_matrix_profile", None)
+            expected_dco = dco_prof_fn(bible) if callable(dco_prof_fn) else {}
+            dco_cleared = bool(getattr(dco_st, "all_variants_cleared", False))
+            dco_blocked = int(getattr(dco_st, "blocked_variants_count", 0) or 0)
+            dco_vars = list(getattr(dco_st, "variants", None) or [])
+            dco_dedup_pct = float(getattr(dco_st, "deduplicated_compute_savings_pct", 0.0) or 0.0)
+            expected_platforms = {
+                str(
+                    getattr(
+                        (p[0] if isinstance(p, (tuple, list)) and p else p),
+                        "value",
+                        (p[0] if isinstance(p, (tuple, list)) and p else p),
+                    )
+                    or ""
+                ).lower()
+                for p in list((expected_dco or {}).get("platforms") or [])
+            }
+            actual_platforms = {
+                str(getattr(getattr(v, "platform", None), "value", getattr(v, "platform", "")) or "").lower()
+                for v in dco_vars
+            }
+            plats_ok = (not expected_platforms) or bool(expected_platforms & actual_platforms)
+            if not dco_cleared or dco_blocked != 0 or not dco_vars or not plats_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_dco_matrix_calibration",
+                    message=(
+                        f"MasterDcoCampaignMatrixManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={dco_cleared}, blocked={dco_blocked}, variants={len(dco_vars)}, "
+                        f"platforms={sorted(actual_platforms)})."
+                    ),
+                    suggested_fix="Calibrate master_dco_matrix via get_domain_dco_matrix_profile() with 0 blocked variants.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_dco_matrix_calibration",
+                    message=(
+                        f"DCO Campaign Matrix calibrated for '{detected_domain}' "
+                        f"(variants={len(dco_vars)}, dedup_savings={dco_dedup_pct:.1f}%, cleared={dco_cleared})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "total_variants_count": len(dco_vars),
+                        "deduplicated_compute_savings_pct": dco_dedup_pct,
+                        "all_variants_cleared": dco_cleared,
+                    },
+                ))
+
+        # Verify Pro Tools AAF/OMF Audio Turnover Calibration (PM-FEAT-054)
+        at_st = getattr(bible, "master_audio_turnover", None)
+        if at_st is not None:
+            at_prof_fn = getattr(_presets_mod, "get_domain_audio_turnover_profile", None)
+            expected_at = at_prof_fn(bible) if callable(at_prof_fn) else {}
+            at_zero = bool(getattr(at_st, "zero_drift_verified", False))
+            at_handles = int(getattr(at_st, "default_audio_handle_frames", 0) or 0)
+            at_sr = int(getattr(at_st, "sample_rate_hz", 48000) or 48000)
+            expected_sr = int((expected_at or {}).get("sample_rate_hz", at_sr) or at_sr)
+            if not at_zero or at_handles < 120 or at_sr != expected_sr:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_audio_turnover_calibration",
+                    message=(
+                        f"MasterAudioTurnoverManifest misaligned for domain '{detected_domain}' "
+                        f"(zero_drift={at_zero}, handles={at_handles}f, sr={at_sr}Hz vs expected {expected_sr}Hz)."
+                    ),
+                    suggested_fix="Calibrate master_audio_turnover via get_domain_audio_turnover_profile() with >=120f handles and zero drift.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_audio_turnover_calibration",
+                    message=(
+                        f"Pro Tools AAF/OMF Audio Turnover calibrated for '{detected_domain}' "
+                        f"(sr={at_sr}Hz, handles=+{at_handles}f, zero_drift={at_zero})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "sample_rate_hz": at_sr,
+                        "default_audio_handle_frames": at_handles,
+                        "zero_drift_verified": at_zero,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -10510,6 +11100,52 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Brand-Safety Guardrails & Revision Patch HUD verified (#btn-v226-brand-revision / #v226BrandRevisionModal / #v226-brand-guard-svg / Command Palette 'brandrevision').",
                             ))
 
+                    # PM-FEAT-053 DCO Campaign Matrix & Variant Trafficking HUD ["] check
+                    if 'id="btn-v226-editorial-conform"' in html_content or any(m in html_content for m in ("modal-dco-campaign-matrix", "btn-dco-matrix-animatic", "dco-permutation-svg")):
+                        has_dco_hud = (
+                            'id="modal-dco-campaign-matrix"' in html_content
+                            and 'id="btn-dco-matrix-animatic"' in html_content
+                            and 'id="dco-permutation-svg"' in html_content
+                            and "id: 'dcomatrix'" in html_content
+                        )
+                        if not has_dco_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_dco_campaign_matrix_hud",
+                                message="Compiled storyboard HTML lacks complete DCO Campaign Matrix HUD controls (#modal-dco-campaign-matrix, #btn-dco-matrix-animatic, #dco-permutation-svg, Command Palette 'dcomatrix').",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-dco-campaign-matrix, #btn-dco-matrix-animatic [\"], #dco-permutation-svg, and Command Palette 'dcomatrix'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_dco_campaign_matrix_hud",
+                                message="DCO Campaign Matrix & Variant Trafficking HUD verified (#btn-dco-matrix-animatic / #modal-dco-campaign-matrix / #dco-permutation-svg / Command Palette 'dcomatrix').",
+                            ))
+
+                    # PM-FEAT-054 Audio AAF Turnover & Picture-Lock Recon HUD [|] check
+                    if 'id="btn-v226-brand-revision"' in html_content or any(m in html_content for m in ("modal-audio-aaf-turnover", "btn-audio-turnover-animatic", "audio-turnover-recon-svg")):
+                        has_at_hud = (
+                            'id="modal-audio-aaf-turnover"' in html_content
+                            and 'id="btn-audio-turnover-animatic"' in html_content
+                            and 'id="audio-turnover-recon-svg"' in html_content
+                            and "id: 'audioturnover'" in html_content
+                        )
+                        if not has_at_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_audio_aaf_turnover_hud",
+                                message="Compiled storyboard HTML lacks complete Audio AAF Turnover HUD controls (#modal-audio-aaf-turnover, #btn-audio-turnover-animatic, #audio-turnover-recon-svg, Command Palette 'audioturnover').",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-audio-aaf-turnover, #btn-audio-turnover-animatic [|], #audio-turnover-recon-svg, and Command Palette 'audioturnover'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_audio_aaf_turnover_hud",
+                                message="Audio AAF Turnover & Picture-Lock Recon HUD verified (#btn-audio-turnover-animatic / #modal-audio-aaf-turnover / #audio-turnover-recon-svg / Command Palette 'audioturnover').",
+                            ))
+
                     # Cross-cutting registerHudModal registry check (when present in HTML)
                     if "registerHudModal" in html_content:
                         has_reg_def = (
@@ -10704,6 +11340,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("v225InsuranceWrapModal", ("_closeRegisteredHudModals", "v225InsuranceWrapOpen", "toggleV225InsuranceWrapHUD", "v225InsuranceWrapModal")),
                             ("v226EditorialConformModal", ("_closeRegisteredHudModals", "v226EditorialConformOpen", "toggleV226EditorialConformHUD", "v226EditorialConformModal")),
                             ("v226BrandRevisionModal", ("_closeRegisteredHudModals", "v226BrandRevisionOpen", "toggleV226BrandRevisionHUD", "v226BrandRevisionModal")),
+                            ("modal-dco-campaign-matrix", ("_closeRegisteredHudModals", "v227DcoMatrixOpen", "toggleV227DcoMatrixHUD", "modal-dco-campaign-matrix")),
+                            ("modal-audio-aaf-turnover", ("_closeRegisteredHudModals", "v227AudioTurnoverOpen", "toggleV227AudioTurnoverHUD", "modal-audio-aaf-turnover")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -10890,6 +11528,59 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Brand Safety Guardrails & Revision telemetry verified "
                         f"(score={br_score:.1f}, blocking={br_blocks})."
+                    ),
+                ))
+
+        # Verify PM-FEAT-053 (DCO Campaign Matrix) & PM-FEAT-054 (Audio AAF Turnover) UX telemetry
+        dco_ux = getattr(bible, "master_dco_matrix", None)
+        if dco_ux is not None:
+            dco_cleared = bool(getattr(dco_ux, "all_variants_cleared", False))
+            dco_blocked = int(getattr(dco_ux, "blocked_variants_count", 0) or 0)
+            dco_total = int(getattr(dco_ux, "total_variants_count", 0) or 0)
+            if not dco_cleared or dco_blocked > 0 or dco_total <= 0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_dco_matrix_readiness",
+                    message=(
+                        f"DCO Campaign Matrix telemetry flagged issue (all_variants_cleared={dco_cleared}, "
+                        f"blocked_variants_count={dco_blocked}, total_variants={dco_total})."
+                    ),
+                    suggested_fix="Clear all DCO variant holds and populate >= 1 trafficking variant.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_dco_matrix_readiness",
+                    message=(
+                        f"DCO Campaign Matrix & Variant Trafficking telemetry verified "
+                        f"(variants={dco_total}, cleared={dco_cleared}, blocked={dco_blocked})."
+                    ),
+                ))
+
+        at_ux = getattr(bible, "master_audio_turnover", None)
+        if at_ux is not None:
+            at_zero = bool(getattr(at_ux, "zero_drift_verified", False))
+            at_handles = int(getattr(at_ux, "default_audio_handle_frames", 0) or 0)
+            at_clips = int(getattr(at_ux, "total_bwf_clips", 0) or 0)
+            if not at_zero or at_handles < 120:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_audio_turnover_readiness",
+                    message=(
+                        f"Audio AAF Turnover telemetry flagged issue (zero_drift_verified={at_zero}, "
+                        f"default_audio_handle_frames={at_handles})."
+                    ),
+                    suggested_fix="Verify >=120f audio handles and zero-drift AAF/BWF turnover parity.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_audio_turnover_readiness",
+                    message=(
+                        f"Audio AAF Turnover & Picture-Lock Recon telemetry verified "
+                        f"(handles=+{at_handles}f, zero_drift={at_zero}, bwf_clips={at_clips})."
                     ),
                 ))
 

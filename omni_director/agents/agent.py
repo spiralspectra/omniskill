@@ -180,8 +180,10 @@ from omni_director.tools.html_compiler import compile_storyboard_html
 from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
+    _format_audio_turnover_token_safe,
     _format_brand_guard_token_safe,
     _format_conform_lock_token_safe,
+    _format_dco_matrix_token_safe,
     _format_foley_me_token_safe,
     _format_insurance_wrap_token_safe,
     _format_location_scout_token_safe,
@@ -548,6 +550,8 @@ def synthesize_custom_bible(
     bible.master_insurance_wrap = None
     bible.master_editorial_conform = None
     bible.master_brand_revision = None
+    bible.master_dco_matrix = None
+    bible.master_audio_turnover = None
     bible.master_otio_coherence = None
     for sc in bible.scenes:
         sc.imf_dcp_profile = None
@@ -566,6 +570,8 @@ def synthesize_custom_bible(
         sc.scene_wrap_exposure_usd = None
         sc.conform_lock_spec = None
         sc.brand_safety_spec = None
+        sc.dco_participation_spec = None
+        sc.audio_turnover_spec = None
         sc.otio_sync_token = None
     _backfill_production_specs(
         bible,
@@ -1326,7 +1332,79 @@ def _backfill_production_specs(
                 if not getattr(sc, "brand_safety_spec", None) and int(sc.scene_index) in viol_by_sc:
                     sc.brand_safety_spec = viol_by_sc[int(sc.scene_index)].model_copy(deep=True)
 
-    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..052)
+    # PM-FEAT-053 & PM-FEAT-054: DCO Campaign Matrix & Pro Tools AAF/OMF Audio Turnover
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    dco_prof_fn = getattr(_presets_mod, "get_domain_dco_matrix_profile", None)
+    at_prof_fn = getattr(_presets_mod, "get_domain_audio_turnover_profile", None)
+    hydrate_dco_at_fn = getattr(_presets_mod, "hydrate_dco_matrix_and_audio_turnover_specs", None)
+    dco_profile = dco_prof_fn(arch) if callable(dco_prof_fn) else None
+    at_profile = at_prof_fn(arch) if callable(at_prof_fn) else None
+    if callable(hydrate_dco_at_fn):
+        try:
+            hydrate_dco_at_fn(
+                bible,
+                dco_profile=dco_profile,
+                audio_profile=at_profile,
+            )
+        except TypeError:
+            try:
+                hydrate_dco_at_fn(bible, dco_profile, at_profile)
+            except TypeError:
+                hydrate_dco_at_fn(bible)
+
+    if not getattr(bible, "master_dco_matrix", None):
+        try:
+            from omni_director.tools import dco_campaign_matrix as _dco_mod  # type: ignore
+
+            syn_dco_fn = getattr(_dco_mod, "synthesize_dco_campaign_matrix", None) or getattr(
+                _dco_mod, "compile_dco_campaign_matrix", None
+            )
+            if callable(syn_dco_fn):
+                try:
+                    bible.master_dco_matrix = syn_dco_fn(bible, domain_profile=dco_profile)
+                except TypeError:
+                    bible.master_dco_matrix = syn_dco_fn(bible)
+        except Exception:
+            pass
+    master_dco = getattr(bible, "master_dco_matrix", None)
+    if master_dco is not None:
+        dco_by_sc = {
+            int(getattr(sp, "scene_index", 0) or 0): sp
+            for sp in list(getattr(master_dco, "scene_participations", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "dco_participation_spec", None):
+                matched_dco = dco_by_sc.get(int(sc.scene_index))
+                if matched_dco is not None:
+                    sc.dco_participation_spec = matched_dco.model_copy(deep=True)
+
+    if not getattr(bible, "master_audio_turnover", None):
+        try:
+            from omni_director.tools import audio_aaf_turnover as _at_mod  # type: ignore
+
+            syn_at_fn = getattr(_at_mod, "synthesize_audio_turnover_manifest", None) or getattr(
+                _at_mod, "compile_audio_turnover_manifest", None
+            )
+            if callable(syn_at_fn):
+                try:
+                    bible.master_audio_turnover = syn_at_fn(bible, domain_profile=at_profile)
+                except TypeError:
+                    bible.master_audio_turnover = syn_at_fn(bible)
+        except Exception:
+            pass
+    master_at = getattr(bible, "master_audio_turnover", None)
+    if master_at is not None:
+        at_by_sc = {
+            int(getattr(sp, "scene_index", 0) or 0): sp
+            for sp in list(getattr(master_at, "scene_specs", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "audio_turnover_spec", None):
+                matched_at = at_by_sc.get(int(sc.scene_index))
+                if matched_at is not None:
+                    sc.audio_turnover_spec = matched_at.model_copy(deep=True)
+
+    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..054)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
     av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
@@ -1386,6 +1464,8 @@ def _backfill_production_specs(
                     "master_vfx_turnover",
                     "master_editorial_conform",
                     "master_brand_revision",
+                    "master_dco_matrix",
+                    "master_audio_turnover",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1407,6 +1487,8 @@ def _backfill_production_specs(
                         "vfx_turnover_spec",
                         "conform_lock_spec",
                         "brand_safety_spec",
+                        "dco_participation_spec",
+                        "audio_turnover_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -1453,6 +1535,12 @@ def _backfill_production_specs(
                 else:
                     vfx_share = vfx_line_actual / len(bible.scenes)
                 sc.scene_wrap_exposure_usd = round(max(0.0, non_vfx_share + vfx_share), 2)
+
+    if otio_ran:
+        refreshed_av = compile_archive_vault_manifest(bible, domain_profile=av_profile)
+        bible.master_archive_vault = refreshed_av
+        for sc in bible.scenes:
+            sc.archive_vault_token = format_archive_vault_token(refreshed_av, sc.scene_index)
 
     otio_manifest = getattr(bible, "master_otio_coherence", None)
     if otio_manifest is not None:
@@ -2066,6 +2154,42 @@ class ScenePromptAgent(BaseAgent):
                 br_token = _format_brand_guard_token_safe(bible, scene)
                 if br_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {br_token}."
+
+            # Ensure PM-FEAT-053 [DCO_MATRIX: ...] token is attached
+            master_dco = getattr(bible, "master_dco_matrix", None)
+            dco_spec = getattr(scene, "dco_participation_spec", None)
+            if dco_spec is None and master_dco is not None:
+                for sc_dco in (getattr(master_dco, "scene_participations", None) or []):
+                    if getattr(sc_dco, "scene_index", None) == scene.scene_index:
+                        dco_spec = sc_dco.model_copy(deep=True)
+                        scene.dco_participation_spec = dco_spec
+                        break
+            if (master_dco is not None or dco_spec is not None) and not re.search(
+                r"\[DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                dco_token = _format_dco_matrix_token_safe(scene, bible)
+                if dco_token:
+                    if dco_spec is not None and not getattr(dco_spec, "dco_token", ""):
+                        dco_spec.dco_token = dco_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {dco_token}."
+
+            # Ensure PM-FEAT-054 [AUDIO_TURNOVER: ...] token is attached
+            master_at = getattr(bible, "master_audio_turnover", None)
+            at_spec = getattr(scene, "audio_turnover_spec", None)
+            if at_spec is None and master_at is not None:
+                for sc_at in (getattr(master_at, "scene_specs", None) or []):
+                    if getattr(sc_at, "scene_index", None) == scene.scene_index:
+                        at_spec = sc_at.model_copy(deep=True)
+                        scene.audio_turnover_spec = at_spec
+                        break
+            if (master_at is not None or at_spec is not None) and not re.search(
+                r"\[AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                at_token = _format_audio_turnover_token_safe(scene, bible)
+                if at_token:
+                    if at_spec is not None and not getattr(at_spec, "audio_turnover_token", ""):
+                        at_spec.audio_turnover_token = at_token
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {at_token}."
         return context
 
 
@@ -2345,6 +2469,26 @@ class PromptAuditorAgent(BaseAgent):
                 and not re.search(r"\[BRAND[-_ ]GUARD:?", scene.omni_prose_prompt, re.IGNORECASE)
             )
             br_compliance_fail = not getattr(result, "brand_guard_compliant", True)
+            dco_spec = getattr(scene, "dco_participation_spec", None)
+            needs_dco_token = bool(
+                (dco_spec is not None or getattr(bible, "master_dco_matrix", None) is not None)
+                and not re.search(
+                    r"\[DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            dco_compliance_fail = not getattr(result, "dco_matrix_compliant", True)
+            at_spec = getattr(scene, "audio_turnover_spec", None)
+            needs_at_token = bool(
+                (at_spec is not None or getattr(bible, "master_audio_turnover", None) is not None)
+                and not re.search(
+                    r"\[AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            at_compliance_fail = not getattr(result, "audio_turnover_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2405,6 +2549,10 @@ class PromptAuditorAgent(BaseAgent):
                 or ec_compliance_fail
                 or needs_br_token
                 or br_compliance_fail
+                or needs_dco_token
+                or dco_compliance_fail
+                or needs_at_token
+                or at_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -3231,6 +3379,76 @@ class DirectorPipeline:
         )
         brand_revision_token = format_brand_revision_token(bible) if bible is not None else ""
 
+        # PM-FEAT-053 & PM-FEAT-054 telemetry metrics
+        dco_manifest = getattr(bible, "master_dco_matrix", None)
+        dco_variants_count = (
+            int(getattr(dco_manifest, "total_variants_count", 0) or 0)
+            if dco_manifest is not None
+            else 0
+        )
+        dco_dedup_savings_pct = (
+            round(float(getattr(dco_manifest, "deduplicated_compute_savings_pct", 0.0) or 0.0), 2)
+            if dco_manifest is not None
+            else 0.0
+        )
+        dco_compute_saved_usd = (
+            round(float(getattr(dco_manifest, "total_compute_saved_usd", 0.0) or 0.0), 2)
+            if dco_manifest is not None
+            else 0.0
+        )
+        dco_blocked_variants = (
+            int(getattr(dco_manifest, "blocked_variants_count", 0) or 0)
+            if dco_manifest is not None
+            else 0
+        )
+        dco_matrix_token = (
+            str(getattr(dco_manifest, "dco_master_token", "") or "").strip()
+            if dco_manifest is not None
+            else ""
+        )
+        if not dco_matrix_token and dco_manifest is not None:
+            dco_matrix_token = _format_dco_matrix_token_safe(
+                (getattr(dco_manifest, "scene_participations", None) or [None])[0],
+                bible,
+            )
+
+        at_manifest = getattr(bible, "master_audio_turnover", None)
+        audio_aaf_handle_frames = (
+            int(getattr(at_manifest, "default_audio_handle_frames", 120) or 120)
+            if at_manifest is not None
+            else 120
+        )
+        audio_sample_rate_hz = (
+            int(getattr(at_manifest, "sample_rate_hz", 48000) or 48000)
+            if at_manifest is not None
+            else 48000
+        )
+        audio_bwf_clips_count = (
+            int(getattr(at_manifest, "total_bwf_clips", 0) or 0)
+            if at_manifest is not None
+            else 0
+        )
+        audio_recon_delta_frames = (
+            int(getattr(at_manifest, "total_recon_delta_frames", 0) or 0)
+            if at_manifest is not None
+            else 0
+        )
+        audio_zero_drift_verified = (
+            bool(getattr(at_manifest, "zero_drift_verified", True))
+            if at_manifest is not None
+            else True
+        )
+        audio_turnover_token = (
+            str(getattr(at_manifest, "turnover_master_token", "") or "").strip()
+            if at_manifest is not None
+            else ""
+        )
+        if not audio_turnover_token and at_manifest is not None:
+            audio_turnover_token = _format_audio_turnover_token_safe(
+                (getattr(at_manifest, "scene_specs", None) or [None])[0],
+                bible,
+            )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -3319,6 +3537,17 @@ class DirectorPipeline:
             "patch_aicp_delta_usd": patch_aicp_delta_usd,
             "patch_runtime_delta_sec": patch_runtime_delta_sec,
             "brand_revision_token": brand_revision_token,
+            "dco_matrix_token": dco_matrix_token,
+            "dco_variants_count": dco_variants_count,
+            "dco_dedup_savings_pct": dco_dedup_savings_pct,
+            "dco_compute_saved_usd": dco_compute_saved_usd,
+            "dco_blocked_variants": dco_blocked_variants,
+            "audio_turnover_token": audio_turnover_token,
+            "audio_aaf_handle_frames": audio_aaf_handle_frames,
+            "audio_sample_rate_hz": audio_sample_rate_hz,
+            "audio_bwf_clips_count": audio_bwf_clips_count,
+            "audio_recon_delta_frames": audio_recon_delta_frames,
+            "audio_zero_drift_verified": audio_zero_drift_verified,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.26.0`
+- **Manifest Version**: `2.27.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Total Script Eighths**: `2/8 pp`
 - **Circled Prints**: `2` across `4` setups

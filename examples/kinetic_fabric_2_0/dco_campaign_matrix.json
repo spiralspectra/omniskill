@@ -1,0 +1,482 @@
+{
+  "project_title": "The Kinetic Fabric: Grounded Innovation",
+  "domain_archetype": "kinetic_action",
+  "campaign_matrix_id": "DCO-KINA3258905H-B0A34F",
+  "modules": [
+    {
+      "module_id": "HOOK-01",
+      "role": "hook",
+      "variant_label": "Kinetic Cold Open",
+      "source_scene_indices": [
+        1
+      ],
+      "duration_sec": 4.8,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Break Inertia at Full Velocity.",
+      "cta_copy": "",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "dfc6fadbc61050b597ef4acf3cd15621fb47bb83d28ac540a841cdec5129045a"
+    },
+    {
+      "module_id": "HOOK-02",
+      "role": "hook",
+      "variant_label": "ASMR Macro Reveal",
+      "source_scene_indices": [
+        1
+      ],
+      "duration_sec": 4.3,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Zero Drag. Pure Kinetic Return.",
+      "cta_copy": "",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "69c54b717cf5ebba8c266926634154cd48c542b173d16a4842ba5ea91274a1aa"
+    },
+    {
+      "module_id": "HOOK-03",
+      "role": "hook",
+      "variant_label": "Editorial Cut-In Hook",
+      "source_scene_indices": [
+        1,
+        2
+      ],
+      "duration_sec": 5.3,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "es-MX",
+      "headline_copy": "Built for High-G Recovery.",
+      "cta_copy": "",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "7c415923a61bce40f578a2206dc45315e914d3fcfe9368b72ee4f6c64bf48977"
+    },
+    {
+      "module_id": "BODY-01",
+      "role": "body",
+      "variant_label": "Impact Momentum Cut (15s)",
+      "source_scene_indices": [
+        2,
+        3
+      ],
+      "duration_sec": 12.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Impact Momentum Cut (15s)",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "31b6639125936f3619164c61967069727856f3233d55d4b9f20d2b821941b803"
+    },
+    {
+      "module_id": "BODY-02",
+      "role": "body",
+      "variant_label": "Full Stunt Sequence (22s)",
+      "source_scene_indices": [
+        2,
+        3
+      ],
+      "duration_sec": 16.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "es-MX",
+      "headline_copy": "Full Stunt Sequence (22s)",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "cd094f5bb6b1e1d8407418035e925817d5c96c36ceba5e4da984869ae17367ab"
+    },
+    {
+      "module_id": "OFFR-01",
+      "role": "offer",
+      "variant_label": "Pro Kit Launch Bundle",
+      "source_scene_indices": [
+        3
+      ],
+      "duration_sec": 3.6,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Pro Kit Launch Bundle",
+      "cta_copy": "",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "ff412b411867ac28f7e23eccb729c4b507417fa0ae5d168fe029a214844a937b"
+    },
+    {
+      "module_id": "OFFR-02",
+      "role": "offer",
+      "variant_label": "Free Express Shipping",
+      "source_scene_indices": [
+        3
+      ],
+      "duration_sec": 3.1,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "es-MX",
+      "headline_copy": "Free Express Shipping",
+      "cta_copy": "",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "eaa946a817f172b3dc64744764a91bbbb29d7951492497ac2ccb0cd5032d740b"
+    },
+    {
+      "module_id": "CTA-01",
+      "role": "cta_endcard",
+      "variant_label": "End-Card: Gear Up Now",
+      "source_scene_indices": [
+        4
+      ],
+      "duration_sec": 2.8,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "",
+      "cta_copy": "Gear Up Now",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "6ab836e1aab67f6d0d841819f9e74c1abb28ddbc7662698931681937d5ce8ecc"
+    },
+    {
+      "module_id": "CTA-02",
+      "role": "cta_endcard",
+      "variant_label": "End-Card: Claim Athlete Drop",
+      "source_scene_indices": [
+        4
+      ],
+      "duration_sec": 2.55,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "es-MX",
+      "headline_copy": "",
+      "cta_copy": "Claim Athlete Drop",
+      "requires_legal_super": true,
+      "legal_hold_sec": 2.0,
+      "sha256_cache_key": "e19fce64871ad1a278d1f4ff83b865c543deb763d975a1ea38d27605a3018a37"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "DCO-H1B1O1C1",
+      "ad_id_suffix": "KINA3258905H-V01",
+      "platform": "tiktok_smart_creative",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 23.2,
+      "reused_scene_indices": [],
+      "unique_render_scenes_count": 4,
+      "dedup_compute_saved_usd": 0.0,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B1O2C2",
+      "ad_id_suffix": "KINA3258905H-V02",
+      "platform": "youtube_abcd",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 22.45,
+      "reused_scene_indices": [
+        1,
+        2,
+        3
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 6.8,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B2O2C1",
+      "ad_id_suffix": "KINA3258905H-V03",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 26.7,
+      "reused_scene_indices": [
+        1,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 10.2,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B2O1C2",
+      "ad_id_suffix": "KINA3258905H-V04",
+      "platform": "ctv_innovid",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 26.95,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B1O2C1",
+      "ad_id_suffix": "KINA3258905H-V05",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "4:5",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 22.2,
+      "reused_scene_indices": [
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 1,
+      "dedup_compute_saved_usd": 10.2,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B1O1C2",
+      "ad_id_suffix": "KINA3258905H-V06",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "1:1",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 22.45,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B2O1C1",
+      "ad_id_suffix": "KINA3258905H-V07",
+      "platform": "tiktok_smart_creative",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 26.7,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B2O2C2",
+      "ad_id_suffix": "KINA3258905H-V08",
+      "platform": "youtube_abcd",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 25.95,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B1O1C1",
+      "ad_id_suffix": "KINA3258905H-V09",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 23.7,
+      "reused_scene_indices": [
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 10.2,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B1O2C2",
+      "ad_id_suffix": "KINA3258905H-V10",
+      "platform": "ctv_innovid",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 22.95,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B2O2C1",
+      "ad_id_suffix": "KINA3258905H-V11",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "4:5",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 27.2,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B2O1C2",
+      "ad_id_suffix": "KINA3258905H-V12",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "1:1",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 27.45,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 13.6,
+      "legal_hold_sec": 2.0,
+      "status": "traffic_ready"
+    }
+  ],
+  "scene_participations": [
+    {
+      "scene_index": 1,
+      "module_role": "hook",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC01 | campaign=DCO-KINA3258905H-B0A34F | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 2,
+      "module_role": "body",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC02 | campaign=DCO-KINA3258905H-B0A34F | role=body | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 3,
+      "module_role": "offer",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC03 | campaign=DCO-KINA3258905H-B0A34F | role=offer | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 4,
+      "module_role": "cta_endcard",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC04 | campaign=DCO-KINA3258905H-B0A34F | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    }
+  ],
+  "total_variants_count": 12,
+  "unique_render_units": 9,
+  "naive_render_units": 48,
+  "deduplicated_compute_savings_pct": 81.25,
+  "total_compute_saved_usd": 132.6,
+  "all_variants_cleared": true,
+  "blocked_variants_count": 0,
+  "dco_master_token": "[DCO_MATRIX: campaign=DCO-KINA3258905H-B0A34F | ad_id_root=KINA3258905H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$132.60 | blocked=0]"
+}

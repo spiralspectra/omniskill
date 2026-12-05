@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.26.0"
+__version__ = "2.27.0"
 
 
 class RegimeType(str, Enum):
@@ -3347,6 +3347,8 @@ class CoherenceDomainPairEnum(str, Enum):
     INSURANCE_WRAP_VS_RISK_BUDGET = "insurance_wrap_vs_risk_budget"
     EDITORIAL_CONFORM_VS_VFX_QC_TIMECODE = "editorial_conform_vs_vfx_qc_timecode"
     BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC = "brand_guardrail_vs_review_patch_sync"
+    DCO_MATRIX_VS_RENDER_RIGHTS = "dco_matrix_vs_render_rights"
+    AUDIO_TURNOVER_VS_EDITORIAL_CONFORM = "audio_turnover_vs_editorial_conform"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -4906,6 +4908,188 @@ class MasterBrandRevisionManifest(BaseModel):
     rollback_snapshot_sha256: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-053: Multi-Variant DCO Creative Matrix & Compute Deduplication
+# ==============================================================================
+
+
+class DcoModuleRoleEnum(str, Enum):
+    """Modular creative slot role within a DCO assembly matrix (PM-FEAT-053)."""
+    HOOK = "hook"
+    BODY = "body"
+    OFFER = "offer"
+    CTA_ENDCARD = "cta_endcard"
+
+
+class DcoPlatformTargetEnum(str, Enum):
+    """Target ad-serving platform for DCO variant delivery (PM-FEAT-053)."""
+    META_ADVANTAGE_PLUS = "meta_advantage_plus"
+    YOUTUBE_ABCD = "youtube_abcd"
+    TIKTOK_SMART_CREATIVE = "tiktok_smart_creative"
+    CTV_INNOVID = "ctv_innovid"
+
+
+class DcoCellStatusEnum(str, Enum):
+    """Trafficking & deduplication status for a single DCO variant cell (PM-FEAT-053)."""
+    TRAFFIC_READY = "traffic_ready"
+    REQUIRES_LEGAL_HOLD = "requires_legal_hold"
+    COMPUTE_DUPLICATE_WARN = "compute_duplicate_warn"
+
+
+class DcoCreativeModuleSpec(BaseModel):
+    """Reusable creative module (hook, body, offer, or CTA endcard) in a DCO matrix (PM-FEAT-053)."""
+    module_id: str
+    role: DcoModuleRoleEnum
+    variant_label: str
+    source_scene_indices: List[int] = Field(default_factory=list)
+    duration_sec: float = Field(default=5.0, gt=0.0)
+    aspect_ratios: List[DeliverableAspectRatio] = Field(default_factory=list)
+    locale_tag: str = "en-US"
+    headline_copy: str = ""
+    cta_copy: str = ""
+    requires_legal_super: bool = False
+    legal_hold_sec: float = 0.0
+    sha256_cache_key: str = ""
+
+
+class DcoVariantCellSpec(BaseModel):
+    """Single rendered ad permutation in the DCO campaign matrix (PM-FEAT-053)."""
+    variant_id: str
+    ad_id_suffix: str
+    platform: DcoPlatformTargetEnum
+    aspect_ratio: DeliverableAspectRatio
+    hook_module_id: str
+    body_module_id: str
+    offer_module_id: str
+    cta_module_id: str
+    target_duration_sec: float = Field(default=15.0, gt=0.0)
+    reused_scene_indices: List[int] = Field(default_factory=list)
+    unique_render_scenes_count: int = 0
+    dedup_compute_saved_usd: float = 0.0
+    legal_hold_sec: float = 0.0
+    status: DcoCellStatusEnum = DcoCellStatusEnum.TRAFFIC_READY
+
+
+class SceneDcoParticipationSpec(BaseModel):
+    """Per-scene DCO modular participation & shared-backbone telemetry (PM-FEAT-053)."""
+    scene_index: int
+    module_role: DcoModuleRoleEnum = DcoModuleRoleEnum.BODY
+    variant_usage_count: int = 1
+    is_shared_backbone: bool = False
+    dco_token: str = ""
+
+
+class MasterDcoCampaignMatrixManifest(BaseModel):
+    """Master Multi-Variant DCO Creative Matrix & Compute Deduplication Manifest (PM-FEAT-053)."""
+    project_title: str
+    domain_archetype: str
+    campaign_matrix_id: str
+    modules: List[DcoCreativeModuleSpec] = Field(default_factory=list)
+    variants: List[DcoVariantCellSpec] = Field(default_factory=list)
+    scene_participations: List[SceneDcoParticipationSpec] = Field(default_factory=list)
+    total_variants_count: int = 0
+    unique_render_units: int = 0
+    naive_render_units: int = 0
+    deduplicated_compute_savings_pct: float = 0.0
+    total_compute_saved_usd: float = 0.0
+    all_variants_cleared: bool = True
+    blocked_variants_count: int = 0
+    dco_master_token: str = ""
+
+
+# ==============================================================================
+# PM-FEAT-054: Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform
+# ==============================================================================
+
+
+class AudioTurnoverFormatEnum(str, Enum):
+    """Supported DAW audio turnover exchange container formats (PM-FEAT-054)."""
+    AAF_EMBEDDED = "aaf_embedded"
+    AAF_LINKED_BWF = "aaf_linked_bwf"
+    OMF_2_0_COMPAT = "omf_2_0_compat"
+
+
+class SamplePullModeEnum(str, Enum):
+    """Audio sample-rate pull-up/pull-down cadence mode (PM-FEAT-054)."""
+    NO_PULL_TRUE_24 = "no_pull_true_24"
+    PULL_DOWN_01_23976 = "pull_down_01_23976"
+    PAL_25_SPEEDUP = "pal_25_speedup"
+
+
+class ReconChangeOpcodeEnum(str, Enum):
+    """EDL/Change-List picture-lock re-conform edit operation code (PM-FEAT-054)."""
+    UNCHANGED = "unchanged"
+    INSERT = "insert"
+    DELETE = "delete"
+    TRIM_HEAD = "trim_head"
+    TRIM_TAIL = "trim_tail"
+    SLIP = "slip"
+
+
+class ProToolsBusMappingSpec(BaseModel):
+    """Pro Tools track-to-bus routing, VCA assignment & loudness spec (PM-FEAT-054)."""
+    track_index: int
+    track_name: str
+    channel_width: str = "Stereo"
+    vca_group: str = "VCA_ALL"
+    bus_output: str = "MIX_PRINT"
+    lufs_target: float = -24.0
+    sample_rate_hz: int = 48000
+    bit_depth: int = 24
+
+
+class SceneAudioTurnoverSpec(BaseModel):
+    """Per-scene AAF/BWF audio turnover, handle-pull & sample-sync spec (PM-FEAT-054)."""
+    scene_index: int
+    scene_title: str = ""
+    cut_in_tc: str = "01:00:00:00"
+    cut_out_tc: str = "01:00:08:00"
+    cut_duration_frames: int = 192
+    audio_handle_frames: int = 120
+    pull_in_tc: str = "00:59:55:00"
+    pull_out_tc: str = "01:00:13:00"
+    bwf_umid_prefix: str = ""
+    stem_clip_count: int = 6
+    phase_correlation_min: float = 0.55
+    sample_sync_drift_ms: float = 0.0
+    audio_turnover_token: str = ""
+
+
+class PictureLockReconEventSpec(BaseModel):
+    """Single picture-lock re-conform delta event across audio stems (PM-FEAT-054)."""
+    event_id: str
+    scene_index: int
+    opcode: ReconChangeOpcodeEnum = ReconChangeOpcodeEnum.UNCHANGED
+    old_in_tc: str
+    old_out_tc: str
+    new_in_tc: str
+    new_out_tc: str
+    delta_frames: int = 0
+    affected_stems: List[str] = Field(default_factory=list)
+    reconform_notes: str = ""
+
+
+class MasterAudioTurnoverManifest(BaseModel):
+    """Master Pro Tools AAF/OMF Audio Turnover, BWF Stems & Picture-Lock Re-Conform Manifest (PM-FEAT-054)."""
+    project_title: str
+    domain_archetype: str
+    turnover_format: AudioTurnoverFormatEnum = AudioTurnoverFormatEnum.AAF_LINKED_BWF
+    sample_rate_hz: int = 48000
+    bit_depth: int = 24
+    fps: float = 24.0
+    pull_mode: SamplePullModeEnum = SamplePullModeEnum.NO_PULL_TRUE_24
+    default_audio_handle_frames: int = 120
+    ffoa_tc: str = "01:00:00:00"
+    two_pop_tc: str = "00:59:58:00"
+    bus_mappings: List[ProToolsBusMappingSpec] = Field(default_factory=list)
+    scene_specs: List[SceneAudioTurnoverSpec] = Field(default_factory=list)
+    recon_events: List[PictureLockReconEventSpec] = Field(default_factory=list)
+    total_bwf_clips: int = 0
+    total_recon_delta_frames: int = 0
+    zero_drift_verified: bool = True
+    turnover_master_token: str = ""
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -5153,6 +5337,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("brand_safety_spec", "brand_guard_spec"),
         description="Scene brand safety guardrail evaluation or violation specification (PM-FEAT-052)"
+    )
+    dco_participation_spec: Optional[SceneDcoParticipationSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("dco_participation_spec", "dco_spec"),
+        description="Scene DCO modular creative participation & shared-backbone specification (PM-FEAT-053)"
+    )
+    audio_turnover_spec: Optional[SceneAudioTurnoverSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("audio_turnover_spec", "aaf_turnover_spec"),
+        description="Scene Pro Tools AAF/BWF audio turnover & handle-pull specification (PM-FEAT-054)"
     )
 
     @model_validator(mode="before")
@@ -5624,6 +5818,22 @@ class ScenePromptSpec(BaseModel):
     def brand_guard_spec(self, value: Optional[BrandSafetyViolationSpec]) -> None:
         self.brand_safety_spec = value
 
+    @property
+    def dco_spec(self) -> Optional[SceneDcoParticipationSpec]:
+        return self.dco_participation_spec
+
+    @dco_spec.setter
+    def dco_spec(self, value: Optional[SceneDcoParticipationSpec]) -> None:
+        self.dco_participation_spec = value
+
+    @property
+    def aaf_turnover_spec(self) -> Optional[SceneAudioTurnoverSpec]:
+        return self.audio_turnover_spec
+
+    @aaf_turnover_spec.setter
+    def aaf_turnover_spec(self, value: Optional[SceneAudioTurnoverSpec]) -> None:
+        self.audio_turnover_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -5690,6 +5900,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "brand_guard_spec":
             super().__setattr__("brand_safety_spec", value)
+            return
+        if name == "dco_spec":
+            super().__setattr__("dco_participation_spec", value)
+            return
+        if name == "aaf_turnover_spec":
+            super().__setattr__("audio_turnover_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -6073,6 +6289,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_brand_revision", "brand_revision", "brand_revision_manifest"),
         description="Master Brand Safety Guardrails, Delta-E Color Lock & Client Revision Patch Manifest (PM-FEAT-052)"
     )
+    master_dco_matrix: Optional[MasterDcoCampaignMatrixManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_dco_matrix", "dco_matrix", "dco_campaign_matrix"),
+        description="Master Multi-Variant DCO Creative Matrix & Compute Deduplication Manifest (PM-FEAT-053)"
+    )
+    master_audio_turnover: Optional[MasterAudioTurnoverManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_audio_turnover", "audio_turnover", "audio_aaf_turnover"),
+        description="Master Pro Tools AAF/OMF Audio Turnover, BWF Stems & Picture-Lock Re-Conform Manifest (PM-FEAT-054)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -6300,6 +6526,10 @@ class MasterProductionBible(BaseModel):
             "editorial_conform_manifest": "master_editorial_conform",
             "brand_revision": "master_brand_revision",
             "brand_revision_manifest": "master_brand_revision",
+            "dco_matrix": "master_dco_matrix",
+            "dco_campaign_matrix": "master_dco_matrix",
+            "audio_turnover": "master_audio_turnover",
+            "audio_aaf_turnover": "master_audio_turnover",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -6655,6 +6885,38 @@ class MasterProductionBible(BaseModel):
     def brand_revision_manifest(self, value: Optional[MasterBrandRevisionManifest]) -> None:
         super().__setattr__("master_brand_revision", value)
 
+    @property
+    def dco_matrix(self) -> Optional[MasterDcoCampaignMatrixManifest]:
+        return self.master_dco_matrix
+
+    @dco_matrix.setter
+    def dco_matrix(self, value: Optional[MasterDcoCampaignMatrixManifest]) -> None:
+        super().__setattr__("master_dco_matrix", value)
+
+    @property
+    def dco_campaign_matrix(self) -> Optional[MasterDcoCampaignMatrixManifest]:
+        return self.master_dco_matrix
+
+    @dco_campaign_matrix.setter
+    def dco_campaign_matrix(self, value: Optional[MasterDcoCampaignMatrixManifest]) -> None:
+        super().__setattr__("master_dco_matrix", value)
+
+    @property
+    def audio_turnover(self) -> Optional[MasterAudioTurnoverManifest]:
+        return self.master_audio_turnover
+
+    @audio_turnover.setter
+    def audio_turnover(self, value: Optional[MasterAudioTurnoverManifest]) -> None:
+        super().__setattr__("master_audio_turnover", value)
+
+    @property
+    def audio_aaf_turnover(self) -> Optional[MasterAudioTurnoverManifest]:
+        return self.master_audio_turnover
+
+    @audio_aaf_turnover.setter
+    def audio_aaf_turnover(self, value: Optional[MasterAudioTurnoverManifest]) -> None:
+        super().__setattr__("master_audio_turnover", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -6710,8 +6972,12 @@ class AuditResult(BaseModel):
     foley_me_compliant: bool = True
     rights_claims_compliant: bool = True
     power_dmx_compliant: bool = True
+    vfx_turnover_compliant: bool = True
+    insurance_wrap_compliant: bool = True
     conform_lock_compliant: bool = True
     brand_guard_compliant: bool = True
+    dco_matrix_compliant: bool = True
+    audio_turnover_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -7300,6 +7566,22 @@ __all__ = [
     "RevisionPatchOperationSpec",
     "PatchBlastRadiusSpec",
     "MasterBrandRevisionManifest",
+    # PM-FEAT-053: Multi-Variant DCO Creative Matrix & Compute Deduplication
+    "DcoModuleRoleEnum",
+    "DcoPlatformTargetEnum",
+    "DcoCellStatusEnum",
+    "DcoCreativeModuleSpec",
+    "DcoVariantCellSpec",
+    "SceneDcoParticipationSpec",
+    "MasterDcoCampaignMatrixManifest",
+    # PM-FEAT-054: Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform
+    "AudioTurnoverFormatEnum",
+    "SamplePullModeEnum",
+    "ReconChangeOpcodeEnum",
+    "ProToolsBusMappingSpec",
+    "SceneAudioTurnoverSpec",
+    "PictureLockReconEventSpec",
+    "MasterAudioTurnoverManifest",
     "load_bible_from_json",
 ]
 

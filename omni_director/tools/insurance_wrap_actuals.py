@@ -473,6 +473,24 @@ def _build_guild_fringes(
             )
         )
 
+    if not fringes:
+        # Statutory employer payroll taxes & workers' comp on non-union crew base (e.g., culinary_asmr)
+        tax_pct = float(profile.get("fringe_rate_pct", 10.5) or 10.5)
+        crew_wages = round(sec_a_wages + sec_b_wages, 2)
+        ot_hrs = round(ot_hours_base, 2)
+        total = round(crew_wages * (tax_pct / 100.0) + ot_hrs * 120.0, 2)
+        fringes.append(
+            GuildFringeBreakdown(
+                union=GuildSignatoryUnionEnum.NON_UNION_COMMERCIAL,
+                signatory_active=True,
+                gross_scale_wages_usd=crew_wages,
+                pension_health_rate_pct=0.0,
+                payroll_tax_fringe_pct=tax_pct,
+                overtime_exposure_hours=ot_hrs,
+                fringe_total_usd=total,
+            )
+        )
+
     total_fringe = round(sum(f.fringe_total_usd for f in fringes), 2)
     return fringes, total_fringe, meal_risk_count
 

@@ -140,6 +140,19 @@ SAFE_KEYS = {
     "patch_aicp_delta_usd",
     "patch_runtime_delta_sec",
     "brand_revision_token",
+    # PM-FEAT-053: Dynamic Creative Optimization (DCO) Matrix & Multi-SKU Variant Trafficking
+    "dco_matrix_token",
+    "dco_variants_count",
+    "dco_dedup_savings_pct",
+    "dco_compute_saved_usd",
+    "dco_blocked_variants",
+    # PM-FEAT-054: Pro Tools AAF Audio Turnover & Picture-Lock Re-Conform Changelist
+    "audio_turnover_token",
+    "audio_aaf_handle_frames",
+    "audio_sample_rate_hz",
+    "audio_bwf_clips_count",
+    "audio_recon_delta_frames",
+    "audio_zero_drift_verified",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -387,6 +400,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "brand_safety_scorecard.csv",
     "revision_patch_audit.md",
     "revision_patch_bundle.patch.json",
+    # PM-FEAT-053: Dynamic Creative Optimization (DCO) Matrix & Multi-SKU Variant Trafficking
+    "dco_campaign_matrix.json",
+    "dco_trafficking_feed.csv",
+    "dco_variant_assembly.fcpxml",
+    "dco_campaign_brief.md",
+    # PM-FEAT-054: Pro Tools AAF Audio Turnover & Picture-Lock Re-Conform Changelist
+    "audio_aaf_turnover.json",
+    "pro_tools_track_sheet.csv",
+    "picture_lock_changelist.edl",
+    "audio_turnover_spec.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

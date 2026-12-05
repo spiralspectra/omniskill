@@ -722,6 +722,50 @@
               "check_id": "CHK-11-BRAND-GUARDRAIL-PATCH-SYNC",
               "delta": "Zero blocking brand safety violations and all applied client revision patches synced"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_dco_matrix_vs_render_rights:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-12-DCO-MATRIX-RENDER-RIGHTS",
+              "delta": "DCO variant matrix deduplication and rights clearance verified with 0 blocked variants"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_audio_turnover_vs_editorial_conform:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM",
+              "delta": "Pro Tools AAF/BWF audio turnover handles (>=120f), FFOA, and sample-sync parity locked at 0ms drift"
+            }
           }
         ],
         "metadata": {}
@@ -1964,7 +2008,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.26.0",
+      "omni_version": "2.27.0",
       "domain_archetype": "kinetic_action",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 768

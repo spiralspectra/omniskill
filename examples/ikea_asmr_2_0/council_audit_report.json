@@ -1,7 +1,7 @@
 {
-  "version": "2.26.0",
+  "version": "2.27.0",
   "project_title": "IKEA: The Living Room Unfolds",
-  "timestamp": "2026-12-04T09:53:02.120750+00:00",
+  "timestamp": "2026-12-05T09:39:36.783634+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -631,6 +631,36 @@
         },
         {
           "severity": "info",
+          "category": "dco_campaign_matrix_delivery",
+          "message": "DCO Campaign Matrix deliverables verified on disk: dco_campaign_matrix.json, dco_trafficking_feed.csv, dco_variant_assembly.fcpxml, dco_campaign_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "dco_matrix_artifacts": [
+              "dco_campaign_matrix.json",
+              "dco_trafficking_feed.csv",
+              "dco_variant_assembly.fcpxml",
+              "dco_campaign_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "audio_aaf_turnover_delivery",
+          "message": "Pro Tools AAF/OMF Audio Turnover deliverables verified on disk: audio_aaf_turnover.json, pro_tools_track_sheet.csv, picture_lock_changelist.edl, audio_turnover_spec.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "audio_turnover_artifacts": [
+              "audio_aaf_turnover.json",
+              "pro_tools_track_sheet.csv",
+              "picture_lock_changelist.edl",
+              "audio_turnover_spec.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -758,13 +788,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=856f19931747..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=a7d27971acea..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "856f19931747"
+            "otio_sha256_prefix": "a7d27971acea"
           }
         },
         {
@@ -831,13 +861,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-d4a0e0df, oxum=675617.193, entries=193 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-9f5ced26, oxum=699317.201, entries=201 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-d4a0e0df",
-            "payload_oxum": "675617.193",
-            "entries_count": 193
+            "bag_id": "bag-9f5ced26",
+            "payload_oxum": "699317.201",
+            "entries_count": 201
           }
         },
         {
@@ -998,9 +1028,35 @@
             "blocking_violations_count": 0,
             "brand_rules_count": 5
           }
+        },
+        {
+          "severity": "info",
+          "category": "dco_campaign_matrix_schema",
+          "message": "MasterDcoCampaignMatrixManifest verified (id=DCO-ARCH6680829H-971FF3, variants=12, modules=9, dedup_savings=81.2%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "campaign_matrix_id": "DCO-ARCH6680829H-971FF3",
+            "variants_count": 12,
+            "modules_count": 9,
+            "deduplicated_compute_savings_pct": 81.25
+          }
+        },
+        {
+          "severity": "info",
+          "category": "audio_aaf_turnover_schema",
+          "message": "MasterAudioTurnoverManifest verified (sr=48000Hz, handles=+120f, zero_drift=True, buses=6, scenes=4).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "sample_rate_hz": 48000,
+            "default_audio_handle_frames": 120,
+            "zero_drift_verified": true,
+            "bus_mappings_count": 6
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 73 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 77 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1266,7 +1322,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-d4a0e0df, oxum=675617.193, artifacts=193).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-9f5ced26, oxum=699317.201, artifacts=201).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1363,6 +1419,22 @@
           "severity": "info",
           "category": "brand_revision_schema_compliance",
           "message": "Brand Safety Guardrails & Revision Patch contract verified (score=100.0, blocking=0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "dco_campaign_matrix_schema_compliance",
+          "message": "DCO Campaign Matrix contract verified (variants=12, cleared=True, blocked=0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audio_aaf_turnover_schema_compliance",
+          "message": "Pro Tools AAF/OMF Audio Turnover contract verified (handles=+120f, zero_drift=True, buses=6).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1475,6 +1547,14 @@
           "severity": "info",
           "category": "audit_report_conform_lock_and_brand_guard_compliance",
           "message": "Bundle audit_reports verified conform_lock_compliant=True and brand_guard_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_dco_matrix_and_audio_turnover_compliance",
+          "message": "Bundle audit_reports verified dco_matrix_compliant=True and audio_turnover_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1931,13 +2011,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-03).",
+          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-04).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "architectural_sanctuary",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-03"
+            "rights_expiry_iso": "2028-12-04"
           }
         },
         {
@@ -2098,6 +2178,32 @@
             "brand_safety_score": 100.0,
             "blocking_violations_count": 0,
             "brand_rules_count": 5
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_dco_matrix_calibration",
+          "message": "DCO Campaign Matrix calibrated for 'architectural_sanctuary' (variants=12, dedup_savings=81.2%, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "total_variants_count": 12,
+            "deduplicated_compute_savings_pct": 81.25,
+            "all_variants_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_audio_turnover_calibration",
+          "message": "Pro Tools AAF/OMF Audio Turnover calibrated for 'architectural_sanctuary' (sr=48000Hz, handles=+120f, zero_drift=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "sample_rate_hz": 48000,
+            "default_audio_handle_frames": 120,
+            "zero_drift_verified": true
           }
         },
         {
@@ -2490,6 +2596,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_dco_campaign_matrix_hud",
+          "message": "DCO Campaign Matrix & Variant Trafficking HUD verified (#btn-dco-matrix-animatic / #modal-dco-campaign-matrix / #dco-permutation-svg / Command Palette 'dcomatrix').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_audio_aaf_turnover_hud",
+          "message": "Audio AAF Turnover & Picture-Lock Recon HUD verified (#btn-audio-turnover-animatic / #modal-audio-aaf-turnover / #audio-turnover-recon-svg / Command Palette 'audioturnover').",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_register_hud_modal",
           "message": "Cross-cutting registerHudModal registry verified in compiled animatic.",
           "remediation": null,
@@ -2523,7 +2645,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 82 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 84 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2650,6 +2772,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_quote_pipe",
+          "message": "DCO Campaign Matrix HUD [\"], Audio AAF Turnover HUD [|] global keyboard hotkeys verified (v227).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).",
           "remediation": null,
@@ -2700,6 +2830,22 @@
           "severity": "info",
           "category": "ux_brand_revision_readiness",
           "message": "Brand Safety Guardrails & Revision telemetry verified (score=100.0, blocking=0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_dco_matrix_readiness",
+          "message": "DCO Campaign Matrix & Variant Trafficking telemetry verified (variants=12, cleared=True, blocked=0).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_audio_turnover_readiness",
+          "message": "Audio AAF Turnover & Picture-Lock Recon telemetry verified (handles=+120f, zero_drift=True, bwf_clips=24).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3665,6 +3811,56 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v226.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-053",
+      "title": "Multi-Variant DCO Creative Matrix & Compute Deduplication",
+      "problem_statement": "Performance marketing teams, media trafficking leads, and render producers for 'IKEA: The Living Room Unfolds' lack a modular Hook x Body x Offer x CTA permutation matrix that deduplicates shared backbone scene renders across Meta Advantage+, YouTube ABCD, TikTok Smart Creative, and CTV Innovid while enforcing per-variant legal-hold and rights clearance gates.",
+      "proposed_solution": "Implement DcoModuleRoleEnum, DcoPlatformTargetEnum, DcoCellStatusEnum, DcoCreativeModuleSpec, DcoVariantCellSpec, SceneDcoParticipationSpec, and MasterDcoCampaignMatrixManifest schemas (master_dco_matrix / scene.dco_participation_spec); omni_director.tools.dco_campaign_matrix (format_dco_matrix_token, synthesize_dco_campaign_matrix, export_dco_campaign_matrix_json, export_dco_trafficking_feed_csv, export_dco_variant_assembly_fcpxml, export_dco_campaign_brief_md, export_dco_campaign_bundle); 6-domain calibration via get_domain_dco_matrix_profile(); [DCO_MATRIX: ...] telemetry token stripping; OTIO DCO_MATRIX_VS_RENDER_RIGHTS coherence check; and the DCO Campaign Matrix HUD (#modal-dco-campaign-matrix, #btn-dco-matrix-animatic, #dco-permutation-svg, hotkey '\"').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/dco_campaign_matrix.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v227.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-054",
+      "title": "Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform",
+      "problem_statement": "Re-recording mixers, dialogue editors, and finishing post supervisors for 'IKEA: The Living Room Unfolds' lack an automated Pro Tools AAF/BWF audio turnover specification with >=120-frame audio handles, 2-pop / FFOA sample-rate pull parity, track-to-VCA bus sheets, and picture-lock EDL/Change-List re-conform delta tracking at <=0.5ms drift.",
+      "proposed_solution": "Implement AudioTurnoverFormatEnum, SamplePullModeEnum, ReconChangeOpcodeEnum, ProToolsBusMappingSpec, SceneAudioTurnoverSpec, PictureLockReconEventSpec, and MasterAudioTurnoverManifest schemas (master_audio_turnover / scene.audio_turnover_spec); omni_director.tools.audio_aaf_turnover (format_audio_turnover_token, synthesize_audio_turnover_manifest, export_audio_aaf_turnover_json, export_pro_tools_track_sheet_csv, export_picture_lock_changelist_edl, export_audio_turnover_spec_md, export_audio_turnover_bundle); 6-domain calibration via get_domain_audio_turnover_profile(); [AUDIO_TURNOVER: ...] telemetry token stripping; OTIO AUDIO_TURNOVER_VS_EDITORIAL_CONFORM coherence check; and the Audio AAF Turnover HUD (#modal-audio-aaf-turnover, #btn-audio-turnover-animatic, #audio-turnover-recon-svg, hotkey '|').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/audio_aaf_turnover.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v227.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

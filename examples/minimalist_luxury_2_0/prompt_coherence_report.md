@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Minimalist Luxury Haute Couture Silk Vel
 
-- **Benchmark Version**: `2.26.0`
+- **Benchmark Version**: `2.27.0`
 - **Variants Evaluated**: `6`
 - **Mean Baseline Score**: `94.75`
 - **Mean Winner Score**: `97.81` (`+3.06` pts lift)

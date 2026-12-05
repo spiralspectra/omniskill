@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r_fmt_1" name="FFVideoFormat1080p24" frameDuration="100/2400s" width="1920" height="1080" />
+    <format id="r_fmt_2" name="FFVideoFormat1080x1920p24" frameDuration="100/2400s" width="1080" height="1920" />
+    <format id="r_fmt_3" name="FFVideoFormat1080x1350p24" frameDuration="100/2400s" width="1080" height="1350" />
+    <format id="r_fmt_4" name="FFVideoFormat1080x1080p24" frameDuration="100/2400s" width="1080" height="1080" />
+    <asset id="r_mod_1" name="HOOK-01_Kinetic Cold Open" uid="0000452e033953c4" start="0s" duration="72/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_2" name="HOOK-02_ASMR Macro Reveal" uid="699a874a4706c82f" start="0s" duration="60/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_3" name="HOOK-03_Editorial Cut-In Hook" uid="e7f7b942a95e0f3e" start="0s" duration="84/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_4" name="BODY-01_Runway Steadicam Cut (15s)" uid="15df046ad164eaee" start="0s" duration="144/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_5" name="BODY-02_Atelier Texture Proof (24s)" uid="1da882d9c893358d" start="0s" duration="192/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_6" name="OFFR-01_Private Salon Preview" uid="d1fc0d8415e5d0e8" start="0s" duration="60/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_7" name="OFFR-02_Limited Capsule Drop" uid="fe7b5e8327d35881" start="0s" duration="48/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_8" name="CTA-01_End-Card: Shop the Capsule" uid="f01e9e7b975bcedf" start="0s" duration="48/24s" hasVideo="1" hasAudio="1" />
+    <asset id="r_mod_9" name="CTA-02_End-Card: Book Private Styling" uid="788782dbf7eaac7f" start="0s" duration="48/24s" hasVideo="1" hasAudio="1" />
+  </resources>
+  <library location="file:///omni_dco/minimalist_luxury_haute_couture_silk_vel.fcpbundle">
+    <event name="DCO-H1B1O1C1 (meta_advantage_plus 9:16)">
+      <project name="DCO-H1B1O1C1_LUXF6958170H-V01">
+        <sequence format="r_fmt_2" duration="324/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_LUXF6958170H-V01" offset="0/24s" duration="72/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_LUXF6958170H-V01" offset="72/24s" duration="144/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_LUXF6958170H-V01" offset="216/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_LUXF6958170H-V01" offset="276/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H1B1O2C2 (tiktok_smart_creative 9:16)">
+      <project name="DCO-H1B1O2C2_LUXF6958170H-V02">
+        <sequence format="r_fmt_2" duration="312/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_LUXF6958170H-V02" offset="0/24s" duration="72/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_LUXF6958170H-V02" offset="72/24s" duration="144/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_LUXF6958170H-V02" offset="216/24s" duration="48/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_LUXF6958170H-V02" offset="264/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H1B2O2C1 (youtube_abcd 16:9)">
+      <project name="DCO-H1B2O2C1_LUXF6958170H-V03">
+        <sequence format="r_fmt_1" duration="360/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_LUXF6958170H-V03" offset="0/24s" duration="72/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_LUXF6958170H-V03" offset="72/24s" duration="192/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_LUXF6958170H-V03" offset="264/24s" duration="48/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_LUXF6958170H-V03" offset="312/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H1B2O1C2 (ctv_innovid 16:9)">
+      <project name="DCO-H1B2O1C2_LUXF6958170H-V04">
+        <sequence format="r_fmt_1" duration="372/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_1" name="HOOK-01_LUXF6958170H-V04" offset="0/24s" duration="72/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_LUXF6958170H-V04" offset="72/24s" duration="192/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_LUXF6958170H-V04" offset="264/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_LUXF6958170H-V04" offset="324/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B1O2C1 (meta_advantage_plus 4:5)">
+      <project name="DCO-H2B1O2C1_LUXF6958170H-V05">
+        <sequence format="r_fmt_3" duration="300/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_LUXF6958170H-V05" offset="0/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_LUXF6958170H-V05" offset="60/24s" duration="144/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_LUXF6958170H-V05" offset="204/24s" duration="48/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_LUXF6958170H-V05" offset="252/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B1O1C2 (meta_advantage_plus 1:1)">
+      <project name="DCO-H2B1O1C2_LUXF6958170H-V06">
+        <sequence format="r_fmt_4" duration="312/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_LUXF6958170H-V06" offset="0/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_LUXF6958170H-V06" offset="60/24s" duration="144/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_LUXF6958170H-V06" offset="204/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_LUXF6958170H-V06" offset="264/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B2O1C1 (meta_advantage_plus 9:16)">
+      <project name="DCO-H2B2O1C1_LUXF6958170H-V07">
+        <sequence format="r_fmt_2" duration="360/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_LUXF6958170H-V07" offset="0/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_LUXF6958170H-V07" offset="60/24s" duration="192/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_LUXF6958170H-V07" offset="252/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_LUXF6958170H-V07" offset="312/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H2B2O2C2 (tiktok_smart_creative 9:16)">
+      <project name="DCO-H2B2O2C2_LUXF6958170H-V08">
+        <sequence format="r_fmt_2" duration="348/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_2" name="HOOK-02_LUXF6958170H-V08" offset="0/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_LUXF6958170H-V08" offset="60/24s" duration="192/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_LUXF6958170H-V08" offset="252/24s" duration="48/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_LUXF6958170H-V08" offset="300/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B1O1C1 (youtube_abcd 16:9)">
+      <project name="DCO-H3B1O1C1_LUXF6958170H-V09">
+        <sequence format="r_fmt_1" duration="336/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_LUXF6958170H-V09" offset="0/24s" duration="84/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_LUXF6958170H-V09" offset="84/24s" duration="144/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_LUXF6958170H-V09" offset="228/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_LUXF6958170H-V09" offset="288/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B1O2C2 (ctv_innovid 16:9)">
+      <project name="DCO-H3B1O2C2_LUXF6958170H-V10">
+        <sequence format="r_fmt_1" duration="324/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_LUXF6958170H-V10" offset="0/24s" duration="84/24s" />
+            <asset-clip ref="r_mod_4" name="BODY-01_LUXF6958170H-V10" offset="84/24s" duration="144/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_LUXF6958170H-V10" offset="228/24s" duration="48/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_LUXF6958170H-V10" offset="276/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B2O2C1 (meta_advantage_plus 4:5)">
+      <project name="DCO-H3B2O2C1_LUXF6958170H-V11">
+        <sequence format="r_fmt_3" duration="372/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_LUXF6958170H-V11" offset="0/24s" duration="84/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_LUXF6958170H-V11" offset="84/24s" duration="192/24s" />
+            <asset-clip ref="r_mod_7" name="OFFR-02_LUXF6958170H-V11" offset="276/24s" duration="48/24s" />
+            <asset-clip ref="r_mod_8" name="CTA-01_LUXF6958170H-V11" offset="324/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+    <event name="DCO-H3B2O1C2 (meta_advantage_plus 1:1)">
+      <project name="DCO-H3B2O1C2_LUXF6958170H-V12">
+        <sequence format="r_fmt_4" duration="384/24s" tcStart="3600s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r_mod_3" name="HOOK-03_LUXF6958170H-V12" offset="0/24s" duration="84/24s" />
+            <asset-clip ref="r_mod_5" name="BODY-02_LUXF6958170H-V12" offset="84/24s" duration="192/24s" />
+            <asset-clip ref="r_mod_6" name="OFFR-01_LUXF6958170H-V12" offset="276/24s" duration="60/24s" />
+            <asset-clip ref="r_mod_9" name="CTA-02_LUXF6958170H-V12" offset="336/24s" duration="48/24s" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

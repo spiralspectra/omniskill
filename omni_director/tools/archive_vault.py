@@ -284,6 +284,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "brand_safety_scorecard.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "revision_patch_audit.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "revision_patch_bundle.patch.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-053: Dynamic Creative Optimization (DCO) Matrix & Multi-SKU Variant Trafficking
+    "dco_campaign_matrix.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "dco_trafficking_feed.csv": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "dco_variant_assembly.fcpxml": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "dco_campaign_brief.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-054: Pro Tools AAF Audio Turnover & Picture-Lock Re-Conform Changelist
+    "audio_aaf_turnover.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "pro_tools_track_sheet.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "picture_lock_changelist.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "audio_turnover_spec.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {

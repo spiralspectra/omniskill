@@ -1,0 +1,482 @@
+{
+  "project_title": "IKEA: The Living Room Unfolds",
+  "domain_archetype": "architectural_sanctuary",
+  "campaign_matrix_id": "DCO-ARCH6680829H-971FF3",
+  "modules": [
+    {
+      "module_id": "HOOK-01",
+      "role": "hook",
+      "variant_label": "Kinetic Cold Open",
+      "source_scene_indices": [
+        1
+      ],
+      "duration_sec": 4.8,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "A Room That Unfolds Around You.",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "778a8c244cef4ab1be845f8efac6af19f396e0cbf699d2d94cd2d606147baccc"
+    },
+    {
+      "module_id": "HOOK-02",
+      "role": "hook",
+      "variant_label": "ASMR Macro Reveal",
+      "source_scene_indices": [
+        1
+      ],
+      "duration_sec": 4.3,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Nordic Light. Tactile Calm.",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "aba8e026d13a99d120b268d085a613ca2c8ca0f24997b66f00b514fb06fd41b7"
+    },
+    {
+      "module_id": "HOOK-03",
+      "role": "hook",
+      "variant_label": "Editorial Cut-In Hook",
+      "source_scene_indices": [
+        1,
+        2
+      ],
+      "duration_sec": 5.3,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "sv-SE",
+      "headline_copy": "Designed for Quiet Living.",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "21b55951ca644060d26e355f5eaf71c96014b7c6c25edbc8744bbf9945253a9e"
+    },
+    {
+      "module_id": "BODY-01",
+      "role": "body",
+      "variant_label": "Modular Unfold Cut (15s)",
+      "source_scene_indices": [
+        2,
+        3
+      ],
+      "duration_sec": 12.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Modular Unfold Cut (15s)",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "525b3c7ebff15467acd8a27a5d79075235906efeb464a6ca6bba40f64a85fca6"
+    },
+    {
+      "module_id": "BODY-02",
+      "role": "body",
+      "variant_label": "Sanctuary Acoustic Cut (24s)",
+      "source_scene_indices": [
+        2,
+        3
+      ],
+      "duration_sec": 16.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "sv-SE",
+      "headline_copy": "Sanctuary Acoustic Cut (24s)",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "1858e9a589262f29828b98644dd5c24b4fc8ccb528603b8e5d72ccba8915a31c"
+    },
+    {
+      "module_id": "OFFR-01",
+      "role": "offer",
+      "variant_label": "Free Room Planner Session",
+      "source_scene_indices": [
+        3
+      ],
+      "duration_sec": 3.6,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Free Room Planner Session",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "a43eabc015e8180968750fe1d4d2c1bf0c8a3712287ee2a267d59111750db4bf"
+    },
+    {
+      "module_id": "OFFR-02",
+      "role": "offer",
+      "variant_label": "10-Year Structural Warranty",
+      "source_scene_indices": [
+        3
+      ],
+      "duration_sec": 3.1,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "sv-SE",
+      "headline_copy": "10-Year Structural Warranty",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "503d2b293a70c4e7362805908677cae034b6234a6f54a35ea56917f6d6f46951"
+    },
+    {
+      "module_id": "CTA-01",
+      "role": "cta_endcard",
+      "variant_label": "End-Card: Design Your Space",
+      "source_scene_indices": [
+        4
+      ],
+      "duration_sec": 2.8,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "",
+      "cta_copy": "Design Your Space",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "77c708927f06d0ae44d46cfb764629bce9dbb52e99c99d3a9610bd828a01500b"
+    },
+    {
+      "module_id": "CTA-02",
+      "role": "cta_endcard",
+      "variant_label": "End-Card: Shop Living Collection",
+      "source_scene_indices": [
+        4
+      ],
+      "duration_sec": 2.55,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "sv-SE",
+      "headline_copy": "",
+      "cta_copy": "Shop Living Collection",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "20d2290f2005edde58b6f16a486536fff483467e039ee3430dc00bb789b33b46"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "DCO-H1B1O1C1",
+      "ad_id_suffix": "ARCH6680829H-V01",
+      "platform": "youtube_abcd",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 23.2,
+      "reused_scene_indices": [],
+      "unique_render_scenes_count": 4,
+      "dedup_compute_saved_usd": 0.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B1O2C2",
+      "ad_id_suffix": "ARCH6680829H-V02",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 22.45,
+      "reused_scene_indices": [
+        1,
+        2,
+        3
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 4.8,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B2O2C1",
+      "ad_id_suffix": "ARCH6680829H-V03",
+      "platform": "ctv_innovid",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 26.7,
+      "reused_scene_indices": [
+        1,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 7.2,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B2O1C2",
+      "ad_id_suffix": "ARCH6680829H-V04",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "4:5",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 26.95,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B1O2C1",
+      "ad_id_suffix": "ARCH6680829H-V05",
+      "platform": "tiktok_smart_creative",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 22.2,
+      "reused_scene_indices": [
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 1,
+      "dedup_compute_saved_usd": 7.2,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B1O1C2",
+      "ad_id_suffix": "ARCH6680829H-V06",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "1:1",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 22.45,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B2O1C1",
+      "ad_id_suffix": "ARCH6680829H-V07",
+      "platform": "youtube_abcd",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 26.7,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B2O2C2",
+      "ad_id_suffix": "ARCH6680829H-V08",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 25.95,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B1O1C1",
+      "ad_id_suffix": "ARCH6680829H-V09",
+      "platform": "ctv_innovid",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 23.7,
+      "reused_scene_indices": [
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 7.2,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B1O2C2",
+      "ad_id_suffix": "ARCH6680829H-V10",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "4:5",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 22.95,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B2O2C1",
+      "ad_id_suffix": "ARCH6680829H-V11",
+      "platform": "tiktok_smart_creative",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 27.2,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B2O1C2",
+      "ad_id_suffix": "ARCH6680829H-V12",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "1:1",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 27.45,
+      "reused_scene_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.6,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    }
+  ],
+  "scene_participations": [
+    {
+      "scene_index": 1,
+      "module_role": "hook",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC01 | campaign=DCO-ARCH6680829H-971FF3 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 2,
+      "module_role": "body",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC02 | campaign=DCO-ARCH6680829H-971FF3 | role=body | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 3,
+      "module_role": "offer",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC03 | campaign=DCO-ARCH6680829H-971FF3 | role=offer | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 4,
+      "module_role": "cta_endcard",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC04 | campaign=DCO-ARCH6680829H-971FF3 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    }
+  ],
+  "total_variants_count": 12,
+  "unique_render_units": 9,
+  "naive_render_units": 48,
+  "deduplicated_compute_savings_pct": 81.25,
+  "total_compute_saved_usd": 93.6,
+  "all_variants_cleared": true,
+  "blocked_variants_count": 0,
+  "dco_master_token": "[DCO_MATRIX: campaign=DCO-ARCH6680829H-971FF3 | ad_id_root=ARCH6680829H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$93.60 | blocked=0]"
+}

@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — SEPHORA: London Pulse (Continuous 40s Oner)
 
-- **Manifest Version**: `2.26.0`
+- **Manifest Version**: `2.27.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Default Frame Handles**: `+10 / +10` frames
 - **Total VFX Shots / Mandays**: `4` shots / `4.80` mandays

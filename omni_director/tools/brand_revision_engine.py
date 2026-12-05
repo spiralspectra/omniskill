@@ -760,6 +760,9 @@ def _rehydrate_downstream_specs(bible: MasterProductionBible) -> None:
         "master_render_economics_spec",
         "master_vfx_turnover",
         "master_insurance_wrap",
+        "master_editorial_conform",
+        "master_dco_matrix",
+        "master_audio_turnover",
         "master_otio_coherence",
     ):
         if hasattr(bible, attr):
@@ -769,7 +772,15 @@ def _rehydrate_downstream_specs(bible: MasterProductionBible) -> None:
                 pass
 
     for sc in bible.scenes:
-        for sc_attr in ("compute_estimate_spec", "vfx_turnover_spec", "scene_wrap_exposure_usd", "otio_sync_token"):
+        for sc_attr in (
+            "compute_estimate_spec",
+            "vfx_turnover_spec",
+            "scene_wrap_exposure_usd",
+            "conform_lock_spec",
+            "dco_participation_spec",
+            "audio_turnover_spec",
+            "otio_sync_token",
+        ):
             if hasattr(sc, sc_attr):
                 try:
                     setattr(sc, sc_attr, None)
@@ -796,6 +807,24 @@ def _rehydrate_downstream_specs(bible: MasterProductionBible) -> None:
         from omni_director.tools.insurance_wrap_actuals import synthesize_insurance_wrap_manifest
 
         bible.master_insurance_wrap = synthesize_insurance_wrap_manifest(bible)
+    except Exception:
+        pass
+    try:
+        from omni_director.tools.editorial_conform import synthesize_editorial_conform_manifest
+
+        bible.master_editorial_conform = synthesize_editorial_conform_manifest(bible)
+    except Exception:
+        pass
+    try:
+        from omni_director.tools.dco_campaign_matrix import compile_dco_campaign_matrix
+
+        bible.master_dco_matrix = compile_dco_campaign_matrix(bible)
+    except Exception:
+        pass
+    try:
+        from omni_director.tools.audio_aaf_turnover import compile_audio_turnover_manifest
+
+        bible.master_audio_turnover = compile_audio_turnover_manifest(bible)
     except Exception:
         pass
     try:
@@ -1005,6 +1034,10 @@ def apply_revision_patches(
                 if qc_obj is not None and getattr(qc_obj, "loudness_compliance", None) is not None:
                     qc_obj.loudness_compliance.target_integrated_lufs = new_lufs
                     qc_obj.loudness_compliance.measured_integrated_lufs = new_lufs
+                at_obj = getattr(target_bible, "master_audio_turnover", None)
+                if at_obj is not None and getattr(at_obj, "bus_mappings", None):
+                    for bus in at_obj.bus_mappings:
+                        bus.lufs_target = new_lufs
 
     if rehydrate:
         _rehydrate_downstream_specs(updated)

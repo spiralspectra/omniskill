@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.26.0"
+    DEFAULT_DOCTOR_VERSION = "2.27.0"
 
 
 class CheckStatus(str, Enum):
@@ -334,6 +334,19 @@ def run_doctor(
             "patch_aicp_delta_usd",
             "patch_runtime_delta_sec",
             "brand_revision_token",
+            # PM-FEAT-053
+            "dco_matrix_token",
+            "dco_variants_count",
+            "dco_dedup_savings_pct",
+            "dco_compute_saved_usd",
+            "dco_blocked_variants",
+            # PM-FEAT-054
+            "audio_turnover_token",
+            "audio_aaf_handle_frames",
+            "audio_sample_rate_hz",
+            "audio_bwf_clips_count",
+            "audio_recon_delta_frames",
+            "audio_zero_drift_verified",
         )
         required_recent_artifacts = (
             # PM-FEAT-047
@@ -360,6 +373,16 @@ def run_doctor(
             "brand_safety_scorecard.csv",
             "revision_patch_audit.md",
             "revision_patch_bundle.patch.json",
+            # PM-FEAT-053
+            "dco_campaign_matrix.json",
+            "dco_trafficking_feed.csv",
+            "dco_variant_assembly.fcpxml",
+            "dco_campaign_brief.md",
+            # PM-FEAT-054
+            "audio_aaf_turnover.json",
+            "pro_tools_track_sheet.csv",
+            "picture_lock_changelist.edl",
+            "audio_turnover_spec.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -430,6 +453,62 @@ def run_doctor(
             status=CheckStatus.FAIL,
             message=f"Failed to verify telemetry/BagIt vault parity: {e}",
             remediation="Ensure omni_director.telemetry and omni_director.tools.archive_vault import cleanly.",
+        ))
+
+    # 10. Version metadata parity check (pyproject.toml == omni_director.__init__.__version__ == omni_director.schemas.__version__)
+    try:
+        import tomllib
+        import omni_director as _pkg_root
+        import omni_director.schemas as _schemas_mod
+
+        init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
+        schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
+        pyproject_path = Path(__file__).resolve().parent.parent / "pyproject.toml"
+        pyproject_ver: Optional[str] = None
+        if pyproject_path.is_file():
+            with pyproject_path.open("rb") as fh:
+                pyproject_data = tomllib.load(fh)
+            pyproject_ver = str(pyproject_data.get("project", {}).get("version", "") or "").strip()
+
+        versions_found: Dict[str, str] = {
+            "init": init_ver,
+            "schemas": schemas_ver,
+        }
+        if pyproject_ver is not None:
+            versions_found["pyproject"] = pyproject_ver
+
+        distinct = {v for v in versions_found.values() if v}
+        missing_sources = [k for k, v in versions_found.items() if not v]
+
+        if len(distinct) == 1 and not missing_sources and pyproject_ver is not None:
+            ver_str = next(iter(distinct))
+            checks.append(DiagnosticCheck(
+                name="version_metadata_parity",
+                status=CheckStatus.PASS,
+                message=f"Version metadata aligned across pyproject.toml, __init__.py, and schemas.py ({ver_str})",
+                details=versions_found,
+            ))
+        elif len(distinct) > 1 or missing_sources:
+            checks.append(DiagnosticCheck(
+                name="version_metadata_parity",
+                status=CheckStatus.FAIL,
+                message=f"Version metadata mismatch detected: {versions_found}",
+                remediation="Align version in pyproject.toml, omni_director/__init__.py, and omni_director/schemas.py.",
+                details=versions_found,
+            ))
+        else:
+            checks.append(DiagnosticCheck(
+                name="version_metadata_parity",
+                status=CheckStatus.WARN,
+                message=f"pyproject.toml not found at {pyproject_path}; __init__.py and schemas.py aligned at {init_ver}",
+                details=versions_found,
+            ))
+    except Exception as e:
+        checks.append(DiagnosticCheck(
+            name="version_metadata_parity",
+            status=CheckStatus.FAIL,
+            message=f"Failed to verify version metadata parity: {e}",
+            remediation="Ensure pyproject.toml, omni_director/__init__.py, and omni_director/schemas.py expose valid version strings.",
         ))
 
     pass_count = sum(1 for c in checks if c.status == CheckStatus.PASS)

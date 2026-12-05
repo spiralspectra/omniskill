@@ -1,0 +1,150 @@
+{
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "domain_archetype": "tech_hardware",
+  "turnover_format": "aaf_embedded",
+  "sample_rate_hz": 48000,
+  "bit_depth": 24,
+  "fps": 24.0,
+  "pull_mode": "no_pull_true_24",
+  "default_audio_handle_frames": 120,
+  "ffoa_tc": "01:00:00:00",
+  "two_pop_tc": "00:59:58:00",
+  "bus_mappings": [
+    {
+      "track_index": 1,
+      "track_name": "A1-A2_DX_Dialogue",
+      "channel_width": "Mono/Stereo",
+      "vca_group": "VCA_DX",
+      "bus_output": "DX",
+      "lufs_target": -23.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    },
+    {
+      "track_index": 2,
+      "track_name": "A3-A4_FX_HardDesign",
+      "channel_width": "Stereo",
+      "vca_group": "VCA_FX",
+      "bus_output": "FX",
+      "lufs_target": -23.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    },
+    {
+      "track_index": 3,
+      "track_name": "A5-A6_AMB_RoomTone",
+      "channel_width": "5.1 / Stereo",
+      "vca_group": "VCA_AMB",
+      "bus_output": "AMB",
+      "lufs_target": -30.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    },
+    {
+      "track_index": 4,
+      "track_name": "A7-A8_MX_ScoreStems",
+      "channel_width": "Stereo",
+      "vca_group": "VCA_MX",
+      "bus_output": "MX",
+      "lufs_target": -26.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    },
+    {
+      "track_index": 5,
+      "track_name": "A9_VO_Narration",
+      "channel_width": "Mono",
+      "vca_group": "VCA_VO",
+      "bus_output": "VO",
+      "lufs_target": -23.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    },
+    {
+      "track_index": 6,
+      "track_name": "A10_AD_AudioDesc",
+      "channel_width": "Mono",
+      "vca_group": "VCA_AD",
+      "bus_output": "AD",
+      "lufs_target": -23.0,
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    }
+  ],
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+      "cut_in_tc": "01:00:00:00",
+      "cut_out_tc": "01:00:05:00",
+      "cut_duration_frames": 120,
+      "audio_handle_frames": 120,
+      "pull_in_tc": "00:59:55:00",
+      "pull_out_tc": "01:00:10:00",
+      "bwf_umid_prefix": "060A2B3401010105-00395BC3C9A0",
+      "stem_clip_count": 6,
+      "phase_correlation_min": 0.65,
+      "sample_sync_drift_ms": 0.0,
+      "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]"
+    },
+    {
+      "scene_index": 2,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+      "cut_in_tc": "01:00:05:00",
+      "cut_out_tc": "01:00:10:00",
+      "cut_duration_frames": 120,
+      "audio_handle_frames": 120,
+      "pull_in_tc": "01:00:00:00",
+      "pull_out_tc": "01:00:15:00",
+      "bwf_umid_prefix": "060A2B3401010105-3D60B8500FC5",
+      "stem_clip_count": 6,
+      "phase_correlation_min": 0.65,
+      "sample_sync_drift_ms": 0.0,
+      "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]"
+    }
+  ],
+  "recon_events": [
+    {
+      "event_id": "RECON-001",
+      "scene_index": 1,
+      "opcode": "unchanged",
+      "old_in_tc": "01:00:00:00",
+      "old_out_tc": "01:00:05:00",
+      "new_in_tc": "01:00:00:00",
+      "new_out_tc": "01:00:05:00",
+      "delta_frames": 0,
+      "affected_stems": [
+        "DX",
+        "FX",
+        "AMB",
+        "MX",
+        "VO",
+        "AD"
+      ],
+      "reconform_notes": "Picture-lock verified unchanged (120f)."
+    },
+    {
+      "event_id": "RECON-002",
+      "scene_index": 2,
+      "opcode": "unchanged",
+      "old_in_tc": "01:00:05:00",
+      "old_out_tc": "01:00:10:00",
+      "new_in_tc": "01:00:05:00",
+      "new_out_tc": "01:00:10:00",
+      "delta_frames": 0,
+      "affected_stems": [
+        "DX",
+        "FX",
+        "AMB",
+        "MX",
+        "VO",
+        "AD"
+      ],
+      "reconform_notes": "Picture-lock verified unchanged (120f)."
+    }
+  ],
+  "total_bwf_clips": 12,
+  "total_recon_delta_frames": 0,
+  "zero_drift_verified": true,
+  "turnover_master_token": "[AUDIO_TURNOVER: format=aaf_embedded | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=12 | recon_delta=0f | zero_drift=True]"
+}

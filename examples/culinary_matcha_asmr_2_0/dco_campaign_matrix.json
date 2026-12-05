@@ -1,0 +1,446 @@
+{
+  "project_title": "Artisanal Japanese Culinary Ceremonial M",
+  "domain_archetype": "culinary_asmr",
+  "campaign_matrix_id": "DCO-CULN3601403H-CC5934",
+  "modules": [
+    {
+      "module_id": "HOOK-01",
+      "role": "hook",
+      "variant_label": "Kinetic Cold Open",
+      "source_scene_indices": [
+        1
+      ],
+      "duration_sec": 3.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Hear Every Crisp Caramel Snap.",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "d2a4f1820482f13c336b83865a623e7bd3f9bb1bfea402bcb57e597552aef6aa"
+    },
+    {
+      "module_id": "HOOK-02",
+      "role": "hook",
+      "variant_label": "ASMR Macro Reveal",
+      "source_scene_indices": [
+        1
+      ],
+      "duration_sec": 2.5,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Hand-Roasted Craft in 96kHz ASMR.",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "ade1c36c5bb27e58d7801f7ec1af1cce841e1c5fed22ad8c3cac500315341c7a"
+    },
+    {
+      "module_id": "HOOK-03",
+      "role": "hook",
+      "variant_label": "Editorial Cut-In Hook",
+      "source_scene_indices": [
+        1,
+        2
+      ],
+      "duration_sec": 3.5,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "fr-FR",
+      "headline_copy": "Pure Texture. Zero Shortcuts.",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "95a778787ed354f3a10c22acbed12dd2d862240a75fd8f8ae0653f30e9a956ca"
+    },
+    {
+      "module_id": "BODY-01",
+      "role": "body",
+      "variant_label": "Macro Pour & Glaze (15s)",
+      "source_scene_indices": [
+        2
+      ],
+      "duration_sec": 6.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Macro Pour & Glaze (15s)",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "eadc88f72ce8459fb76c4a4f5fd143b586aaae3f183d9c747275aa6dad5e6680"
+    },
+    {
+      "module_id": "BODY-02",
+      "role": "body",
+      "variant_label": "Chef Mise-en-Place Cut (22s)",
+      "source_scene_indices": [
+        2
+      ],
+      "duration_sec": 8.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "fr-FR",
+      "headline_copy": "Chef Mise-en-Place Cut (22s)",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "a4aca93ec86dbc1ae23ef91bc5425a341d9bbcbd156b98e2c7963d9b7c3332be"
+    },
+    {
+      "module_id": "OFFR-01",
+      "role": "offer",
+      "variant_label": "Complimentary Tasting Box",
+      "source_scene_indices": [
+        2
+      ],
+      "duration_sec": 2.5,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "Complimentary Tasting Box",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "1ee7ba819c7c94815f684d3e21c6466941a7a14b9991dbcabcecf35c246014c8"
+    },
+    {
+      "module_id": "OFFR-02",
+      "role": "offer",
+      "variant_label": "First Order 15% Off",
+      "source_scene_indices": [
+        2
+      ],
+      "duration_sec": 2.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "fr-FR",
+      "headline_copy": "First Order 15% Off",
+      "cta_copy": "",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "e978bed8241fcedc6fae335e41d3b1479fe8443ae669967ccde854cb709fd94e"
+    },
+    {
+      "module_id": "CTA-01",
+      "role": "cta_endcard",
+      "variant_label": "End-Card: Order Fresh Now",
+      "source_scene_indices": [
+        2
+      ],
+      "duration_sec": 2.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "en-US",
+      "headline_copy": "",
+      "cta_copy": "Order Fresh Now",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "ab2fcb2bc3f1752f95582d59a0887f43cdf7dee67ac17e1f1e7c18343f935bf6"
+    },
+    {
+      "module_id": "CTA-02",
+      "role": "cta_endcard",
+      "variant_label": "End-Card: Explore Tasting Menu",
+      "source_scene_indices": [
+        2
+      ],
+      "duration_sec": 2.0,
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "locale_tag": "fr-FR",
+      "headline_copy": "",
+      "cta_copy": "Explore Tasting Menu",
+      "requires_legal_super": false,
+      "legal_hold_sec": 0.0,
+      "sha256_cache_key": "e5f458863f914b4f2b34eff307d62017d6513d94b8aa83dd3db10027c0ef9d51"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "DCO-H1B1O1C1",
+      "ad_id_suffix": "CULN3601403H-V01",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 13.5,
+      "reused_scene_indices": [],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 0.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B1O2C2",
+      "ad_id_suffix": "CULN3601403H-V02",
+      "platform": "tiktok_smart_creative",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 13.0,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 1,
+      "dedup_compute_saved_usd": 4.5,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B2O2C1",
+      "ad_id_suffix": "CULN3601403H-V03",
+      "platform": "youtube_abcd",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 15.0,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 1,
+      "dedup_compute_saved_usd": 6.75,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H1B2O1C2",
+      "ad_id_suffix": "CULN3601403H-V04",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "4:5",
+      "hook_module_id": "HOOK-01",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 15.5,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B1O2C1",
+      "ad_id_suffix": "CULN3601403H-V05",
+      "platform": "ctv_innovid",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 12.5,
+      "reused_scene_indices": [
+        2
+      ],
+      "unique_render_scenes_count": 1,
+      "dedup_compute_saved_usd": 6.75,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B1O1C2",
+      "ad_id_suffix": "CULN3601403H-V06",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "1:1",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 13.0,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B2O1C1",
+      "ad_id_suffix": "CULN3601403H-V07",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 15.0,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H2B2O2C2",
+      "ad_id_suffix": "CULN3601403H-V08",
+      "platform": "tiktok_smart_creative",
+      "aspect_ratio": "9:16",
+      "hook_module_id": "HOOK-02",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 14.5,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B1O1C1",
+      "ad_id_suffix": "CULN3601403H-V09",
+      "platform": "youtube_abcd",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 14.0,
+      "reused_scene_indices": [
+        2
+      ],
+      "unique_render_scenes_count": 2,
+      "dedup_compute_saved_usd": 6.75,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B1O2C2",
+      "ad_id_suffix": "CULN3601403H-V10",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "4:5",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-01",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 13.5,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B2O2C1",
+      "ad_id_suffix": "CULN3601403H-V11",
+      "platform": "ctv_innovid",
+      "aspect_ratio": "16:9",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-02",
+      "cta_module_id": "CTA-01",
+      "target_duration_sec": 15.5,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    },
+    {
+      "variant_id": "DCO-H3B2O1C2",
+      "ad_id_suffix": "CULN3601403H-V12",
+      "platform": "meta_advantage_plus",
+      "aspect_ratio": "1:1",
+      "hook_module_id": "HOOK-03",
+      "body_module_id": "BODY-02",
+      "offer_module_id": "OFFR-01",
+      "cta_module_id": "CTA-02",
+      "target_duration_sec": 16.0,
+      "reused_scene_indices": [
+        1,
+        2
+      ],
+      "unique_render_scenes_count": 0,
+      "dedup_compute_saved_usd": 9.0,
+      "legal_hold_sec": 0.0,
+      "status": "traffic_ready"
+    }
+  ],
+  "scene_participations": [
+    {
+      "scene_index": 1,
+      "module_role": "hook",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC01 | campaign=DCO-CULN3601403H-CC5934 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    },
+    {
+      "scene_index": 2,
+      "module_role": "cta_endcard",
+      "variant_usage_count": 12,
+      "is_shared_backbone": true,
+      "dco_token": "[DCO_MATRIX: SC02 | campaign=DCO-CULN3601403H-CC5934 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+    }
+  ],
+  "total_variants_count": 12,
+  "unique_render_units": 9,
+  "naive_render_units": 48,
+  "deduplicated_compute_savings_pct": 81.25,
+  "total_compute_saved_usd": 87.75,
+  "all_variants_cleared": true,
+  "blocked_variants_count": 0,
+  "dco_master_token": "[DCO_MATRIX: campaign=DCO-CULN3601403H-CC5934 | ad_id_root=CULN3601403H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$87.75 | blocked=0]"
+}

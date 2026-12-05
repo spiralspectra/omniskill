@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.26.0",
+    "version": "2.27.0",
     "project_title": "Artisanal Japanese Culinary Ceremonial M",
     "logline": "Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -165,7 +165,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage with damp low-end reverb"
         },
-        "omni_prose_prompt": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 100mm Macro Probe Lens with micro-fluidic pan and tilt with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Crisp blade cutting through textured crust and Subtle simmering bubble pops. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,ja-JP,es-419,da-DK sync=1.00x wps=2.00 supers=tight_wrap]. [SPOTTING_SYNC: bpm=68 bridge=jl_overlap jcut=20f lcut=12f beat_offset=-7f]. [S3D-RIG: 15.0mm IO | Conv: 0.55m | +Parallax: 1.50% | fmt=mv_hevc]. [AD-CUE: \"Artisanal Japanese Culinary Cere\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Master Artisanal Chef / Tea Master:LOOK_A(crisp_starched)][PROP-STATE: PROP_KNIFE_01=weathered@end_grain_walnut_block | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T2 | seed=1872559319 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Hyper-Tactile Macro Gastronomy & Sensory Intimacy | hook=Visceral close-range texture and acoustic crispness you can a...]. [IMF-CPL: f4e1cf7b-61e | SC01 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 200.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-12.0dB,amb=-6.0dB | VISEME-SYNC: cues=1,pass=100%,snr=13.5dB]. [ARCHIVE-VAULT: bag=bag-ca4dd315 | SC01 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=21.5dBA | load=115.9kW | permit=exempt_private_stage]. [USD-STAGE: SC01 | prims=8 | f=100.0mm | min_dist=1.92m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 100mm | k1=+0.0194 | overscan=3.4% | rs_skew=9.17px | rmse=0.37px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+3.95 | attn_eff=97.9 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | 1/8 Black Pro-Mist @ T2.8 | 1.76GB]. [FOLEY-ME: SC01 | 9 cues | -72.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12545W | kva=15.62 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]. [INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=CULN3601403H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) bolt_cinebot rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Binaural Hrtf, RT60=0.25s (Marble Glass), Objects: obj_knife_slice_contact (az:-10°, el:-5°, 0.3m); obj_cast_iron_sizzle (az:+20°, el:-10°, 0.5m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (PIZ, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.1m-5.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: ARIB STD-B67 HLG, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 920 nits, MaxFALL: 310 nits]. [1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: A MINIMALIST TEA KITCHEN, Cast: 1, 2, Props: lens]. [FILM_STOCK: Kodak Vision3 500T (5219), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.2 (8.5μm dye clouds), halation glow r=6.0px intensity=0.40 (rem-jet 88%), gate weave ±0.8μm (bell_howell_2709)]. [CLAPPER_SLATE: Scene 1, Take 1, Roll A01/SR01, Cam A 24.0fps, INT DAY, Filter Clear / Linear Polarizer, 180.0° Shutter, TC 01:00:00:00]. [DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=1-3m PROFILE=indoor_slow_orbital_reveal GIMBAL_PITCH=-38° SPEED=1.5mps WIND=0kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=static_centered scale=MS axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=1680353c]. [SAFETY_JSA: risk=moderate exclusion=10.0m hazards=3 status=MITIGATED]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.6 | dE2000=1.51 | ev_delta=+0.05EV | status=matched].",
+        "omni_prose_prompt": "Wide establishing tracking shot. Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 100mm Macro Probe Lens with micro-fluidic pan and tilt with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Crisp blade cutting through textured crust and Subtle simmering bubble pops. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,ja-JP,es-419,da-DK sync=1.00x wps=2.00 supers=tight_wrap]. [SPOTTING_SYNC: bpm=68 bridge=jl_overlap jcut=20f lcut=12f beat_offset=-7f]. [S3D-RIG: 15.0mm IO | Conv: 0.55m | +Parallax: 1.50% | fmt=mv_hevc]. [AD-CUE: \"Artisanal Japanese Culinary Cere\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Master Artisanal Chef / Tea Master:LOOK_A(crisp_starched)][PROP-STATE: PROP_KNIFE_01=weathered@end_grain_walnut_block | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T2 | seed=1872559319 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Hyper-Tactile Macro Gastronomy & Sensory Intimacy | hook=Visceral close-range texture and acoustic crispness you can a...]. [IMF-CPL: f4e1cf7b-61e | SC01 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 200.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-12.0dB,amb=-6.0dB | VISEME-SYNC: cues=1,pass=100%,snr=13.5dB]. [ARCHIVE-VAULT: bag=bag-a8215625 | SC01 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=21.5dBA | load=115.9kW | permit=exempt_private_stage]. [USD-STAGE: SC01 | prims=8 | f=100.0mm | min_dist=1.92m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 100mm | k1=+0.0194 | overscan=3.4% | rs_skew=9.17px | rmse=0.37px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+3.95 | attn_eff=97.9 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | 1/8 Black Pro-Mist @ T2.8 | 1.76GB]. [FOLEY-ME: SC01 | 9 cues | -72.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12545W | kva=15.62 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]. [INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=CULN3601403H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-CULN3601403H-CC5934 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) bolt_cinebot rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Binaural Hrtf, RT60=0.25s (Marble Glass), Objects: obj_knife_slice_contact (az:-10°, el:-5°, 0.3m); obj_cast_iron_sizzle (az:+20°, el:-10°, 0.5m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (PIZ, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.1m-5.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: ARIB STD-B67 HLG, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 920 nits, MaxFALL: 310 nits]. [1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: A MINIMALIST TEA KITCHEN, Cast: 1, 2, Props: lens]. [FILM_STOCK: Kodak Vision3 500T (5219), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.2 (8.5μm dye clouds), halation glow r=6.0px intensity=0.40 (rem-jet 88%), gate weave ±0.8μm (bell_howell_2709)]. [CLAPPER_SLATE: Scene 1, Take 1, Roll A01/SR01, Cam A 24.0fps, INT DAY, Filter Clear / Linear Polarizer, 180.0° Shutter, TC 01:00:00:00]. [DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=1-3m PROFILE=indoor_slow_orbital_reveal GIMBAL_PITCH=-38° SPEED=1.5mps WIND=0kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=static_centered scale=MS axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=1680353c]. [SAFETY_JSA: risk=moderate exclusion=10.0m hazards=3 status=MITIGATED]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.6 | dE2000=1.51 | ev_delta=+0.05EV | status=matched].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -1129,13 +1129,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1148,7 +1148,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1161,7 +1161,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1174,7 +1174,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1520,7 +1520,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-59319",
           "scene_index": 1,
@@ -1752,7 +1752,7 @@
           ],
           "dominant_hex": "#1E1916"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ca4dd315 | SC01 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a8215625 | SC01 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]",
         "location_feasibility": {
           "scene_index": 1,
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
@@ -2401,7 +2401,7 @@
           "delivery_milestone": "FINAL_EXR",
           "vfx_token": "[VFX_TURNOVER: shot=SH_001_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]"
         },
-        "scene_wrap_exposure_usd": 48149.34,
+        "scene_wrap_exposure_usd": 54344.34,
         "conform_lock_spec": {
           "scene_number": 1,
           "nle_duration_frames": 120,
@@ -2411,7 +2411,29 @@
           "frame_delta": 0,
           "conform_status": "locked"
         },
-        "brand_safety_spec": null
+        "brand_safety_spec": null,
+        "dco_participation_spec": {
+          "scene_index": 1,
+          "module_role": "hook",
+          "variant_usage_count": 12,
+          "is_shared_backbone": true,
+          "dco_token": "[DCO_MATRIX: SC01 | campaign=DCO-CULN3601403H-CC5934 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+        },
+        "audio_turnover_spec": {
+          "scene_index": 1,
+          "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
+          "cut_in_tc": "01:00:00:00",
+          "cut_out_tc": "01:00:05:00",
+          "cut_duration_frames": 120,
+          "audio_handle_frames": 144,
+          "pull_in_tc": "00:59:54:00",
+          "pull_out_tc": "01:00:11:00",
+          "bwf_umid_prefix": "060A2B3401010105-CCDC544FEE27",
+          "stem_clip_count": 6,
+          "phase_correlation_min": 0.7,
+          "sample_sync_drift_ms": 0.0,
+          "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]"
+        }
       },
       {
         "scene_index": 2,
@@ -2459,7 +2481,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Reflective dynamic spatial acoustics with crisp decay"
         },
-        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Maintaining continuity with keyframe <image_3>. 100mm Macro Probe Lens with micro-fluidic pan and tilt maneuver at eye-level with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Crisp blade cutting through textured crust and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,ja-JP,es-419,da-DK sync=1.00x wps=2.00 supers=tight_wrap]. [SPOTTING_SYNC: bpm=68 bridge=jl_overlap jcut=20f lcut=12f beat_offset=-7f]. [S3D-RIG: 15.0mm IO | Conv: 0.55m | +Parallax: 1.50% | fmt=mv_hevc]. [AD-CUE: \"Artisanal Japanese Culinary Cere\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Master Artisanal Chef / Tea Master:LOOK_A(crisp_starched)][PROP-STATE: PROP_KNIFE_01=weathered@end_grain_walnut_block | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Artisanal Japanese Culinary Ceremonial]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T3 | seed=2028173544 | qa=98.3 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Hyper-Tactile Macro Gastronomy & Sensory Intimacy | hook=Visceral close-range texture and acoustic crispness you can a...]. [IMF-CPL: f4e1cf7b-61e | SC02 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 200.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-12.0dB,amb=-6.0dB | VISEME-SYNC: cues=1,pass=100%,snr=13.5dB]. [ARCHIVE-VAULT: bag=bag-ca4dd315 | SC02 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC02 | window=08:00 - 18:00 (Stage Lock) | noise=22.3dBA | load=115.9kW | permit=exempt_private_stage]. [USD-STAGE: SC02 | prims=8 | f=100.0mm | min_dist=1.92m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 100mm | k1=+0.0194 | overscan=3.4% | rs_skew=9.17px | rmse=0.37px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+3.85 | attn_eff=96.5 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | 1/8 Black Pro-Mist @ T2.8 | 1.76GB]. [FOLEY-ME: SC02 | 9 cues | -72.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12545W | kva=15.62 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]. [INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=CULN3601403H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) bolt_cinebot rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Binaural Hrtf, RT60=0.25s (Marble Glass), Objects: obj_knife_slice_contact (az:-10°, el:-5°, 0.3m); obj_cast_iron_sizzle (az:+20°, el:-10°, 0.5m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (PIZ, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.1m-5.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: ARIB STD-B67 HLG, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 920 nits, MaxFALL: 310 nits]. [1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: A MINIMALIST TEA KITCHEN, Cast: 1, Props: lens]. [FILM_STOCK: Kodak Vision3 500T (5219), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.2 (8.5μm dye clouds), halation glow r=6.0px intensity=0.40 (rem-jet 88%), gate weave ±0.8μm (bell_howell_2709)]. [CLAPPER_SLATE: Scene 2, Take 1, Roll A02/SR02, Cam A 24.0fps, INT DAY, Filter Clear / Linear Polarizer, 180.0° Shutter, TC 01:00:10:00]. [DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=1-3m PROFILE=indoor_slow_orbital_reveal GIMBAL_PITCH=-38° SPEED=1.5mps WIND=0kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=static_centered scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=04120a3f]. [SAFETY_JSA: risk=moderate exclusion=10.0m hazards=3 status=MITIGATED]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=17.2 | dE2000=1.51 | ev_delta=+0.05EV | status=matched].",
+        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Artisanal Japanese culinary ceremonial matcha preparation ASMR sequence inside a minimalist tea kitchen. Macro 100mm lens tracks vibrant green matcha powder sifting into a textured black ceramic bowl, followed by hot water pouring and a bamboo chasen whisk rapidly frothing dense emerald foam with tactile acoustic clicks.. Maintaining continuity with keyframe <image_3>. 100mm Macro Probe Lens with micro-fluidic pan and tilt maneuver at eye-level with Warm 3200K tungsten backlight emphasizing surface steam and glistening oils. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Crisp blade cutting through textured crust and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,ja-JP,es-419,da-DK sync=1.00x wps=2.00 supers=tight_wrap]. [SPOTTING_SYNC: bpm=68 bridge=jl_overlap jcut=20f lcut=12f beat_offset=-7f]. [S3D-RIG: 15.0mm IO | Conv: 0.55m | +Parallax: 1.50% | fmt=mv_hevc]. [AD-CUE: \"Artisanal Japanese Culinary Cere\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Master Artisanal Chef / Tea Master:LOOK_A(crisp_starched)][PROP-STATE: PROP_KNIFE_01=weathered@end_grain_walnut_block | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Artisanal Japanese Culinary Ceremonial]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T3 | seed=2028173544 | qa=98.3 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Hyper-Tactile Macro Gastronomy & Sensory Intimacy | hook=Visceral close-range texture and acoustic crispness you can a...]. [IMF-CPL: f4e1cf7b-61e | SC02 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 200.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-12.0dB,amb=-6.0dB | VISEME-SYNC: cues=1,pass=100%,snr=13.5dB]. [ARCHIVE-VAULT: bag=bag-a8215625 | SC02 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC02 | window=08:00 - 18:00 (Stage Lock) | noise=22.3dBA | load=115.9kW | permit=exempt_private_stage]. [USD-STAGE: SC02 | prims=8 | f=100.0mm | min_dist=1.92m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 100mm | k1=+0.0194 | overscan=3.4% | rs_skew=9.17px | rmse=0.37px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+3.85 | attn_eff=96.5 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | 1/8 Black Pro-Mist @ T2.8 | 1.76GB]. [FOLEY-ME: SC02 | 9 cues | -72.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12545W | kva=15.62 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]. [INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=CULN3601403H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-CULN3601403H-CC5934 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) bolt_cinebot rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Binaural Hrtf, RT60=0.25s (Marble Glass), Objects: obj_knife_slice_contact (az:-10°, el:-5°, 0.3m); obj_cast_iron_sizzle (az:+20°, el:-10°, 0.5m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (PIZ, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.1m-5.0m, Reconstruct: (Diffuse * AO) + Specular]. [HDR Signal: ARIB STD-B67 HLG, Gamut: Rec.2020, Peak: 1000 nits, MaxCLL: 920 nits, MaxFALL: 310 nits]. [1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: A MINIMALIST TEA KITCHEN, Cast: 1, Props: lens]. [FILM_STOCK: Kodak Vision3 500T (5219), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.2 (8.5μm dye clouds), halation glow r=6.0px intensity=0.40 (rem-jet 88%), gate weave ±0.8μm (bell_howell_2709)]. [CLAPPER_SLATE: Scene 2, Take 1, Roll A02/SR02, Cam A 24.0fps, INT DAY, Filter Clear / Linear Polarizer, 180.0° Shutter, TC 01:00:10:00]. [DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=1-3m PROFILE=indoor_slow_orbital_reveal GIMBAL_PITCH=-38° SPEED=1.5mps WIND=0kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=static_centered scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=04120a3f]. [SAFETY_JSA: risk=moderate exclusion=10.0m hazards=3 status=MITIGATED]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=17.2 | dE2000=1.51 | ev_delta=+0.05EV | status=matched].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -3422,13 +3444,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3441,7 +3463,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3454,7 +3476,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3467,7 +3489,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3814,7 +3836,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Artisanal Japanese Culinary Ceremonial]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-73544",
           "scene_index": 2,
@@ -4046,7 +4068,7 @@
           ],
           "dominant_hex": "#211B16"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ca4dd315 | SC02 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a8215625 | SC02 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]",
         "location_feasibility": {
           "scene_index": 2,
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
@@ -4695,7 +4717,7 @@
           "delivery_milestone": "FINAL_EXR",
           "vfx_token": "[VFX_TURNOVER: shot=SH_002_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]"
         },
-        "scene_wrap_exposure_usd": 48149.34,
+        "scene_wrap_exposure_usd": 54344.34,
         "conform_lock_spec": {
           "scene_number": 2,
           "nle_duration_frames": 120,
@@ -4705,7 +4727,29 @@
           "frame_delta": 0,
           "conform_status": "locked"
         },
-        "brand_safety_spec": null
+        "brand_safety_spec": null,
+        "dco_participation_spec": {
+          "scene_index": 2,
+          "module_role": "cta_endcard",
+          "variant_usage_count": 12,
+          "is_shared_backbone": true,
+          "dco_token": "[DCO_MATRIX: SC02 | campaign=DCO-CULN3601403H-CC5934 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+        },
+        "audio_turnover_spec": {
+          "scene_index": 2,
+          "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
+          "cut_in_tc": "01:00:05:00",
+          "cut_out_tc": "01:00:10:00",
+          "cut_duration_frames": 120,
+          "audio_handle_frames": 144,
+          "pull_in_tc": "00:59:59:00",
+          "pull_out_tc": "01:00:16:00",
+          "bwf_umid_prefix": "060A2B3401010105-0922DE36EAF0",
+          "stem_clip_count": 6,
+          "phase_correlation_min": 0.7,
+          "sample_sync_drift_ms": 0.0,
+          "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]"
+        }
       }
     ],
     "domain_archetype": "culinary_asmr",
@@ -5553,7 +5597,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Artisanal Japanese Culinary Ceremonial M",
-        "creation_date": "2026-12-04T09:53:07.879491+00:00",
+        "creation_date": "2026-12-05T09:39:42.533439+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5561,7 +5605,7 @@
             "xxhash64": "9e4da76b3779cac8",
             "sha1": "797042c271b4e7662ecd473a5e8a003233b60094",
             "md5": "20a6cf1e65a6f0462e8eab05bbfc21d0",
-            "hash_timestamp": "2026-12-04T09:53:07.879480+00:00"
+            "hash_timestamp": "2026-12-05T09:39:42.533427+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5569,7 +5613,7 @@
             "xxhash64": "878e85010224a769",
             "sha1": "f55f1b4a8e3e093dc76c0efd5ba1e227dc40e188",
             "md5": "de765bb3eacdf579e0c7116ec82362fe",
-            "hash_timestamp": "2026-12-04T09:53:07.879488+00:00"
+            "hash_timestamp": "2026-12-05T09:39:42.533436+00:00"
           }
         ]
       }
@@ -5625,7 +5669,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Artisanal Japanese Culinary Ceremonial M",
-        "creation_date": "2026-12-04T09:53:07.879491+00:00",
+        "creation_date": "2026-12-05T09:39:42.533439+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5633,7 +5677,7 @@
             "xxhash64": "9e4da76b3779cac8",
             "sha1": "797042c271b4e7662ecd473a5e8a003233b60094",
             "md5": "20a6cf1e65a6f0462e8eab05bbfc21d0",
-            "hash_timestamp": "2026-12-04T09:53:07.879480+00:00"
+            "hash_timestamp": "2026-12-05T09:39:42.533427+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5641,7 +5685,7 @@
             "xxhash64": "878e85010224a769",
             "sha1": "f55f1b4a8e3e093dc76c0efd5ba1e227dc40e188",
             "md5": "de765bb3eacdf579e0c7116ec82362fe",
-            "hash_timestamp": "2026-12-04T09:53:07.879488+00:00"
+            "hash_timestamp": "2026-12-05T09:39:42.533436+00:00"
           }
         ]
       }
@@ -10564,7 +10608,7 @@
     "master_c2pa_provenance": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.26.0",
+      "claim_generator": "OmniMovieDirector/2.27.0",
       "manifest_id": "urn:c2pa:omni-director:2026:3ab6a1bed9e9",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -10573,7 +10617,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10586,7 +10630,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10599,7 +10643,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10612,7 +10656,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10684,13 +10728,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10703,7 +10747,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10716,7 +10760,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10729,7 +10773,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10795,13 +10839,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10814,7 +10858,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10827,7 +10871,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10840,7 +10884,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10902,7 +10946,7 @@
     "c2pa_provenance": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.26.0",
+      "claim_generator": "OmniMovieDirector/2.27.0",
       "manifest_id": "urn:c2pa:omni-director:2026:3ab6a1bed9e9",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -10911,7 +10955,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10924,7 +10968,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10937,7 +10981,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10950,7 +10994,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11022,13 +11066,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11041,7 +11085,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11054,7 +11098,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11067,7 +11111,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11133,13 +11177,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11152,7 +11196,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11165,7 +11209,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11178,7 +11222,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11240,7 +11284,7 @@
     "content_credentials": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.26.0",
+      "claim_generator": "OmniMovieDirector/2.27.0",
       "manifest_id": "urn:c2pa:omni-director:2026:3ab6a1bed9e9",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -11249,7 +11293,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11262,7 +11306,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11275,7 +11319,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11288,7 +11332,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11360,13 +11404,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11379,7 +11423,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11392,7 +11436,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11405,7 +11449,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11471,13 +11515,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11490,7 +11534,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11503,7 +11547,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11516,7 +11560,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11578,7 +11622,7 @@
     "provenance_manifest": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.26.0",
+      "claim_generator": "OmniMovieDirector/2.27.0",
       "manifest_id": "urn:c2pa:omni-director:2026:3ab6a1bed9e9",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -11587,7 +11631,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11600,7 +11644,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11613,7 +11657,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11626,7 +11670,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11698,13 +11742,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11717,7 +11761,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11730,7 +11774,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11743,7 +11787,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11809,13 +11853,13 @@
           "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.26.0",
+          "claim_generator": "OmniMovieDirector/2.27.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11828,7 +11872,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11841,7 +11885,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11854,7 +11898,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.26.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.27.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13776,7 +13820,7 @@
           "track_name": "V1_Picture_Master",
           "kind": "Video",
           "clip_count": 2,
-          "marker_count": 17,
+          "marker_count": 19,
           "total_frames_24fps": 240
         },
         {
@@ -13954,14 +13998,38 @@
           "expected_bound": "blocking_violations_count=0 & applied patches synced",
           "auto_reconcilable": false,
           "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-12-DCO-MATRIX-RENDER-RIGHTS",
+          "pair": "dco_matrix_vs_render_rights",
+          "status": "pass",
+          "source_spec": "master_dco_matrix (PM-FEAT-053)",
+          "target_spec": "master_render_economics / master_rights_claims",
+          "delta_summary": "DCO variant matrix deduplication and rights clearance verified with 0 blocked variants",
+          "measured_value": "variants=12, dedup_pct=81.2%, blocked=0",
+          "expected_bound": "all_variants_cleared=True & blocked_variants_count=0 & unique<=naive",
+          "auto_reconcilable": true,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM",
+          "pair": "audio_turnover_vs_editorial_conform",
+          "status": "pass",
+          "source_spec": "master_audio_turnover (PM-FEAT-054)",
+          "target_spec": "master_editorial_conform / timeline_24fps",
+          "delta_summary": "Pro Tools AAF/BWF audio turnover handles (>=120f), FFOA, and sample-sync parity locked at 0ms drift",
+          "measured_value": "sr=96000Hz, handle=144f, zero_drift=True",
+          "expected_bound": "audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True",
+          "auto_reconcilable": true,
+          "remediation_action": ""
         }
       ],
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "0a60828f5702fd878619e8039323393d97f3102a312b01f0196eaa2284d8022e",
+      "otio_sha256": "40f2106bed1f75f1a4593e4b6b8fd2d1980ab5be3d9931ef16aa1c491692c6d8",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-1bf336f9ee",
@@ -14954,23 +15022,23 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.6 | dE2000=1.51 | ev_delta=+0.05EV | status=out_of_gamut]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-afe5bd30",
+      "bag_id": "bag-63a4cf54",
       "bagit_version": "1.0",
-      "payload_oxum": "5369824.192",
+      "payload_oxum": "5610610.200",
       "retention_tier": "agency_90_day",
-      "total_artifacts": 192,
-      "verified_artifacts": 192,
+      "total_artifacts": 200,
+      "verified_artifacts": 200,
       "missing_artifacts": 0,
-      "total_payload_bytes": 5369824,
+      "total_payload_bytes": 5610610,
       "estimated_media_footprint_gb": 1.805,
-      "rights_expiry_iso": "2027-03-04",
+      "rights_expiry_iso": "2027-03-05",
       "vault_summaries": [
         {
           "department": "01_Editorial_Timelines",
           "folder_name": "01_Editorial_Timelines",
-          "artifact_count": 43,
-          "verified_count": 43,
-          "total_bytes": 97599
+          "artifact_count": 45,
+          "verified_count": 45,
+          "total_bytes": 110513
         },
         {
           "department": "02_Camera_Optics_VP",
@@ -14984,35 +15052,35 @@
           "folder_name": "03_Color_VFX_HDR",
           "artifact_count": 37,
           "verified_count": 37,
-          "total_bytes": 3686531
+          "total_bytes": 3838845
         },
         {
           "department": "04_Audio_Voice_Music",
           "folder_name": "04_Audio_Voice_Music",
-          "artifact_count": 16,
-          "verified_count": 16,
-          "total_bytes": 41184
+          "artifact_count": 19,
+          "verified_count": 19,
+          "total_bytes": 51134
         },
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
           "artifact_count": 38,
           "verified_count": 38,
-          "total_bytes": 133124
+          "total_bytes": 135185
         },
         {
           "department": "06_Mastering_IMF_Pitch",
           "folder_name": "06_Mastering_IMF_Pitch",
-          "artifact_count": 13,
-          "verified_count": 13,
-          "total_bytes": 1257826
+          "artifact_count": 16,
+          "verified_count": 16,
+          "total_bytes": 1321373
         }
       ],
       "entries": [
         {
           "filename": "ASSETMAP.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "d5a6ffdd687785267285c5a00f01bef10c633e313f65d7306b81248372a4bd76",
+          "sha256_digest": "af4313f4206ec5d58e69a46dbc8fd51e82d39ed717ce85c73ae2b06b73723c83",
           "size_bytes": 8215,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15020,7 +15088,7 @@
         {
           "filename": "CPL_master.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "2cbc031df9c8d51616ad820710ab66e428716d2bb29567a50fa9ac2b49f350eb",
+          "sha256_digest": "41a9c8eabd1bb96f32ba32bac43466fd6dd52772cd27fea2a377afe55130aa44",
           "size_bytes": 3239,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15028,7 +15096,7 @@
         {
           "filename": "PKL.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "2eb42b99e4bb83c4bfed5d73512cb542c177979d4935c7f6d3dc40b3b00871e4",
+          "sha256_digest": "37726121bec5abc75bb7c1ee133011f6c1f86a43b39d563d11e115eda12cb381",
           "size_bytes": 6821,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15076,7 +15144,7 @@
         {
           "filename": "ai_disclosure_certificate.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "70980909e18dd924521507a991c29ed853d67f1f80d9d1d5b95028616c59a1b9",
+          "sha256_digest": "69a5bc26243512db49cb945e4efbef3cfd638f45194e76f5888260c41ca5b0d4",
           "size_bytes": 2548,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15116,10 +15184,18 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "e9a3a8988edb88d8b29edff7ad3828c9f28e3927276d3a05ca406bddcd7d1c88",
+          "sha256_digest": "c5cac72a68e2d34cc9969da7df75c94f993941e4cd346461130360606ac0eace",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
+        },
+        {
+          "filename": "audio_aaf_turnover.json",
+          "vault_department": "04_Audio_Voice_Music",
+          "sha256_digest": "90af4610839438046c6994752dcc22dc24b83d2293b96bbff820da351be60c77",
+          "size_bytes": 4513,
+          "present_on_disk": true,
+          "mime_type": "application/json"
         },
         {
           "filename": "audio_stems_manifest.json",
@@ -15130,9 +15206,17 @@
           "mime_type": "application/json"
         },
         {
+          "filename": "audio_turnover_spec.md",
+          "vault_department": "04_Audio_Voice_Music",
+          "sha256_digest": "93a97f76bb684796f8572c22029e88ee87f1a9df28d1dd04a39a1dd503444ba7",
+          "size_bytes": 2578,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
           "filename": "bla_clearcast_compliance_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "de1cb8f012a44780b2baed4f63978be48dda9f75b9e1c3499ba175f9601ea574",
+          "sha256_digest": "9830733506553d2058d97ee45806a49b6064556737a96ce7a6e0ed1289b5cbea",
           "size_bytes": 820,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15156,7 +15240,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "52a82b655ba2399de12a5f9bb32bffeaa0e763b54bb9b52ae79da29a8efa9c3d",
+          "sha256_digest": "b728bb6af27ea8dabf4f0d93f75c0ba1e077c4a0f27a552e48806f79e8899ab1",
           "size_bytes": 2807,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15196,7 +15280,7 @@
         {
           "filename": "c2pa_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "dc5ac204e48ea42c15d95be0b87ae6363c6ea6854e9bee2d39d1cae3f42d4733",
+          "sha256_digest": "f5e92ff1ddaae9a131d540afce5edc7e096e2bd822b47fc301350002230b82d9",
           "size_bytes": 15617,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15252,16 +15336,16 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "5921aa78da5ad89910db75697453e4c4beab833e09fdc81bd7a58dbfe534de8d",
-          "size_bytes": 7538,
+          "sha256_digest": "2287c4b560ecd93236d90f50ef45e3fda9658a0780f76591ce0f49c368670192",
+          "size_bytes": 8782,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "0968b0cdd25e54be5a0a54e8cdfc58edba49c738600526a851490c100385bea9",
-          "size_bytes": 2596,
+          "sha256_digest": "69b7321b3a030f8f22f299c0dd569155343e62ad7a18c91da32cc02263eab7de",
+          "size_bytes": 3022,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -15300,24 +15384,24 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
-          "size_bytes": 191336,
+          "sha256_digest": "84ebc5cee07c1ace1d677c12b3f669f68351e9516da3fb65edc4112c776ca831",
+          "size_bytes": 201295,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
-          "size_bytes": 191336,
+          "sha256_digest": "84ebc5cee07c1ace1d677c12b3f669f68351e9516da3fb65edc4112c776ca831",
+          "size_bytes": 201295,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "850a82684dd0ce463ffcd9a7813ab2c23fe961498baa023b01c27b472e3412b1",
-          "size_bytes": 94475,
+          "sha256_digest": "fee05e5ee16bf4a82e86245eba1b28bc6895b84db95ba1079e562e3918077760",
+          "size_bytes": 99329,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -15348,7 +15432,7 @@
         {
           "filename": "dailies_c2c_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "209001b2679a42144a1eba36cc7573ea1dbb2e0b03cdd2c9e13e39c5f256016f",
+          "sha256_digest": "2c7bdc41267f070009955a1ff886dd0de0a121c12078f525675f401395dfa223",
           "size_bytes": 7375,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15368,6 +15452,38 @@
           "size_bytes": 287,
           "present_on_disk": true,
           "mime_type": "text/csv"
+        },
+        {
+          "filename": "dco_campaign_brief.md",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "d5062a88cf948c01348ed4476f1e6af668f0de924d9335e701bc391e4015a647",
+          "size_bytes": 4187,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "dco_campaign_matrix.json",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "337385fb1657266f57ac069458ff1c3985e49df95c1e724b54a37f926d1a4c7d",
+          "size_bytes": 12552,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "dco_trafficking_feed.csv",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "cc2865c5106fdef3add673f9ca9f9908ec1675b8ef1a0979c239cc3260de790f",
+          "size_bytes": 2355,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "dco_variant_assembly.fcpxml",
+          "vault_department": "01_Editorial_Timelines",
+          "sha256_digest": "a34464c6f5aec7c9c7dc6e95af31f1d8213b243a54b1237a5ef3c7a56cc3cfbe",
+          "size_bytes": 10494,
+          "present_on_disk": true,
+          "mime_type": "application/xml"
         },
         {
           "filename": "dcp_cpl_spec.md",
@@ -15468,7 +15584,7 @@
         {
           "filename": "editorial_conform_brief.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "17b08b3d16040cde3df159fd77496876f8f2acbb96709502d583f54630fdf308",
+          "sha256_digest": "07b3cfd110a4672778e08384036f244c6e607ab440d45d7ababfb7724f8dcb16",
           "size_bytes": 2495,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15476,7 +15592,7 @@
         {
           "filename": "editorial_conform_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "4be5458f928d11ae590a53aa7a0dcb91243929c26f1190ffe914a0ae2414d3ed",
+          "sha256_digest": "59f13bfd798205bb001a01814b083e1b244a367db96b4af680404f926ffe02e2",
           "size_bytes": 5663,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15524,7 +15640,7 @@
         {
           "filename": "flight_waypoints.gpx",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "b8e7ce39c410127432ef58316e316d1cef8b447b9eb48f9e8baebbeff80e2f5b",
+          "sha256_digest": "479802a6fa71669719d9f7b904ad2bdda5def77634178742f6389e1d9383337f",
           "size_bytes": 1564,
           "present_on_disk": true,
           "mime_type": "application/gpx+xml"
@@ -15548,7 +15664,7 @@
         {
           "filename": "foley_me_manifest.json",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "0cafc52f9a83eae4b530b33d1d5dd32aeeee0c61d7d73ca390fe0f1efdf55935",
+          "sha256_digest": "3450ff2680adfa4cffdddec0662ea57907b3949858150c689b42386b06f3129e",
           "size_bytes": 12138,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15572,7 +15688,7 @@
         {
           "filename": "green_production_carbon_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "6edf7f8ec2ff4a6c47afd925c87ef6913ded6ab1b474eac057922ac77fc62947",
+          "sha256_digest": "5ae0944a7b359534ed522bc890df1b8a3ab38ec40e066f9779ef1f2bb0d60d78",
           "size_bytes": 1007,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15580,8 +15696,8 @@
         {
           "filename": "guild_fringe_coi_checklist.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "65f4976c83433209584e010a93e89cbde0b1d2cb904f14b1e5d6375c801189a4",
-          "size_bytes": 2321,
+          "sha256_digest": "f961c92584d57f3617adc2a79da377ce0cc09b07353fe12b7d4f2466989e0dbb",
+          "size_bytes": 2419,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -15620,8 +15736,8 @@
         {
           "filename": "insurance_wrap_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "83d43893a2c153b9b4b582a4ed3d8c03c81b68150c04613fe68040d6171e3a76",
-          "size_bytes": 3522,
+          "sha256_digest": "314d1e5574f06d2fd783700e0d90a7bcb928c9cdcce33c6875c096232d1dd803",
+          "size_bytes": 3811,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -15692,7 +15808,7 @@
         {
           "filename": "me_international_qc_report.md",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "3263a288c0fd3ee49c6bb0ac4f82e1dadde2ab2e843b6cc734616fe9084d4a09",
+          "sha256_digest": "109a80d48649232eafe58cd1bfb7c6445155369c6f7aa3d388642efed185a04b",
           "size_bytes": 1596,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15780,7 +15896,7 @@
         {
           "filename": "nuke_comp_script.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "68a377d9a6a9f43fc8b3e92239ad5551271b20b51db99bf833e907f4dfb48331",
+          "sha256_digest": "32e3db47b419dfd87e6823e8965dc92a32bc2c9f77e077820c9c9724adda1991",
           "size_bytes": 3395,
           "present_on_disk": true,
           "mime_type": "application/octet-stream"
@@ -15788,7 +15904,7 @@
         {
           "filename": "nuke_composite.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "68a377d9a6a9f43fc8b3e92239ad5551271b20b51db99bf833e907f4dfb48331",
+          "sha256_digest": "32e3db47b419dfd87e6823e8965dc92a32bc2c9f77e077820c9c9724adda1991",
           "size_bytes": 3395,
           "present_on_disk": true,
           "mime_type": "application/octet-stream"
@@ -15796,7 +15912,7 @@
         {
           "filename": "nuke_composite_template.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "68a377d9a6a9f43fc8b3e92239ad5551271b20b51db99bf833e907f4dfb48331",
+          "sha256_digest": "32e3db47b419dfd87e6823e8965dc92a32bc2c9f77e077820c9c9724adda1991",
           "size_bytes": 3395,
           "present_on_disk": true,
           "mime_type": "application/octet-stream"
@@ -15826,6 +15942,14 @@
           "mime_type": "text/csv"
         },
         {
+          "filename": "picture_lock_changelist.edl",
+          "vault_department": "01_Editorial_Timelines",
+          "sha256_digest": "2447aa5b31f1a5fc5f79c958bd09773981d0afa5c61f659a1ac93f15a58b97f8",
+          "size_bytes": 851,
+          "present_on_disk": true,
+          "mime_type": "text/plain"
+        },
+        {
           "filename": "pitch_treatment_manifest.json",
           "vault_department": "06_Mastering_IMF_Pitch",
           "sha256_digest": "fdc06b108639e1f0ce35e44457059a083a40893cdcb705c41f2bbb8a05a1d560",
@@ -15836,7 +15960,7 @@
         {
           "filename": "power_dmx_sustainability.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "f02e484a45227576c24d9faa25fbbb49fbb7d5cad8cae6d485601fe1ff0e0eaa",
+          "sha256_digest": "86b0bcc9f4f87ed13ef6c6c8564cb0376c92962b9608c42463d9352ec71d69b2",
           "size_bytes": 8993,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15846,6 +15970,14 @@
           "vault_department": "02_Camera_Optics_VP",
           "sha256_digest": "65ad35c452858d47351c3922bc6498dbda3aeb187f151f48413921f3983c8b94",
           "size_bytes": 547,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "pro_tools_track_sheet.csv",
+          "vault_department": "04_Audio_Voice_Music",
+          "sha256_digest": "df20988ad89b94613422da575e26ab49d2a7d6b5cd38751c612204c2b1a1af17",
+          "size_bytes": 2859,
           "present_on_disk": true,
           "mime_type": "text/csv"
         },
@@ -15860,8 +15992,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "9523d00e498b243f90c5ae712c0019180992e279e2c0027844e828078c791526",
-          "size_bytes": 844927,
+          "sha256_digest": "6100bc758239efe7d6709258e55a8eeb938534863781df680bbaab260c9a323f",
+          "size_bytes": 874567,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -15892,15 +16024,15 @@
         {
           "filename": "production_timeline.otio",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "0a60828f5702fd878619e8039323393d97f3102a312b01f0196eaa2284d8022e",
-          "size_bytes": 36326,
+          "sha256_digest": "40f2106bed1f75f1a4593e4b6b8fd2d1980ab5be3d9931ef16aa1c491692c6d8",
+          "size_bytes": 37895,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "prompt_ab_benchmark.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "adffaa2414900e70c876d22e10bf33c9a280aea327f4fd35e0a246c90c0169b8",
+          "sha256_digest": "1392f32e38f695b2670cd5fdeaaad5f90bb8261165f70fb4276c4981b32fd6e9",
           "size_bytes": 13505,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15908,7 +16040,7 @@
         {
           "filename": "prompt_coherence_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "74c3aa9a28f8c17f69732f0680f4c92693b272a2e3fefab5d2c5177d8f4eb4df",
+          "sha256_digest": "5650ccf3b3ad6833db20622c4230f995d26dff102a0ef485829c167cbb5e2795",
           "size_bytes": 2187,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16004,7 +16136,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "455c3fc572d5fc9e02437605e5891c6bc161f9a73c2525aadf621397cfca99f0",
+          "sha256_digest": "46e2e56d178aaf921d1060ab60087d9e3eaeb733c7a69b8d9ea3c50e2c018a73",
           "size_bytes": 1958,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16012,7 +16144,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "9291b15e6a25007264f267880f5328f8418729822b666ff4b00eed6911c2373b",
+          "sha256_digest": "d6eb91d44d7c8d0466bb48486ca8f822c5fc2f96cf078fbd77b68622c98f520d",
           "size_bytes": 1228,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16020,7 +16152,7 @@
         {
           "filename": "rights_claims_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "b87dc8327713253a7e10a157bcd0ad033c79eee51d77931515317b2c754bc704",
+          "sha256_digest": "cade648146d66005bfc354671aecffa2586407b6fe837f4ef22febeb16efd18f",
           "size_bytes": 3595,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16076,7 +16208,7 @@
         {
           "filename": "script_supervisor_facing_pages.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "0564ca7e6702ac337d2209fb10da76acb6e0d026c41969a4e58840a051ce97de",
+          "sha256_digest": "adff094ce47769d9d3bc45b38183afe667857a551cac93447e653dc1b58da16b",
           "size_bytes": 3050,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16108,7 +16240,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "fd13116c435d00c12fb2560727701768883f2aed96e3685a3572142bbbaac40a",
+          "sha256_digest": "dab57e61120aad3ad42f0c2de2849ce886f5494380d0517da379559371344a15",
           "size_bytes": 2028,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16212,8 +16344,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "44c73c013068820440ab2e95cbc909b8936f7f7d749a7d0b27f00ba141c7be12",
-          "size_bytes": 2459512,
+          "sha256_digest": "8be6cea7aabda08dc0a5638d9d06afd35e52ac5af1da42a682aaa6cb56162894",
+          "size_bytes": 2601867,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -16452,7 +16584,7 @@
         {
           "filename": "vast_4_2_ad_tag.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "1a48e17189122c9fbe84ee075844f6762a193d1186040aeffea29946e5d14705",
+          "sha256_digest": "0bdcad2114df764243bc1e0d3c8071bd0f644cef2b83f78093d05b369f0d96ad",
           "size_bytes": 2845,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -16492,7 +16624,7 @@
         {
           "filename": "vfx_turnover_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "608a4a8d2478d7fe8b5560f466ca9364eaba770b29942896afd862606b7dbf2f",
+          "sha256_digest": "a72db012e632b370680f237d99145b239c69acb143b1b303d31bd8c0cd660f77",
           "size_bytes": 1494,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16500,7 +16632,7 @@
         {
           "filename": "vfx_turnover_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "bdc8b064a262c7e8c68c89a97e33993eacf054b4fa1400311ceeebf6563561e1",
+          "sha256_digest": "6261f3a94808ae0b7d43cffb46fea5eafd08a374d2c68f4d58f1711403653a51",
           "size_bytes": 3029,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16540,14 +16672,14 @@
         {
           "filename": "wrap_actuals_variance.csv",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "c08cd7435d5d9c430083b611d965db880d6147d53ed58208793e702e9915e509",
-          "size_bytes": 612,
+          "sha256_digest": "00c16057b512307c2824b05a148ccc58050bc60f3ffc63f37d1b43184e09e4a3",
+          "size_bytes": 616,
           "present_on_disk": true,
           "mime_type": "text/csv"
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-afe5bd30 | SC01 | tier=agency_90_day | assets=192 | oxum=5369824.192 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-63a4cf54 | SC01 | tier=agency_90_day | assets=200 | oxum=5610610.200 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Culinary Asmr Sanctuary",
@@ -17724,7 +17856,7 @@
     },
     "master_prompt_ab": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "benchmark_version": "2.26.0",
+      "benchmark_version": "2.27.0",
       "total_variants_evaluated": 6,
       "mean_baseline_score": 93.3,
       "mean_winner_score": 97.19,
@@ -17902,7 +18034,7 @@
     },
     "master_script_supervisor": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_archetype": "culinary_asmr",
       "total_script_eighths": 2,
       "total_setups": 4,
@@ -18128,7 +18260,7 @@
     },
     "master_foley_me": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_archetype": "culinary_asmr",
       "total_foley_cues": 18,
       "me_compliant_scenes": 2,
@@ -18469,7 +18601,7 @@
     },
     "master_rights_claims": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_archetype": "culinary_asmr",
       "regulatory_body": "FDA / ASA / FTC",
       "total_claims_count": 2,
@@ -18572,7 +18704,7 @@
     },
     "master_power_dmx": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_archetype": "culinary_asmr",
       "primary_power_source": "bess_lithium_battery",
       "recommended_generator_kva": 19.52,
@@ -18860,7 +18992,7 @@
     },
     "master_vfx_turnover": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_key": "culinary_asmr",
       "default_handles_frames": 8,
       "shot_specs": [
@@ -18934,7 +19066,7 @@
     },
     "master_insurance_wrap": {
       "project_title": "Artisanal Japanese Culinary Ceremonial M",
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_key": "culinary_asmr",
       "coi_policies": [
         {
@@ -18976,8 +19108,18 @@
       ],
       "all_coi_eo_cleared": true,
       "open_coi_blocks_count": 0,
-      "guild_fringes": [],
-      "total_fringe_usd": 0.0,
+      "guild_fringes": [
+        {
+          "union": "NON_UNION_COMMERCIAL",
+          "signatory_active": true,
+          "gross_scale_wages_usd": 118000.0,
+          "pension_health_rate_pct": 0.0,
+          "payroll_tax_fringe_pct": 10.5,
+          "overtime_exposure_hours": 0.0,
+          "fringe_total_usd": 12390.0
+        }
+      ],
+      "total_fringe_usd": 12390.0,
       "variance_lines": [
         {
           "category": "AICP_BASE_PRODUCTION",
@@ -18990,9 +19132,9 @@
         {
           "category": "GUILD_FRINGES",
           "budgeted_usd": 23500.0,
-          "actual_committed_usd": 0.0,
-          "variance_usd": -23500.0,
-          "variance_pct": -100.0,
+          "actual_committed_usd": 12390.0,
+          "variance_usd": -11110.0,
+          "variance_pct": -47.28,
           "owner": "Payroll Accountant"
         },
         {
@@ -19037,15 +19179,15 @@
         }
       ],
       "total_budgeted_usd": 140611.8,
-      "total_actual_committed_usd": 96298.68,
-      "net_variance_usd": -44313.12,
-      "net_variance_pct": -31.51,
+      "total_actual_committed_usd": 108688.68,
+      "net_variance_usd": -31923.12,
+      "net_variance_pct": -22.7,
       "contingency_buffer_pct": 10.0,
       "wrap_status": "UNDER_BUDGET",
-      "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]"
+      "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]"
     },
     "master_editorial_conform": {
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "domain_key": "culinary_asmr",
       "ad_id_root": "CULN3601403H",
       "head_slate_tc": "00:59:50:00",
@@ -19185,7 +19327,7 @@
       ]
     },
     "master_brand_revision": {
-      "manifest_version": "2.26.0",
+      "manifest_version": "2.27.0",
       "revision_tag": "rev-01",
       "domain_key": "culinary_asmr",
       "brand_safety_score": 100.0,
@@ -19284,7 +19426,603 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "58cf3d8a0c1ac85fc91c54458d2d55400988c72f7396faf138846c6cf69af0a0"
+      "rollback_snapshot_sha256": "b5018600ba366d3d96ab66d0e95d0d2e6d3c3116afb48b27f8baafb0dc789103"
+    },
+    "master_dco_matrix": {
+      "project_title": "Artisanal Japanese Culinary Ceremonial M",
+      "domain_archetype": "culinary_asmr",
+      "campaign_matrix_id": "DCO-CULN3601403H-CC5934",
+      "modules": [
+        {
+          "module_id": "HOOK-01",
+          "role": "hook",
+          "variant_label": "Kinetic Cold Open",
+          "source_scene_indices": [
+            1
+          ],
+          "duration_sec": 3.0,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "en-US",
+          "headline_copy": "Hear Every Crisp Caramel Snap.",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "d2a4f1820482f13c336b83865a623e7bd3f9bb1bfea402bcb57e597552aef6aa"
+        },
+        {
+          "module_id": "HOOK-02",
+          "role": "hook",
+          "variant_label": "ASMR Macro Reveal",
+          "source_scene_indices": [
+            1
+          ],
+          "duration_sec": 2.5,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "en-US",
+          "headline_copy": "Hand-Roasted Craft in 96kHz ASMR.",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "ade1c36c5bb27e58d7801f7ec1af1cce841e1c5fed22ad8c3cac500315341c7a"
+        },
+        {
+          "module_id": "HOOK-03",
+          "role": "hook",
+          "variant_label": "Editorial Cut-In Hook",
+          "source_scene_indices": [
+            1,
+            2
+          ],
+          "duration_sec": 3.5,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "fr-FR",
+          "headline_copy": "Pure Texture. Zero Shortcuts.",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "95a778787ed354f3a10c22acbed12dd2d862240a75fd8f8ae0653f30e9a956ca"
+        },
+        {
+          "module_id": "BODY-01",
+          "role": "body",
+          "variant_label": "Macro Pour & Glaze (15s)",
+          "source_scene_indices": [
+            2
+          ],
+          "duration_sec": 6.0,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "en-US",
+          "headline_copy": "Macro Pour & Glaze (15s)",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "eadc88f72ce8459fb76c4a4f5fd143b586aaae3f183d9c747275aa6dad5e6680"
+        },
+        {
+          "module_id": "BODY-02",
+          "role": "body",
+          "variant_label": "Chef Mise-en-Place Cut (22s)",
+          "source_scene_indices": [
+            2
+          ],
+          "duration_sec": 8.0,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "fr-FR",
+          "headline_copy": "Chef Mise-en-Place Cut (22s)",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "a4aca93ec86dbc1ae23ef91bc5425a341d9bbcbd156b98e2c7963d9b7c3332be"
+        },
+        {
+          "module_id": "OFFR-01",
+          "role": "offer",
+          "variant_label": "Complimentary Tasting Box",
+          "source_scene_indices": [
+            2
+          ],
+          "duration_sec": 2.5,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "en-US",
+          "headline_copy": "Complimentary Tasting Box",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "1ee7ba819c7c94815f684d3e21c6466941a7a14b9991dbcabcecf35c246014c8"
+        },
+        {
+          "module_id": "OFFR-02",
+          "role": "offer",
+          "variant_label": "First Order 15% Off",
+          "source_scene_indices": [
+            2
+          ],
+          "duration_sec": 2.0,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "fr-FR",
+          "headline_copy": "First Order 15% Off",
+          "cta_copy": "",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "e978bed8241fcedc6fae335e41d3b1479fe8443ae669967ccde854cb709fd94e"
+        },
+        {
+          "module_id": "CTA-01",
+          "role": "cta_endcard",
+          "variant_label": "End-Card: Order Fresh Now",
+          "source_scene_indices": [
+            2
+          ],
+          "duration_sec": 2.0,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "en-US",
+          "headline_copy": "",
+          "cta_copy": "Order Fresh Now",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "ab2fcb2bc3f1752f95582d59a0887f43cdf7dee67ac17e1f1e7c18343f935bf6"
+        },
+        {
+          "module_id": "CTA-02",
+          "role": "cta_endcard",
+          "variant_label": "End-Card: Explore Tasting Menu",
+          "source_scene_indices": [
+            2
+          ],
+          "duration_sec": 2.0,
+          "aspect_ratios": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "1:1"
+          ],
+          "locale_tag": "fr-FR",
+          "headline_copy": "",
+          "cta_copy": "Explore Tasting Menu",
+          "requires_legal_super": false,
+          "legal_hold_sec": 0.0,
+          "sha256_cache_key": "e5f458863f914b4f2b34eff307d62017d6513d94b8aa83dd3db10027c0ef9d51"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "DCO-H1B1O1C1",
+          "ad_id_suffix": "CULN3601403H-V01",
+          "platform": "meta_advantage_plus",
+          "aspect_ratio": "9:16",
+          "hook_module_id": "HOOK-01",
+          "body_module_id": "BODY-01",
+          "offer_module_id": "OFFR-01",
+          "cta_module_id": "CTA-01",
+          "target_duration_sec": 13.5,
+          "reused_scene_indices": [],
+          "unique_render_scenes_count": 2,
+          "dedup_compute_saved_usd": 0.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H1B1O2C2",
+          "ad_id_suffix": "CULN3601403H-V02",
+          "platform": "tiktok_smart_creative",
+          "aspect_ratio": "9:16",
+          "hook_module_id": "HOOK-01",
+          "body_module_id": "BODY-01",
+          "offer_module_id": "OFFR-02",
+          "cta_module_id": "CTA-02",
+          "target_duration_sec": 13.0,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 1,
+          "dedup_compute_saved_usd": 4.5,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H1B2O2C1",
+          "ad_id_suffix": "CULN3601403H-V03",
+          "platform": "youtube_abcd",
+          "aspect_ratio": "16:9",
+          "hook_module_id": "HOOK-01",
+          "body_module_id": "BODY-02",
+          "offer_module_id": "OFFR-02",
+          "cta_module_id": "CTA-01",
+          "target_duration_sec": 15.0,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 1,
+          "dedup_compute_saved_usd": 6.75,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H1B2O1C2",
+          "ad_id_suffix": "CULN3601403H-V04",
+          "platform": "meta_advantage_plus",
+          "aspect_ratio": "4:5",
+          "hook_module_id": "HOOK-01",
+          "body_module_id": "BODY-02",
+          "offer_module_id": "OFFR-01",
+          "cta_module_id": "CTA-02",
+          "target_duration_sec": 15.5,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H2B1O2C1",
+          "ad_id_suffix": "CULN3601403H-V05",
+          "platform": "ctv_innovid",
+          "aspect_ratio": "16:9",
+          "hook_module_id": "HOOK-02",
+          "body_module_id": "BODY-01",
+          "offer_module_id": "OFFR-02",
+          "cta_module_id": "CTA-01",
+          "target_duration_sec": 12.5,
+          "reused_scene_indices": [
+            2
+          ],
+          "unique_render_scenes_count": 1,
+          "dedup_compute_saved_usd": 6.75,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H2B1O1C2",
+          "ad_id_suffix": "CULN3601403H-V06",
+          "platform": "meta_advantage_plus",
+          "aspect_ratio": "1:1",
+          "hook_module_id": "HOOK-02",
+          "body_module_id": "BODY-01",
+          "offer_module_id": "OFFR-01",
+          "cta_module_id": "CTA-02",
+          "target_duration_sec": 13.0,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H2B2O1C1",
+          "ad_id_suffix": "CULN3601403H-V07",
+          "platform": "meta_advantage_plus",
+          "aspect_ratio": "9:16",
+          "hook_module_id": "HOOK-02",
+          "body_module_id": "BODY-02",
+          "offer_module_id": "OFFR-01",
+          "cta_module_id": "CTA-01",
+          "target_duration_sec": 15.0,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H2B2O2C2",
+          "ad_id_suffix": "CULN3601403H-V08",
+          "platform": "tiktok_smart_creative",
+          "aspect_ratio": "9:16",
+          "hook_module_id": "HOOK-02",
+          "body_module_id": "BODY-02",
+          "offer_module_id": "OFFR-02",
+          "cta_module_id": "CTA-02",
+          "target_duration_sec": 14.5,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H3B1O1C1",
+          "ad_id_suffix": "CULN3601403H-V09",
+          "platform": "youtube_abcd",
+          "aspect_ratio": "16:9",
+          "hook_module_id": "HOOK-03",
+          "body_module_id": "BODY-01",
+          "offer_module_id": "OFFR-01",
+          "cta_module_id": "CTA-01",
+          "target_duration_sec": 14.0,
+          "reused_scene_indices": [
+            2
+          ],
+          "unique_render_scenes_count": 2,
+          "dedup_compute_saved_usd": 6.75,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H3B1O2C2",
+          "ad_id_suffix": "CULN3601403H-V10",
+          "platform": "meta_advantage_plus",
+          "aspect_ratio": "4:5",
+          "hook_module_id": "HOOK-03",
+          "body_module_id": "BODY-01",
+          "offer_module_id": "OFFR-02",
+          "cta_module_id": "CTA-02",
+          "target_duration_sec": 13.5,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H3B2O2C1",
+          "ad_id_suffix": "CULN3601403H-V11",
+          "platform": "ctv_innovid",
+          "aspect_ratio": "16:9",
+          "hook_module_id": "HOOK-03",
+          "body_module_id": "BODY-02",
+          "offer_module_id": "OFFR-02",
+          "cta_module_id": "CTA-01",
+          "target_duration_sec": 15.5,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        },
+        {
+          "variant_id": "DCO-H3B2O1C2",
+          "ad_id_suffix": "CULN3601403H-V12",
+          "platform": "meta_advantage_plus",
+          "aspect_ratio": "1:1",
+          "hook_module_id": "HOOK-03",
+          "body_module_id": "BODY-02",
+          "offer_module_id": "OFFR-01",
+          "cta_module_id": "CTA-02",
+          "target_duration_sec": 16.0,
+          "reused_scene_indices": [
+            1,
+            2
+          ],
+          "unique_render_scenes_count": 0,
+          "dedup_compute_saved_usd": 9.0,
+          "legal_hold_sec": 0.0,
+          "status": "traffic_ready"
+        }
+      ],
+      "scene_participations": [
+        {
+          "scene_index": 1,
+          "module_role": "hook",
+          "variant_usage_count": 12,
+          "is_shared_backbone": true,
+          "dco_token": "[DCO_MATRIX: SC01 | campaign=DCO-CULN3601403H-CC5934 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+        },
+        {
+          "scene_index": 2,
+          "module_role": "cta_endcard",
+          "variant_usage_count": 12,
+          "is_shared_backbone": true,
+          "dco_token": "[DCO_MATRIX: SC02 | campaign=DCO-CULN3601403H-CC5934 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]"
+        }
+      ],
+      "total_variants_count": 12,
+      "unique_render_units": 9,
+      "naive_render_units": 48,
+      "deduplicated_compute_savings_pct": 81.25,
+      "total_compute_saved_usd": 87.75,
+      "all_variants_cleared": true,
+      "blocked_variants_count": 0,
+      "dco_master_token": "[DCO_MATRIX: campaign=DCO-CULN3601403H-CC5934 | ad_id_root=CULN3601403H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$87.75 | blocked=0]"
+    },
+    "master_audio_turnover": {
+      "project_title": "Artisanal Japanese Culinary Ceremonial M",
+      "domain_archetype": "culinary_asmr",
+      "turnover_format": "aaf_linked_bwf",
+      "sample_rate_hz": 96000,
+      "bit_depth": 24,
+      "fps": 24.0,
+      "pull_mode": "no_pull_true_24",
+      "default_audio_handle_frames": 144,
+      "ffoa_tc": "01:00:00:00",
+      "two_pop_tc": "00:59:58:00",
+      "bus_mappings": [
+        {
+          "track_index": 1,
+          "track_name": "A1-A2_DX_Dialogue",
+          "channel_width": "Mono/Stereo",
+          "vca_group": "VCA_DX",
+          "bus_output": "DX",
+          "lufs_target": -23.0,
+          "sample_rate_hz": 96000,
+          "bit_depth": 24
+        },
+        {
+          "track_index": 2,
+          "track_name": "A3-A4_FX_HardDesign",
+          "channel_width": "Stereo",
+          "vca_group": "VCA_FX",
+          "bus_output": "FX",
+          "lufs_target": -23.0,
+          "sample_rate_hz": 96000,
+          "bit_depth": 24
+        },
+        {
+          "track_index": 3,
+          "track_name": "A5-A6_AMB_RoomTone",
+          "channel_width": "5.1 / Stereo",
+          "vca_group": "VCA_AMB",
+          "bus_output": "AMB",
+          "lufs_target": -30.0,
+          "sample_rate_hz": 96000,
+          "bit_depth": 24
+        },
+        {
+          "track_index": 4,
+          "track_name": "A7-A8_MX_ScoreStems",
+          "channel_width": "Stereo",
+          "vca_group": "VCA_MX",
+          "bus_output": "MX",
+          "lufs_target": -26.0,
+          "sample_rate_hz": 96000,
+          "bit_depth": 24
+        },
+        {
+          "track_index": 5,
+          "track_name": "A9_VO_Narration",
+          "channel_width": "Mono",
+          "vca_group": "VCA_VO",
+          "bus_output": "VO",
+          "lufs_target": -23.0,
+          "sample_rate_hz": 96000,
+          "bit_depth": 24
+        },
+        {
+          "track_index": 6,
+          "track_name": "A10_AD_AudioDesc",
+          "channel_width": "Mono",
+          "vca_group": "VCA_AD",
+          "bus_output": "AD",
+          "lufs_target": -23.0,
+          "sample_rate_hz": 96000,
+          "bit_depth": 24
+        }
+      ],
+      "scene_specs": [
+        {
+          "scene_index": 1,
+          "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
+          "cut_in_tc": "01:00:00:00",
+          "cut_out_tc": "01:00:05:00",
+          "cut_duration_frames": 120,
+          "audio_handle_frames": 144,
+          "pull_in_tc": "00:59:54:00",
+          "pull_out_tc": "01:00:11:00",
+          "bwf_umid_prefix": "060A2B3401010105-CCDC544FEE27",
+          "stem_clip_count": 6,
+          "phase_correlation_min": 0.7,
+          "sample_sync_drift_ms": 0.0,
+          "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]"
+        },
+        {
+          "scene_index": 2,
+          "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
+          "cut_in_tc": "01:00:05:00",
+          "cut_out_tc": "01:00:10:00",
+          "cut_duration_frames": 120,
+          "audio_handle_frames": 144,
+          "pull_in_tc": "00:59:59:00",
+          "pull_out_tc": "01:00:16:00",
+          "bwf_umid_prefix": "060A2B3401010105-0922DE36EAF0",
+          "stem_clip_count": 6,
+          "phase_correlation_min": 0.7,
+          "sample_sync_drift_ms": 0.0,
+          "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]"
+        }
+      ],
+      "recon_events": [
+        {
+          "event_id": "RECON-001",
+          "scene_index": 1,
+          "opcode": "unchanged",
+          "old_in_tc": "01:00:00:00",
+          "old_out_tc": "01:00:05:00",
+          "new_in_tc": "01:00:00:00",
+          "new_out_tc": "01:00:05:00",
+          "delta_frames": 0,
+          "affected_stems": [
+            "DX",
+            "FX",
+            "AMB",
+            "MX",
+            "VO",
+            "AD"
+          ],
+          "reconform_notes": "Picture-lock verified unchanged (120f)."
+        },
+        {
+          "event_id": "RECON-002",
+          "scene_index": 2,
+          "opcode": "unchanged",
+          "old_in_tc": "01:00:05:00",
+          "old_out_tc": "01:00:10:00",
+          "new_in_tc": "01:00:05:00",
+          "new_out_tc": "01:00:10:00",
+          "delta_frames": 0,
+          "affected_stems": [
+            "DX",
+            "FX",
+            "AMB",
+            "MX",
+            "VO",
+            "AD"
+          ],
+          "reconform_notes": "Picture-lock verified unchanged (120f)."
+        }
+      ],
+      "total_bwf_clips": 12,
+      "total_recon_delta_frames": 0,
+      "zero_drift_verified": true,
+      "turnover_master_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 96000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=144f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=12 | recon_delta=0f | zero_drift=True]"
     }
   },
   "storyboard_html_path": "examples/culinary_matcha_asmr_2_0/storyboard_preview.html",
@@ -19399,7 +20137,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC01 | take=SC01_T2 | seed=1872559319 | qa=98.2 | status=qa_passed]",
@@ -19417,7 +20155,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.6 | dE2000=1.51 | ev_delta=+0.05EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ca4dd315 | SC01 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-a8215625 | SC01 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=21.5dBA | load=115.9kW | permit=exempt_private_stage]",
@@ -19447,13 +20185,19 @@
         "vfx_turnover_descriptor": "[VFX_TURNOVER: shot=SH_001_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]",
         "insurance_wrap_compliant": true,
         "insurance_wrap_reward": 1.0,
-        "insurance_wrap_descriptor": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]",
+        "insurance_wrap_descriptor": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]",
         "conform_lock_compliant": true,
         "conform_lock_reward": 1.0,
         "conform_lock_descriptor": "[CONFORM_LOCK: SC01 | ad_id=CULN3601403H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]",
         "brand_guard_compliant": true,
         "brand_guard_reward": 1.0,
         "brand_guard_descriptor": "[BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]",
+        "dco_matrix_compliant": true,
+        "dco_matrix_reward": 1.0,
+        "dco_matrix_descriptor": "[DCO_MATRIX: SC01 | campaign=DCO-CULN3601403H-CC5934 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]",
+        "audio_turnover_compliant": true,
+        "audio_turnover_reward": 1.0,
+        "audio_turnover_descriptor": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -19538,8 +20282,12 @@
       "foley_me_compliant": true,
       "rights_claims_compliant": true,
       "power_dmx_compliant": true,
+      "vfx_turnover_compliant": true,
+      "insurance_wrap_compliant": true,
       "conform_lock_compliant": true,
-      "brand_guard_compliant": true
+      "brand_guard_compliant": true,
+      "dco_matrix_compliant": true,
+      "audio_turnover_compliant": true
     },
     {
       "scene_index": 2,
@@ -19629,7 +20377,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Artisanal Japanese Culinary Ceremonial]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=0a60828f5702][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC02 | take=SC02_T3 | seed=2028173544 | qa=98.3 | status=qa_passed]",
@@ -19647,7 +20395,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=17.2 | dE2000=1.51 | ev_delta=+0.05EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ca4dd315 | SC02 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-a8215625 | SC02 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=soundstage_controlled | SC02 | window=08:00 - 18:00 (Stage Lock) | noise=22.3dBA | load=115.9kW | permit=exempt_private_stage]",
@@ -19677,13 +20425,19 @@
         "vfx_turnover_descriptor": "[VFX_TURNOVER: shot=SH_002_010 | tier=PAINT_RIG_REMOVAL | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$760]",
         "insurance_wrap_compliant": true,
         "insurance_wrap_reward": 1.0,
-        "insurance_wrap_descriptor": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]",
+        "insurance_wrap_descriptor": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]",
         "conform_lock_compliant": true,
         "conform_lock_reward": 1.0,
         "conform_lock_descriptor": "[CONFORM_LOCK: SC02 | ad_id=CULN3601403H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]",
         "brand_guard_compliant": true,
         "brand_guard_reward": 1.0,
         "brand_guard_descriptor": "[BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]",
+        "dco_matrix_compliant": true,
+        "dco_matrix_reward": 1.0,
+        "dco_matrix_descriptor": "[DCO_MATRIX: SC02 | campaign=DCO-CULN3601403H-CC5934 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]",
+        "audio_turnover_compliant": true,
+        "audio_turnover_reward": 1.0,
+        "audio_turnover_descriptor": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -19767,15 +20521,19 @@
       "foley_me_compliant": true,
       "rights_claims_compliant": true,
       "power_dmx_compliant": true,
+      "vfx_turnover_compliant": true,
+      "insurance_wrap_compliant": true,
       "conform_lock_compliant": true,
-      "brand_guard_compliant": true
+      "brand_guard_compliant": true,
+      "dco_matrix_compliant": true,
+      "audio_turnover_compliant": true
     }
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "b6896fa9-9365-44cc-8ba9-dac125361eaa",
+    "session_id": "874a141d-8697-4a73-b7b1-f27b8a232130",
     "project_title": "Artisanal Japanese Culinary Ceremonial M",
-    "timestamp": "2026-12-04T09:53:07.876199+00:00",
+    "timestamp": "2026-12-05T09:39:42.530201+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -19785,62 +20543,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-04T09:53:07.876219+00:00",
-        "end_time": "2026-12-04T09:53:07.876959+00:00",
+        "start_time": "2026-12-05T09:39:42.530221+00:00",
+        "end_time": "2026-12-05T09:39:42.530961+00:00",
         "duration_ms": 0.74,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-04T09:53:07.876983+00:00",
-        "end_time": "2026-12-04T09:53:07.913091+00:00",
-        "duration_ms": 36.11,
+        "start_time": "2026-12-05T09:39:42.530976+00:00",
+        "end_time": "2026-12-05T09:39:42.569177+00:00",
+        "duration_ms": 38.2,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-04T09:53:07.913314+00:00",
-        "end_time": "2026-12-04T09:53:07.915378+00:00",
-        "duration_ms": 2.06,
+        "start_time": "2026-12-05T09:39:42.569415+00:00",
+        "end_time": "2026-12-05T09:39:42.570914+00:00",
+        "duration_ms": 1.5,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-04T09:53:07.915393+00:00",
-        "end_time": "2026-12-04T09:53:07.915985+00:00",
-        "duration_ms": 0.59,
+        "start_time": "2026-12-05T09:39:42.570931+00:00",
+        "end_time": "2026-12-05T09:39:42.571559+00:00",
+        "duration_ms": 0.63,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-04T09:53:07.915996+00:00",
-        "end_time": "2026-12-04T09:53:07.954921+00:00",
-        "duration_ms": 38.92,
+        "start_time": "2026-12-05T09:39:42.571570+00:00",
+        "end_time": "2026-12-05T09:39:42.612559+00:00",
+        "duration_ms": 40.99,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-04T09:53:07.954939+00:00",
-        "end_time": "2026-12-04T09:53:07.954944+00:00",
+        "start_time": "2026-12-05T09:39:42.612573+00:00",
+        "end_time": "2026-12-05T09:39:42.612578+00:00",
         "duration_ms": 0.0,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-04T09:53:07.954951+00:00",
-        "end_time": "2026-12-04T09:53:08.002692+00:00",
-        "duration_ms": 47.74,
+        "start_time": "2026-12-05T09:39:42.612584+00:00",
+        "end_time": "2026-12-05T09:39:42.663344+00:00",
+        "duration_ms": 50.76,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-04T09:53:08.272910+00:00",
-        "end_time": "2026-12-04T09:53:08.500146+00:00",
-        "duration_ms": 227.24,
+        "start_time": "2026-12-05T09:39:42.913787+00:00",
+        "end_time": "2026-12-05T09:39:43.149778+00:00",
+        "duration_ms": 235.99,
         "details": {}
       }
     ],
-    "total_duration_ms": 353.4,
+    "total_duration_ms": 368.81,
     "audit_summary": {
       "estimated_total_compute_usd": 7.7504,
       "render_budget_ceiling_usd": 50.0,
@@ -19866,10 +20624,10 @@
       "mean_delta_e_2000": 1.51,
       "max_exposure_jump_stops": 0.05,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ca4dd315 | SC01 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]",
-      "archive_bag_id": "bag-ca4dd315",
-      "archive_verified_count": 193,
-      "archive_payload_bytes": 675617,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a8215625 | SC01 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]",
+      "archive_bag_id": "bag-a8215625",
+      "archive_verified_count": 201,
+      "archive_payload_bytes": 699317,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=21.5dBA | load=115.9kW | permit=exempt_private_stage]",
       "location_peak_power_kw": 115.93,
@@ -19912,10 +20670,10 @@
       "vfx_total_shots": 2,
       "vfx_total_mandays": 1.6,
       "vfx_vendor_bid_usd": 1520.0,
-      "insurance_wrap_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]",
+      "insurance_wrap_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]",
       "coi_policies_cleared": 4,
-      "wrap_actual_committed_usd": 96298.68,
-      "wrap_variance_pct": -31.51,
+      "wrap_actual_committed_usd": 108688.68,
+      "wrap_variance_pct": -22.7,
       "wrap_status": "UNDER_BUDGET",
       "editorial_conform_enabled": true,
       "conform_drift_frames": 0,
@@ -19928,7 +20686,18 @@
       "revision_patches_applied": 0,
       "patch_aicp_delta_usd": 0.0,
       "patch_runtime_delta_sec": 0.0,
-      "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]"
+      "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]",
+      "dco_matrix_token": "[DCO_MATRIX: campaign=DCO-CULN3601403H-CC5934 | ad_id_root=CULN3601403H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$87.75 | blocked=0]",
+      "dco_variants_count": 12,
+      "dco_dedup_savings_pct": 81.25,
+      "dco_compute_saved_usd": 87.75,
+      "dco_blocked_variants": 0,
+      "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 96000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=144f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=12 | recon_delta=0f | zero_drift=True]",
+      "audio_aaf_handle_frames": 144,
+      "audio_sample_rate_hz": 96000,
+      "audio_bwf_clips_count": 12,
+      "audio_recon_delta_frames": 0,
+      "audio_zero_drift_verified": true
     },
     "metadata": {
       "estimated_total_compute_usd": 7.7504,
@@ -19955,10 +20724,10 @@
       "mean_delta_e_2000": 1.51,
       "max_exposure_jump_stops": 0.05,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ca4dd315 | SC01 | tier=agency_90_day | assets=193 | oxum=675617.193 | ready=true]",
-      "archive_bag_id": "bag-ca4dd315",
-      "archive_verified_count": 193,
-      "archive_payload_bytes": 675617,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a8215625 | SC01 | tier=agency_90_day | assets=201 | oxum=699317.201 | ready=true]",
+      "archive_bag_id": "bag-a8215625",
+      "archive_verified_count": 201,
+      "archive_payload_bytes": 699317,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=21.5dBA | load=115.9kW | permit=exempt_private_stage]",
       "location_peak_power_kw": 115.93,
@@ -20001,10 +20770,10 @@
       "vfx_total_shots": 2,
       "vfx_total_mandays": 1.6,
       "vfx_vendor_bid_usd": 1520.0,
-      "insurance_wrap_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]",
+      "insurance_wrap_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]",
       "coi_policies_cleared": 4,
-      "wrap_actual_committed_usd": 96298.68,
-      "wrap_variance_pct": -31.51,
+      "wrap_actual_committed_usd": 108688.68,
+      "wrap_variance_pct": -22.7,
       "wrap_status": "UNDER_BUDGET",
       "editorial_conform_enabled": true,
       "conform_drift_frames": 0,
@@ -20017,13 +20786,24 @@
       "revision_patches_applied": 0,
       "patch_aicp_delta_usd": 0.0,
       "patch_runtime_delta_sec": 0.0,
-      "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]"
+      "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]",
+      "dco_matrix_token": "[DCO_MATRIX: campaign=DCO-CULN3601403H-CC5934 | ad_id_root=CULN3601403H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$87.75 | blocked=0]",
+      "dco_variants_count": 12,
+      "dco_dedup_savings_pct": 81.25,
+      "dco_compute_saved_usd": 87.75,
+      "dco_blocked_variants": 0,
+      "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 96000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=144f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=12 | recon_delta=0f | zero_drift=True]",
+      "audio_aaf_handle_frames": 144,
+      "audio_sample_rate_hz": 96000,
+      "audio_bwf_clips_count": 12,
+      "audio_recon_delta_frames": 0,
+      "audio_zero_drift_verified": true
     },
     "artifact_checksums": {
-      "production_bundle.json": "9523d00e498b243f90c5ae712c0019180992e279e2c0027844e828078c791526",
-      "storyboard_preview.html": "44c73c013068820440ab2e95cbc909b8936f7f7d749a7d0b27f00ba141c7be12",
-      "council_report.json": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
-      "council_report.md": "850a82684dd0ce463ffcd9a7813ab2c23fe961498baa023b01c27b472e3412b1",
+      "production_bundle.json": "6100bc758239efe7d6709258e55a8eeb938534863781df680bbaab260c9a323f",
+      "storyboard_preview.html": "8be6cea7aabda08dc0a5638d9d06afd35e52ac5af1da42a682aaa6cb56162894",
+      "council_report.json": "84ebc5cee07c1ace1d677c12b3f669f68351e9516da3fb65edc4112c776ca831",
+      "council_report.md": "fee05e5ee16bf4a82e86245eba1b28bc6895b84db95ba1079e562e3918077760",
       "timeline.edl": "9d74c7956bc601f4334806edefbc985832b0ff1cfc6177ae85e10d4a6f86bdff",
       "sequence.fcpxml": "faa3bb49bdb37a5046e3a49aedff8c8933ed34d8272f4a75ac5e4f1a0679dc10",
       "shot_list.csv": "0e706fad976638a8d1159bab3a6bcf0bb87514321aa206f958dac50111e57c68",
@@ -20061,9 +20841,9 @@
       "openexr_channel_manifest.json": "bae1682e7ca46d06deb20d3cd637ac0ffd6e0a91854a55d5249c4c4643030049",
       "vfx_compositing_manifest.json": "bae1682e7ca46d06deb20d3cd637ac0ffd6e0a91854a55d5249c4c4643030049",
       "cryptomatte_manifest.json": "8e1febaab6a22f6037c1f29811fd6617e7251f1ae232d9548a0a6ad058d4c981",
-      "nuke_composite.nk": "68a377d9a6a9f43fc8b3e92239ad5551271b20b51db99bf833e907f4dfb48331",
-      "nuke_composite_template.nk": "68a377d9a6a9f43fc8b3e92239ad5551271b20b51db99bf833e907f4dfb48331",
-      "nuke_comp_script.nk": "68a377d9a6a9f43fc8b3e92239ad5551271b20b51db99bf833e907f4dfb48331",
+      "nuke_composite.nk": "32e3db47b419dfd87e6823e8965dc92a32bc2c9f77e077820c9c9724adda1991",
+      "nuke_composite_template.nk": "32e3db47b419dfd87e6823e8965dc92a32bc2c9f77e077820c9c9724adda1991",
+      "nuke_comp_script.nk": "32e3db47b419dfd87e6823e8965dc92a32bc2c9f77e077820c9c9724adda1991",
       "hdr10_metadata.json": "b0902f5f048aefc002ba813e84e4bc2a5dff9cd2f6690ca8a48ea6f1b67ab71d",
       "hlg_broadcast.xml": "c5473cd7dab198355f8b4cb5662b55f3199826998860447995ecb30974e1a398",
       "resolve_hdr_rcm.xml": "49ea318c9bd3a542b8bded097751bb686c6f6e3679a9adde61c6b23c52117fbd",
@@ -20075,12 +20855,12 @@
       "film_emulation_spec.json": "f3dbcc3ed70f5e39642e358be0238233657b39f909d166045bbcab4d436f2e59",
       "film_stock_shader.dctl": "1ea6862506fc6c86278eaec36ac5ba335b731101ba2c7cddf5c1564f33a2511f",
       "film_stock.ale": "81b997b2dcbf38a121d5170f1d714addea36674da5619acb88acb6f8e2b1e27a",
-      "slate_manifest.json": "fd13116c435d00c12fb2560727701768883f2aed96e3685a3572142bbbaac40a",
-      "asc_mhl_manifest.xml": "e9a3a8988edb88d8b29edff7ad3828c9f28e3927276d3a05ca406bddcd7d1c88",
+      "slate_manifest.json": "dab57e61120aad3ad42f0c2de2849ce886f5494380d0517da379559371344a15",
+      "asc_mhl_manifest.xml": "c5cac72a68e2d34cc9969da7df75c94f993941e4cd346461130360606ac0eace",
       "clapper_slate_log.csv": "ccf028e61e3f77e7c2df55c893ed3baa533fbe651d0d2fd49d50a6317bb615ce",
       "sound_sync.ale": "f4e39639602ec201831c2f3c17bb5c6b9154e5ff3a3efb297fd318416b624127",
       "flight_path.kml": "0b8b4cdb8d1d493e35e74a6a65d0b3e598f9094f4f4ec20ec8ea2c9a2faea55d",
-      "flight_waypoints.gpx": "b8e7ce39c410127432ef58316e316d1cef8b447b9eb48f9e8baebbeff80e2f5b",
+      "flight_waypoints.gpx": "479802a6fa71669719d9f7b904ad2bdda5def77634178742f6389e1d9383337f",
       "drone_flight_sheet.csv": "968196ff225755371cf8ad691e4e8ddde4ddc537105ba83e88429573c71c880c",
       "drone_flight_sheet.md": "7eba0018960ff4bc0b8e7d38ceba417b38327ffee79a1e6d921133f3fa317389",
       "drone_flight_manifest.json": "67cdc9b335721788910822f45dd532b1e115c89199c0f1d16c502d83517f89a8",
@@ -20103,8 +20883,8 @@
       "review_notes_frameio.json": "33de1850a13910ca07d95abd160f18328d7885b599a2ec3f3e9ccefc14bc242d",
       "review_notes.csv": "5228179e0795a1c6e14ee43d1ec4961bb7e824e111011f910309a209ee228584",
       "client_signoff_report.md": "6610d5ec40a81e9fe88949d70bebbc332baabd791030f1d08d9b93b83c3e4e18",
-      "c2pa_manifest.json": "dc5ac204e48ea42c15d95be0b87ae6363c6ea6854e9bee2d39d1cae3f42d4733",
-      "ai_disclosure_certificate.md": "70980909e18dd924521507a991c29ed853d67f1f80d9d1d5b95028616c59a1b9",
+      "c2pa_manifest.json": "f5e92ff1ddaae9a131d540afce5edc7e096e2bd822b47fc301350002230b82d9",
+      "ai_disclosure_certificate.md": "69a5bc26243512db49cb945e4efbef3cfd638f45194e76f5888260c41ca5b0d4",
       "likeness_consent_ledger.csv": "16dc8fe772d0a45d69d3b44759b6c52f0171bc5b4fadf641215baf5aeea3c1b4",
       "safety_bulletin.md": "102f734ab07eb5b1b673db9d7c874b93bfa12618596d99ce703c39900a163e92",
       "safety_jsa_matrix.csv": "c9cd4c925356e0f59114f2b403dbdf438376a82fdc2176d9332551c48912dda5",
@@ -20130,18 +20910,18 @@
       "motion_graphics_mogrt.json": "e27d01b2f482f4ddc6bf0dc5cfbfb15eb7a560b860a676bec023f1bebcc814a9",
       "broadcast_supers.ass": "ec88439949294664608c3ffe9eed6d71c95b90958484c800ef4fa6983b3f8229",
       "brand_endcard_spec.md": "76461cd7288916e227a5acda58844f3164b3611f2a69aeff4fce147a39c19c9d",
-      "production_timeline.otio": "0a60828f5702fd878619e8039323393d97f3102a312b01f0196eaa2284d8022e",
-      "coherence_matrix.json": "5921aa78da5ad89910db75697453e4c4beab833e09fdc81bd7a58dbfe534de8d",
-      "coherence_readiness_report.md": "0968b0cdd25e54be5a0a54e8cdfc58edba49c738600526a851490c100385bea9",
+      "production_timeline.otio": "40f2106bed1f75f1a4593e4b6b8fd2d1980ab5be3d9931ef16aa1c491692c6d8",
+      "coherence_matrix.json": "2287c4b560ecd93236d90f50ef45e3fda9658a0780f76591ce0f49c368670192",
+      "coherence_readiness_report.md": "69b7321b3a030f8f22f299c0dd569155343e62ad7a18c91da32cc02263eab7de",
       "render_job_manifest.json": "fb2790543e375d622fadd0e41ad461965e1b422f1c60fff711edaab9cd4bc71d",
       "take_qa_scorecard.csv": "2a66fe8a32c3d8c8cbc61b26aa12d1de27a043128bc75d5add6d8fee63eee2cf",
       "rough_cut_assembly.sh": "059a48897a588dc97093bd2f43402329351b3d4bc491f060529d6a7e3945c710",
       "director_treatment_lookbook.html": "46983bfda1bd55351917c019e86e6e3b24f5884a515ff59dc3cf0cb8794bd8a5",
       "director_treatment_brief.md": "232baaac35dee83040dfafca94a7680fb2422369dc02ce6db062ebe76790a895",
       "pitch_treatment_manifest.json": "fdc06b108639e1f0ce35e44457059a083a40893cdcb705c41f2bbb8a05a1d560",
-      "ASSETMAP.xml": "d5a6ffdd687785267285c5a00f01bef10c633e313f65d7306b81248372a4bd76",
-      "PKL.xml": "2eb42b99e4bb83c4bfed5d73512cb542c177979d4935c7f6d3dc40b3b00871e4",
-      "CPL_master.xml": "2cbc031df9c8d51616ad820710ab66e428716d2bb29567a50fa9ac2b49f350eb",
+      "ASSETMAP.xml": "af4313f4206ec5d58e69a46dbc8fd51e82d39ed717ce85c73ae2b06b73723c83",
+      "PKL.xml": "37726121bec5abc75bb7c1ee133011f6c1f86a43b39d563d11e115eda12cb381",
+      "CPL_master.xml": "41a9c8eabd1bb96f32ba32bac43466fd6dd52772cd27fea2a377afe55130aa44",
       "imf_dcp_manifest.json": "5045b5c994332e9b447b9a5c2347303eb2997fe4fef4764b9d18f41fdcac5f69",
       "dcp_cpl_spec.md": "36c2bfe86798569d3b2616a72c8f12faea19c4ea5fe6d5120eb8a3602c04c974",
       "voice_casting_script.json": "315ef15bf6c4729f3c67552a364786babafbeb947ced5a1a013a220f857091ef",
@@ -20150,11 +20930,11 @@
       "color_continuity_scopes.json": "c7c363c3ba5dde208ed8fc40183a5cc12c43cc0df5ed6ea00920cc2f75bd350d",
       "shot_match_cdl_deltas.csv": "3f8d742f1971971e8aa0ef38d0bcb41c3435d9d5b06e34b7cdc845c159d8e0f5",
       "finishing_scopes_qc.md": "ad244dbcb918570ec62fb82d1d795b845bc9d1030bdbafaadbccd2f0190fd1dd",
-      "archive_vault_manifest.json": "6d2ef3424efb4a837117a84a4fc5e3a959d22fe39a16b6a4b331dd4dd2458c23",
+      "archive_vault_manifest.json": "a8e318bbc14c94f8b2b2e57639e9f759060ae2424b3a0a0010f0583e1e03978b",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "e218b4a9597eeb80ece88112113fc35354cda7dd30e69ceec95d43efe5a8cb56",
-      "manifest-sha256.txt": "d40545d5e8c11df17eaab879e46a9523f2c457aae698da9aed9db91d7e7690bb",
-      "agency_delivery_readme.md": "098f594633d4502c47ea677b1c420903e0968d1a70e45b945e22affcf3b475b8",
+      "bag-info.txt": "2f5276b501a141c1629fc12fc3591719e8fd8b38c1bd7aa24bd719f33b079dee",
+      "manifest-sha256.txt": "2c2f13fe5d66de6283ed1da97551b67df442ce2a8380b6880369df215f97adf2",
+      "agency_delivery_readme.md": "431054920136805b988fe818a6a63fa545108d59fc5ff00091beecb3b9fe0e00",
       "location_scout_manifest.json": "f97b3157afcd822471dd08edb654679bd208574bf2264042dc24f6f6a45e1761",
       "solar_shoot_windows.csv": "a9819ebe40c0aaa3a9b89a6e1e7c1edc1639298e2aa5ec4641d7ab7f30abf753",
       "tech_scout_report.md": "b536ca5a58f8e2279340756dd281cf4a74ad8362c7dfb52fb785cb27829c3d24",
@@ -20165,42 +20945,50 @@
       "camera_track_solve.chan": "e4e0464bbab80d1836d59a916b5e7f0ddeb52037b084a060870a746749bd5644",
       "lens_distortion_table.csv": "33c04ef664ea97327731a52caebdab43212f213e6ae56691d3426d076620f76a",
       "lens_grid_stmap_report.md": "e116edf2f60023823f0bac9e1eb379040e74da9ff3c1d3433b12037147918a58",
-      "prompt_ab_benchmark.json": "adffaa2414900e70c876d22e10bf33c9a280aea327f4fd35e0a246c90c0169b8",
+      "prompt_ab_benchmark.json": "1392f32e38f695b2670cd5fdeaaad5f90bb8261165f70fb4276c4981b32fd6e9",
       "prompt_variant_matrix.csv": "93d2a7410a91893933c97d614a722811916469104b7f92cfeffba83883112e9d",
-      "prompt_coherence_report.md": "74c3aa9a28f8c17f69732f0680f4c92693b272a2e3fefab5d2c5177d8f4eb4df",
-      "dailies_c2c_manifest.json": "209001b2679a42144a1eba36cc7573ea1dbb2e0b03cdd2c9e13e39c5f256016f",
+      "prompt_coherence_report.md": "5650ccf3b3ad6833db20622c4230f995d26dff102a0ef485829c167cbb5e2795",
+      "dailies_c2c_manifest.json": "2c7bdc41267f070009955a1ff886dd0de0a121c12078f525675f401395dfa223",
       "camera_sound_report.csv": "797b3d077f763ce4fa190ddd2a917ab0b4eed31ef765ddbde13338cea8a77fd8",
-      "script_supervisor_facing_pages.md": "0564ca7e6702ac337d2209fb10da76acb6e0d026c41969a4e58840a051ce97de",
+      "script_supervisor_facing_pages.md": "adff094ce47769d9d3bc45b38183afe667857a551cac93447e653dc1b58da16b",
       "daily_progress_report.md": "3151899c99b8c7562340cb428bdb67c88bd0ff316f4e1b970ec31ccac5500e30",
-      "foley_me_manifest.json": "0cafc52f9a83eae4b530b33d1d5dd32aeeee0c61d7d73ca390fe0f1efdf55935",
+      "foley_me_manifest.json": "3450ff2680adfa4cffdddec0662ea57907b3949858150c689b42386b06f3129e",
       "foley_cue_sheet.csv": "b94d97b7916de55a117ddccf97c36e83e93894fc317517b43484206a618449f9",
       "daw_track_sheet.csv": "31b2bf5eb43d252b57d5916493f5399b10c33ba4aeb4c70a6e9c82209fa0bda0",
-      "me_international_qc_report.md": "3263a288c0fd3ee49c6bb0ac4f82e1dadde2ab2e843b6cc734616fe9084d4a09",
-      "rights_claims_manifest.json": "b87dc8327713253a7e10a157bcd0ad033c79eee51d77931515317b2c754bc704",
+      "me_international_qc_report.md": "109a80d48649232eafe58cd1bfb7c6445155369c6f7aa3d388642efed185a04b",
+      "rights_claims_manifest.json": "cade648146d66005bfc354671aecffa2586407b6fe837f4ef22febeb16efd18f",
       "legal_supers_clearance.csv": "b6df40ee9d754b28ede794138cd5dddfdb017f7427626a60d942663a67feda5e",
       "music_talent_licensing_schedule.csv": "2ddf164311a4ad8c53b1e3b398d0546c01edeaf52136b31f9353239e3332a010",
-      "bla_clearcast_compliance_report.md": "de1cb8f012a44780b2baed4f63978be48dda9f75b9e1c3499ba175f9601ea574",
-      "power_dmx_sustainability.json": "f02e484a45227576c24d9faa25fbbb49fbb7d5cad8cae6d485601fe1ff0e0eaa",
+      "bla_clearcast_compliance_report.md": "9830733506553d2058d97ee45806a49b6064556737a96ce7a6e0ed1289b5cbea",
+      "power_dmx_sustainability.json": "86b0bcc9f4f87ed13ef6c6c8564cb0376c92962b9608c42463d9352ec71d69b2",
       "dmx512_universe_patch.csv": "0b61b37377e5cf623763bda09498a32984758bc52b5987cfe4c6ae2588002b10",
       "power_load_phase_schedule.csv": "65ad35c452858d47351c3922bc6498dbda3aeb187f151f48413921f3983c8b94",
-      "green_production_carbon_audit.md": "6edf7f8ec2ff4a6c47afd925c87ef6913ded6ab1b474eac057922ac77fc62947",
-      "vfx_turnover_manifest.json": "bdc8b064a262c7e8c68c89a97e33993eacf054b4fa1400311ceeebf6563561e1",
+      "green_production_carbon_audit.md": "5ae0944a7b359534ed522bc890df1b8a3ab38ec40e066f9779ef1f2bb0d60d78",
+      "vfx_turnover_manifest.json": "6261f3a94808ae0b7d43cffb46fea5eafd08a374d2c68f4d58f1711403653a51",
       "vfx_pull_list.ale": "ccdd23ea157309fc953fa47722725b3a41a01e7e3a230361fc8addb3eb50cfdc",
       "vfx_shotgrid_bids.csv": "015a2b711cf01430cf6a57673861195adec0c078f715372418ccaffbbc690714",
-      "vfx_turnover_brief.md": "608a4a8d2478d7fe8b5560f466ca9364eaba770b29942896afd862606b7dbf2f",
-      "insurance_wrap_manifest.json": "83d43893a2c153b9b4b582a4ed3d8c03c81b68150c04613fe68040d6171e3a76",
-      "wrap_actuals_variance.csv": "c08cd7435d5d9c430083b611d965db880d6147d53ed58208793e702e9915e509",
-      "guild_fringe_coi_checklist.md": "65f4976c83433209584e010a93e89cbde0b1d2cb904f14b1e5d6375c801189a4",
-      "editorial_conform_manifest.json": "4be5458f928d11ae590a53aa7a0dcb91243929c26f1190ffe914a0ae2414d3ed",
-      "vast_4_2_ad_tag.xml": "1a48e17189122c9fbe84ee075844f6762a193d1186040aeffea29946e5d14705",
+      "vfx_turnover_brief.md": "a72db012e632b370680f237d99145b239c69acb143b1b303d31bd8c0cd660f77",
+      "insurance_wrap_manifest.json": "314d1e5574f06d2fd783700e0d90a7bcb928c9cdcce33c6875c096232d1dd803",
+      "wrap_actuals_variance.csv": "00c16057b512307c2824b05a148ccc58050bc60f3ffc63f37d1b43184e09e4a3",
+      "guild_fringe_coi_checklist.md": "f961c92584d57f3617adc2a79da377ce0cc09b07353fe12b7d4f2466989e0dbb",
+      "editorial_conform_manifest.json": "59f13bfd798205bb001a01814b083e1b244a367db96b4af680404f926ffe02e2",
+      "vast_4_2_ad_tag.xml": "0bdcad2114df764243bc1e0d3c8071bd0f644cef2b83f78093d05b369f0d96ad",
       "conform_reconciliation_edl.edl": "e7ecb4b191b1168793a8fd3f1acc89b838b1a95c40b888150d318642b6b8f4d7",
       "channel_trafficking_matrix.csv": "f895a79d2ad3b12e0cb8d8e181106d0f627790c0b332e49a35fd58d5be2cec4e",
-      "editorial_conform_brief.md": "17b08b3d16040cde3df159fd77496876f8f2acbb96709502d583f54630fdf308",
-      "brand_revision_manifest.json": "52a82b655ba2399de12a5f9bb32bffeaa0e763b54bb9b52ae79da29a8efa9c3d",
+      "editorial_conform_brief.md": "07b3cfd110a4672778e08384036f244c6e607ab440d45d7ababfb7724f8dcb16",
+      "brand_revision_manifest.json": "b728bb6af27ea8dabf4f0d93f75c0ba1e077c4a0f27a552e48806f79e8899ab1",
       "brand_safety_scorecard.csv": "e3a435e41b358b0c5fa6d0fc42abdcc995227e4263825971896ef2f0fadbdbb2",
-      "revision_patch_audit.md": "455c3fc572d5fc9e02437605e5891c6bc161f9a73c2525aadf621397cfca99f0",
-      "revision_patch_bundle.patch.json": "9291b15e6a25007264f267880f5328f8418729822b666ff4b00eed6911c2373b",
-      "council_audit_report.json": "77b8b072de6a71c88b63b0036113087e1390c835b64eb3a521cd55faa2408a9a",
+      "revision_patch_audit.md": "46e2e56d178aaf921d1060ab60087d9e3eaeb733c7a69b8d9ea3c50e2c018a73",
+      "revision_patch_bundle.patch.json": "d6eb91d44d7c8d0466bb48486ca8f822c5fc2f96cf078fbd77b68622c98f520d",
+      "dco_campaign_matrix.json": "337385fb1657266f57ac069458ff1c3985e49df95c1e724b54a37f926d1a4c7d",
+      "dco_trafficking_feed.csv": "cc2865c5106fdef3add673f9ca9f9908ec1675b8ef1a0979c239cc3260de790f",
+      "dco_variant_assembly.fcpxml": "a34464c6f5aec7c9c7dc6e95af31f1d8213b243a54b1237a5ef3c7a56cc3cfbe",
+      "dco_campaign_brief.md": "d5062a88cf948c01348ed4476f1e6af668f0de924d9335e701bc391e4015a647",
+      "audio_aaf_turnover.json": "90af4610839438046c6994752dcc22dc24b83d2293b96bbff820da351be60c77",
+      "pro_tools_track_sheet.csv": "df20988ad89b94613422da575e26ab49d2a7d6b5cd38751c612204c2b1a1af17",
+      "picture_lock_changelist.edl": "2447aa5b31f1a5fc5f79c958bd09773981d0afa5c61f659a1ac93f15a58b97f8",
+      "audio_turnover_spec.md": "93a97f76bb684796f8572c22029e88ee87f1a9df28d1dd04a39a1dd503444ba7",
+      "council_audit_report.json": "84ebc5cee07c1ace1d677c12b3f669f68351e9516da3fb65edc4112c776ca831",
       "storyboards/anchor1_character_turnaround.svg": "49ac46caa0989d8e794c7b6a3ad955ef0bdac50829f056bffcac8d0d99327318",
       "storyboards/anchor2_environment_master.svg": "5996c07b6c1d1cc8a7ae5b336a2f98054b926655c1e957d2331bd774287c67bc",
       "storyboards/anchor3_scene_1_keyframe.svg": "e59e554ef651f1f3ca069cec3a26f410cff48ac0b8bda32f0454fd83e4e8d775",
@@ -20220,16 +21008,16 @@
     }
   },
   "council_report": {
-    "version": "2.26.0",
+    "version": "2.27.0",
     "project_title": "Artisanal Japanese Culinary Ceremonial M",
-    "timestamp": "2026-12-04T09:53:08.494553+00:00",
-    "overall_score": 98.0,
+    "timestamp": "2026-12-05T09:39:43.143377+00:00",
+    "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
     "reviews": [
       {
         "persona": "council-fde",
-        "score": 23.0,
+        "score": 25.0,
         "max_score": 25.0,
         "passed": true,
         "persona_title": "",
@@ -20852,6 +21640,36 @@
           },
           {
             "severity": "info",
+            "category": "dco_campaign_matrix_delivery",
+            "message": "DCO Campaign Matrix deliverables verified on disk: dco_campaign_matrix.json, dco_trafficking_feed.csv, dco_variant_assembly.fcpxml, dco_campaign_brief.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "dco_matrix_artifacts": [
+                "dco_campaign_matrix.json",
+                "dco_trafficking_feed.csv",
+                "dco_variant_assembly.fcpxml",
+                "dco_campaign_brief.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "audio_aaf_turnover_delivery",
+            "message": "Pro Tools AAF/OMF Audio Turnover deliverables verified on disk: audio_aaf_turnover.json, pro_tools_track_sheet.csv, picture_lock_changelist.edl, audio_turnover_spec.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "audio_turnover_artifacts": [
+                "audio_aaf_turnover.json",
+                "pro_tools_track_sheet.csv",
+                "picture_lock_changelist.edl",
+                "audio_turnover_spec.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
             "category": "continuity_blocking_schema",
             "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
             "remediation": null,
@@ -20980,13 +21798,13 @@
           {
             "severity": "info",
             "category": "otio_coherence_schema",
-            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=0a60828f5702..., coherence_score=100.0, shoot_day_ready=True).",
+            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=40f2106bed1f..., coherence_score=100.0, shoot_day_ready=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "schema_version": "OTIO_0.16_COMPAT",
               "track_count": 7,
-              "otio_sha256_prefix": "0a60828f5702"
+              "otio_sha256_prefix": "40f2106bed1f"
             }
           },
           {
@@ -21053,13 +21871,13 @@
           {
             "severity": "info",
             "category": "archive_vault_schema",
-            "message": "MasterArchiveVaultManifest verified (bag_id=bag-ca4dd315, oxum=675617.193, entries=193 across 6 departments).",
+            "message": "MasterArchiveVaultManifest verified (bag_id=bag-a8215625, oxum=699317.201, entries=201 across 6 departments).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
-              "bag_id": "bag-ca4dd315",
-              "payload_oxum": "675617.193",
-              "entries_count": 193
+              "bag_id": "bag-a8215625",
+              "payload_oxum": "699317.201",
+              "entries_count": 201
             }
           },
           {
@@ -21180,12 +21998,19 @@
             }
           },
           {
-            "severity": "warning",
+            "severity": "info",
             "category": "insurance_wrap_schema",
-            "message": "MasterInsuranceWrapManifest invalid (coi_policies=4, fringes=0, variance_lines=7, all_coi_eo_cleared=True, open_blocks=0, wrap_status=UNDER_BUDGET).",
-            "remediation": "Hydrate master_insurance_wrap via synthesize_insurance_wrap_manifest() with cleared COI/E&O and bounded wrap variance.",
-            "suggested_fix": "Hydrate master_insurance_wrap via synthesize_insurance_wrap_manifest() with cleared COI/E&O and bounded wrap variance.",
-            "details": null
+            "message": "MasterInsuranceWrapManifest verified (coi=4 cleared, fringes=1, wrap_status=UNDER_BUDGET, variance=-22.70%).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "coi_policies_count": 4,
+              "guild_fringes_count": 1,
+              "variance_lines_count": 7,
+              "all_coi_eo_cleared": true,
+              "wrap_status": "UNDER_BUDGET",
+              "net_variance_pct": -22.7
+            }
           },
           {
             "severity": "info",
@@ -21213,9 +22038,35 @@
               "blocking_violations_count": 0,
               "brand_rules_count": 5
             }
+          },
+          {
+            "severity": "info",
+            "category": "dco_campaign_matrix_schema",
+            "message": "MasterDcoCampaignMatrixManifest verified (id=DCO-CULN3601403H-CC5934, variants=12, modules=9, dedup_savings=81.2%).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "campaign_matrix_id": "DCO-CULN3601403H-CC5934",
+              "variants_count": 12,
+              "modules_count": 9,
+              "deduplicated_compute_savings_pct": 81.25
+            }
+          },
+          {
+            "severity": "info",
+            "category": "audio_aaf_turnover_schema",
+            "message": "MasterAudioTurnoverManifest verified (sr=96000Hz, handles=+144f, zero_drift=True, buses=6, scenes=2).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "sample_rate_hz": 96000,
+              "default_audio_handle_frames": 144,
+              "zero_drift_verified": true,
+              "bus_mappings_count": 6
+            }
           }
         ],
-        "summary": "FDE review completed with score 23.0/25.0. 73 findings."
+        "summary": "FDE review completed with score 25.0/25.0. 77 findings."
       },
       {
         "persona": "council-agent-engineer",
@@ -21482,7 +22333,7 @@
           {
             "severity": "info",
             "category": "archive_vault_schema_compliance",
-            "message": "RFC 8493 Archive Vault contract verified (bag=bag-ca4dd315, oxum=675617.193, artifacts=193).",
+            "message": "RFC 8493 Archive Vault contract verified (bag=bag-a8215625, oxum=699317.201, artifacts=201).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -21579,6 +22430,22 @@
             "severity": "info",
             "category": "brand_revision_schema_compliance",
             "message": "Brand Safety Guardrails & Revision Patch contract verified (score=100.0, blocking=0).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "dco_campaign_matrix_schema_compliance",
+            "message": "DCO Campaign Matrix contract verified (variants=12, cleared=True, blocked=0).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "audio_aaf_turnover_schema_compliance",
+            "message": "Pro Tools AAF/OMF Audio Turnover contract verified (handles=+144f, zero_drift=True, buses=6).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -21691,6 +22558,14 @@
             "severity": "info",
             "category": "audit_report_conform_lock_and_brand_guard_compliance",
             "message": "Bundle audit_reports verified conform_lock_compliant=True and brand_guard_compliant=True across 2 scene(s).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "audit_report_dco_matrix_and_audio_turnover_compliance",
+            "message": "Bundle audit_reports verified dco_matrix_compliant=True and audio_turnover_compliant=True across 2 scene(s).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -22149,13 +23024,13 @@
           {
             "severity": "info",
             "category": "domain_archive_vault_calibration",
-            "message": "RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-04).",
+            "message": "RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-05).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "domain": "culinary_asmr",
               "retention_tier": "agency_90_day",
-              "rights_expiry_iso": "2027-03-04"
+              "rights_expiry_iso": "2027-03-05"
             }
           },
           {
@@ -22281,7 +23156,7 @@
           {
             "severity": "info",
             "category": "domain_insurance_wrap_calibration",
-            "message": "Production Insurance COI, Guild Fringe & Wrap Readiness calibrated for 'culinary_asmr' (coi_cleared=True, wrap_status=UNDER_BUDGET, variance=-31.51%).",
+            "message": "Production Insurance COI, Guild Fringe & Wrap Readiness calibrated for 'culinary_asmr' (coi_cleared=True, wrap_status=UNDER_BUDGET, variance=-22.70%).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
@@ -22289,7 +23164,7 @@
               "all_coi_eo_cleared": true,
               "open_coi_blocks_count": 0,
               "wrap_status": "UNDER_BUDGET",
-              "net_variance_pct": -31.51
+              "net_variance_pct": -22.7
             }
           },
           {
@@ -22316,6 +23191,32 @@
               "brand_safety_score": 100.0,
               "blocking_violations_count": 0,
               "brand_rules_count": 5
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_dco_matrix_calibration",
+            "message": "DCO Campaign Matrix calibrated for 'culinary_asmr' (variants=12, dedup_savings=81.2%, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "culinary_asmr",
+              "total_variants_count": 12,
+              "deduplicated_compute_savings_pct": 81.25,
+              "all_variants_cleared": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_audio_turnover_calibration",
+            "message": "Pro Tools AAF/OMF Audio Turnover calibrated for 'culinary_asmr' (sr=96000Hz, handles=+144f, zero_drift=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "culinary_asmr",
+              "sample_rate_hz": 96000,
+              "default_audio_handle_frames": 144,
+              "zero_drift_verified": true
             }
           },
           {
@@ -22708,6 +23609,22 @@
           },
           {
             "severity": "info",
+            "category": "animatic_dco_campaign_matrix_hud",
+            "message": "DCO Campaign Matrix & Variant Trafficking HUD verified (#btn-dco-matrix-animatic / #modal-dco-campaign-matrix / #dco-permutation-svg / Command Palette 'dcomatrix').",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_audio_aaf_turnover_hud",
+            "message": "Audio AAF Turnover & Picture-Lock Recon HUD verified (#btn-audio-turnover-animatic / #modal-audio-aaf-turnover / #audio-turnover-recon-svg / Command Palette 'audioturnover').",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_register_hud_modal",
             "message": "Cross-cutting registerHudModal registry verified in compiled animatic.",
             "remediation": null,
@@ -22741,7 +23658,7 @@
           {
             "severity": "info",
             "category": "animatic_hotkey_collision",
-            "message": "Zero duplicate JS keydown hotkey bindings verified across 82 key checks.",
+            "message": "Zero duplicate JS keydown hotkey bindings verified across 84 key checks.",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -22868,6 +23785,14 @@
           },
           {
             "severity": "info",
+            "category": "animatic_hotkeys_quote_pipe",
+            "message": "DCO Campaign Matrix HUD [\"], Audio AAF Turnover HUD [|] global keyboard hotkeys verified (v227).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_aicp_real_data",
             "message": "AICP HUD real-data binding verified ($158,002.24 matches master_aicp_bid).",
             "remediation": null,
@@ -22921,14 +23846,28 @@
             "remediation": null,
             "suggested_fix": null,
             "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_dco_matrix_readiness",
+            "message": "DCO Campaign Matrix & Variant Trafficking telemetry verified (variants=12, cleared=True, blocked=0).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_audio_turnover_readiness",
+            "message": "Audio AAF Turnover & Picture-Lock Recon telemetry verified (handles=+144f, zero_drift=True, bwf_clips=12).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
           }
         ],
         "summary": "UX Designer review completed with score 25.0/25.0."
       }
     ],
-    "recommendations": [
-      "Hydrate master_insurance_wrap via synthesize_insurance_wrap_manifest() with cleared COI/E&O and bounded wrap variance."
-    ],
+    "recommendations": [],
     "pm_persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
     "pm_recommendations": [
       {
@@ -23885,6 +24824,56 @@
           "omni_director/tools/archive_vault.py",
           "omni_director/tools/html_compiler.py",
           "omni_director/tools/html_hud_v226.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/tools/__init__.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-053",
+        "title": "Multi-Variant DCO Creative Matrix & Compute Deduplication",
+        "problem_statement": "Performance marketing teams, media trafficking leads, and render producers for 'Artisanal Japanese Culinary Ceremonial M' lack a modular Hook x Body x Offer x CTA permutation matrix that deduplicates shared backbone scene renders across Meta Advantage+, YouTube ABCD, TikTok Smart Creative, and CTV Innovid while enforcing per-variant legal-hold and rights clearance gates.",
+        "proposed_solution": "Implement DcoModuleRoleEnum, DcoPlatformTargetEnum, DcoCellStatusEnum, DcoCreativeModuleSpec, DcoVariantCellSpec, SceneDcoParticipationSpec, and MasterDcoCampaignMatrixManifest schemas (master_dco_matrix / scene.dco_participation_spec); omni_director.tools.dco_campaign_matrix (format_dco_matrix_token, synthesize_dco_campaign_matrix, export_dco_campaign_matrix_json, export_dco_trafficking_feed_csv, export_dco_variant_assembly_fcpxml, export_dco_campaign_brief_md, export_dco_campaign_bundle); 6-domain calibration via get_domain_dco_matrix_profile(); [DCO_MATRIX: ...] telemetry token stripping; OTIO DCO_MATRIX_VS_RENDER_RIGHTS coherence check; and the DCO Campaign Matrix HUD (#modal-dco-campaign-matrix, #btn-dco-matrix-animatic, #dco-permutation-svg, hotkey '\"').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/dco_campaign_matrix.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v227.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/tools/__init__.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-054",
+        "title": "Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform",
+        "problem_statement": "Re-recording mixers, dialogue editors, and finishing post supervisors for 'Artisanal Japanese Culinary Ceremonial M' lack an automated Pro Tools AAF/BWF audio turnover specification with >=120-frame audio handles, 2-pop / FFOA sample-rate pull parity, track-to-VCA bus sheets, and picture-lock EDL/Change-List re-conform delta tracking at <=0.5ms drift.",
+        "proposed_solution": "Implement AudioTurnoverFormatEnum, SamplePullModeEnum, ReconChangeOpcodeEnum, ProToolsBusMappingSpec, SceneAudioTurnoverSpec, PictureLockReconEventSpec, and MasterAudioTurnoverManifest schemas (master_audio_turnover / scene.audio_turnover_spec); omni_director.tools.audio_aaf_turnover (format_audio_turnover_token, synthesize_audio_turnover_manifest, export_audio_aaf_turnover_json, export_pro_tools_track_sheet_csv, export_picture_lock_changelist_edl, export_audio_turnover_spec_md, export_audio_turnover_bundle); 6-domain calibration via get_domain_audio_turnover_profile(); [AUDIO_TURNOVER: ...] telemetry token stripping; OTIO AUDIO_TURNOVER_VS_EDITORIAL_CONFORM coherence check; and the Audio AAF Turnover HUD (#modal-audio-aaf-turnover, #btn-audio-turnover-animatic, #audio-turnover-recon-svg, hotkey '|').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/audio_aaf_turnover.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v227.py",
           "omni_director/agents/agent.py",
           "omni_director/agents/council.py",
           "omni_director/tools/nle_export.py",

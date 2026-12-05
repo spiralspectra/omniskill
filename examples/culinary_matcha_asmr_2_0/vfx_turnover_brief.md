@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — Artisanal Japanese Culinary Ceremonial M
 
-- **Manifest Version**: `2.26.0`
+- **Manifest Version**: `2.27.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Default Frame Handles**: `+8 / +8` frames
 - **Total VFX Shots / Mandays**: `2` shots / `1.60` mandays

@@ -663,6 +663,38 @@ from omni_director.tools.html_hud_v226 import (
     synthesize_v226_brand_revision_state,
     synthesize_v226_editorial_conform_state,
 )
+from omni_director.tools.dco_campaign_matrix import (
+    compile_dco_campaign_matrix,
+    decompose_dco_module_pools,
+    export_dco_campaign_brief_md,
+    export_dco_campaign_bundle,
+    export_dco_matrix_json,
+    export_dco_trafficking_csv,
+    export_dco_variant_fcpxml,
+    format_dco_matrix_token,
+    synthesize_dco_campaign_manifest,
+    synthesize_default_dco_matrix,
+)
+from omni_director.tools.audio_aaf_turnover import (
+    compile_audio_turnover_manifest,
+    compute_picture_lock_recon,
+    export_audio_turnover_bundle,
+    export_audio_turnover_json,
+    export_audio_turnover_spec_md,
+    export_picture_lock_changelist_edl,
+    export_pro_tools_track_sheet_csv,
+    format_audio_turnover_token,
+    synthesize_audio_turnover_manifest,
+    synthesize_default_audio_turnover,
+)
+from omni_director.tools.html_hud_v227 import (
+    build_v227_hud_bundle,
+    build_v227_hud_css,
+    build_v227_hud_html,
+    build_v227_hud_js,
+    synthesize_v227_audio_turnover_state,
+    synthesize_v227_dco_matrix_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -1257,5 +1289,34 @@ __all__ = [
     "build_v226_hud_html",
     "build_v226_hud_js",
     "build_v226_hud_bundle",
+    # Dynamic Creative Optimization (DCO) Matrix & Multi-SKU Variant Trafficking (PM-FEAT-053)
+    "decompose_dco_module_pools",
+    "compile_dco_campaign_matrix",
+    "synthesize_dco_campaign_manifest",
+    "synthesize_default_dco_matrix",
+    "format_dco_matrix_token",
+    "export_dco_matrix_json",
+    "export_dco_trafficking_csv",
+    "export_dco_variant_fcpxml",
+    "export_dco_campaign_brief_md",
+    "export_dco_campaign_bundle",
+    # Pro Tools AAF Audio Turnover & Picture-Lock Re-Conform Changelist (PM-FEAT-054)
+    "compute_picture_lock_recon",
+    "compile_audio_turnover_manifest",
+    "synthesize_audio_turnover_manifest",
+    "synthesize_default_audio_turnover",
+    "format_audio_turnover_token",
+    "export_audio_turnover_json",
+    "export_pro_tools_track_sheet_csv",
+    "export_picture_lock_changelist_edl",
+    "export_audio_turnover_spec_md",
+    "export_audio_turnover_bundle",
+    # Dark-Room Cinema v2.27.0 HUD (PM-FEAT-053 & PM-FEAT-054)
+    "synthesize_v227_dco_matrix_state",
+    "synthesize_v227_audio_turnover_state",
+    "build_v227_hud_css",
+    "build_v227_hud_html",
+    "build_v227_hud_js",
+    "build_v227_hud_bundle",
 ]
 

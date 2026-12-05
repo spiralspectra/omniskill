@@ -1,6 +1,6 @@
 {
   "project_title": "Artisanal Japanese Culinary Ceremonial M",
-  "manifest_version": "2.26.0",
+  "manifest_version": "2.27.0",
   "domain_key": "culinary_asmr",
   "coi_policies": [
     {
@@ -42,8 +42,18 @@
   ],
   "all_coi_eo_cleared": true,
   "open_coi_blocks_count": 0,
-  "guild_fringes": [],
-  "total_fringe_usd": 0.0,
+  "guild_fringes": [
+    {
+      "union": "NON_UNION_COMMERCIAL",
+      "signatory_active": true,
+      "gross_scale_wages_usd": 118000.0,
+      "pension_health_rate_pct": 0.0,
+      "payroll_tax_fringe_pct": 10.5,
+      "overtime_exposure_hours": 0.0,
+      "fringe_total_usd": 12390.0
+    }
+  ],
+  "total_fringe_usd": 12390.0,
   "variance_lines": [
     {
       "category": "AICP_BASE_PRODUCTION",
@@ -56,9 +66,9 @@
     {
       "category": "GUILD_FRINGES",
       "budgeted_usd": 23500.0,
-      "actual_committed_usd": 0.0,
-      "variance_usd": -23500.0,
-      "variance_pct": -100.0,
+      "actual_committed_usd": 12390.0,
+      "variance_usd": -11110.0,
+      "variance_pct": -47.28,
       "owner": "Payroll Accountant"
     },
     {
@@ -103,10 +113,10 @@
     }
   ],
   "total_budgeted_usd": 140611.8,
-  "total_actual_committed_usd": 96298.68,
-  "net_variance_usd": -44313.12,
-  "net_variance_pct": -31.51,
+  "total_actual_committed_usd": 108688.68,
+  "net_variance_usd": -31923.12,
+  "net_variance_pct": -22.7,
   "contingency_buffer_pct": 10.0,
   "wrap_status": "UNDER_BUDGET",
-  "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$0 | actual=$96,299 | var=-31.5% | status=UNDER_BUDGET]"
+  "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (4/4) | union=NON_UNION_COMMERCIAL | fringe=$12,390 | actual=$108,689 | var=-22.7% | status=UNDER_BUDGET]"
 }

@@ -1362,8 +1362,8 @@ def build_v226_hud_js(
     let _v226SimCostDelta = 0;
     let _v226SimComplianceScore = Number(V226_BRAND_STATE.compliance_score || 94.0);
 
-    const _v226CmdEC = { id: 'editorialconform', name: 'Online Editorial Conform & VAST 4.2', title: 'Online Editorial Conform & VAST 4.2', dept: 'Delivery', key: '(', fn: 'toggleV226EditorialConformHUD' };
-    const _v226CmdBR = { id: 'brandrevision', name: 'Brand-Safety Guardrails & Revision Patch', title: 'Brand-Safety Guardrails & Revision Patch', dept: 'Prep', key: ')', fn: 'toggleV226BrandRevisionHUD' };
+    const _v226CmdEC = { id: 'editorialconform', name: 'Online Editorial Conform & VAST 4.2', dept: 'Delivery', key: '(', fn: 'toggleV226EditorialConformHUD' };
+    const _v226CmdBR = { id: 'brandrevision', name: 'Brand-Safety Guardrails & Revision Patch', dept: 'Prep', key: ')', fn: 'toggleV226BrandRevisionHUD' };
     if (typeof window.registerHudCommand === 'function') {
       window.registerHudCommand(_v226CmdEC);
       window.registerHudCommand(_v226CmdBR);
@@ -2008,6 +2008,13 @@ def build_v226_hud_js(
         brModal.addEventListener('click', (e) => {
           if (e.target === brModal) toggleV226BrandRevisionHUD(false);
         });
+      }
+      if (typeof window.registerHudCommand === 'function') {
+        window.registerHudCommand(_v226CmdEC);
+        window.registerHudCommand(_v226CmdBR);
+      } else if (typeof V216_HUD_COMMANDS !== 'undefined' && Array.isArray(V216_HUD_COMMANDS)) {
+        if (!V216_HUD_COMMANDS.some((c) => c.id === 'editorialconform')) V216_HUD_COMMANDS.push(_v226CmdEC);
+        if (!V216_HUD_COMMANDS.some((c) => c.id === 'brandrevision')) V216_HUD_COMMANDS.push(_v226CmdBR);
       }
       if (typeof window.registerHudModal === 'function') {
         window.registerHudModal({

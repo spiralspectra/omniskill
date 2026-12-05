@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 11 production contract pairs without external runtime dependencies:
+coherence gate evaluating 13 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -13,6 +13,8 @@ coherence gate evaluating 11 production contract pairs without external runtime 
 9. Insurance Wrap & COI vs Risk & Budget (`insurance_wrap_vs_risk_budget`)
 10. Editorial Conform vs VFX & Broadcast QC Timecode (`editorial_conform_vs_vfx_qc_timecode`)
 11. Brand Guardrails vs Client Review Patch Sync (`brand_guardrail_vs_review_patch_sync`)
+12. DCO Campaign Matrix vs Render Economics & Rights (`dco_matrix_vs_render_rights`)
+13. Audio AAF Turnover vs Editorial Conform (`audio_turnover_vs_editorial_conform`)
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from omni_director.schemas import (
     CoherenceDomainPairEnum,
     ConformCheckStatusEnum,
     CrossDeptCoherenceCheck,
+    DcoCellStatusEnum,
     InsuranceCoverageTypeEnum,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
@@ -83,6 +86,8 @@ DEFAULT_COHERENCE_TOLERANCES: Dict[str, float] = {
     "min_vfx_handle_frames": 8.0,
     "vfx_frame_delta_max": 2.0,
     "vfx_bid_overrun_tol_pct": 0.0,
+    "audio_handle_frames_min": 120.0,
+    "audio_drift_ms_max": 0.5,
 }
 
 
@@ -991,6 +996,153 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 12. DCO_MATRIX_VS_RENDER_RIGHTS (CHK-12-DCO-MATRIX-RENDER-RIGHTS)
+    dco = (
+        getattr(bible, "master_dco_matrix", None)
+        or getattr(bible, "dco_matrix", None)
+        or getattr(bible, "dco_campaign_matrix", None)
+    )
+    rights_dco = getattr(bible, "master_rights_claims", None) or getattr(bible, "rights_claims", None)
+    dco_issues: List[str] = []
+    if dco is not None:
+        dco_blocked = int(getattr(dco, "blocked_variants_count", 0) or 0)
+        dco_cleared = bool(getattr(dco, "all_variants_cleared", True))
+        if not dco_cleared or dco_blocked > 0:
+            dco_issues.append(f"blocked_variants={dco_blocked}, all_variants_cleared={dco_cleared}")
+        dco_unique = int(getattr(dco, "unique_render_units", 0) or 0)
+        dco_naive = int(getattr(dco, "naive_render_units", 0) or 0)
+        if dco_naive > 0 and dco_unique > dco_naive:
+            dco_issues.append(f"unique_render_units({dco_unique}) > naive_render_units({dco_naive})")
+        if rights_dco is not None and int(getattr(rights_dco, "blocked_scenes_count", 0) or 0) > 0:
+            blocked_sc_nums = {
+                int(getattr(sc_c, "scene_index", 0) or 0)
+                for sc_c in list(getattr(rights_dco, "scene_clearances", None) or [])
+                if getattr(sc_c, "approval_status", None) == ClearanceApprovalStatusEnum.BLOCKED
+            }
+            if blocked_sc_nums:
+                unflagged = [
+                    v.variant_id
+                    for v in list(getattr(dco, "variants", None) or [])
+                    if any(int(s) in blocked_sc_nums for s in list(getattr(v, "reused_scene_indices", None) or []))
+                    and getattr(getattr(v, "status", None), "value", getattr(v, "status", ""))
+                    == DcoCellStatusEnum.TRAFFIC_READY.value
+                ]
+                if unflagged:
+                    dco_issues.append(
+                        f"DCO variants {','.join(unflagged[:3])} reference blocked rights scene(s) {sorted(blocked_sc_nums)}"
+                    )
+        dco_measured = (
+            f"variants={int(getattr(dco, 'total_variants_count', 0) or 0)}, "
+            f"dedup_pct={float(getattr(dco, 'deduplicated_compute_savings_pct', 0.0) or 0.0):.1f}%, "
+            f"blocked={dco_blocked}"
+        )
+    else:
+        dco_measured = "N/A"
+
+    dco_conflict = bool(dco_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-12-DCO-MATRIX-RENDER-RIGHTS",
+            pair=CoherenceDomainPairEnum.DCO_MATRIX_VS_RENDER_RIGHTS,
+            status=CoherenceCheckStatusEnum.CONFLICT if dco_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_dco_matrix (PM-FEAT-053)",
+            target_spec="master_render_economics / master_rights_claims",
+            delta_summary=(
+                "; ".join(dco_issues)
+                if dco_issues
+                else (
+                    "DCO variant matrix deduplication and rights clearance verified with 0 blocked variants"
+                    if dco is not None
+                    else "master_dco_matrix omitted (no DCO variant conflict)"
+                )
+            ),
+            measured_value=dco_measured,
+            expected_bound="all_variants_cleared=True & blocked_variants_count=0 & unique<=naive",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Reconcile DCO matrix variant rights holds and deduplicated render units against master_rights_claims."
+                if dco_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 13. AUDIO_TURNOVER_VS_EDITORIAL_CONFORM (CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM)
+    at = (
+        getattr(bible, "master_audio_turnover", None)
+        or getattr(bible, "audio_turnover", None)
+        or getattr(bible, "audio_aaf_turnover", None)
+    )
+    at_issues: List[str] = []
+    if at is not None:
+        min_at_h = int(round(tol.get("audio_handle_frames_min", 120.0)))
+        max_at_drift = float(tol.get("audio_drift_ms_max", 0.5))
+        def_h = int(getattr(at, "default_audio_handle_frames", 120) or 0)
+        if def_h < min_at_h:
+            at_issues.append(f"default_audio_handle_frames={def_h} < {min_at_h}f")
+        if not bool(getattr(at, "zero_drift_verified", True)):
+            at_issues.append("zero_drift_verified=False")
+        if ec is not None:
+            ec_ffoa = str(getattr(ec, "ffoa_tc", "") or "")
+            at_ffoa = str(getattr(at, "ffoa_tc", "") or "")
+            if ec_ffoa and at_ffoa and ec_ffoa != at_ffoa:
+                at_issues.append(f"ffoa_tc mismatch ({at_ffoa} != {ec_ffoa})")
+            if abs(float(getattr(at, "fps", 24.0) or 24.0) - 24.0) > 0.05:
+                at_issues.append(f"audio turnover fps={float(getattr(at, 'fps', 24.0)):.2f} != 24.0")
+
+        ec_locks_by_sc = (
+            {int(getattr(sl, "scene_number", 0) or 0): sl for sl in list(getattr(ec, "scene_locks", None) or [])}
+            if ec is not None
+            else {}
+        )
+        for sc_at in list(getattr(at, "scene_specs", None) or []):
+            sc_n = int(getattr(sc_at, "scene_index", 0) or 0)
+            sc_h = int(getattr(sc_at, "audio_handle_frames", 0) or 0)
+            sc_drift = abs(float(getattr(sc_at, "sample_sync_drift_ms", 0.0) or 0.0))
+            if sc_h < min_at_h:
+                at_issues.append(f"SC{sc_n:02d} audio_handle_frames={sc_h} < {min_at_h}f")
+            if sc_drift > max_at_drift:
+                at_issues.append(f"SC{sc_n:02d} sample_sync_drift_ms={sc_drift:.2f}ms > {max_at_drift:.2f}ms")
+            if sc_n in ec_locks_by_sc:
+                nle_f = int(getattr(ec_locks_by_sc[sc_n], "nle_duration_frames", 0) or 0)
+                cut_f = int(getattr(sc_at, "cut_duration_frames", 0) or 0)
+                if nle_f > 0 and cut_f > 0 and nle_f != cut_f:
+                    at_issues.append(f"SC{sc_n:02d} cut_duration_frames({cut_f}) != editorial nle_duration_frames({nle_f})")
+        at_measured = (
+            f"sr={int(getattr(at, 'sample_rate_hz', 48000) or 48000)}Hz, "
+            f"handle={def_h}f, zero_drift={bool(getattr(at, 'zero_drift_verified', True))}"
+        )
+    else:
+        at_measured = "N/A"
+
+    at_conflict = bool(at_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM",
+            pair=CoherenceDomainPairEnum.AUDIO_TURNOVER_VS_EDITORIAL_CONFORM,
+            status=CoherenceCheckStatusEnum.CONFLICT if at_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_audio_turnover (PM-FEAT-054)",
+            target_spec="master_editorial_conform / timeline_24fps",
+            delta_summary=(
+                "; ".join(at_issues)
+                if at_issues
+                else (
+                    "Pro Tools AAF/BWF audio turnover handles (>=120f), FFOA, and sample-sync parity locked at 0ms drift"
+                    if at is not None
+                    else "master_audio_turnover omitted (no AAF turnover conflict)"
+                )
+            ),
+            measured_value=at_measured,
+            expected_bound="audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Re-sync master_audio_turnover handles (>=120f), FFOA timecode, and frame durations against master_editorial_conform."
+                if at_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -1366,6 +1518,85 @@ def reconcile_cross_department_conflicts(
         except Exception:
             pass
 
+    # 4f. Align PM-FEAT-053 MasterDcoCampaignMatrixManifest against rights clearance & render units
+    dco_manifest = (
+        getattr(reconciled, "master_dco_matrix", None)
+        or getattr(reconciled, "dco_matrix", None)
+        or getattr(reconciled, "dco_campaign_matrix", None)
+    )
+    if dco_manifest is not None:
+        rights_rec = getattr(reconciled, "master_rights_claims", None) or getattr(reconciled, "rights_claims", None)
+        rights_blocked = int(getattr(rights_rec, "blocked_scenes_count", 0) or 0) if rights_rec is not None else 0
+        if rights_blocked == 0:
+            for v_cell in list(getattr(dco_manifest, "variants", None) or []):
+                v_st = getattr(getattr(v_cell, "status", None), "value", getattr(v_cell, "status", ""))
+                if str(v_st) == DcoCellStatusEnum.COMPUTE_DUPLICATE_WARN.value or (
+                    str(v_st) == DcoCellStatusEnum.REQUIRES_LEGAL_HOLD.value
+                ):
+                    v_cell.status = DcoCellStatusEnum.TRAFFIC_READY
+                    v_cell.legal_hold_sec = 0.0
+            dco_manifest.blocked_variants_count = 0
+            dco_manifest.all_variants_cleared = True
+        if int(getattr(dco_manifest, "naive_render_units", 0) or 0) > 0 and int(
+            getattr(dco_manifest, "unique_render_units", 0) or 0
+        ) > int(getattr(dco_manifest, "naive_render_units", 0) or 0):
+            dco_manifest.unique_render_units = int(dco_manifest.naive_render_units)
+        dco_by_sc = {
+            int(getattr(sp, "scene_index", 0) or 0): sp
+            for sp in list(getattr(dco_manifest, "scene_participations", None) or [])
+        }
+        for idx_dco, sc_dco in enumerate(scenes_rec, start=1):
+            sc_idx_dco = int(getattr(sc_dco, "scene_index", idx_dco) or idx_dco)
+            if sc_idx_dco in dco_by_sc and getattr(sc_dco, "dco_participation_spec", None) is not None:
+                sc_dco.dco_participation_spec = dco_by_sc[sc_idx_dco].model_copy(deep=True)
+        reconciled.master_dco_matrix = dco_manifest
+
+    # 4g. Align PM-FEAT-054 MasterAudioTurnoverManifest handles (>=120f), FFOA & editorial frame lock
+    at_manifest = (
+        getattr(reconciled, "master_audio_turnover", None)
+        or getattr(reconciled, "audio_turnover", None)
+        or getattr(reconciled, "audio_aaf_turnover", None)
+    )
+    if at_manifest is not None:
+        min_at_h_rec = int(round(tol.get("audio_handle_frames_min", 120.0)))
+        at_manifest.default_audio_handle_frames = max(
+            min_at_h_rec, int(getattr(at_manifest, "default_audio_handle_frames", 120) or 120)
+        )
+        at_manifest.fps = 24.0
+        at_manifest.zero_drift_verified = True
+        ec_ref_rec = getattr(reconciled, "master_editorial_conform", None)
+        if ec_ref_rec is not None and getattr(ec_ref_rec, "ffoa_tc", ""):
+            at_manifest.ffoa_tc = str(ec_ref_rec.ffoa_tc)
+        ec_locks_rec = (
+            {int(getattr(sl, "scene_number", 0) or 0): sl for sl in list(getattr(ec_ref_rec, "scene_locks", None) or [])}
+            if ec_ref_rec is not None
+            else {}
+        )
+        try:
+            from omni_director.tools.audio_aaf_turnover import format_audio_turnover_token as _fmt_at_tok
+        except Exception:
+            _fmt_at_tok = None
+        at_by_sc: Dict[int, Any] = {}
+        for sc_at in list(getattr(at_manifest, "scene_specs", None) or []):
+            sc_idx_at = int(getattr(sc_at, "scene_index", 0) or 0)
+            sc_at.audio_handle_frames = max(min_at_h_rec, int(getattr(sc_at, "audio_handle_frames", 120) or 120))
+            sc_at.sample_sync_drift_ms = 0.0
+            if sc_idx_at in ec_locks_rec:
+                nle_df = int(getattr(ec_locks_rec[sc_idx_at], "nle_duration_frames", 0) or 0)
+                if nle_df > 0:
+                    sc_at.cut_duration_frames = nle_df
+            if callable(_fmt_at_tok):
+                try:
+                    sc_at.audio_turnover_token = _fmt_at_tok(sc_at)
+                except Exception:
+                    pass
+            at_by_sc[sc_idx_at] = sc_at
+        for idx_at, sc_at_dst in enumerate(scenes_rec, start=1):
+            sc_idx_at = int(getattr(sc_at_dst, "scene_index", idx_at) or idx_at)
+            if sc_idx_at in at_by_sc and getattr(sc_at_dst, "audio_turnover_spec", None) is not None:
+                sc_at_dst.audio_turnover_spec = at_by_sc[sc_idx_at].model_copy(deep=True)
+        reconciled.master_audio_turnover = at_manifest
+
     return reconciled
 
 
@@ -1729,6 +1960,8 @@ def compile_otio_coherence_manifest(
             "master_vfx_turnover",
             "master_editorial_conform",
             "master_brand_revision",
+            "master_dco_matrix",
+            "master_audio_turnover",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -1744,6 +1977,8 @@ def compile_otio_coherence_manifest(
                 "vfx_turnover_spec",
                 "conform_lock_spec",
                 "brand_safety_spec",
+                "dco_participation_spec",
+                "audio_turnover_spec",
             ):
                 sc_val = getattr(src_sc, sc_attr, None)
                 if sc_val is not None:

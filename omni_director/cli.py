@@ -426,10 +426,10 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), and brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch) through v2.26.0")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), and Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover) through v2.27.0")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
-    parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff generation")
+    parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
     parser.add_argument("--apply-patch", type=str, default=None, help="Path to RevisionPatchOperationSpec JSON or revision_patch_bundle.patch.json to apply with rehydration before export")
     parser.add_argument(
         "--format",
@@ -460,8 +460,10 @@ def handle_export(args_list: List[str]) -> int:
             "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
             "conform", "vast-xml", "conform-edl", "editorial-conform",
             "brand-guardrail", "revision-patch", "brand-revision",
+            "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
+            "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -643,8 +645,20 @@ def handle_export(args_list: List[str]) -> int:
     br_group.add_argument("--brand-revision", action="store_true", help="Alias for --export-brand-revision")
     br_group.add_argument("--brand-guardrail", action="store_true", help="Export Brand Safety Guardrail scorecard CSV (brand_safety_scorecard.csv)")
     br_group.add_argument("--revision-patch", action="store_true", help="Export Reversible Client Revision Patch bundle JSON (revision_patch_bundle.patch.json)")
+    dco_group = parser.add_argument_group("Export Subsystem: Dynamic Creative Optimization (DCO) Matrix & Variant Trafficking (PM-FEAT-053)")
+    dco_group.add_argument("--dco-matrix", action="store_true", help="Export full DCO Campaign Matrix bundle (dco_campaign_matrix.json, dco_trafficking_feed.csv, dco_variant_assembly.fcpxml, dco_campaign_brief.md)")
+    dco_group.add_argument("--dco-json", action="store_true", help="Export DCO Campaign Matrix manifest JSON (dco_campaign_matrix.json)")
+    dco_group.add_argument("--dco-csv", action="store_true", help="Export DCO Multi-Platform Variant Trafficking Feed CSV (dco_trafficking_feed.csv)")
+    dco_group.add_argument("--dco-fcpxml", action="store_true", help="Export DCO Modular Variant Assembly FCPXML v1.10 (dco_variant_assembly.fcpxml)")
+    dco_group.add_argument("--dco-md", action="store_true", help="Export DCO Campaign Deduplication & Creative Brief Markdown (dco_campaign_brief.md)")
+    aaf_group = parser.add_argument_group("Export Subsystem: Pro Tools AAF Audio Turnover & Picture-Lock Re-Conform (PM-FEAT-054)")
+    aaf_group.add_argument("--audio-turnover", action="store_true", help="Export full Pro Tools AAF Audio Turnover & Picture-Lock Recon bundle (audio_aaf_turnover.json, pro_tools_track_sheet.csv, picture_lock_changelist.edl, audio_turnover_spec.md)")
+    aaf_group.add_argument("--audio-turnover-json", action="store_true", help="Export Pro Tools AAF Audio Turnover manifest JSON (audio_aaf_turnover.json)")
+    aaf_group.add_argument("--pro-tools-csv", action="store_true", help="Export Pro Tools DAW Track & Bus Routing Sheet CSV (pro_tools_track_sheet.csv)")
+    aaf_group.add_argument("--recon-changelist-edl", action="store_true", help="Export Picture-Lock Re-Conform Changelist EDL (picture_lock_changelist.edl)")
+    aaf_group.add_argument("--audio-turnover-md", action="store_true", help="Export Pro Tools AAF Audio Turnover & Re-Conform Spec Markdown (audio_turnover_spec.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
-    parser.add_argument("--fps", type=int, default=24, help="Frame rate for timecode calculations (default: 24)")
+    parser.add_argument("--fps", type=int, default=24, choices=[24, 25, 30, 48, 60], help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
     parser.add_argument("--json", action="store_true", help="Output exported file manifest as JSON")
 
@@ -667,10 +681,16 @@ def handle_export(args_list: List[str]) -> int:
         bible = get_preset_bible(preset_key)
 
     baseline_path: Optional[Path] = None
+    baseline_bible_obj: Optional[MasterProductionBible] = None
     if args.baseline_bible:
         baseline_path = Path(args.baseline_bible)
         if not baseline_path.exists() or not baseline_path.is_file():
             print(f"Error: Baseline bible file does not exist at '{args.baseline_bible}'", file=sys.stderr)
+            return 1
+        try:
+            baseline_bible_obj = load_bible_from_json(str(baseline_path))
+        except Exception as exc:
+            print(f"Error loading baseline bible file '{args.baseline_bible}': {exc}", file=sys.stderr)
             return 1
 
     target_locales: Optional[List[str]] = None
@@ -1238,6 +1258,166 @@ def handle_export(args_list: List[str]) -> int:
             p.write_text(export_revision_patch_bundle_json(manifest), encoding="utf-8")
             exported_files["revision_patch_bundle_json"] = str(p.resolve())
 
+    def _export_dco_campaign_bundle_guarded() -> bool:
+        try:
+            from omni_director.tools import dco_campaign_matrix as dco_mod
+        except ImportError as exc:
+            print(f"Error: DCO Campaign Matrix module not available: {exc}", file=sys.stderr)
+            return False
+        export_fn = getattr(dco_mod, "export_dco_campaign_bundle")
+        dco_kwargs: Dict[str, Any] = {}
+        sig_params = inspect.signature(export_fn).parameters
+        if "fps" in sig_params:
+            dco_kwargs["fps"] = int(args.fps)
+        dco_files = export_fn(bible, out_dir, **dco_kwargs)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in dco_files.items()})
+        return True
+
+    def _write_dco_matrix_artifact(kind: str) -> bool:
+        try:
+            from omni_director.tools import dco_campaign_matrix as dco_mod
+        except ImportError as exc:
+            print(f"Error: DCO Campaign Matrix module not available: {exc}", file=sys.stderr)
+            return False
+
+        manifest = getattr(bible, "master_dco_matrix", None)
+        if manifest is None:
+            for comp_name in (
+                "compile_dco_campaign_matrix",
+                "synthesize_dco_campaign_manifest",
+                "synthesize_default_dco_matrix",
+            ):
+                comp_fn = getattr(dco_mod, comp_name, None)
+                if comp_fn is not None:
+                    c_sig = inspect.signature(comp_fn).parameters
+                    c_kwargs = {"fps": int(args.fps)} if "fps" in c_sig else {}
+                    manifest = comp_fn(bible, **c_kwargs)
+                    break
+
+        artifact_map = {
+            "dco-json": ("export_dco_matrix_json", "dco_campaign_matrix.json", "dco_campaign_matrix_json"),
+            "dco-csv": ("export_dco_trafficking_csv", "dco_trafficking_feed.csv", "dco_trafficking_feed_csv"),
+            "dco-fcpxml": ("export_dco_variant_fcpxml", "dco_variant_assembly.fcpxml", "dco_variant_assembly_fcpxml"),
+            "dco-md": ("export_dco_campaign_brief_md", "dco_campaign_brief.md", "dco_campaign_brief_md"),
+        }
+        spec = artifact_map.get(kind)
+        if spec is None:
+            return _export_dco_campaign_bundle_guarded()
+        fn_name, filename, export_key = spec
+        fn = getattr(dco_mod, fn_name, None)
+        if fn is None:
+            return _export_dco_campaign_bundle_guarded()
+        sig_params = inspect.signature(fn).parameters
+        if "output_dir" in sig_params or "out_dir" in sig_params:
+            call_kwargs: Dict[str, Any] = {}
+            if "fps" in sig_params:
+                call_kwargs["fps"] = int(args.fps)
+            if "manifest" in sig_params and manifest is not None:
+                call_kwargs["manifest"] = manifest
+            res_p = fn(bible, out_dir, **call_kwargs)
+            exported_files[export_key] = str(Path(res_p).resolve())
+            return True
+        fn_kwargs: Dict[str, Any] = {}
+        if "fps" in sig_params:
+            fn_kwargs["fps"] = int(args.fps)
+        if "bible" in sig_params:
+            if "manifest" in sig_params and manifest is not None:
+                fn_kwargs["manifest"] = manifest
+            text = fn(bible, **fn_kwargs)
+        elif manifest is not None:
+            text = fn(manifest, **fn_kwargs)
+        else:
+            text = fn(bible, **fn_kwargs)
+        p = out_dir / filename
+        p.write_text(text, encoding="utf-8")
+        exported_files[export_key] = str(p.resolve())
+        return True
+
+    def _export_audio_turnover_bundle_guarded() -> bool:
+        try:
+            from omni_director.tools import audio_aaf_turnover as aaf_mod
+        except ImportError as exc:
+            print(f"Error: Audio AAF Turnover module not available: {exc}", file=sys.stderr)
+            return False
+        export_fn = getattr(aaf_mod, "export_audio_turnover_bundle")
+        sig_params = inspect.signature(export_fn).parameters
+        aaf_kwargs: Dict[str, Any] = {}
+        if "fps" in sig_params:
+            aaf_kwargs["fps"] = int(args.fps)
+        if baseline_bible_obj is not None and "baseline_bible" in sig_params:
+            aaf_kwargs["baseline_bible"] = baseline_bible_obj
+        aaf_files = export_fn(bible, out_dir, **aaf_kwargs)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in aaf_files.items()})
+        return True
+
+    def _write_audio_turnover_artifact(kind: str) -> bool:
+        try:
+            from omni_director.tools import audio_aaf_turnover as aaf_mod
+        except ImportError as exc:
+            print(f"Error: Audio AAF Turnover module not available: {exc}", file=sys.stderr)
+            return False
+
+        manifest = getattr(bible, "master_audio_turnover", None)
+        if manifest is None or baseline_bible_obj is not None:
+            for comp_name in (
+                "compile_audio_turnover_manifest",
+                "synthesize_audio_turnover_manifest",
+                "synthesize_default_audio_turnover",
+            ):
+                comp_fn = getattr(aaf_mod, comp_name, None)
+                if comp_fn is not None:
+                    c_sig = inspect.signature(comp_fn).parameters
+                    c_kwargs: Dict[str, Any] = {}
+                    if "fps" in c_sig:
+                        c_kwargs["fps"] = int(args.fps)
+                    if baseline_bible_obj is not None and "baseline_bible" in c_sig:
+                        c_kwargs["baseline_bible"] = baseline_bible_obj
+                    manifest = comp_fn(bible, **c_kwargs)
+                    break
+
+        artifact_map = {
+            "audio-turnover-json": ("export_audio_turnover_json", "audio_aaf_turnover.json", "audio_aaf_turnover_json"),
+            "pro-tools-csv": ("export_pro_tools_track_sheet_csv", "pro_tools_track_sheet.csv", "pro_tools_track_sheet_csv"),
+            "recon-changelist-edl": ("export_picture_lock_changelist_edl", "picture_lock_changelist.edl", "picture_lock_changelist_edl"),
+            "audio-turnover-md": ("export_audio_turnover_spec_md", "audio_turnover_spec.md", "audio_turnover_spec_md"),
+        }
+        spec = artifact_map.get(kind)
+        if spec is None:
+            return _export_audio_turnover_bundle_guarded()
+        fn_name, filename, export_key = spec
+        fn = getattr(aaf_mod, fn_name, None)
+        if fn is None:
+            return _export_audio_turnover_bundle_guarded()
+        sig_params = inspect.signature(fn).parameters
+        if "output_dir" in sig_params or "out_dir" in sig_params:
+            call_kwargs: Dict[str, Any] = {}
+            if "fps" in sig_params:
+                call_kwargs["fps"] = int(args.fps)
+            if "manifest" in sig_params and manifest is not None:
+                call_kwargs["manifest"] = manifest
+            if baseline_bible_obj is not None and "baseline_bible" in sig_params:
+                call_kwargs["baseline_bible"] = baseline_bible_obj
+            res_p = fn(bible, out_dir, **call_kwargs)
+            exported_files[export_key] = str(Path(res_p).resolve())
+            return True
+        fn_kwargs: Dict[str, Any] = {}
+        if "fps" in sig_params:
+            fn_kwargs["fps"] = int(args.fps)
+        if baseline_bible_obj is not None and "baseline_bible" in sig_params:
+            fn_kwargs["baseline_bible"] = baseline_bible_obj
+        if "bible" in sig_params:
+            if "manifest" in sig_params and manifest is not None:
+                fn_kwargs["manifest"] = manifest
+            text = fn(bible, **fn_kwargs)
+        elif manifest is not None:
+            text = fn(manifest, **fn_kwargs)
+        else:
+            text = fn(bible, **fn_kwargs)
+        p = out_dir / filename
+        p.write_text(text, encoding="utf-8")
+        exported_files[export_key] = str(p.resolve())
+        return True
+
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
         srt_path = out_dir / "subtitles.srt"
@@ -1259,6 +1439,13 @@ def handle_export(args_list: List[str]) -> int:
             diff_md_path.write_text(export_bible_revision_diff_md(diff_report), encoding="utf-8")
             exported_files["bible_revision_diff_json"] = str(diff_json_path.resolve())
             exported_files["bible_revision_diff_md"] = str(diff_md_path.resolve())
+            if baseline_bible_obj is not None:
+                try:
+                    from omni_director.tools import audio_aaf_turnover as aaf_mod
+                    if "baseline_bible" in inspect.signature(aaf_mod.export_audio_turnover_bundle).parameters:
+                        _export_audio_turnover_bundle_guarded()
+                except Exception:
+                    pass
     elif fmt == "edl":
         p = out_dir / "timeline.edl"
         p.write_text(export_cmx3600_edl(bible, fps=args.fps), encoding="utf-8")
@@ -1503,6 +1690,18 @@ def handle_export(args_list: List[str]) -> int:
         exported_files.update({k: str(Path(v).resolve()) for k, v in br_files.items()})
     elif fmt in ("brand-guardrail", "revision-patch"):
         _write_brand_revision_artifact(fmt)
+    elif fmt == "dco-matrix":
+        if not _export_dco_campaign_bundle_guarded():
+            return 1
+    elif fmt in ("dco-json", "dco-csv", "dco-fcpxml", "dco-md"):
+        if not _write_dco_matrix_artifact(fmt):
+            return 1
+    elif fmt == "audio-turnover":
+        if not _export_audio_turnover_bundle_guarded():
+            return 1
+    elif fmt in ("audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md"):
+        if not _write_audio_turnover_artifact(fmt):
+            return 1
 
     # Process explicit granular artifact flags if requested (guarded against redundant --format all overwrites)
     if args.dof_chart and fmt not in ("all", "dof"):
@@ -2076,6 +2275,38 @@ def handle_export(args_list: List[str]) -> int:
             _write_brand_revision_artifact("brand-guardrail")
         if args.revision_patch and fmt != "revision-patch":
             _write_brand_revision_artifact("revision-patch")
+    if args.dco_matrix and fmt not in ("all", "dco-matrix"):
+        if not _export_dco_campaign_bundle_guarded():
+            return 1
+    elif not args.dco_matrix and fmt not in ("all", "dco-matrix"):
+        if args.dco_json and fmt != "dco-json":
+            if not _write_dco_matrix_artifact("dco-json"):
+                return 1
+        if args.dco_csv and fmt != "dco-csv":
+            if not _write_dco_matrix_artifact("dco-csv"):
+                return 1
+        if args.dco_fcpxml and fmt != "dco-fcpxml":
+            if not _write_dco_matrix_artifact("dco-fcpxml"):
+                return 1
+        if args.dco_md and fmt != "dco-md":
+            if not _write_dco_matrix_artifact("dco-md"):
+                return 1
+    if args.audio_turnover and fmt not in ("all", "audio-turnover"):
+        if not _export_audio_turnover_bundle_guarded():
+            return 1
+    elif not args.audio_turnover and fmt not in ("all", "audio-turnover"):
+        if args.audio_turnover_json and fmt != "audio-turnover-json":
+            if not _write_audio_turnover_artifact("audio-turnover-json"):
+                return 1
+        if args.pro_tools_csv and fmt != "pro-tools-csv":
+            if not _write_audio_turnover_artifact("pro-tools-csv"):
+                return 1
+        if args.recon_changelist_edl and fmt != "recon-changelist-edl":
+            if not _write_audio_turnover_artifact("recon-changelist-edl"):
+                return 1
+        if args.audio_turnover_md and fmt != "audio-turnover-md":
+            if not _write_audio_turnover_artifact("audio-turnover-md"):
+                return 1
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()
@@ -2119,6 +2350,46 @@ def handle_export(args_list: List[str]) -> int:
             )
         except Exception:
             pass
+    elif (
+        (out_dir / "archive_vault_manifest.json").is_file()
+        and fmt not in ("archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme")
+        and not args.archive_vault
+        and not any((args.bagit_txt, args.bag_info, args.bag_manifest, args.vault_json, args.delivery_readme))
+    ):
+        try:
+            from omni_director.tools.archive_vault import (
+                compile_archive_vault_manifest,
+                export_agency_delivery_readme_md,
+                export_archive_vault_json,
+                export_bag_info_txt,
+                export_manifest_sha256_txt,
+            )
+            av_profile = None
+            try:
+                from omni_director.presets import get_domain_archive_vault_profile
+                av_profile = get_domain_archive_vault_profile(bible)
+            except Exception:
+                av_profile = None
+            fresh_vault_manifest = compile_archive_vault_manifest(
+                bible, output_dir=out_dir, domain_profile=av_profile
+            )
+            (out_dir / "archive_vault_manifest.json").write_text(
+                export_archive_vault_json(fresh_vault_manifest), encoding="utf-8"
+            )
+            (out_dir / "manifest-sha256.txt").write_text(
+                export_manifest_sha256_txt(fresh_vault_manifest), encoding="utf-8"
+            )
+            (out_dir / "bag-info.txt").write_text(
+                export_bag_info_txt(fresh_vault_manifest, bible), encoding="utf-8"
+            )
+            readme_path = out_dir / "agency_delivery_readme.md"
+            if readme_path.is_file():
+                readme_path.write_text(
+                    export_agency_delivery_readme_md(fresh_vault_manifest, bible),
+                    encoding="utf-8",
+                )
+        except Exception as av_exc:
+            logger.warning("Targeted export BagIt vault refresh skipped: %s", av_exc)
 
     exported_files = {k: str(v) for k, v in exported_files.items()}
 
@@ -2205,6 +2476,7 @@ def handle_diff(args_list: List[str]) -> int:
     parser.add_argument("baseline_json", type=str, help="Path to baseline MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("target_json", type=str, help="Path to target MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--output-dir", "-o", type=str, default=None, help="Optional directory to write bible_revision_diff.json and bible_revision_diff.md")
+    parser.add_argument("--audio-recon", action="store_true", default=False, help="When --output-dir is set, also generate Pro Tools picture_lock_changelist.edl and audio_aaf_turnover.json from baseline vs target")
     parser.add_argument("--json", action="store_true", default=False, help="Emit BibleRevisionDiffReport JSON to stdout")
 
     args = parser.parse_args(args_list)
@@ -2230,6 +2502,34 @@ def handle_diff(args_list: List[str]) -> int:
         (out_dir / "bible_revision_diff.md").write_text(
             export_bible_revision_diff_md(diff_report), encoding="utf-8"
         )
+        if args.audio_recon:
+            try:
+                from omni_director.tools import audio_aaf_turnover as aaf_mod
+                base_bible_obj = load_bible_from_json(str(base_path))
+                targ_bible_obj = load_bible_from_json(str(targ_path))
+                comp_fn = getattr(aaf_mod, "compile_audio_turnover_manifest", None) or getattr(
+                    aaf_mod, "synthesize_audio_turnover_manifest", None
+                )
+                if comp_fn is not None:
+                    c_sig = inspect.signature(comp_fn).parameters
+                    c_kwargs = {"baseline_bible": base_bible_obj} if "baseline_bible" in c_sig else {}
+                    aaf_manifest = comp_fn(targ_bible_obj, **c_kwargs)
+                    json_fn = getattr(aaf_mod, "export_audio_turnover_json", None)
+                    edl_fn = getattr(aaf_mod, "export_picture_lock_changelist_edl", None)
+                    if json_fn is not None:
+                        (out_dir / "audio_aaf_turnover.json").write_text(
+                            json_fn(aaf_manifest), encoding="utf-8"
+                        )
+                    if edl_fn is not None:
+                        e_sig = inspect.signature(edl_fn).parameters
+                        if "bible" in e_sig:
+                            e_kw = {"manifest": aaf_manifest} if "manifest" in e_sig else {}
+                            edl_txt = edl_fn(targ_bible_obj, **e_kw)
+                        else:
+                            edl_txt = edl_fn(aaf_manifest)
+                        (out_dir / "picture_lock_changelist.edl").write_text(edl_txt, encoding="utf-8")
+            except Exception as exc:
+                print(f"Warning: audio recon generation skipped: {exc}", file=sys.stderr)
         telemetry_path = out_dir / "telemetry.json"
         if telemetry_path.is_file():
             from omni_director.telemetry import RuntimeTelemetry
@@ -2311,8 +2611,8 @@ def handle_diff(args_list: List[str]) -> int:
 def main(argv: Optional[list[str]] = None) -> int:
     args_list = list(sys.argv[1:] if argv is None else argv)
 
-    # Check for version
-    if any(arg in args_list for arg in ("--version", "-v")):
+    # Check for top-level version flag without hijacking subcommands or prompt text
+    if args_list and args_list[0] in ("--version", "-v"):
         print(f"omni-movie-director {__version__}")
         return 0
 
@@ -2640,7 +2940,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 render_video=args.render_video,
                 dry_run=args.dry_run,
                 continuous_mode=continuous_mode,
-                run_council=(False if defer_council_until_after_nle else run_council),
+                run_council=(False if (defer_council_until_after_nle or args.apply_patch) else run_council),
                 **extra_run_kwargs,
             )
             if args.apply_patch:
@@ -2673,9 +2973,10 @@ def main(argv: Optional[list[str]] = None) -> int:
                 telemetry_obj = getattr(pipeline, "telemetry", None)
                 if telemetry_obj is None:
                     telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
-                telemetry_obj.write_manifest(out_p_patch)
 
-                if bundle.council_report is not None:
+                if run_council and not defer_council_until_after_nle:
+                    # Refresh manifest prior to council audit so patched storyboard_preview.html SHA-256 matches
+                    telemetry_obj.write_manifest(out_p_patch)
                     orchestrator = ProductCouncilOrchestrator(config=pipeline.config)
                     with telemetry_obj.record_stage("product_council"):
                         council_rep = orchestrator.audit(bundle, output_dir=out_p_patch)
@@ -2686,6 +2987,26 @@ def main(argv: Optional[list[str]] = None) -> int:
                     (out_p_patch / "council_report.md").write_text(
                         orchestrator.generate_markdown_report(council_rep), encoding="utf-8"
                     )
+
+                if (out_p_patch / "archive_vault_manifest.json").is_file():
+                    try:
+                        from omni_director.tools.archive_vault import (
+                            compile_archive_vault_manifest,
+                            export_archive_vault_bundle,
+                        )
+                        av_profile = None
+                        try:
+                            from omni_director.presets import get_domain_archive_vault_profile
+                            av_profile = get_domain_archive_vault_profile(bundle.bible)
+                        except Exception:
+                            av_profile = None
+                        fresh_vault_manifest = compile_archive_vault_manifest(
+                            bundle.bible, output_dir=out_p_patch, domain_profile=av_profile
+                        )
+                        bundle.bible.master_archive_vault = fresh_vault_manifest
+                        export_archive_vault_bundle(bundle.bible, out_p_patch, manifest=fresh_vault_manifest)
+                    except Exception as av_exc:
+                        logger.warning("Archive vault refresh skipped during --apply-patch finalization: %s", av_exc)
 
                 bundle.telemetry = telemetry_obj.to_dict()
                 bundle_json_p = (

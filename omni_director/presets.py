@@ -17,6 +17,7 @@ from omni_director.schemas import (
     AspectRatio,
     AudioBridgeType,
     AudioStemMixerSpec,
+    AudioTurnoverFormatEnum,
     BrandGuidelineRuleSpec,
     BrandRuleCategoryEnum,
     BrandSafetySeverityEnum,
@@ -38,6 +39,7 @@ from omni_director.schemas import (
     CrewLaborTier,
     CryptomatteManifestSpec,
     CutdownFormatType,
+    DcoPlatformTargetEnum,
     DeliverableAspectRatio,
     DeliveryReframeManifestSpec,
     DiegeticSonicSpec,
@@ -6669,6 +6671,322 @@ def hydrate_editorial_conform_and_brand_revision_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-053: Multi-Variant DCO Creative Matrix & Compute Deduplication
+# ==============================================================================
+
+_DOMAIN_DCO_MATRIX_PROFILES: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "ad_id_prefix": "AUTO",
+        "unit_render_cost_usd": 3.50,
+        "requires_legal_super": True,
+        "legal_hold_sec": 2.0,
+        "min_legal_hold_sec": 1.5,
+        "locales": ["en-US", "de-DE"],
+        "headlines": [
+            "Precision Torque. Zero Compromise.",
+            "Autonomous Telemetry in Motion.",
+            "Engineered for Wet Asphalt Grip.",
+        ],
+        "body_labels": ["Aero Chassis Proof (15s)", "Sensor Telemetry Cut (24s)"],
+        "offer_labels": ["0.9% APR Launch Lease", "Reserve Founder Edition"],
+        "cta_copies": ["Configure Yours", "Book Track Drive"],
+        "platforms": [
+            (DcoPlatformTargetEnum.YOUTUBE_ABCD, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.TIKTOK_SMART_CREATIVE, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.CTV_INNOVID, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_4_5),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_1_1),
+        ],
+        "rationale": "Automotive OEM multi-SKU trim matrix with 2.0s legal super hold and shared chassis backbone.",
+    },
+    "culinary_asmr": {
+        "ad_id_prefix": "CULN",
+        "unit_render_cost_usd": 2.25,
+        "requires_legal_super": False,
+        "legal_hold_sec": 0.0,
+        "min_legal_hold_sec": 1.5,
+        "locales": ["en-US", "fr-FR"],
+        "headlines": [
+            "Hear Every Crisp Caramel Snap.",
+            "Hand-Roasted Craft in 96kHz ASMR.",
+            "Pure Texture. Zero Shortcuts.",
+        ],
+        "body_labels": ["Macro Pour & Glaze (15s)", "Chef Mise-en-Place Cut (22s)"],
+        "offer_labels": ["Complimentary Tasting Box", "First Order 15% Off"],
+        "cta_copies": ["Order Fresh Now", "Explore Tasting Menu"],
+        "platforms": [
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.TIKTOK_SMART_CREATIVE, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.YOUTUBE_ABCD, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_4_5),
+            (DcoPlatformTargetEnum.CTV_INNOVID, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_1_1),
+        ],
+        "rationale": "Culinary ASMR DCO hook swaps reusing shared tabletop macro pour backbone across Meta/TikTok/YouTube.",
+    },
+    "luxury_fashion": {
+        "ad_id_prefix": "LUXF",
+        "unit_render_cost_usd": 3.20,
+        "requires_legal_super": False,
+        "legal_hold_sec": 0.0,
+        "min_legal_hold_sec": 1.5,
+        "locales": ["en-GB", "fr-FR"],
+        "headlines": [
+            "Midnight Soho. Unbroken Form.",
+            "Haute Couture in Liquid Light.",
+            "Crafted for the Flagship Hour.",
+        ],
+        "body_labels": ["Runway Steadicam Cut (15s)", "Atelier Texture Proof (24s)"],
+        "offer_labels": ["Private Salon Preview", "Limited Capsule Drop"],
+        "cta_copies": ["Shop the Capsule", "Book Private Styling"],
+        "platforms": [
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.TIKTOK_SMART_CREATIVE, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.YOUTUBE_ABCD, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.CTV_INNOVID, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_4_5),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_1_1),
+        ],
+        "rationale": "Maison capsule DCO permutation matrix preserving continuous Steadicam runway backbone under <= 40s ceiling.",
+    },
+    "kinetic_action": {
+        "ad_id_prefix": "KINA",
+        "unit_render_cost_usd": 3.40,
+        "requires_legal_super": True,
+        "legal_hold_sec": 2.0,
+        "min_legal_hold_sec": 1.5,
+        "locales": ["en-US", "es-MX"],
+        "headlines": [
+            "Break Inertia at Full Velocity.",
+            "Zero Drag. Pure Kinetic Return.",
+            "Built for High-G Recovery.",
+        ],
+        "body_labels": ["Impact Momentum Cut (15s)", "Full Stunt Sequence (22s)"],
+        "offer_labels": ["Pro Kit Launch Bundle", "Free Express Shipping"],
+        "cta_copies": ["Gear Up Now", "Claim Athlete Drop"],
+        "platforms": [
+            (DcoPlatformTargetEnum.TIKTOK_SMART_CREATIVE, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.YOUTUBE_ABCD, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.CTV_INNOVID, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_4_5),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_1_1),
+        ],
+        "rationale": "High-velocity stunt & athletic DCO matrix with KINA Ad-ID derivation and 2.0s safety disclaimer hold.",
+    },
+    "tech_hardware": {
+        "ad_id_prefix": "TECH",
+        "unit_render_cost_usd": 2.90,
+        "requires_legal_super": False,
+        "legal_hold_sec": 0.0,
+        "min_legal_hold_sec": 1.5,
+        "locales": ["en-US", "ja-JP"],
+        "headlines": [
+            "Sub-Millimeter Silicon Craft.",
+            "All-Day Compute. Whisper Quiet.",
+            "Designed at Atomic Tolerance.",
+        ],
+        "body_labels": ["Anodized Chassis Cut (15s)", "Keynote Spec Proof (24s)"],
+        "offer_labels": ["Trade-In Credit Up to $400", "Pre-Order Priority Ship"],
+        "cta_copies": ["Pre-Order Now", "Compare Configurations"],
+        "platforms": [
+            (DcoPlatformTargetEnum.YOUTUBE_ABCD, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.CTV_INNOVID, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.TIKTOK_SMART_CREATIVE, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_4_5),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_1_1),
+        ],
+        "rationale": "Hardware SKU/trade-in DCO matrix sharing anodized industrial design render plates across YouTube & CTV.",
+    },
+    "architectural_sanctuary": {
+        "ad_id_prefix": "ARCH",
+        "unit_render_cost_usd": 2.40,
+        "requires_legal_super": False,
+        "legal_hold_sec": 0.0,
+        "min_legal_hold_sec": 1.5,
+        "locales": ["en-US", "sv-SE"],
+        "headlines": [
+            "A Room That Unfolds Around You.",
+            "Nordic Light. Tactile Calm.",
+            "Designed for Quiet Living.",
+        ],
+        "body_labels": ["Modular Unfold Cut (15s)", "Sanctuary Acoustic Cut (24s)"],
+        "offer_labels": ["Free Room Planner Session", "10-Year Structural Warranty"],
+        "cta_copies": ["Design Your Space", "Shop Living Collection"],
+        "platforms": [
+            (DcoPlatformTargetEnum.YOUTUBE_ABCD, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.CTV_INNOVID, DeliverableAspectRatio.RATIO_16_9),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_4_5),
+            (DcoPlatformTargetEnum.TIKTOK_SMART_CREATIVE, DeliverableAspectRatio.RATIO_9_16),
+            (DcoPlatformTargetEnum.META_ADVANTAGE_PLUS, DeliverableAspectRatio.RATIO_1_1),
+        ],
+        "rationale": "Architectural interior DCO matrix deduplicating core room-unfold plates across global locale CTAs.",
+    },
+}
+
+
+def get_domain_dco_matrix_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Multi-Variant DCO Creative Matrix profile across the 6 archetypes (PM-FEAT-053)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_DCO_MATRIX_PROFILES[resolved])
+    out["locales"] = list(out["locales"])
+    out["headlines"] = list(out["headlines"])
+    out["body_labels"] = list(out["body_labels"])
+    out["offer_labels"] = list(out["offer_labels"])
+    out["cta_copies"] = list(out["cta_copies"])
+    out["platforms"] = list(out["platforms"])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-054: Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform
+# ==============================================================================
+
+_DOMAIN_AUDIO_TURNOVER_PROFILES: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "turnover_format": AudioTurnoverFormatEnum.AAF_LINKED_BWF,
+        "sample_rate_hz": 48000,
+        "bit_depth": 24,
+        "default_audio_handle_frames": 120,
+        "phase_correlation_min": 0.60,
+        "broadcast_lufs": -24.0,
+        "rationale": "48 kHz / 24-bit linked BWF AAF turnover with 120f handles for dynamic vehicle exhaust & telemetry stems.",
+    },
+    "culinary_asmr": {
+        "turnover_format": AudioTurnoverFormatEnum.AAF_LINKED_BWF,
+        "sample_rate_hz": 96000,
+        "bit_depth": 24,
+        "default_audio_handle_frames": 144,
+        "phase_correlation_min": 0.70,
+        "broadcast_lufs": -24.0,
+        "rationale": "Ultra-high-resolution 96 kHz / 24-bit ASMR BWF capture with 144f handles for delicate foley micro-transients.",
+    },
+    "luxury_fashion": {
+        "turnover_format": AudioTurnoverFormatEnum.AAF_EMBEDDED,
+        "sample_rate_hz": 48000,
+        "bit_depth": 24,
+        "default_audio_handle_frames": 120,
+        "phase_correlation_min": 0.60,
+        "broadcast_lufs": -24.0,
+        "rationale": "Embedded AAF Pro Tools package preserving continuous oner room-tone & whisper ADR across 40s chain.",
+    },
+    "kinetic_action": {
+        "turnover_format": AudioTurnoverFormatEnum.AAF_LINKED_BWF,
+        "sample_rate_hz": 48000,
+        "bit_depth": 24,
+        "default_audio_handle_frames": 144,
+        "phase_correlation_min": 0.55,
+        "broadcast_lufs": -24.0,
+        "rationale": "48 kHz / 24-bit stunt & impact BWF turnover with 144f pre/post handles for transient tail crossfades.",
+    },
+    "tech_hardware": {
+        "turnover_format": AudioTurnoverFormatEnum.AAF_EMBEDDED,
+        "sample_rate_hz": 48000,
+        "bit_depth": 24,
+        "default_audio_handle_frames": 120,
+        "phase_correlation_min": 0.65,
+        "broadcast_lufs": -24.0,
+        "rationale": "48 kHz / 24-bit precision UI chime and keynote VO turnover locked to FFOA 01:00:00:00.",
+    },
+    "architectural_sanctuary": {
+        "turnover_format": AudioTurnoverFormatEnum.AAF_LINKED_BWF,
+        "sample_rate_hz": 48000,
+        "bit_depth": 24,
+        "default_audio_handle_frames": 120,
+        "phase_correlation_min": 0.65,
+        "broadcast_lufs": -24.0,
+        "rationale": "48 kHz / 24-bit acoustic room-tone and tactile foley BWF turnover with 120f handles.",
+    },
+}
+
+
+def get_domain_audio_turnover_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Pro Tools AAF Audio Turnover profile across the 6 archetypes (PM-FEAT-054)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_AUDIO_TURNOVER_PROFILES[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_dco_matrix_and_audio_turnover_specs(
+    bible: MasterProductionBible,
+    dco_profile: Optional[Dict[str, Any]] = None,
+    audio_profile: Optional[Dict[str, Any]] = None,
+    fps: float = 24.0,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene DCO Matrix (PM-FEAT-053) and Audio AAF Turnover (PM-FEAT-054) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_dco = dco_profile or get_domain_dco_matrix_profile(arch)
+    resolved_audio = audio_profile or get_domain_audio_turnover_profile(arch)
+
+    existing_dco = getattr(bible, "master_dco_matrix", None)
+    if existing_dco is None or not getattr(existing_dco, "variants", None):
+        try:
+            from omni_director.tools.dco_campaign_matrix import compile_dco_campaign_matrix
+
+            bible.master_dco_matrix = compile_dco_campaign_matrix(
+                bible,
+                domain_profile=resolved_dco,
+            )
+        except ImportError:
+            pass
+
+    master_dco = getattr(bible, "master_dco_matrix", None)
+    part_list = list(getattr(master_dco, "scene_participations", None) or []) if master_dco is not None else []
+    part_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in part_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "dco_participation_spec", None) and master_dco is not None:
+            matched_sp = part_by_sc.get(sc_idx)
+            if matched_sp is None and len(part_list) >= idx:
+                matched_sp = part_list[idx - 1]
+            if matched_sp is not None:
+                scene.dco_participation_spec = matched_sp.model_copy(deep=True)
+
+    existing_aaf = getattr(bible, "master_audio_turnover", None)
+    if existing_aaf is None or not getattr(existing_aaf, "scene_specs", None):
+        try:
+            from omni_director.tools.audio_aaf_turnover import compile_audio_turnover_manifest
+
+            bible.master_audio_turnover = compile_audio_turnover_manifest(
+                bible,
+                domain_profile=resolved_audio,
+                fps=fps,
+            )
+        except ImportError:
+            pass
+
+    master_aaf = getattr(bible, "master_audio_turnover", None)
+    aaf_list = list(getattr(master_aaf, "scene_specs", None) or []) if master_aaf is not None else []
+    aaf_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in aaf_list}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if not getattr(scene, "audio_turnover_spec", None) and master_aaf is not None:
+            matched_aaf = aaf_by_sc.get(sc_idx)
+            if matched_aaf is None and len(aaf_list) >= idx:
+                matched_aaf = aaf_list[idx - 1]
+            if matched_aaf is not None:
+                scene.audio_turnover_spec = matched_aaf.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -7408,6 +7726,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         conform_profile=get_domain_editorial_conform_profile(arch),
         brand_profile=get_domain_brand_guardrail_profile(arch),
     )
+    hydrate_dco_matrix_and_audio_turnover_specs(
+        bible,
+        dco_profile=get_domain_dco_matrix_profile(arch),
+        audio_profile=get_domain_audio_turnover_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -7682,6 +8005,8 @@ def create_bible(
         bible.master_insurance_wrap = None
         bible.master_editorial_conform = None
         bible.master_brand_revision = None
+        bible.master_dco_matrix = None
+        bible.master_audio_turnover = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -7709,6 +8034,8 @@ def create_bible(
             sc.scene_wrap_exposure_usd = None
             sc.conform_lock_spec = None
             sc.brand_safety_spec = None
+            sc.dco_participation_spec = None
+            sc.audio_turnover_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

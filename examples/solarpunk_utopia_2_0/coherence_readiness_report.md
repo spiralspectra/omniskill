@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `79a8bed18526a9980d9714f78eecc98cfcb42d429153423241c4c1f73624a43b`
+- **OTIO SHA-256**: `42e4e8064c2d62ff831ead3f67a0984d70b70eadce6b76e2568611597c4c0873`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 17 | 240 |
+| `V1_Picture_Master` | Video | 2 | 19 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 2 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 270 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 11-Pair Cross-Department Coherence Matrix
+## 13-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 6.0mm / 0.0T | <= 10.0mm / <= 1.5T | None |
@@ -33,3 +33,5 @@
 | `CHK-09-INSURANCE-WRAP-VARIANCE` | `insurance_wrap_vs_risk_budget` | `PASS` | coi_cleared=True, status=UNDER_BUDGET | all_coi_eo_cleared=True & wrap_status != OVERRUN_HOLD | None |
 | `CHK-10-EDITORIAL-CONFORM-TIMECODE` | `editorial_conform_vs_vfx_qc_timecode` | `PASS` | max_drift=0f, locked=True, scenes=2 | max_drift_frames=0 & conform_locked=True & VFX/QC aligned | None |
 | `CHK-11-BRAND-GUARDRAIL-PATCH-SYNC` | `brand_guardrail_vs_review_patch_sync` | `PASS` | score=100.0, blocks=0, applied_patches=0 | blocking_violations_count=0 & applied patches synced | None |
+| `CHK-12-DCO-MATRIX-RENDER-RIGHTS` | `dco_matrix_vs_render_rights` | `PASS` | variants=12, dedup_pct=81.2%, blocked=0 | all_variants_cleared=True & blocked_variants_count=0 & unique<=naive | None |
+| `CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM` | `audio_turnover_vs_editorial_conform` | `PASS` | sr=48000Hz, handle=120f, zero_drift=True | audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True | None |

@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Manifest Version**: `2.26.0`
+- **Manifest Version**: `2.27.0`
 - **Domain Archetype**: `automotive_robotics`
 - **Default Frame Handles**: `+12 / +12` frames
 - **Total VFX Shots / Mandays**: `2` shots / `2.80` mandays

@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — SEPHORA: London Pulse (Midnight Velvet)
 
-- **Manifest Version**: `2.26.0`
+- **Manifest Version**: `2.27.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Primary Power Source**: `studio_grid_clean`
 - **Recommended Generator / BESS Capacity**: `10.00 kVA` / `58.43 kWh`

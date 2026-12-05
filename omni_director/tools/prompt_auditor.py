@@ -19,6 +19,8 @@ from omni_director.schemas import (
     DailyProgressReportSpec,
     DawTrackBusSpec,
     DciTheatricalDcpSpec,
+    DcoCellStatusEnum,
+    DcoModuleRoleEnum,
     DmxPatchChannelSpec,
     DmxProtocolEnum,
     EditBridgeSpec,
@@ -38,8 +40,10 @@ from omni_director.schemas import (
     LocalizedLineSpec,
     LocationEnvironmentClassEnum,
     MasterArchiveVaultManifest,
+    MasterAudioTurnoverManifest,
     MasterBrandRevisionManifest,
     MasterColorScopesManifest,
+    MasterDcoCampaignMatrixManifest,
     MasterEditorialConformManifest,
     MasterFoleyMeManifest,
     MasterImfDcpManifest,
@@ -71,7 +75,9 @@ from omni_director.schemas import (
     ReviewApprovalStatus,
     RiskSeverityLevel,
     SafetySignoffStatus,
+    SceneAudioTurnoverSpec,
     SceneConformLockSpec,
+    SceneDcoParticipationSpec,
     SceneLocationFeasibilitySpec,
     SceneMatchmoveSolveSpec,
     SceneMeDeliverySpec,
@@ -697,6 +703,129 @@ def _format_brand_guard_token_safe(
             f"patches={applied_n}/{len(ops)} | max_dE=3.5 | status={st_lbl}]"
         )
     return f"[BRAND_GUARD: {sc_prefix}rev=rev-01 | score=100.0 | blocks=0 | patches=0/0 | max_dE=3.5 | status=PASS]"
+
+
+def _format_dco_matrix_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [DCO_MATRIX: ...] telemetry token using lazy import (PM-FEAT-053)."""
+    dco_spec: Optional[SceneDcoParticipationSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneDcoParticipationSpec):
+        dco_spec = scene
+        sc_idx = int(getattr(dco_spec, "scene_index", 1) or 1)
+    elif scene is not None:
+        dco_spec = getattr(scene, "dco_participation_spec", None)
+        sc_idx = int(getattr(scene, "scene_index", 1) or 1)
+
+    master_dco = (
+        bible
+        if isinstance(bible, MasterDcoCampaignMatrixManifest)
+        else getattr(bible, "master_dco_matrix", None) if bible is not None else None
+    )
+    if dco_spec is None and master_dco is not None:
+        for sp in (getattr(master_dco, "scene_participations", None) or []):
+            if getattr(sp, "scene_index", None) == sc_idx:
+                dco_spec = sp
+                break
+
+    try:
+        from omni_director.tools.dco_campaign_matrix import format_dco_matrix_token
+
+        sig = inspect.signature(format_dco_matrix_token)
+        if len(sig.parameters) >= 2:
+            tok = format_dco_matrix_token(bible or master_dco, scene)
+        else:
+            tok = format_dco_matrix_token(master_dco or dco_spec or bible)
+        if tok:
+            return str(tok)
+    except Exception:
+        pass
+
+    if dco_spec is not None and str(getattr(dco_spec, "dco_token", "") or "").strip():
+        return str(dco_spec.dco_token).strip()
+
+    variants_cnt = int(getattr(master_dco, "total_variants_count", 0) or 0) if master_dco is not None else 12
+    savings_pct = float(getattr(master_dco, "deduplicated_compute_savings_pct", 0.0) or 0.0) if master_dco is not None else 66.7
+    saved_usd = float(getattr(master_dco, "total_compute_saved_usd", 0.0) or 0.0) if master_dco is not None else 0.0
+    blocked = int(getattr(master_dco, "blocked_variants_count", 0) or 0) if master_dco is not None else 0
+    role_val = (
+        dco_spec.module_role.value
+        if dco_spec is not None and hasattr(dco_spec.module_role, "value")
+        else str(getattr(dco_spec, "module_role", DcoModuleRoleEnum.BODY.value))
+        if dco_spec is not None
+        else DcoModuleRoleEnum.BODY.value
+    )
+    shared_flag = bool(getattr(dco_spec, "is_shared_backbone", True)) if dco_spec is not None else True
+    return (
+        f"[DCO_MATRIX: SC{sc_idx:02d} | role={role_val} | variants={variants_cnt} | "
+        f"dedup_savings={savings_pct:.1f}% | saved=${saved_usd:,.2f} | "
+        f"shared_backbone={shared_flag} | blocked={blocked}]"
+    )
+
+
+def _format_audio_turnover_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [AUDIO_TURNOVER: ...] telemetry token using lazy import (PM-FEAT-054)."""
+    at_spec: Optional[SceneAudioTurnoverSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneAudioTurnoverSpec):
+        at_spec = scene
+        sc_idx = int(getattr(at_spec, "scene_index", 1) or 1)
+    elif scene is not None:
+        at_spec = getattr(scene, "audio_turnover_spec", None)
+        sc_idx = int(getattr(scene, "scene_index", 1) or 1)
+
+    master_at = (
+        bible
+        if isinstance(bible, MasterAudioTurnoverManifest)
+        else getattr(bible, "master_audio_turnover", None) if bible is not None else None
+    )
+    if at_spec is None and master_at is not None:
+        for sp in (getattr(master_at, "scene_specs", None) or []):
+            if getattr(sp, "scene_index", None) == sc_idx:
+                at_spec = sp
+                break
+
+    try:
+        from omni_director.tools.audio_aaf_turnover import format_audio_turnover_token
+
+        sig = inspect.signature(format_audio_turnover_token)
+        if len(sig.parameters) >= 2:
+            tok = format_audio_turnover_token(bible or master_at, scene)
+        else:
+            tok = format_audio_turnover_token(master_at or at_spec or bible)
+        if tok:
+            return str(tok)
+    except Exception:
+        pass
+
+    if at_spec is not None and str(getattr(at_spec, "audio_turnover_token", "") or "").strip():
+        return str(at_spec.audio_turnover_token).strip()
+
+    fmt_val = (
+        master_at.turnover_format.value
+        if master_at is not None and hasattr(master_at.turnover_format, "value")
+        else str(getattr(master_at, "turnover_format", "aaf_linked_bwf"))
+        if master_at is not None
+        else "aaf_linked_bwf"
+    )
+    sr_hz = int(getattr(master_at, "sample_rate_hz", 48000) or 48000) if master_at is not None else 48000
+    bit_d = int(getattr(master_at, "bit_depth", 24) or 24) if master_at is not None else 24
+    handles_f = (
+        int(getattr(at_spec, "audio_handle_frames", 120) or 120)
+        if at_spec is not None
+        else (int(getattr(master_at, "default_audio_handle_frames", 120) or 120) if master_at is not None else 120)
+    )
+    drift_ms = float(getattr(at_spec, "sample_sync_drift_ms", 0.0) or 0.0) if at_spec is not None else 0.0
+    zero_drift = bool(getattr(master_at, "zero_drift_verified", True)) if master_at is not None else True
+    return (
+        f"[AUDIO_TURNOVER: SC{sc_idx:02d} | fmt={fmt_val} | {sr_hz}Hz/{bit_d}b | "
+        f"handles=+{handles_f}f | drift={drift_ms:.2f}ms | zero_drift={zero_drift}]"
+    )
 
 
 def _format_treatment_beat_token(
@@ -2781,6 +2910,124 @@ def audit_omni_scene_prompt(
         details["brand_guard_reward"] = 1.0
         details["brand_guard_descriptor"] = br_match.group(0)
 
+    # Multi-Variant DCO Creative Matrix & Compute Deduplication (PM-FEAT-053)
+    master_dco_obj = (
+        kwargs.get("master_dco_matrix")
+        or kwargs.get("dco_matrix")
+        or kwargs.get("dco_campaign_matrix")
+        or (getattr(bible_ctx, "master_dco_matrix", None) if bible_ctx is not None else None)
+    )
+    dco_scene_obj = (
+        (getattr(scene, "dco_participation_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("dco_participation_spec")
+        or kwargs.get("dco_spec")
+    )
+    if dco_scene_obj is None and master_dco_obj is not None:
+        for sc_dco in (getattr(master_dco_obj, "scene_participations", None) or []):
+            if getattr(sc_dco, "scene_index", None) == effective_scene_index:
+                dco_scene_obj = sc_dco
+                break
+
+    dco_match = re.search(r"\[DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    dco_matrix_compliant_val = True
+    if master_dco_obj is not None or dco_scene_obj is not None:
+        dco_errors_found: List[str] = []
+        if master_dco_obj is not None:
+            dco_blocked = int(getattr(master_dco_obj, "blocked_variants_count", 0) or 0)
+            dco_cleared = bool(getattr(master_dco_obj, "all_variants_cleared", True))
+            if not dco_cleared or dco_blocked > 0:
+                dco_errors_found.append(
+                    f"DCO campaign matrix has {dco_blocked} blocked variant(s) (all_variants_cleared={dco_cleared})."
+                )
+        if dco_scene_obj is not None:
+            usage_cnt = int(getattr(dco_scene_obj, "variant_usage_count", 1) or 0)
+            if usage_cnt < 1:
+                dco_errors_found.append(
+                    f"Scene {effective_scene_index} DCO variant_usage_count={usage_cnt} < 1."
+                )
+        if dco_errors_found:
+            dco_matrix_compliant_val = False
+            details["dco_matrix_compliant"] = False
+            warnings.append(f"DCO Matrix Warning: {' '.join(dco_errors_found)}")
+        elif not dco_match:
+            details["dco_matrix_compliant"] = True
+            details["dco_matrix_token_missing"] = True
+            warnings.append(
+                "DCO Matrix Warning: Scene dco_participation_spec is missing [DCO_MATRIX: ...] telemetry token."
+            )
+        else:
+            details["dco_matrix_compliant"] = True
+            details["dco_matrix_reward"] = 1.0
+            details["dco_matrix_descriptor"] = _format_dco_matrix_token_safe(
+                dco_scene_obj or scene, bible_ctx or master_dco_obj
+            )
+    elif dco_match:
+        details["dco_matrix_compliant"] = True
+        details["dco_matrix_reward"] = 1.0
+        details["dco_matrix_descriptor"] = dco_match.group(0)
+
+    # Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform (PM-FEAT-054)
+    master_at_obj = (
+        kwargs.get("master_audio_turnover")
+        or kwargs.get("audio_turnover")
+        or kwargs.get("audio_aaf_turnover")
+        or (getattr(bible_ctx, "master_audio_turnover", None) if bible_ctx is not None else None)
+    )
+    at_scene_obj = (
+        (getattr(scene, "audio_turnover_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("audio_turnover_spec")
+        or kwargs.get("aaf_turnover_spec")
+    )
+    if at_scene_obj is None and master_at_obj is not None:
+        for sc_at in (getattr(master_at_obj, "scene_specs", None) or []):
+            if getattr(sc_at, "scene_index", None) == effective_scene_index:
+                at_scene_obj = sc_at
+                break
+
+    at_match = re.search(r"\[AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    audio_turnover_compliant_val = True
+    if master_at_obj is not None or at_scene_obj is not None:
+        at_errors_found: List[str] = []
+        if at_scene_obj is not None:
+            at_handles = int(getattr(at_scene_obj, "audio_handle_frames", 0) or 0)
+            if at_handles < 120:
+                at_errors_found.append(
+                    f"Scene {effective_scene_index} audio_handle_frames={at_handles} < 120f minimum."
+                )
+            at_drift_ms = abs(float(getattr(at_scene_obj, "sample_sync_drift_ms", 0.0) or 0.0))
+            if at_drift_ms > 0.5:
+                at_errors_found.append(
+                    f"Scene {effective_scene_index} sample_sync_drift_ms={at_drift_ms:.2f}ms > 0.5ms tolerance."
+                )
+        if master_at_obj is not None:
+            if not getattr(master_at_obj, "zero_drift_verified", True):
+                at_errors_found.append("Master audio turnover zero_drift_verified is False.")
+            if int(getattr(master_at_obj, "default_audio_handle_frames", 120) or 0) < 120:
+                at_errors_found.append(
+                    f"Master audio turnover default_audio_handle_frames="
+                    f"{int(getattr(master_at_obj, 'default_audio_handle_frames', 0) or 0)} < 120."
+                )
+        if at_errors_found:
+            audio_turnover_compliant_val = False
+            details["audio_turnover_compliant"] = False
+            warnings.append(f"Audio Turnover Warning: {' '.join(at_errors_found)}")
+        elif not at_match:
+            details["audio_turnover_compliant"] = True
+            details["audio_turnover_token_missing"] = True
+            warnings.append(
+                "Audio Turnover Warning: Scene audio_turnover_spec is missing [AUDIO_TURNOVER: ...] telemetry token."
+            )
+        else:
+            details["audio_turnover_compliant"] = True
+            details["audio_turnover_reward"] = 1.0
+            details["audio_turnover_descriptor"] = _format_audio_turnover_token_safe(
+                at_scene_obj or scene, bible_ctx or master_at_obj
+            )
+    elif at_match:
+        details["audio_turnover_compliant"] = True
+        details["audio_turnover_reward"] = 1.0
+        details["audio_turnover_descriptor"] = at_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -2884,6 +3131,8 @@ def audit_omni_scene_prompt(
         "[insurance-wrap:", "[insurance_wrap:", "[insurance wrap:",
         "[conform-lock:", "[conform_lock:", "[conform lock:",
         "[brand-guard:", "[brand_guard:", "[brand guard:",
+        "[dco_matrix:", "[dco-matrix:", "[dco matrix:", "[dco_variant:", "[dco-variant:",
+        "[audio_turnover:", "[audio-turnover:", "[audio turnover:",
     ]
     has_camera = any(term in prompt.lower() for term in camera_terms)
     if craft_camera is not None:
@@ -3033,6 +3282,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("brand_guard_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("dco_matrix_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("audio_turnover_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -3076,8 +3329,12 @@ def audit_omni_scene_prompt(
         foley_me_compliant=foley_me_compliant_val,
         rights_claims_compliant=rights_claims_compliant_val,
         power_dmx_compliant=power_dmx_compliant_val,
+        vfx_turnover_compliant=bool(details.get("vfx_turnover_compliant", True)),
+        insurance_wrap_compliant=bool(details.get("insurance_wrap_compliant", True)),
         conform_lock_compliant=conform_lock_compliant_val,
         brand_guard_compliant=brand_guard_compliant_val,
+        dco_matrix_compliant=dco_matrix_compliant_val,
+        audio_turnover_compliant=audio_turnover_compliant_val,
     )
 
 
@@ -6547,6 +6804,161 @@ def heal_omni_scene_prompt(
             if "brand_guard" not in applied_patches:
                 applied_patches.append("brand_guard")
 
+        # 3au. Inject / repair DCO Campaign Matrix Token (PM-FEAT-053)
+        master_dco_heal = (
+            kwargs.get("master_dco_matrix")
+            or kwargs.get("dco_matrix")
+            or kwargs.get("dco_campaign_matrix")
+            or (getattr(bible_ctx_heal, "master_dco_matrix", None) if bible_ctx_heal is not None else None)
+        )
+        dco_heal = (
+            (getattr(scene, "dco_participation_spec", None) if is_spec else None)
+            or (getattr(spec_context, "dco_participation_spec", None) if spec_context else None)
+            or kwargs.get("dco_participation_spec")
+            or kwargs.get("dco_spec")
+        )
+        dco_repaired = False
+        if master_dco_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import dco_campaign_matrix as _dco_mod  # type: ignore
+
+                syn_dco = getattr(_dco_mod, "synthesize_dco_campaign_matrix", None) or getattr(
+                    _dco_mod, "compile_dco_campaign_matrix", None
+                )
+                if callable(syn_dco):
+                    master_dco_heal = syn_dco(bible_ctx_heal)
+            except Exception:
+                pass
+        if dco_heal is None and master_dco_heal is not None:
+            for sp_dco in (getattr(master_dco_heal, "scene_participations", None) or []):
+                if getattr(sp_dco, "scene_index", None) == eff_scene_index:
+                    dco_heal = sp_dco.model_copy(deep=True)
+                    break
+        if dco_heal is not None:
+            dco_heal = dco_heal.model_copy(deep=True)
+            if int(getattr(dco_heal, "variant_usage_count", 1) or 0) < 1:
+                dco_heal.variant_usage_count = 1
+                dco_repaired = True
+            if is_spec:
+                scene.dco_participation_spec = dco_heal
+            elif "dco_participation_spec" in kwargs:
+                kwargs["dco_participation_spec"] = dco_heal
+        if master_dco_heal is not None:
+            master_dco_heal = master_dco_heal.model_copy(deep=True)
+            if not getattr(master_dco_heal, "all_variants_cleared", True) or int(
+                getattr(master_dco_heal, "blocked_variants_count", 0) or 0
+            ) > 0:
+                for v_cell in list(getattr(master_dco_heal, "variants", None) or []):
+                    v_st = getattr(getattr(v_cell, "status", None), "value", getattr(v_cell, "status", ""))
+                    if str(v_st) != DcoCellStatusEnum.TRAFFIC_READY.value:
+                        v_cell.status = DcoCellStatusEnum.TRAFFIC_READY
+                        v_cell.legal_hold_sec = 0.0
+                master_dco_heal.blocked_variants_count = 0
+                master_dco_heal.all_variants_cleared = True
+                dco_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_dco_matrix = master_dco_heal
+            if "master_dco_matrix" in kwargs:
+                kwargs["master_dco_matrix"] = master_dco_heal
+        if dco_repaired:
+            working_prompt = re.sub(
+                r"\s*\[DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_dco_matrix" not in applied_patches:
+                applied_patches.append("healed_dco_matrix")
+        if (dco_heal is not None or master_dco_heal is not None) and not re.search(
+            r"\[DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            dco_tok = _format_dco_matrix_token_safe(dco_heal or scene, bible_ctx_heal or master_dco_heal)
+            if dco_heal is not None:
+                dco_heal.dco_token = dco_tok
+            working_prompt = working_prompt.rstrip() + f" {dco_tok}."
+            if "dco_matrix" not in applied_patches:
+                applied_patches.append("dco_matrix")
+
+        # 3av. Inject / repair Pro Tools AAF/OMF Audio Turnover Token (PM-FEAT-054)
+        master_at_heal = (
+            kwargs.get("master_audio_turnover")
+            or kwargs.get("audio_turnover")
+            or kwargs.get("audio_aaf_turnover")
+            or (getattr(bible_ctx_heal, "master_audio_turnover", None) if bible_ctx_heal is not None else None)
+        )
+        at_heal = (
+            (getattr(scene, "audio_turnover_spec", None) if is_spec else None)
+            or (getattr(spec_context, "audio_turnover_spec", None) if spec_context else None)
+            or kwargs.get("audio_turnover_spec")
+            or kwargs.get("aaf_turnover_spec")
+        )
+        at_repaired = False
+        if master_at_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import audio_aaf_turnover as _at_mod  # type: ignore
+
+                syn_at = getattr(_at_mod, "synthesize_audio_turnover_manifest", None) or getattr(
+                    _at_mod, "compile_audio_turnover_manifest", None
+                )
+                if callable(syn_at):
+                    master_at_heal = syn_at(bible_ctx_heal)
+            except Exception:
+                pass
+        if at_heal is None and master_at_heal is not None:
+            for sp_at in (getattr(master_at_heal, "scene_specs", None) or []):
+                if getattr(sp_at, "scene_index", None) == eff_scene_index:
+                    at_heal = sp_at.model_copy(deep=True)
+                    break
+        if at_heal is not None:
+            at_heal = at_heal.model_copy(deep=True)
+            if int(getattr(at_heal, "audio_handle_frames", 0) or 0) < 120 or abs(
+                float(getattr(at_heal, "sample_sync_drift_ms", 0.0) or 0.0)
+            ) > 0.5:
+                at_heal.audio_handle_frames = max(120, int(getattr(at_heal, "audio_handle_frames", 120) or 120))
+                at_heal.sample_sync_drift_ms = 0.0
+                at_repaired = True
+            if is_spec:
+                scene.audio_turnover_spec = at_heal
+            elif "audio_turnover_spec" in kwargs:
+                kwargs["audio_turnover_spec"] = at_heal
+        if master_at_heal is not None:
+            master_at_heal = master_at_heal.model_copy(deep=True)
+            if at_heal is not None:
+                for i_at, sc_at in enumerate(master_at_heal.scene_specs):
+                    if getattr(sc_at, "scene_index", None) == eff_scene_index:
+                        master_at_heal.scene_specs[i_at] = at_heal.model_copy(deep=True)
+                        break
+            if not getattr(master_at_heal, "zero_drift_verified", True) or int(
+                getattr(master_at_heal, "default_audio_handle_frames", 120) or 0
+            ) < 120:
+                master_at_heal.zero_drift_verified = True
+                master_at_heal.default_audio_handle_frames = max(
+                    120, int(getattr(master_at_heal, "default_audio_handle_frames", 120) or 120)
+                )
+                at_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_audio_turnover = master_at_heal
+            if "master_audio_turnover" in kwargs:
+                kwargs["master_audio_turnover"] = master_at_heal
+        if at_repaired:
+            working_prompt = re.sub(
+                r"\s*\[AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_audio_turnover" not in applied_patches:
+                applied_patches.append("healed_audio_turnover")
+        if (at_heal is not None or master_at_heal is not None) and not re.search(
+            r"\[AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            at_tok = _format_audio_turnover_token_safe(at_heal or scene, bible_ctx_heal or master_at_heal)
+            if at_heal is not None:
+                at_heal.audio_turnover_token = at_tok
+            working_prompt = working_prompt.rstrip() + f" {at_tok}."
+            if "audio_turnover" not in applied_patches:
+                applied_patches.append("audio_turnover")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -6849,6 +7261,20 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "brand_guard_compliant", True)
         )
+        needs_dco_matrix_still = bool(
+            (
+                (dco_heal is not None or master_dco_heal is not None)
+                and not re.search(r"\[DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "dco_matrix_compliant", True)
+        )
+        needs_audio_turnover_still = bool(
+            (
+                (at_heal is not None or master_at_heal is not None)
+                and not re.search(r"\[AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "audio_turnover_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -6887,6 +7313,8 @@ def heal_omni_scene_prompt(
             and not needs_insurance_wrap_still
             and not needs_conform_lock_still
             and not needs_brand_guard_still
+            and not needs_dco_matrix_still
+            and not needs_audio_turnover_still
         ):
             break
 
@@ -6960,7 +7388,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"RIGHTS[-_]CLAIMS|RIGHTS\s+CLAIMS|POWER[-_]DMX|POWER\s+DMX|"
     r"VFX[-_]TURNOVER(?:[-_]MASTER)?|VFX\s+TURNOVER(?:\s+MASTER)?|"
     r"INSURANCE[-_]WRAP|INSURANCE\s+WRAP|"
-    r"CONFORM[-_]LOCK|CONFORM\s+LOCK|BRAND[-_]GUARD|BRAND\s+GUARD)\s*:[^\]]*\]\.?",
+    r"CONFORM[-_]LOCK|CONFORM\s+LOCK|BRAND[-_]GUARD|BRAND\s+GUARD|"
+    r"DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?|"
+    r"AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

@@ -18,9 +18,10 @@ logger = logging.getLogger("omni_director.nle_export")
 
 def _seconds_to_smpte_frames(seconds: float, fps: int = 24) -> str:
     """Format seconds as SMPTE timecode HH:MM:SS:FF at given fps."""
-    total_frames = max(0, int(round(seconds * fps)))
-    ff = total_frames % fps
-    total_seconds = total_frames // fps
+    safe_fps = max(1, int(round(fps or 24)))
+    total_frames = max(0, int(round(seconds * safe_fps)))
+    ff = total_frames % safe_fps
+    total_seconds = total_frames // safe_fps
     ss = total_seconds % 60
     mm = (total_seconds // 60) % 60
     hh = total_seconds // 3600
@@ -813,6 +814,20 @@ def export_all_nle_artifacts(
         res.update({k: str(v) for k, v in export_brand_revision_bundle(bible, out_path, **br_kwargs).items()})
     except Exception as exc:
         logger.warning("Brand revision bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.dco_campaign_matrix import export_dco_campaign_bundle
+        dco_kwargs = {"fps": fps} if "fps" in inspect.signature(export_dco_campaign_bundle).parameters else {}
+        res.update({k: str(v) for k, v in export_dco_campaign_bundle(bible, out_path, **dco_kwargs).items()})
+    except Exception as exc:
+        logger.warning("DCO campaign matrix bundle export skipped: %s", exc)
+
+    try:
+        from omni_director.tools.audio_aaf_turnover import export_audio_turnover_bundle
+        aaf_kwargs = {"fps": fps} if "fps" in inspect.signature(export_audio_turnover_bundle).parameters else {}
+        res.update({k: str(v) for k, v in export_audio_turnover_bundle(bible, out_path, **aaf_kwargs).items()})
+    except Exception as exc:
+        logger.warning("Audio AAF turnover bundle export skipped: %s", exc)
 
     if include_archive_vault:
         try:
