@@ -1,6 +1,6 @@
 # Production Insurance COI, Guild Fringe & Wrap Variance Report — Artisanal Japanese Culinary Ceremonial M
 
-- **Manifest Version**: `2.27.0`
+- **Manifest Version**: `2.28.0`
 - **Domain Archetype**: `culinary_asmr`
 - **All COI / E&O Endorsements Cleared**: `True` (`0` open block(s))
 - **Total Guild Fringes**: `$12,390.00`

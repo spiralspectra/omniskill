@@ -36,8 +36,11 @@ def _escape_js_template_literal(text: str) -> str:
     return re.sub(r"</(script)", r"<\/\1", escaped, flags=re.IGNORECASE)
 
 
-def _build_departmental_toolbar_html() -> str:
+def _build_departmental_toolbar_html(
+    dept_statuses: Optional[Dict[str, Tuple[str, str]]] = None,
+) -> str:
     """Builds the 5 accessible collapsible/pill department groups inside .hud-actions."""
+    statuses = dept_statuses or {}
     dept_groups: List[Tuple[str, str, str, str, str, str, List[str]]] = [
         (
             "camera",
@@ -191,6 +194,9 @@ def _build_departmental_toolbar_html() -> str:
     groups_html: List[str] = []
     for dept_id, icon, label, group_aria, tray_aria, extra_cls, launchers in dept_groups:
         launcher_count = len(launchers)
+        st_key, st_label = statuses.get(dept_id, ("pass", "PASS"))
+        st_key_norm = st_key if st_key in ("pass", "warn", "hold") else "pass"
+        st_label_esc = html_escape(str(st_label or "PASS"))
         tray_body = "\n".join(launchers)
         groups_html.append(
             f"""        <div class="dept-group" id="dept-group-{dept_id}" role="group" aria-label="{group_aria}">
@@ -198,6 +204,7 @@ def _build_departmental_toolbar_html() -> str:
             <span class="dept-pill-icon" aria-hidden="true">{icon}</span>
             <span>{label}</span>
             <span class="dept-count">{launcher_count}</span>
+            <span class="dept-status-badge dept-status-{st_key_norm}" data-dept-badge="{dept_id}" data-dept-status="{st_key_norm}" aria-label="{group_aria} status: {st_label_esc}" title="{group_aria} status: {st_label_esc}">{st_label_esc}</span>
             <span class="dept-caret" aria-hidden="true">▾</span>
           </button>
           <div class="dept-tray{extra_cls}" id="dept-tray-{dept_id}" role="group" aria-label="{tray_aria}" hidden>
@@ -211,7 +218,7 @@ def _build_departmental_toolbar_html() -> str:
       <div class="dept-toolbar" role="navigation" aria-label="Production Department HUD Launchers">
 {groups_joined}
 
-        <button type="button" class="btn-dof" id="btn-command-palette-animatic" onclick="toggleHudCommandPalette()" aria-label="HUD Palette [/]" aria-expanded="false" aria-controls="modal-hud-command-palette" title="Unified HUD Command Palette [/]">
+        <button type="button" class="btn-dof" id="btn-command-palette-animatic" onclick="toggleHudCommandPalette()" aria-label="HUD Palette [/ or ?]" aria-expanded="false" aria-controls="modal-hud-command-palette" title="Unified HUD Command Palette [/ or ?]">
           ⌘ HUD Palette [/]
         </button>
 
@@ -220,7 +227,7 @@ def _build_departmental_toolbar_html() -> str:
         </button>
       </div>
       <span class="hud-hotkeys" aria-label="Keyboard shortcuts guide">
-        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [#] Matchmove · [%] Prompt A/B · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
+        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [?] Palette · [#] Matchmove · [%] Prompt A/B · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
       </span>
     </div>"""
 
@@ -559,7 +566,9 @@ def build_v212_hud_bundle(
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 11px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -587,6 +596,30 @@ def build_v212_hud_bundle(
     .dept-pill-toggle[aria-expanded="true"] .dept-count {
       background: rgba(0, 240, 255, 0.2);
       color: var(--cyan-telemetry);
+    }
+    .dept-status-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .dept-status-pass {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .dept-status-warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border: 1px solid rgba(252, 211, 77, 0.45);
+    }
+    .dept-status-hold {
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+      border: 1px solid rgba(252, 165, 165, 0.45);
     }
     .dept-tray {
       position: absolute;
@@ -1348,6 +1381,39 @@ def build_v212_hud_bundle(
       }}
     }});
 
+    window.updateDeptStatusBadge = function(deptId, statusKey, label) {{
+      if (!deptId) return false;
+      const badge = document.querySelector('[data-dept-badge="' + deptId + '"]')
+        || document.querySelector('#dept-toggle-' + deptId + ' .dept-status-badge');
+      if (!badge) return false;
+      const norm = (statusKey === 'hold' || statusKey === 'warn' || statusKey === 'pass') ? statusKey : 'pass';
+      const txt = String(label || norm.toUpperCase());
+      badge.classList.remove('dept-status-pass', 'dept-status-warn', 'dept-status-hold');
+      badge.classList.add('dept-status-' + norm);
+      badge.setAttribute('data-dept-status', norm);
+      badge.setAttribute('aria-label', deptId + ' department status: ' + txt);
+      badge.setAttribute('title', deptId + ' department status: ' + txt);
+      badge.textContent = txt;
+      return true;
+    }};
+
+    window.syncDeptStatusBadges = function() {{
+      if (typeof REVIEW_STATE !== 'undefined' && REVIEW_STATE) {{
+        const st = String(REVIEW_STATE.overall_status || '').toLowerCase();
+        if (st === 'blocked' || st === 'rejected' || st === 'changes_requested' || st === 'hold') {{
+          window.updateDeptStatusBadge('delivery', 'hold', 'HOLD');
+        }} else if (REVIEW_STATE.ready_for_live_render) {{
+          window.updateDeptStatusBadge('delivery', 'pass', 'PASS');
+        }} else {{
+          window.updateDeptStatusBadge('delivery', 'warn', 'WARN');
+        }}
+      }}
+    }};
+
+    document.addEventListener('DOMContentLoaded', () => {{
+      if (typeof window.syncDeptStatusBadges === 'function') window.syncDeptStatusBadges();
+    }});
+
     function _isEditableElement(el) {{
       if (!el) return false;
       const tag = el.tagName ? el.tagName.toLowerCase() : '';
@@ -2101,8 +2167,40 @@ def build_v212_hud_bundle(
     }}
 """
 
+    cam_ok = bool(getattr(master_blocking, "continuity_passed", True))
+    color_ok = bool(getattr(bible, "color_palette", None) or getattr(bible, "master_color_look", None))
+    audio_ok = bool(
+        getattr(bible, "master_bgm", None)
+        or getattr(bible, "sonic_blueprint", None)
+        or getattr(bible, "master_audio_mixer", None)
+    )
+    safety_obj = getattr(bible, "master_safety", None) or getattr(bible, "safety_manifest", None)
+    prep_ok = not (safety_obj is not None and getattr(safety_obj, "safety_passed", True) is False)
+
+    review_status_val = str(
+        master_review.overall_status.value
+        if hasattr(master_review.overall_status, "value")
+        else master_review.overall_status
+    ).lower()
+    audit_reports = getattr(bundle, "audit_reports", None) or []
+    audit_failed = bool(audit_reports and any(getattr(r, "passed", True) is False for r in audit_reports))
+    if review_status_val in ("blocked", "rejected", "changes_requested", "hold"):
+        delivery_status: Tuple[str, str] = ("hold", "HOLD")
+    elif not bool(getattr(master_review, "ready_for_live_render", False)) or audit_failed:
+        delivery_status = ("warn", "WARN")
+    else:
+        delivery_status = ("pass", "PASS")
+
+    dept_statuses: Dict[str, Tuple[str, str]] = {
+        "camera": ("pass", "PASS") if cam_ok else ("warn", "WARN"),
+        "color": ("pass", "PASS") if color_ok else ("warn", "WARN"),
+        "audio": ("pass", "PASS") if audio_ok else ("warn", "WARN"),
+        "prep": ("pass", "PASS") if prep_ok else ("hold", "HOLD"),
+        "delivery": delivery_status,
+    }
+
     return {
-        "toolbar_actions_html": _build_departmental_toolbar_html(),
+        "toolbar_actions_html": _build_departmental_toolbar_html(dept_statuses=dept_statuses),
         "css": v212_css,
         "modals_html": v212_modals_html,
         "js": v212_js,

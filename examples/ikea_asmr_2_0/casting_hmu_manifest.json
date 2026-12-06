@@ -1,0 +1,221 @@
+{
+  "manifest_id": "CAST-ARCH-51C23C5A",
+  "domain_archetype": "architectural_sanctuary",
+  "union_signatory": "NON_UNION_COMMERCIAL",
+  "contracts": [
+    {
+      "talent_id": "TAL-01",
+      "character_or_role": "Ambient Spatial Resident / Double",
+      "contract_category": "hand_body_model",
+      "union_status": "Non-Union Commercial",
+      "taft_hartley_required": false,
+      "session_fee_usd": 2906.25,
+      "hazard_pay_usd": 0.0,
+      "holding_fee_13wk_usd": 290.62,
+      "dco_edit_multiplier": 1.18,
+      "dco_residual_surcharge_usd": 523.12,
+      "total_talent_cost_usd": 3719.99,
+      "c2pa_consent_verified": true,
+      "residual_status": "session_cleared",
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "hmu_looks": [
+    {
+      "look_id": "HMU-SC01-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 1,
+      "hmu_state": "clean_base",
+      "chair_time_minutes": 25,
+      "set_call_hhmm": "07:00",
+      "talent_call_hhmm": "06:35",
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#E2C6AE",
+      "delta_e_tolerance": 2.0,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC01 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+    },
+    {
+      "look_id": "HMU-SC02-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 2,
+      "hmu_state": "clean_base",
+      "chair_time_minutes": 25,
+      "set_call_hhmm": "07:00",
+      "talent_call_hhmm": "06:35",
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#E2C6AE",
+      "delta_e_tolerance": 2.0,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC02 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+    },
+    {
+      "look_id": "HMU-SC03-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 3,
+      "hmu_state": "clean_base",
+      "chair_time_minutes": 25,
+      "set_call_hhmm": "07:00",
+      "talent_call_hhmm": "06:35",
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#E2C6AE",
+      "delta_e_tolerance": 2.0,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC03 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+    },
+    {
+      "look_id": "HMU-SC04-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 4,
+      "hmu_state": "clean_base",
+      "chair_time_minutes": 25,
+      "set_call_hhmm": "07:00",
+      "talent_call_hhmm": "06:35",
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#E2C6AE",
+      "delta_e_tolerance": 2.0,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC04 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+    }
+  ],
+  "scene_casting": [
+    {
+      "scene_number": 1,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC01-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 1,
+          "hmu_state": "clean_base",
+          "chair_time_minutes": 25,
+          "set_call_hhmm": "07:00",
+          "talent_call_hhmm": "06:35",
+          "turnaround_hours": 13.0,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#E2C6AE",
+          "delta_e_tolerance": 2.0,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC01 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+        }
+      ],
+      "max_chair_minutes": 25,
+      "earliest_talent_call_hhmm": "06:35",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 930.0,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 2,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC02-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 2,
+          "hmu_state": "clean_base",
+          "chair_time_minutes": 25,
+          "set_call_hhmm": "07:00",
+          "talent_call_hhmm": "06:35",
+          "turnaround_hours": 13.0,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#E2C6AE",
+          "delta_e_tolerance": 2.0,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC02 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+        }
+      ],
+      "max_chair_minutes": 25,
+      "earliest_talent_call_hhmm": "06:35",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 930.0,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 3,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC03-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 3,
+          "hmu_state": "clean_base",
+          "chair_time_minutes": 25,
+          "set_call_hhmm": "07:00",
+          "talent_call_hhmm": "06:35",
+          "turnaround_hours": 13.0,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#E2C6AE",
+          "delta_e_tolerance": 2.0,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC03 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+        }
+      ],
+      "max_chair_minutes": 25,
+      "earliest_talent_call_hhmm": "06:35",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 930.0,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 4,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC04-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 4,
+          "hmu_state": "clean_base",
+          "chair_time_minutes": 25,
+          "set_call_hhmm": "07:00",
+          "talent_call_hhmm": "06:35",
+          "turnaround_hours": 13.0,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#E2C6AE",
+          "delta_e_tolerance": 2.0,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC04 continuity locked; Natural Daylight No-Makeup Matte Fidelity"
+        }
+      ],
+      "max_chair_minutes": 25,
+      "earliest_talent_call_hhmm": "06:35",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 930.0,
+      "residual_status": "session_cleared"
+    }
+  ],
+  "principals_count": 1,
+  "taft_hartley_count": 0,
+  "hmu_max_chair_minutes": 25,
+  "base_session_total_usd": 2906.25,
+  "holding_fees_total_usd": 290.62,
+  "dco_variants_linked": 12,
+  "dco_residual_multiplier_usd": 523.12,
+  "total_casting_cost_usd": 3719.99,
+  "aicp_section_h_cap_usd": 4940.0,
+  "turnaround_ok": true,
+  "all_c2pa_consented": true,
+  "residual_status": "session_cleared",
+  "casting_hmu_token": "[CASTING_HMU: id=CAST-ARCH-51C23C5A | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]"
+}

@@ -93,6 +93,9 @@ from omni_director.presets import (
     get_domain_dco_matrix_profile,
     get_domain_audio_turnover_profile,
     hydrate_dco_matrix_and_audio_turnover_specs,
+    get_domain_equipment_rental_profile,
+    get_domain_casting_hmu_profile,
+    hydrate_equipment_rental_and_casting_hmu_specs,
     get_domain_accessibility_spec,
     get_domain_imf_dcp_profile,
     get_domain_optical_lens,
@@ -490,6 +493,22 @@ from omni_director.schemas import (
     SceneAudioTurnoverSpec,
     PictureLockReconEventSpec,
     MasterAudioTurnoverManifest,
+    # PM-FEAT-055: Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics
+    RentalDepartmentEnum,
+    PrepCheckoutStatusEnum,
+    FilterTraySizeEnum,
+    EquipmentRentalLineSpec,
+    TruckBayLoadSpec,
+    SceneEquipmentPackageSpec,
+    MasterEquipmentRentalManifest,
+    # PM-FEAT-056: Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger
+    TalentContractCategoryEnum,
+    HmuContinuityStateEnum,
+    ResidualCycleStatusEnum,
+    TalentSessionContractSpec,
+    HmuLookContinuitySpec,
+    SceneCastingHmuSpec,
+    MasterCastingHmuManifest,
     load_bible_from_json,
 )
 from omni_director.telemetry import (
@@ -1058,6 +1077,33 @@ from omni_director.tools import (
     build_v227_hud_html,
     build_v227_hud_js,
     build_v227_hud_bundle,
+    # Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics (PM-FEAT-055)
+    format_equipment_rental_token,
+    synthesize_equipment_rental_manifest,
+    compile_equipment_rental_manifest,
+    synthesize_default_equipment_rental,
+    export_equipment_rental_json,
+    export_camera_ge_rental_po_csv,
+    export_prep_house_checkout_md,
+    export_truck_pack_load_csv,
+    export_equipment_rental_bundle,
+    # Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger (PM-FEAT-056)
+    format_casting_hmu_token,
+    synthesize_casting_hmu_manifest,
+    compile_casting_hmu_manifest,
+    synthesize_default_casting_hmu,
+    export_casting_hmu_json,
+    export_sag_session_residuals_csv,
+    export_hmu_continuity_bible_md,
+    export_talent_call_times_csv,
+    export_casting_hmu_bundle,
+    # Dark-Room Cinema v2.28.0 HUD (PM-FEAT-055 & PM-FEAT-056)
+    synthesize_v228_equipment_rental_state,
+    synthesize_v228_casting_hmu_state,
+    build_v228_hud_css,
+    build_v228_hud_html,
+    build_v228_hud_js,
+    build_v228_hud_bundle,
 )
 from omni_director.tools.motion_graphics import (
     compile_motion_graphics_manifest,
@@ -1085,7 +1131,7 @@ from omni_director.tools.otio_coherence import (
     reconcile_cross_department_conflicts,
 )
 
-__version__ = "2.27.0"
+__version__ = "2.28.0"
 
 __all__ = [
     # Top-Level Runner & Config
@@ -1138,6 +1184,9 @@ __all__ = [
     "get_domain_dco_matrix_profile",
     "get_domain_audio_turnover_profile",
     "hydrate_dco_matrix_and_audio_turnover_specs",
+    "get_domain_equipment_rental_profile",
+    "get_domain_casting_hmu_profile",
+    "hydrate_equipment_rental_and_casting_hmu_specs",
     "get_domain_accessibility_spec",
     "get_domain_imf_dcp_profile",
     "get_domain_optical_lens",
@@ -2126,6 +2175,47 @@ __all__ = [
     "build_v227_hud_html",
     "build_v227_hud_js",
     "build_v227_hud_bundle",
+    # Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics (PM-FEAT-055)
+    "RentalDepartmentEnum",
+    "PrepCheckoutStatusEnum",
+    "FilterTraySizeEnum",
+    "EquipmentRentalLineSpec",
+    "TruckBayLoadSpec",
+    "SceneEquipmentPackageSpec",
+    "MasterEquipmentRentalManifest",
+    "format_equipment_rental_token",
+    "synthesize_equipment_rental_manifest",
+    "compile_equipment_rental_manifest",
+    "synthesize_default_equipment_rental",
+    "export_equipment_rental_json",
+    "export_camera_ge_rental_po_csv",
+    "export_prep_house_checkout_md",
+    "export_truck_pack_load_csv",
+    "export_equipment_rental_bundle",
+    # Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger (PM-FEAT-056)
+    "TalentContractCategoryEnum",
+    "HmuContinuityStateEnum",
+    "ResidualCycleStatusEnum",
+    "TalentSessionContractSpec",
+    "HmuLookContinuitySpec",
+    "SceneCastingHmuSpec",
+    "MasterCastingHmuManifest",
+    "format_casting_hmu_token",
+    "synthesize_casting_hmu_manifest",
+    "compile_casting_hmu_manifest",
+    "synthesize_default_casting_hmu",
+    "export_casting_hmu_json",
+    "export_sag_session_residuals_csv",
+    "export_hmu_continuity_bible_md",
+    "export_talent_call_times_csv",
+    "export_casting_hmu_bundle",
+    # Dark-Room Cinema v2.28.0 HUD (PM-FEAT-055 & PM-FEAT-056)
+    "synthesize_v228_equipment_rental_state",
+    "synthesize_v228_casting_hmu_state",
+    "build_v228_hud_css",
+    "build_v228_hud_html",
+    "build_v228_hud_js",
+    "build_v228_hud_bundle",
     # Prompt Auditor Clean Prose & Inter-Scene Continuity
     "audit_bible_inter_scene_continuity",
     "compile_clean_omni_prompt",

@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 19,
+      "marker_count": 21,
       "total_frames_24fps": 240
     },
     {
@@ -45,7 +45,7 @@
       "kind": "Audio",
       "clip_count": 2,
       "marker_count": 1,
-      "total_frames_24fps": 272
+      "total_frames_24fps": 240
     },
     {
       "track_name": "A5_Audio_Description",
@@ -211,12 +211,36 @@
       "expected_bound": "audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-14-EQUIPMENT-RENTAL-BUDGET-COI",
+      "pair": "equipment_rental_vs_budget_coi",
+      "status": "pass",
+      "source_spec": "master_equipment_rental (PM-FEAT-055)",
+      "target_spec": "master_insurance_wrap (EQUIPMENT_FLOATER) / master_aicp_bid (Section E)",
+      "delta_summary": "Equipment replacement value within Equipment Floater COI and rental cost within AICP Section E",
+      "measured_value": "repl=$620,000 <= COI=$1,000,000, rental=$12,600 vs SecE=$17,290",
+      "expected_bound": "replacement_value <= Equipment Floater COI & rental_cost <= AICP Section E",
+      "auto_reconcilable": false,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-15-CASTING-HMU-DCO-TURNAROUND",
+      "pair": "casting_hmu_vs_dco_turnaround",
+      "status": "pass",
+      "source_spec": "master_casting_hmu (PM-FEAT-056)",
+      "target_spec": "master_dco_matrix / master_aicp_bid (Section H) / SAG-AFTRA 12h turnaround",
+      "delta_summary": "HMU call offsets satisfy 12h SAG-AFTRA turnaround, C2PA likeness consented, and DCO residuals within AICP Section H",
+      "measured_value": "turnaround_ok=True, c2pa=True, cost=$2,820 vs SecH=$3,705",
+      "expected_bound": "turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd",
+      "auto_reconcilable": false,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "40f2106bed1f75f1a4593e4b6b8fd2d1980ab5be3d9931ef16aa1c491692c6d8",
+  "otio_sha256": "b7c5cb90142719edd30582e3f3ffe81160aca5270653f47d40b4d99c1d450833",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=40f2106bed1f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=b7c5cb901427][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

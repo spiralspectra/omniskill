@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import inspect
 import json
 import logging
@@ -426,7 +427,7 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), and Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover) through v2.27.0")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), and talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu) through v2.28.0")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
@@ -462,8 +463,10 @@ def handle_export(args_list: List[str]) -> int:
             "brand-guardrail", "revision-patch", "brand-revision",
             "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
             "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
+            "equipment-rental", "equipment-json", "rental-po-csv", "prep-checkout-md", "truck-pack-csv",
+            "casting-hmu", "casting-hmu-json", "sag-residuals-csv", "hmu-bible-md", "talent-calls-csv",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -657,6 +660,18 @@ def handle_export(args_list: List[str]) -> int:
     aaf_group.add_argument("--pro-tools-csv", action="store_true", help="Export Pro Tools DAW Track & Bus Routing Sheet CSV (pro_tools_track_sheet.csv)")
     aaf_group.add_argument("--recon-changelist-edl", action="store_true", help="Export Picture-Lock Re-Conform Changelist EDL (picture_lock_changelist.edl)")
     aaf_group.add_argument("--audio-turnover-md", action="store_true", help="Export Pro Tools AAF Audio Turnover & Re-Conform Spec Markdown (audio_turnover_spec.md)")
+    equip_group = parser.add_argument_group("Export Subsystem: Camera/G&E Equipment Rental, Prep-House Checkout & Truck Pack (PM-FEAT-055)")
+    equip_group.add_argument("--equipment-rental", action="store_true", help="Export full Equipment Rental & Truck Pack bundle (equipment_rental_manifest.json, camera_ge_rental_po.csv, prep_house_checkout_checklist.md, truck_pack_load_sheet.csv)")
+    equip_group.add_argument("--equipment-json", action="store_true", help="Export Equipment Rental manifest JSON (equipment_rental_manifest.json)")
+    equip_group.add_argument("--rental-po-csv", action="store_true", help="Export Camera/G&E Rental Purchase Order CSV (camera_ge_rental_po.csv)")
+    equip_group.add_argument("--prep-checkout-md", action="store_true", help="Export Prep-House Checkout & Bench QC Checklist Markdown (prep_house_checkout_checklist.md)")
+    equip_group.add_argument("--truck-pack-csv", action="store_true", help="Export Grip/Electric & Camera Truck Pack Load Sheet CSV (truck_pack_load_sheet.csv)")
+    cast_group = parser.add_argument_group("Export Subsystem: Talent Casting, HMU Chair-Time & SAG-AFTRA Session Residuals (PM-FEAT-056)")
+    cast_group.add_argument("--casting-hmu", action="store_true", help="Export full Talent Casting, HMU Continuity & SAG Residuals bundle (casting_hmu_manifest.json, sag_session_residual_ledger.csv, hmu_continuity_bible.md, talent_call_times_schedule.csv)")
+    cast_group.add_argument("--casting-hmu-json", action="store_true", help="Export Talent Casting & HMU manifest JSON (casting_hmu_manifest.json)")
+    cast_group.add_argument("--sag-residuals-csv", action="store_true", help="Export SAG-AFTRA Session & DCO Residual Ledger CSV (sag_session_residual_ledger.csv)")
+    cast_group.add_argument("--hmu-bible-md", action="store_true", help="Export HMU Continuity & Look-Book Bible Markdown (hmu_continuity_bible.md)")
+    cast_group.add_argument("--talent-calls-csv", action="store_true", help="Export Talent Call-Time & Turnaround Compliance Schedule CSV (talent_call_times_schedule.csv)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, choices=[24, 25, 30, 48, 60], help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -1418,6 +1433,114 @@ def handle_export(args_list: List[str]) -> int:
         exported_files[export_key] = str(p.resolve())
         return True
 
+    _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
+        "equipment-rental": {
+            "module": "omni_director.tools.equipment_rental",
+            "label": "Equipment Rental",
+            "bundle_fn": "export_equipment_rental_bundle",
+            "manifest_attr": "master_equipment_rental",
+            "compilers": (
+                "compile_equipment_rental_manifest",
+                "synthesize_equipment_rental_manifest",
+                "synthesize_default_equipment_rental",
+            ),
+            "artifacts": {
+                "equipment-json": ("export_equipment_rental_json", "equipment_rental_manifest.json", "equipment_rental_manifest_json"),
+                "rental-po-csv": ("export_camera_ge_rental_po_csv", "camera_ge_rental_po.csv", "camera_ge_rental_po_csv"),
+                "prep-checkout-md": ("export_prep_house_checkout_md", "prep_house_checkout_checklist.md", "prep_house_checkout_checklist_md"),
+                "truck-pack-csv": ("export_truck_pack_load_csv", "truck_pack_load_sheet.csv", "truck_pack_load_sheet_csv"),
+            },
+        },
+        "casting-hmu": {
+            "module": "omni_director.tools.casting_hmu_residuals",
+            "label": "Casting, HMU & SAG Residuals",
+            "bundle_fn": "export_casting_hmu_bundle",
+            "manifest_attr": "master_casting_hmu",
+            "compilers": (
+                "compile_casting_hmu_manifest",
+                "synthesize_casting_hmu_manifest",
+                "synthesize_default_casting_hmu",
+            ),
+            "artifacts": {
+                "casting-hmu-json": ("export_casting_hmu_json", "casting_hmu_manifest.json", "casting_hmu_manifest_json"),
+                "sag-residuals-csv": ("export_sag_session_residuals_csv", "sag_session_residual_ledger.csv", "sag_session_residual_ledger_csv"),
+                "hmu-bible-md": ("export_hmu_continuity_bible_md", "hmu_continuity_bible.md", "hmu_continuity_bible_md"),
+                "talent-calls-csv": ("export_talent_call_times_csv", "talent_call_times_schedule.csv", "talent_call_times_schedule_csv"),
+            },
+        },
+    }
+
+    def _export_optional_subsystem_bundle_guarded(subsystem_key: str) -> bool:
+        cfg_spec = _OPTIONAL_SUBSYSTEM_SPECS[subsystem_key]
+        try:
+            mod = importlib.import_module(cfg_spec["module"])
+        except ImportError as exc:
+            print(f"Error: {cfg_spec['label']} module not available: {exc}", file=sys.stderr)
+            return False
+        export_fn = getattr(mod, cfg_spec["bundle_fn"])
+        sig_params = inspect.signature(export_fn).parameters
+        kwargs: Dict[str, Any] = {"fps": int(args.fps)} if "fps" in sig_params else {}
+        files = export_fn(bible, out_dir, **kwargs)
+        exported_files.update({k: str(Path(v).resolve()) for k, v in files.items()})
+        return True
+
+    def _write_optional_subsystem_artifact(subsystem_key: str, kind: str) -> bool:
+        cfg_spec = _OPTIONAL_SUBSYSTEM_SPECS[subsystem_key]
+        try:
+            mod = importlib.import_module(cfg_spec["module"])
+        except ImportError as exc:
+            print(f"Error: {cfg_spec['label']} module not available: {exc}", file=sys.stderr)
+            return False
+
+        manifest = getattr(bible, cfg_spec["manifest_attr"], None)
+        if manifest is None:
+            for comp_name in cfg_spec["compilers"]:
+                comp_fn = getattr(mod, comp_name, None)
+                if comp_fn is not None:
+                    c_sig = inspect.signature(comp_fn).parameters
+                    c_kwargs = {"fps": int(args.fps)} if "fps" in c_sig else {}
+                    manifest = comp_fn(bible, **c_kwargs)
+                    break
+
+        art_spec = cfg_spec["artifacts"].get(kind)
+        if art_spec is None:
+            return _export_optional_subsystem_bundle_guarded(subsystem_key)
+        fn_name, filename, export_key = art_spec
+        fn = getattr(mod, fn_name, None)
+        if fn is None:
+            return _export_optional_subsystem_bundle_guarded(subsystem_key)
+
+        sig_params = inspect.signature(fn).parameters
+        if any(p_name in sig_params for p_name in ("output_dir", "out_dir", "output_path", "file_path")):
+            target = out_dir if ("output_dir" in sig_params or "out_dir" in sig_params) else (out_dir / filename)
+            call_kwargs: Dict[str, Any] = {}
+            if "fps" in sig_params:
+                call_kwargs["fps"] = int(args.fps)
+            if "manifest" in sig_params and manifest is not None:
+                call_kwargs["manifest"] = manifest
+            res_p = fn(bible, target, **call_kwargs) if "bible" in sig_params else fn(target, **call_kwargs)
+            exported_files[export_key] = str(Path(res_p if isinstance(res_p, (str, Path)) else target).resolve())
+            return True
+
+        fn_kwargs: Dict[str, Any] = {"fps": int(args.fps)} if "fps" in sig_params else {}
+        if "bible" in sig_params:
+            if "manifest" in sig_params and manifest is not None:
+                fn_kwargs["manifest"] = manifest
+            result = fn(bible, **fn_kwargs)
+        elif manifest is not None:
+            result = fn(manifest, **fn_kwargs)
+        else:
+            result = fn(bible, **fn_kwargs)
+
+        if isinstance(result, Path):
+            exported_files[export_key] = str(result.resolve())
+            return True
+
+        p = out_dir / filename
+        p.write_text(str(result), encoding="utf-8")
+        exported_files[export_key] = str(p.resolve())
+        return True
+
     if fmt == "all":
         exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
         srt_path = out_dir / "subtitles.srt"
@@ -1702,6 +1825,15 @@ def handle_export(args_list: List[str]) -> int:
     elif fmt in ("audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md"):
         if not _write_audio_turnover_artifact(fmt):
             return 1
+    elif fmt in _OPTIONAL_SUBSYSTEM_SPECS:
+        if not _export_optional_subsystem_bundle_guarded(fmt):
+            return 1
+    else:
+        for _sub_key, _sub_cfg in _OPTIONAL_SUBSYSTEM_SPECS.items():
+            if fmt in _sub_cfg["artifacts"]:
+                if not _write_optional_subsystem_artifact(_sub_key, fmt):
+                    return 1
+                break
 
     # Process explicit granular artifact flags if requested (guarded against redundant --format all overwrites)
     if args.dof_chart and fmt not in ("all", "dof"):
@@ -1840,6 +1972,10 @@ def handle_export(args_list: List[str]) -> int:
         p06.write_text(generate_cutdown_edl(bible, CutdownFormatType.BUMPER_06S, fps=args.fps), encoding="utf-8")
         exported_files["cutdown_15s_edl"] = str(p15.resolve())
         exported_files["cutdown_06s_edl"] = str(p06.resolve())
+        if float(getattr(bible, "total_runtime_seconds", 0) or 0) >= 30:
+            p30 = out_dir / "cutdown_30s.edl"
+            p30.write_text(generate_cutdown_edl(bible, CutdownFormatType.CUTDOWN_30S, fps=args.fps), encoding="utf-8")
+            exported_files["cutdown_30s_edl"] = str(p30.resolve())
     if args.reframe_fcpxml and fmt not in ("all", "reframe"):
         p = out_dir / "reframe_9x16.fcpxml"
         p.write_text(generate_reframe_fcpxml(bible, fps=args.fps), encoding="utf-8")
@@ -2307,6 +2443,19 @@ def handle_export(args_list: List[str]) -> int:
         if args.audio_turnover_md and fmt != "audio-turnover-md":
             if not _write_audio_turnover_artifact("audio-turnover-md"):
                 return 1
+    for _sub_key, _sub_bundle_flag in (
+        ("equipment-rental", args.equipment_rental),
+        ("casting-hmu", args.casting_hmu),
+    ):
+        if _sub_bundle_flag and fmt not in ("all", _sub_key):
+            if not _export_optional_subsystem_bundle_guarded(_sub_key):
+                return 1
+        elif not _sub_bundle_flag and fmt not in ("all", _sub_key):
+            for _art_fmt in _OPTIONAL_SUBSYSTEM_SPECS[_sub_key]["artifacts"]:
+                _flag_attr = _art_fmt.replace("-", "_")
+                if getattr(args, _flag_attr, False) and fmt != _art_fmt:
+                    if not _write_optional_subsystem_artifact(_sub_key, _art_fmt):
+                        return 1
     if args.archive_vault and fmt not in ("all", "archive-vault"):
         from omni_director.tools.archive_vault import export_archive_vault_bundle
         av_manifest = _resolve_archive_vault_manifest()
@@ -2502,6 +2651,7 @@ def handle_diff(args_list: List[str]) -> int:
         (out_dir / "bible_revision_diff.md").write_text(
             export_bible_revision_diff_md(diff_report), encoding="utf-8"
         )
+        targ_bible_obj = None
         if args.audio_recon:
             try:
                 from omni_director.tools import audio_aaf_turnover as aaf_mod
@@ -2515,10 +2665,16 @@ def handle_diff(args_list: List[str]) -> int:
                     c_kwargs = {"baseline_bible": base_bible_obj} if "baseline_bible" in c_sig else {}
                     aaf_manifest = comp_fn(targ_bible_obj, **c_kwargs)
                     json_fn = getattr(aaf_mod, "export_audio_turnover_json", None)
+                    csv_fn = getattr(aaf_mod, "export_pro_tools_track_sheet_csv", None)
                     edl_fn = getattr(aaf_mod, "export_picture_lock_changelist_edl", None)
+                    md_fn = getattr(aaf_mod, "export_audio_turnover_spec_md", None)
                     if json_fn is not None:
                         (out_dir / "audio_aaf_turnover.json").write_text(
                             json_fn(aaf_manifest), encoding="utf-8"
+                        )
+                    if csv_fn is not None:
+                        (out_dir / "pro_tools_track_sheet.csv").write_text(
+                            csv_fn(aaf_manifest), encoding="utf-8"
                         )
                     if edl_fn is not None:
                         e_sig = inspect.signature(edl_fn).parameters
@@ -2528,8 +2684,33 @@ def handle_diff(args_list: List[str]) -> int:
                         else:
                             edl_txt = edl_fn(aaf_manifest)
                         (out_dir / "picture_lock_changelist.edl").write_text(edl_txt, encoding="utf-8")
+                    if md_fn is not None:
+                        (out_dir / "audio_turnover_spec.md").write_text(
+                            md_fn(aaf_manifest), encoding="utf-8"
+                        )
             except Exception as exc:
                 print(f"Warning: audio recon generation skipped: {exc}", file=sys.stderr)
+        if (out_dir / "archive_vault_manifest.json").is_file():
+            try:
+                from omni_director.tools.archive_vault import (
+                    compile_archive_vault_manifest,
+                    export_archive_vault_bundle,
+                )
+                if targ_bible_obj is None:
+                    targ_bible_obj = load_bible_from_json(str(targ_path))
+                av_profile = None
+                try:
+                    from omni_director.presets import get_domain_archive_vault_profile
+                    av_profile = get_domain_archive_vault_profile(targ_bible_obj)
+                except Exception:
+                    av_profile = None
+                fresh_vault_manifest = compile_archive_vault_manifest(
+                    targ_bible_obj, output_dir=out_dir, domain_profile=av_profile
+                )
+                targ_bible_obj.master_archive_vault = fresh_vault_manifest
+                export_archive_vault_bundle(targ_bible_obj, out_dir, manifest=fresh_vault_manifest)
+            except Exception as exc:
+                print(f"Warning: archive vault refresh skipped: {exc}", file=sys.stderr)
         telemetry_path = out_dir / "telemetry.json"
         if telemetry_path.is_file():
             from omni_director.telemetry import RuntimeTelemetry

@@ -1,0 +1,193 @@
+{
+  "manifest_id": "EQ-CULI-DA26E8F7",
+  "domain_archetype": "culinary_asmr",
+  "prep_house_name": "AbelCine Tabletop & Cinebot House",
+  "shoot_days": 1,
+  "three_day_week_factor": 0.5,
+  "line_items": [
+    {
+      "line_id": "EQ-CAM-01",
+      "department": "camera",
+      "item_name": "Phantom Flex 4K + RED V-Raptor VV Body + Zeiss Supreme 100mm Macro + Laowa 24mm Probe",
+      "vendor_house": "AbelCine Tabletop & Cinebot House",
+      "quantity": 1,
+      "daily_rate_usd": 5800.0,
+      "three_day_week_cost_usd": 2900.0,
+      "replacement_value_usd": 195000.0,
+      "weight_kg": 110.0,
+      "volume_m3": 2.8,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-CAM-02",
+      "department": "camera",
+      "item_name": "Hot-Spare Backup Camera Body & Wireless FIZ Kit (AbelCine Tabletop & Cinebot House)",
+      "vendor_house": "AbelCine Tabletop & Cinebot House",
+      "quantity": 1,
+      "daily_rate_usd": 2200.0,
+      "three_day_week_cost_usd": 1100.0,
+      "replacement_value_usd": 78000.0,
+      "weight_kg": 42.0,
+      "volume_m3": 1.1,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-RIG-01",
+      "department": "specialty_rig",
+      "item_name": "Bolt High-Speed Cinebot (3m Precision Track)",
+      "vendor_house": "AbelCine Tabletop & Cinebot House",
+      "quantity": 1,
+      "daily_rate_usd": 8400.0,
+      "three_day_week_cost_usd": 4200.0,
+      "replacement_value_usd": 165000.0,
+      "weight_kg": 680.0,
+      "volume_m3": 8.4,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-GRP-01",
+      "department": "grip",
+      "item_name": "3-Ton Silent BESS Grip & Electric + Dedolight DLED9 / LiteMat 4 — Grip Package",
+      "vendor_house": "AbelCine Tabletop & Cinebot House",
+      "quantity": 1,
+      "daily_rate_usd": 2800.0,
+      "three_day_week_cost_usd": 1400.0,
+      "replacement_value_usd": 58000.0,
+      "weight_kg": 1150.0,
+      "volume_m3": 11.5,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-ELC-01",
+      "department": "electric",
+      "item_name": "3-Ton Silent BESS Grip & Electric + Dedolight DLED9 / LiteMat 4 — Lighting & Silent 0dBA BESS Lithium Cart (120V)",
+      "vendor_house": "AbelCine Tabletop & Cinebot House",
+      "quantity": 1,
+      "daily_rate_usd": 4200.0,
+      "three_day_week_cost_usd": 2100.0,
+      "replacement_value_usd": 82000.0,
+      "weight_kg": 980.0,
+      "volume_m3": 10.2,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-DIT-01",
+      "department": "dit_media",
+      "item_name": "Dual-RAID DIT Cart & 2048GB Certified Media Mag Pool",
+      "vendor_house": "AbelCine Tabletop & Cinebot House",
+      "quantity": 1,
+      "daily_rate_usd": 1800.0,
+      "three_day_week_cost_usd": 900.0,
+      "replacement_value_usd": 42000.0,
+      "weight_kg": 85.0,
+      "volume_m3": 1.8,
+      "filter_tray_size": null,
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "truck_bays": [
+    {
+      "bay_id": "BAY-01",
+      "truck_role": "Camera & DIT Climate Cube",
+      "assigned_departments": [
+        "camera",
+        "dit_media"
+      ],
+      "gross_weight_kg": 237.0,
+      "max_payload_kg": 2500.0,
+      "volume_m3": 5.7,
+      "max_volume_m3": 24.0,
+      "utilization_pct": 9.5,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-02",
+      "truck_role": "3-Ton Silent BESS Grip & Electric",
+      "assigned_departments": [
+        "grip",
+        "electric"
+      ],
+      "gross_weight_kg": 2810.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 30.1,
+      "max_volume_m3": 34.0,
+      "utilization_pct": 62.4,
+      "straps_hazmat_ok": true
+    }
+  ],
+  "scene_packages": [
+    {
+      "scene_number": 1,
+      "focal_length_mm": 100.0,
+      "anamorphic_squeeze": 1.0,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 1024.0,
+      "required_redundancy_gb": 3.52,
+      "redundancy_ratio": 581.82,
+      "package_weight_kg": 1523.5,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 6300.0,
+      "notes": "Tray mattebox_4x565 for 100mm @ 1x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 2,
+      "focal_length_mm": 100.0,
+      "anamorphic_squeeze": 1.0,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 1024.0,
+      "required_redundancy_gb": 3.52,
+      "redundancy_ratio": 581.82,
+      "package_weight_kg": 1523.5,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 6300.0,
+      "notes": "Tray mattebox_4x565 for 100mm @ 1x; kinetic/aerial spare bodies=1"
+    }
+  ],
+  "total_line_items_count": 6,
+  "total_rental_cost_usd": 12600.0,
+  "aicp_section_e_cap_usd": 17290.0,
+  "total_replacement_value_usd": 620000.0,
+  "coi_equipment_floater_limit_usd": 1000000.0,
+  "coi_cap_ok": true,
+  "total_weight_kg": 3047.0,
+  "truck_stalls_allocated": 2,
+  "truck_pack_utilization_pct": 33.9,
+  "all_vignette_clear": true,
+  "all_mag_redundancy_ok": true,
+  "all_spare_bodies_ok": true,
+  "checkout_status": "cleared",
+  "rental_token": "[EQUIPMENT_RENTAL: id=EQ-CULI-DA26E8F7 | house=AbelCine Tabletop & Cinebot House | cost=$12,600/17,290 | coi=$620,000/1,000,000 | stalls=2 | wt=3047kg | vignette=True | mags=True | spares=True | status=cleared]"
+}

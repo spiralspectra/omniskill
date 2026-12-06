@@ -1,6 +1,6 @@
 {
-  "version": "2.27.0",
-  "timestamp": "2026-12-05T09:39:36.007938+00:00",
+  "version": "2.28.0",
+  "timestamp": "2026-12-06T09:44:17.431210+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1017,6 +1017,56 @@
         "omni_director/__init__.py"
       ],
       "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-055",
+      "title": "Camera, Grip & Electric (G&E) Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics Engine",
+      "problem_statement": "Line producers, 1st ACs, gaffers, and key grips lack a unified Camera & G&E equipment rental engine that validates 3-day week pricing against AICP Section E, optical filter-tray vignette clearance, >=2.0x media mag redundancy, hot-spare camera bodies, Equipment Floater COI limits, and truck-bay payload/cubic volume utilization.",
+      "proposed_solution": "Implement RentalDepartmentEnum, PrepCheckoutStatusEnum, FilterTraySizeEnum, EquipmentRentalLineSpec, TruckBayLoadSpec, SceneEquipmentPackageSpec, and MasterEquipmentRentalManifest schemas (master_equipment_rental / scene.equipment_package_spec); omni_director.tools.equipment_rental (format_equipment_rental_token, synthesize_equipment_rental_manifest, compile_equipment_rental_manifest, export_equipment_rental_json, export_camera_ge_rental_po_csv, export_prep_house_checkout_md, export_truck_pack_load_csv, export_equipment_rental_bundle); 6-domain calibration via get_domain_equipment_rental_profile(); [EQUIPMENT_RENTAL: ...] telemetry token stripping; OTIO EQUIPMENT_RENTAL_VS_BUDGET_COI (CHK-14) coherence check; and the Equipment Rental & Truck-Pack HUD (#modal-equipment-rental, #btn-equipment-rental-animatic, #equipment-truck-pack-svg, Command Palette 'equipmentrental', hotkey '<').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/equipment_rental.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v228.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-056",
+      "title": "Casting Roster, Hair/Makeup/Prosthetics (HMU) Continuity & SAG-AFTRA Session/Residual Ledger Engine",
+      "problem_statement": "Producers, 1st ADs, HMU department heads, and talent payroll coordinators lack an integrated casting & HMU continuity ledger connecting chair-time call offsets, >=12.0h SAG-AFTRA turnaround locks, C2PA likeness consent gates, 13-week holding fees, and DCO variant edit residual multipliers against AICP Section H caps.",
+      "proposed_solution": "Implement TalentContractCategoryEnum, HmuContinuityStateEnum, ResidualCycleStatusEnum, TalentSessionContractSpec, HmuLookContinuitySpec, SceneCastingHmuSpec, and MasterCastingHmuManifest schemas (master_casting_hmu / scene.casting_hmu_spec); omni_director.tools.casting_hmu_residuals (format_casting_hmu_token, synthesize_casting_hmu_manifest, compile_casting_hmu_manifest, export_casting_hmu_json, export_sag_session_residuals_csv, export_hmu_continuity_bible_md, export_talent_call_times_csv, export_casting_hmu_bundle); 6-domain calibration via get_domain_casting_hmu_profile(); [CASTING_HMU: ...] telemetry token stripping; OTIO CASTING_HMU_VS_DCO_TURNAROUND (CHK-15) coherence check; and the Casting/HMU & SAG-AFTRA Residuals HUD (#modal-casting-hmu, #btn-casting-hmu-animatic, #casting-hmu-timeline-svg, Command Palette 'castinghmu', hotkey '>').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/casting_hmu_residuals.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v228.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P1",
       "status": "implemented"
     }
   ]

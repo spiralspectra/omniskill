@@ -294,6 +294,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "pro_tools_track_sheet.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
     "picture_lock_changelist.edl": VaultDepartmentEnum.EDITORIAL_TIMELINES,
     "audio_turnover_spec.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-055: Equipment Rental Package, Prep-House Checkout & Truck Pack Load Sheet
+    "equipment_rental_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "camera_ge_rental_po.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "prep_house_checkout_checklist.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "truck_pack_load_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-056: Talent Casting, HMU Chair-Time Schedule & SAG-AFTRA Session Residuals
+    "casting_hmu_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "sag_session_residual_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "hmu_continuity_bible.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "talent_call_times_schedule.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -390,9 +400,13 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
 
 
 def _guess_mime_type(filename: str) -> str:
+    lower_name = filename.lower()
+    if lower_name.endswith(".patch.json"):
+        return "application/json"
     ext = Path(filename).suffix.lower()
     custom = {
         ".json": "application/json",
+        ".patch.json": "application/json",
         ".html": "text/html",
         ".svg": "image/svg+xml",
         ".md": "text/markdown",
@@ -411,6 +425,12 @@ def _guess_mime_type(filename: str) -> str:
         ".sh": "application/x-sh",
         ".usda": "text/plain",
         ".chan": "text/plain",
+        ".ale": "text/plain",
+        ".dctl": "text/plain",
+        ".fbx": "application/octet-stream",
+        ".nk": "text/plain",
+        ".kml": "application/vnd.google-earth.kml+xml",
+        ".gpx": "application/gpx+xml",
     }
     if ext in custom:
         return custom[ext]

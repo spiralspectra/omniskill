@@ -40,6 +40,8 @@ from omni_director.schemas import (
     MasterProductionBible,
     OtioTrackSummarySpec,
     PatchStatusEnum,
+    PrepCheckoutStatusEnum,
+    ResidualCycleStatusEnum,
     RevisionPatchTargetEnum,
     ScenePromptSpec,
     StorytellingMode,
@@ -1143,6 +1145,195 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 14. EQUIPMENT_RENTAL_VS_BUDGET_COI (CHK-14-EQUIPMENT-RENTAL-BUDGET-COI)
+    eq = (
+        getattr(bible, "master_equipment_rental", None)
+        or getattr(bible, "equipment_rental", None)
+        or getattr(bible, "equipment_rental_manifest", None)
+    )
+    eq_issues: List[str] = []
+    if eq is not None:
+        repl_val = float(getattr(eq, "total_replacement_value_usd", 0.0) or 0.0)
+        rental_cost = float(getattr(eq, "total_rental_cost_usd", 0.0) or 0.0)
+        eq_floater_limit = float(getattr(eq, "coi_equipment_floater_limit_usd", 0.0) or 0.0)
+
+        # Cross-check Equipment Floater COI policy on master_insurance_wrap if present
+        coi_pol_limit = 0.0
+        if iw is not None:
+            for pol in list(getattr(iw, "coi_policies", None) or []):
+                if getattr(pol, "policy_type", None) == InsuranceCoverageTypeEnum.EQUIPMENT_FLOATER:
+                    coi_pol_limit = float(getattr(pol, "required_limit_usd", 0.0) or 0.0)
+                    if not bool(getattr(pol, "endorsement_cleared", True)):
+                        eq_issues.append("EQUIPMENT_FLOATER COI endorsement uncleared")
+                    break
+
+        effective_floater = (
+            min(coi_pol_limit, eq_floater_limit)
+            if (coi_pol_limit > 0.0 and eq_floater_limit > 0.0)
+            else (coi_pol_limit or eq_floater_limit)
+        )
+        if not bool(getattr(eq, "coi_cap_ok", True)):
+            eq_issues.append("coi_cap_ok=False")
+        if effective_floater > 0.0 and repl_val > effective_floater + 0.01:
+            eq_issues.append(
+                f"replacement_value(${repl_val:,.0f}) > Equipment Floater COI(${effective_floater:,.0f})"
+            )
+
+        eq_status_val = getattr(
+            getattr(eq, "checkout_status", None),
+            "value",
+            getattr(eq, "checkout_status", PrepCheckoutStatusEnum.CLEARED.value),
+        )
+        if str(eq_status_val).lower() == PrepCheckoutStatusEnum.COI_CAP_EXCEEDED.value:
+            if not any("COI" in msg or "coi_cap_ok" in msg for msg in eq_issues):
+                eq_issues.append("checkout_status=coi_cap_exceeded")
+
+        # Cross-check AICP Section E cap
+        sec_e_cap = float(getattr(eq, "aicp_section_e_cap_usd", 0.0) or 0.0)
+        if sec_e_cap <= 0.0 and aicp is not None:
+            top_sheet = getattr(aicp, "top_sheet", None)
+            sec_totals = getattr(top_sheet, "section_totals", None) or {}
+            sec_e_cap = float(sec_totals.get("E", sec_totals.get("SECTION_E", 0.0)) or 0.0)
+            if sec_e_cap <= 0.0:
+                sec_e_cap = sum(
+                    float(getattr(li, "total_cost_usd", 0.0) or 0.0)
+                    for li in list(getattr(aicp, "line_items", None) or [])
+                    if str(getattr(li, "section_code", "") or "").upper() == "E"
+                )
+        if sec_e_cap > 0.0 and rental_cost > sec_e_cap + 0.01:
+            eq_issues.append(
+                f"rental_cost(${rental_cost:,.0f}) > AICP Section E(${sec_e_cap:,.0f})"
+            )
+        eq_measured = (
+            f"repl=${repl_val:,.0f} <= COI=${effective_floater:,.0f}, "
+            f"rental=${rental_cost:,.0f} vs SecE=${sec_e_cap:,.0f}"
+        )
+    else:
+        eq_measured = "N/A"
+
+    eq_conflict = bool(eq_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-14-EQUIPMENT-RENTAL-BUDGET-COI",
+            pair=CoherenceDomainPairEnum.EQUIPMENT_RENTAL_VS_BUDGET_COI,
+            status=CoherenceCheckStatusEnum.CONFLICT if eq_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_equipment_rental (PM-FEAT-055)",
+            target_spec="master_insurance_wrap (EQUIPMENT_FLOATER) / master_aicp_bid (Section E)",
+            delta_summary=(
+                "; ".join(eq_issues)
+                if eq_issues
+                else (
+                    "Equipment replacement value within Equipment Floater COI and rental cost within AICP Section E"
+                    if eq is not None
+                    else "master_equipment_rental omitted (no equipment/COI conflict)"
+                )
+            ),
+            measured_value=eq_measured,
+            expected_bound="replacement_value <= Equipment Floater COI & rental_cost <= AICP Section E",
+            auto_reconcilable=False,
+            remediation_action=(
+                "Trim rental package, swap to lower-replacement-value camera/G&E tier, or raise Equipment Floater COI / AICP Section E."
+                if eq_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 15. CASTING_HMU_VS_DCO_TURNAROUND (CHK-15-CASTING-HMU-DCO-TURNAROUND)
+    cast = (
+        getattr(bible, "master_casting_hmu", None)
+        or getattr(bible, "casting_hmu", None)
+        or getattr(bible, "casting_hmu_manifest", None)
+    )
+    cast_issues: List[str] = []
+    if cast is not None:
+        turn_ok = bool(getattr(cast, "turnaround_ok", True))
+        if not turn_ok:
+            cast_issues.append("turnaround_ok=False (12h SAG-AFTRA turnaround violated)")
+        for lk in list(getattr(cast, "hmu_looks", None) or []):
+            t_hrs = float(getattr(lk, "turnaround_hours", 12.0) or 0.0)
+            if not bool(getattr(lk, "turnaround_ok", True)) or t_hrs < 12.0:
+                cast_issues.append(
+                    f"HMU look {getattr(lk, 'look_id', 'LK')} turnaround={t_hrs:.1f}h < 12.0h"
+                )
+                break
+        for sc_c in list(getattr(cast, "scene_casting", None) or []):
+            if not bool(getattr(sc_c, "turnaround_ok", True)):
+                cast_issues.append(f"SC{int(getattr(sc_c, 'scene_number', 0) or 0):02d} turnaround_ok=False")
+                break
+
+        c2pa_cast_ok = bool(getattr(cast, "all_c2pa_consented", True))
+        if not c2pa_cast_ok:
+            cast_issues.append("all_c2pa_consented=False")
+        for ct in list(getattr(cast, "contracts", None) or []):
+            if not bool(getattr(ct, "c2pa_consent_verified", True)):
+                cast_issues.append(f"Talent {getattr(ct, 'talent_id', 'T')} missing C2PA consent")
+                break
+        for sc_c in list(getattr(cast, "scene_casting", None) or []):
+            if not bool(getattr(sc_c, "all_c2pa_consented", True)):
+                cast_issues.append(
+                    f"SC{int(getattr(sc_c, 'scene_number', 0) or 0):02d} all_c2pa_consented=False"
+                )
+                break
+        cast_res_st = getattr(
+            getattr(cast, "residual_status", None),
+            "value",
+            getattr(cast, "residual_status", ResidualCycleStatusEnum.SESSION_CLEARED.value),
+        )
+        if str(cast_res_st).lower() == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value:
+            cast_issues.append("residual_status=consent_gate_blocked")
+
+        tot_cast_cost = float(getattr(cast, "total_casting_cost_usd", 0.0) or 0.0)
+        sec_h_cap = float(getattr(cast, "aicp_section_h_cap_usd", 0.0) or 0.0)
+        if sec_h_cap <= 0.0 and aicp is not None:
+            top_sheet = getattr(aicp, "top_sheet", None)
+            sec_totals = getattr(top_sheet, "section_totals", None) or {}
+            sec_h_cap = float(sec_totals.get("H", sec_totals.get("SECTION_H", 0.0)) or 0.0)
+            if sec_h_cap <= 0.0:
+                sec_h_cap = sum(
+                    float(getattr(li, "total_cost_usd", 0.0) or 0.0)
+                    for li in list(getattr(aicp, "line_items", None) or [])
+                    if str(getattr(li, "section_code", "") or "").upper() == "H"
+                )
+        if sec_h_cap > 0.0 and tot_cast_cost > sec_h_cap + 0.01:
+            cast_issues.append(
+                f"total_casting_cost_usd(${tot_cast_cost:,.0f}) > aicp_section_h_cap_usd(${sec_h_cap:,.0f})"
+            )
+        cast_measured = (
+            f"turnaround_ok={turn_ok and not any('turnaround' in m for m in cast_issues)}, "
+            f"c2pa={c2pa_cast_ok}, cost=${tot_cast_cost:,.0f} vs SecH=${sec_h_cap:,.0f}"
+        )
+    else:
+        cast_measured = "N/A"
+
+    cast_conflict = bool(cast_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-15-CASTING-HMU-DCO-TURNAROUND",
+            pair=CoherenceDomainPairEnum.CASTING_HMU_VS_DCO_TURNAROUND,
+            status=CoherenceCheckStatusEnum.CONFLICT if cast_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_casting_hmu (PM-FEAT-056)",
+            target_spec="master_dco_matrix / master_aicp_bid (Section H) / SAG-AFTRA 12h turnaround",
+            delta_summary=(
+                "; ".join(cast_issues)
+                if cast_issues
+                else (
+                    "HMU call offsets satisfy 12h SAG-AFTRA turnaround, C2PA likeness consented, and DCO residuals within AICP Section H"
+                    if cast is not None
+                    else "master_casting_hmu omitted (no casting/HMU conflict)"
+                )
+            ),
+            measured_value=cast_measured,
+            expected_bound="turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd",
+            auto_reconcilable=False,
+            remediation_action=(
+                "Shift HMU/set call times for >=12h turnaround, obtain C2PA talent consent, or reconcile DCO variants with AICP Section H."
+                if cast_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -1775,7 +1966,9 @@ def compile_otio_timeline_dict(
         bridge = bridges_by_to_scene.get(sc_idx) or getattr(sc, "edit_bridge_in", None)
         prelap = int(getattr(bridge, "j_prelap_frames", 0) or 0) if bridge is not None else 0
         overhang = int(getattr(bridge, "l_overhang_frames", 0) or 0) if bridge is not None else 0
-        a4_dur = max(1, dur_frames + prelap + overhang)
+        # Keep sequential Track.1 source_range duration locked to V1_Picture_Master (dur_frames)
+        # so J/L-cut prelap/overhang offsets do not inflate total A4 track duration beyond V1.
+        a4_dur = max(1, dur_frames)
         a4_markers = []
         if bridge is not None:
             b_type = str(getattr(bridge.bridge_type, "value", bridge.bridge_type))
@@ -1800,6 +1993,7 @@ def compile_otio_timeline_dict(
                     "tempo_bpm": getattr(getattr(bible, "master_bgm", None), "tempo_bpm", 120),
                     "j_prelap_frames": prelap,
                     "l_overhang_frames": overhang,
+                    "editorial_extended_frames": max(1, dur_frames + prelap + overhang),
                 },
                 markers=a4_markers,
             )
@@ -1939,8 +2133,10 @@ def compile_otio_coherence_manifest(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
     auto_reconcile: bool = True,
+    fps: float = 24.0,
 ) -> MasterOtioCoherenceManifest:
     """Compiles MasterOtioCoherenceManifest, optionally reconciling auto-fixable mismatches."""
+    rate = float(fps) if fps and float(fps) > 0 else 24.0
     working_bible = (
         reconcile_cross_department_conflicts(bible, tolerances=tolerances)
         if auto_reconcile
@@ -1962,6 +2158,8 @@ def compile_otio_coherence_manifest(
             "master_brand_revision",
             "master_dco_matrix",
             "master_audio_turnover",
+            "master_equipment_rental",
+            "master_casting_hmu",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -1979,18 +2177,20 @@ def compile_otio_coherence_manifest(
                 "brand_safety_spec",
                 "dco_participation_spec",
                 "audio_turnover_spec",
+                "equipment_package_spec",
+                "casting_hmu_spec",
             ):
                 sc_val = getattr(src_sc, sc_attr, None)
                 if sc_val is not None:
                     setattr(dst_sc, sc_attr, sc_val)
 
     checks = evaluate_cross_department_coherence(working_bible, tolerances=tolerances)
-    timeline_dict = compile_otio_timeline_dict(working_bible, fps=24.0, tolerances=tolerances)
+    timeline_dict = compile_otio_timeline_dict(working_bible, fps=rate, tolerances=tolerances)
     otio_json = json.dumps(timeline_dict, indent=2)
     otio_sha256 = hashlib.sha256(otio_json.encode("utf-8")).hexdigest()
 
     tracks_children = list((timeline_dict.get("tracks") or {}).get("children") or [])
-    track_summaries = [_count_track_summary(t, fps=24.0) for t in tracks_children]
+    track_summaries = [_count_track_summary(t, fps=rate) for t in tracks_children]
     total_frames = max((ts.total_frames_24fps for ts in track_summaries if ts.kind == "Video"), default=0)
 
     conflicts_count = sum(1 for c in checks if c.status == CoherenceCheckStatusEnum.CONFLICT)
@@ -2002,7 +2202,7 @@ def compile_otio_coherence_manifest(
         schema_version="OTIO_0.16_COMPAT",
         project_title=working_bible.project_title,
         domain_archetype=_resolve_domain_key(working_bible),
-        fps=24.0,
+        fps=rate,
         total_frames=total_frames,
         tracks=track_summaries,
         coherence_checks=checks,
@@ -2079,7 +2279,9 @@ def export_otio_coherence_bundle(
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest = getattr(bible, "master_otio_coherence", None) or compile_otio_coherence_manifest(bible)
+    manifest = getattr(bible, "master_otio_coherence", None)
+    if manifest is None or abs(float(getattr(manifest, "fps", 24.0) or 24.0) - float(fps)) > 0.05:
+        manifest = compile_otio_coherence_manifest(bible, fps=float(fps))
 
     otio_path = out_dir / "production_timeline.otio"
     otio_path.write_text(export_otio_file(bible, fps=float(fps)), encoding="utf-8")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import importlib
 import inspect
 import io
 import logging
@@ -828,6 +829,18 @@ def export_all_nle_artifacts(
         res.update({k: str(v) for k, v in export_audio_turnover_bundle(bible, out_path, **aaf_kwargs).items()})
     except Exception as exc:
         logger.warning("Audio AAF turnover bundle export skipped: %s", exc)
+
+    for _mod_path, _fn_name, _label in (
+        ("omni_director.tools.equipment_rental", "export_equipment_rental_bundle", "Equipment rental bundle"),
+        ("omni_director.tools.casting_hmu_residuals", "export_casting_hmu_bundle", "Casting & HMU residuals bundle"),
+    ):
+        try:
+            _mod = importlib.import_module(_mod_path)
+            _fn = getattr(_mod, _fn_name)
+            _kwargs = {"fps": fps} if "fps" in inspect.signature(_fn).parameters else {}
+            res.update({k: str(v) for k, v in _fn(bible, out_path, **_kwargs).items()})
+        except Exception as exc:
+            logger.warning("%s export skipped: %s", _label, exc)
 
     if include_archive_vault:
         try:

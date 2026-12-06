@@ -1,6 +1,6 @@
 # Online Editorial Conform & Multi-Channel Trafficking Brief — `CULN3601403H`
 
-- **Manifest Version**: `2.27.0`
+- **Manifest Version**: `2.28.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Ad-ID Root**: `CULN3601403H`
 - **Broadcast Leader**: Head Slate `00:59:50:00` | 2-Pop `00:59:58:00` | FFOA `01:00:00:00`

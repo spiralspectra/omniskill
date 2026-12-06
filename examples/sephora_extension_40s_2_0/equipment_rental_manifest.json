@@ -1,0 +1,262 @@
+{
+  "manifest_id": "EQ-LUXU-8C65ECB3",
+  "domain_archetype": "luxury_fashion",
+  "prep_house_name": "Panavision London / ARRI Rental",
+  "shoot_days": 2,
+  "three_day_week_factor": 0.85,
+  "line_items": [
+    {
+      "line_id": "EQ-CAM-01",
+      "department": "camera",
+      "item_name": "RED V-Raptor XL 8K VV + ARRI Alexa Mini LF + Cooke Anamorphic /i FF+ (50mm/85mm)",
+      "vendor_house": "Panavision London / ARRI Rental",
+      "quantity": 1,
+      "daily_rate_usd": 5000.0,
+      "three_day_week_cost_usd": 8500.0,
+      "replacement_value_usd": 310000.0,
+      "weight_kg": 155.0,
+      "volume_m3": 3.6,
+      "filter_tray_size": "mattebox_6x6",
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-CAM-02",
+      "department": "camera",
+      "item_name": "Hot-Spare Backup Camera Body & Wireless FIZ Kit (Panavision London / ARRI Rental)",
+      "vendor_house": "Panavision London / ARRI Rental",
+      "quantity": 1,
+      "daily_rate_usd": 2000.0,
+      "three_day_week_cost_usd": 3400.0,
+      "replacement_value_usd": 125000.0,
+      "weight_kg": 55.0,
+      "volume_m3": 1.4,
+      "filter_tray_size": "mattebox_6x6",
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-RIG-01",
+      "department": "specialty_rig",
+      "item_name": "Technocrane 30ft + Steadicam Ultra2",
+      "vendor_house": "Panavision London / ARRI Rental",
+      "quantity": 1,
+      "daily_rate_usd": 6800.0,
+      "three_day_week_cost_usd": 11560.0,
+      "replacement_value_usd": 340000.0,
+      "weight_kg": 1120.0,
+      "volume_m3": 14.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-GRP-01",
+      "department": "grip",
+      "item_name": "5-Ton Grip & Electric + IP65 Rain Kit + Orbiter / Titan Tubes — Grip Package",
+      "vendor_house": "Panavision London / ARRI Rental",
+      "quantity": 1,
+      "daily_rate_usd": 2900.0,
+      "three_day_week_cost_usd": 4930.0,
+      "replacement_value_usd": 145000.0,
+      "weight_kg": 2250.0,
+      "volume_m3": 17.5,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-ELC-01",
+      "department": "electric",
+      "item_name": "5-Ton Grip & Electric + IP65 Rain Kit + Orbiter / Titan Tubes — Lighting & Clean 400V EU Studio Tie-In (100A)",
+      "vendor_house": "Panavision London / ARRI Rental",
+      "quantity": 1,
+      "daily_rate_usd": 3500.0,
+      "three_day_week_cost_usd": 5950.0,
+      "replacement_value_usd": 185000.0,
+      "weight_kg": 1950.0,
+      "volume_m3": 16.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-DIT-01",
+      "department": "dit_media",
+      "item_name": "Dual-RAID DIT Cart & 8192GB Certified Media Mag Pool",
+      "vendor_house": "Panavision London / ARRI Rental",
+      "quantity": 1,
+      "daily_rate_usd": 1300.0,
+      "three_day_week_cost_usd": 2210.0,
+      "replacement_value_usd": 75000.0,
+      "weight_kg": 115.0,
+      "volume_m3": 2.2,
+      "filter_tray_size": null,
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "truck_bays": [
+    {
+      "bay_id": "BAY-01",
+      "truck_role": "Camera & DIT Climate Cube",
+      "assigned_departments": [
+        "camera",
+        "dit_media"
+      ],
+      "gross_weight_kg": 325.0,
+      "max_payload_kg": 2500.0,
+      "volume_m3": 7.2,
+      "max_volume_m3": 24.0,
+      "utilization_pct": 13.0,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-02",
+      "truck_role": "5-Ton Grip & Electric",
+      "assigned_departments": [
+        "grip",
+        "electric"
+      ],
+      "gross_weight_kg": 1773.33,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 15.83,
+      "max_volume_m3": 34.0,
+      "utilization_pct": 39.4,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-03",
+      "truck_role": "Specialty MoCo & Rigging (Technocrane 30ft)",
+      "assigned_departments": [
+        "specialty_rig"
+      ],
+      "gross_weight_kg": 1773.33,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 15.83,
+      "max_volume_m3": 32.0,
+      "utilization_pct": 39.4,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-04",
+      "truck_role": "Mobile Power & Stunt Support (Clean 400V EU Studio Tie-In (100A))",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1773.34,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 15.84,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 39.4,
+      "straps_hazmat_ok": true
+    }
+  ],
+  "scene_packages": [
+    {
+      "scene_number": 1,
+      "focal_length_mm": 50.0,
+      "anamorphic_squeeze": 1.5,
+      "required_filter_tray": "mattebox_6x6",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 12.42,
+      "redundancy_ratio": 329.79,
+      "package_weight_kg": 1411.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 9137.5,
+      "notes": "Tray mattebox_6x6 for 50mm @ 1.5x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 2,
+      "focal_length_mm": 50.0,
+      "anamorphic_squeeze": 1.5,
+      "required_filter_tray": "mattebox_6x6",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 12.42,
+      "redundancy_ratio": 329.79,
+      "package_weight_kg": 1411.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 9137.5,
+      "notes": "Tray mattebox_6x6 for 50mm @ 1.5x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 3,
+      "focal_length_mm": 50.0,
+      "anamorphic_squeeze": 1.5,
+      "required_filter_tray": "mattebox_6x6",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 12.42,
+      "redundancy_ratio": 329.79,
+      "package_weight_kg": 1411.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 9137.5,
+      "notes": "Tray mattebox_6x6 for 50mm @ 1.5x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 4,
+      "focal_length_mm": 50.0,
+      "anamorphic_squeeze": 1.5,
+      "required_filter_tray": "mattebox_6x6",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 12.42,
+      "redundancy_ratio": 329.79,
+      "package_weight_kg": 1411.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 9137.5,
+      "notes": "Tray mattebox_6x6 for 50mm @ 1.5x; kinetic/aerial spare bodies=1"
+    }
+  ],
+  "total_line_items_count": 6,
+  "total_rental_cost_usd": 36550.0,
+  "aicp_section_e_cap_usd": 46930.0,
+  "total_replacement_value_usd": 1180000.0,
+  "coi_equipment_floater_limit_usd": 1500000.0,
+  "coi_cap_ok": true,
+  "total_weight_kg": 5645.0,
+  "truck_stalls_allocated": 4,
+  "truck_pack_utilization_pct": 31.4,
+  "all_vignette_clear": true,
+  "all_mag_redundancy_ok": true,
+  "all_spare_bodies_ok": true,
+  "checkout_status": "cleared",
+  "rental_token": "[EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]"
+}

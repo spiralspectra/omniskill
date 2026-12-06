@@ -182,8 +182,10 @@ from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
     _format_audio_turnover_token_safe,
     _format_brand_guard_token_safe,
+    _format_casting_hmu_token_safe,
     _format_conform_lock_token_safe,
     _format_dco_matrix_token_safe,
+    _format_equipment_rental_token_safe,
     _format_foley_me_token_safe,
     _format_insurance_wrap_token_safe,
     _format_location_scout_token_safe,
@@ -552,6 +554,8 @@ def synthesize_custom_bible(
     bible.master_brand_revision = None
     bible.master_dco_matrix = None
     bible.master_audio_turnover = None
+    bible.master_equipment_rental = None
+    bible.master_casting_hmu = None
     bible.master_otio_coherence = None
     for sc in bible.scenes:
         sc.imf_dcp_profile = None
@@ -572,6 +576,8 @@ def synthesize_custom_bible(
         sc.brand_safety_spec = None
         sc.dco_participation_spec = None
         sc.audio_turnover_spec = None
+        sc.equipment_package_spec = None
+        sc.casting_hmu_spec = None
         sc.otio_sync_token = None
     _backfill_production_specs(
         bible,
@@ -1404,7 +1410,72 @@ def _backfill_production_specs(
                 if matched_at is not None:
                     sc.audio_turnover_spec = matched_at.model_copy(deep=True)
 
-    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..054)
+    # PM-FEAT-055 & PM-FEAT-056: Equipment Rental Package & Casting/HMU/Residuals Ledger
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    eq_prof_fn = getattr(_presets_mod, "get_domain_equipment_rental_profile", None)
+    cast_prof_fn = getattr(_presets_mod, "get_domain_casting_hmu_profile", None)
+    hydrate_eq_cast_fn = getattr(_presets_mod, "hydrate_equipment_rental_and_casting_hmu_specs", None)
+    eq_profile = eq_prof_fn(arch) if callable(eq_prof_fn) else None
+    cast_profile = cast_prof_fn(arch) if callable(cast_prof_fn) else None
+    if callable(hydrate_eq_cast_fn):
+        try:
+            hydrate_eq_cast_fn(bible, force=False)
+        except TypeError:
+            hydrate_eq_cast_fn(bible)
+
+    if not getattr(bible, "master_equipment_rental", None):
+        try:
+            from omni_director.tools import equipment_rental as _eq_mod  # type: ignore
+
+            syn_eq_fn = getattr(_eq_mod, "synthesize_equipment_rental_manifest", None) or getattr(
+                _eq_mod, "compile_equipment_rental_manifest", None
+            )
+            if callable(syn_eq_fn):
+                try:
+                    bible.master_equipment_rental = syn_eq_fn(bible, domain_profile=eq_profile)
+                except TypeError:
+                    bible.master_equipment_rental = syn_eq_fn(bible)
+        except Exception:
+            pass
+    master_eq = getattr(bible, "master_equipment_rental", None)
+    if master_eq is not None:
+        eq_by_sc = {
+            int(getattr(sp, "scene_number", 0) or 0): sp
+            for sp in list(getattr(master_eq, "scene_packages", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "equipment_package_spec", None):
+                matched_eq = eq_by_sc.get(int(sc.scene_index))
+                if matched_eq is not None:
+                    sc.equipment_package_spec = matched_eq.model_copy(deep=True)
+
+    if not getattr(bible, "master_casting_hmu", None):
+        try:
+            from omni_director.tools import casting_hmu_residuals as _cast_mod  # type: ignore
+
+            syn_cast_fn = getattr(_cast_mod, "synthesize_casting_hmu_manifest", None) or getattr(
+                _cast_mod, "compile_casting_hmu_manifest", None
+            )
+            if callable(syn_cast_fn):
+                try:
+                    bible.master_casting_hmu = syn_cast_fn(bible, domain_profile=cast_profile)
+                except TypeError:
+                    bible.master_casting_hmu = syn_cast_fn(bible)
+        except Exception:
+            pass
+    master_cast = getattr(bible, "master_casting_hmu", None)
+    if master_cast is not None:
+        cast_by_sc = {
+            int(getattr(sp, "scene_number", 0) or 0): sp
+            for sp in list(getattr(master_cast, "scene_casting", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "casting_hmu_spec", None):
+                matched_cast = cast_by_sc.get(int(sc.scene_index))
+                if matched_cast is not None:
+                    sc.casting_hmu_spec = matched_cast.model_copy(deep=True)
+
+    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..056)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
     av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
@@ -1466,6 +1537,8 @@ def _backfill_production_specs(
                     "master_brand_revision",
                     "master_dco_matrix",
                     "master_audio_turnover",
+                    "master_equipment_rental",
+                    "master_casting_hmu",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1489,6 +1562,8 @@ def _backfill_production_specs(
                         "brand_safety_spec",
                         "dco_participation_spec",
                         "audio_turnover_spec",
+                        "equipment_package_spec",
+                        "casting_hmu_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -2190,6 +2265,38 @@ class ScenePromptAgent(BaseAgent):
                     if at_spec is not None and not getattr(at_spec, "audio_turnover_token", ""):
                         at_spec.audio_turnover_token = at_token
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {at_token}."
+
+            # Ensure PM-FEAT-055 [EQUIPMENT_RENTAL: ...] token is attached
+            master_eq = getattr(bible, "master_equipment_rental", None)
+            eq_spec = getattr(scene, "equipment_package_spec", None)
+            if eq_spec is None and master_eq is not None:
+                for sc_eq in (getattr(master_eq, "scene_packages", None) or []):
+                    if getattr(sc_eq, "scene_number", None) == scene.scene_index:
+                        eq_spec = sc_eq.model_copy(deep=True)
+                        scene.equipment_package_spec = eq_spec
+                        break
+            if (master_eq is not None or eq_spec is not None) and not re.search(
+                r"\[EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                eq_token = _format_equipment_rental_token_safe(scene, bible)
+                if eq_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {eq_token}."
+
+            # Ensure PM-FEAT-056 [CASTING_HMU: ...] token is attached
+            master_cast = getattr(bible, "master_casting_hmu", None)
+            cast_spec = getattr(scene, "casting_hmu_spec", None)
+            if cast_spec is None and master_cast is not None:
+                for sc_cast in (getattr(master_cast, "scene_casting", None) or []):
+                    if getattr(sc_cast, "scene_number", None) == scene.scene_index:
+                        cast_spec = sc_cast.model_copy(deep=True)
+                        scene.casting_hmu_spec = cast_spec
+                        break
+            if (master_cast is not None or cast_spec is not None) and not re.search(
+                r"\[CASTING[-_ ]HMU(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                cast_token = _format_casting_hmu_token_safe(scene, bible)
+                if cast_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {cast_token}."
         return context
 
 
@@ -2489,6 +2596,26 @@ class PromptAuditorAgent(BaseAgent):
                 )
             )
             at_compliance_fail = not getattr(result, "audio_turnover_compliant", True)
+            eq_spec = getattr(scene, "equipment_package_spec", None)
+            needs_eq_token = bool(
+                (eq_spec is not None or getattr(bible, "master_equipment_rental", None) is not None)
+                and not re.search(
+                    r"\[EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            eq_compliance_fail = not getattr(result, "equipment_rental_compliant", True)
+            cast_spec = getattr(scene, "casting_hmu_spec", None)
+            needs_cast_token = bool(
+                (cast_spec is not None or getattr(bible, "master_casting_hmu", None) is not None)
+                and not re.search(
+                    r"\[CASTING[-_ ]HMU(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            cast_compliance_fail = not getattr(result, "casting_hmu_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2553,6 +2680,10 @@ class PromptAuditorAgent(BaseAgent):
                 or dco_compliance_fail
                 or needs_at_token
                 or at_compliance_fail
+                or needs_eq_token
+                or eq_compliance_fail
+                or needs_cast_token
+                or cast_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -3449,6 +3580,100 @@ class DirectorPipeline:
                 bible,
             )
 
+        # PM-FEAT-055 & PM-FEAT-056 telemetry metrics
+        eq_manifest = getattr(bible, "master_equipment_rental", None)
+        rental_line_items_count = (
+            int(
+                getattr(eq_manifest, "total_line_items_count", 0)
+                or len(getattr(eq_manifest, "line_items", None) or [])
+            )
+            if eq_manifest is not None
+            else 0
+        )
+        rental_total_cost_usd = (
+            round(float(getattr(eq_manifest, "total_rental_cost_usd", 0.0) or 0.0), 2)
+            if eq_manifest is not None
+            else 0.0
+        )
+        rental_replacement_value_usd = (
+            round(float(getattr(eq_manifest, "total_replacement_value_usd", 0.0) or 0.0), 2)
+            if eq_manifest is not None
+            else 0.0
+        )
+        truck_pack_utilization_pct = (
+            round(float(getattr(eq_manifest, "truck_pack_utilization_pct", 0.0) or 0.0), 2)
+            if eq_manifest is not None
+            else 0.0
+        )
+        eq_status_raw = (
+            getattr(
+                getattr(eq_manifest, "checkout_status", None),
+                "value",
+                getattr(eq_manifest, "checkout_status", "cleared"),
+            )
+            if eq_manifest is not None
+            else "cleared"
+        )
+        prep_checkout_cleared = (
+            str(eq_status_raw).lower() == "cleared"
+            if eq_manifest is not None
+            else True
+        )
+        equipment_rental_token = (
+            str(getattr(eq_manifest, "rental_token", "") or "").strip()
+            if eq_manifest is not None
+            else ""
+        )
+        if not equipment_rental_token and eq_manifest is not None:
+            equipment_rental_token = _format_equipment_rental_token_safe(
+                (getattr(eq_manifest, "scene_packages", None) or [None])[0],
+                bible,
+            )
+
+        cast_manifest = getattr(bible, "master_casting_hmu", None)
+        casting_principals_count = (
+            int(getattr(cast_manifest, "principals_count", 0) or 0)
+            if cast_manifest is not None
+            else 0
+        )
+        hmu_max_chair_minutes = (
+            int(getattr(cast_manifest, "hmu_max_chair_minutes", 0) or 0)
+            if cast_manifest is not None
+            else 0
+        )
+        sag_session_residuals_usd = (
+            round(
+                float(getattr(cast_manifest, "total_casting_cost_usd", 0.0) or 0.0)
+                or (
+                    float(getattr(cast_manifest, "base_session_total_usd", 0.0) or 0.0)
+                    + float(getattr(cast_manifest, "holding_fees_total_usd", 0.0) or 0.0)
+                ),
+                2,
+            )
+            if cast_manifest is not None
+            else 0.0
+        )
+        dco_residual_multiplier_usd = (
+            round(float(getattr(cast_manifest, "dco_residual_multiplier_usd", 0.0) or 0.0), 2)
+            if cast_manifest is not None
+            else 0.0
+        )
+        casting_turnaround_ok = (
+            bool(getattr(cast_manifest, "turnaround_ok", True))
+            if cast_manifest is not None
+            else True
+        )
+        casting_hmu_token = (
+            str(getattr(cast_manifest, "casting_hmu_token", "") or "").strip()
+            if cast_manifest is not None
+            else ""
+        )
+        if not casting_hmu_token and cast_manifest is not None:
+            casting_hmu_token = _format_casting_hmu_token_safe(
+                (getattr(cast_manifest, "scene_casting", None) or [None])[0],
+                bible,
+            )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -3548,6 +3773,18 @@ class DirectorPipeline:
             "audio_bwf_clips_count": audio_bwf_clips_count,
             "audio_recon_delta_frames": audio_recon_delta_frames,
             "audio_zero_drift_verified": audio_zero_drift_verified,
+            "equipment_rental_token": equipment_rental_token,
+            "rental_line_items_count": rental_line_items_count,
+            "rental_total_cost_usd": rental_total_cost_usd,
+            "rental_replacement_value_usd": rental_replacement_value_usd,
+            "truck_pack_utilization_pct": truck_pack_utilization_pct,
+            "prep_checkout_cleared": prep_checkout_cleared,
+            "casting_hmu_token": casting_hmu_token,
+            "casting_principals_count": casting_principals_count,
+            "hmu_max_chair_minutes": hmu_max_chair_minutes,
+            "sag_session_residuals_usd": sag_session_residuals_usd,
+            "dco_residual_multiplier_usd": dco_residual_multiplier_usd,
+            "casting_turnaround_ok": casting_turnaround_ok,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

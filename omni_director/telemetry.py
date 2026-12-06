@@ -153,6 +153,20 @@ SAFE_KEYS = {
     "audio_bwf_clips_count",
     "audio_recon_delta_frames",
     "audio_zero_drift_verified",
+    # PM-FEAT-055: Equipment Rental Package, Prep-House Checkout & Truck Pack Load Sheet
+    "equipment_rental_token",
+    "rental_line_items_count",
+    "rental_total_cost_usd",
+    "rental_replacement_value_usd",
+    "truck_pack_utilization_pct",
+    "prep_checkout_cleared",
+    # PM-FEAT-056: Talent Casting, HMU Chair-Time Schedule & SAG-AFTRA Session Residuals
+    "casting_hmu_token",
+    "casting_principals_count",
+    "hmu_max_chair_minutes",
+    "sag_session_residuals_usd",
+    "dco_residual_multiplier_usd",
+    "casting_turnaround_ok",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -410,6 +424,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "pro_tools_track_sheet.csv",
     "picture_lock_changelist.edl",
     "audio_turnover_spec.md",
+    # PM-FEAT-055: Equipment Rental Package, Prep-House Checkout & Truck Pack Load Sheet
+    "equipment_rental_manifest.json",
+    "camera_ge_rental_po.csv",
+    "prep_house_checkout_checklist.md",
+    "truck_pack_load_sheet.csv",
+    # PM-FEAT-056: Talent Casting, HMU Chair-Time Schedule & SAG-AFTRA Session Residuals
+    "casting_hmu_manifest.json",
+    "sag_session_residual_ledger.csv",
+    "hmu_continuity_bible.md",
+    "talent_call_times_schedule.csv",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

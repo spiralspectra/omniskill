@@ -1,7 +1,7 @@
 {
-  "version": "2.27.0",
+  "version": "2.28.0",
   "project_title": "SEPHORA: London Pulse (Midnight Velvet)",
-  "timestamp": "2026-12-05T09:39:37.670786+00:00",
+  "timestamp": "2026-12-06T09:44:19.141615+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -661,6 +661,36 @@
         },
         {
           "severity": "info",
+          "category": "equipment_rental_delivery",
+          "message": "Equipment Rental & Truck-Pack deliverables verified on disk: equipment_rental_manifest.json, camera_ge_rental_po.csv, prep_house_checkout_checklist.md, truck_pack_load_sheet.csv.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "equipment_rental_artifacts": [
+              "equipment_rental_manifest.json",
+              "camera_ge_rental_po.csv",
+              "prep_house_checkout_checklist.md",
+              "truck_pack_load_sheet.csv"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "casting_hmu_delivery",
+          "message": "Casting Roster, HMU & SAG-AFTRA Residual deliverables verified on disk: casting_hmu_manifest.json, sag_session_residual_ledger.csv, hmu_continuity_bible.md, talent_call_times_schedule.csv.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "casting_hmu_artifacts": [
+              "casting_hmu_manifest.json",
+              "sag_session_residual_ledger.csv",
+              "hmu_continuity_bible.md",
+              "talent_call_times_schedule.csv"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -789,13 +819,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=58168f4ff991..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=3f83942a3f54..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "58168f4ff991"
+            "otio_sha256_prefix": "3f83942a3f54"
           }
         },
         {
@@ -862,13 +892,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-6b78455a, oxum=699317.201, entries=201 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-c0f37c4a, oxum=729008.209, entries=209 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-6b78455a",
-            "payload_oxum": "699317.201",
-            "entries_count": 201
+            "bag_id": "bag-c0f37c4a",
+            "payload_oxum": "729008.209",
+            "entries_count": 209
           }
         },
         {
@@ -1055,9 +1085,40 @@
             "zero_drift_verified": true,
             "bus_mappings_count": 6
           }
+        },
+        {
+          "severity": "info",
+          "category": "equipment_rental_schema",
+          "message": "MasterEquipmentRentalManifest verified (id=EQ-LUXU-50D6DB2A, items=6, cost=$36,550, truck_util=31.4%, status=cleared).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "manifest_id": "EQ-LUXU-50D6DB2A",
+            "total_line_items_count": 6,
+            "total_rental_cost_usd": 36550.0,
+            "total_replacement_value_usd": 1180000.0,
+            "truck_pack_utilization_pct": 31.4,
+            "checkout_status": "cleared"
+          }
+        },
+        {
+          "severity": "info",
+          "category": "casting_hmu_schema",
+          "message": "MasterCastingHmuManifest verified (id=CAST-LUXU-2C727F8C, union=SAG_AFTRA_COMMERCIAL, cost=$13,250, chair=60m, turnaround_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "manifest_id": "CAST-LUXU-2C727F8C",
+            "union_signatory": "SAG_AFTRA_COMMERCIAL",
+            "principals_count": 2,
+            "total_casting_cost_usd": 13250.0,
+            "hmu_max_chair_minutes": 60,
+            "turnaround_ok": true,
+            "all_c2pa_consented": true
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 77 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 81 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1324,7 +1385,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-6b78455a, oxum=699317.201, artifacts=201).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-c0f37c4a, oxum=729008.209, artifacts=209).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1437,6 +1498,38 @@
           "severity": "info",
           "category": "audio_aaf_turnover_schema_compliance",
           "message": "Pro Tools AAF/OMF Audio Turnover contract verified (handles=+120f, zero_drift=True, buses=6).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "equipment_rental_schema_compliance",
+          "message": "Equipment Rental & Truck-Pack contract verified (lines=6, vignette=True, coi_cap_ok=True, status=cleared).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "casting_hmu_schema_compliance",
+          "message": "Casting Roster, HMU & SAG-AFTRA Residual contract verified (contracts=2, turnaround_ok=True, c2pa=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk14_equipment_rental_coherence",
+          "message": "OTIO CHK-14-EQUIPMENT-RENTAL-BUDGET-COI coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk15_casting_hmu_coherence",
+          "message": "OTIO CHK-15-CASTING-HMU-DCO-TURNAROUND coherence check passed.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1557,6 +1650,14 @@
           "severity": "info",
           "category": "audit_report_dco_matrix_and_audio_turnover_compliance",
           "message": "Bundle audit_reports verified dco_matrix_compliant=True and audio_turnover_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_equipment_rental_and_casting_hmu_compliance",
+          "message": "Bundle audit_reports verified equipment_rental_compliant=True and casting_hmu_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2211,6 +2312,37 @@
         },
         {
           "severity": "info",
+          "category": "domain_equipment_rental_calibration",
+          "message": "Camera & G&E Equipment Rental calibrated for 'luxury_fashion' (prep_house=Panavision London / ARRI Rental, cost=$36,550/$46,930, checkout=cleared).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "prep_house_name": "Panavision London / ARRI Rental",
+            "total_rental_cost_usd": 36550.0,
+            "aicp_section_e_cap_usd": 46930.0,
+            "coi_cap_ok": true,
+            "checkout_status": "cleared"
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_casting_hmu_calibration",
+          "message": "Casting Roster, HMU & SAG-AFTRA Residuals calibrated for 'luxury_fashion' (union=SAG_AFTRA_COMMERCIAL, cost=$13,250/$17,290, dco_linked=12, expected_state=beauty_shade_lock).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "union_signatory": "SAG_AFTRA_COMMERCIAL",
+            "total_casting_cost_usd": 13250.0,
+            "aicp_section_h_cap_usd": 17290.0,
+            "dco_variants_linked": 12,
+            "turnaround_ok": true,
+            "all_c2pa_consented": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.",
           "remediation": null,
@@ -2615,6 +2747,30 @@
         },
         {
           "severity": "info",
+          "category": "animatic_equipment_rental_hud",
+          "message": "Camera & G&E Equipment Rental HUD verified (#btn-equipment-rental-animatic / #modal-equipment-rental / #equipment-truck-pack-svg / Command Palette 'equipmentrental' / [<]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_casting_hmu_hud",
+          "message": "Casting Roster, HMU & SAG-AFTRA Residuals HUD verified (#btn-casting-hmu-animatic / #modal-casting-hmu / #casting-hmu-timeline-svg / Command Palette 'castinghmu' / [>]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_cross_cutting_badges_palette",
+          "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_register_hud_modal",
           "message": "Cross-cutting registerHudModal registry verified in compiled animatic.",
           "remediation": null,
@@ -2648,7 +2804,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 84 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 86 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2783,6 +2939,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_equip_cast",
+          "message": "Equipment Rental & Truck-Pack HUD [<], Casting/HMU & SAG-AFTRA Residuals HUD [>] global keyboard hotkeys verified (v228).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).",
           "remediation": null,
@@ -2849,6 +3013,22 @@
           "severity": "info",
           "category": "ux_audio_turnover_readiness",
           "message": "Audio AAF Turnover & Picture-Lock Recon telemetry verified (handles=+120f, zero_drift=True, bwf_clips=24).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_equipment_rental_readiness",
+          "message": "Equipment Rental & Truck-Pack UX telemetry verified (vignette_clear=True, truck_utilization=31.4% <= 100%, bays=4).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_casting_hmu_readiness",
+          "message": "Casting/HMU Chair-Time & Turnaround UX telemetry verified (hmu_max_chair=60m, turnaround_ok=True, looks=8).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3873,6 +4053,56 @@
         "omni_director/__init__.py"
       ],
       "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-055",
+      "title": "Camera, Grip & Electric (G&E) Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics Engine",
+      "problem_statement": "Line producers, 1st ACs, gaffers, and key grips for 'SEPHORA: London Pulse (Midnight Velvet)' lack a unified Camera & G&E equipment rental engine that validates 3-day week pricing against AICP Section E, optical filter-tray vignette clearance, >=2.0x media mag redundancy, hot-spare camera bodies, Equipment Floater COI limits, and truck-bay payload/cubic volume utilization.",
+      "proposed_solution": "Implement RentalDepartmentEnum, PrepCheckoutStatusEnum, FilterTraySizeEnum, EquipmentRentalLineSpec, TruckBayLoadSpec, SceneEquipmentPackageSpec, and MasterEquipmentRentalManifest schemas (master_equipment_rental / scene.equipment_package_spec); omni_director.tools.equipment_rental (format_equipment_rental_token, synthesize_equipment_rental_manifest, compile_equipment_rental_manifest, export_equipment_rental_json, export_camera_ge_rental_po_csv, export_prep_house_checkout_md, export_truck_pack_load_csv, export_equipment_rental_bundle); 6-domain calibration via get_domain_equipment_rental_profile(); [EQUIPMENT_RENTAL: ...] telemetry token stripping; OTIO EQUIPMENT_RENTAL_VS_BUDGET_COI (CHK-14) coherence check; and the Equipment Rental & Truck-Pack HUD (#modal-equipment-rental, #btn-equipment-rental-animatic, #equipment-truck-pack-svg, Command Palette 'equipmentrental', hotkey '<').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/equipment_rental.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v228.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-056",
+      "title": "Casting Roster, Hair/Makeup/Prosthetics (HMU) Continuity & SAG-AFTRA Session/Residual Ledger Engine",
+      "problem_statement": "Producers, 1st ADs, HMU department heads, and talent payroll coordinators for 'SEPHORA: London Pulse (Midnight Velvet)' lack an integrated casting & HMU continuity ledger connecting chair-time call offsets, >=12.0h SAG-AFTRA turnaround locks, C2PA likeness consent gates, 13-week holding fees, and DCO variant edit residual multipliers against AICP Section H caps.",
+      "proposed_solution": "Implement TalentContractCategoryEnum, HmuContinuityStateEnum, ResidualCycleStatusEnum, TalentSessionContractSpec, HmuLookContinuitySpec, SceneCastingHmuSpec, and MasterCastingHmuManifest schemas (master_casting_hmu / scene.casting_hmu_spec); omni_director.tools.casting_hmu_residuals (format_casting_hmu_token, synthesize_casting_hmu_manifest, compile_casting_hmu_manifest, export_casting_hmu_json, export_sag_session_residuals_csv, export_hmu_continuity_bible_md, export_talent_call_times_csv, export_casting_hmu_bundle); 6-domain calibration via get_domain_casting_hmu_profile(); [CASTING_HMU: ...] telemetry token stripping; OTIO CASTING_HMU_VS_DCO_TURNAROUND (CHK-15) coherence check; and the Casting/HMU & SAG-AFTRA Residuals HUD (#modal-casting-hmu, #btn-casting-hmu-animatic, #casting-hmu-timeline-svg, Command Palette 'castinghmu', hotkey '>').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/casting_hmu_residuals.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v228.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P1",
       "status": "implemented"
     }
   ]

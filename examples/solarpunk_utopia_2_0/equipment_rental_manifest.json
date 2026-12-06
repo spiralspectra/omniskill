@@ -1,0 +1,193 @@
+{
+  "manifest_id": "EQ-ARCH-39E6A869",
+  "domain_archetype": "architectural_sanctuary",
+  "prep_house_name": "ARRI Rental Stockholm / Cinelease",
+  "shoot_days": 2,
+  "three_day_week_factor": 0.85,
+  "line_items": [
+    {
+      "line_id": "EQ-CAM-01",
+      "department": "camera",
+      "item_name": "ARRI Alexa Mini LF Production Kit + ARRI Signature Prime 24mm + Tilt-Shift Set",
+      "vendor_house": "ARRI Rental Stockholm / Cinelease",
+      "quantity": 1,
+      "daily_rate_usd": 3400.0,
+      "three_day_week_cost_usd": 5780.0,
+      "replacement_value_usd": 235000.0,
+      "weight_kg": 125.0,
+      "volume_m3": 3.0,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-CAM-02",
+      "department": "camera",
+      "item_name": "Hot-Spare Backup Camera Body & Wireless FIZ Kit (ARRI Rental Stockholm / Cinelease)",
+      "vendor_house": "ARRI Rental Stockholm / Cinelease",
+      "quantity": 1,
+      "daily_rate_usd": 1400.0,
+      "three_day_week_cost_usd": 2380.0,
+      "replacement_value_usd": 95000.0,
+      "weight_kg": 48.0,
+      "volume_m3": 1.2,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-RIG-01",
+      "department": "specialty_rig",
+      "item_name": "Motorized Heavy Hydraulic Dolly (6m Silent Track)",
+      "vendor_house": "ARRI Rental Stockholm / Cinelease",
+      "quantity": 1,
+      "daily_rate_usd": 3100.0,
+      "three_day_week_cost_usd": 5270.0,
+      "replacement_value_usd": 175000.0,
+      "weight_kg": 640.0,
+      "volume_m3": 8.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-GRP-01",
+      "department": "grip",
+      "item_name": "5-Ton Silent BESS Grip & Electric + 18K/M40 & SkyPanel S360-C — Grip Package",
+      "vendor_house": "ARRI Rental Stockholm / Cinelease",
+      "quantity": 1,
+      "daily_rate_usd": 2000.0,
+      "three_day_week_cost_usd": 3400.0,
+      "replacement_value_usd": 135000.0,
+      "weight_kg": 1480.0,
+      "volume_m3": 13.5,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-ELC-01",
+      "department": "electric",
+      "item_name": "5-Ton Silent BESS Grip & Electric + 18K/M40 & SkyPanel S360-C — Lighting & Solar-Assisted BESS Cart (230/240V)",
+      "vendor_house": "ARRI Rental Stockholm / Cinelease",
+      "quantity": 1,
+      "daily_rate_usd": 2700.0,
+      "three_day_week_cost_usd": 4590.0,
+      "replacement_value_usd": 165000.0,
+      "weight_kg": 1260.0,
+      "volume_m3": 12.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-DIT-01",
+      "department": "dit_media",
+      "item_name": "Dual-RAID DIT Cart & 2048GB Certified Media Mag Pool",
+      "vendor_house": "ARRI Rental Stockholm / Cinelease",
+      "quantity": 1,
+      "daily_rate_usd": 1000.0,
+      "three_day_week_cost_usd": 1700.0,
+      "replacement_value_usd": 55000.0,
+      "weight_kg": 92.0,
+      "volume_m3": 1.9,
+      "filter_tray_size": null,
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "truck_bays": [
+    {
+      "bay_id": "BAY-01",
+      "truck_role": "Camera & DIT Climate Cube",
+      "assigned_departments": [
+        "camera",
+        "dit_media"
+      ],
+      "gross_weight_kg": 265.0,
+      "max_payload_kg": 2500.0,
+      "volume_m3": 6.1,
+      "max_volume_m3": 24.0,
+      "utilization_pct": 10.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-02",
+      "truck_role": "5-Ton Silent BESS Grip & Electric",
+      "assigned_departments": [
+        "grip",
+        "electric"
+      ],
+      "gross_weight_kg": 3380.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 33.5,
+      "max_volume_m3": 34.0,
+      "utilization_pct": 75.1,
+      "straps_hazmat_ok": true
+    }
+  ],
+  "scene_packages": [
+    {
+      "scene_number": 1,
+      "focal_length_mm": 24.0,
+      "anamorphic_squeeze": 1.0,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 1024.0,
+      "required_redundancy_gb": 3.52,
+      "redundancy_ratio": 581.82,
+      "package_weight_kg": 1822.5,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 11560.0,
+      "notes": "Tray mattebox_4x565 for 24mm @ 1x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 2,
+      "focal_length_mm": 24.0,
+      "anamorphic_squeeze": 1.0,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 1024.0,
+      "required_redundancy_gb": 3.52,
+      "redundancy_ratio": 581.82,
+      "package_weight_kg": 1822.5,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 11560.0,
+      "notes": "Tray mattebox_4x565 for 24mm @ 1x; kinetic/aerial spare bodies=1"
+    }
+  ],
+  "total_line_items_count": 6,
+  "total_rental_cost_usd": 23120.0,
+  "aicp_section_e_cap_usd": 29640.0,
+  "total_replacement_value_usd": 860000.0,
+  "coi_equipment_floater_limit_usd": 1250000.0,
+  "coi_cap_ok": true,
+  "total_weight_kg": 3645.0,
+  "truck_stalls_allocated": 2,
+  "truck_pack_utilization_pct": 40.5,
+  "all_vignette_clear": true,
+  "all_mag_redundancy_ok": true,
+  "all_spare_bodies_ok": true,
+  "checkout_status": "cleared",
+  "rental_token": "[EQUIPMENT_RENTAL: id=EQ-ARCH-39E6A869 | house=ARRI Rental Stockholm / Cinelease | cost=$23,120/29,640 | coi=$860,000/1,250,000 | stalls=2 | wt=3645kg | vignette=True | mags=True | spares=True | status=cleared]"
+}

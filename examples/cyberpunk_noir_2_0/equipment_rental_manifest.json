@@ -1,0 +1,262 @@
+{
+  "manifest_id": "EQ-AUTO-B8038E5C",
+  "domain_archetype": "automotive_robotics",
+  "prep_house_name": "Panavision / ARRI Rental Burbank",
+  "shoot_days": 3,
+  "three_day_week_factor": 1.0,
+  "line_items": [
+    {
+      "line_id": "EQ-CAM-01",
+      "department": "camera",
+      "item_name": "ARRI Alexa 35 Production Package (2-Body A/B) + ARRI Rental DNA Anamorphic + Cooke S7/i",
+      "vendor_house": "Panavision / ARRI Rental Burbank",
+      "quantity": 1,
+      "daily_rate_usd": 4600.0,
+      "three_day_week_cost_usd": 13800.0,
+      "replacement_value_usd": 420000.0,
+      "weight_kg": 185.0,
+      "volume_m3": 4.2,
+      "filter_tray_size": "mattebox_6x6",
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-CAM-02",
+      "department": "camera",
+      "item_name": "Hot-Spare Backup Camera Body & Wireless FIZ Kit (Panavision / ARRI Rental Burbank)",
+      "vendor_house": "Panavision / ARRI Rental Burbank",
+      "quantity": 1,
+      "daily_rate_usd": 1800.0,
+      "three_day_week_cost_usd": 5400.0,
+      "replacement_value_usd": 165000.0,
+      "weight_kg": 65.0,
+      "volume_m3": 1.6,
+      "filter_tray_size": "mattebox_6x6",
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-RIG-01",
+      "department": "specialty_rig",
+      "item_name": "Russian Arm Flight Head + Freefly Alta X Drone Kit",
+      "vendor_house": "Panavision / ARRI Rental Burbank",
+      "quantity": 1,
+      "daily_rate_usd": 6600.0,
+      "three_day_week_cost_usd": 19800.0,
+      "replacement_value_usd": 540000.0,
+      "weight_kg": 1480.0,
+      "volume_m3": 18.5,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-GRP-01",
+      "department": "grip",
+      "item_name": "10-Ton Grip & Electric + SkyPanel X / Vortex8 / M90 — Grip Package",
+      "vendor_house": "Panavision / ARRI Rental Burbank",
+      "quantity": 1,
+      "daily_rate_usd": 1800.0,
+      "three_day_week_cost_usd": 5400.0,
+      "replacement_value_usd": 185000.0,
+      "weight_kg": 3650.0,
+      "volume_m3": 24.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-ELC-01",
+      "department": "electric",
+      "item_name": "10-Ton Grip & Electric + SkyPanel X / Vortex8 / M90 — Lighting & HVO100 200A Tow-Plant (208V 3-Phase)",
+      "vendor_house": "Panavision / ARRI Rental Burbank",
+      "quantity": 1,
+      "daily_rate_usd": 2200.0,
+      "three_day_week_cost_usd": 6600.0,
+      "replacement_value_usd": 255000.0,
+      "weight_kg": 3120.0,
+      "volume_m3": 22.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-DIT-01",
+      "department": "dit_media",
+      "item_name": "Dual-RAID DIT Cart & 8192GB Certified Media Mag Pool",
+      "vendor_house": "Panavision / ARRI Rental Burbank",
+      "quantity": 1,
+      "daily_rate_usd": 950.0,
+      "three_day_week_cost_usd": 2850.0,
+      "replacement_value_usd": 115000.0,
+      "weight_kg": 140.0,
+      "volume_m3": 2.4,
+      "filter_tray_size": null,
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "truck_bays": [
+    {
+      "bay_id": "BAY-01",
+      "truck_role": "Camera & DIT Climate Cube",
+      "assigned_departments": [
+        "camera",
+        "dit_media"
+      ],
+      "gross_weight_kg": 390.0,
+      "max_payload_kg": 2500.0,
+      "volume_m3": 8.2,
+      "max_volume_m3": 24.0,
+      "utilization_pct": 15.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-02",
+      "truck_role": "10-Ton Grip & Electric",
+      "assigned_departments": [
+        "grip",
+        "electric"
+      ],
+      "gross_weight_kg": 1375.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 10.75,
+      "max_volume_m3": 34.0,
+      "utilization_pct": 30.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-03",
+      "truck_role": "Specialty MoCo & Rigging (Russian Arm Flight Head)",
+      "assigned_departments": [
+        "specialty_rig"
+      ],
+      "gross_weight_kg": 1375.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 10.75,
+      "max_volume_m3": 32.0,
+      "utilization_pct": 30.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-04",
+      "truck_role": "Mobile Power & Stunt Support (HVO100 200A Tow-Plant (208V 3-Phase))",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1375.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 10.75,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 30.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-05",
+      "truck_role": "Auxiliary Rig & Grip Support Unit 4",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1375.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 10.75,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 30.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-06",
+      "truck_role": "Auxiliary Rig & Grip Support Unit 5",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1375.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 10.75,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 30.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-07",
+      "truck_role": "Auxiliary Rig & Grip Support Unit 6",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1375.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 10.75,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 30.6,
+      "straps_hazmat_ok": true
+    }
+  ],
+  "scene_packages": [
+    {
+      "scene_number": 1,
+      "focal_length_mm": 28.0,
+      "anamorphic_squeeze": 1.8,
+      "required_filter_tray": "mattebox_6x6",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 4096.0,
+      "required_redundancy_gb": 7.46,
+      "redundancy_ratio": 1098.12,
+      "package_weight_kg": 4320.0,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 26925.0,
+      "notes": "Tray mattebox_6x6 for 28mm @ 1.8x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 2,
+      "focal_length_mm": 28.0,
+      "anamorphic_squeeze": 1.8,
+      "required_filter_tray": "mattebox_6x6",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 4096.0,
+      "required_redundancy_gb": 7.46,
+      "redundancy_ratio": 1098.12,
+      "package_weight_kg": 4320.0,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 26925.0,
+      "notes": "Tray mattebox_6x6 for 28mm @ 1.8x; kinetic/aerial spare bodies=1"
+    }
+  ],
+  "total_line_items_count": 6,
+  "total_rental_cost_usd": 53850.0,
+  "aicp_section_e_cap_usd": 68913.0,
+  "total_replacement_value_usd": 1680000.0,
+  "coi_equipment_floater_limit_usd": 2000000.0,
+  "coi_cap_ok": true,
+  "total_weight_kg": 8640.0,
+  "truck_stalls_allocated": 7,
+  "truck_pack_utilization_pct": 27.4,
+  "all_vignette_clear": true,
+  "all_mag_redundancy_ok": true,
+  "all_spare_bodies_ok": true,
+  "checkout_status": "cleared",
+  "rental_token": "[EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]"
+}

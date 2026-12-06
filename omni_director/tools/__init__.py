@@ -695,6 +695,36 @@ from omni_director.tools.html_hud_v227 import (
     synthesize_v227_audio_turnover_state,
     synthesize_v227_dco_matrix_state,
 )
+from omni_director.tools.equipment_rental import (
+    compile_equipment_rental_manifest,
+    export_camera_ge_rental_po_csv,
+    export_equipment_rental_bundle,
+    export_equipment_rental_json,
+    export_prep_house_checkout_md,
+    export_truck_pack_load_csv,
+    format_equipment_rental_token,
+    synthesize_default_equipment_rental,
+    synthesize_equipment_rental_manifest,
+)
+from omni_director.tools.casting_hmu_residuals import (
+    compile_casting_hmu_manifest,
+    export_casting_hmu_bundle,
+    export_casting_hmu_json,
+    export_hmu_continuity_bible_md,
+    export_sag_session_residuals_csv,
+    export_talent_call_times_csv,
+    format_casting_hmu_token,
+    synthesize_casting_hmu_manifest,
+    synthesize_default_casting_hmu,
+)
+from omni_director.tools.html_hud_v228 import (
+    build_v228_hud_bundle,
+    build_v228_hud_css,
+    build_v228_hud_html,
+    build_v228_hud_js,
+    synthesize_v228_casting_hmu_state,
+    synthesize_v228_equipment_rental_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -1318,5 +1348,32 @@ __all__ = [
     "build_v227_hud_html",
     "build_v227_hud_js",
     "build_v227_hud_bundle",
+    # Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics (PM-FEAT-055)
+    "format_equipment_rental_token",
+    "synthesize_equipment_rental_manifest",
+    "compile_equipment_rental_manifest",
+    "synthesize_default_equipment_rental",
+    "export_equipment_rental_json",
+    "export_camera_ge_rental_po_csv",
+    "export_prep_house_checkout_md",
+    "export_truck_pack_load_csv",
+    "export_equipment_rental_bundle",
+    # Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger (PM-FEAT-056)
+    "format_casting_hmu_token",
+    "synthesize_casting_hmu_manifest",
+    "compile_casting_hmu_manifest",
+    "synthesize_default_casting_hmu",
+    "export_casting_hmu_json",
+    "export_sag_session_residuals_csv",
+    "export_hmu_continuity_bible_md",
+    "export_talent_call_times_csv",
+    "export_casting_hmu_bundle",
+    # Dark-Room Cinema v2.28.0 HUD (PM-FEAT-055 & PM-FEAT-056)
+    "synthesize_v228_equipment_rental_state",
+    "synthesize_v228_casting_hmu_state",
+    "build_v228_hud_css",
+    "build_v228_hud_html",
+    "build_v228_hud_js",
+    "build_v228_hud_bundle",
 ]
 

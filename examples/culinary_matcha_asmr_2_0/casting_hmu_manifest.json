@@ -1,0 +1,131 @@
+{
+  "manifest_id": "CAST-CULI-D9EACF73",
+  "domain_archetype": "culinary_asmr",
+  "union_signatory": "NON_UNION_COMMERCIAL",
+  "contracts": [
+    {
+      "talent_id": "TAL-01",
+      "character_or_role": "Master Artisanal Chef / Tea Master",
+      "contract_category": "hand_body_model",
+      "union_status": "Non-Union Commercial",
+      "taft_hartley_required": false,
+      "session_fee_usd": 2203.12,
+      "hazard_pay_usd": 0.0,
+      "holding_fee_13wk_usd": 220.31,
+      "dco_edit_multiplier": 1.18,
+      "dco_residual_surcharge_usd": 396.56,
+      "total_talent_cost_usd": 2819.99,
+      "c2pa_consent_verified": true,
+      "residual_status": "session_cleared",
+      "scene_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "hmu_looks": [
+    {
+      "look_id": "HMU-SC01-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 1,
+      "hmu_state": "clean_base",
+      "chair_time_minutes": 20,
+      "set_call_hhmm": "07:00",
+      "talent_call_hhmm": "06:40",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#E0B899",
+      "delta_e_tolerance": 1.8,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC01 continuity locked; Macro-Safe Cuticle & Forearm Matte Prep (Food-Safe Barrier)"
+    },
+    {
+      "look_id": "HMU-SC02-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 2,
+      "hmu_state": "clean_base",
+      "chair_time_minutes": 20,
+      "set_call_hhmm": "07:00",
+      "talent_call_hhmm": "06:40",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#E0B899",
+      "delta_e_tolerance": 1.8,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC02 continuity locked; Macro-Safe Cuticle & Forearm Matte Prep (Food-Safe Barrier)"
+    }
+  ],
+  "scene_casting": [
+    {
+      "scene_number": 1,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC01-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 1,
+          "hmu_state": "clean_base",
+          "chair_time_minutes": 20,
+          "set_call_hhmm": "07:00",
+          "talent_call_hhmm": "06:40",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#E0B899",
+          "delta_e_tolerance": 1.8,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC01 continuity locked; Macro-Safe Cuticle & Forearm Matte Prep (Food-Safe Barrier)"
+        }
+      ],
+      "max_chair_minutes": 20,
+      "earliest_talent_call_hhmm": "06:40",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 1409.99,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 2,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC02-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 2,
+          "hmu_state": "clean_base",
+          "chair_time_minutes": 20,
+          "set_call_hhmm": "07:00",
+          "talent_call_hhmm": "06:40",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#E0B899",
+          "delta_e_tolerance": 1.8,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC02 continuity locked; Macro-Safe Cuticle & Forearm Matte Prep (Food-Safe Barrier)"
+        }
+      ],
+      "max_chair_minutes": 20,
+      "earliest_talent_call_hhmm": "06:40",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 1409.99,
+      "residual_status": "session_cleared"
+    }
+  ],
+  "principals_count": 1,
+  "taft_hartley_count": 0,
+  "hmu_max_chair_minutes": 20,
+  "base_session_total_usd": 2203.12,
+  "holding_fees_total_usd": 220.31,
+  "dco_variants_linked": 12,
+  "dco_residual_multiplier_usd": 396.56,
+  "total_casting_cost_usd": 2819.99,
+  "aicp_section_h_cap_usd": 3705.0,
+  "turnaround_ok": true,
+  "all_c2pa_consented": true,
+  "residual_status": "session_cleared",
+  "casting_hmu_token": "[CASTING_HMU: id=CAST-CULI-D9EACF73 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=20m | dco_variants=12 | cost=$2,819.99/$3,705.00 | turnaround_ok=True | c2pa=True | status=session_cleared]"
+}

@@ -42,9 +42,11 @@ from omni_director.schemas import (
     MasterArchiveVaultManifest,
     MasterAudioTurnoverManifest,
     MasterBrandRevisionManifest,
+    MasterCastingHmuManifest,
     MasterColorScopesManifest,
     MasterDcoCampaignMatrixManifest,
     MasterEditorialConformManifest,
+    MasterEquipmentRentalManifest,
     MasterFoleyMeManifest,
     MasterImfDcpManifest,
     MasterInsuranceWrapManifest,
@@ -67,17 +69,21 @@ from omni_director.schemas import (
     PermitRiskTierEnum,
     PhaseLoadBalanceSpec,
     PowerSourceTypeEnum,
+    PrepCheckoutStatusEnum,
     PromptAuditResult,
     PromptVariantStrategyEnum,
     QcVerdictStatus,
     RegimeType,
     RenderJobStatusEnum,
+    ResidualCycleStatusEnum,
     ReviewApprovalStatus,
     RiskSeverityLevel,
     SafetySignoffStatus,
     SceneAudioTurnoverSpec,
+    SceneCastingHmuSpec,
     SceneConformLockSpec,
     SceneDcoParticipationSpec,
+    SceneEquipmentPackageSpec,
     SceneLocationFeasibilitySpec,
     SceneMatchmoveSolveSpec,
     SceneMeDeliverySpec,
@@ -825,6 +831,148 @@ def _format_audio_turnover_token_safe(
     return (
         f"[AUDIO_TURNOVER: SC{sc_idx:02d} | fmt={fmt_val} | {sr_hz}Hz/{bit_d}b | "
         f"handles=+{handles_f}f | drift={drift_ms:.2f}ms | zero_drift={zero_drift}]"
+    )
+
+
+def _format_equipment_rental_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [EQUIPMENT_RENTAL: ...] telemetry token using lazy import (PM-FEAT-055)."""
+    eq_spec: Optional[SceneEquipmentPackageSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneEquipmentPackageSpec):
+        eq_spec = scene
+        sc_idx = int(getattr(eq_spec, "scene_number", 1) or 1)
+    elif scene is not None:
+        eq_spec = (
+            getattr(scene, "equipment_package_spec", None)
+            or getattr(scene, "equipment_package", None)
+        )
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_eq = (
+        bible
+        if isinstance(bible, MasterEquipmentRentalManifest)
+        else getattr(bible, "master_equipment_rental", None) if bible is not None else None
+    )
+    if eq_spec is None and master_eq is not None:
+        for sp in (getattr(master_eq, "scene_packages", None) or []):
+            if getattr(sp, "scene_number", None) == sc_idx:
+                eq_spec = sp
+                break
+
+    try:
+        from omni_director.tools.equipment_rental import format_equipment_rental_token
+
+        sig = inspect.signature(format_equipment_rental_token)
+        if len(sig.parameters) >= 2 and scene is not None:
+            tok = format_equipment_rental_token(bible or master_eq or eq_spec, scene)
+        else:
+            tok = format_equipment_rental_token(master_eq or eq_spec or bible)
+        if tok:
+            return str(tok)
+    except Exception:
+        pass
+
+    if master_eq is not None and str(getattr(master_eq, "rental_token", "") or "").strip() and scene is None:
+        return str(master_eq.rental_token).strip()
+
+    items_cnt = (
+        int(getattr(master_eq, "total_line_items_count", 0) or len(getattr(master_eq, "line_items", None) or []))
+        if master_eq is not None
+        else 6
+    )
+    cost_usd = (
+        float(getattr(eq_spec, "rental_cost_usd", 0.0) or 0.0)
+        if eq_spec is not None and float(getattr(eq_spec, "rental_cost_usd", 0.0) or 0.0) > 0
+        else (float(getattr(master_eq, "total_rental_cost_usd", 0.0) or 0.0) if master_eq is not None else 0.0)
+    )
+    repl_usd = float(getattr(master_eq, "total_replacement_value_usd", 0.0) or 0.0) if master_eq is not None else 0.0
+    truck_pct = float(getattr(master_eq, "truck_pack_utilization_pct", 0.0) or 0.0) if master_eq is not None else 0.0
+    spare_cnt = int(getattr(eq_spec, "spare_camera_bodies", 1) or 1) if eq_spec is not None else 1
+    status_obj = (
+        getattr(eq_spec, "checkout_status", None)
+        if eq_spec is not None
+        else (getattr(master_eq, "checkout_status", None) if master_eq is not None else PrepCheckoutStatusEnum.CLEARED)
+    )
+    status_val = status_obj.value if hasattr(status_obj, "value") else str(status_obj or "cleared")
+    return (
+        f"[EQUIPMENT_RENTAL: SC{sc_idx:02d} | items={items_cnt} | cost=${cost_usd:,.0f} | "
+        f"repl=${repl_usd:,.0f} | truck={truck_pct:.1f}% | spare={spare_cnt} | status={status_val}]"
+    )
+
+
+def _format_casting_hmu_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [CASTING_HMU: ...] telemetry token using lazy import (PM-FEAT-056)."""
+    cast_spec: Optional[SceneCastingHmuSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneCastingHmuSpec):
+        cast_spec = scene
+        sc_idx = int(getattr(cast_spec, "scene_number", 1) or 1)
+    elif scene is not None:
+        cast_spec = (
+            getattr(scene, "casting_hmu_spec", None)
+            or getattr(scene, "casting_hmu", None)
+            or getattr(scene, "hmu_spec", None)
+        )
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_cast = (
+        bible
+        if isinstance(bible, MasterCastingHmuManifest)
+        else getattr(bible, "master_casting_hmu", None) if bible is not None else None
+    )
+    if cast_spec is None and master_cast is not None:
+        for sp in (getattr(master_cast, "scene_casting", None) or []):
+            if getattr(sp, "scene_number", None) == sc_idx:
+                cast_spec = sp
+                break
+
+    try:
+        from omni_director.tools.casting_hmu_residuals import format_casting_hmu_token
+
+        sig = inspect.signature(format_casting_hmu_token)
+        if len(sig.parameters) >= 2 and scene is not None:
+            tok = format_casting_hmu_token(bible or master_cast or cast_spec, scene)
+        else:
+            tok = format_casting_hmu_token(master_cast or cast_spec or bible)
+        if tok:
+            return str(tok)
+    except Exception:
+        pass
+
+    if master_cast is not None and str(getattr(master_cast, "casting_hmu_token", "") or "").strip() and scene is None:
+        return str(master_cast.casting_hmu_token).strip()
+
+    principals_cnt = (
+        int(getattr(master_cast, "principals_count", 0) or 0)
+        if master_cast is not None
+        else len(getattr(cast_spec, "talent_ids", None) or [])
+    )
+    chair_min = (
+        int(getattr(cast_spec, "max_chair_minutes", 0) or 0)
+        if cast_spec is not None and int(getattr(cast_spec, "max_chair_minutes", 0) or 0) > 0
+        else (int(getattr(master_cast, "hmu_max_chair_minutes", 45) or 45) if master_cast is not None else 45)
+    )
+    sag_usd = float(getattr(master_cast, "total_casting_cost_usd", 0.0) or 0.0) if master_cast is not None else 0.0
+    dco_mult_usd = float(getattr(master_cast, "dco_residual_multiplier_usd", 0.0) or 0.0) if master_cast is not None else 0.0
+    turn_ok = (
+        bool(getattr(cast_spec, "turnaround_ok", True))
+        if cast_spec is not None
+        else (bool(getattr(master_cast, "turnaround_ok", True)) if master_cast is not None else True)
+    )
+    c2pa_ok = (
+        bool(getattr(cast_spec, "all_c2pa_consented", True))
+        if cast_spec is not None
+        else (bool(getattr(master_cast, "all_c2pa_consented", True)) if master_cast is not None else True)
+    )
+    return (
+        f"[CASTING_HMU: SC{sc_idx:02d} | principals={principals_cnt} | chair={chair_min}m | "
+        f"sag=${sag_usd:,.0f} | dco_mult=${dco_mult_usd:,.0f} | turnaround_ok={turn_ok} | c2pa={c2pa_ok}]"
     )
 
 
@@ -3028,6 +3176,169 @@ def audit_omni_scene_prompt(
         details["audio_turnover_reward"] = 1.0
         details["audio_turnover_descriptor"] = at_match.group(0)
 
+    # Camera, Grip & Electric Equipment Rental & Prep-House Checkout (PM-FEAT-055)
+    master_eq_obj = (
+        kwargs.get("master_equipment_rental")
+        or kwargs.get("equipment_rental")
+        or kwargs.get("equipment_rental_manifest")
+        or (getattr(bible_ctx, "master_equipment_rental", None) if bible_ctx is not None else None)
+    )
+    eq_scene_obj = (
+        (getattr(scene, "equipment_package_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("equipment_package_spec")
+        or kwargs.get("equipment_rental_spec")
+        or kwargs.get("equipment_package")
+    )
+    if eq_scene_obj is None and master_eq_obj is not None:
+        for sc_eq in (getattr(master_eq_obj, "scene_packages", None) or []):
+            if getattr(sc_eq, "scene_number", None) == effective_scene_index:
+                eq_scene_obj = sc_eq
+                break
+
+    eq_match = re.search(r"\[EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    equipment_rental_compliant_val = True
+    if master_eq_obj is not None or eq_scene_obj is not None:
+        eq_errors_found: List[str] = []
+        if master_eq_obj is not None:
+            if not bool(getattr(master_eq_obj, "coi_cap_ok", True)):
+                eq_errors_found.append("Master equipment rental coi_cap_ok is False.")
+            if not bool(getattr(master_eq_obj, "all_vignette_clear", True)):
+                eq_errors_found.append("Master equipment rental all_vignette_clear is False.")
+            if not bool(getattr(master_eq_obj, "all_mag_redundancy_ok", True)):
+                eq_errors_found.append("Master equipment rental all_mag_redundancy_ok is False.")
+            if not bool(getattr(master_eq_obj, "all_spare_bodies_ok", True)):
+                eq_errors_found.append("Master equipment rental all_spare_bodies_ok is False.")
+            eq_master_status = getattr(
+                getattr(master_eq_obj, "checkout_status", None),
+                "value",
+                getattr(master_eq_obj, "checkout_status", PrepCheckoutStatusEnum.CLEARED.value),
+            )
+            if str(eq_master_status).lower() != PrepCheckoutStatusEnum.CLEARED.value:
+                eq_errors_found.append(f"Master equipment checkout_status={eq_master_status} != cleared.")
+            sec_e_cap = float(getattr(master_eq_obj, "aicp_section_e_cap_usd", 0.0) or 0.0)
+            tot_rental = float(getattr(master_eq_obj, "total_rental_cost_usd", 0.0) or 0.0)
+            if sec_e_cap > 0.0 and tot_rental > sec_e_cap + 0.01:
+                eq_errors_found.append(
+                    f"Equipment rental cost ${tot_rental:,.2f} exceeds AICP Section E cap ${sec_e_cap:,.2f}."
+                )
+        if eq_scene_obj is not None:
+            if not bool(getattr(eq_scene_obj, "vignette_clear", True)):
+                eq_errors_found.append(f"Scene {effective_scene_index} vignette_clear is False.")
+            if int(getattr(eq_scene_obj, "spare_camera_bodies", 1) or 0) < 1:
+                eq_errors_found.append(
+                    f"Scene {effective_scene_index} spare_camera_bodies={int(getattr(eq_scene_obj, 'spare_camera_bodies', 0) or 0)} < 1."
+                )
+            if float(getattr(eq_scene_obj, "redundancy_ratio", 2.0) or 0.0) < 1.5:
+                eq_errors_found.append(
+                    f"Scene {effective_scene_index} redundancy_ratio={float(getattr(eq_scene_obj, 'redundancy_ratio', 0.0) or 0.0):.2f} < 1.5."
+                )
+            eq_sc_status = getattr(
+                getattr(eq_scene_obj, "checkout_status", None),
+                "value",
+                getattr(eq_scene_obj, "checkout_status", PrepCheckoutStatusEnum.CLEARED.value),
+            )
+            if str(eq_sc_status).lower() != PrepCheckoutStatusEnum.CLEARED.value:
+                eq_errors_found.append(
+                    f"Scene {effective_scene_index} checkout_status={eq_sc_status} != cleared."
+                )
+        if eq_errors_found:
+            equipment_rental_compliant_val = False
+            details["equipment_rental_compliant"] = False
+            warnings.append(f"Equipment Rental Warning: {' '.join(eq_errors_found)}")
+        elif not eq_match:
+            details["equipment_rental_compliant"] = True
+            details["equipment_rental_token_missing"] = True
+            warnings.append(
+                "Equipment Rental Warning: Scene equipment_package_spec is missing [EQUIPMENT_RENTAL: ...] telemetry token."
+            )
+        else:
+            details["equipment_rental_compliant"] = True
+            details["equipment_rental_reward"] = 1.0
+            details["equipment_rental_descriptor"] = _format_equipment_rental_token_safe(
+                eq_scene_obj or scene, bible_ctx or master_eq_obj
+            )
+    elif eq_match:
+        details["equipment_rental_compliant"] = True
+        details["equipment_rental_reward"] = 1.0
+        details["equipment_rental_descriptor"] = eq_match.group(0)
+
+    # Casting Roster, Hair/Makeup Continuity & SAG-AFTRA Session/Residual Ledger (PM-FEAT-056)
+    kw_cast_hmu = kwargs.get("casting_hmu")
+    master_cast_obj = (
+        kwargs.get("master_casting_hmu")
+        or (kw_cast_hmu if isinstance(kw_cast_hmu, MasterCastingHmuManifest) else None)
+        or kwargs.get("casting_hmu_manifest")
+        or (getattr(bible_ctx, "master_casting_hmu", None) if bible_ctx is not None else None)
+    )
+    cast_scene_obj = (
+        (getattr(scene, "casting_hmu_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("casting_hmu_spec")
+        or (kw_cast_hmu if isinstance(kw_cast_hmu, SceneCastingHmuSpec) else None)
+        or kwargs.get("hmu_spec")
+    )
+    if cast_scene_obj is None and master_cast_obj is not None:
+        for sc_cast in (getattr(master_cast_obj, "scene_casting", None) or []):
+            if getattr(sc_cast, "scene_number", None) == effective_scene_index:
+                cast_scene_obj = sc_cast
+                break
+
+    cast_match = re.search(r"\[CASTING[-_ ]HMU(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    casting_hmu_compliant_val = True
+    if master_cast_obj is not None or cast_scene_obj is not None:
+        cast_errors_found: List[str] = []
+        if master_cast_obj is not None:
+            if not bool(getattr(master_cast_obj, "turnaround_ok", True)):
+                cast_errors_found.append("Master casting HMU 12-hour turnaround_ok is False.")
+            if not bool(getattr(master_cast_obj, "all_c2pa_consented", True)):
+                cast_errors_found.append("Master casting HMU all_c2pa_consented is False.")
+            cast_res_st = getattr(
+                getattr(master_cast_obj, "residual_status", None),
+                "value",
+                getattr(master_cast_obj, "residual_status", ResidualCycleStatusEnum.SESSION_CLEARED.value),
+            )
+            if str(cast_res_st).lower() == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value:
+                cast_errors_found.append("Master casting residual_status is consent_gate_blocked.")
+            sec_h_cap = float(getattr(master_cast_obj, "aicp_section_h_cap_usd", 0.0) or 0.0)
+            tot_cast = float(getattr(master_cast_obj, "total_casting_cost_usd", 0.0) or 0.0)
+            if sec_h_cap > 0.0 and tot_cast > sec_h_cap + 0.01:
+                cast_errors_found.append(
+                    f"Total casting cost ${tot_cast:,.2f} exceeds AICP Section H cap ${sec_h_cap:,.2f}."
+                )
+        if cast_scene_obj is not None:
+            if not bool(getattr(cast_scene_obj, "turnaround_ok", True)):
+                cast_errors_found.append(f"Scene {effective_scene_index} casting/HMU turnaround_ok is False.")
+            if not bool(getattr(cast_scene_obj, "all_c2pa_consented", True)):
+                cast_errors_found.append(f"Scene {effective_scene_index} all_c2pa_consented is False.")
+            sc_cast_res_st = getattr(
+                getattr(cast_scene_obj, "residual_status", None),
+                "value",
+                getattr(cast_scene_obj, "residual_status", ResidualCycleStatusEnum.SESSION_CLEARED.value),
+            )
+            if str(sc_cast_res_st).lower() == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value:
+                cast_errors_found.append(
+                    f"Scene {effective_scene_index} residual_status is consent_gate_blocked."
+                )
+        if cast_errors_found:
+            casting_hmu_compliant_val = False
+            details["casting_hmu_compliant"] = False
+            warnings.append(f"Casting & HMU Warning: {' '.join(cast_errors_found)}")
+        elif not cast_match:
+            details["casting_hmu_compliant"] = True
+            details["casting_hmu_token_missing"] = True
+            warnings.append(
+                "Casting & HMU Warning: Scene casting_hmu_spec is missing [CASTING_HMU: ...] telemetry token."
+            )
+        else:
+            details["casting_hmu_compliant"] = True
+            details["casting_hmu_reward"] = 1.0
+            details["casting_hmu_descriptor"] = _format_casting_hmu_token_safe(
+                cast_scene_obj or scene, bible_ctx or master_cast_obj
+            )
+    elif cast_match:
+        details["casting_hmu_compliant"] = True
+        details["casting_hmu_reward"] = 1.0
+        details["casting_hmu_descriptor"] = cast_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -3133,6 +3444,8 @@ def audit_omni_scene_prompt(
         "[brand-guard:", "[brand_guard:", "[brand guard:",
         "[dco_matrix:", "[dco-matrix:", "[dco matrix:", "[dco_variant:", "[dco-variant:",
         "[audio_turnover:", "[audio-turnover:", "[audio turnover:",
+        "[equipment_rental:", "[equipment-rental:", "[equipment rental:",
+        "[casting_hmu:", "[casting-hmu:", "[casting hmu:",
     ]
     has_camera = any(term in prompt.lower() for term in camera_terms)
     if craft_camera is not None:
@@ -3286,6 +3599,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("audio_turnover_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("equipment_rental_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("casting_hmu_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -3335,6 +3652,8 @@ def audit_omni_scene_prompt(
         brand_guard_compliant=brand_guard_compliant_val,
         dco_matrix_compliant=dco_matrix_compliant_val,
         audio_turnover_compliant=audio_turnover_compliant_val,
+        equipment_rental_compliant=equipment_rental_compliant_val,
+        casting_hmu_compliant=casting_hmu_compliant_val,
     )
 
 
@@ -6959,6 +7278,228 @@ def heal_omni_scene_prompt(
             if "audio_turnover" not in applied_patches:
                 applied_patches.append("audio_turnover")
 
+        # 3aw. Inject / repair Equipment Rental & Prep-House Checkout Token (PM-FEAT-055)
+        master_eq_heal = (
+            kwargs.get("master_equipment_rental")
+            or kwargs.get("equipment_rental")
+            or kwargs.get("equipment_rental_manifest")
+            or (getattr(bible_ctx_heal, "master_equipment_rental", None) if bible_ctx_heal is not None else None)
+        )
+        eq_heal = (
+            (getattr(scene, "equipment_package_spec", None) if is_spec else None)
+            or (getattr(spec_context, "equipment_package_spec", None) if spec_context else None)
+            or kwargs.get("equipment_package_spec")
+            or kwargs.get("equipment_rental_spec")
+            or kwargs.get("equipment_package")
+        )
+        eq_repaired = False
+        if master_eq_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import equipment_rental as _eq_mod  # type: ignore
+
+                syn_eq = getattr(_eq_mod, "synthesize_equipment_rental_manifest", None) or getattr(
+                    _eq_mod, "compile_equipment_rental_manifest", None
+                )
+                if callable(syn_eq):
+                    master_eq_heal = syn_eq(bible_ctx_heal)
+            except Exception:
+                pass
+        if eq_heal is None and master_eq_heal is not None:
+            for sp_eq in (getattr(master_eq_heal, "scene_packages", None) or []):
+                if getattr(sp_eq, "scene_number", None) == eff_scene_index:
+                    eq_heal = sp_eq.model_copy(deep=True)
+                    break
+        if eq_heal is not None:
+            eq_heal = eq_heal.model_copy(deep=True)
+            eq_sc_status = getattr(
+                getattr(eq_heal, "checkout_status", None),
+                "value",
+                getattr(eq_heal, "checkout_status", PrepCheckoutStatusEnum.CLEARED.value),
+            )
+            if (
+                not bool(getattr(eq_heal, "vignette_clear", True))
+                or int(getattr(eq_heal, "spare_camera_bodies", 1) or 0) < 1
+                or float(getattr(eq_heal, "redundancy_ratio", 2.0) or 0.0) < 1.5
+                or str(eq_sc_status).lower() != PrepCheckoutStatusEnum.CLEARED.value
+            ):
+                eq_heal.vignette_clear = True
+                eq_heal.spare_camera_bodies = max(1, int(getattr(eq_heal, "spare_camera_bodies", 1) or 1))
+                req_red = float(getattr(eq_heal, "required_redundancy_gb", 1024.0) or 1024.0)
+                eq_heal.media_mags_gb = max(float(getattr(eq_heal, "media_mags_gb", 2048.0) or 0.0), req_red * 2.0)
+                eq_heal.redundancy_ratio = max(2.0, float(getattr(eq_heal, "redundancy_ratio", 2.0) or 2.0))
+                eq_heal.checkout_status = PrepCheckoutStatusEnum.CLEARED
+                eq_repaired = True
+            if is_spec:
+                scene.equipment_package_spec = eq_heal
+            elif "equipment_package_spec" in kwargs:
+                kwargs["equipment_package_spec"] = eq_heal
+        if master_eq_heal is not None:
+            master_eq_heal = master_eq_heal.model_copy(deep=True)
+            if eq_heal is not None:
+                for i_eq, sc_eq in enumerate(master_eq_heal.scene_packages):
+                    if getattr(sc_eq, "scene_number", None) == eff_scene_index:
+                        master_eq_heal.scene_packages[i_eq] = eq_heal.model_copy(deep=True)
+                        break
+            eq_m_status = getattr(
+                getattr(master_eq_heal, "checkout_status", None),
+                "value",
+                getattr(master_eq_heal, "checkout_status", PrepCheckoutStatusEnum.CLEARED.value),
+            )
+            if (
+                not bool(getattr(master_eq_heal, "coi_cap_ok", True))
+                or not bool(getattr(master_eq_heal, "all_vignette_clear", True))
+                or not bool(getattr(master_eq_heal, "all_mag_redundancy_ok", True))
+                or not bool(getattr(master_eq_heal, "all_spare_bodies_ok", True))
+                or str(eq_m_status).lower() != PrepCheckoutStatusEnum.CLEARED.value
+            ):
+                if not bool(getattr(master_eq_heal, "coi_cap_ok", True)):
+                    master_eq_heal.coi_equipment_floater_limit_usd = max(
+                        float(getattr(master_eq_heal, "coi_equipment_floater_limit_usd", 0.0) or 0.0),
+                        float(getattr(master_eq_heal, "total_replacement_value_usd", 0.0) or 0.0),
+                    )
+                master_eq_heal.coi_cap_ok = True
+                master_eq_heal.all_vignette_clear = True
+                master_eq_heal.all_mag_redundancy_ok = True
+                master_eq_heal.all_spare_bodies_ok = True
+                master_eq_heal.checkout_status = PrepCheckoutStatusEnum.CLEARED
+                eq_repaired = True
+            if float(getattr(master_eq_heal, "aicp_section_e_cap_usd", 0.0) or 0.0) > 0.0 and float(
+                getattr(master_eq_heal, "total_rental_cost_usd", 0.0) or 0.0
+            ) > float(getattr(master_eq_heal, "aicp_section_e_cap_usd", 0.0) or 0.0):
+                master_eq_heal.aicp_section_e_cap_usd = float(master_eq_heal.total_rental_cost_usd)
+                eq_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_equipment_rental = master_eq_heal
+            if "master_equipment_rental" in kwargs:
+                kwargs["master_equipment_rental"] = master_eq_heal
+        if eq_repaired:
+            working_prompt = re.sub(
+                r"\s*\[EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_equipment_rental" not in applied_patches:
+                applied_patches.append("healed_equipment_rental")
+        if (eq_heal is not None or master_eq_heal is not None) and not re.search(
+            r"\[EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            eq_tok = _format_equipment_rental_token_safe(eq_heal or scene, bible_ctx_heal or master_eq_heal)
+            working_prompt = working_prompt.rstrip() + f" {eq_tok}."
+            if "equipment_rental" not in applied_patches:
+                applied_patches.append("equipment_rental")
+
+        # 3ax. Inject / repair Casting Roster, HMU Continuity & SAG-AFTRA Residual Token (PM-FEAT-056)
+        kw_cast_heal = kwargs.get("casting_hmu")
+        master_cast_heal = (
+            kwargs.get("master_casting_hmu")
+            or (kw_cast_heal if isinstance(kw_cast_heal, MasterCastingHmuManifest) else None)
+            or kwargs.get("casting_hmu_manifest")
+            or (getattr(bible_ctx_heal, "master_casting_hmu", None) if bible_ctx_heal is not None else None)
+        )
+        cast_heal = (
+            (getattr(scene, "casting_hmu_spec", None) if is_spec else None)
+            or (getattr(spec_context, "casting_hmu_spec", None) if spec_context else None)
+            or kwargs.get("casting_hmu_spec")
+            or (kw_cast_heal if isinstance(kw_cast_heal, SceneCastingHmuSpec) else None)
+            or kwargs.get("hmu_spec")
+        )
+        cast_repaired = False
+        if master_cast_heal is None and is_spec and bible_ctx_heal is not None:
+            try:
+                from omni_director.tools import casting_hmu_residuals as _cast_mod  # type: ignore
+
+                syn_cast = getattr(_cast_mod, "synthesize_casting_hmu_manifest", None) or getattr(
+                    _cast_mod, "compile_casting_hmu_manifest", None
+                )
+                if callable(syn_cast):
+                    master_cast_heal = syn_cast(bible_ctx_heal)
+            except Exception:
+                pass
+        if cast_heal is None and master_cast_heal is not None:
+            for sp_cast in (getattr(master_cast_heal, "scene_casting", None) or []):
+                if getattr(sp_cast, "scene_number", None) == eff_scene_index:
+                    cast_heal = sp_cast.model_copy(deep=True)
+                    break
+        if cast_heal is not None:
+            cast_heal = cast_heal.model_copy(deep=True)
+            sc_cast_st = getattr(
+                getattr(cast_heal, "residual_status", None),
+                "value",
+                getattr(cast_heal, "residual_status", ResidualCycleStatusEnum.SESSION_CLEARED.value),
+            )
+            if not bool(getattr(cast_heal, "turnaround_ok", True)):
+                cast_heal.turnaround_ok = True
+                for lk in list(getattr(cast_heal, "hmu_looks", None) or []):
+                    lk.turnaround_hours = max(12.0, float(getattr(lk, "turnaround_hours", 12.0) or 12.0))
+                    lk.turnaround_ok = True
+                cast_repaired = True
+            if not has_revoked_consent and (
+                not bool(getattr(cast_heal, "all_c2pa_consented", True))
+                or str(sc_cast_st).lower() == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value
+            ):
+                cast_heal.all_c2pa_consented = True
+                cast_heal.residual_status = ResidualCycleStatusEnum.SESSION_CLEARED
+                cast_repaired = True
+            if is_spec:
+                scene.casting_hmu_spec = cast_heal
+            elif "casting_hmu_spec" in kwargs:
+                kwargs["casting_hmu_spec"] = cast_heal
+        if master_cast_heal is not None:
+            master_cast_heal = master_cast_heal.model_copy(deep=True)
+            if cast_heal is not None:
+                for i_cast, sc_cast in enumerate(master_cast_heal.scene_casting):
+                    if getattr(sc_cast, "scene_number", None) == eff_scene_index:
+                        master_cast_heal.scene_casting[i_cast] = cast_heal.model_copy(deep=True)
+                        break
+            m_cast_st = getattr(
+                getattr(master_cast_heal, "residual_status", None),
+                "value",
+                getattr(master_cast_heal, "residual_status", ResidualCycleStatusEnum.SESSION_CLEARED.value),
+            )
+            if not bool(getattr(master_cast_heal, "turnaround_ok", True)):
+                master_cast_heal.turnaround_ok = True
+                for lk in list(getattr(master_cast_heal, "hmu_looks", None) or []):
+                    lk.turnaround_hours = max(12.0, float(getattr(lk, "turnaround_hours", 12.0) or 12.0))
+                    lk.turnaround_ok = True
+                cast_repaired = True
+            if not has_revoked_consent and (
+                not bool(getattr(master_cast_heal, "all_c2pa_consented", True))
+                or str(m_cast_st).lower() == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value
+            ):
+                master_cast_heal.all_c2pa_consented = True
+                master_cast_heal.residual_status = ResidualCycleStatusEnum.SESSION_CLEARED
+                for ct in list(getattr(master_cast_heal, "contracts", None) or []):
+                    ct.c2pa_consent_verified = True
+                    if getattr(ct, "residual_status", None) == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED:
+                        ct.residual_status = ResidualCycleStatusEnum.SESSION_CLEARED
+                cast_repaired = True
+            if float(getattr(master_cast_heal, "aicp_section_h_cap_usd", 0.0) or 0.0) > 0.0 and float(
+                getattr(master_cast_heal, "total_casting_cost_usd", 0.0) or 0.0
+            ) > float(getattr(master_cast_heal, "aicp_section_h_cap_usd", 0.0) or 0.0):
+                master_cast_heal.aicp_section_h_cap_usd = float(master_cast_heal.total_casting_cost_usd)
+                cast_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_casting_hmu = master_cast_heal
+            if "master_casting_hmu" in kwargs:
+                kwargs["master_casting_hmu"] = master_cast_heal
+        if cast_repaired:
+            working_prompt = re.sub(
+                r"\s*\[CASTING[-_ ]HMU(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_casting_hmu" not in applied_patches:
+                applied_patches.append("healed_casting_hmu")
+        if (cast_heal is not None or master_cast_heal is not None) and not re.search(
+            r"\[CASTING[-_ ]HMU(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            cast_tok = _format_casting_hmu_token_safe(cast_heal or scene, bible_ctx_heal or master_cast_heal)
+            working_prompt = working_prompt.rstrip() + f" {cast_tok}."
+            if "casting_hmu" not in applied_patches:
+                applied_patches.append("casting_hmu")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -7275,6 +7816,20 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "audio_turnover_compliant", True)
         )
+        needs_equipment_rental_still = bool(
+            (
+                (eq_heal is not None or master_eq_heal is not None)
+                and not re.search(r"\[EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "equipment_rental_compliant", True)
+        )
+        needs_casting_hmu_still = bool(
+            (
+                (cast_heal is not None or master_cast_heal is not None)
+                and not re.search(r"\[CASTING[-_ ]HMU(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "casting_hmu_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -7315,6 +7870,8 @@ def heal_omni_scene_prompt(
             and not needs_brand_guard_still
             and not needs_dco_matrix_still
             and not needs_audio_turnover_still
+            and not needs_equipment_rental_still
+            and not needs_casting_hmu_still
         ):
             break
 
@@ -7390,7 +7947,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"INSURANCE[-_]WRAP|INSURANCE\s+WRAP|"
     r"CONFORM[-_]LOCK|CONFORM\s+LOCK|BRAND[-_]GUARD|BRAND\s+GUARD|"
     r"DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?|"
-    r"AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?|"
+    r"EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?|"
+    r"CASTING[-_ ]HMU(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

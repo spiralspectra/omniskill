@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.27.0"
+    DEFAULT_DOCTOR_VERSION = "2.28.0"
 
 
 class CheckStatus(str, Enum):
@@ -391,8 +391,23 @@ def run_doctor(
             a for a in required_recent_artifacts
             if a not in KNOWN_PRODUCTION_ARTIFACTS and a.lower() not in known_lower
         ]
+        required_extensions = (
+            ".ale",
+            ".usda",
+            ".chan",
+            ".otio",
+            ".patch.json",
+            ".dctl",
+            ".ass",
+            ".ttml",
+            ".kml",
+            ".gpx",
+            ".cdl",
+            ".cube",
+            ".sh",
+        )
         missing_extensions = [
-            ext for ext in (".ale",) if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
+            ext for ext in required_extensions if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
         ]
         missing_from_vault = [
             a for a in KNOWN_PRODUCTION_ARTIFACTS
@@ -455,15 +470,19 @@ def run_doctor(
             remediation="Ensure omni_director.telemetry and omni_director.tools.archive_vault import cleanly.",
         ))
 
-    # 10. Version metadata parity check (pyproject.toml == omni_director.__init__.__version__ == omni_director.schemas.__version__)
+    # 10. Version metadata parity check across package metadata, core modules, tools, and daily council runner
     try:
         import tomllib
         import omni_director as _pkg_root
         import omni_director.schemas as _schemas_mod
+        from omni_director.tools import drone_flight as _drone_mod
+        from omni_director.tools import html_compiler as _html_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
-        pyproject_path = Path(__file__).resolve().parent.parent / "pyproject.toml"
+        pkg_root = Path(__file__).resolve().parent
+        repo_root = pkg_root.parent
+        pyproject_path = repo_root / "pyproject.toml"
         pyproject_ver: Optional[str] = None
         if pyproject_path.is_file():
             with pyproject_path.open("rb") as fh:
@@ -473,9 +492,69 @@ def run_doctor(
         versions_found: Dict[str, str] = {
             "init": init_ver,
             "schemas": schemas_ver,
+            "doctor_runtime": str(DEFAULT_DOCTOR_VERSION or "").strip(),
+            "drone_flight_runtime": str(getattr(_drone_mod, "_OMNI_VERSION", "") or "").strip(),
+            "html_compiler_runtime": str(getattr(_html_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
+
+        doctor_src_path = Path(__file__).resolve()
+        if doctor_src_path.is_file():
+            m_doc = re.search(
+                r'^\s*DEFAULT_DOCTOR_VERSION\s*=\s*"(\d+\.\d+\.\d+)"',
+                doctor_src_path.read_text(encoding="utf-8"),
+                re.MULTILINE,
+            )
+            if m_doc:
+                versions_found["doctor_fallback"] = m_doc.group(1)
+
+        drone_src_path = pkg_root / "tools" / "drone_flight.py"
+        if drone_src_path.is_file():
+            m_drone = re.search(
+                r'^\s*_OMNI_VERSION\s*=\s*"(\d+\.\d+\.\d+)"',
+                drone_src_path.read_text(encoding="utf-8"),
+                re.MULTILINE,
+            )
+            if m_drone:
+                versions_found["drone_flight_fallback"] = m_drone.group(1)
+
+        imf_src_path = pkg_root / "tools" / "imf_dcp_packager.py"
+        if imf_src_path.is_file():
+            imf_matches = re.findall(
+                r"OmniMovieDirector/(\d+\.\d+\.\d+)",
+                imf_src_path.read_text(encoding="utf-8"),
+            )
+            if imf_matches:
+                imf_unique = sorted(set(imf_matches))
+                versions_found["imf_dcp_packager"] = (
+                    imf_unique[0] if len(imf_unique) == 1 else ",".join(imf_unique)
+                )
+
+        html_src_path = pkg_root / "tools" / "html_compiler.py"
+        if html_src_path.is_file():
+            m_html = re.search(
+                r"Storyboard UI Generator \(v(\d+\.\d+\.\d+)\)",
+                html_src_path.read_text(encoding="utf-8"),
+            )
+            if m_html:
+                versions_found["html_compiler_header"] = m_html.group(1)
+
+        daily_council_path = repo_root / "scripts" / "run_daily_council.py"
+        if daily_council_path.is_file():
+            dc_text = daily_council_path.read_text(encoding="utf-8")
+            m_dc_doc = re.search(r"Omni Movie Director \(v(\d+\.\d+\.\d+)\)", dc_text)
+            if m_dc_doc:
+                versions_found["run_daily_council_doc"] = m_dc_doc.group(1)
+            dc_fallbacks = re.findall(
+                r'getattr\(omni_director,\s*"__version__",\s*"(\d+\.\d+\.\d+)"\)',
+                dc_text,
+            )
+            if dc_fallbacks:
+                dc_unique = sorted(set(dc_fallbacks))
+                versions_found["run_daily_council_fallback"] = (
+                    dc_unique[0] if len(dc_unique) == 1 else ",".join(dc_unique)
+                )
 
         distinct = {v for v in versions_found.values() if v}
         missing_sources = [k for k, v in versions_found.items() if not v]
@@ -485,7 +564,9 @@ def run_doctor(
             checks.append(DiagnosticCheck(
                 name="version_metadata_parity",
                 status=CheckStatus.PASS,
-                message=f"Version metadata aligned across pyproject.toml, __init__.py, and schemas.py ({ver_str})",
+                message=(
+                    f"Version metadata aligned across {len(versions_found)} sources ({ver_str})"
+                ),
                 details=versions_found,
             ))
         elif len(distinct) > 1 or missing_sources:
@@ -493,14 +574,17 @@ def run_doctor(
                 name="version_metadata_parity",
                 status=CheckStatus.FAIL,
                 message=f"Version metadata mismatch detected: {versions_found}",
-                remediation="Align version in pyproject.toml, omni_director/__init__.py, and omni_director/schemas.py.",
+                remediation=(
+                    "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
+                    "drone_flight.py, imf_dcp_packager.py, html_compiler.py, and scripts/run_daily_council.py."
+                ),
                 details=versions_found,
             ))
         else:
             checks.append(DiagnosticCheck(
                 name="version_metadata_parity",
                 status=CheckStatus.WARN,
-                message=f"pyproject.toml not found at {pyproject_path}; __init__.py and schemas.py aligned at {init_ver}",
+                message=f"pyproject.toml not found at {pyproject_path}; runtime sources aligned at {init_ver}",
                 details=versions_found,
             ))
     except Exception as e:

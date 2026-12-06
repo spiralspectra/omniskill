@@ -54,6 +54,7 @@ from omni_director.schemas import (
     FilmGaugeFormat,
     FilmStockManufacturer,
     FilmStockSpec,
+    FilterTraySizeEnum,
     FlightWaypointGPS,
     GateWeavePhysicsSpec,
     GimbalOrientationSpec,
@@ -63,6 +64,7 @@ from omni_director.schemas import (
     HdrMasteringDisplaySpec,
     HdrMetadataSpec,
     HdrTransferFunction,
+    HmuContinuityStateEnum,
     InterSceneCutCheckSpec,
     LedWallGeometry,
     LightingRigSpec,
@@ -121,6 +123,7 @@ from omni_director.schemas import (
     StemType,
     StorytellingMode,
     SyntheticDisclosureTier,
+    TalentContractCategoryEnum,
     TalentLikenessRecordSpec,
     ToneMappingOperator,
     TrafficDestinationEnum,
@@ -6987,6 +6990,333 @@ def hydrate_dco_matrix_and_audio_turnover_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-055: Camera, Grip & Electric Equipment Rental, Prep-House & Truck-Pack
+# ==============================================================================
+
+_DOMAIN_EQUIPMENT_RENTAL_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "prep_house_name": "Panavision / ARRI Rental Burbank",
+        "camera_body": "ARRI Alexa 35 Production Package (2-Body A/B)",
+        "lens_package": "ARRI Rental DNA Anamorphic + Cooke S7/i",
+        "specialty_rig": "Russian Arm Flight Head + Freefly Alta X Drone Kit",
+        "ge_package": "10-Ton Grip & Electric + SkyPanel X / Vortex8 / M90",
+        "power_unit": "HVO100 200A Tow-Plant (208V 3-Phase)",
+        "focal_length_mm": 28.0,
+        "anamorphic_squeeze": 1.8,
+        "required_filter_tray": FilterTraySizeEnum.MATTEBOX_6X6,
+        "shoot_days": 3,
+        "three_day_week_factor": 1.0,
+        "spare_camera_bodies": 1,
+        "mag_pool_capacity_gb": 8192.0,
+        "aicp_section_e_fallback_usd": 55800.0,
+        "coi_equipment_floater_fallback_usd": 2000000.0,
+        "truck_stalls_allocated": 7,
+        "basecamp_truck_stalls_fallback": 14,
+    },
+    "culinary_asmr": {
+        "prep_house_name": "AbelCine Tabletop & Cinebot House",
+        "camera_body": "Phantom Flex 4K + RED V-Raptor VV Body",
+        "lens_package": "Zeiss Supreme 100mm Macro + Laowa 24mm Probe",
+        "specialty_rig": "Bolt High-Speed Cinebot (3m Precision Track)",
+        "ge_package": "3-Ton Silent BESS Grip & Electric + Dedolight DLED9 / LiteMat 4",
+        "power_unit": "Silent 0dBA BESS Lithium Cart (120V)",
+        "focal_length_mm": 100.0,
+        "anamorphic_squeeze": 1.0,
+        "required_filter_tray": FilterTraySizeEnum.MATTEBOX_4X565,
+        "shoot_days": 1,
+        "three_day_week_factor": 0.5,
+        "spare_camera_bodies": 1,
+        "mag_pool_capacity_gb": 2048.0,
+        "aicp_section_e_fallback_usd": 14000.0,
+        "coi_equipment_floater_fallback_usd": 1000000.0,
+        "truck_stalls_allocated": 2,
+        "basecamp_truck_stalls_fallback": 4,
+    },
+    "luxury_fashion": {
+        "prep_house_name": "Panavision London / ARRI Rental",
+        "camera_body": "RED V-Raptor XL 8K VV + ARRI Alexa Mini LF",
+        "lens_package": "Cooke Anamorphic /i FF+ (50mm/85mm)",
+        "specialty_rig": "Technocrane 30ft + Steadicam Ultra2",
+        "ge_package": "5-Ton Grip & Electric + IP65 Rain Kit + Orbiter / Titan Tubes",
+        "power_unit": "Clean 400V EU Studio Tie-In (100A)",
+        "focal_length_mm": 50.0,
+        "anamorphic_squeeze": 1.5,
+        "required_filter_tray": FilterTraySizeEnum.MATTEBOX_6X6,
+        "shoot_days": 2,
+        "three_day_week_factor": 0.85,
+        "spare_camera_bodies": 1,
+        "mag_pool_capacity_gb": 8192.0,
+        "aicp_section_e_fallback_usd": 38000.0,
+        "coi_equipment_floater_fallback_usd": 1500000.0,
+        "truck_stalls_allocated": 4,
+        "basecamp_truck_stalls_fallback": 8,
+    },
+    "kinetic_action": {
+        "prep_house_name": "MBS Equipment & Panavision",
+        "camera_body": "ARRI Alexa Mini LF + Freefly Wave High-Speed",
+        "lens_package": "Panavision Ultra Vista LF (35mm T2.0)",
+        "specialty_rig": "CableCam 15m Dual-Winch + FPV Cinelifter Rig",
+        "ge_package": "10-Ton Grip & Electric + Stunt Truss + M90 Sun Guns / Vortex8",
+        "power_unit": "HVO100 150A Mobile Plant (208V)",
+        "focal_length_mm": 35.0,
+        "anamorphic_squeeze": 1.33,
+        "required_filter_tray": FilterTraySizeEnum.MATTEBOX_4X565,
+        "shoot_days": 2,
+        "three_day_week_factor": 0.85,
+        "spare_camera_bodies": 1,
+        "mag_pool_capacity_gb": 8192.0,
+        "aicp_section_e_fallback_usd": 48000.0,
+        "coi_equipment_floater_fallback_usd": 2000000.0,
+        "truck_stalls_allocated": 6,
+        "basecamp_truck_stalls_fallback": 16,
+    },
+    "tech_hardware": {
+        "prep_house_name": "Keslow Camera & Leitz Cleanroom",
+        "camera_body": "Sony Venice 2 8K (Dual Base ISO + Rialto2)",
+        "lens_package": "Leitz Prime Apochromatic Macro 85mm Rig",
+        "specialty_rig": "Bolt Jr+ Cinebot (4m Cleanroom Track)",
+        "ge_package": "3-Ton Cleanroom Conditioned G&E + Coherent LED Bars",
+        "power_unit": "Conditioned Cleanroom Grid (208V)",
+        "focal_length_mm": 85.0,
+        "anamorphic_squeeze": 1.0,
+        "required_filter_tray": FilterTraySizeEnum.MATTEBOX_4X565,
+        "shoot_days": 2,
+        "three_day_week_factor": 0.85,
+        "spare_camera_bodies": 1,
+        "mag_pool_capacity_gb": 2048.0,
+        "aicp_section_e_fallback_usd": 28000.0,
+        "coi_equipment_floater_fallback_usd": 1500000.0,
+        "truck_stalls_allocated": 2,
+        "basecamp_truck_stalls_fallback": 5,
+    },
+    "architectural_sanctuary": {
+        "prep_house_name": "ARRI Rental Stockholm / Cinelease",
+        "camera_body": "ARRI Alexa Mini LF Production Kit",
+        "lens_package": "ARRI Signature Prime 24mm + Tilt-Shift Set",
+        "specialty_rig": "Motorized Heavy Hydraulic Dolly (6m Silent Track)",
+        "ge_package": "5-Ton Silent BESS Grip & Electric + 18K/M40 & SkyPanel S360-C",
+        "power_unit": "Solar-Assisted BESS Cart (230/240V)",
+        "focal_length_mm": 24.0,
+        "anamorphic_squeeze": 1.0,
+        "required_filter_tray": FilterTraySizeEnum.MATTEBOX_4X565,
+        "shoot_days": 2,
+        "three_day_week_factor": 0.85,
+        "spare_camera_bodies": 1,
+        "mag_pool_capacity_gb": 2048.0,
+        "aicp_section_e_fallback_usd": 24000.0,
+        "coi_equipment_floater_fallback_usd": 1250000.0,
+        "truck_stalls_allocated": 2,
+        "basecamp_truck_stalls_fallback": 6,
+    },
+}
+
+
+def get_domain_equipment_rental_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Camera, Grip & Electric rental & truck-pack profile across the 6 archetypes (PM-FEAT-055)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_EQUIPMENT_RENTAL_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-056: Casting Roster, HMU Continuity & SAG-AFTRA Session/Residual Ledger
+# ==============================================================================
+
+_DOMAIN_CASTING_HMU_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "union_signatory": GuildSignatoryUnionEnum.SAG_AFTRA_COMMERCIAL.value,
+        "fallback_role": "Precision Pursuit Driver (Principal)",
+        "fallback_category": TalentContractCategoryEnum.STUNT_PERFORMER,
+        "set_call_hhmm": "06:30",
+        "projected_wrap_hhmm": "18:00",
+        "chair_time_minutes": 30,
+        "hmu_state": HmuContinuityStateEnum.PROSTHETIC_SFX,
+        "shade_palette_hex": "#C8A98E",
+        "delta_e_tolerance": 2.0,
+        "esd_cleanroom_safe": True,
+        "hmu_signature_look": "Nomex Collar Matte + Helmet Impression Guard & Anti-Fog Visor Prep",
+        "aicp_section_h_fallback_usd": 7800.0,
+        "raw_section_h_target_usd": 7400.0,
+        "hazard_pay_usd": 750.0,
+        "holding_fee_rate": 0.20,
+        "rights_expiry_date": "2028-12-31",
+    },
+    "culinary_asmr": {
+        "union_signatory": GuildSignatoryUnionEnum.NON_UNION_COMMERCIAL.value,
+        "fallback_role": "Culinary Hand Model & Chef Stylist",
+        "fallback_category": TalentContractCategoryEnum.HAND_BODY_MODEL,
+        "set_call_hhmm": "07:00",
+        "projected_wrap_hhmm": "18:30",
+        "chair_time_minutes": 20,
+        "hmu_state": HmuContinuityStateEnum.CLEAN_BASE,
+        "shade_palette_hex": "#E0B899",
+        "delta_e_tolerance": 1.8,
+        "esd_cleanroom_safe": True,
+        "hmu_signature_look": "Macro-Safe Cuticle & Forearm Matte Prep (Food-Safe Barrier)",
+        "aicp_section_h_fallback_usd": 3000.0,
+        "raw_section_h_target_usd": 2820.0,
+        "hazard_pay_usd": 0.0,
+        "holding_fee_rate": 0.10,
+        "rights_expiry_date": "2028-06-30",
+    },
+    "luxury_fashion": {
+        "union_signatory": GuildSignatoryUnionEnum.SAG_AFTRA_COMMERCIAL.value,
+        "fallback_role": "Editorial Runway Principal Model",
+        "fallback_category": TalentContractCategoryEnum.PRINCIPAL_ON_CAMERA,
+        "set_call_hhmm": "07:30",
+        "projected_wrap_hhmm": "19:00",
+        "chair_time_minutes": 60,
+        "hmu_state": HmuContinuityStateEnum.BEAUTY_SHADE_LOCK,
+        "shade_palette_hex": "#D4A373",
+        "delta_e_tolerance": 1.5,
+        "esd_cleanroom_safe": True,
+        "hmu_signature_look": "Holographic Emerald/Gold Editorial Eye + Crimson Lip Sealer",
+        "aicp_section_h_fallback_usd": 14000.0,
+        "raw_section_h_target_usd": 13250.0,
+        "hazard_pay_usd": 0.0,
+        "holding_fee_rate": 0.20,
+        "rights_expiry_date": "2027-12-31",
+    },
+    "kinetic_action": {
+        "union_signatory": GuildSignatoryUnionEnum.SAG_AFTRA_COMMERCIAL.value,
+        "fallback_role": "Stunt Athlete / Material Lab Double",
+        "fallback_category": TalentContractCategoryEnum.STUNT_PERFORMER,
+        "set_call_hhmm": "06:00",
+        "projected_wrap_hhmm": "18:00",
+        "chair_time_minutes": 45,
+        "hmu_state": HmuContinuityStateEnum.SWEAT_WEATHERED,
+        "shade_palette_hex": "#B88B6A",
+        "delta_e_tolerance": 2.0,
+        "esd_cleanroom_safe": True,
+        "hmu_signature_look": "Sweat-Resistant Mineral Matte + Silicone Impact/Harness Guard",
+        "aicp_section_h_fallback_usd": 14400.0,
+        "raw_section_h_target_usd": 13650.0,
+        "hazard_pay_usd": 1400.0,
+        "holding_fee_rate": 0.20,
+        "rights_expiry_date": "2028-12-31",
+    },
+    "tech_hardware": {
+        "union_signatory": GuildSignatoryUnionEnum.NON_UNION_COMMERCIAL.value,
+        "fallback_role": "Cleanroom Systems Engineer (VO/Hand)",
+        "fallback_category": TalentContractCategoryEnum.HAND_BODY_MODEL,
+        "set_call_hhmm": "08:00",
+        "projected_wrap_hhmm": "18:30",
+        "chair_time_minutes": 25,
+        "hmu_state": HmuContinuityStateEnum.CLEANROOM_ESD_ZERO,
+        "shade_palette_hex": "#DEC2AA",
+        "delta_e_tolerance": 1.5,
+        "esd_cleanroom_safe": True,
+        "hmu_signature_look": "ESD Cleanroom Zero-Lint Skin & Antistatic Hair Seal",
+        "aicp_section_h_fallback_usd": 4000.0,
+        "raw_section_h_target_usd": 3720.0,
+        "hazard_pay_usd": 0.0,
+        "holding_fee_rate": 0.10,
+        "rights_expiry_date": "2028-12-31",
+    },
+    "architectural_sanctuary": {
+        "union_signatory": GuildSignatoryUnionEnum.NON_UNION_COMMERCIAL.value,
+        "fallback_role": "Ambient Spatial Resident / Double",
+        "fallback_category": TalentContractCategoryEnum.HAND_BODY_MODEL,
+        "set_call_hhmm": "07:00",
+        "projected_wrap_hhmm": "18:00",
+        "chair_time_minutes": 25,
+        "hmu_state": HmuContinuityStateEnum.CLEAN_BASE,
+        "shade_palette_hex": "#E2C6AE",
+        "delta_e_tolerance": 2.0,
+        "esd_cleanroom_safe": True,
+        "hmu_signature_look": "Natural Daylight No-Makeup Matte Fidelity",
+        "aicp_section_h_fallback_usd": 4000.0,
+        "raw_section_h_target_usd": 3720.0,
+        "hazard_pay_usd": 0.0,
+        "holding_fee_rate": 0.10,
+        "rights_expiry_date": "2028-12-31",
+    },
+}
+
+
+def get_domain_casting_hmu_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Casting, HMU Continuity & SAG-AFTRA Residual profile across the 6 archetypes (PM-FEAT-056)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_CASTING_HMU_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_equipment_rental_and_casting_hmu_specs(
+    bible: MasterProductionBible,
+    force: bool = False,
+    equipment_profile: Optional[Dict[str, Any]] = None,
+    casting_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Equipment Rental (PM-FEAT-055) and Casting/HMU (PM-FEAT-056) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_eq = equipment_profile or get_domain_equipment_rental_profile(arch)
+    resolved_cast = casting_profile or get_domain_casting_hmu_profile(arch)
+
+    existing_eq = getattr(bible, "master_equipment_rental", None)
+    if force or existing_eq is None or not getattr(existing_eq, "line_items", None):
+        try:
+            from omni_director.tools.equipment_rental import compile_equipment_rental_manifest
+
+            bible.master_equipment_rental = compile_equipment_rental_manifest(
+                bible,
+                domain_profile=resolved_eq,
+            )
+        except ImportError:
+            pass
+
+    master_eq = getattr(bible, "master_equipment_rental", None)
+    pkg_list = list(getattr(master_eq, "scene_packages", None) or []) if master_eq is not None else []
+    pkg_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in pkg_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "equipment_package_spec", None)) and master_eq is not None:
+            matched_pkg = pkg_by_sc.get(sc_idx)
+            if matched_pkg is None and len(pkg_list) >= idx:
+                matched_pkg = pkg_list[idx - 1]
+            if matched_pkg is not None:
+                scene.equipment_package_spec = matched_pkg.model_copy(deep=True)
+
+    existing_cast = getattr(bible, "master_casting_hmu", None)
+    if force or existing_cast is None or not getattr(existing_cast, "contracts", None):
+        try:
+            from omni_director.tools.casting_hmu_residuals import compile_casting_hmu_manifest
+
+            bible.master_casting_hmu = compile_casting_hmu_manifest(
+                bible,
+                domain_profile=resolved_cast,
+            )
+        except ImportError:
+            pass
+
+    master_cast = getattr(bible, "master_casting_hmu", None)
+    cast_list = list(getattr(master_cast, "scene_casting", None) or []) if master_cast is not None else []
+    cast_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in cast_list}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "casting_hmu_spec", None)) and master_cast is not None:
+            matched_cast = cast_by_sc.get(sc_idx)
+            if matched_cast is None and len(cast_list) >= idx:
+                matched_cast = cast_list[idx - 1]
+            if matched_cast is not None:
+                scene.casting_hmu_spec = matched_cast.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -7731,6 +8061,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         dco_profile=get_domain_dco_matrix_profile(arch),
         audio_profile=get_domain_audio_turnover_profile(arch),
     )
+    hydrate_equipment_rental_and_casting_hmu_specs(
+        bible,
+        equipment_profile=get_domain_equipment_rental_profile(arch),
+        casting_profile=get_domain_casting_hmu_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -8007,6 +8342,8 @@ def create_bible(
         bible.master_brand_revision = None
         bible.master_dco_matrix = None
         bible.master_audio_turnover = None
+        bible.master_equipment_rental = None
+        bible.master_casting_hmu = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -8036,6 +8373,8 @@ def create_bible(
             sc.brand_safety_spec = None
             sc.dco_participation_spec = None
             sc.audio_turnover_spec = None
+            sc.equipment_package_spec = None
+            sc.casting_hmu_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

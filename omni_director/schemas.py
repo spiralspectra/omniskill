@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.27.0"
+__version__ = "2.28.0"
 
 
 class RegimeType(str, Enum):
@@ -3349,6 +3349,8 @@ class CoherenceDomainPairEnum(str, Enum):
     BRAND_GUARDRAIL_VS_REVIEW_PATCH_SYNC = "brand_guardrail_vs_review_patch_sync"
     DCO_MATRIX_VS_RENDER_RIGHTS = "dco_matrix_vs_render_rights"
     AUDIO_TURNOVER_VS_EDITORIAL_CONFORM = "audio_turnover_vs_editorial_conform"
+    EQUIPMENT_RENTAL_VS_BUDGET_COI = "equipment_rental_vs_budget_coi"
+    CASTING_HMU_VS_DCO_TURNAROUND = "casting_hmu_vs_dco_turnaround"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -5090,6 +5092,210 @@ class MasterAudioTurnoverManifest(BaseModel):
     turnover_master_token: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-055: Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics
+# ==============================================================================
+
+
+class RentalDepartmentEnum(str, Enum):
+    """Production equipment rental department classification (PM-FEAT-055)."""
+    CAMERA = "camera"
+    GRIP = "grip"
+    ELECTRIC = "electric"
+    SPECIALTY_RIG = "specialty_rig"
+    DIT_MEDIA = "dit_media"
+
+
+class PrepCheckoutStatusEnum(str, Enum):
+    """Prep-house checkout, redundancy, vignette & COI clearance status (PM-FEAT-055)."""
+    CLEARED = "cleared"
+    REDUNDANCY_HOLD = "redundancy_hold"
+    VIGNETTE_WARNING = "vignette_warning"
+    COI_CAP_EXCEEDED = "coi_cap_exceeded"
+
+
+class FilterTraySizeEnum(str, Enum):
+    """Matte-box / optical filter tray size standard (PM-FEAT-055)."""
+    MATTEBOX_4X565 = "mattebox_4x565"
+    MATTEBOX_6X6 = "mattebox_6x6"
+    ROUND_138MM = "round_138mm"
+
+
+class EquipmentRentalLineSpec(BaseModel):
+    """Individual Camera, Grip, Electric, or DIT rental line item (PM-FEAT-055)."""
+    line_id: str
+    department: RentalDepartmentEnum = RentalDepartmentEnum.CAMERA
+    item_name: str
+    vendor_house: str = "Panavision / MBS Equipment"
+    quantity: int = Field(default=1, ge=1)
+    daily_rate_usd: float = Field(default=0.0, ge=0.0)
+    three_day_week_cost_usd: float = Field(default=0.0, ge=0.0)
+    replacement_value_usd: float = Field(default=0.0, ge=0.0)
+    weight_kg: float = Field(default=0.0, ge=0.0)
+    volume_m3: float = Field(default=0.0, ge=0.0)
+    filter_tray_size: Optional[FilterTraySizeEnum] = None
+    is_spare_backup: bool = False
+    scene_numbers: List[int] = Field(default_factory=list)
+
+
+class TruckBayLoadSpec(BaseModel):
+    """Production truck bay weight, cubic volume & hazmat/tie-down load telemetry (PM-FEAT-055)."""
+    bay_id: str
+    truck_role: str = "Camera & G&E 5-Ton"
+    assigned_departments: List[RentalDepartmentEnum] = Field(default_factory=list)
+    gross_weight_kg: float = Field(default=0.0, ge=0.0)
+    max_payload_kg: float = Field(default=2500.0, gt=0.0)
+    volume_m3: float = Field(default=0.0, ge=0.0)
+    max_volume_m3: float = Field(default=28.0, gt=0.0)
+    utilization_pct: float = Field(default=0.0, ge=0.0)
+    straps_hazmat_ok: bool = True
+
+
+class SceneEquipmentPackageSpec(BaseModel):
+    """Per-scene equipment package, optical filter tray, mag redundancy & spare body spec (PM-FEAT-055)."""
+    scene_number: int = Field(..., ge=1)
+    focal_length_mm: float = Field(default=35.0, gt=0.0)
+    anamorphic_squeeze: float = Field(default=1.0, ge=1.0)
+    required_filter_tray: FilterTraySizeEnum = FilterTraySizeEnum.MATTEBOX_4X565
+    vignette_clear: bool = True
+    spare_camera_bodies: int = Field(default=1, ge=0)
+    media_mags_gb: float = Field(default=2048.0, ge=0.0)
+    required_redundancy_gb: float = Field(default=1024.0, ge=0.0)
+    redundancy_ratio: float = Field(default=2.0, ge=0.0)
+    package_weight_kg: float = Field(default=0.0, ge=0.0)
+    checkout_status: PrepCheckoutStatusEnum = PrepCheckoutStatusEnum.CLEARED
+    rental_cost_usd: float = Field(default=0.0, ge=0.0)
+    notes: str = ""
+
+
+class MasterEquipmentRentalManifest(BaseModel):
+    """Master Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics Manifest (PM-FEAT-055)."""
+    manifest_id: str
+    domain_archetype: str = "general"
+    prep_house_name: str = "Panavision / MBS Equipment"
+    shoot_days: int = Field(default=3, ge=1)
+    three_day_week_factor: float = Field(default=1.0, ge=0.0)
+    line_items: List[EquipmentRentalLineSpec] = Field(default_factory=list)
+    truck_bays: List[TruckBayLoadSpec] = Field(default_factory=list)
+    scene_packages: List[SceneEquipmentPackageSpec] = Field(default_factory=list)
+    total_line_items_count: int = Field(default=0, ge=0)
+    total_rental_cost_usd: float = Field(default=0.0, ge=0.0)
+    aicp_section_e_cap_usd: float = Field(default=0.0, ge=0.0)
+    total_replacement_value_usd: float = Field(default=0.0, ge=0.0)
+    coi_equipment_floater_limit_usd: float = Field(default=500000.0, ge=0.0)
+    coi_cap_ok: bool = True
+    total_weight_kg: float = Field(default=0.0, ge=0.0)
+    truck_stalls_allocated: int = Field(default=1, ge=0)
+    truck_pack_utilization_pct: float = Field(default=0.0, ge=0.0)
+    all_vignette_clear: bool = True
+    all_mag_redundancy_ok: bool = True
+    all_spare_bodies_ok: bool = True
+    checkout_status: PrepCheckoutStatusEnum = PrepCheckoutStatusEnum.CLEARED
+    rental_token: str = ""
+
+
+# ==============================================================================
+# PM-FEAT-056: Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger
+# ==============================================================================
+
+
+class TalentContractCategoryEnum(str, Enum):
+    """SAG-AFTRA / commercial talent performer category (PM-FEAT-056)."""
+    PRINCIPAL_ON_CAMERA = "principal_on_camera"
+    STUNT_PERFORMER = "stunt_performer"
+    HAND_BODY_MODEL = "hand_body_model"
+    VOICE_OVER_ADR = "voice_over_adr"
+    BACKGROUND_EXTRAS = "background_extras"
+
+
+class HmuContinuityStateEnum(str, Enum):
+    """Hair, makeup & prosthetics continuity state across scenes (PM-FEAT-056)."""
+    CLEAN_BASE = "clean_base"
+    BEAUTY_SHADE_LOCK = "beauty_shade_lock"
+    SWEAT_WEATHERED = "sweat_weathered"
+    PROSTHETIC_SFX = "prosthetic_sfx"
+    CLEANROOM_ESD_ZERO = "cleanroom_esd_zero"
+
+
+class ResidualCycleStatusEnum(str, Enum):
+    """Talent session, 13-week holding & DCO residual clearance status (PM-FEAT-056)."""
+    SESSION_CLEARED = "session_cleared"
+    HOLDING_FEE_ACTIVE = "holding_fee_active"
+    DCO_EDIT_SURCHARGE = "dco_edit_surcharge"
+    CONSENT_GATE_BLOCKED = "consent_gate_blocked"
+
+
+class TalentSessionContractSpec(BaseModel):
+    """Per-talent SAG-AFTRA / commercial session, holding & DCO residual ledger record (PM-FEAT-056)."""
+    talent_id: str
+    character_or_role: str = ""
+    contract_category: TalentContractCategoryEnum = TalentContractCategoryEnum.PRINCIPAL_ON_CAMERA
+    union_status: str = "SAG-AFTRA Commercial"
+    taft_hartley_required: bool = False
+    session_fee_usd: float = Field(default=0.0, ge=0.0)
+    hazard_pay_usd: float = Field(default=0.0, ge=0.0)
+    holding_fee_13wk_usd: float = Field(default=0.0, ge=0.0)
+    dco_edit_multiplier: float = Field(default=1.0, ge=0.0)
+    dco_residual_surcharge_usd: float = Field(default=0.0, ge=0.0)
+    total_talent_cost_usd: float = Field(default=0.0, ge=0.0)
+    c2pa_consent_verified: bool = True
+    residual_status: ResidualCycleStatusEnum = ResidualCycleStatusEnum.SESSION_CLEARED
+    scene_numbers: List[int] = Field(default_factory=list)
+
+
+class HmuLookContinuitySpec(BaseModel):
+    """Hair, makeup & prosthetics continuity, chair-time & turnaround spec (PM-FEAT-056)."""
+    look_id: str
+    talent_id: str
+    scene_number: int = Field(..., ge=1)
+    hmu_state: HmuContinuityStateEnum = HmuContinuityStateEnum.CLEAN_BASE
+    chair_time_minutes: int = Field(default=45, ge=0)
+    set_call_hhmm: str = "07:00"
+    talent_call_hhmm: str = "06:00"
+    turnaround_hours: float = Field(default=12.0, ge=0.0)
+    turnaround_ok: bool = True
+    shade_palette_hex: str = "#D4A373"
+    delta_e_tolerance: float = Field(default=2.0, ge=0.0)
+    esd_cleanroom_safe: bool = True
+    continuity_notes: str = ""
+
+
+class SceneCastingHmuSpec(BaseModel):
+    """Per-scene casting roster, HMU look schedule & talent consent summary (PM-FEAT-056)."""
+    scene_number: int = Field(..., ge=1)
+    talent_ids: List[str] = Field(default_factory=list)
+    hmu_looks: List[HmuLookContinuitySpec] = Field(default_factory=list)
+    max_chair_minutes: int = Field(default=0, ge=0)
+    earliest_talent_call_hhmm: str = "06:00"
+    turnaround_ok: bool = True
+    all_c2pa_consented: bool = True
+    scene_talent_cost_usd: float = Field(default=0.0, ge=0.0)
+    residual_status: ResidualCycleStatusEnum = ResidualCycleStatusEnum.SESSION_CLEARED
+
+
+class MasterCastingHmuManifest(BaseModel):
+    """Master Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger Manifest (PM-FEAT-056)."""
+    manifest_id: str
+    domain_archetype: str = "general"
+    union_signatory: str = "SAG-AFTRA Commercial"
+    contracts: List[TalentSessionContractSpec] = Field(default_factory=list)
+    hmu_looks: List[HmuLookContinuitySpec] = Field(default_factory=list)
+    scene_casting: List[SceneCastingHmuSpec] = Field(default_factory=list)
+    principals_count: int = Field(default=0, ge=0)
+    taft_hartley_count: int = Field(default=0, ge=0)
+    hmu_max_chair_minutes: int = Field(default=0, ge=0)
+    base_session_total_usd: float = Field(default=0.0, ge=0.0)
+    holding_fees_total_usd: float = Field(default=0.0, ge=0.0)
+    dco_variants_linked: int = Field(default=0, ge=0)
+    dco_residual_multiplier_usd: float = Field(default=0.0, ge=0.0)
+    total_casting_cost_usd: float = Field(default=0.0, ge=0.0)
+    aicp_section_h_cap_usd: float = Field(default=0.0, ge=0.0)
+    turnaround_ok: bool = True
+    all_c2pa_consented: bool = True
+    residual_status: ResidualCycleStatusEnum = ResidualCycleStatusEnum.SESSION_CLEARED
+    casting_hmu_token: str = ""
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -5347,6 +5553,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("audio_turnover_spec", "aaf_turnover_spec"),
         description="Scene Pro Tools AAF/BWF audio turnover & handle-pull specification (PM-FEAT-054)"
+    )
+    equipment_package_spec: Optional[SceneEquipmentPackageSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("equipment_package_spec", "equipment_rental_spec", "equipment_package"),
+        description="Scene Camera, Grip & Electric equipment rental package & checkout spec (PM-FEAT-055)"
+    )
+    casting_hmu_spec: Optional[SceneCastingHmuSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("casting_hmu_spec", "casting_hmu", "hmu_spec"),
+        description="Scene casting roster, HMU continuity & talent residual spec (PM-FEAT-056)"
     )
 
     @model_validator(mode="before")
@@ -5834,6 +6050,38 @@ class ScenePromptSpec(BaseModel):
     def aaf_turnover_spec(self, value: Optional[SceneAudioTurnoverSpec]) -> None:
         self.audio_turnover_spec = value
 
+    @property
+    def equipment_rental_spec(self) -> Optional[SceneEquipmentPackageSpec]:
+        return self.equipment_package_spec
+
+    @equipment_rental_spec.setter
+    def equipment_rental_spec(self, value: Optional[SceneEquipmentPackageSpec]) -> None:
+        self.equipment_package_spec = value
+
+    @property
+    def equipment_package(self) -> Optional[SceneEquipmentPackageSpec]:
+        return self.equipment_package_spec
+
+    @equipment_package.setter
+    def equipment_package(self, value: Optional[SceneEquipmentPackageSpec]) -> None:
+        self.equipment_package_spec = value
+
+    @property
+    def casting_hmu(self) -> Optional[SceneCastingHmuSpec]:
+        return self.casting_hmu_spec
+
+    @casting_hmu.setter
+    def casting_hmu(self, value: Optional[SceneCastingHmuSpec]) -> None:
+        self.casting_hmu_spec = value
+
+    @property
+    def hmu_spec(self) -> Optional[SceneCastingHmuSpec]:
+        return self.casting_hmu_spec
+
+    @hmu_spec.setter
+    def hmu_spec(self, value: Optional[SceneCastingHmuSpec]) -> None:
+        self.casting_hmu_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -5906,6 +6154,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "aaf_turnover_spec":
             super().__setattr__("audio_turnover_spec", value)
+            return
+        if name in ("equipment_rental_spec", "equipment_package"):
+            super().__setattr__("equipment_package_spec", value)
+            return
+        if name in ("casting_hmu", "hmu_spec"):
+            super().__setattr__("casting_hmu_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -6299,6 +6553,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_audio_turnover", "audio_turnover", "audio_aaf_turnover"),
         description="Master Pro Tools AAF/OMF Audio Turnover, BWF Stems & Picture-Lock Re-Conform Manifest (PM-FEAT-054)"
     )
+    master_equipment_rental: Optional[MasterEquipmentRentalManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_equipment_rental", "equipment_rental", "equipment_rental_manifest"),
+        description="Master Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics Manifest (PM-FEAT-055)"
+    )
+    master_casting_hmu: Optional[MasterCastingHmuManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_casting_hmu", "casting_hmu", "casting_hmu_manifest"),
+        description="Master Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger Manifest (PM-FEAT-056)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -6530,6 +6794,10 @@ class MasterProductionBible(BaseModel):
             "dco_campaign_matrix": "master_dco_matrix",
             "audio_turnover": "master_audio_turnover",
             "audio_aaf_turnover": "master_audio_turnover",
+            "equipment_rental": "master_equipment_rental",
+            "equipment_rental_manifest": "master_equipment_rental",
+            "casting_hmu": "master_casting_hmu",
+            "casting_hmu_manifest": "master_casting_hmu",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -6917,6 +7185,38 @@ class MasterProductionBible(BaseModel):
     def audio_aaf_turnover(self, value: Optional[MasterAudioTurnoverManifest]) -> None:
         super().__setattr__("master_audio_turnover", value)
 
+    @property
+    def equipment_rental(self) -> Optional[MasterEquipmentRentalManifest]:
+        return self.master_equipment_rental
+
+    @equipment_rental.setter
+    def equipment_rental(self, value: Optional[MasterEquipmentRentalManifest]) -> None:
+        super().__setattr__("master_equipment_rental", value)
+
+    @property
+    def equipment_rental_manifest(self) -> Optional[MasterEquipmentRentalManifest]:
+        return self.master_equipment_rental
+
+    @equipment_rental_manifest.setter
+    def equipment_rental_manifest(self, value: Optional[MasterEquipmentRentalManifest]) -> None:
+        super().__setattr__("master_equipment_rental", value)
+
+    @property
+    def casting_hmu(self) -> Optional[MasterCastingHmuManifest]:
+        return self.master_casting_hmu
+
+    @casting_hmu.setter
+    def casting_hmu(self, value: Optional[MasterCastingHmuManifest]) -> None:
+        super().__setattr__("master_casting_hmu", value)
+
+    @property
+    def casting_hmu_manifest(self) -> Optional[MasterCastingHmuManifest]:
+        return self.master_casting_hmu
+
+    @casting_hmu_manifest.setter
+    def casting_hmu_manifest(self, value: Optional[MasterCastingHmuManifest]) -> None:
+        super().__setattr__("master_casting_hmu", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -6978,6 +7278,8 @@ class AuditResult(BaseModel):
     brand_guard_compliant: bool = True
     dco_matrix_compliant: bool = True
     audio_turnover_compliant: bool = True
+    equipment_rental_compliant: bool = True
+    casting_hmu_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -7582,6 +7884,22 @@ __all__ = [
     "SceneAudioTurnoverSpec",
     "PictureLockReconEventSpec",
     "MasterAudioTurnoverManifest",
+    # PM-FEAT-055: Camera, Grip & Electric Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics
+    "RentalDepartmentEnum",
+    "PrepCheckoutStatusEnum",
+    "FilterTraySizeEnum",
+    "EquipmentRentalLineSpec",
+    "TruckBayLoadSpec",
+    "SceneEquipmentPackageSpec",
+    "MasterEquipmentRentalManifest",
+    # PM-FEAT-056: Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger
+    "TalentContractCategoryEnum",
+    "HmuContinuityStateEnum",
+    "ResidualCycleStatusEnum",
+    "TalentSessionContractSpec",
+    "HmuLookContinuitySpec",
+    "SceneCastingHmuSpec",
+    "MasterCastingHmuManifest",
     "load_bible_from_json",
 ]
 

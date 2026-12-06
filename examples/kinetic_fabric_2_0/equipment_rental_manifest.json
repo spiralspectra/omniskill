@@ -1,0 +1,290 @@
+{
+  "manifest_id": "EQ-KINE-EFEA5B60",
+  "domain_archetype": "kinetic_action",
+  "prep_house_name": "MBS Equipment & Panavision",
+  "shoot_days": 2,
+  "three_day_week_factor": 0.85,
+  "line_items": [
+    {
+      "line_id": "EQ-CAM-01",
+      "department": "camera",
+      "item_name": "ARRI Alexa Mini LF + Freefly Wave High-Speed + Panavision Ultra Vista LF (35mm T2.0)",
+      "vendor_house": "MBS Equipment & Panavision",
+      "quantity": 1,
+      "daily_rate_usd": 6200.0,
+      "three_day_week_cost_usd": 10540.0,
+      "replacement_value_usd": 395000.0,
+      "weight_kg": 175.0,
+      "volume_m3": 4.0,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-CAM-02",
+      "department": "camera",
+      "item_name": "Hot-Spare Backup Camera Body & Wireless FIZ Kit (MBS Equipment & Panavision)",
+      "vendor_house": "MBS Equipment & Panavision",
+      "quantity": 1,
+      "daily_rate_usd": 2400.0,
+      "three_day_week_cost_usd": 4080.0,
+      "replacement_value_usd": 155000.0,
+      "weight_kg": 60.0,
+      "volume_m3": 1.5,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-RIG-01",
+      "department": "specialty_rig",
+      "item_name": "CableCam 15m Dual-Winch + FPV Cinelifter Rig",
+      "vendor_house": "MBS Equipment & Panavision",
+      "quantity": 1,
+      "daily_rate_usd": 8600.0,
+      "three_day_week_cost_usd": 14620.0,
+      "replacement_value_usd": 490000.0,
+      "weight_kg": 1350.0,
+      "volume_m3": 16.5,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-GRP-01",
+      "department": "grip",
+      "item_name": "10-Ton Grip & Electric + Stunt Truss + M90 Sun Guns / Vortex8 — Grip Package",
+      "vendor_house": "MBS Equipment & Panavision",
+      "quantity": 1,
+      "daily_rate_usd": 3800.0,
+      "three_day_week_cost_usd": 6460.0,
+      "replacement_value_usd": 215000.0,
+      "weight_kg": 3400.0,
+      "volume_m3": 22.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-ELC-01",
+      "department": "electric",
+      "item_name": "10-Ton Grip & Electric + Stunt Truss + M90 Sun Guns / Vortex8 — Lighting & HVO100 150A Mobile Plant (208V)",
+      "vendor_house": "MBS Equipment & Panavision",
+      "quantity": 1,
+      "daily_rate_usd": 4500.0,
+      "three_day_week_cost_usd": 7650.0,
+      "replacement_value_usd": 265000.0,
+      "weight_kg": 2950.0,
+      "volume_m3": 20.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "line_id": "EQ-DIT-01",
+      "department": "dit_media",
+      "item_name": "Dual-RAID DIT Cart & 8192GB Certified Media Mag Pool",
+      "vendor_house": "MBS Equipment & Panavision",
+      "quantity": 1,
+      "daily_rate_usd": 1700.0,
+      "three_day_week_cost_usd": 2890.0,
+      "replacement_value_usd": 100000.0,
+      "weight_kg": 130.0,
+      "volume_m3": 2.4,
+      "filter_tray_size": null,
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "truck_bays": [
+    {
+      "bay_id": "BAY-01",
+      "truck_role": "Camera & DIT Climate Cube",
+      "assigned_departments": [
+        "camera",
+        "dit_media"
+      ],
+      "gross_weight_kg": 365.0,
+      "max_payload_kg": 2500.0,
+      "volume_m3": 7.9,
+      "max_volume_m3": 24.0,
+      "utilization_pct": 14.6,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-02",
+      "truck_role": "10-Ton Grip & Electric",
+      "assigned_departments": [
+        "grip",
+        "electric"
+      ],
+      "gross_weight_kg": 1540.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 11.7,
+      "max_volume_m3": 34.0,
+      "utilization_pct": 34.2,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-03",
+      "truck_role": "Specialty MoCo & Rigging (CableCam 15m Dual-Winch)",
+      "assigned_departments": [
+        "specialty_rig"
+      ],
+      "gross_weight_kg": 1540.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 11.7,
+      "max_volume_m3": 32.0,
+      "utilization_pct": 34.2,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-04",
+      "truck_role": "Mobile Power & Stunt Support (HVO100 150A Mobile Plant (208V))",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1540.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 11.7,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 34.2,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-05",
+      "truck_role": "Auxiliary Rig & Grip Support Unit 4",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1540.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 11.7,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 34.2,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-06",
+      "truck_role": "Auxiliary Rig & Grip Support Unit 5",
+      "assigned_departments": [
+        "electric",
+        "grip"
+      ],
+      "gross_weight_kg": 1540.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 11.7,
+      "max_volume_m3": 30.0,
+      "utilization_pct": 34.2,
+      "straps_hazmat_ok": true
+    }
+  ],
+  "scene_packages": [
+    {
+      "scene_number": 1,
+      "focal_length_mm": 35.0,
+      "anamorphic_squeeze": 1.33,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 19.96,
+      "redundancy_ratio": 205.21,
+      "package_weight_kg": 2016.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 11560.0,
+      "notes": "Tray mattebox_4x565 for 35mm @ 1.33x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 2,
+      "focal_length_mm": 35.0,
+      "anamorphic_squeeze": 1.33,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 19.96,
+      "redundancy_ratio": 205.21,
+      "package_weight_kg": 2016.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 11560.0,
+      "notes": "Tray mattebox_4x565 for 35mm @ 1.33x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 3,
+      "focal_length_mm": 35.0,
+      "anamorphic_squeeze": 1.33,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 19.96,
+      "redundancy_ratio": 205.21,
+      "package_weight_kg": 2016.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 11560.0,
+      "notes": "Tray mattebox_4x565 for 35mm @ 1.33x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 4,
+      "focal_length_mm": 35.0,
+      "anamorphic_squeeze": 1.33,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 2048.0,
+      "required_redundancy_gb": 19.96,
+      "redundancy_ratio": 205.21,
+      "package_weight_kg": 2016.25,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 11560.0,
+      "notes": "Tray mattebox_4x565 for 35mm @ 1.33x; kinetic/aerial spare bodies=1"
+    }
+  ],
+  "total_line_items_count": 6,
+  "total_rental_cost_usd": 46240.0,
+  "aicp_section_e_cap_usd": 59280.0,
+  "total_replacement_value_usd": 1620000.0,
+  "coi_equipment_floater_limit_usd": 2000000.0,
+  "coi_cap_ok": true,
+  "total_weight_kg": 8065.0,
+  "truck_stalls_allocated": 6,
+  "truck_pack_utilization_pct": 29.9,
+  "all_vignette_clear": true,
+  "all_mag_redundancy_ok": true,
+  "all_spare_bodies_ok": true,
+  "checkout_status": "cleared",
+  "rental_token": "[EQUIPMENT_RENTAL: id=EQ-KINE-EFEA5B60 | house=MBS Equipment & Panavision | cost=$46,240/59,280 | coi=$1,620,000/2,000,000 | stalls=6 | wt=8065kg | vignette=True | mags=True | spares=True | status=cleared]"
+}

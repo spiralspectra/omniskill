@@ -1,0 +1,366 @@
+{
+  "manifest_id": "CAST-LUXU-BDB3C28A",
+  "domain_archetype": "luxury_fashion",
+  "union_signatory": "SAG_AFTRA_COMMERCIAL",
+  "contracts": [
+    {
+      "talent_id": "TAL-01",
+      "character_or_role": "Model Maya (The Neon Siren)",
+      "contract_category": "principal_on_camera",
+      "union_status": "SAG-AFTRA Commercial",
+      "taft_hartley_required": false,
+      "session_fee_usd": 5520.83,
+      "hazard_pay_usd": 0.0,
+      "holding_fee_13wk_usd": 1104.17,
+      "dco_edit_multiplier": 1.18,
+      "dco_residual_surcharge_usd": 993.75,
+      "total_talent_cost_usd": 7618.75,
+      "c2pa_consent_verified": true,
+      "residual_status": "session_cleared",
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "talent_id": "TAL-02",
+      "character_or_role": "Model Kaelen (The Shimmer Rebel)",
+      "contract_category": "principal_on_camera",
+      "union_status": "SAG-AFTRA Commercial",
+      "taft_hartley_required": false,
+      "session_fee_usd": 4080.62,
+      "hazard_pay_usd": 0.0,
+      "holding_fee_13wk_usd": 816.12,
+      "dco_edit_multiplier": 1.18,
+      "dco_residual_surcharge_usd": 734.51,
+      "total_talent_cost_usd": 5631.25,
+      "c2pa_consent_verified": true,
+      "residual_status": "session_cleared",
+      "scene_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "hmu_looks": [
+    {
+      "look_id": "HMU-SC01-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 1,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC01 baseline rain_drizzle_sheen lock; Holographic Emerald/Gold Editorial Eye + Crimson Lip Sealer; delta-E <= 1.5"
+    },
+    {
+      "look_id": "HMU-SC01-TAL-02",
+      "talent_id": "TAL-02",
+      "scene_number": 1,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC01 baseline rain_drizzle_sheen lock; Holographic Emerald/Gold Editorial Eye + Crimson Lip Sealer; delta-E <= 1.5"
+    },
+    {
+      "look_id": "HMU-SC02-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 2,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "Motivated continuous transition from SC01: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+    },
+    {
+      "look_id": "HMU-SC02-TAL-02",
+      "talent_id": "TAL-02",
+      "scene_number": 2,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "Motivated continuous transition from SC01: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+    },
+    {
+      "look_id": "HMU-SC03-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 3,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "Motivated continuous transition from SC02: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+    },
+    {
+      "look_id": "HMU-SC03-TAL-02",
+      "talent_id": "TAL-02",
+      "scene_number": 3,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "Motivated continuous transition from SC02: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+    },
+    {
+      "look_id": "HMU-SC04-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 4,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "Motivated continuous transition from SC03: flagship_beauty_touchup -> runway_glow_lock (0 unmotivated breaks)"
+    },
+    {
+      "look_id": "HMU-SC04-TAL-02",
+      "talent_id": "TAL-02",
+      "scene_number": 4,
+      "hmu_state": "beauty_shade_lock",
+      "chair_time_minutes": 60,
+      "set_call_hhmm": "07:30",
+      "talent_call_hhmm": "06:30",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#D4A373",
+      "delta_e_tolerance": 1.5,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "Motivated continuous transition from SC03: flagship_beauty_touchup -> runway_glow_lock (0 unmotivated breaks)"
+    }
+  ],
+  "scene_casting": [
+    {
+      "scene_number": 1,
+      "talent_ids": [
+        "TAL-01",
+        "TAL-02"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC01-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 1,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC01 baseline rain_drizzle_sheen lock; Holographic Emerald/Gold Editorial Eye + Crimson Lip Sealer; delta-E <= 1.5"
+        },
+        {
+          "look_id": "HMU-SC01-TAL-02",
+          "talent_id": "TAL-02",
+          "scene_number": 1,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC01 baseline rain_drizzle_sheen lock; Holographic Emerald/Gold Editorial Eye + Crimson Lip Sealer; delta-E <= 1.5"
+        }
+      ],
+      "max_chair_minutes": 60,
+      "earliest_talent_call_hhmm": "06:30",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 3312.5,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 2,
+      "talent_ids": [
+        "TAL-01",
+        "TAL-02"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC02-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 2,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "Motivated continuous transition from SC01: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+        },
+        {
+          "look_id": "HMU-SC02-TAL-02",
+          "talent_id": "TAL-02",
+          "scene_number": 2,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "Motivated continuous transition from SC01: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+        }
+      ],
+      "max_chair_minutes": 60,
+      "earliest_talent_call_hhmm": "06:30",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 3312.5,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 3,
+      "talent_ids": [
+        "TAL-01",
+        "TAL-02"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC03-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 3,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "Motivated continuous transition from SC02: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+        },
+        {
+          "look_id": "HMU-SC03-TAL-02",
+          "talent_id": "TAL-02",
+          "scene_number": 3,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "Motivated continuous transition from SC02: rain_drizzle_sheen -> flagship_beauty_touchup (0 unmotivated breaks)"
+        }
+      ],
+      "max_chair_minutes": 60,
+      "earliest_talent_call_hhmm": "06:30",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 3312.5,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 4,
+      "talent_ids": [
+        "TAL-01",
+        "TAL-02"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC04-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 4,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "Motivated continuous transition from SC03: flagship_beauty_touchup -> runway_glow_lock (0 unmotivated breaks)"
+        },
+        {
+          "look_id": "HMU-SC04-TAL-02",
+          "talent_id": "TAL-02",
+          "scene_number": 4,
+          "hmu_state": "beauty_shade_lock",
+          "chair_time_minutes": 60,
+          "set_call_hhmm": "07:30",
+          "talent_call_hhmm": "06:30",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#D4A373",
+          "delta_e_tolerance": 1.5,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "Motivated continuous transition from SC03: flagship_beauty_touchup -> runway_glow_lock (0 unmotivated breaks)"
+        }
+      ],
+      "max_chair_minutes": 60,
+      "earliest_talent_call_hhmm": "06:30",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 3312.5,
+      "residual_status": "session_cleared"
+    }
+  ],
+  "principals_count": 2,
+  "taft_hartley_count": 0,
+  "hmu_max_chair_minutes": 60,
+  "base_session_total_usd": 9601.45,
+  "holding_fees_total_usd": 1920.29,
+  "dco_variants_linked": 12,
+  "dco_residual_multiplier_usd": 1728.26,
+  "total_casting_cost_usd": 13250.0,
+  "aicp_section_h_cap_usd": 17290.0,
+  "turnaround_ok": true,
+  "all_c2pa_consented": true,
+  "residual_status": "session_cleared",
+  "casting_hmu_token": "[CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]"
+}

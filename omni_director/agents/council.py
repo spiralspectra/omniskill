@@ -55,6 +55,10 @@ from omni_director.presets import (
     get_domain_insurance_wrap_profile,
     get_domain_editorial_conform_profile,
     get_domain_brand_guardrail_profile,
+    get_domain_dco_matrix_profile,
+    get_domain_audio_turnover_profile,
+    get_domain_equipment_rental_profile,
+    get_domain_casting_hmu_profile,
 )
 from omni_director.schemas import (
     BrandSafetySeverityEnum,
@@ -67,9 +71,11 @@ from omni_director.schemas import (
     MasterProductionBible,
     MasterUsdStageManifest,
     PersonaReviewResult,
+    PrepCheckoutStatusEnum,
     ProductCouncilReport,
     ProductFeatureProposal,
     ProductionBundle,
+    ResidualCycleStatusEnum,
     SENIOR_PM_PERSONA_PROMPT,
     SolarWindowSuitabilityEnum,
     SpatialClearanceStatusEnum,
@@ -177,6 +183,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v227", "animatic_hotkeys_quote_pipe", (
         ('"', r"""e\.key\s*===\s*(?:'"'|"\\\"")""", "DCO Campaign Matrix HUD"),
         ("|", r"""e\.key\s*===\s*(?:'\|'|"\|")""", "Audio AAF Turnover HUD"),
+    )),
+    ("v228", "animatic_hotkeys_equip_cast", (
+        ("<", r"""e\.key\s*===\s*(?:'<'|"<")""", "Equipment Rental & Truck-Pack HUD"),
+        (">", r"""e\.key\s*===\s*(?:'>'|">")""", "Casting/HMU & SAG-AFTRA Residuals HUD"),
     )),
 )
 
@@ -1805,6 +1815,90 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/__init__.py",
                 ],
                 priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-055",
+                title="Camera, Grip & Electric (G&E) Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics Engine",
+                problem_statement=(
+                    f"Line producers, 1st ACs, gaffers, and key grips{project_ctx} lack a unified Camera & G&E "
+                    "equipment rental engine that validates 3-day week pricing against AICP Section E, optical "
+                    "filter-tray vignette clearance, >=2.0x media mag redundancy, hot-spare camera bodies, "
+                    "Equipment Floater COI limits, and truck-bay payload/cubic volume utilization."
+                ),
+                proposed_solution=(
+                    "Implement RentalDepartmentEnum, PrepCheckoutStatusEnum, FilterTraySizeEnum, "
+                    "EquipmentRentalLineSpec, TruckBayLoadSpec, SceneEquipmentPackageSpec, and "
+                    "MasterEquipmentRentalManifest schemas (master_equipment_rental / scene.equipment_package_spec); "
+                    "omni_director.tools.equipment_rental (format_equipment_rental_token, "
+                    "synthesize_equipment_rental_manifest, compile_equipment_rental_manifest, "
+                    "export_equipment_rental_json, export_camera_ge_rental_po_csv, "
+                    "export_prep_house_checkout_md, export_truck_pack_load_csv, export_equipment_rental_bundle); "
+                    "6-domain calibration via get_domain_equipment_rental_profile(); [EQUIPMENT_RENTAL: ...] "
+                    "telemetry token stripping; OTIO EQUIPMENT_RENTAL_VS_BUDGET_COI (CHK-14) coherence check; "
+                    "and the Equipment Rental & Truck-Pack HUD (#modal-equipment-rental, "
+                    "#btn-equipment-rental-animatic, #equipment-truck-pack-svg, Command Palette 'equipmentrental', hotkey '<')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/equipment_rental.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v228.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-056",
+                title="Casting Roster, Hair/Makeup/Prosthetics (HMU) Continuity & SAG-AFTRA Session/Residual Ledger Engine",
+                problem_statement=(
+                    f"Producers, 1st ADs, HMU department heads, and talent payroll coordinators{project_ctx} "
+                    "lack an integrated casting & HMU continuity ledger connecting chair-time call offsets, "
+                    ">=12.0h SAG-AFTRA turnaround locks, C2PA likeness consent gates, 13-week holding fees, "
+                    "and DCO variant edit residual multipliers against AICP Section H caps."
+                ),
+                proposed_solution=(
+                    "Implement TalentContractCategoryEnum, HmuContinuityStateEnum, ResidualCycleStatusEnum, "
+                    "TalentSessionContractSpec, HmuLookContinuitySpec, SceneCastingHmuSpec, and "
+                    "MasterCastingHmuManifest schemas (master_casting_hmu / scene.casting_hmu_spec); "
+                    "omni_director.tools.casting_hmu_residuals (format_casting_hmu_token, "
+                    "synthesize_casting_hmu_manifest, compile_casting_hmu_manifest, export_casting_hmu_json, "
+                    "export_sag_session_residuals_csv, export_hmu_continuity_bible_md, "
+                    "export_talent_call_times_csv, export_casting_hmu_bundle); 6-domain calibration via "
+                    "get_domain_casting_hmu_profile(); [CASTING_HMU: ...] telemetry token stripping; "
+                    "OTIO CASTING_HMU_VS_DCO_TURNAROUND (CHK-15) coherence check; and the Casting/HMU & "
+                    "SAG-AFTRA Residuals HUD (#modal-casting-hmu, #btn-casting-hmu-animatic, "
+                    "#casting-hmu-timeline-svg, Command Palette 'castinghmu', hotkey '>')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/casting_hmu_residuals.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v228.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P1",
                 status="implemented",
             ),
         ]
@@ -4465,6 +4559,218 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Camera, Grip & Electric Equipment Rental deliverables (PM-FEAT-055)
+            eq_candidates = [
+                "equipment_rental_manifest.json",
+                "camera_ge_rental_po.csv",
+                "prep_house_checkout_checklist.md",
+                "truck_pack_load_sheet.csv",
+            ]
+            eq_items = [name for name in eq_candidates if (eval_dir / name).is_file()]
+            if eq_items:
+                missing_eq = [name for name in eq_candidates if name not in eq_items]
+                eq_invalid_reasons: List[str] = []
+                if (eval_dir / "equipment_rental_manifest.json").is_file():
+                    try:
+                        eq_doc = json.loads((eval_dir / "equipment_rental_manifest.json").read_text(encoding="utf-8"))
+                        eq_lines = eq_doc.get("line_items") if isinstance(eq_doc, dict) else None
+                        eq_pkgs = eq_doc.get("scene_packages") if isinstance(eq_doc, dict) else None
+                        eq_bays = eq_doc.get("truck_bays") if isinstance(eq_doc, dict) else None
+                        eq_vig = eq_doc.get("all_vignette_clear") if isinstance(eq_doc, dict) else None
+                        eq_mag = eq_doc.get("all_mag_redundancy_ok") if isinstance(eq_doc, dict) else None
+                        eq_spare = eq_doc.get("all_spare_bodies_ok") if isinstance(eq_doc, dict) else None
+                        eq_coi = eq_doc.get("coi_cap_ok") if isinstance(eq_doc, dict) else None
+                        eq_stat = str(eq_doc.get("checkout_status", "") or "").lower() if isinstance(eq_doc, dict) else ""
+                        if (
+                            not isinstance(eq_doc, dict)
+                            or not isinstance(eq_lines, list)
+                            or not eq_lines
+                            or not isinstance(eq_pkgs, list)
+                            or not eq_pkgs
+                            or not isinstance(eq_bays, list)
+                            or not eq_bays
+                            or eq_vig is False
+                            or eq_mag is False
+                            or eq_spare is False
+                            or eq_coi is False
+                            or eq_stat != PrepCheckoutStatusEnum.CLEARED.value
+                        ):
+                            eq_invalid_reasons.append(
+                                "equipment_rental_manifest.json failed line_items/scene_packages/truck_bays non-empty, vignette/mag/spare/COI, or checkout_status==cleared gate."
+                            )
+                    except Exception as exc:
+                        eq_invalid_reasons.append(f"Invalid JSON in equipment_rental_manifest.json: {exc}")
+                for csv_name in ("camera_ge_rental_po.csv", "truck_pack_load_sheet.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                eq_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            eq_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "prep_house_checkout_checklist.md").is_file() and not (
+                    eval_dir / "prep_house_checkout_checklist.md"
+                ).read_text(encoding="utf-8").strip():
+                    eq_invalid_reasons.append("prep_house_checkout_checklist.md is empty.")
+                if eq_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="equipment_rental_delivery",
+                        message=" ".join(eq_invalid_reasons),
+                        suggested_fix="Regenerate Equipment Rental deliverables via export_equipment_rental_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_eq and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="equipment_rental_delivery",
+                        message=(
+                            f"Partial Equipment Rental deliverables on disk ({', '.join(eq_items)}); "
+                            f"missing: {', '.join(missing_eq)}."
+                        ),
+                        suggested_fix="Run export_equipment_rental_bundle() or export_all_nle_artifacts() to export all PM-FEAT-055 artifacts.",
+                        details={"equipment_rental_artifacts": eq_items, "missing_artifacts": missing_eq},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="equipment_rental_delivery",
+                        message=f"Equipment Rental & Truck-Pack deliverables verified on disk: {', '.join(eq_items)}.",
+                        details={"equipment_rental_artifacts": eq_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_eq = any(
+                        tok in _nle_src
+                        for tok in ("export_equipment_rental_bundle", "equipment_rental_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_eq = False
+                if _nle_has_eq:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="equipment_rental_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-055 Equipment Rental deliverables "
+                            "(equipment_rental_manifest.json, camera_ge_rental_po.csv, prep_house_checkout_checklist.md, truck_pack_load_sheet.csv)."
+                        ),
+                        suggested_fix="Run export_equipment_rental_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": eq_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Casting Roster, HMU Continuity & SAG-AFTRA Residual Ledger deliverables (PM-FEAT-056)
+            cast_candidates = [
+                "casting_hmu_manifest.json",
+                "sag_session_residual_ledger.csv",
+                "hmu_continuity_bible.md",
+                "talent_call_times_schedule.csv",
+            ]
+            cast_items = [name for name in cast_candidates if (eval_dir / name).is_file()]
+            if cast_items:
+                missing_cast = [name for name in cast_candidates if name not in cast_items]
+                cast_invalid_reasons: List[str] = []
+                if (eval_dir / "casting_hmu_manifest.json").is_file():
+                    try:
+                        cast_doc = json.loads((eval_dir / "casting_hmu_manifest.json").read_text(encoding="utf-8"))
+                        cast_contracts = cast_doc.get("contracts") if isinstance(cast_doc, dict) else None
+                        cast_looks = cast_doc.get("hmu_looks") if isinstance(cast_doc, dict) else None
+                        cast_scenes = cast_doc.get("scene_casting") if isinstance(cast_doc, dict) else None
+                        cast_turn = cast_doc.get("turnaround_ok") if isinstance(cast_doc, dict) else None
+                        cast_c2pa = cast_doc.get("all_c2pa_consented") if isinstance(cast_doc, dict) else None
+                        cast_stat = str(cast_doc.get("residual_status", "") or "").lower() if isinstance(cast_doc, dict) else ""
+                        if (
+                            not isinstance(cast_doc, dict)
+                            or not isinstance(cast_contracts, list)
+                            or not cast_contracts
+                            or not isinstance(cast_looks, list)
+                            or not cast_looks
+                            or not isinstance(cast_scenes, list)
+                            or not cast_scenes
+                            or cast_turn is False
+                            or cast_c2pa is False
+                            or cast_stat == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value
+                        ):
+                            cast_invalid_reasons.append(
+                                "casting_hmu_manifest.json failed contracts/hmu_looks/scene_casting non-empty, turnaround_ok, all_c2pa_consented, or residual_status gate."
+                            )
+                    except Exception as exc:
+                        cast_invalid_reasons.append(f"Invalid JSON in casting_hmu_manifest.json: {exc}")
+                for csv_name in ("sag_session_residual_ledger.csv", "talent_call_times_schedule.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                cast_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            cast_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "hmu_continuity_bible.md").is_file() and not (
+                    eval_dir / "hmu_continuity_bible.md"
+                ).read_text(encoding="utf-8").strip():
+                    cast_invalid_reasons.append("hmu_continuity_bible.md is empty.")
+                if cast_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="casting_hmu_delivery",
+                        message=" ".join(cast_invalid_reasons),
+                        suggested_fix="Regenerate Casting/HMU & SAG Residual deliverables via export_casting_hmu_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_cast and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="casting_hmu_delivery",
+                        message=(
+                            f"Partial Casting/HMU deliverables on disk ({', '.join(cast_items)}); "
+                            f"missing: {', '.join(missing_cast)}."
+                        ),
+                        suggested_fix="Run export_casting_hmu_bundle() or export_all_nle_artifacts() to export all PM-FEAT-056 artifacts.",
+                        details={"casting_hmu_artifacts": cast_items, "missing_artifacts": missing_cast},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="casting_hmu_delivery",
+                        message=f"Casting Roster, HMU & SAG-AFTRA Residual deliverables verified on disk: {', '.join(cast_items)}.",
+                        details={"casting_hmu_artifacts": cast_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_cast = any(
+                        tok in _nle_src
+                        for tok in ("export_casting_hmu_bundle", "casting_hmu_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_cast = False
+                if _nle_has_cast:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="casting_hmu_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-056 Casting/HMU deliverables "
+                            "(casting_hmu_manifest.json, sag_session_residual_ledger.csv, hmu_continuity_bible.md, talent_call_times_schedule.csv)."
+                        ),
+                        suggested_fix="Run export_casting_hmu_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": cast_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -5509,6 +5815,137 @@ class ProductCouncilOrchestrator(BaseAgent):
                         "bus_mappings_count": len(at_buses),
                     },
                 ))
+
+        eq_spec = getattr(bible, "master_equipment_rental", None)
+        if eq_spec is not None:
+            eq_lines = list(getattr(eq_spec, "line_items", None) or [])
+            eq_pkgs = list(getattr(eq_spec, "scene_packages", None) or [])
+            eq_bays = list(getattr(eq_spec, "truck_bays", None) or [])
+            eq_vig = bool(getattr(eq_spec, "all_vignette_clear", False))
+            eq_mag = bool(getattr(eq_spec, "all_mag_redundancy_ok", False))
+            eq_spare = bool(getattr(eq_spec, "all_spare_bodies_ok", False))
+            eq_coi = bool(getattr(eq_spec, "coi_cap_ok", False))
+            eq_stat = str(
+                getattr(getattr(eq_spec, "checkout_status", None), "value", getattr(eq_spec, "checkout_status", "")) or ""
+            ).lower()
+            if (
+                not eq_lines
+                or not eq_pkgs
+                or not eq_bays
+                or not eq_vig
+                or not eq_mag
+                or not eq_spare
+                or not eq_coi
+                or eq_stat != PrepCheckoutStatusEnum.CLEARED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="equipment_rental_schema",
+                    message=(
+                        f"MasterEquipmentRentalManifest invalid (lines={len(eq_lines)}, scenes={len(eq_pkgs)}, "
+                        f"bays={len(eq_bays)}, vignette_clear={eq_vig}, mag_redundancy={eq_mag}, "
+                        f"spare_bodies={eq_spare}, coi_cap_ok={eq_coi}, checkout_status={eq_stat})."
+                    ),
+                    suggested_fix="Hydrate master_equipment_rental via synthesize_equipment_rental_manifest() with CLEARED status.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="equipment_rental_schema",
+                    message=(
+                        f"MasterEquipmentRentalManifest verified (id={getattr(eq_spec, 'manifest_id', '')}, "
+                        f"items={len(eq_lines)}, cost=${float(getattr(eq_spec, 'total_rental_cost_usd', 0.0) or 0.0):,.0f}, "
+                        f"truck_util={float(getattr(eq_spec, 'truck_pack_utilization_pct', 0.0) or 0.0):.1f}%, status={eq_stat})."
+                    ),
+                    details={
+                        "manifest_id": getattr(eq_spec, "manifest_id", ""),
+                        "total_line_items_count": len(eq_lines),
+                        "total_rental_cost_usd": float(getattr(eq_spec, "total_rental_cost_usd", 0.0) or 0.0),
+                        "total_replacement_value_usd": float(getattr(eq_spec, "total_replacement_value_usd", 0.0) or 0.0),
+                        "truck_pack_utilization_pct": float(getattr(eq_spec, "truck_pack_utilization_pct", 0.0) or 0.0),
+                        "checkout_status": eq_stat,
+                    },
+                ))
+
+        cast_spec = getattr(bible, "master_casting_hmu", None)
+        if cast_spec is not None:
+            cast_contracts = list(getattr(cast_spec, "contracts", None) or [])
+            cast_looks = list(getattr(cast_spec, "hmu_looks", None) or [])
+            cast_scenes = list(getattr(cast_spec, "scene_casting", None) or [])
+            cast_turn = bool(getattr(cast_spec, "turnaround_ok", False))
+            cast_c2pa = bool(getattr(cast_spec, "all_c2pa_consented", False))
+            cast_stat = str(
+                getattr(getattr(cast_spec, "residual_status", None), "value", getattr(cast_spec, "residual_status", "")) or ""
+            ).lower()
+            if (
+                not cast_contracts
+                or not cast_looks
+                or not cast_scenes
+                or not cast_turn
+                or not cast_c2pa
+                or cast_stat == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="casting_hmu_schema",
+                    message=(
+                        f"MasterCastingHmuManifest invalid (contracts={len(cast_contracts)}, looks={len(cast_looks)}, "
+                        f"scenes={len(cast_scenes)}, turnaround_ok={cast_turn}, c2pa_consented={cast_c2pa}, "
+                        f"residual_status={cast_stat})."
+                    ),
+                    suggested_fix="Hydrate master_casting_hmu via synthesize_casting_hmu_manifest() with 12h turnaround and C2PA consent.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="casting_hmu_schema",
+                    message=(
+                        f"MasterCastingHmuManifest verified (id={getattr(cast_spec, 'manifest_id', '')}, "
+                        f"union={getattr(cast_spec, 'union_signatory', '')}, "
+                        f"cost=${float(getattr(cast_spec, 'total_casting_cost_usd', 0.0) or 0.0):,.0f}, "
+                        f"chair={int(getattr(cast_spec, 'hmu_max_chair_minutes', 0) or 0)}m, turnaround_ok={cast_turn})."
+                    ),
+                    details={
+                        "manifest_id": getattr(cast_spec, "manifest_id", ""),
+                        "union_signatory": getattr(cast_spec, "union_signatory", ""),
+                        "principals_count": int(getattr(cast_spec, "principals_count", 0) or 0),
+                        "total_casting_cost_usd": float(getattr(cast_spec, "total_casting_cost_usd", 0.0) or 0.0),
+                        "hmu_max_chair_minutes": int(getattr(cast_spec, "hmu_max_chair_minutes", 0) or 0),
+                        "turnaround_ok": cast_turn,
+                        "all_c2pa_consented": cast_c2pa,
+                    },
+                ))
+
+        if eval_dir and (eval_dir / "telemetry.json").is_file() and (eq_spec is not None or cast_spec is not None):
+            try:
+                _tel_doc = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
+                _tel_meta = _tel_doc.get("metadata") if isinstance(_tel_doc, dict) else {}
+                _tel_audit = _tel_doc.get("audit_summary") if isinstance(_tel_doc, dict) else {}
+                _redacted_v228: List[str] = []
+                for _tel_k in (
+                    "equipment_rental_token",
+                    "rental_line_items_count",
+                    "rental_total_cost_usd",
+                    "casting_hmu_token",
+                    "casting_principals_count",
+                    "sag_session_residuals_usd",
+                ):
+                    if isinstance(_tel_meta, dict) and _tel_k in _tel_meta and _tel_meta[_tel_k] == "[REDACTED]":
+                        _redacted_v228.append(f"metadata.{_tel_k}")
+                    if isinstance(_tel_audit, dict) and _tel_k in _tel_audit and _tel_audit[_tel_k] == "[REDACTED]":
+                        _redacted_v228.append(f"audit_summary.{_tel_k}")
+                if _redacted_v228:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="v228_telemetry_safe_keys",
+                        message=f"v2.28 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v228)}.",
+                        suggested_fix="Add PM-FEAT-055/056 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
+                    ))
+                    score -= 1.5
+            except Exception:
+                pass
 
         score = max(0.0, min(25.0, round(score, 2)))
         summary = f"FDE review completed with score {score}/25.0. {len(findings)} findings."
@@ -7416,6 +7853,179 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify v2.28.0 [EQUIPMENT_RENTAL: ...] and [CASTING_HMU: ...] token stripping, schema contracts & OTIO CHK-14/CHK-15
+        v228_strip_failed: List[int] = []
+        v228_tokens = (
+            "[EQUIPMENT_RENTAL:",
+            "[EQUIPMENT-RENTAL:",
+            "[CASTING_HMU:",
+            "[CASTING-HMU:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v228_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v228_tokens):
+                    v228_strip_failed.append(sc.scene_index)
+        synthetic_v228_probe = compile_clean_omni_prompt(
+            "Camera tracks cleanly. [EQUIPMENT_RENTAL: SC01 | items=6 | cost=$23,120 | repl=$420,000 | truck=52.0% | spare=1 | status=cleared] "
+            "[CASTING_HMU: SC01 | principals=1 | chair=20m | sag=$3,720 | dco_mult=$535 | turnaround_ok=True | c2pa=True]"
+        )
+        if "[EQUIPMENT_RENTAL:" in synthetic_v228_probe or "[CASTING_HMU:" in synthetic_v228_probe:
+            if 0 not in v228_strip_failed:
+                v228_strip_failed.append(0)
+        if v228_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="equipment_casting_prompt_strip_failed",
+                message=(
+                    f"Scene(s) {v228_strip_failed} failed to cleanly strip "
+                    "[EQUIPMENT_RENTAL:]/[CASTING_HMU:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.28 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        eq_spec_ae = getattr(bible, "master_equipment_rental", None)
+        if eq_spec_ae is not None:
+            eq_vig_ae = bool(getattr(eq_spec_ae, "all_vignette_clear", False))
+            eq_mag_ae = bool(getattr(eq_spec_ae, "all_mag_redundancy_ok", False))
+            eq_spare_ae = bool(getattr(eq_spec_ae, "all_spare_bodies_ok", False))
+            eq_coi_ae = bool(getattr(eq_spec_ae, "coi_cap_ok", False))
+            eq_lines_ae = list(getattr(eq_spec_ae, "line_items", None) or [])
+            eq_pkgs_ae = list(getattr(eq_spec_ae, "scene_packages", None) or [])
+            eq_stat_ae = str(
+                getattr(getattr(eq_spec_ae, "checkout_status", None), "value", getattr(eq_spec_ae, "checkout_status", "")) or ""
+            ).lower()
+            if (
+                not eq_vig_ae
+                or not eq_mag_ae
+                or not eq_spare_ae
+                or not eq_coi_ae
+                or not eq_lines_ae
+                or not eq_pkgs_ae
+                or eq_stat_ae != PrepCheckoutStatusEnum.CLEARED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="equipment_rental_compliance_failed",
+                    message=(
+                        f"MasterEquipmentRentalManifest failed checkout/COI/vignette/mag invariants "
+                        f"(vignette={eq_vig_ae}, mag={eq_mag_ae}, spare={eq_spare_ae}, coi={eq_coi_ae}, "
+                        f"status={eq_stat_ae}, lines={len(eq_lines_ae)}, scenes={len(eq_pkgs_ae)})."
+                    ),
+                    suggested_fix="Ensure CLEARED prep checkout, vignette clearance, >=2.0x mag redundancy, and COI cap compliance.",
+                ))
+                penalty_points += 2.0
+            elif not v228_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="equipment_rental_schema_compliance",
+                    message=(
+                        f"Equipment Rental & Truck-Pack contract verified "
+                        f"(lines={len(eq_lines_ae)}, vignette={eq_vig_ae}, coi_cap_ok={eq_coi_ae}, status={eq_stat_ae})."
+                    ),
+                ))
+
+        cast_spec_ae = getattr(bible, "master_casting_hmu", None)
+        if cast_spec_ae is not None:
+            cast_turn_ae = bool(getattr(cast_spec_ae, "turnaround_ok", False))
+            cast_c2pa_ae = bool(getattr(cast_spec_ae, "all_c2pa_consented", False))
+            cast_contracts_ae = list(getattr(cast_spec_ae, "contracts", None) or [])
+            cast_looks_ae = list(getattr(cast_spec_ae, "hmu_looks", None) or [])
+            cast_stat_ae = str(
+                getattr(getattr(cast_spec_ae, "residual_status", None), "value", getattr(cast_spec_ae, "residual_status", "")) or ""
+            ).lower()
+            if (
+                not cast_turn_ae
+                or not cast_c2pa_ae
+                or not cast_contracts_ae
+                or not cast_looks_ae
+                or cast_stat_ae == ResidualCycleStatusEnum.CONSENT_GATE_BLOCKED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="casting_hmu_compliance_failed",
+                    message=(
+                        f"MasterCastingHmuManifest failed turnaround/C2PA/roster invariants "
+                        f"(turnaround_ok={cast_turn_ae}, all_c2pa_consented={cast_c2pa_ae}, "
+                        f"contracts={len(cast_contracts_ae)}, looks={len(cast_looks_ae)}, status={cast_stat_ae})."
+                    ),
+                    suggested_fix="Ensure >=12.0h turnaround, C2PA likeness consent, and valid SAG-AFTRA session ledger.",
+                ))
+                penalty_points += 2.0
+            elif not v228_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="casting_hmu_schema_compliance",
+                    message=(
+                        f"Casting Roster, HMU & SAG-AFTRA Residual contract verified "
+                        f"(contracts={len(cast_contracts_ae)}, turnaround_ok={cast_turn_ae}, c2pa={cast_c2pa_ae})."
+                    ),
+                ))
+
+        if eq_spec_ae is not None or cast_spec_ae is not None:
+            otio_spec_ae = getattr(bible, "master_otio_coherence", None)
+            otio_checks_ae = list(getattr(otio_spec_ae, "coherence_checks", None) or []) if otio_spec_ae is not None else []
+            if not otio_checks_ae:
+                try:
+                    from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+                    otio_checks_ae = list(evaluate_cross_department_coherence(bible) or [])
+                except Exception:
+                    otio_checks_ae = []
+
+            if eq_spec_ae is not None:
+                chk14_hits = [
+                    c for c in otio_checks_ae
+                    if getattr(c, "check_id", "") == "CHK-14-EQUIPMENT-RENTAL-BUDGET-COI"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "equipment_rental_vs_budget_coi"
+                ]
+                if chk14_hits:
+                    chk14_bad = [
+                        c for c in chk14_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk14_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk14_equipment_rental_conflict",
+                            message=f"OTIO CHK-14-EQUIPMENT-RENTAL-BUDGET-COI conflict: {getattr(chk14_bad[0], 'delta_summary', 'Equipment rental vs COI/AICP Sec E conflict')}.",
+                            suggested_fix="Reconcile master_equipment_rental replacement value and rental cost within Equipment Floater COI and AICP Section E.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk14_equipment_rental_coherence",
+                            message="OTIO CHK-14-EQUIPMENT-RENTAL-BUDGET-COI coherence check passed.",
+                        ))
+
+            if cast_spec_ae is not None:
+                chk15_hits = [
+                    c for c in otio_checks_ae
+                    if getattr(c, "check_id", "") == "CHK-15-CASTING-HMU-DCO-TURNAROUND"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "casting_hmu_vs_dco_turnaround"
+                ]
+                if chk15_hits:
+                    chk15_bad = [
+                        c for c in chk15_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk15_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk15_casting_hmu_conflict",
+                            message=f"OTIO CHK-15-CASTING-HMU-DCO-TURNAROUND conflict: {getattr(chk15_bad[0], 'delta_summary', 'Casting/HMU turnaround/C2PA/Section H conflict')}.",
+                            suggested_fix="Reconcile >=12h turnaround, C2PA likeness consent, and DCO residuals within AICP Section H.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk15_casting_hmu_coherence",
+                            message="OTIO CHK-15-CASTING-HMU-DCO-TURNAROUND coherence check passed.",
+                        ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -7959,6 +8569,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_dco_matrix_and_audio_turnover_compliance",
                     message=f"Bundle audit_reports verified dco_matrix_compliant=True and audio_turnover_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_eq_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "equipment_rental_compliant",
+                        (getattr(rep, "details", None) or {}).get("equipment_rental_compliant", True),
+                    )
+                )
+            ]
+            non_cast_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "casting_hmu_compliant",
+                        (getattr(rep, "details", None) or {}).get("casting_hmu_compliant", True),
+                    )
+                )
+            ]
+            if non_eq_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_equipment_rental_non_compliant",
+                    message=f"Bundle audit_reports flagged equipment_rental_compliant=False on scene(s): {non_eq_scenes}.",
+                    suggested_fix="Attach [EQUIPMENT_RENTAL:] telemetry token and resolve vignette/mag/spare/COI holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_cast_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_casting_hmu_non_compliant",
+                    message=f"Bundle audit_reports flagged casting_hmu_compliant=False on scene(s): {non_cast_scenes}.",
+                    suggested_fix="Attach [CASTING_HMU:] telemetry token and resolve turnaround/C2PA consent holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_eq_scenes and not non_cast_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_equipment_rental_and_casting_hmu_compliance",
+                    message=f"Bundle audit_reports verified equipment_rental_compliant=True and casting_hmu_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -9986,6 +10640,121 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Camera, Grip & Electric Equipment Rental Calibration (PM-FEAT-055)
+        eq_st = getattr(bible, "master_equipment_rental", None)
+        if eq_st is not None:
+            expected_eq = get_domain_equipment_rental_profile(bible)
+            eq_vig = bool(getattr(eq_st, "all_vignette_clear", False))
+            eq_mag = bool(getattr(eq_st, "all_mag_redundancy_ok", False))
+            eq_spare = bool(getattr(eq_st, "all_spare_bodies_ok", False))
+            eq_coi = bool(getattr(eq_st, "coi_cap_ok", False))
+            eq_cost = float(getattr(eq_st, "total_rental_cost_usd", 0.0) or 0.0)
+            eq_cap = float(getattr(eq_st, "aicp_section_e_cap_usd", 0.0) or 0.0)
+            eq_cap_ok = (eq_cap <= 0.0) or (eq_cost <= eq_cap + 0.01)
+            eq_stat = str(
+                getattr(getattr(eq_st, "checkout_status", None), "value", getattr(eq_st, "checkout_status", "")) or ""
+            ).lower()
+            eq_lines = list(getattr(eq_st, "line_items", None) or [])
+            if (
+                not eq_lines
+                or not eq_vig
+                or not eq_mag
+                or not eq_spare
+                or not eq_coi
+                or not eq_cap_ok
+                or eq_stat != PrepCheckoutStatusEnum.CLEARED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_equipment_rental_calibration",
+                    message=(
+                        f"MasterEquipmentRentalManifest misaligned for domain '{detected_domain}' "
+                        f"(vignette={eq_vig}, mag={eq_mag}, spare={eq_spare}, coi={eq_coi}, "
+                        f"cost=${eq_cost:,.2f} vs cap=${eq_cap:,.2f}, checkout_status={eq_stat})."
+                    ),
+                    suggested_fix="Calibrate master_equipment_rental via get_domain_equipment_rental_profile() within AICP Section E and COI limits.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_equipment_rental_calibration",
+                    message=(
+                        f"Camera & G&E Equipment Rental calibrated for '{detected_domain}' "
+                        f"(prep_house={getattr(eq_st, 'prep_house_name', expected_eq.get('prep_house_name', ''))}, "
+                        f"cost=${eq_cost:,.0f}/${eq_cap:,.0f}, checkout={eq_stat})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "prep_house_name": getattr(eq_st, "prep_house_name", ""),
+                        "total_rental_cost_usd": eq_cost,
+                        "aicp_section_e_cap_usd": eq_cap,
+                        "coi_cap_ok": eq_coi,
+                        "checkout_status": eq_stat,
+                    },
+                ))
+
+        # Verify Casting Roster, HMU Continuity & SAG-AFTRA Residual Calibration (PM-FEAT-056)
+        cast_st = getattr(bible, "master_casting_hmu", None)
+        if cast_st is not None:
+            expected_cast = get_domain_casting_hmu_profile(bible)
+            cast_turn = bool(getattr(cast_st, "turnaround_ok", False))
+            cast_c2pa = bool(getattr(cast_st, "all_c2pa_consented", False))
+            cast_cost = float(getattr(cast_st, "total_casting_cost_usd", 0.0) or 0.0)
+            cast_cap = float(getattr(cast_st, "aicp_section_h_cap_usd", 0.0) or 0.0)
+            cast_cap_ok = (cast_cap <= 0.0) or (cast_cost <= cast_cap + 0.01)
+            cast_dco_linked = int(getattr(cast_st, "dco_variants_linked", 0) or 0)
+            cast_union = str(getattr(cast_st, "union_signatory", "") or "").upper()
+            union_parity_ok = True
+            iw_cast = getattr(bible, "master_insurance_wrap", None)
+            iw_fringes_cast = list(getattr(iw_cast, "guild_fringes", None) or []) if iw_cast is not None else []
+            if iw_fringes_cast:
+                has_sag_fringe = any(
+                    str(getattr(getattr(g, "union", None), "value", getattr(g, "union", "")) or "").upper() == "SAG_AFTRA_COMMERCIAL"
+                    and bool(getattr(g, "signatory_active", True))
+                    for g in iw_fringes_cast
+                )
+                union_parity_ok = ("SAG" in cast_union) if has_sag_fringe else ("NON_UNION" in cast_union or "NON-UNION" in cast_union)
+            cast_contracts = list(getattr(cast_st, "contracts", None) or [])
+            if (
+                not cast_contracts
+                or not cast_turn
+                or not cast_c2pa
+                or not cast_cap_ok
+                or not union_parity_ok
+                or cast_dco_linked <= 0
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_casting_hmu_calibration",
+                    message=(
+                        f"MasterCastingHmuManifest misaligned for domain '{detected_domain}' "
+                        f"(turnaround_ok={cast_turn}, c2pa={cast_c2pa}, cost=${cast_cost:,.2f} vs cap=${cast_cap:,.2f}, "
+                        f"union={cast_union}, union_parity={union_parity_ok}, dco_variants_linked={cast_dco_linked})."
+                    ),
+                    suggested_fix="Calibrate master_casting_hmu via get_domain_casting_hmu_profile() with union parity, C2PA consent, and AICP Section H compliance.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_casting_hmu_calibration",
+                    message=(
+                        f"Casting Roster, HMU & SAG-AFTRA Residuals calibrated for '{detected_domain}' "
+                        f"(union={cast_union}, cost=${cast_cost:,.0f}/${cast_cap:,.0f}, dco_linked={cast_dco_linked}, "
+                        f"expected_state={getattr(expected_cast.get('hmu_state'), 'value', expected_cast.get('hmu_state', ''))})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "union_signatory": getattr(cast_st, "union_signatory", ""),
+                        "total_casting_cost_usd": cast_cost,
+                        "aicp_section_h_cap_usd": cast_cap,
+                        "dco_variants_linked": cast_dco_linked,
+                        "turnaround_ok": cast_turn,
+                        "all_c2pa_consented": cast_c2pa,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -11146,6 +11915,80 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Audio AAF Turnover & Picture-Lock Recon HUD verified (#btn-audio-turnover-animatic / #modal-audio-aaf-turnover / #audio-turnover-recon-svg / Command Palette 'audioturnover').",
                             ))
 
+                    # PM-FEAT-055 Camera & G&E Equipment Rental HUD [<] check
+                    if 'id="btn-dco-matrix-animatic"' in html_content or any(m in html_content for m in ("modal-equipment-rental", "btn-equipment-rental-animatic", "equipment-truck-pack-svg")):
+                        has_eq_hud = (
+                            'id="modal-equipment-rental"' in html_content
+                            and 'id="btn-equipment-rental-animatic"' in html_content
+                            and 'id="equipment-truck-pack-svg"' in html_content
+                            and "id: 'equipmentrental'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'<'|"<")""", html_content))
+                        )
+                        if not has_eq_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_equipment_rental_hud",
+                                message="Compiled storyboard HTML lacks complete Equipment Rental & Truck-Pack HUD controls (#modal-equipment-rental, #btn-equipment-rental-animatic, #equipment-truck-pack-svg, Command Palette 'equipmentrental', '<' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-equipment-rental, #btn-equipment-rental-animatic [<], #equipment-truck-pack-svg, and Command Palette 'equipmentrental'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_equipment_rental_hud",
+                                message="Camera & G&E Equipment Rental HUD verified (#btn-equipment-rental-animatic / #modal-equipment-rental / #equipment-truck-pack-svg / Command Palette 'equipmentrental' / [<]).",
+                            ))
+
+                    # PM-FEAT-056 Casting Roster, HMU & SAG-AFTRA Residuals HUD [>] check
+                    if 'id="btn-audio-turnover-animatic"' in html_content or any(m in html_content for m in ("modal-casting-hmu", "btn-casting-hmu-animatic", "casting-hmu-timeline-svg")):
+                        has_cast_hud = (
+                            'id="modal-casting-hmu"' in html_content
+                            and 'id="btn-casting-hmu-animatic"' in html_content
+                            and 'id="casting-hmu-timeline-svg"' in html_content
+                            and "id: 'castinghmu'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'>'|">")""", html_content))
+                        )
+                        if not has_cast_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_casting_hmu_hud",
+                                message="Compiled storyboard HTML lacks complete Casting/HMU & SAG-AFTRA Residuals HUD controls (#modal-casting-hmu, #btn-casting-hmu-animatic, #casting-hmu-timeline-svg, Command Palette 'castinghmu', '>' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-casting-hmu, #btn-casting-hmu-animatic [>], #casting-hmu-timeline-svg, and Command Palette 'castinghmu'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_casting_hmu_hud",
+                                message="Casting Roster, HMU & SAG-AFTRA Residuals HUD verified (#btn-casting-hmu-animatic / #modal-casting-hmu / #casting-hmu-timeline-svg / Command Palette 'castinghmu' / [>]).",
+                            ))
+
+                    # Cross-cutting departmental status badge & [?] Palette discoverability check (when full v2.28+ animatic markers exist)
+                    if 'id="dept-group-camera"' in html_content and (
+                        'id="btn-equipment-rental-animatic"' in html_content
+                        or 'dept-status-badge' in html_content
+                        or '[?] Palette' in html_content
+                    ):
+                        has_dept_badges = 'dept-status-badge' in html_content
+                        has_palette_hint = '[?] Palette' in html_content
+                        if not (has_dept_badges and has_palette_hint):
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_cross_cutting_badges_palette",
+                                message=(
+                                    f"Full animatic lacks cross-cutting UX markers "
+                                    f"(dept-status-badge={has_dept_badges}, [?] Palette={has_palette_hint})."
+                                ),
+                                suggested_fix="Render .dept-status-badge status pills and [?] Palette hotkey hint in html_hud_v212.py.",
+                            ))
+                            score -= 0.5
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_cross_cutting_badges_palette",
+                                message="Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
+                            ))
+
                     # Cross-cutting registerHudModal registry check (when present in HTML)
                     if "registerHudModal" in html_content:
                         has_reg_def = (
@@ -11342,6 +12185,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("v226BrandRevisionModal", ("_closeRegisteredHudModals", "v226BrandRevisionOpen", "toggleV226BrandRevisionHUD", "v226BrandRevisionModal")),
                             ("modal-dco-campaign-matrix", ("_closeRegisteredHudModals", "v227DcoMatrixOpen", "toggleV227DcoMatrixHUD", "modal-dco-campaign-matrix")),
                             ("modal-audio-aaf-turnover", ("_closeRegisteredHudModals", "v227AudioTurnoverOpen", "toggleV227AudioTurnoverHUD", "modal-audio-aaf-turnover")),
+                            ("modal-equipment-rental", ("_closeRegisteredHudModals", "v228EquipmentRentalOpen", "toggleV228EquipmentRentalHUD", "modal-equipment-rental")),
+                            ("modal-casting-hmu", ("_closeRegisteredHudModals", "v228CastingHmuOpen", "toggleV228CastingHmuHUD", "modal-casting-hmu")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -11581,6 +12426,66 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Audio AAF Turnover & Picture-Lock Recon telemetry verified "
                         f"(handles=+{at_handles}f, zero_drift={at_zero}, bwf_clips={at_clips})."
+                    ),
+                ))
+
+        # Verify PM-FEAT-055 (Equipment Rental & Truck-Pack) & PM-FEAT-056 (Casting/HMU & Turnaround) UX telemetry
+        eq_ux = getattr(bible, "master_equipment_rental", None)
+        if eq_ux is not None:
+            eq_vig_ux = bool(getattr(eq_ux, "all_vignette_clear", False))
+            eq_pkgs_ux = list(getattr(eq_ux, "scene_packages", None) or [])
+            eq_pkg_vig_ok = all(bool(getattr(p, "vignette_clear", True)) for p in eq_pkgs_ux)
+            eq_truck_pct = float(getattr(eq_ux, "truck_pack_utilization_pct", 0.0) or 0.0)
+            eq_bays_ux = list(getattr(eq_ux, "truck_bays", None) or [])
+            eq_bay_util_ok = all(float(getattr(b, "utilization_pct", 0.0) or 0.0) <= 100.0 for b in eq_bays_ux)
+            if not eq_vig_ux or not eq_pkg_vig_ok or eq_truck_pct > 100.0 or not eq_bay_util_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_equipment_rental_readiness",
+                    message=(
+                        f"Equipment Rental UX telemetry flagged issue (all_vignette_clear={eq_vig_ux}, "
+                        f"pkg_vignette_ok={eq_pkg_vig_ok}, truck_pack_utilization_pct={eq_truck_pct:.1f}%)."
+                    ),
+                    suggested_fix="Ensure optical filter-tray vignette clearance and truck-bay payload utilization <= 100%.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_equipment_rental_readiness",
+                    message=(
+                        f"Equipment Rental & Truck-Pack UX telemetry verified "
+                        f"(vignette_clear={eq_vig_ux}, truck_utilization={eq_truck_pct:.1f}% <= 100%, bays={len(eq_bays_ux)})."
+                    ),
+                ))
+
+        cast_ux = getattr(bible, "master_casting_hmu", None)
+        if cast_ux is not None:
+            cast_turn_ux = bool(getattr(cast_ux, "turnaround_ok", False))
+            cast_chair_ux = int(getattr(cast_ux, "hmu_max_chair_minutes", 0) or 0)
+            cast_looks_ux = list(getattr(cast_ux, "hmu_looks", None) or [])
+            cast_looks_turn_ok = all(
+                bool(getattr(lk, "turnaround_ok", True)) and float(getattr(lk, "turnaround_hours", 12.0) or 0.0) >= 12.0
+                for lk in cast_looks_ux
+            )
+            if not cast_turn_ux or not cast_looks_turn_ok or cast_chair_ux <= 0 or cast_chair_ux > 180:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_casting_hmu_readiness",
+                    message=(
+                        f"Casting/HMU UX telemetry flagged issue (turnaround_ok={cast_turn_ux}, "
+                        f"looks_turnaround_ok={cast_looks_turn_ok}, hmu_max_chair_minutes={cast_chair_ux}m)."
+                    ),
+                    suggested_fix="Ensure >=12.0h turnaround across all HMU looks and 0 < hmu_max_chair_minutes <= 180.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_casting_hmu_readiness",
+                    message=(
+                        f"Casting/HMU Chair-Time & Turnaround UX telemetry verified "
+                        f"(hmu_max_chair={cast_chair_ux}m, turnaround_ok={cast_turn_ux}, looks={len(cast_looks_ux)})."
                     ),
                 ))
 

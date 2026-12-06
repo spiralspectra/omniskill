@@ -1,0 +1,131 @@
+{
+  "manifest_id": "CAST-AUTO-8680FEFC",
+  "domain_archetype": "automotive_robotics",
+  "union_signatory": "SAG_AFTRA_COMMERCIAL",
+  "contracts": [
+    {
+      "talent_id": "TAL-01",
+      "character_or_role": "Lead Test Pilot / Telematics Specialist",
+      "contract_category": "stunt_performer",
+      "union_status": "SAG-AFTRA Commercial",
+      "taft_hartley_required": false,
+      "session_fee_usd": 4818.84,
+      "hazard_pay_usd": 750.0,
+      "holding_fee_13wk_usd": 963.77,
+      "dco_edit_multiplier": 1.18,
+      "dco_residual_surcharge_usd": 867.39,
+      "total_talent_cost_usd": 7400.0,
+      "c2pa_consent_verified": true,
+      "residual_status": "session_cleared",
+      "scene_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "hmu_looks": [
+    {
+      "look_id": "HMU-SC01-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 1,
+      "hmu_state": "prosthetic_sfx",
+      "chair_time_minutes": 30,
+      "set_call_hhmm": "06:30",
+      "talent_call_hhmm": "06:00",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#C8A98E",
+      "delta_e_tolerance": 2.0,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC01 continuity locked; Nomex Collar Matte + Helmet Impression Guard & Anti-Fog Visor Prep"
+    },
+    {
+      "look_id": "HMU-SC02-TAL-01",
+      "talent_id": "TAL-01",
+      "scene_number": 2,
+      "hmu_state": "prosthetic_sfx",
+      "chair_time_minutes": 30,
+      "set_call_hhmm": "06:30",
+      "talent_call_hhmm": "06:00",
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "shade_palette_hex": "#C8A98E",
+      "delta_e_tolerance": 2.0,
+      "esd_cleanroom_safe": true,
+      "continuity_notes": "SC02 continuity locked; Nomex Collar Matte + Helmet Impression Guard & Anti-Fog Visor Prep"
+    }
+  ],
+  "scene_casting": [
+    {
+      "scene_number": 1,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC01-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 1,
+          "hmu_state": "prosthetic_sfx",
+          "chair_time_minutes": 30,
+          "set_call_hhmm": "06:30",
+          "talent_call_hhmm": "06:00",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#C8A98E",
+          "delta_e_tolerance": 2.0,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC01 continuity locked; Nomex Collar Matte + Helmet Impression Guard & Anti-Fog Visor Prep"
+        }
+      ],
+      "max_chair_minutes": 30,
+      "earliest_talent_call_hhmm": "06:00",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 3700.0,
+      "residual_status": "session_cleared"
+    },
+    {
+      "scene_number": 2,
+      "talent_ids": [
+        "TAL-01"
+      ],
+      "hmu_looks": [
+        {
+          "look_id": "HMU-SC02-TAL-01",
+          "talent_id": "TAL-01",
+          "scene_number": 2,
+          "hmu_state": "prosthetic_sfx",
+          "chair_time_minutes": 30,
+          "set_call_hhmm": "06:30",
+          "talent_call_hhmm": "06:00",
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "shade_palette_hex": "#C8A98E",
+          "delta_e_tolerance": 2.0,
+          "esd_cleanroom_safe": true,
+          "continuity_notes": "SC02 continuity locked; Nomex Collar Matte + Helmet Impression Guard & Anti-Fog Visor Prep"
+        }
+      ],
+      "max_chair_minutes": 30,
+      "earliest_talent_call_hhmm": "06:00",
+      "turnaround_ok": true,
+      "all_c2pa_consented": true,
+      "scene_talent_cost_usd": 3700.0,
+      "residual_status": "session_cleared"
+    }
+  ],
+  "principals_count": 1,
+  "taft_hartley_count": 0,
+  "hmu_max_chair_minutes": 30,
+  "base_session_total_usd": 5568.84,
+  "holding_fees_total_usd": 963.77,
+  "dco_variants_linked": 12,
+  "dco_residual_multiplier_usd": 867.39,
+  "total_casting_cost_usd": 7400.0,
+  "aicp_section_h_cap_usd": 9633.0,
+  "turnaround_ok": true,
+  "all_c2pa_consented": true,
+  "residual_status": "session_cleared",
+  "casting_hmu_token": "[CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]"
+}

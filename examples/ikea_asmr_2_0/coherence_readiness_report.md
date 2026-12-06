@@ -6,20 +6,20 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `a7d27971acea7e7f327e4fde4224103915dbaf34d7d55e2fa2c64832352da892`
+- **OTIO SHA-256**: `a3497b21262da5bd40ab19eaee1da289d343f5ea90333a4350bdac17f61233a7`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 4 | 25 | 768 |
+| `V1_Picture_Master` | Video | 4 | 27 | 768 |
 | `V2_VFX_GFX_Overlay` | Video | 4 | 4 | 768 |
 | `A1_Dialogue` | Audio | 0 | 0 | 768 |
 | `A2_Foley_SFX` | Audio | 4 | 0 | 768 |
 | `A3_Ambience` | Audio | 4 | 0 | 768 |
-| `A4_Music_Score` | Audio | 4 | 3 | 858 |
+| `A4_Music_Score` | Audio | 4 | 3 | 768 |
 | `A5_Audio_Description` | Audio | 4 | 4 | 768 |
 
-## 13-Pair Cross-Department Coherence Matrix
+## 15-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 6.0mm / 0.0T | <= 10.0mm / <= 1.5T | None |
@@ -35,3 +35,5 @@
 | `CHK-11-BRAND-GUARDRAIL-PATCH-SYNC` | `brand_guardrail_vs_review_patch_sync` | `PASS` | score=100.0, blocks=0, applied_patches=0 | blocking_violations_count=0 & applied patches synced | None |
 | `CHK-12-DCO-MATRIX-RENDER-RIGHTS` | `dco_matrix_vs_render_rights` | `PASS` | variants=12, dedup_pct=81.2%, blocked=0 | all_variants_cleared=True & blocked_variants_count=0 & unique<=naive | None |
 | `CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM` | `audio_turnover_vs_editorial_conform` | `PASS` | sr=48000Hz, handle=120f, zero_drift=True | audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True | None |
+| `CHK-14-EQUIPMENT-RENTAL-BUDGET-COI` | `equipment_rental_vs_budget_coi` | `PASS` | repl=$860,000 <= COI=$1,250,000, rental=$23,120 vs SecE=$29,640 | replacement_value <= Equipment Floater COI & rental_cost <= AICP Section E | None |
+| `CHK-15-CASTING-HMU-DCO-TURNAROUND` | `casting_hmu_vs_dco_turnaround` | `PASS` | turnaround_ok=True, c2pa=True, cost=$3,720 vs SecH=$4,940 | turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd | None |

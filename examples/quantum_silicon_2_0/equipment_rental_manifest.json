@@ -1,0 +1,193 @@
+{
+  "manifest_id": "EQ-TECH-F745C91E",
+  "domain_archetype": "tech_hardware",
+  "prep_house_name": "Keslow Camera & Leitz Cleanroom",
+  "shoot_days": 2,
+  "three_day_week_factor": 0.85,
+  "line_items": [
+    {
+      "line_id": "EQ-CAM-01",
+      "department": "camera",
+      "item_name": "Sony Venice 2 8K (Dual Base ISO + Rialto2) + Leitz Prime Apochromatic Macro 85mm Rig",
+      "vendor_house": "Keslow Camera & Leitz Cleanroom",
+      "quantity": 1,
+      "daily_rate_usd": 3800.0,
+      "three_day_week_cost_usd": 6460.0,
+      "replacement_value_usd": 255000.0,
+      "weight_kg": 120.0,
+      "volume_m3": 2.9,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-CAM-02",
+      "department": "camera",
+      "item_name": "Hot-Spare Backup Camera Body & Wireless FIZ Kit (Keslow Camera & Leitz Cleanroom)",
+      "vendor_house": "Keslow Camera & Leitz Cleanroom",
+      "quantity": 1,
+      "daily_rate_usd": 1500.0,
+      "three_day_week_cost_usd": 2550.0,
+      "replacement_value_usd": 105000.0,
+      "weight_kg": 45.0,
+      "volume_m3": 1.2,
+      "filter_tray_size": "mattebox_4x565",
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-RIG-01",
+      "department": "specialty_rig",
+      "item_name": "Bolt Jr+ Cinebot (4m Cleanroom Track)",
+      "vendor_house": "Keslow Camera & Leitz Cleanroom",
+      "quantity": 1,
+      "daily_rate_usd": 5200.0,
+      "three_day_week_cost_usd": 8840.0,
+      "replacement_value_usd": 280000.0,
+      "weight_kg": 740.0,
+      "volume_m3": 9.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-GRP-01",
+      "department": "grip",
+      "item_name": "3-Ton Cleanroom Conditioned G&E + Coherent LED Bars — Grip Package",
+      "vendor_house": "Keslow Camera & Leitz Cleanroom",
+      "quantity": 1,
+      "daily_rate_usd": 1900.0,
+      "three_day_week_cost_usd": 3230.0,
+      "replacement_value_usd": 110000.0,
+      "weight_kg": 1220.0,
+      "volume_m3": 12.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-ELC-01",
+      "department": "electric",
+      "item_name": "3-Ton Cleanroom Conditioned G&E + Coherent LED Bars — Lighting & Conditioned Cleanroom Grid (208V)",
+      "vendor_house": "Keslow Camera & Leitz Cleanroom",
+      "quantity": 1,
+      "daily_rate_usd": 2400.0,
+      "three_day_week_cost_usd": 4080.0,
+      "replacement_value_usd": 135000.0,
+      "weight_kg": 1040.0,
+      "volume_m3": 11.0,
+      "filter_tray_size": null,
+      "is_spare_backup": false,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "line_id": "EQ-DIT-01",
+      "department": "dit_media",
+      "item_name": "Dual-RAID DIT Cart & 2048GB Certified Media Mag Pool",
+      "vendor_house": "Keslow Camera & Leitz Cleanroom",
+      "quantity": 1,
+      "daily_rate_usd": 1000.0,
+      "three_day_week_cost_usd": 1700.0,
+      "replacement_value_usd": 55000.0,
+      "weight_kg": 90.0,
+      "volume_m3": 1.9,
+      "filter_tray_size": null,
+      "is_spare_backup": true,
+      "scene_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "truck_bays": [
+    {
+      "bay_id": "BAY-01",
+      "truck_role": "Camera & DIT Climate Cube",
+      "assigned_departments": [
+        "camera",
+        "dit_media"
+      ],
+      "gross_weight_kg": 255.0,
+      "max_payload_kg": 2500.0,
+      "volume_m3": 6.0,
+      "max_volume_m3": 24.0,
+      "utilization_pct": 10.2,
+      "straps_hazmat_ok": true
+    },
+    {
+      "bay_id": "BAY-02",
+      "truck_role": "3-Ton Cleanroom Conditioned G&E",
+      "assigned_departments": [
+        "grip",
+        "electric"
+      ],
+      "gross_weight_kg": 3000.0,
+      "max_payload_kg": 4500.0,
+      "volume_m3": 32.0,
+      "max_volume_m3": 34.0,
+      "utilization_pct": 66.7,
+      "straps_hazmat_ok": true
+    }
+  ],
+  "scene_packages": [
+    {
+      "scene_number": 1,
+      "focal_length_mm": 85.0,
+      "anamorphic_squeeze": 1.0,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 1024.0,
+      "required_redundancy_gb": 3.92,
+      "redundancy_ratio": 522.45,
+      "package_weight_kg": 1627.5,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 13430.0,
+      "notes": "Tray mattebox_4x565 for 85mm @ 1x; kinetic/aerial spare bodies=1"
+    },
+    {
+      "scene_number": 2,
+      "focal_length_mm": 85.0,
+      "anamorphic_squeeze": 1.0,
+      "required_filter_tray": "mattebox_4x565",
+      "vignette_clear": true,
+      "spare_camera_bodies": 1,
+      "media_mags_gb": 1024.0,
+      "required_redundancy_gb": 3.92,
+      "redundancy_ratio": 522.45,
+      "package_weight_kg": 1627.5,
+      "checkout_status": "cleared",
+      "rental_cost_usd": 13430.0,
+      "notes": "Tray mattebox_4x565 for 85mm @ 1x; kinetic/aerial spare bodies=1"
+    }
+  ],
+  "total_line_items_count": 6,
+  "total_rental_cost_usd": 26860.0,
+  "aicp_section_e_cap_usd": 34580.0,
+  "total_replacement_value_usd": 940000.0,
+  "coi_equipment_floater_limit_usd": 1500000.0,
+  "coi_cap_ok": true,
+  "total_weight_kg": 3255.0,
+  "truck_stalls_allocated": 2,
+  "truck_pack_utilization_pct": 36.2,
+  "all_vignette_clear": true,
+  "all_mag_redundancy_ok": true,
+  "all_spare_bodies_ok": true,
+  "checkout_status": "cleared",
+  "rental_token": "[EQUIPMENT_RENTAL: id=EQ-TECH-F745C91E | house=Keslow Camera & Leitz Cleanroom | cost=$26,860/34,580 | coi=$940,000/1,500,000 | stalls=2 | wt=3255kg | vignette=True | mags=True | spares=True | status=cleared]"
+}

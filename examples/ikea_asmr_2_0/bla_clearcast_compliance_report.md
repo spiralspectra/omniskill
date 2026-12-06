@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — IKEA: The Living Room Unfolds
 
-- **Manifest Version**: `2.27.0`
+- **Manifest Version**: `2.28.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Regulatory Body**: `LEED / BREEAM / ASA`
 - **Total Legal Claims**: `4` (`4` readable >= 30.0px @ 1080p)

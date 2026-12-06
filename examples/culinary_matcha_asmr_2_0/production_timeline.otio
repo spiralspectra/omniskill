@@ -534,6 +534,50 @@
               "check_id": "CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM",
               "delta": "Pro Tools AAF/BWF audio turnover handles (>=120f), FFOA, and sample-sync parity locked at 0ms drift"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_equipment_rental_vs_budget_coi:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-14-EQUIPMENT-RENTAL-BUDGET-COI",
+              "delta": "Equipment replacement value within Equipment Floater COI and rental cost within AICP Section E"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_casting_hmu_vs_dco_turnaround:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-15-CASTING-HMU-DCO-TURNAROUND",
+              "delta": "HMU call offsets satisfy 12h SAG-AFTRA turnaround, C2PA likeness consented, and DCO residuals within AICP Section H"
+            }
           }
         ],
         "metadata": {}
@@ -961,7 +1005,8 @@
                 "record_out_frame": 120,
                 "tempo_bpm": 68,
                 "j_prelap_frames": 0,
-                "l_overhang_frames": 0
+                "l_overhang_frames": 0,
+                "editorial_extended_frames": 120
               }
             }
           },
@@ -978,7 +1023,7 @@
               "duration": {
                 "OTIO_SCHEMA": "RationalTime.1",
                 "rate": 24.0,
-                "value": 152.0
+                "value": 120.0
               }
             },
             "media_reference": {
@@ -994,7 +1039,7 @@
                 "duration": {
                   "OTIO_SCHEMA": "RationalTime.1",
                   "rate": 24.0,
-                  "value": 152.0
+                  "value": 120.0
                 }
               }
             },
@@ -1025,10 +1070,11 @@
             "metadata": {
               "omni_director": {
                 "record_in_frame": 100,
-                "record_out_frame": 252,
+                "record_out_frame": 220,
                 "tempo_bpm": 68,
                 "j_prelap_frames": 20,
-                "l_overhang_frames": 12
+                "l_overhang_frames": 12,
+                "editorial_extended_frames": 152
               }
             }
           }
@@ -1180,7 +1226,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.27.0",
+      "omni_version": "2.28.0",
       "domain_archetype": "culinary_asmr",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 240

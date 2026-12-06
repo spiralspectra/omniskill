@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.27.0`
+- **Manifest Version**: `2.28.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Default Frame Handles**: `+10 / +10` frames
 - **Total VFX Shots / Mandays**: `2` shots / `2.40` mandays

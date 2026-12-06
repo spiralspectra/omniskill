@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — The Kinetic Fabric: Grounded Innovation
 
-- **Benchmark Version**: `2.27.0`
+- **Benchmark Version**: `2.28.0`
 - **Variants Evaluated**: `12`
 - **Mean Baseline Score**: `93.67`
 - **Mean Winner Score**: `95.60` (`+1.93` pts lift)

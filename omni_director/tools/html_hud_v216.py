@@ -1046,12 +1046,12 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
     <div class="v216-modal-header">
       <div>
         <h2 id="cmd-palette-title" class="v216-modal-title">Unified HUD Command Palette</h2>
-        <span class="v216-modal-sub">Type to filter departmental HUDs · Enter to launch · Esc to close [/]</span>
+        <span class="v216-modal-sub">Type to filter departmental HUDs · Enter to launch · Esc to close [/ or ?]</span>
       </div>
       <button type="button" class="v216-close-btn" id="btn-cmd-palette-close" onclick="toggleHudCommandPalette(false)" aria-label="Close HUD Command Palette">Close [Esc]</button>
     </div>
     <div class="v216-modal-body">
-      <input type="search" id="cmd-palette-search" class="v216-palette-search" placeholder="Search HUDs (e.g. Gaffer, LUT, Wardrobe, Compute, IMF, Voice, S3D, QC)..." aria-label="Search departmental HUDs" autocomplete="off">
+      <input type="search" id="cmd-palette-search" class="v216-palette-search" placeholder="Search HUDs (e.g. Gaffer, LUT, Wardrobe, Compute, IMF, Voice, S3D, QC) — [/] or [?]..." aria-label="Search departmental HUDs" autocomplete="off">
       <div id="cmd-palette-count" class="v216-sub" aria-live="polite"></div>
       <ul id="cmd-palette-list" class="v216-palette-list" role="listbox" aria-label="Departmental HUD Launchers"></ul>
     </div>
@@ -1230,10 +1230,28 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 
+    /**
+     * Dynamically registers a departmental HUD command into V216_HUD_COMMANDS
+     * for Unified Command Palette discovery ([/] or [?]).
+     */
     window.registerHudCommand = function(cmd) {
       if (!cmd || !cmd.id) return false;
-      if (!V216_HUD_COMMANDS.some((c) => c.id === cmd.id)) {
-        V216_HUD_COMMANDS.push(cmd);
+      const normId = String(cmd.id);
+      const normalized = Object.assign({}, cmd, {
+        id: normId,
+        name: String(cmd.name || normId),
+        dept: String(cmd.dept || 'HUD'),
+        key: String(cmd.key || ''),
+        fn: String(cmd.fn || '')
+      });
+      const existingIdx = V216_HUD_COMMANDS.findIndex((c) => c.id === normId);
+      if (existingIdx === -1) {
+        V216_HUD_COMMANDS.push(normalized);
+        if (typeof renderHudCommandPalette === 'function') renderHudCommandPalette();
+        return true;
+      }
+      if (cmd.replace === true) {
+        V216_HUD_COMMANDS[existingIdx] = normalized;
         if (typeof renderHudCommandPalette === 'function') renderHudCommandPalette();
         return true;
       }
@@ -1319,9 +1337,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       if (!q) return V216_HUD_COMMANDS.slice();
       return V216_HUD_COMMANDS.filter((cmd) => (
         String(cmd.id || '').toLowerCase().includes(q) ||
-        cmd.name.toLowerCase().includes(q) ||
-        cmd.dept.toLowerCase().includes(q) ||
-        cmd.key.toLowerCase().includes(q)
+        String(cmd.name || '').toLowerCase().includes(q) ||
+        String(cmd.dept || '').toLowerCase().includes(q) ||
+        String(cmd.key || '').toLowerCase().includes(q)
       ));
     }
 
@@ -1369,16 +1387,16 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         btn.setAttribute('data-cmd-id', cmd.id);
 
         const left = document.createElement('span');
-        left.textContent = cmd.name;
+        left.textContent = String(cmd.name || cmd.id || '');
 
         const meta = document.createElement('span');
         meta.className = 'v216-palette-meta';
         const dept = document.createElement('span');
         dept.className = 'v216-dept-tag';
-        dept.textContent = cmd.dept;
+        dept.textContent = String(cmd.dept || 'HUD');
         const kbd = document.createElement('kbd');
         kbd.className = 'v216-kbd';
-        kbd.textContent = cmd.key;
+        kbd.textContent = String(cmd.key || '—');
         meta.appendChild(dept);
         meta.appendChild(kbd);
 
@@ -1415,7 +1433,7 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         } else {
           renderHudCommandPalette();
         }
-        _v216ShowToast('⌘ Unified HUD Command Palette: ACTIVE [/]');
+        _v216ShowToast('⌘ Unified HUD Command Palette: ACTIVE [/ | ?]');
       } else {
         modal.style.display = 'none';
         if (lastCmdPaletteOpener && typeof lastCmdPaletteOpener.focus === 'function') lastCmdPaletteOpener.focus();
