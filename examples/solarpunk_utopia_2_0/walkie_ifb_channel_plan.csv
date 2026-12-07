@@ -1,0 +1,9 @@
+manifest_id,channel_number,label,scope,ctcss_privacy_code,primary_users,emergency_override
+CRW-ARCH-EFFC693A,1,Production Main / AD Coordination (Architectural Sanctuary),ad_coordination,CTCSS 103.5 Hz,1st AD; Line Producer; 2nd AD; Script Supervisor,False
+CRW-ARCH-EFFC693A,2,Camera Dept & Video Village (Architectural Sanctuary),camera_dit,CTCSS 110.9 Hz,DP; 1st AC; 2nd AC; DIT,False
+CRW-ARCH-EFFC693A,3,"Grip, Rigging & Dolly / Crane (Architectural Sanctuary)",grip_rigging,CTCSS 118.8 Hz,Key Grip; Rigging Grips; Dolly/Crane Op,False
+CRW-ARCH-EFFC693A,4,"Electric, Lighting & DMX512 (Architectural Sanctuary)",electric_dimmer,CTCSS 127.3 Hz,Gaffer; Best Boy Electric; DMX Board Op,False
+CRW-ARCH-EFFC693A,5,"Art, Props, Wardrobe & HMU (Architectural Sanctuary)",art_hmu,CTCSS 136.5 Hz,Stylist; Key HMU; Prop Master,False
+CRW-ARCH-EFFC693A,6,"Transpo, Aerial Drone & Basecamp (Architectural Sanctuary)",open_production,CTCSS 146.2 Hz,Transpo Captain; Drone RPIC; Basecamp PA,False
+CRW-ARCH-EFFC693A,7,Sound Mixer & Comtek IFB Feed (Architectural Sanctuary),open_production,CTCSS 156.7 Hz,Sound Mixer; Boom Op; Client IFB Feed,False
+CRW-ARCH-EFFC693A,9,CH-09 SAFETY — Medic / Fire / E-Stop Priority,safety_emergency,CSQ OPEN (Priority Override),1st AD; Set Medic / EMT-P; Unit Safety Officer; E-Stop Marshals,True

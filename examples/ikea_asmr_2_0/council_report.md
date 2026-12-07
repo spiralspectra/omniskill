@@ -1,6 +1,6 @@
 # Product Council Audit Report: IKEA: The Living Room Unfolds
 
-**Version**: 2.28.0 | **Timestamp**: `2026-12-06T09:44:18.243069+00:00`
+**Version**: 2.29.0 | **Timestamp**: `2026-12-07T09:33:23.418780+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 81 | FDE review completed with score 25.0/25.0. 81 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 60 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 52 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 84 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 85 | FDE review completed with score 25.0/25.0. 85 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 65 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 54 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 88 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -63,6 +63,8 @@
 - [INFO] **audio_aaf_turnover_delivery**: Pro Tools AAF/OMF Audio Turnover deliverables verified on disk: audio_aaf_turnover.json, pro_tools_track_sheet.csv, picture_lock_changelist.edl, audio_turnover_spec.md.
 - [INFO] **equipment_rental_delivery**: Equipment Rental & Truck-Pack deliverables verified on disk: equipment_rental_manifest.json, camera_ge_rental_po.csv, prep_house_checkout_checklist.md, truck_pack_load_sheet.csv.
 - [INFO] **casting_hmu_delivery**: Casting Roster, HMU & SAG-AFTRA Residual deliverables verified on disk: casting_hmu_manifest.json, sag_session_residual_ledger.csv, hmu_continuity_bible.md, talent_call_times_schedule.csv.
+- [INFO] **temporal_identity_delivery**: Temporal Identity Lock & QA deliverables verified on disk: temporal_identity_manifest.json, cross_shot_identity_matrix.csv, temporal_retake_triage.md, anchor_lineage_graph.json.
+- [INFO] **crew_payroll_comms_delivery**: Crew Payroll & Walkie Comms deliverables verified on disk: crew_payroll_comms_manifest.json, crew_deal_memos_overtime.csv, walkie_ifb_channel_plan.csv, crew_wrap_payroll_summary.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (4 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 4 scenes, manifest_signed=True).
@@ -74,13 +76,13 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (4 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=8).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (4 cues, max_wpm=107.1, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=a3497b21262d..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=7868f79dac7b..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (4 job(s), 2026 Model Matrix compliant, overall_qa_score=94.1, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-aed170c10d, 12 board(s), domain=architectural_sanctuary).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-c2672eb6fb58, assets=12 with 64-char SHA-256 digests, cpls=9).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=1, scene_profiles=4, monotonic_keyframes=16).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-d1f81522, scene_scopes=4, mean_dE2000=1.48).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-5836e389, oxum=729008.209, entries=209 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-c071fcae, oxum=761053.217, entries=217 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=45, min_clearance=1.79m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.292, solve_passed=True).
@@ -97,6 +99,8 @@
 - [INFO] **audio_aaf_turnover_schema**: MasterAudioTurnoverManifest verified (sr=48000Hz, handles=+120f, zero_drift=True, buses=6, scenes=4).
 - [INFO] **equipment_rental_schema**: MasterEquipmentRentalManifest verified (id=EQ-ARCH-8170E80B, items=6, cost=$23,120, truck_util=40.5%, status=cleared).
 - [INFO] **casting_hmu_schema**: MasterCastingHmuManifest verified (id=CAST-ARCH-51C23C5A, union=NON_UNION_COMMERCIAL, cost=$3,720, chair=25m, turnaround_ok=True).
+- [INFO] **temporal_identity_schema**: MasterTemporalIdentityManifest verified (id=TID-ARCH-DABB8C0D, anchors=3, sim=0.939, flicker=0.063, reserve=$1.40).
+- [INFO] **crew_payroll_comms_schema**: MasterCrewPayrollCommsManifest verified (id=CRW-ARCH-5E235EE6, headcount=8, payroll=$35,535, channels=8, turnaround_ok=True).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -124,7 +128,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=220.0 Mbps <= 250.0 Mbps, assets=12, cpls=9).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=3.00, EV jump ceiling=0.70 stops, mean_dE2000=1.48).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-5836e389, oxum=729008.209, artifacts=209).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-c071fcae, oxum=761053.217, artifacts=217).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=30.6<=36.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=4, rmse_px=0.292, solve_passed=True).
@@ -143,6 +147,10 @@
 - [INFO] **casting_hmu_schema_compliance**: Casting Roster, HMU & SAG-AFTRA Residual contract verified (contracts=1, turnaround_ok=True, c2pa=True).
 - [INFO] **otio_chk14_equipment_rental_coherence**: OTIO CHK-14-EQUIPMENT-RENTAL-BUDGET-COI coherence check passed.
 - [INFO] **otio_chk15_casting_hmu_coherence**: OTIO CHK-15-CASTING-HMU-DCO-TURNAROUND coherence check passed.
+- [INFO] **temporal_identity_schema_compliance**: Temporal Identity Lock & QA contract verified (anchors=3, sim=0.939, flicker=0.063, qa_passed=True).
+- [INFO] **crew_payroll_comms_schema_compliance**: Crew Payroll & Walkie Comms contract verified (headcount=8, channels=8, turnaround_ok=True, union_parity=True).
+- [INFO] **otio_chk16_temporal_identity_coherence**: OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS coherence check passed.
+- [INFO] **otio_chk17_crew_payroll_coherence**: OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.
 - [INFO] **audit_report_spotting_advisory**: Scene(s) [3, 4] within half-beat BPM tolerance (beat_alignment_score >= 70%).
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 4 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 4 scene(s).
@@ -159,6 +167,7 @@
 - [INFO] **audit_report_conform_lock_and_brand_guard_compliance**: Bundle audit_reports verified conform_lock_compliant=True and brand_guard_compliant=True across 4 scene(s).
 - [INFO] **audit_report_dco_matrix_and_audio_turnover_compliance**: Bundle audit_reports verified dco_matrix_compliant=True and audio_turnover_compliant=True across 4 scene(s).
 - [INFO] **audit_report_equipment_rental_and_casting_hmu_compliance**: Bundle audit_reports verified equipment_rental_compliant=True and casting_hmu_compliant=True across 4 scene(s).
+- [INFO] **audit_report_temporal_identity_and_crew_payroll_compliance**: Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across 4 scene(s).
 
 ### COUNCIL-STRATEGIST
 - [INFO] **domain_color_grading**: Deterministic ASC CDL look preset aligned: 'ColorLookPreset.REC709_NEUTRAL' for domain 'architectural_sanctuary'.
@@ -195,7 +204,7 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'architectural_sanctuary' (profile=ST_2067_21_App2E, cpls=9, deduplicated_picture_reuse_pct=88.9%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'architectural_sanctuary' (register=BASS, music_duck=-7.5 dB, ad_ducking_kfs=16).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'architectural_sanctuary' (std=rec709_24, dE2000<=3.00, EV<=0.70).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-05).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-06).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=1.79m >= 1.00m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'architectural_sanctuary' (shutter=standard_cmos_7ms, rmse=0.292px <= 0.65px).
@@ -212,6 +221,8 @@
 - [INFO] **domain_audio_turnover_calibration**: Pro Tools AAF/OMF Audio Turnover calibrated for 'architectural_sanctuary' (sr=48000Hz, handles=+120f, zero_drift=True).
 - [INFO] **domain_equipment_rental_calibration**: Camera & G&E Equipment Rental calibrated for 'architectural_sanctuary' (prep_house=ARRI Rental Stockholm / Cinelease, cost=$23,120/$29,640, checkout=cleared).
 - [INFO] **domain_casting_hmu_calibration**: Casting Roster, HMU & SAG-AFTRA Residuals calibrated for 'architectural_sanctuary' (union=NON_UNION_COMMERCIAL, cost=$3,720/$4,940, dco_linked=12, expected_state=clean_base).
+- [INFO] **domain_temporal_identity_calibration**: Temporal Identity Lock calibrated for 'architectural_sanctuary' (mean_sim=0.939, target>=0.91, flicker=0.063, reserve=$1.40).
+- [INFO] **domain_crew_payroll_calibration**: Crew Payroll & Walkie Comms calibrated for 'architectural_sanctuary' (mode=union, headcount=8, payroll=$35,535/$46,930, turnaround_ok=True).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -265,12 +276,14 @@
 - [INFO] **animatic_audio_aaf_turnover_hud**: Audio AAF Turnover & Picture-Lock Recon HUD verified (#btn-audio-turnover-animatic / #modal-audio-aaf-turnover / #audio-turnover-recon-svg / Command Palette 'audioturnover').
 - [INFO] **animatic_equipment_rental_hud**: Camera & G&E Equipment Rental HUD verified (#btn-equipment-rental-animatic / #modal-equipment-rental / #equipment-truck-pack-svg / Command Palette 'equipmentrental' / [<]).
 - [INFO] **animatic_casting_hmu_hud**: Casting Roster, HMU & SAG-AFTRA Residuals HUD verified (#btn-casting-hmu-animatic / #modal-casting-hmu / #casting-hmu-timeline-svg / Command Palette 'castinghmu' / [>]).
+- [INFO] **animatic_temporal_identity_hud**: Temporal Identity & Drift QA HUD verified (#btn-temporal-identity-animatic / #modal-temporal-identity / #temporal-identity-drift-svg / Command Palette 'temporalidentity' / [F8]).
+- [INFO] **animatic_crew_payroll_hud**: Crew Roster, Overtime Waterfall & Walkie Comms HUD verified (#btn-crew-payroll-animatic / #modal-crew-payroll-comms / #crew-overtime-walkie-svg / Command Palette 'crewpayroll' / [F9]).
 - [INFO] **animatic_cross_cutting_badges_palette**: Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.
 - [INFO] **animatic_register_hud_modal**: Cross-cutting registerHudModal registry verified in compiled animatic.
 - [INFO] **animatic_zindex_layering**: Cross-cutting modal/HUD CSS z-index layering verified positive.
 - [INFO] **animatic_departmental_toolbar**: Departmental toolbar grouping verified (#dept-group-camera, #dept-group-delivery).
 - [INFO] **animatic_blocking_dialogs**: Zero blocking JS dialog calls (alert/confirm/prompt) verified.
-- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 86 key checks.
+- [INFO] **animatic_hotkey_collision**: Zero duplicate JS keydown hotkey bindings verified across 88 key checks.
 - [INFO] **animatic_hotkeys_wn**: Blocking HUD [W], Client Review HUD [N] global keyboard hotkeys verified (v212).
 - [INFO] **animatic_hotkeys_yz**: C2PA Provenance HUD [Y], On-Set Safety JSA HUD [Z] global keyboard hotkeys verified (v213).
 - [INFO] **animatic_hotkeys_ij**: Localization & ADR HUD [I], Editorial Spotting HUD [J] global keyboard hotkeys verified (v214).
@@ -299,6 +312,8 @@
 - [INFO] **ux_audio_turnover_readiness**: Audio AAF Turnover & Picture-Lock Recon telemetry verified (handles=+120f, zero_drift=True, bwf_clips=24).
 - [INFO] **ux_equipment_rental_readiness**: Equipment Rental & Truck-Pack UX telemetry verified (vignette_clear=True, truck_utilization=40.5% <= 100%, bays=2).
 - [INFO] **ux_casting_hmu_readiness**: Casting/HMU Chair-Time & Turnaround UX telemetry verified (hmu_max_chair=25m, turnaround_ok=True, looks=4).
+- [INFO] **ux_temporal_identity_readiness**: Temporal Identity & Drift QA UX telemetry verified (mean_sim=0.939, max_flicker=0.063, anchors=3).
+- [INFO] **ux_crew_payroll_comms_readiness**: Crew Overtime Waterfall & Walkie Comms UX telemetry verified (channels=8, ot=13.0%, turnaround_ok=True, emg_aligned=True).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -362,3 +377,5 @@
 | `PM-FEAT-054` | **P0** | `implemented` | **Pro Tools AAF/OMF Audio Turnover & Picture-Lock Re-Conform**: Implement AudioTurnoverFormatEnum, SamplePullModeEnum, ReconChangeOpcodeEnum, ProToolsBusMappingSpec, SceneAudioTurnoverSpec, PictureLockReconEventSpec, and MasterAudioTurnoverManifest schemas (master_audio_turnover / scene.audio_turnover_spec); omni_director.tools.audio_aaf_turnover (format_audio_turnover_token, synthesize_audio_turnover_manifest, export_audio_aaf_turnover_json, export_pro_tools_track_sheet_csv, export_picture_lock_changelist_edl, export_audio_turnover_spec_md, export_audio_turnover_bundle); 6-domain calibration via get_domain_audio_turnover_profile(); [AUDIO_TURNOVER: ...] telemetry token stripping; OTIO AUDIO_TURNOVER_VS_EDITORIAL_CONFORM coherence check; and the Audio AAF Turnover HUD (#modal-audio-aaf-turnover, #btn-audio-turnover-animatic, #audio-turnover-recon-svg, hotkey '|'). | `omni_director/schemas.py`, `omni_director/tools/audio_aaf_turnover.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v227.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
 | `PM-FEAT-055` | **P0** | `implemented` | **Camera, Grip & Electric (G&E) Equipment Rental Package, Prep-House Checkout & Truck-Pack Logistics Engine**: Implement RentalDepartmentEnum, PrepCheckoutStatusEnum, FilterTraySizeEnum, EquipmentRentalLineSpec, TruckBayLoadSpec, SceneEquipmentPackageSpec, and MasterEquipmentRentalManifest schemas (master_equipment_rental / scene.equipment_package_spec); omni_director.tools.equipment_rental (format_equipment_rental_token, synthesize_equipment_rental_manifest, compile_equipment_rental_manifest, export_equipment_rental_json, export_camera_ge_rental_po_csv, export_prep_house_checkout_md, export_truck_pack_load_csv, export_equipment_rental_bundle); 6-domain calibration via get_domain_equipment_rental_profile(); [EQUIPMENT_RENTAL: ...] telemetry token stripping; OTIO EQUIPMENT_RENTAL_VS_BUDGET_COI (CHK-14) coherence check; and the Equipment Rental & Truck-Pack HUD (#modal-equipment-rental, #btn-equipment-rental-animatic, #equipment-truck-pack-svg, Command Palette 'equipmentrental', hotkey '<'). | `omni_director/schemas.py`, `omni_director/tools/equipment_rental.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v228.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
 | `PM-FEAT-056` | **P1** | `implemented` | **Casting Roster, Hair/Makeup/Prosthetics (HMU) Continuity & SAG-AFTRA Session/Residual Ledger Engine**: Implement TalentContractCategoryEnum, HmuContinuityStateEnum, ResidualCycleStatusEnum, TalentSessionContractSpec, HmuLookContinuitySpec, SceneCastingHmuSpec, and MasterCastingHmuManifest schemas (master_casting_hmu / scene.casting_hmu_spec); omni_director.tools.casting_hmu_residuals (format_casting_hmu_token, synthesize_casting_hmu_manifest, compile_casting_hmu_manifest, export_casting_hmu_json, export_sag_session_residuals_csv, export_hmu_continuity_bible_md, export_talent_call_times_csv, export_casting_hmu_bundle); 6-domain calibration via get_domain_casting_hmu_profile(); [CASTING_HMU: ...] telemetry token stripping; OTIO CASTING_HMU_VS_DCO_TURNAROUND (CHK-15) coherence check; and the Casting/HMU & SAG-AFTRA Residuals HUD (#modal-casting-hmu, #btn-casting-hmu-animatic, #casting-hmu-timeline-svg, Command Palette 'castinghmu', hotkey '>'). | `omni_director/schemas.py`, `omni_director/tools/casting_hmu_residuals.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v228.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
+| `PM-FEAT-057` | **P0** | `implemented` | **Temporal Identity Lock & Multi-Clip Consistency QA**: Implement IdentityAnchorClassEnum, TemporalArtifactRiskEnum, TemporalQaVerdictEnum, IdentityAnchorBudgetSpec, SceneTemporalIdentitySpec, and MasterTemporalIdentityManifest schemas (master_temporal_identity / scene.temporal_identity_spec); omni_director.tools.temporal_identity_qa (format_temporal_identity_token, compile_temporal_identity_manifest, export_temporal_identity_json, export_cross_shot_identity_matrix_csv, export_temporal_retake_triage_md, export_anchor_lineage_graph_json, export_temporal_identity_bundle); 6-domain calibration via get_domain_temporal_identity_profile(); [TEMPORAL_IDENTITY: ...] telemetry token stripping; OTIO TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS (CHK-16) coherence check; and the Temporal Identity & Drift QA HUD (#modal-temporal-identity, #btn-temporal-identity-animatic, #temporal-identity-drift-svg, Command Palette 'temporalidentity', hotkey 'F8'). | `omni_director/schemas.py`, `omni_director/tools/temporal_identity_qa.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v229.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
+| `PM-FEAT-058` | **P1** | `implemented` | **Below-the-Line Crew Roster, Union Deal Memos, Overtime Waterfall & Set Walkie/IFB Comms**: Implement CrewUnionLocalEnum, OvertimeTierEnum, CommsChannelScopeEnum, CrewDealMemoSpec, WalkieChannelAssignmentSpec, SceneCrewCommsSpec, and MasterCrewPayrollCommsManifest schemas (master_crew_payroll_comms / scene.crew_comms_spec); omni_director.tools.crew_payroll_comms (format_crew_comms_token, compile_crew_payroll_comms_manifest, export_crew_payroll_comms_json, export_crew_deal_memos_csv, export_walkie_ifb_channel_plan_csv, export_crew_wrap_payroll_summary_md, export_crew_payroll_comms_bundle); 6-domain calibration via get_domain_crew_payroll_comms_profile(); [CREW_COMMS: ...] telemetry token stripping; OTIO CREW_PAYROLL_VS_AICP_SAFETY (CHK-17) coherence check; and the Below-the-Line Crew & Walkie Comms HUD (#modal-crew-payroll-comms, #btn-crew-payroll-animatic, #crew-overtime-walkie-svg, Command Palette 'crewpayroll', hotkey 'F9'). | `omni_director/schemas.py`, `omni_director/tools/crew_payroll_comms.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v229.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |

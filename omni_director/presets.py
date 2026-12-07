@@ -125,6 +125,7 @@ from omni_director.schemas import (
     SyntheticDisclosureTier,
     TalentContractCategoryEnum,
     TalentLikenessRecordSpec,
+    TemporalArtifactRiskEnum,
     ToneMappingOperator,
     TrafficDestinationEnum,
     VfxComplexityTierEnum,
@@ -7317,6 +7318,237 @@ def hydrate_equipment_rental_and_casting_hmu_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-057: Temporal Identity Lock & Multi-Clip Consistency QA
+# ==============================================================================
+
+_DOMAIN_TEMPORAL_IDENTITY_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "min_cosine_sim": 0.90,
+        "base_cosine_sim": 0.935,
+        "max_flicker_index": 0.14,
+        "base_flicker_index": 0.085,
+        "max_boundary_ev_delta": 0.15,
+        "base_boundary_ev_delta": 0.06,
+        "delta_e_lock": 2.5,
+        "motion_velocity_risk": TemporalArtifactRiskEnum.MOTION_SMEAR,
+        "standby_retake_reserve_usd": 2.40,
+        "per_flagged_retake_usd": 3.00,
+    },
+    "culinary_asmr": {
+        "min_cosine_sim": 0.91,
+        "base_cosine_sim": 0.945,
+        "max_flicker_index": 0.12,
+        "base_flicker_index": 0.060,
+        "max_boundary_ev_delta": 0.12,
+        "base_boundary_ev_delta": 0.04,
+        "delta_e_lock": 3.0,
+        "motion_velocity_risk": TemporalArtifactRiskEnum.SPECULAR_ALIASING,
+        "standby_retake_reserve_usd": 2.00,
+        "per_flagged_retake_usd": 2.50,
+    },
+    "luxury_fashion": {
+        "min_cosine_sim": 0.92,
+        "base_cosine_sim": 0.950,
+        "max_flicker_index": 0.11,
+        "base_flicker_index": 0.055,
+        "max_boundary_ev_delta": 0.10,
+        "base_boundary_ev_delta": 0.04,
+        "delta_e_lock": 2.0,
+        "motion_velocity_risk": TemporalArtifactRiskEnum.MORPHING,
+        "standby_retake_reserve_usd": 1.80,
+        "per_flagged_retake_usd": 2.75,
+    },
+    "kinetic_action": {
+        "min_cosine_sim": 0.88,
+        "base_cosine_sim": 0.920,
+        "max_flicker_index": 0.16,
+        "base_flicker_index": 0.105,
+        "max_boundary_ev_delta": 0.18,
+        "base_boundary_ev_delta": 0.08,
+        "delta_e_lock": 3.2,
+        "motion_velocity_risk": TemporalArtifactRiskEnum.MOTION_SMEAR,
+        "standby_retake_reserve_usd": 2.60,
+        "per_flagged_retake_usd": 3.25,
+    },
+    "tech_hardware": {
+        "min_cosine_sim": 0.93,
+        "base_cosine_sim": 0.960,
+        "max_flicker_index": 0.10,
+        "base_flicker_index": 0.045,
+        "max_boundary_ev_delta": 0.10,
+        "base_boundary_ev_delta": 0.03,
+        "delta_e_lock": 2.2,
+        "motion_velocity_risk": TemporalArtifactRiskEnum.SPECULAR_ALIASING,
+        "standby_retake_reserve_usd": 1.60,
+        "per_flagged_retake_usd": 2.40,
+    },
+    "architectural_sanctuary": {
+        "min_cosine_sim": 0.91,
+        "base_cosine_sim": 0.945,
+        "max_flicker_index": 0.11,
+        "base_flicker_index": 0.050,
+        "max_boundary_ev_delta": 0.12,
+        "base_boundary_ev_delta": 0.04,
+        "delta_e_lock": 3.0,
+        "motion_velocity_risk": TemporalArtifactRiskEnum.EXPOSURE_POP,
+        "standby_retake_reserve_usd": 1.40,
+        "per_flagged_retake_usd": 2.20,
+    },
+}
+
+
+def get_domain_temporal_identity_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Temporal Identity Lock, Flicker & Retake Reserve profile across the 6 archetypes (PM-FEAT-057)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_TEMPORAL_IDENTITY_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-058: Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix
+# ==============================================================================
+
+_DOMAIN_CREW_PAYROLL_COMMS_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "shoot_days": 3,
+        "call_hhmm": "06:30",
+        "wrap_hhmm": "18:00",
+        "hours_since_meal": 5.2,
+        "aicp_section_b_fallback_usd": 65700.0,
+        "union_mode": "union",
+        "include_dga": True,
+    },
+    "culinary_asmr": {
+        "shoot_days": 1,
+        "call_hhmm": "07:00",
+        "wrap_hhmm": "18:30",
+        "hours_since_meal": 5.0,
+        "aicp_section_b_fallback_usd": 32000.0,
+        "union_mode": "non_union",
+        "include_dga": False,
+    },
+    "luxury_fashion": {
+        "shoot_days": 2,
+        "call_hhmm": "07:30",
+        "wrap_hhmm": "19:00",
+        "hours_since_meal": 5.3,
+        "aicp_section_b_fallback_usd": 68000.0,
+        "union_mode": "union",
+        "include_dga": True,
+    },
+    "kinetic_action": {
+        "shoot_days": 2,
+        "call_hhmm": "06:00",
+        "wrap_hhmm": "18:00",
+        "hours_since_meal": 5.4,
+        "aicp_section_b_fallback_usd": 60200.0,
+        "union_mode": "union",
+        "include_dga": True,
+    },
+    "tech_hardware": {
+        "shoot_days": 2,
+        "call_hhmm": "08:00",
+        "wrap_hhmm": "18:30",
+        "hours_since_meal": 4.8,
+        "aicp_section_b_fallback_usd": 45000.0,
+        "union_mode": "union",
+        "include_dga": True,
+    },
+    "architectural_sanctuary": {
+        "shoot_days": 2,
+        "call_hhmm": "07:00",
+        "wrap_hhmm": "18:00",
+        "hours_since_meal": 5.0,
+        "aicp_section_b_fallback_usd": 38000.0,
+        "union_mode": "union",
+        "include_dga": False,
+    },
+}
+
+
+def get_domain_crew_payroll_comms_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Crew Payroll, Union Signatory & Walkie Comms profile across the 6 archetypes (PM-FEAT-058)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_CREW_PAYROLL_COMMS_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_temporal_identity_and_crew_comms_specs(
+    bible: MasterProductionBible,
+    force: bool = False,
+    temporal_profile: Optional[Dict[str, Any]] = None,
+    crew_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Temporal Identity QA (PM-FEAT-057) and Crew Payroll/Comms (PM-FEAT-058) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_tid = temporal_profile or get_domain_temporal_identity_profile(arch)
+    resolved_crew = crew_profile or get_domain_crew_payroll_comms_profile(arch)
+
+    existing_tid = getattr(bible, "master_temporal_identity", None)
+    if force or existing_tid is None or not getattr(existing_tid, "scene_specs", None):
+        try:
+            from omni_director.tools.temporal_identity_qa import compile_temporal_identity_manifest
+
+            bible.master_temporal_identity = compile_temporal_identity_manifest(
+                bible,
+                domain_profile=resolved_tid,
+            )
+        except ImportError:
+            pass
+
+    master_tid = getattr(bible, "master_temporal_identity", None)
+    tid_list = list(getattr(master_tid, "scene_specs", None) or []) if master_tid is not None else []
+    tid_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in tid_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "temporal_identity_spec", None)) and master_tid is not None:
+            matched_tid = tid_by_sc.get(sc_idx)
+            if matched_tid is None and len(tid_list) >= idx:
+                matched_tid = tid_list[idx - 1]
+            if matched_tid is not None:
+                scene.temporal_identity_spec = matched_tid.model_copy(deep=True)
+
+    existing_crew = getattr(bible, "master_crew_payroll_comms", None)
+    if force or existing_crew is None or not getattr(existing_crew, "deal_memos", None):
+        try:
+            from omni_director.tools.crew_payroll_comms import compile_crew_payroll_comms_manifest
+
+            bible.master_crew_payroll_comms = compile_crew_payroll_comms_manifest(
+                bible,
+                domain_profile=resolved_crew,
+            )
+        except ImportError:
+            pass
+
+    master_crew = getattr(bible, "master_crew_payroll_comms", None)
+    crew_list = list(getattr(master_crew, "scene_crew", None) or []) if master_crew is not None else []
+    crew_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in crew_list}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "crew_comms_spec", None)) and master_crew is not None:
+            matched_crew = crew_by_sc.get(sc_idx)
+            if matched_crew is None and len(crew_list) >= idx:
+                matched_crew = crew_list[idx - 1]
+            if matched_crew is not None:
+                scene.crew_comms_spec = matched_crew.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -8066,6 +8298,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         equipment_profile=get_domain_equipment_rental_profile(arch),
         casting_profile=get_domain_casting_hmu_profile(arch),
     )
+    hydrate_temporal_identity_and_crew_comms_specs(
+        bible,
+        temporal_profile=get_domain_temporal_identity_profile(arch),
+        crew_profile=get_domain_crew_payroll_comms_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -8344,6 +8581,8 @@ def create_bible(
         bible.master_audio_turnover = None
         bible.master_equipment_rental = None
         bible.master_casting_hmu = None
+        bible.master_temporal_identity = None
+        bible.master_crew_payroll_comms = None
         bible.master_otio_coherence = None
         for sc in bible.scenes:
             sc.locale_tracks = []
@@ -8375,6 +8614,8 @@ def create_bible(
             sc.audio_turnover_spec = None
             sc.equipment_package_spec = None
             sc.casting_hmu_spec = None
+            sc.temporal_identity_spec = None
+            sc.crew_comms_spec = None
             sc.otio_sync_token = None
     else:
         bible = MasterProductionBible(

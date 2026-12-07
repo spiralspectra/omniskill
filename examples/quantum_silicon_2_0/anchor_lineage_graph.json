@@ -1,0 +1,66 @@
+{
+  "manifest_id": "TID-TECH-B9476447",
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "three_anchor_ceiling_respected": true,
+  "nodes": [
+    {
+      "node_id": "<image_1>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "character_face",
+      "min_cosine_sim": 0.93,
+      "predicted_cosine_sim": 0.968,
+      "delta_e_lock": 2.2
+    },
+    {
+      "node_id": "<image_2>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "environment_architecture",
+      "min_cosine_sim": 0.93,
+      "predicted_cosine_sim": 0.966,
+      "delta_e_lock": 2.2
+    },
+    {
+      "node_id": "<image_3>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "hero_product",
+      "min_cosine_sim": 0.93,
+      "predicted_cosine_sim": 0.964,
+      "delta_e_lock": 2.2
+    },
+    {
+      "node_id": "SC01",
+      "node_type": "scene",
+      "scene_index": 1,
+      "identity_similarity_score": 0.969,
+      "predicted_flicker_index": 0.045,
+      "verdict": "locked"
+    },
+    {
+      "node_id": "SC02",
+      "node_type": "scene",
+      "scene_index": 2,
+      "identity_similarity_score": 0.971,
+      "predicted_flicker_index": 0.045,
+      "verdict": "locked"
+    }
+  ],
+  "edges": [
+    {
+      "source": "<image_1>",
+      "target": "SC01",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_2>",
+      "target": "SC01",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_3>",
+      "target": "SC02",
+      "relation": "anchors_identity"
+    }
+  ]
+}

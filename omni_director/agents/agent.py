@@ -184,6 +184,7 @@ from omni_director.tools.prompt_auditor import (
     _format_brand_guard_token_safe,
     _format_casting_hmu_token_safe,
     _format_conform_lock_token_safe,
+    _format_crew_comms_token_safe,
     _format_dco_matrix_token_safe,
     _format_equipment_rental_token_safe,
     _format_foley_me_token_safe,
@@ -194,6 +195,7 @@ from omni_director.tools.prompt_auditor import (
     _format_prompt_ab_token_safe,
     _format_rights_claims_token_safe,
     _format_script_supervisor_token_safe,
+    _format_temporal_identity_token_safe,
     _format_usd_stage_token_safe,
     _format_vfx_turnover_token_safe,
     audit_omni_scene_prompt,
@@ -536,49 +538,59 @@ def synthesize_custom_bible(
         master_drone_spec=domain_drone,
         master_aicp_bid=get_domain_aicp_bid_spec(domain, total_runtime_seconds=total_runtime_sec or 10),
     )
-    bible.master_imf_dcp = None
-    bible.master_voice_ducking = None
-    bible.master_color_scopes = None
-    bible.master_archive_vault = None
-    bible.master_location_scout = None
-    bible.master_usd_stage = None
-    bible.master_matchmove = None
-    bible.master_prompt_ab = None
-    bible.master_script_supervisor = None
-    bible.master_foley_me = None
-    bible.master_rights_claims = None
-    bible.master_power_dmx = None
-    bible.master_vfx_turnover = None
-    bible.master_insurance_wrap = None
-    bible.master_editorial_conform = None
-    bible.master_brand_revision = None
-    bible.master_dco_matrix = None
-    bible.master_audio_turnover = None
-    bible.master_equipment_rental = None
-    bible.master_casting_hmu = None
-    bible.master_otio_coherence = None
+    for _m_attr in (
+        "master_imf_dcp",
+        "master_voice_ducking",
+        "master_color_scopes",
+        "master_archive_vault",
+        "master_location_scout",
+        "master_usd_stage",
+        "master_matchmove",
+        "master_prompt_ab",
+        "master_script_supervisor",
+        "master_foley_me",
+        "master_rights_claims",
+        "master_power_dmx",
+        "master_vfx_turnover",
+        "master_insurance_wrap",
+        "master_editorial_conform",
+        "master_brand_revision",
+        "master_dco_matrix",
+        "master_audio_turnover",
+        "master_equipment_rental",
+        "master_casting_hmu",
+        "master_temporal_identity",
+        "master_crew_payroll_comms",
+        "master_otio_coherence",
+    ):
+        setattr(bible, _m_attr, None)
     for sc in bible.scenes:
-        sc.imf_dcp_profile = None
-        sc.voice_ducking_spec = None
-        sc.color_scopes_spec = None
-        sc.archive_vault_token = None
-        sc.location_feasibility = None
-        sc.usd_stage_spec = None
-        sc.matchmove_solve_spec = None
-        sc.prompt_ab_spec = None
-        sc.script_supervisor_spec = None
-        sc.foley_me_spec = None
-        sc.rights_claims_spec = None
-        sc.power_dmx_spec = None
-        sc.vfx_turnover_spec = None
-        sc.scene_wrap_exposure_usd = None
-        sc.conform_lock_spec = None
-        sc.brand_safety_spec = None
-        sc.dco_participation_spec = None
-        sc.audio_turnover_spec = None
-        sc.equipment_package_spec = None
-        sc.casting_hmu_spec = None
-        sc.otio_sync_token = None
+        for _sc_attr in (
+            "imf_dcp_profile",
+            "voice_ducking_spec",
+            "color_scopes_spec",
+            "archive_vault_token",
+            "location_feasibility",
+            "usd_stage_spec",
+            "matchmove_solve_spec",
+            "prompt_ab_spec",
+            "script_supervisor_spec",
+            "foley_me_spec",
+            "rights_claims_spec",
+            "power_dmx_spec",
+            "vfx_turnover_spec",
+            "scene_wrap_exposure_usd",
+            "conform_lock_spec",
+            "brand_safety_spec",
+            "dco_participation_spec",
+            "audio_turnover_spec",
+            "equipment_package_spec",
+            "casting_hmu_spec",
+            "temporal_identity_spec",
+            "crew_comms_spec",
+            "otio_sync_token",
+        ):
+            setattr(sc, _sc_attr, None)
     _backfill_production_specs(
         bible,
         domain,
@@ -592,7 +604,7 @@ def _backfill_production_specs(
     arch: str,
     max_render_budget_usd: Optional[float] = None,
 ) -> None:
-    """Backfills missing master & scene production specifications (PM-FEAT-007..046)."""
+    """Backfills missing master & scene production specifications (PM-FEAT-007..058)."""
     if not getattr(bible, "master_color_look", None):
         bible.master_color_look = get_domain_color_look(arch)
     if not getattr(bible, "master_audio_mixer", None):
@@ -1475,7 +1487,77 @@ def _backfill_production_specs(
                 if matched_cast is not None:
                     sc.casting_hmu_spec = matched_cast.model_copy(deep=True)
 
-    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..056)
+    # PM-FEAT-057 & PM-FEAT-058: Temporal Identity QA & Crew Payroll/Walkie Comms
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    ti_prof_fn = getattr(_presets_mod, "get_domain_temporal_identity_profile", None)
+    crew_prof_fn = getattr(_presets_mod, "get_domain_crew_payroll_comms_profile", None)
+    hydrate_ti_crew_fn = getattr(_presets_mod, "hydrate_temporal_identity_and_crew_comms_specs", None)
+    ti_profile = ti_prof_fn(arch) if callable(ti_prof_fn) else None
+    crew_profile = crew_prof_fn(arch) if callable(crew_prof_fn) else None
+    if callable(hydrate_ti_crew_fn):
+        try:
+            hydrate_ti_crew_fn(
+                bible,
+                force=False,
+                temporal_profile=ti_profile,
+                crew_profile=crew_profile,
+            )
+        except TypeError:
+            hydrate_ti_crew_fn(bible)
+
+    if not getattr(bible, "master_temporal_identity", None):
+        try:
+            from omni_director.tools import temporal_identity_qa as _ti_mod  # type: ignore
+
+            syn_ti_fn = getattr(_ti_mod, "compile_temporal_identity_manifest", None) or getattr(
+                _ti_mod, "synthesize_temporal_identity_manifest", None
+            )
+            if callable(syn_ti_fn):
+                try:
+                    bible.master_temporal_identity = syn_ti_fn(bible, domain_profile=ti_profile)
+                except TypeError:
+                    bible.master_temporal_identity = syn_ti_fn(bible)
+        except Exception:
+            pass
+    master_ti = getattr(bible, "master_temporal_identity", None)
+    if master_ti is not None:
+        ti_by_sc = {
+            int(getattr(sp, "scene_index", 0) or 0): sp
+            for sp in list(getattr(master_ti, "scene_specs", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "temporal_identity_spec", None):
+                matched_ti = ti_by_sc.get(int(sc.scene_index))
+                if matched_ti is not None:
+                    sc.temporal_identity_spec = matched_ti.model_copy(deep=True)
+
+    if not getattr(bible, "master_crew_payroll_comms", None):
+        try:
+            from omni_director.tools import crew_payroll_comms as _crew_mod  # type: ignore
+
+            syn_crew_fn = getattr(_crew_mod, "compile_crew_payroll_comms_manifest", None) or getattr(
+                _crew_mod, "synthesize_crew_payroll_comms_manifest", None
+            )
+            if callable(syn_crew_fn):
+                try:
+                    bible.master_crew_payroll_comms = syn_crew_fn(bible, domain_profile=crew_profile)
+                except TypeError:
+                    bible.master_crew_payroll_comms = syn_crew_fn(bible)
+        except Exception:
+            pass
+    master_crew = getattr(bible, "master_crew_payroll_comms", None)
+    if master_crew is not None:
+        crew_by_sc = {
+            int(getattr(sp, "scene_number", 0) or 0): sp
+            for sp in list(getattr(master_crew, "scene_crew", None) or [])
+        }
+        for sc in bible.scenes:
+            if not getattr(sc, "crew_comms_spec", None):
+                matched_crew = crew_by_sc.get(int(sc.scene_index))
+                if matched_crew is not None:
+                    sc.crew_comms_spec = matched_crew.model_copy(deep=True)
+
+    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
     av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
@@ -1539,6 +1621,8 @@ def _backfill_production_specs(
                     "master_audio_turnover",
                     "master_equipment_rental",
                     "master_casting_hmu",
+                    "master_temporal_identity",
+                    "master_crew_payroll_comms",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1564,6 +1648,8 @@ def _backfill_production_specs(
                         "audio_turnover_spec",
                         "equipment_package_spec",
                         "casting_hmu_spec",
+                        "temporal_identity_spec",
+                        "crew_comms_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -2297,6 +2383,38 @@ class ScenePromptAgent(BaseAgent):
                 cast_token = _format_casting_hmu_token_safe(scene, bible)
                 if cast_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {cast_token}."
+
+            # Ensure PM-FEAT-057 [TEMPORAL_IDENTITY: ...] token is attached
+            master_ti = getattr(bible, "master_temporal_identity", None)
+            ti_spec = getattr(scene, "temporal_identity_spec", None)
+            if ti_spec is None and master_ti is not None:
+                for sc_ti in (getattr(master_ti, "scene_specs", None) or []):
+                    if getattr(sc_ti, "scene_index", None) == scene.scene_index:
+                        ti_spec = sc_ti.model_copy(deep=True)
+                        scene.temporal_identity_spec = ti_spec
+                        break
+            if (master_ti is not None or ti_spec is not None) and not re.search(
+                r"\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                ti_token = _format_temporal_identity_token_safe(scene, bible)
+                if ti_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ti_token}."
+
+            # Ensure PM-FEAT-058 [CREW_COMMS: ...] token is attached
+            master_crew = getattr(bible, "master_crew_payroll_comms", None)
+            crew_spec = getattr(scene, "crew_comms_spec", None)
+            if crew_spec is None and master_crew is not None:
+                for sc_crew in (getattr(master_crew, "scene_crew", None) or []):
+                    if getattr(sc_crew, "scene_number", None) == scene.scene_index:
+                        crew_spec = sc_crew.model_copy(deep=True)
+                        scene.crew_comms_spec = crew_spec
+                        break
+            if (master_crew is not None or crew_spec is not None) and not re.search(
+                r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                crew_token = _format_crew_comms_token_safe(scene, bible)
+                if crew_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {crew_token}."
         return context
 
 
@@ -2616,6 +2734,26 @@ class PromptAuditorAgent(BaseAgent):
                 )
             )
             cast_compliance_fail = not getattr(result, "casting_hmu_compliant", True)
+            ti_spec = getattr(scene, "temporal_identity_spec", None)
+            needs_ti_token = bool(
+                (ti_spec is not None or getattr(bible, "master_temporal_identity", None) is not None)
+                and not re.search(
+                    r"\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            ti_compliance_fail = not getattr(result, "temporal_identity_compliant", True)
+            crew_spec = getattr(scene, "crew_comms_spec", None)
+            needs_crew_token = bool(
+                (crew_spec is not None or getattr(bible, "master_crew_payroll_comms", None) is not None)
+                and not re.search(
+                    r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            crew_compliance_fail = not getattr(result, "crew_payroll_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2684,6 +2822,10 @@ class PromptAuditorAgent(BaseAgent):
                 or eq_compliance_fail
                 or needs_cast_token
                 or cast_compliance_fail
+                or needs_ti_token
+                or ti_compliance_fail
+                or needs_crew_token
+                or crew_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -2915,7 +3057,7 @@ class DirectorPipeline:
         arch: Optional[str] = None,
         max_render_budget_usd: Optional[float] = None,
     ) -> MasterProductionBible:
-        """Hydrates missing master and per-scene domain specifications (PM-FEAT-007..046)."""
+        """Hydrates missing master and per-scene domain specifications (PM-FEAT-007..058)."""
         resolved_arch = arch or getattr(bible, "domain_archetype", None) or "architectural_sanctuary"
         _backfill_production_specs(
             bible,
@@ -3674,6 +3816,81 @@ class DirectorPipeline:
                 bible,
             )
 
+        # PM-FEAT-057 & PM-FEAT-058 telemetry metrics
+        ti_manifest = getattr(bible, "master_temporal_identity", None)
+        temporal_identity_token = (
+            str(getattr(ti_manifest, "temporal_identity_token", "") or "").strip()
+            if ti_manifest is not None
+            else ""
+        )
+        if not temporal_identity_token and ti_manifest is not None:
+            temporal_identity_token = _format_temporal_identity_token_safe(
+                (getattr(ti_manifest, "scene_specs", None) or [None])[0],
+                bible,
+            )
+        temporal_mean_identity_sim = (
+            round(float(getattr(ti_manifest, "mean_identity_similarity", 0.0) or 0.0), 4)
+            if ti_manifest is not None
+            else 0.0
+        )
+        temporal_max_flicker_index = (
+            round(float(getattr(ti_manifest, "max_flicker_index", 0.0) or 0.0), 4)
+            if ti_manifest is not None
+            else 0.0
+        )
+        temporal_retake_scenes_count = (
+            len(getattr(ti_manifest, "retake_flagged_scenes", None) or [])
+            if ti_manifest is not None
+            else 0
+        )
+        temporal_retake_reserve_usd = (
+            round(float(getattr(ti_manifest, "estimated_retake_reserve_usd", 0.0) or 0.0), 2)
+            if ti_manifest is not None
+            else 0.0
+        )
+        temporal_qa_passed = (
+            bool(getattr(ti_manifest, "temporal_qa_passed", True))
+            if ti_manifest is not None
+            else True
+        )
+
+        crew_manifest = getattr(bible, "master_crew_payroll_comms", None)
+        crew_comms_token = (
+            str(getattr(crew_manifest, "crew_comms_token", "") or "").strip()
+            if crew_manifest is not None
+            else ""
+        )
+        if not crew_comms_token and crew_manifest is not None:
+            crew_comms_token = _format_crew_comms_token_safe(
+                (getattr(crew_manifest, "scene_crew", None) or [None])[0],
+                bible,
+            )
+        crew_headcount = (
+            int(getattr(crew_manifest, "headcount", 0) or len(getattr(crew_manifest, "deal_memos", None) or []))
+            if crew_manifest is not None
+            else 0
+        )
+        crew_total_payroll_usd = (
+            round(float(getattr(crew_manifest, "total_crew_payroll_usd", 0.0) or 0.0), 2)
+            if crew_manifest is not None
+            else 0.0
+        )
+        crew_overtime_share_pct = (
+            round(float(getattr(crew_manifest, "overtime_share_pct", 0.0) or 0.0), 2)
+            if crew_manifest is not None
+            else 0.0
+        )
+        crew_turnaround_ok = (
+            bool(getattr(crew_manifest, "all_turnaround_ok", True))
+            if crew_manifest is not None
+            else True
+        )
+        walkie_channels_assigned = (
+            len(getattr(crew_manifest, "walkie_channels", None) or [])
+            if crew_manifest is not None
+            else 0
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -3785,6 +4002,18 @@ class DirectorPipeline:
             "sag_session_residuals_usd": sag_session_residuals_usd,
             "dco_residual_multiplier_usd": dco_residual_multiplier_usd,
             "casting_turnaround_ok": casting_turnaround_ok,
+            "temporal_identity_token": temporal_identity_token,
+            "temporal_mean_identity_sim": temporal_mean_identity_sim,
+            "temporal_max_flicker_index": temporal_max_flicker_index,
+            "temporal_retake_scenes_count": temporal_retake_scenes_count,
+            "temporal_retake_reserve_usd": temporal_retake_reserve_usd,
+            "temporal_qa_passed": temporal_qa_passed,
+            "crew_comms_token": crew_comms_token,
+            "crew_headcount": crew_headcount,
+            "crew_total_payroll_usd": crew_total_payroll_usd,
+            "crew_overtime_share_pct": crew_overtime_share_pct,
+            "crew_turnaround_ok": crew_turnaround_ok,
+            "walkie_channels_assigned": walkie_channels_assigned,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

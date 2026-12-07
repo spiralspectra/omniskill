@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -18,6 +19,59 @@ _TERMINAL_INTERACTION_STATUSES = frozenset({
     "cancelled",
     "canceled",
 })
+
+_REFERENCE_IMAGE_MIME_TYPES: Dict[str, str] = {
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+}
+
+_TRANSIENT_HTTP_CODES = frozenset({429, 503})
+_TRANSIENT_ERROR_PATTERN = re.compile(
+    r"\b(?:429|503)\b|resource[_\s-]?exhausted|too many requests|service unavailable|rate[_\s-]?limit",
+    re.IGNORECASE,
+)
+
+
+def _detect_reference_image_mime(ref_path: Path) -> str:
+    """Resolves MIME type case-insensitively for supported reference plate formats."""
+    return _REFERENCE_IMAGE_MIME_TYPES.get(ref_path.suffix.lower(), "image/png")
+
+
+def _is_transient_render_error(exc: Exception) -> bool:
+    """Returns True when an SDK or HTTP exception reflects a transient 429/503 condition."""
+    for attr in ("status_code", "code", "http_status"):
+        val = getattr(exc, attr, None)
+        if isinstance(val, int) and val in _TRANSIENT_HTTP_CODES:
+            return True
+        if isinstance(val, str) and val.strip() in ("429", "503"):
+            return True
+    return bool(_TRANSIENT_ERROR_PATTERN.search(str(exc)))
+
+
+def _call_with_exponential_backoff(
+    fn: Callable[[], Any],
+    *,
+    max_retries: int = 3,
+    base_backoff_sec: float = 0.5,
+    max_backoff_sec: float = 8.0,
+    sleeper: Callable[[float], None] = time.sleep,
+) -> Tuple[Any, int]:
+    """Executes fn with bounded exponential backoff on transient 429/503 failures."""
+    retries_used = 0
+    bounded_max = max(0, int(max_retries))
+    while True:
+        try:
+            return fn(), retries_used
+        except Exception as exc:
+            if retries_used >= bounded_max or not _is_transient_render_error(exc):
+                raise
+            delay = min(max_backoff_sec, max(0.0, float(base_backoff_sec)) * (2 ** retries_used))
+            retries_used += 1
+            if delay > 0:
+                sleeper(delay)
 
 
 def _get_attr_or_key(obj: Any, key: str, default: Any = None) -> Any:
@@ -187,11 +241,17 @@ class GeminiOmniVideoEngine:
                 ]
 
         if self.config.dry_run or not self.config.api_key:
+            fallback_reason = (
+                "missing_api_key"
+                if (not self.config.dry_run and not self.config.api_key)
+                else None
+            )
             return self._simulate_dry_run_render(
                 bible,
                 reference_plate_paths,
                 scene_filter=scene_filter,
                 promote_take=promote_take,
+                fallback_reason=fallback_reason,
             )
 
         return self._execute_live_omni_render(
@@ -210,6 +270,7 @@ class GeminiOmniVideoEngine:
         reference_plate_paths: Optional[Dict[str, str]] = None,
         scene_filter: Optional[List[int]] = None,
         promote_take: Optional[Dict[int, str]] = None,
+        fallback_reason: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """Simulates Omni 1.1 video interaction calls in dry-run mode."""
         results: List[Dict[str, Any]] = []
@@ -251,6 +312,8 @@ class GeminiOmniVideoEngine:
                 "diegetic_audio_synced": True,
                 "mock_video_url": f"file:///outputs/rendered_scene_{scene.scene_index}.mp4"
             }
+            if fallback_reason:
+                record["fallback_reason"] = fallback_reason
 
             if is_mode_b:
                 record["previous_interaction_id"] = effective_prev_id
@@ -270,8 +333,10 @@ class GeminiOmniVideoEngine:
         poll_interval_sec: float = 1.0,
         sleep_fn: Optional[Callable[[float], None]] = None,
         client: Optional[Any] = None,
+        max_transient_retries: int = 3,
+        retry_backoff_sec: float = 0.5,
     ) -> List[Dict[str, Any]]:
-        """Invokes Google GenAI SDK client.interactions.create with bounded polling for live video generation."""
+        """Invokes Google GenAI SDK client.interactions.create with bounded polling and 429/503 backoff."""
         if client is None:
             try:
                 from google import genai
@@ -283,6 +348,7 @@ class GeminiOmniVideoEngine:
                     reference_plate_paths,
                     scene_filter=scene_filter,
                     promote_take=promote_take,
+                    fallback_reason="sdk_client_init_failed",
                 )
 
         results: List[Dict[str, Any]] = []
@@ -309,7 +375,7 @@ class GeminiOmniVideoEngine:
                         path_str = reference_plate_paths.get(tag)
                         if path_str and Path(path_str).exists():
                             ref_path = Path(path_str)
-                            mime = "image/svg+xml" if ref_path.suffix == ".svg" else "image/png"
+                            mime = _detect_reference_image_mime(ref_path)
                             part = types.Part.from_bytes(data=ref_path.read_bytes(), mime_type=mime)
                             contents.append(part)
                             bound_references.append({"tag": tag, "source": str(ref_path)})
@@ -324,7 +390,12 @@ class GeminiOmniVideoEngine:
                 if is_mode_b and effective_prev_id:
                     kwargs["previous_interaction_id"] = effective_prev_id
 
-                interaction = client.interactions.create(**kwargs)
+                interaction, transient_retries = _call_with_exponential_backoff(
+                    lambda: client.interactions.create(**kwargs),
+                    max_retries=max_transient_retries,
+                    base_backoff_sec=retry_backoff_sec,
+                    sleeper=sleeper,
+                )
                 interaction_id = str(_get_attr_or_key(interaction, "id") or f"live-{scene.scene_index}")
                 raw_status = str(_get_attr_or_key(interaction, "status", "") or "").strip().lower()
 
@@ -338,7 +409,13 @@ class GeminiOmniVideoEngine:
                         if poll_interval_sec > 0:
                             sleeper(poll_interval_sec)
                         poll_attempts += 1
-                        interaction = client.interactions.get(interaction_id)
+                        interaction, poll_retries = _call_with_exponential_backoff(
+                            lambda: client.interactions.get(interaction_id),
+                            max_retries=max_transient_retries,
+                            base_backoff_sec=retry_backoff_sec,
+                            sleeper=sleeper,
+                        )
+                        transient_retries += poll_retries
                         raw_status = str(_get_attr_or_key(interaction, "status", "") or "").strip().lower()
                         if raw_status in _TERMINAL_INTERACTION_STATUSES:
                             break
@@ -358,6 +435,7 @@ class GeminiOmniVideoEngine:
                     "end_frame_path": resolved_end_frame_path,
                     "rendered_video_uri": rendered_video_uri,
                     "poll_attempts": poll_attempts,
+                    "transient_retries": transient_retries,
                     "clean_prose_prompt": clean_prompt,
                     "bound_references": bound_references[:3],
                 }

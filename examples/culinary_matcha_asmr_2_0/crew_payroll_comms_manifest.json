@@ -1,0 +1,310 @@
+{
+  "manifest_id": "CRW-CULI-38E4B4F7",
+  "project_title": "Artisanal Japanese Culinary Ceremonial M",
+  "domain_archetype": "culinary_asmr",
+  "headcount": 10,
+  "union_signatory_parity_ok": true,
+  "total_crew_payroll_usd": 29522.5,
+  "overtime_share_pct": 18.37,
+  "aicp_section_b_cap_usd": 39520.0,
+  "all_turnaround_ok": true,
+  "emergency_channel_aligned": true,
+  "walkie_channels": [
+    {
+      "channel_number": 1,
+      "label": "Production Main / AD Coordination (Culinary Asmr)",
+      "scope": "ad_coordination",
+      "ctcss_privacy_code": "CTCSS 103.5 Hz",
+      "primary_users": [
+        "1st AD",
+        "Line Producer",
+        "2nd AD",
+        "Script Supervisor"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 2,
+      "label": "Camera Dept & Video Village (Culinary Asmr)",
+      "scope": "camera_dit",
+      "ctcss_privacy_code": "CTCSS 110.9 Hz",
+      "primary_users": [
+        "DP",
+        "1st AC",
+        "2nd AC",
+        "DIT"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 3,
+      "label": "Grip, Rigging & Dolly / Crane (Culinary Asmr)",
+      "scope": "grip_rigging",
+      "ctcss_privacy_code": "CTCSS 118.8 Hz",
+      "primary_users": [
+        "Key Grip",
+        "Rigging Grips",
+        "Dolly/Crane Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 4,
+      "label": "Electric, Lighting & DMX512 (Culinary Asmr)",
+      "scope": "electric_dimmer",
+      "ctcss_privacy_code": "CTCSS 127.3 Hz",
+      "primary_users": [
+        "Gaffer",
+        "Best Boy Electric",
+        "DMX Board Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 5,
+      "label": "Art, Props, Wardrobe & HMU (Culinary Asmr)",
+      "scope": "art_hmu",
+      "ctcss_privacy_code": "CTCSS 136.5 Hz",
+      "primary_users": [
+        "Stylist",
+        "Key HMU",
+        "Prop Master"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 6,
+      "label": "Transpo, Aerial Drone & Basecamp (Culinary Asmr)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 146.2 Hz",
+      "primary_users": [
+        "Transpo Captain",
+        "Drone RPIC",
+        "Basecamp PA"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 7,
+      "label": "Sound Mixer & Comtek IFB Feed (Culinary Asmr)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 156.7 Hz",
+      "primary_users": [
+        "Sound Mixer",
+        "Boom Op",
+        "Client IFB Feed"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 9,
+      "label": "CH-09 SAFETY — Medic / Fire / E-Stop Priority",
+      "scope": "safety_emergency",
+      "ctcss_privacy_code": "CSQ OPEN (Priority Override)",
+      "primary_users": [
+        "1st AD",
+        "Set Medic / EMT-P",
+        "Unit Safety Officer",
+        "E-Stop Marshals"
+      ],
+      "emergency_override": true
+    }
+  ],
+  "deal_memos": [
+    {
+      "crew_id": "CRW-01",
+      "role_title": "1st Assistant Director / Floor Coord",
+      "department": "Production",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 1450.0,
+      "hourly_rate_usd": 145.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 326.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1776.25
+    },
+    {
+      "crew_id": "CRW-02",
+      "role_title": "Director of Photography (Macro Tabletop)",
+      "department": "Camera",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 4200.0,
+      "hourly_rate_usd": 420.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 945.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 5145.0
+    },
+    {
+      "crew_id": "CRW-03",
+      "role_title": "1st AC (Macro Probe Focus)",
+      "department": "Camera",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 1450.0,
+      "hourly_rate_usd": 145.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 326.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1776.25
+    },
+    {
+      "crew_id": "CRW-04",
+      "role_title": "Master Food Stylist",
+      "department": "Art/Food",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 3600.0,
+      "hourly_rate_usd": 360.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 810.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 4410.0
+    },
+    {
+      "crew_id": "CRW-05",
+      "role_title": "Culinary Prep Chef",
+      "department": "Art/Food",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 1900.0,
+      "hourly_rate_usd": 190.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 427.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2327.5
+    },
+    {
+      "crew_id": "CRW-06",
+      "role_title": "Gaffer (Tabletop Fiber Optic)",
+      "department": "Electric",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 1800.0,
+      "hourly_rate_usd": 180.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 405.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2205.0
+    },
+    {
+      "crew_id": "CRW-07",
+      "role_title": "Key Grip & Bolt Cinebot Tech",
+      "department": "Grip",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 2400.0,
+      "hourly_rate_usd": 240.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 540.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2940.0
+    },
+    {
+      "crew_id": "CRW-08",
+      "role_title": "Binaural ASMR Sound Recordist",
+      "department": "Sound",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 2250.0,
+      "hourly_rate_usd": 225.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 506.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2756.25
+    },
+    {
+      "crew_id": "CRW-09",
+      "role_title": "DIT / ASC CDL Color Specialist",
+      "department": "Camera",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 1850.0,
+      "hourly_rate_usd": 185.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 416.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2266.25
+    },
+    {
+      "crew_id": "CRW-10",
+      "role_title": "Micro-Rig Cablecam Operator",
+      "department": "Grip",
+      "union_local": "non_union",
+      "base_10h_rate_usd": 3200.0,
+      "hourly_rate_usd": 320.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 720.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 3920.0
+    }
+  ],
+  "scene_crew": [
+    {
+      "scene_number": 1,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08",
+        "CRW-09",
+        "CRW-10"
+      ],
+      "call_hhmm": "07:00",
+      "wrap_hhmm": "18:30",
+      "projected_shoot_hours": 11.5,
+      "crew_day_cost_usd": 29522.5,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    },
+    {
+      "scene_number": 2,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08",
+        "CRW-09",
+        "CRW-10"
+      ],
+      "call_hhmm": "07:00",
+      "wrap_hhmm": "18:30",
+      "projected_shoot_hours": 11.5,
+      "crew_day_cost_usd": 29522.5,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    }
+  ],
+  "crew_comms_token": "[CREW_COMMS: id=CRW-CULI-38E4B4F7 | headcount=10 | payroll=$29,522.50/$39,520.00 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
+}

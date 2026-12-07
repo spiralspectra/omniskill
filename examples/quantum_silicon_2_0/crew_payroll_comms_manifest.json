@@ -1,0 +1,276 @@
+{
+  "manifest_id": "CRW-TECH-6C472ABD",
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "domain_archetype": "tech_hardware",
+  "headcount": 8,
+  "union_signatory_parity_ok": true,
+  "total_crew_payroll_usd": 39882.5,
+  "overtime_share_pct": 6.98,
+  "aicp_section_b_cap_usd": 55575.0,
+  "all_turnaround_ok": true,
+  "emergency_channel_aligned": true,
+  "walkie_channels": [
+    {
+      "channel_number": 1,
+      "label": "Production Main / AD Coordination (Tech Hardware)",
+      "scope": "ad_coordination",
+      "ctcss_privacy_code": "CTCSS 103.5 Hz",
+      "primary_users": [
+        "1st AD",
+        "Line Producer",
+        "2nd AD",
+        "Script Supervisor"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 2,
+      "label": "Camera Dept & Video Village (Tech Hardware)",
+      "scope": "camera_dit",
+      "ctcss_privacy_code": "CTCSS 110.9 Hz",
+      "primary_users": [
+        "DP",
+        "1st AC",
+        "2nd AC",
+        "DIT"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 3,
+      "label": "Grip, Rigging & Dolly / Crane (Tech Hardware)",
+      "scope": "grip_rigging",
+      "ctcss_privacy_code": "CTCSS 118.8 Hz",
+      "primary_users": [
+        "Key Grip",
+        "Rigging Grips",
+        "Dolly/Crane Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 4,
+      "label": "Electric, Lighting & DMX512 (Tech Hardware)",
+      "scope": "electric_dimmer",
+      "ctcss_privacy_code": "CTCSS 127.3 Hz",
+      "primary_users": [
+        "Gaffer",
+        "Best Boy Electric",
+        "DMX Board Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 5,
+      "label": "Art, Props, Wardrobe & HMU (Tech Hardware)",
+      "scope": "art_hmu",
+      "ctcss_privacy_code": "CTCSS 136.5 Hz",
+      "primary_users": [
+        "Stylist",
+        "Key HMU",
+        "Prop Master"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 6,
+      "label": "Transpo, Aerial Drone & Basecamp (Tech Hardware)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 146.2 Hz",
+      "primary_users": [
+        "Transpo Captain",
+        "Drone RPIC",
+        "Basecamp PA"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 7,
+      "label": "Sound Mixer & Comtek IFB Feed (Tech Hardware)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 156.7 Hz",
+      "primary_users": [
+        "Sound Mixer",
+        "Boom Op",
+        "Client IFB Feed"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 9,
+      "label": "CH-09 SAFETY — Medic / Fire / E-Stop Priority",
+      "scope": "safety_emergency",
+      "ctcss_privacy_code": "CSQ OPEN (Priority Override)",
+      "primary_users": [
+        "1st AD",
+        "Set Medic / EMT-P",
+        "Unit Safety Officer",
+        "E-Stop Marshals"
+      ],
+      "emergency_override": true
+    }
+  ],
+  "deal_memos": [
+    {
+      "crew_id": "CRW-01",
+      "role_title": "1st Assistant Director (Cleanroom)",
+      "department": "Production",
+      "union_local": "dga_commercial",
+      "base_10h_rate_usd": 1650.0,
+      "hourly_rate_usd": 165.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 123.75,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1773.75
+    },
+    {
+      "crew_id": "CRW-02",
+      "role_title": "Director of Photography (Macro Tech)",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 4400.0,
+      "hourly_rate_usd": 440.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 330.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 4730.0
+    },
+    {
+      "crew_id": "CRW-03",
+      "role_title": "Bolt Jr+ Cinebot MoCo Operator",
+      "department": "Camera/MoCo",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 3800.0,
+      "hourly_rate_usd": 380.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 285.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 4085.0
+    },
+    {
+      "crew_id": "CRW-04",
+      "role_title": "1st AC (Microscopic DoF)",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 1650.0,
+      "hourly_rate_usd": 165.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 123.75,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1773.75
+    },
+    {
+      "crew_id": "CRW-05",
+      "role_title": "Gaffer (Anti-Reflective LED)",
+      "department": "Electric",
+      "union_local": "iatse_local_728",
+      "base_10h_rate_usd": 1950.0,
+      "hourly_rate_usd": 195.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 146.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2096.25
+    },
+    {
+      "crew_id": "CRW-06",
+      "role_title": "Key Grip (Cleanroom Track)",
+      "department": "Grip",
+      "union_local": "iatse_local_80",
+      "base_10h_rate_usd": 1850.0,
+      "hourly_rate_usd": 185.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 138.75,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1988.75
+    },
+    {
+      "crew_id": "CRW-07",
+      "role_title": "DIT / Semiconductor Telemetry",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 1750.0,
+      "hourly_rate_usd": 175.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 131.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1881.25
+    },
+    {
+      "crew_id": "CRW-08",
+      "role_title": "Production Sound Mixer (Micro ASMR)",
+      "department": "Sound",
+      "union_local": "iatse_local_695",
+      "base_10h_rate_usd": 1500.0,
+      "hourly_rate_usd": 150.0,
+      "scheduled_hours": 10.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 112.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1612.5
+    }
+  ],
+  "scene_crew": [
+    {
+      "scene_number": 1,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08"
+      ],
+      "call_hhmm": "08:00",
+      "wrap_hhmm": "18:30",
+      "projected_shoot_hours": 10.5,
+      "crew_day_cost_usd": 19941.25,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    },
+    {
+      "scene_number": 2,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08"
+      ],
+      "call_hhmm": "08:00",
+      "wrap_hhmm": "18:30",
+      "projected_shoot_hours": 10.5,
+      "crew_day_cost_usd": 19941.25,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    }
+  ],
+  "crew_comms_token": "[CREW_COMMS: id=CRW-TECH-6C472ABD | headcount=8 | payroll=$39,882.50/$55,575.00 | ot=7.0% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
+}

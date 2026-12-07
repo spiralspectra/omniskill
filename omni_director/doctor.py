@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.28.0"
+    DEFAULT_DOCTOR_VERSION = "2.29.0"
 
 
 class CheckStatus(str, Enum):
@@ -347,6 +347,34 @@ def run_doctor(
             "audio_bwf_clips_count",
             "audio_recon_delta_frames",
             "audio_zero_drift_verified",
+            # PM-FEAT-055
+            "equipment_rental_token",
+            "rental_line_items_count",
+            "rental_total_cost_usd",
+            "rental_replacement_value_usd",
+            "truck_pack_utilization_pct",
+            "prep_checkout_cleared",
+            # PM-FEAT-056
+            "casting_hmu_token",
+            "casting_principals_count",
+            "hmu_max_chair_minutes",
+            "sag_session_residuals_usd",
+            "dco_residual_multiplier_usd",
+            "casting_turnaround_ok",
+            # PM-FEAT-057
+            "temporal_identity_token",
+            "temporal_mean_identity_sim",
+            "temporal_max_flicker_index",
+            "temporal_retake_scenes_count",
+            "temporal_retake_reserve_usd",
+            "temporal_qa_passed",
+            # PM-FEAT-058
+            "crew_comms_token",
+            "crew_headcount",
+            "crew_total_payroll_usd",
+            "crew_overtime_share_pct",
+            "crew_turnaround_ok",
+            "walkie_channels_assigned",
         )
         required_recent_artifacts = (
             # PM-FEAT-047
@@ -383,6 +411,26 @@ def run_doctor(
             "pro_tools_track_sheet.csv",
             "picture_lock_changelist.edl",
             "audio_turnover_spec.md",
+            # PM-FEAT-055
+            "equipment_rental_manifest.json",
+            "camera_ge_rental_po.csv",
+            "prep_house_checkout_checklist.md",
+            "truck_pack_load_sheet.csv",
+            # PM-FEAT-056
+            "casting_hmu_manifest.json",
+            "sag_session_residual_ledger.csv",
+            "hmu_continuity_bible.md",
+            "talent_call_times_schedule.csv",
+            # PM-FEAT-057
+            "temporal_identity_manifest.json",
+            "cross_shot_identity_matrix.csv",
+            "temporal_retake_triage.md",
+            "anchor_lineage_graph.json",
+            # PM-FEAT-058
+            "crew_payroll_comms_manifest.json",
+            "crew_deal_memos_overtime.csv",
+            "walkie_ifb_channel_plan.csv",
+            "crew_wrap_payroll_summary.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}

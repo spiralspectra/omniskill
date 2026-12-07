@@ -1,6 +1,6 @@
 # Production Insurance COI, Guild Fringe & Wrap Variance Report — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.28.0`
+- **Manifest Version**: `2.29.0`
 - **Domain Archetype**: `luxury_fashion`
 - **All COI / E&O Endorsements Cleared**: `True` (`0` open block(s))
 - **Total Guild Fringes**: `$61,877.00`

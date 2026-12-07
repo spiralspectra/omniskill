@@ -1,0 +1,371 @@
+{
+  "manifest_id": "CRW-LUXU-99CDFE14",
+  "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
+  "domain_archetype": "luxury_fashion",
+  "headcount": 11,
+  "union_signatory_parity_ok": true,
+  "total_crew_payroll_usd": 73867.5,
+  "overtime_share_pct": 18.37,
+  "aicp_section_b_cap_usd": 83980.0,
+  "all_turnaround_ok": true,
+  "emergency_channel_aligned": true,
+  "walkie_channels": [
+    {
+      "channel_number": 1,
+      "label": "Production Main / AD Coordination (Luxury Fashion)",
+      "scope": "ad_coordination",
+      "ctcss_privacy_code": "CTCSS 103.5 Hz",
+      "primary_users": [
+        "1st AD",
+        "Line Producer",
+        "2nd AD",
+        "Script Supervisor"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 2,
+      "label": "Camera Dept & Video Village (Luxury Fashion)",
+      "scope": "camera_dit",
+      "ctcss_privacy_code": "CTCSS 110.9 Hz",
+      "primary_users": [
+        "DP",
+        "1st AC",
+        "2nd AC",
+        "DIT"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 3,
+      "label": "Grip, Rigging & Dolly / Crane (Luxury Fashion)",
+      "scope": "grip_rigging",
+      "ctcss_privacy_code": "CTCSS 118.8 Hz",
+      "primary_users": [
+        "Key Grip",
+        "Rigging Grips",
+        "Dolly/Crane Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 4,
+      "label": "Electric, Lighting & DMX512 (Luxury Fashion)",
+      "scope": "electric_dimmer",
+      "ctcss_privacy_code": "CTCSS 127.3 Hz",
+      "primary_users": [
+        "Gaffer",
+        "Best Boy Electric",
+        "DMX Board Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 5,
+      "label": "Art, Props, Wardrobe & HMU (Luxury Fashion)",
+      "scope": "art_hmu",
+      "ctcss_privacy_code": "CTCSS 136.5 Hz",
+      "primary_users": [
+        "Stylist",
+        "Key HMU",
+        "Prop Master"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 6,
+      "label": "Transpo, Aerial Drone & Basecamp (Luxury Fashion)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 146.2 Hz",
+      "primary_users": [
+        "Transpo Captain",
+        "Drone RPIC",
+        "Basecamp PA"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 7,
+      "label": "Sound Mixer & Comtek IFB Feed (Luxury Fashion)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 156.7 Hz",
+      "primary_users": [
+        "Sound Mixer",
+        "Boom Op",
+        "Client IFB Feed"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 9,
+      "label": "CH-09 SAFETY — Medic / Fire / E-Stop Priority",
+      "scope": "safety_emergency",
+      "ctcss_privacy_code": "CSQ OPEN (Priority Override)",
+      "primary_users": [
+        "1st AD",
+        "Set Medic / EMT-P",
+        "Unit Safety Officer",
+        "E-Stop Marshals"
+      ],
+      "emergency_override": true
+    }
+  ],
+  "deal_memos": [
+    {
+      "crew_id": "CRW-01",
+      "role_title": "1st Assistant Director",
+      "department": "Production",
+      "union_local": "dga_commercial",
+      "base_10h_rate_usd": 2100.0,
+      "hourly_rate_usd": 210.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 472.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2572.5
+    },
+    {
+      "crew_id": "CRW-02",
+      "role_title": "Director of Photography",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 6200.0,
+      "hourly_rate_usd": 620.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 1395.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 7595.0
+    },
+    {
+      "crew_id": "CRW-03",
+      "role_title": "Steadicam Ultra2 Operator",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 2800.0,
+      "hourly_rate_usd": 280.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 630.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 3430.0
+    },
+    {
+      "crew_id": "CRW-04",
+      "role_title": "1st AC Focus Puller",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 1600.0,
+      "hourly_rate_usd": 160.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 360.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1960.0
+    },
+    {
+      "crew_id": "CRW-05",
+      "role_title": "Haute Couture Wardrobe Stylist Lead",
+      "department": "Wardrobe",
+      "union_local": "iatse_local_706",
+      "base_10h_rate_usd": 4200.0,
+      "hourly_rate_usd": 420.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 945.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 5145.0
+    },
+    {
+      "crew_id": "CRW-06",
+      "role_title": "Key Hair & Beauty Makeup Artist",
+      "department": "HMU",
+      "union_local": "iatse_local_706",
+      "base_10h_rate_usd": 3800.0,
+      "hourly_rate_usd": 380.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 855.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 4655.0
+    },
+    {
+      "crew_id": "CRW-07",
+      "role_title": "Chief Lighting Technician (Gaffer)",
+      "department": "Electric",
+      "union_local": "iatse_local_728",
+      "base_10h_rate_usd": 2400.0,
+      "hourly_rate_usd": 240.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 540.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2940.0
+    },
+    {
+      "crew_id": "CRW-08",
+      "role_title": "Best Boy Electric",
+      "department": "Electric",
+      "union_local": "iatse_local_728",
+      "base_10h_rate_usd": 1250.0,
+      "hourly_rate_usd": 125.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 281.25,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1531.25
+    },
+    {
+      "crew_id": "CRW-09",
+      "role_title": "Key Grip / Technocrane Op",
+      "department": "Grip",
+      "union_local": "iatse_local_80",
+      "base_10h_rate_usd": 2350.0,
+      "hourly_rate_usd": 235.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 528.75,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2878.75
+    },
+    {
+      "crew_id": "CRW-10",
+      "role_title": "DIT / Film Emulation Tech",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 1900.0,
+      "hourly_rate_usd": 190.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 427.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2327.5
+    },
+    {
+      "crew_id": "CRW-11",
+      "role_title": "Production Sound / Playback Op",
+      "department": "Sound",
+      "union_local": "iatse_local_695",
+      "base_10h_rate_usd": 1550.0,
+      "hourly_rate_usd": 155.0,
+      "scheduled_hours": 11.5,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 348.75,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 12.5,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1898.75
+    }
+  ],
+  "scene_crew": [
+    {
+      "scene_number": 1,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08",
+        "CRW-09",
+        "CRW-10",
+        "CRW-11"
+      ],
+      "call_hhmm": "07:30",
+      "wrap_hhmm": "19:00",
+      "projected_shoot_hours": 11.5,
+      "crew_day_cost_usd": 36933.75,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    },
+    {
+      "scene_number": 2,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08",
+        "CRW-09",
+        "CRW-10",
+        "CRW-11"
+      ],
+      "call_hhmm": "07:30",
+      "wrap_hhmm": "19:00",
+      "projected_shoot_hours": 11.5,
+      "crew_day_cost_usd": 36933.75,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    },
+    {
+      "scene_number": 3,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08",
+        "CRW-09",
+        "CRW-10",
+        "CRW-11"
+      ],
+      "call_hhmm": "07:30",
+      "wrap_hhmm": "19:00",
+      "projected_shoot_hours": 11.5,
+      "crew_day_cost_usd": 36933.75,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    },
+    {
+      "scene_number": 4,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08",
+        "CRW-09",
+        "CRW-10",
+        "CRW-11"
+      ],
+      "call_hhmm": "07:30",
+      "wrap_hhmm": "19:00",
+      "projected_shoot_hours": 11.5,
+      "crew_day_cost_usd": 36933.75,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    }
+  ],
+  "crew_comms_token": "[CREW_COMMS: id=CRW-LUXU-99CDFE14 | headcount=11 | payroll=$73,867.50/$83,980.00 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
+}

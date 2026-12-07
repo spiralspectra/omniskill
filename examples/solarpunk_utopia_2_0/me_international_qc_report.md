@@ -1,6 +1,6 @@
 # Foley Cue Sheet & International M&E Stem QC Report — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.28.0`
+- **Manifest Version**: `2.29.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **DAW Session Format**: `Pro Tools .ptx / BWF WAV 48kHz 24-bit`
 - **International M&E Gate (`<= -60.0 dBFS`)**: `PASSED`

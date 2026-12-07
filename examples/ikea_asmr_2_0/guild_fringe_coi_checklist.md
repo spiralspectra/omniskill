@@ -1,6 +1,6 @@
 # Production Insurance COI, Guild Fringe & Wrap Variance Report — IKEA: The Living Room Unfolds
 
-- **Manifest Version**: `2.28.0`
+- **Manifest Version**: `2.29.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **All COI / E&O Endorsements Cleared**: `True` (`0` open block(s))
 - **Total Guild Fringes**: `$30,357.20`

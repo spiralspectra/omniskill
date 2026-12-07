@@ -1,7 +1,7 @@
 {
-  "version": "2.28.0",
+  "version": "2.29.0",
   "project_title": "Artisanal Japanese Culinary Ceremonial M",
-  "timestamp": "2026-12-06T09:44:24.711606+00:00",
+  "timestamp": "2026-12-07T09:33:34.144290+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -691,6 +691,36 @@
         },
         {
           "severity": "info",
+          "category": "temporal_identity_delivery",
+          "message": "Temporal Identity Lock & QA deliverables verified on disk: temporal_identity_manifest.json, cross_shot_identity_matrix.csv, temporal_retake_triage.md, anchor_lineage_graph.json.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "temporal_identity_artifacts": [
+              "temporal_identity_manifest.json",
+              "cross_shot_identity_matrix.csv",
+              "temporal_retake_triage.md",
+              "anchor_lineage_graph.json"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "crew_payroll_comms_delivery",
+          "message": "Crew Payroll & Walkie Comms deliverables verified on disk: crew_payroll_comms_manifest.json, crew_deal_memos_overtime.csv, walkie_ifb_channel_plan.csv, crew_wrap_payroll_summary.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "crew_payroll_comms_artifacts": [
+              "crew_payroll_comms_manifest.json",
+              "crew_deal_memos_overtime.csv",
+              "walkie_ifb_channel_plan.csv",
+              "crew_wrap_payroll_summary.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -819,13 +849,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=b7c5cb901427..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=2caab3624996..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "b7c5cb901427"
+            "otio_sha256_prefix": "2caab3624996"
           }
         },
         {
@@ -892,13 +922,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-5e721807, oxum=729008.209, entries=209 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-5e850f60, oxum=761053.217, entries=217 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-5e721807",
-            "payload_oxum": "729008.209",
-            "entries_count": 209
+            "bag_id": "bag-5e850f60",
+            "payload_oxum": "761053.217",
+            "entries_count": 217
           }
         },
         {
@@ -1116,9 +1146,37 @@
             "turnaround_ok": true,
             "all_c2pa_consented": true
           }
+        },
+        {
+          "severity": "info",
+          "category": "temporal_identity_schema",
+          "message": "MasterTemporalIdentityManifest verified (id=TID-CULI-11321AE0, anchors=3, sim=0.971, flicker=0.060, reserve=$2.00).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "manifest_id": "TID-CULI-11321AE0",
+            "anchors_count": 3,
+            "mean_identity_similarity": 0.971,
+            "max_flicker_index": 0.06,
+            "temporal_qa_passed": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "crew_payroll_comms_schema",
+          "message": "MasterCrewPayrollCommsManifest verified (id=CRW-CULI-38E4B4F7, headcount=10, payroll=$29,522, channels=8, turnaround_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "manifest_id": "CRW-CULI-38E4B4F7",
+            "headcount": 10,
+            "total_crew_payroll_usd": 29522.5,
+            "walkie_channels_count": 8,
+            "all_turnaround_ok": true
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 81 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 85 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1385,7 +1443,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-5e721807, oxum=729008.209, artifacts=209).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-5e850f60, oxum=761053.217, artifacts=217).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1536,6 +1594,38 @@
         },
         {
           "severity": "info",
+          "category": "temporal_identity_schema_compliance",
+          "message": "Temporal Identity Lock & QA contract verified (anchors=3, sim=0.971, flicker=0.060, qa_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "crew_payroll_comms_schema_compliance",
+          "message": "Crew Payroll & Walkie Comms contract verified (headcount=10, channels=8, turnaround_ok=True, union_parity=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk16_temporal_identity_coherence",
+          "message": "OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk17_crew_payroll_coherence",
+          "message": "OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "audit_report_spotting_advisory",
           "message": "Scene(s) [2] within half-beat BPM tolerance (beat_alignment_score >= 70%).",
           "remediation": null,
@@ -1658,6 +1748,14 @@
           "severity": "info",
           "category": "audit_report_equipment_rental_and_casting_hmu_compliance",
           "message": "Bundle audit_reports verified equipment_rental_compliant=True and casting_hmu_compliant=True across 2 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_temporal_identity_and_crew_payroll_compliance",
+          "message": "Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across 2 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2116,13 +2214,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-06).",
+          "message": "RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-07).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "culinary_asmr",
             "retention_tier": "agency_90_day",
-            "rights_expiry_iso": "2027-03-06"
+            "rights_expiry_iso": "2027-03-07"
           }
         },
         {
@@ -2340,6 +2438,36 @@
             "dco_variants_linked": 12,
             "turnaround_ok": true,
             "all_c2pa_consented": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_temporal_identity_calibration",
+          "message": "Temporal Identity Lock calibrated for 'culinary_asmr' (mean_sim=0.971, target>=0.91, flicker=0.060, reserve=$2.00).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "culinary_asmr",
+            "mean_identity_similarity": 0.971,
+            "max_flicker_index": 0.06,
+            "estimated_retake_reserve_usd": 2.0,
+            "temporal_qa_passed": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_crew_payroll_calibration",
+          "message": "Crew Payroll & Walkie Comms calibrated for 'culinary_asmr' (mode=non_union, headcount=10, payroll=$29,522/$39,520, turnaround_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "culinary_asmr",
+            "headcount": 10,
+            "total_crew_payroll_usd": 29522.5,
+            "aicp_section_b_cap_usd": 39520.0,
+            "union_signatory_parity_ok": true,
+            "all_turnaround_ok": true,
+            "emergency_channel_aligned": true
           }
         },
         {
@@ -2764,6 +2892,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_temporal_identity_hud",
+          "message": "Temporal Identity & Drift QA HUD verified (#btn-temporal-identity-animatic / #modal-temporal-identity / #temporal-identity-drift-svg / Command Palette 'temporalidentity' / [F8]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_crew_payroll_hud",
+          "message": "Crew Roster, Overtime Waterfall & Walkie Comms HUD verified (#btn-crew-payroll-animatic / #modal-crew-payroll-comms / #crew-overtime-walkie-svg / Command Palette 'crewpayroll' / [F9]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_cross_cutting_badges_palette",
           "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
           "remediation": null,
@@ -2805,7 +2949,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 86 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 88 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3030,6 +3174,22 @@
           "severity": "info",
           "category": "ux_casting_hmu_readiness",
           "message": "Casting/HMU Chair-Time & Turnaround UX telemetry verified (hmu_max_chair=20m, turnaround_ok=True, looks=2).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_temporal_identity_readiness",
+          "message": "Temporal Identity & Drift QA UX telemetry verified (mean_sim=0.971, max_flicker=0.060, anchors=3).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_crew_payroll_comms_readiness",
+          "message": "Crew Overtime Waterfall & Walkie Comms UX telemetry verified (channels=8, ot=18.4%, turnaround_ok=True, emg_aligned=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4095,6 +4255,56 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v228.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P1",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-057",
+      "title": "Temporal Identity Lock & Multi-Clip Consistency QA",
+      "problem_statement": "AI directors, VFX supervisors, and finishing colorists for 'Artisanal Japanese Culinary Ceremonial M' lack a deterministic cross-shot temporal identity & flicker QA engine that binds <image_1..3> reference anchors, tracks cosine similarity and Delta-E lock budgets, enforces boundary EV continuity, and caps estimated retake reserves within Render Economics headroom.",
+      "proposed_solution": "Implement IdentityAnchorClassEnum, TemporalArtifactRiskEnum, TemporalQaVerdictEnum, IdentityAnchorBudgetSpec, SceneTemporalIdentitySpec, and MasterTemporalIdentityManifest schemas (master_temporal_identity / scene.temporal_identity_spec); omni_director.tools.temporal_identity_qa (format_temporal_identity_token, compile_temporal_identity_manifest, export_temporal_identity_json, export_cross_shot_identity_matrix_csv, export_temporal_retake_triage_md, export_anchor_lineage_graph_json, export_temporal_identity_bundle); 6-domain calibration via get_domain_temporal_identity_profile(); [TEMPORAL_IDENTITY: ...] telemetry token stripping; OTIO TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS (CHK-16) coherence check; and the Temporal Identity & Drift QA HUD (#modal-temporal-identity, #btn-temporal-identity-animatic, #temporal-identity-drift-svg, Command Palette 'temporalidentity', hotkey 'F8').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/temporal_identity_qa.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v229.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-058",
+      "title": "Below-the-Line Crew Roster, Union Deal Memos, Overtime Waterfall & Set Walkie/IFB Comms",
+      "problem_statement": "Line producers, 1st ADs, UPMs, and production coordinators for 'Artisanal Japanese Culinary Ceremonial M' lack an automated below-the-line crew payroll and radio comms planner that calculates 8h/10h/12h/14h overtime waterfalls, validates union signatory parity and turnaround windows, checks AICP Section B headroom, and assigns CTCSS-isolated walkie/IFB channels with emergency safety override.",
+      "proposed_solution": "Implement CrewUnionLocalEnum, OvertimeTierEnum, CommsChannelScopeEnum, CrewDealMemoSpec, WalkieChannelAssignmentSpec, SceneCrewCommsSpec, and MasterCrewPayrollCommsManifest schemas (master_crew_payroll_comms / scene.crew_comms_spec); omni_director.tools.crew_payroll_comms (format_crew_comms_token, compile_crew_payroll_comms_manifest, export_crew_payroll_comms_json, export_crew_deal_memos_csv, export_walkie_ifb_channel_plan_csv, export_crew_wrap_payroll_summary_md, export_crew_payroll_comms_bundle); 6-domain calibration via get_domain_crew_payroll_comms_profile(); [CREW_COMMS: ...] telemetry token stripping; OTIO CREW_PAYROLL_VS_AICP_SAFETY (CHK-17) coherence check; and the Below-the-Line Crew & Walkie Comms HUD (#modal-crew-payroll-comms, #btn-crew-payroll-animatic, #crew-overtime-walkie-svg, Command Palette 'crewpayroll', hotkey 'F9').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/crew_payroll_comms.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v229.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `7eae30bb2f3424a58398c070f05bc62c012b93120b3549cff3262aa861c0e53b`
+- **OTIO SHA-256**: `10c9a2a45200d0d6d1d1455b7c5bb64466ff961bcafd9ddf0eeb01f5cbc34f8a`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 21 | 240 |
+| `V1_Picture_Master` | Video | 2 | 23 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 3 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 15-Pair Cross-Department Coherence Matrix
+## 17-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 4.0mm / 0.0T | <= 8.0mm / <= 1.4T | None |
@@ -37,3 +37,5 @@
 | `CHK-13-AUDIO-TURNOVER-EDITORIAL-CONFORM` | `audio_turnover_vs_editorial_conform` | `PASS` | sr=48000Hz, handle=120f, zero_drift=True | audio_handle_frames>=120 & sample_sync_drift_ms<=0.5 & zero_drift_verified=True | None |
 | `CHK-14-EQUIPMENT-RENTAL-BUDGET-COI` | `equipment_rental_vs_budget_coi` | `PASS` | repl=$1,680,000 <= COI=$2,000,000, rental=$53,850 vs SecE=$68,913 | replacement_value <= Equipment Floater COI & rental_cost <= AICP Section E | None |
 | `CHK-15-CASTING-HMU-DCO-TURNAROUND` | `casting_hmu_vs_dco_turnaround` | `PASS` | turnaround_ok=True, c2pa=True, cost=$7,400 vs SecH=$9,633 | turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd | None |
+| `CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS` | `temporal_identity_vs_render_economics` | `PASS` | qa_passed=True, sim=0.970, flicker=0.085, reserve=$2.40, headroom=$42.25 | temporal_qa_passed=True & estimated_retake_reserve_usd <= render_budget_headroom_usd | None |
+| `CHK-17-CREW-PAYROLL-AICP-SAFETY` | `crew_payroll_vs_aicp_safety` | `PASS` | union_ok=True, turnaround_ok=True, emerg_ok=True, payroll=$64,018 vs SecB=$81,140 | union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd | None |

@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.28.0",
+    "version": "2.29.0",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
     "logline": "Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -165,7 +165,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage with damp low-end reverb"
         },
-        "omni_prose_prompt": "Wide establishing tracking shot. Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with Russian Arm 28mm Anamorphic with dynamic low-angle tracking with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous High-torque electric motor whine and Mechanical robotic servo snaps. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=1162514148 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC01 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-d65f680f | SC01 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC01 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+2.12 | attn_eff=98.3 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC01 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12905W | kva=16.00 | imbal=7.2% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-AUTO6668901H-12E4EF | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared].",
+        "omni_prose_prompt": "Wide establishing tracking shot. Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with Russian Arm 28mm Anamorphic with dynamic low-angle tracking with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous High-torque electric motor whine and Mechanical robotic servo snaps. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=1162514148 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC01 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-1a87845d | SC01 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC01 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+2.12 | attn_eff=98.3 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC01 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12905W | kva=16.00 | imbal=7.2% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-AUTO6668901H-12E4EF | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.09 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -1152,13 +1152,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1171,7 +1171,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1184,7 +1184,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1197,7 +1197,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1564,7 +1564,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-14148",
           "scene_index": 1,
@@ -1796,7 +1796,7 @@
           ],
           "dominant_hex": "#000001"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-d65f680f | SC01 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-1a87845d | SC01 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]",
         "location_feasibility": {
           "scene_index": 1,
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
@@ -2521,6 +2521,42 @@
           "all_c2pa_consented": true,
           "scene_talent_cost_usd": 3700.0,
           "residual_status": "session_cleared"
+        },
+        "temporal_identity_spec": {
+          "scene_index": 1,
+          "bound_anchor_ids": [
+            "<image_1>",
+            "<image_2>"
+          ],
+          "identity_similarity_score": 0.969,
+          "predicted_flicker_index": 0.085,
+          "boundary_exposure_delta_ev": 0.06,
+          "motion_velocity_risk": "motion_smear",
+          "retake_escalation_action": "NONE (Identity, flicker, and exposure boundary locked).",
+          "verdict": "locked"
+        },
+        "crew_comms_spec": {
+          "scene_number": 1,
+          "active_crew_ids": [
+            "CRW-01",
+            "CRW-02",
+            "CRW-03",
+            "CRW-04",
+            "CRW-05",
+            "CRW-06",
+            "CRW-07",
+            "CRW-08",
+            "CRW-09",
+            "CRW-10",
+            "CRW-11",
+            "CRW-12"
+          ],
+          "call_hhmm": "06:30",
+          "wrap_hhmm": "18:00",
+          "projected_shoot_hours": 11.5,
+          "crew_day_cost_usd": 21339.5,
+          "meal_penalty_risk": false,
+          "turnaround_ok": true
         }
       },
       {
@@ -2569,7 +2605,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Reflective dynamic spatial acoustics with crisp decay"
         },
-        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Maintaining continuity with keyframe <image_3>. Russian Arm 28mm Anamorphic with dynamic low-angle tracking maneuver at eye-level with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate High-torque electric motor whine and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T3 | seed=1266009331 | qa=98.0 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC02 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC02 | std=bt2020_pq | avg_ire=8.3 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-d65f680f | SC02 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC02 | window=18:00 - 20:00 | noise=46.8dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC02 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+2.03 | attn_eff=95.2 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC02 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12905W | kva=16.00 | imbal=7.2% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-AUTO6668901H-12E4EF | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared].",
+        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Maintaining continuity with keyframe <image_3>. Russian Arm 28mm Anamorphic with dynamic low-angle tracking maneuver at eye-level with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate High-torque electric motor whine and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T3 | seed=1266009331 | qa=98.0 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC02 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC02 | std=bt2020_pq | avg_ire=8.3 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-1a87845d | SC02 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC02 | window=18:00 - 20:00 | noise=46.8dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC02 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+2.03 | attn_eff=95.2 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC02 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12905W | kva=16.00 | imbal=7.2% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-AUTO6668901H-12E4EF | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.09 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -3555,13 +3591,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3574,7 +3610,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3587,7 +3623,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3600,7 +3636,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3936,7 +3972,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-09331",
           "scene_index": 2,
@@ -4168,7 +4204,7 @@
           ],
           "dominant_hex": "#010102"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-d65f680f | SC02 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-1a87845d | SC02 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]",
         "location_feasibility": {
           "scene_index": 2,
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
@@ -4893,6 +4929,41 @@
           "all_c2pa_consented": true,
           "scene_talent_cost_usd": 3700.0,
           "residual_status": "session_cleared"
+        },
+        "temporal_identity_spec": {
+          "scene_index": 2,
+          "bound_anchor_ids": [
+            "<image_3>"
+          ],
+          "identity_similarity_score": 0.972,
+          "predicted_flicker_index": 0.085,
+          "boundary_exposure_delta_ev": 0.075,
+          "motion_velocity_risk": "motion_smear",
+          "retake_escalation_action": "NONE (Identity, flicker, and exposure boundary locked).",
+          "verdict": "locked"
+        },
+        "crew_comms_spec": {
+          "scene_number": 2,
+          "active_crew_ids": [
+            "CRW-01",
+            "CRW-02",
+            "CRW-03",
+            "CRW-04",
+            "CRW-05",
+            "CRW-06",
+            "CRW-07",
+            "CRW-08",
+            "CRW-09",
+            "CRW-10",
+            "CRW-11",
+            "CRW-12"
+          ],
+          "call_hhmm": "06:30",
+          "wrap_hhmm": "18:00",
+          "projected_shoot_hours": 11.5,
+          "crew_day_cost_usd": 21339.5,
+          "meal_penalty_risk": false,
+          "turnaround_ok": true
         }
       }
     ],
@@ -5779,7 +5850,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-        "creation_date": "2026-12-06T09:44:21.981341+00:00",
+        "creation_date": "2026-12-07T09:33:29.648006+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5787,7 +5858,7 @@
             "xxhash64": "da7ed89d863c1524",
             "sha1": "a5d258bf9b9e5ee8eee0c0ab3c4f6983feb1ff86",
             "md5": "f30b3fa2fbaa83b6a72d70e80184ed2d",
-            "hash_timestamp": "2026-12-06T09:44:21.981330+00:00"
+            "hash_timestamp": "2026-12-07T09:33:29.647983+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5795,7 +5866,7 @@
             "xxhash64": "c576bc3f88b50a70",
             "sha1": "6e3cb39865b6f7895f21a2c0a40f8e22b92f8ce5",
             "md5": "2bf44d76136743e2250de7f19a0284a0",
-            "hash_timestamp": "2026-12-06T09:44:21.981338+00:00"
+            "hash_timestamp": "2026-12-07T09:33:29.648002+00:00"
           }
         ]
       }
@@ -5851,7 +5922,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-        "creation_date": "2026-12-06T09:44:21.981341+00:00",
+        "creation_date": "2026-12-07T09:33:29.648006+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5859,7 +5930,7 @@
             "xxhash64": "da7ed89d863c1524",
             "sha1": "a5d258bf9b9e5ee8eee0c0ab3c4f6983feb1ff86",
             "md5": "f30b3fa2fbaa83b6a72d70e80184ed2d",
-            "hash_timestamp": "2026-12-06T09:44:21.981330+00:00"
+            "hash_timestamp": "2026-12-07T09:33:29.647983+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5867,7 +5938,7 @@
             "xxhash64": "c576bc3f88b50a70",
             "sha1": "6e3cb39865b6f7895f21a2c0a40f8e22b92f8ce5",
             "md5": "2bf44d76136743e2250de7f19a0284a0",
-            "hash_timestamp": "2026-12-06T09:44:21.981338+00:00"
+            "hash_timestamp": "2026-12-07T09:33:29.648002+00:00"
           }
         ]
       }
@@ -11230,7 +11301,7 @@
     "master_c2pa_provenance": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.28.0",
+      "claim_generator": "OmniMovieDirector/2.29.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -11239,7 +11310,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11252,7 +11323,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11265,7 +11336,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11278,7 +11349,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11350,13 +11421,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11369,7 +11440,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11382,7 +11453,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11395,7 +11466,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11461,13 +11532,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11480,7 +11551,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11493,7 +11564,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11506,7 +11577,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11568,7 +11639,7 @@
     "c2pa_provenance": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.28.0",
+      "claim_generator": "OmniMovieDirector/2.29.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -11577,7 +11648,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11590,7 +11661,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11603,7 +11674,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11616,7 +11687,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11688,13 +11759,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11707,7 +11778,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11720,7 +11791,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11733,7 +11804,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11799,13 +11870,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11818,7 +11889,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11831,7 +11902,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11844,7 +11915,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11906,7 +11977,7 @@
     "content_credentials": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.28.0",
+      "claim_generator": "OmniMovieDirector/2.29.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -11915,7 +11986,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11928,7 +11999,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11941,7 +12012,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11954,7 +12025,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12026,13 +12097,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12045,7 +12116,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12058,7 +12129,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12071,7 +12142,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12137,13 +12208,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12156,7 +12227,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12169,7 +12240,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12182,7 +12253,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12244,7 +12315,7 @@
     "provenance_manifest": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.28.0",
+      "claim_generator": "OmniMovieDirector/2.29.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -12253,7 +12324,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12266,7 +12337,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12279,7 +12350,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12292,7 +12363,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12364,13 +12435,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12383,7 +12454,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12396,7 +12467,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12409,7 +12480,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12475,13 +12546,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.28.0",
+          "claim_generator": "OmniMovieDirector/2.29.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12494,7 +12565,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12507,7 +12578,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12520,7 +12591,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.28.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.29.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -14415,7 +14486,7 @@
           "track_name": "V1_Picture_Master",
           "kind": "Video",
           "clip_count": 2,
-          "marker_count": 21,
+          "marker_count": 23,
           "total_frames_24fps": 240
         },
         {
@@ -14641,14 +14712,38 @@
           "expected_bound": "turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd",
           "auto_reconcilable": false,
           "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS",
+          "pair": "temporal_identity_vs_render_economics",
+          "status": "pass",
+          "source_spec": "master_temporal_identity (PM-FEAT-057)",
+          "target_spec": "master_render_economics_spec.guardrail / temporal QA lock",
+          "delta_summary": "Temporal identity lock QA passed and retake reserve fits within render economics budget headroom",
+          "measured_value": "qa_passed=True, sim=0.970, flicker=0.085, reserve=$2.40, headroom=$42.25",
+          "expected_bound": "temporal_qa_passed=True & estimated_retake_reserve_usd <= render_budget_headroom_usd",
+          "auto_reconcilable": false,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-17-CREW-PAYROLL-AICP-SAFETY",
+          "pair": "crew_payroll_vs_aicp_safety",
+          "status": "pass",
+          "source_spec": "master_crew_payroll_comms (PM-FEAT-058)",
+          "target_spec": "master_aicp_bid (Section B) / master_safety_risk / emergency walkie channel",
+          "delta_summary": "Crew union signatory parity, turnaround, emergency walkie channel, and AICP Section B payroll cap aligned",
+          "measured_value": "union_ok=True, turnaround_ok=True, emerg_ok=True, payroll=$64,018 vs SecB=$81,140",
+          "expected_bound": "union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd",
+          "auto_reconcilable": false,
+          "remediation_action": ""
         }
       ],
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "7eae30bb2f3424a58398c070f05bc62c012b93120b3549cff3262aa861c0e53b",
+      "otio_sha256": "10c9a2a45200d0d6d1d1455b7c5bb64466ff961bcafd9ddf0eeb01f5cbc34f8a",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-682153ccca",
@@ -15606,23 +15701,23 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-0eb0b869",
+      "bag_id": "bag-f43eb495",
       "bagit_version": "1.0",
-      "payload_oxum": "5806532.206",
+      "payload_oxum": "6001642.214",
       "retention_tier": "studio_lto_perpetual",
-      "total_artifacts": 206,
-      "verified_artifacts": 206,
+      "total_artifacts": 214,
+      "verified_artifacts": 214,
       "missing_artifacts": 0,
-      "total_payload_bytes": 5806532,
-      "estimated_media_footprint_gb": 1.805,
+      "total_payload_bytes": 6001642,
+      "estimated_media_footprint_gb": 1.806,
       "rights_expiry_iso": "2099-12-31",
       "vault_summaries": [
         {
           "department": "01_Editorial_Timelines",
           "folder_name": "01_Editorial_Timelines",
-          "artifact_count": 44,
-          "verified_count": 44,
-          "total_bytes": 112064
+          "artifact_count": 45,
+          "verified_count": 45,
+          "total_bytes": 114944
         },
         {
           "department": "02_Camera_Optics_VP",
@@ -15634,9 +15729,9 @@
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
-          "artifact_count": 37,
-          "verified_count": 37,
-          "total_bytes": 3958273
+          "artifact_count": 39,
+          "verified_count": 39,
+          "total_bytes": 4090749
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -15648,23 +15743,23 @@
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
-          "artifact_count": 42,
-          "verified_count": 42,
-          "total_bytes": 151103
+          "artifact_count": 47,
+          "verified_count": 47,
+          "total_bytes": 170828
         },
         {
           "department": "06_Mastering_IMF_Pitch",
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 16,
           "verified_count": 16,
-          "total_bytes": 1370022
+          "total_bytes": 1410051
         }
       ],
       "entries": [
         {
           "filename": "ASSETMAP.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "361442c32a83311c32ca89c3ae694d1db4ef95860c139edbf5b56da62083a309",
+          "sha256_digest": "7dfa298bf572b316a604a23f78ae3af20dce564af3bd2d7aa0fffb853f9b9e61",
           "size_bytes": 7223,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15672,7 +15767,7 @@
         {
           "filename": "CPL_master.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "5593e6ce48ca3f6b6d66512457e4f7bead232d758f0e6d80918185c6e5fcb954",
+          "sha256_digest": "1c56c21ee7b40630c103b361e18a670c3e68c60fa901c40770b3a26239b8c97d",
           "size_bytes": 3238,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15680,7 +15775,7 @@
         {
           "filename": "PKL.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "afabb9595cf96ff051fdc2e0ba74289d6f36f90b4dd89b794c6fc93f6b21f975",
+          "sha256_digest": "71b73cc3d7d4a8371a5067d20cfb78187efeccc0a3503a92d5fcb56ac593779c",
           "size_bytes": 5897,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15728,7 +15823,7 @@
         {
           "filename": "ai_disclosure_certificate.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "7a783b6db920f33b19a1b361f95e0cd5a766afc7e47e33d3c83da9a9150592d0",
+          "sha256_digest": "2b32057daacc9e9394c1b0ec0752b80e0fba8bb770bdf8a3cafcd98b8c7402f9",
           "size_bytes": 2598,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15758,6 +15853,14 @@
           "mime_type": "text/csv"
         },
         {
+          "filename": "anchor_lineage_graph.json",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "4043954bee49d991c42cec57455b98aac058c9c6fff1a663a9c75485549b6043",
+          "size_bytes": 1654,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
           "filename": "art_dept_pull_list.md",
           "vault_department": "05_Legal_Safety_QC",
           "sha256_digest": "56a46cf06a1d1e74dbe2187592d5a61c3dab60374cde28ecf79b8b0ccc55a96a",
@@ -15768,7 +15871,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "e4ea87792404fab108c40f17f252251a1f4f7b3cd5fdefe048c630ed430d3324",
+          "sha256_digest": "3abc0d5644b1c5e5d798f294a44a216ee7256e61319135cfbfc9f126d30eef52",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15800,7 +15903,7 @@
         {
           "filename": "bla_clearcast_compliance_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "6e3f6bd411b6374ca7ed2f35784ecf04a7a251279fa25a0080c4a4f56e4279c4",
+          "sha256_digest": "5e6393117c43d329255a5383a3100a53f4f04949b20e84a30eb673be5e79e7db",
           "size_bytes": 828,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15824,7 +15927,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "5fd754c3af86241d3d97a80e00a40d5f7e3ef58adc8bbddea2baecae19f936a5",
+          "sha256_digest": "25d7cff4d71f0ae883a448dadc87037b7add17ab99271b6a7728e171d8bdeaf4",
           "size_bytes": 3239,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15864,7 +15967,7 @@
         {
           "filename": "c2pa_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "d27258e070936f2cfb8c4b83e1e370e1f25ba6a5635b0125ec598ef143572ba9",
+          "sha256_digest": "e8ceedc45b4b1e69ea1d36b5a6ec00e495dacebc31f32bc52a5c8f43038adf9b",
           "size_bytes": 15949,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15936,16 +16039,16 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "b79c5a5ab8f67eebb46420c2516b9089d3cb9d3b7b95ff4a7c92cc044d20ab05",
-          "size_bytes": 10179,
+          "sha256_digest": "9e3565530941a39776656af05bc63206bcf07a30ee317f9b159c84f842b5ab61",
+          "size_bytes": 11651,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "b9e44fb937d95b19aebb1250b7082014221e8f74d9464a3604fdca2cc2f0198c",
-          "size_bytes": 3514,
+          "sha256_digest": "142c1bee9cc23188af516786c2fa7a045f785237bc359e2bedcb3c6430ab29e2",
+          "size_bytes": 4094,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -15984,26 +16087,58 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "1a29bec4e04454fb0a2367a9956187e41ad61a02f6da7ab060d681e0fc60d15a",
-          "size_bytes": 213330,
+          "sha256_digest": "bdda0b5f2a81dd6729aa1515987d173cd4e4f7c16a7e27b995ec14b0b28fa5eb",
+          "size_bytes": 224418,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "1a29bec4e04454fb0a2367a9956187e41ad61a02f6da7ab060d681e0fc60d15a",
-          "size_bytes": 213330,
+          "sha256_digest": "bdda0b5f2a81dd6729aa1515987d173cd4e4f7c16a7e27b995ec14b0b28fa5eb",
+          "size_bytes": 224418,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "f8fae3efdd89a01dc67f41b42e760def190cf780155b58e00d5189c1c5db25d7",
-          "size_bytes": 105559,
+          "sha256_digest": "a77dd1b602cd77b89fea53673a87f3f7e2967a2f21f9c4de5337c1e8cead3a4a",
+          "size_bytes": 111210,
           "present_on_disk": true,
           "mime_type": "text/markdown"
+        },
+        {
+          "filename": "crew_deal_memos_overtime.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "de19937bd0f182547a011c5ce9cd6847fe84aad9735b3da418fbd7748ab1c32c",
+          "size_bytes": 1906,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "crew_payroll_comms_manifest.json",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "036b107cf3001a099ef4adbb359cdf6d23333987c12909d34d8ecf9d871681e7",
+          "size_bytes": 9708,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "crew_wrap_payroll_summary.md",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "0d9e37a1d61f7828f8c7dede2d9f9321a8cf1e08cdf9c0624af13db4fc1952bb",
+          "size_bytes": 4064,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "cross_shot_identity_matrix.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "0239a5ebd7f07cb4eb238c8161360240f727fd010f63b2bcc432ec2521967ca8",
+          "size_bytes": 491,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
         },
         {
           "filename": "cryptomatte_manifest.json",
@@ -16032,7 +16167,7 @@
         {
           "filename": "dailies_c2c_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "e45de328d9d96eba2ed9cef58fcecb7892a5a7e8785abd3267e3ad13e9589fcd",
+          "sha256_digest": "5d08cb1d512b6acad103b1e5f3ad41302e94830eb26ed4e2e7d5625b03d983b3",
           "size_bytes": 7380,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16184,7 +16319,7 @@
         {
           "filename": "editorial_conform_brief.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "1bb7152e88d78ae67ce16f69ec11aff7d8af3aa52d3658be20aed2ce022959a0",
+          "sha256_digest": "cf6a5600dee2460bed4a15b4753f8d7cb8a3f5ffb3f4ccd896b329132a88235e",
           "size_bytes": 2644,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16192,7 +16327,7 @@
         {
           "filename": "editorial_conform_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "47b9a61ad3cd4e0667974057e5a94bdec070c2b6f1652e951fbb3e0bcffde7eb",
+          "sha256_digest": "11353c3519815f5d60b6769eaa2219657b1c2450a30c8deeb7534efa1e12300c",
           "size_bytes": 6435,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16248,7 +16383,7 @@
         {
           "filename": "flight_waypoints.gpx",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "ddf43836b4e49a758d31b130911d3da283c82795f1df8e6f3cc38f300d7c7c89",
+          "sha256_digest": "f4fe17b299aa91b8a797fbf3c7a479551035d8395f02cb2d6d21798f9e4248d5",
           "size_bytes": 1572,
           "present_on_disk": true,
           "mime_type": "application/gpx+xml"
@@ -16272,7 +16407,7 @@
         {
           "filename": "foley_me_manifest.json",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "855cbc4d47ae4309d1de1f557151b3e227e911759992761e203a89d7f1dd0284",
+          "sha256_digest": "05bd9426b821b0e9f81facf472599eb196ab97bb7a052a4e17f1b18a6548ab5c",
           "size_bytes": 11904,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16296,7 +16431,7 @@
         {
           "filename": "green_production_carbon_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "aff1d71db1432a9c050aee7e218d3957cf752369c807057cccf510e9c445188b",
+          "sha256_digest": "09660b562f2a84008eb442764eb23ad129fa788b8f33741f2054ddb1655319da",
           "size_bytes": 1020,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16304,7 +16439,7 @@
         {
           "filename": "guild_fringe_coi_checklist.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "4977ac60b87a60693f5542608f02959bce4ead3f881833243d89568cdf69d884",
+          "sha256_digest": "d7d68ac0f103ada215267c2c1113902fb4274cf6640105939ad07e784151be08",
           "size_bytes": 2740,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16352,7 +16487,7 @@
         {
           "filename": "insurance_wrap_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "17885a0c68adb812915b2b1d3cc4922068a1b8d0877df92c414ac02200874833",
+          "sha256_digest": "5a0bdf29bb3fd03c386092acd8fa7670a289b41da3eb1e1dc14ae526fb04c512",
           "size_bytes": 4681,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16424,7 +16559,7 @@
         {
           "filename": "me_international_qc_report.md",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "bd7ea4ffb5d24378a6691d9b7a0a8eac2e913a8b1d309b562019e8a12cee63f7",
+          "sha256_digest": "76d32501a8cd4f6fd3bf3d705a7c1b5d94b7efe9d0b393039c340f97e4b92ed3",
           "size_bytes": 1602,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16512,7 +16647,7 @@
         {
           "filename": "nuke_comp_script.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "71ecd8e713c2e71ce0f02352e427d4d52fb69a706f7d99783c1ed397860f50dc",
+          "sha256_digest": "e9fc56c7943116aad8c4021f108094823ea6d24c6a94dff19a32ee0562153635",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -16520,7 +16655,7 @@
         {
           "filename": "nuke_composite.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "71ecd8e713c2e71ce0f02352e427d4d52fb69a706f7d99783c1ed397860f50dc",
+          "sha256_digest": "e9fc56c7943116aad8c4021f108094823ea6d24c6a94dff19a32ee0562153635",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -16528,7 +16663,7 @@
         {
           "filename": "nuke_composite_template.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "71ecd8e713c2e71ce0f02352e427d4d52fb69a706f7d99783c1ed397860f50dc",
+          "sha256_digest": "e9fc56c7943116aad8c4021f108094823ea6d24c6a94dff19a32ee0562153635",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -16576,7 +16711,7 @@
         {
           "filename": "power_dmx_sustainability.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "ddabd083da9f9e7a0f0599cf5b229353ccd5fdb1cdb049780885e64b5542b310",
+          "sha256_digest": "0b5c1a343ebfe1584c637611106b65d8c879f1a42708d80fe505f57340cf13bc",
           "size_bytes": 8978,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16616,8 +16751,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "b4f7523358feb5121cd99923ebee05e7a23217315a697395c5cdf596294d09ce",
-          "size_bytes": 907894,
+          "sha256_digest": "dd2b5e978baa56a401ed9bfe6251669bc1e2c75020645e61b5feb1ce1250a39f",
+          "size_bytes": 931184,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -16648,15 +16783,15 @@
         {
           "filename": "production_timeline.otio",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "7eae30bb2f3424a58398c070f05bc62c012b93120b3549cff3262aa861c0e53b",
-          "size_bytes": 40337,
+          "sha256_digest": "10c9a2a45200d0d6d1d1455b7c5bb64466ff961bcafd9ddf0eeb01f5cbc34f8a",
+          "size_bytes": 41926,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "prompt_ab_benchmark.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "dd004bca9b6639cfcd409958efa48081c617b4795797527a6516936540b531a3",
+          "sha256_digest": "afc98172bd8e52e55555e78c7b31697c7f685482cd918501990fdf2b7c19f486",
           "size_bytes": 12586,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16664,7 +16799,7 @@
         {
           "filename": "prompt_coherence_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "2a559f32f5e37e739881c9dce2000e0f684f7a83d517c429ce8336b539547c5f",
+          "sha256_digest": "edccc7820fe3b89e445c6ccc424396264f833a3fe3195fcf625bba6218fbf47b",
           "size_bytes": 2127,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16760,7 +16895,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "5d17aaf496a0d03dbcde346e7f735ac04c77031bdb3a527836e4b70d44f4eeef",
+          "sha256_digest": "3ad5b0551280e01482a97f0532505e8a4d4c0150899b37a7f922fc07996647e3",
           "size_bytes": 2355,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16768,7 +16903,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "bd30d4814078489a1acf70e8cf2e8047fd9fb94744decc616fd552b66f830ca6",
+          "sha256_digest": "c27c1f63ca6ac774516ae11751ba18a1ba265b61510902f787c48a54e6c3173d",
           "size_bytes": 1625,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16776,7 +16911,7 @@
         {
           "filename": "rights_claims_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "a7ef6bacf34a18654e38110a9ce50b3785224a13d2f4fd8545cb2299c2e56381",
+          "sha256_digest": "1faae6152fefd2b2bec78ce0d541c0afc0fb839e3cd492c1d878c31574f1ace4",
           "size_bytes": 3703,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16840,7 +16975,7 @@
         {
           "filename": "script_supervisor_facing_pages.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "d39ba874d68d4195f986bcf8e9025c7ff3a472d7064c75dc3e169a75fc8c018c",
+          "sha256_digest": "88501e64fc48845aa9c78ee5525afd2191adf0ab0c3048f27e2f21ceda35387c",
           "size_bytes": 3036,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16872,7 +17007,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "198aa518591357cf3ed9e768776d970407c7b6b99e7ceb869efcc8b0f8364a4a",
+          "sha256_digest": "5dd4b62e7adb4681398aa3e9be54601152652edd8069d4592f44128b3d41d059",
           "size_bytes": 2026,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16976,8 +17111,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "3ca622833f6aff29820e30737593082687db5dcbfd256157a234025e4cf9d1a8",
-          "size_bytes": 2707856,
+          "sha256_digest": "9a2fabbb829518d4ea1b3ff85d5b66f48d5c6f441ec16593320a3a0186d5c371",
+          "size_bytes": 2825545,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -17182,6 +17317,22 @@
           "mime_type": "text/markdown"
         },
         {
+          "filename": "temporal_identity_manifest.json",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "fa9e137b66372f29b070cd9d835929ff512aa53d0357ddb4f6eb3ca95095f72e",
+          "size_bytes": 2045,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "temporal_retake_triage.md",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "355b1bf833efe825343a4806d68f5ade98a610c988cd2305124f2fa751af974a",
+          "size_bytes": 1504,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
           "filename": "timeline.edl",
           "vault_department": "01_Editorial_Timelines",
           "sha256_digest": "a8b44145a4f25a15bcce822c129a3bec07a4da4d8d46e4244a26a1b803988c2f",
@@ -17216,7 +17367,7 @@
         {
           "filename": "vast_4_2_ad_tag.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "83150f9c16bd91a79f48181cc0f3916a0062d376d138d8e7551b46a2dccaa57e",
+          "sha256_digest": "cfe799f3579d9d359c78d646b27ad52c36e74bff1e660f81b6e2b770d6a4e26a",
           "size_bytes": 3105,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -17256,7 +17407,7 @@
         {
           "filename": "vfx_turnover_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "58806bbb135d50062664cf2e9c6d76fa576aff490f2cff78c812684372d8c2cc",
+          "sha256_digest": "4999fe0b8e33a9b0267229743928675d1bf72ecb481314c92e1fed7fad2aa1b2",
           "size_bytes": 1518,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17264,7 +17415,7 @@
         {
           "filename": "vfx_turnover_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "fbb821e6213f26b39a3fafc2d370bc02e10038420fc6a0fd137a6a22b4cf0560",
+          "sha256_digest": "9d59520756cf012530f8dff80dfe53f94b04c8ddffbce22671770459a206866a",
           "size_bytes": 3078,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17284,6 +17435,14 @@
           "size_bytes": 1779,
           "present_on_disk": true,
           "mime_type": "application/json"
+        },
+        {
+          "filename": "walkie_ifb_channel_plan.csv",
+          "vault_department": "01_Editorial_Timelines",
+          "sha256_digest": "61c536b595d6fdb53dc3283cf25e91ad15f6f13e79c2ababe632df428940cae9",
+          "size_bytes": 1291,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
         },
         {
           "filename": "wardrobe_prop_bible.json",
@@ -17311,7 +17470,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-0eb0b869 | SC01 | tier=studio_lto_perpetual | assets=206 | oxum=5806532.206 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-f43eb495 | SC01 | tier=studio_lto_perpetual | assets=214 | oxum=6001642.214 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Automotive Robotics Sanctuary",
@@ -18488,7 +18647,7 @@
     },
     "master_prompt_ab": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "benchmark_version": "2.28.0",
+      "benchmark_version": "2.29.0",
       "total_variants_evaluated": 6,
       "mean_baseline_score": 96.19,
       "mean_winner_score": 98.26,
@@ -18666,7 +18825,7 @@
     },
     "master_script_supervisor": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_archetype": "automotive_robotics",
       "total_script_eighths": 2,
       "total_setups": 4,
@@ -18892,7 +19051,7 @@
     },
     "master_foley_me": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_archetype": "automotive_robotics",
       "total_foley_cues": 18,
       "me_compliant_scenes": 2,
@@ -19233,7 +19392,7 @@
     },
     "master_rights_claims": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_archetype": "automotive_robotics",
       "regulatory_body": "FTC / EPA / NHTSA",
       "total_claims_count": 2,
@@ -19338,7 +19497,7 @@
     },
     "master_power_dmx": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_archetype": "automotive_robotics",
       "primary_power_source": "hvo100_renewable_diesel_gen",
       "recommended_generator_kva": 20.0,
@@ -19626,7 +19785,7 @@
     },
     "master_vfx_turnover": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_key": "automotive_robotics",
       "default_handles_frames": 12,
       "shot_specs": [
@@ -19700,7 +19859,7 @@
     },
     "master_insurance_wrap": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_key": "automotive_robotics",
       "coi_policies": [
         {
@@ -19848,7 +20007,7 @@
       "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]"
     },
     "master_editorial_conform": {
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "domain_key": "automotive_robotics",
       "ad_id_root": "AUTO6668901H",
       "head_slate_tc": "00:59:50:00",
@@ -20000,7 +20159,7 @@
       ]
     },
     "master_brand_revision": {
-      "manifest_version": "2.28.0",
+      "manifest_version": "2.29.0",
       "revision_tag": "rev-01",
       "domain_key": "automotive_robotics",
       "brand_safety_score": 100.0,
@@ -20100,7 +20259,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "c88ad29f9de13e1d966330dd8f6e46e81f42d23f7ee6d7bf69d6be9f6c4e8eaf"
+      "rollback_snapshot_sha256": "91a3f2b6332e8343cba2899ce9f1fa5fba7d7a58c753ca4e899b5c52ea7cef85"
     },
     "master_dco_matrix": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
@@ -21090,6 +21249,415 @@
       "all_c2pa_consented": true,
       "residual_status": "session_cleared",
       "casting_hmu_token": "[CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]"
+    },
+    "master_temporal_identity": {
+      "manifest_id": "TID-AUTO-C994C74A",
+      "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+      "domain_archetype": "automotive_robotics",
+      "mean_identity_similarity": 0.97,
+      "max_flicker_index": 0.085,
+      "locked_scenes_count": 2,
+      "retake_flagged_scenes": [],
+      "estimated_retake_reserve_usd": 2.4,
+      "temporal_qa_passed": true,
+      "anchor_budgets": [
+        {
+          "anchor_id": "<image_1>",
+          "anchor_class": "character_face",
+          "min_cosine_sim": 0.9,
+          "predicted_cosine_sim": 0.943,
+          "delta_e_lock": 2.5,
+          "notes": "Hero Character Turnaround Reference Sheet"
+        },
+        {
+          "anchor_id": "<image_2>",
+          "anchor_class": "environment_architecture",
+          "min_cosine_sim": 0.9,
+          "predicted_cosine_sim": 0.941,
+          "delta_e_lock": 2.5,
+          "notes": "Master Architectural Environment Anchor"
+        },
+        {
+          "anchor_id": "<image_3>",
+          "anchor_class": "hero_product",
+          "min_cosine_sim": 0.9,
+          "predicted_cosine_sim": 0.939,
+          "delta_e_lock": 2.5,
+          "notes": "Scene 1 Composition Keyframe"
+        }
+      ],
+      "scene_specs": [
+        {
+          "scene_index": 1,
+          "bound_anchor_ids": [
+            "<image_1>",
+            "<image_2>"
+          ],
+          "identity_similarity_score": 0.969,
+          "predicted_flicker_index": 0.085,
+          "boundary_exposure_delta_ev": 0.06,
+          "motion_velocity_risk": "motion_smear",
+          "retake_escalation_action": "NONE (Identity, flicker, and exposure boundary locked).",
+          "verdict": "locked"
+        },
+        {
+          "scene_index": 2,
+          "bound_anchor_ids": [
+            "<image_3>"
+          ],
+          "identity_similarity_score": 0.972,
+          "predicted_flicker_index": 0.085,
+          "boundary_exposure_delta_ev": 0.075,
+          "motion_velocity_risk": "motion_smear",
+          "retake_escalation_action": "NONE (Identity, flicker, and exposure boundary locked).",
+          "verdict": "locked"
+        }
+      ],
+      "temporal_identity_token": "[TEMPORAL_IDENTITY: id=TID-AUTO-C994C74A | sim=0.97 | flicker=0.09 | locked=2/2 | anchors=3 | reserve=$2.40/$50.00 | passed=True]"
+    },
+    "master_crew_payroll_comms": {
+      "manifest_id": "CRW-AUTO-E4CEA7D1",
+      "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+      "domain_archetype": "automotive_robotics",
+      "headcount": 12,
+      "union_signatory_parity_ok": true,
+      "total_crew_payroll_usd": 64018.5,
+      "overtime_share_pct": 18.37,
+      "aicp_section_b_cap_usd": 81139.5,
+      "all_turnaround_ok": true,
+      "emergency_channel_aligned": true,
+      "walkie_channels": [
+        {
+          "channel_number": 1,
+          "label": "Production Main / AD Coordination (Automotive Robotics)",
+          "scope": "ad_coordination",
+          "ctcss_privacy_code": "CTCSS 103.5 Hz",
+          "primary_users": [
+            "1st AD",
+            "Line Producer",
+            "2nd AD",
+            "Script Supervisor"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 2,
+          "label": "Camera Dept & Video Village (Automotive Robotics)",
+          "scope": "camera_dit",
+          "ctcss_privacy_code": "CTCSS 110.9 Hz",
+          "primary_users": [
+            "DP",
+            "1st AC",
+            "2nd AC",
+            "DIT"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 3,
+          "label": "Grip, Rigging & Dolly / Crane (Automotive Robotics)",
+          "scope": "grip_rigging",
+          "ctcss_privacy_code": "CTCSS 118.8 Hz",
+          "primary_users": [
+            "Key Grip",
+            "Rigging Grips",
+            "Dolly/Crane Op"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 4,
+          "label": "Electric, Lighting & DMX512 (Automotive Robotics)",
+          "scope": "electric_dimmer",
+          "ctcss_privacy_code": "CTCSS 127.3 Hz",
+          "primary_users": [
+            "Gaffer",
+            "Best Boy Electric",
+            "DMX Board Op"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 5,
+          "label": "Art, Props, Wardrobe & HMU (Automotive Robotics)",
+          "scope": "art_hmu",
+          "ctcss_privacy_code": "CTCSS 136.5 Hz",
+          "primary_users": [
+            "Stylist",
+            "Key HMU",
+            "Prop Master"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 6,
+          "label": "Transpo, Aerial Drone & Basecamp (Automotive Robotics)",
+          "scope": "open_production",
+          "ctcss_privacy_code": "CTCSS 146.2 Hz",
+          "primary_users": [
+            "Transpo Captain",
+            "Drone RPIC",
+            "Basecamp PA"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 7,
+          "label": "Sound Mixer & Comtek IFB Feed (Automotive Robotics)",
+          "scope": "open_production",
+          "ctcss_privacy_code": "CTCSS 156.7 Hz",
+          "primary_users": [
+            "Sound Mixer",
+            "Boom Op",
+            "Client IFB Feed"
+          ],
+          "emergency_override": false
+        },
+        {
+          "channel_number": 9,
+          "label": "CH-09 SAFETY — Medic / Fire / E-Stop Priority",
+          "scope": "safety_emergency",
+          "ctcss_privacy_code": "CSQ OPEN (Priority Override)",
+          "primary_users": [
+            "1st AD",
+            "Set Medic / EMT-P",
+            "Unit Safety Officer",
+            "E-Stop Marshals"
+          ],
+          "emergency_override": true
+        }
+      ],
+      "deal_memos": [
+        {
+          "crew_id": "CRW-01",
+          "role_title": "1st Assistant Director (1st AD)",
+          "department": "Production",
+          "union_local": "dga_commercial",
+          "base_10h_rate_usd": 1650.0,
+          "hourly_rate_usd": 165.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 371.25,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 2021.25
+        },
+        {
+          "crew_id": "CRW-02",
+          "role_title": "Director of Photography",
+          "department": "Camera",
+          "union_local": "iatse_local_600",
+          "base_10h_rate_usd": 3800.0,
+          "hourly_rate_usd": 380.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 855.0,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 4655.0
+        },
+        {
+          "crew_id": "CRW-03",
+          "role_title": "1st Assistant Camera (Focus Puller)",
+          "department": "Camera",
+          "union_local": "iatse_local_600",
+          "base_10h_rate_usd": 1150.0,
+          "hourly_rate_usd": 115.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 258.75,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1408.75
+        },
+        {
+          "crew_id": "CRW-04",
+          "role_title": "2nd Assistant Camera / Loader",
+          "department": "Camera",
+          "union_local": "iatse_local_600",
+          "base_10h_rate_usd": 780.0,
+          "hourly_rate_usd": 78.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 175.5,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 955.5
+        },
+        {
+          "crew_id": "CRW-05",
+          "role_title": "Digital Imaging Technician (DIT)",
+          "department": "Camera",
+          "union_local": "iatse_local_600",
+          "base_10h_rate_usd": 1250.0,
+          "hourly_rate_usd": 125.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 281.25,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1531.25
+        },
+        {
+          "crew_id": "CRW-06",
+          "role_title": "Chief Lighting Technician (Gaffer)",
+          "department": "Electric",
+          "union_local": "iatse_local_728",
+          "base_10h_rate_usd": 1150.0,
+          "hourly_rate_usd": 115.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 258.75,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1408.75
+        },
+        {
+          "crew_id": "CRW-07",
+          "role_title": "Best Boy Electric & Lamp Op",
+          "department": "Electric",
+          "union_local": "iatse_local_728",
+          "base_10h_rate_usd": 920.0,
+          "hourly_rate_usd": 92.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 207.0,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1127.0
+        },
+        {
+          "crew_id": "CRW-08",
+          "role_title": "Key Grip",
+          "department": "Grip",
+          "union_local": "iatse_local_80",
+          "base_10h_rate_usd": 1120.0,
+          "hourly_rate_usd": 112.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 252.0,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1372.0
+        },
+        {
+          "crew_id": "CRW-09",
+          "role_title": "Precision Rigging Grip / Russian Arm Tech",
+          "department": "Grip",
+          "union_local": "iatse_local_80",
+          "base_10h_rate_usd": 1450.0,
+          "hourly_rate_usd": 145.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 326.25,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1776.25
+        },
+        {
+          "crew_id": "CRW-10",
+          "role_title": "Production Sound Mixer",
+          "department": "Sound",
+          "union_local": "iatse_local_695",
+          "base_10h_rate_usd": 1200.0,
+          "hourly_rate_usd": 120.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 270.0,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1470.0
+        },
+        {
+          "crew_id": "CRW-11",
+          "role_title": "Heavy Lift Cinema Drone RPIC",
+          "department": "Aerial",
+          "union_local": "iatse_local_600",
+          "base_10h_rate_usd": 2100.0,
+          "hourly_rate_usd": 210.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 472.5,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 2572.5
+        },
+        {
+          "crew_id": "CRW-12",
+          "role_title": "Set Medic / Safety Officer",
+          "department": "Safety",
+          "union_local": "iatse_local_80",
+          "base_10h_rate_usd": 850.0,
+          "hourly_rate_usd": 85.0,
+          "scheduled_hours": 11.5,
+          "overtime_tier": "time_half_10h",
+          "overtime_usd": 191.25,
+          "meal_penalty_usd": 0.0,
+          "turnaround_hours": 12.5,
+          "turnaround_ok": true,
+          "total_day_cost_usd": 1041.25
+        }
+      ],
+      "scene_crew": [
+        {
+          "scene_number": 1,
+          "active_crew_ids": [
+            "CRW-01",
+            "CRW-02",
+            "CRW-03",
+            "CRW-04",
+            "CRW-05",
+            "CRW-06",
+            "CRW-07",
+            "CRW-08",
+            "CRW-09",
+            "CRW-10",
+            "CRW-11",
+            "CRW-12"
+          ],
+          "call_hhmm": "06:30",
+          "wrap_hhmm": "18:00",
+          "projected_shoot_hours": 11.5,
+          "crew_day_cost_usd": 21339.5,
+          "meal_penalty_risk": false,
+          "turnaround_ok": true
+        },
+        {
+          "scene_number": 2,
+          "active_crew_ids": [
+            "CRW-01",
+            "CRW-02",
+            "CRW-03",
+            "CRW-04",
+            "CRW-05",
+            "CRW-06",
+            "CRW-07",
+            "CRW-08",
+            "CRW-09",
+            "CRW-10",
+            "CRW-11",
+            "CRW-12"
+          ],
+          "call_hhmm": "06:30",
+          "wrap_hhmm": "18:00",
+          "projected_shoot_hours": 11.5,
+          "crew_day_cost_usd": 21339.5,
+          "meal_penalty_risk": false,
+          "turnaround_ok": true
+        }
+      ],
+      "crew_comms_token": "[CREW_COMMS: id=CRW-AUTO-E4CEA7D1 | headcount=12 | payroll=$64,018.50/$81,139.50 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
     }
   },
   "storyboard_html_path": "examples/cyberpunk_noir_2_0/storyboard_preview.html",
@@ -21198,7 +21766,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC01 | take=SC01_T1 | seed=1162514148 | qa=98.2 | status=qa_passed]",
@@ -21216,7 +21784,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-d65f680f | SC01 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-1a87845d | SC01 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
@@ -21265,6 +21833,12 @@
         "casting_hmu_compliant": true,
         "casting_hmu_reward": 1.0,
         "casting_hmu_descriptor": "[CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]",
+        "temporal_identity_compliant": true,
+        "temporal_identity_reward": 1.0,
+        "temporal_identity_descriptor": "[TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.09 | anchors=2 | verdict=locked]",
+        "crew_payroll_compliant": true,
+        "crew_payroll_reward": 1.0,
+        "crew_comms_descriptor": "[CREW_COMMS: SC01 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -21310,7 +21884,9 @@
       "dco_matrix_compliant": true,
       "audio_turnover_compliant": true,
       "equipment_rental_compliant": true,
-      "casting_hmu_compliant": true
+      "casting_hmu_compliant": true,
+      "temporal_identity_compliant": true,
+      "crew_payroll_compliant": true
     },
     {
       "scene_index": 2,
@@ -21394,7 +21970,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=7eae30bb2f34][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=10c9a2a45200][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC02 | take=SC02_T3 | seed=1266009331 | qa=98.0 | status=qa_passed]",
@@ -21412,7 +21988,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC02 | std=bt2020_pq | avg_ire=8.3 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-d65f680f | SC02 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-1a87845d | SC02 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=exterior_natural | SC02 | window=18:00 - 20:00 | noise=46.8dBA | load=123.9kW | permit=lane_closure_15day]",
@@ -21461,6 +22037,12 @@
         "casting_hmu_compliant": true,
         "casting_hmu_reward": 1.0,
         "casting_hmu_descriptor": "[CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]",
+        "temporal_identity_compliant": true,
+        "temporal_identity_reward": 1.0,
+        "temporal_identity_descriptor": "[TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.09 | anchors=1 | verdict=locked]",
+        "crew_payroll_compliant": true,
+        "crew_payroll_reward": 1.0,
+        "crew_comms_descriptor": "[CREW_COMMS: SC02 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -21505,14 +22087,16 @@
       "dco_matrix_compliant": true,
       "audio_turnover_compliant": true,
       "equipment_rental_compliant": true,
-      "casting_hmu_compliant": true
+      "casting_hmu_compliant": true,
+      "temporal_identity_compliant": true,
+      "crew_payroll_compliant": true
     }
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "6480ef28-3e21-42fb-8291-c31deda79b46",
+    "session_id": "2085642b-5b07-4c28-9e25-500ce7b163e1",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-    "timestamp": "2026-12-06T09:44:21.976180+00:00",
+    "timestamp": "2026-12-07T09:33:29.624355+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -21522,62 +22106,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-06T09:44:21.976201+00:00",
-        "end_time": "2026-12-06T09:44:21.978245+00:00",
-        "duration_ms": 2.04,
+        "start_time": "2026-12-07T09:33:29.624381+00:00",
+        "end_time": "2026-12-07T09:33:29.634641+00:00",
+        "duration_ms": 10.26,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-06T09:44:21.978262+00:00",
-        "end_time": "2026-12-06T09:44:22.016288+00:00",
-        "duration_ms": 38.03,
+        "start_time": "2026-12-07T09:33:29.634686+00:00",
+        "end_time": "2026-12-07T09:33:29.716132+00:00",
+        "duration_ms": 81.44,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-06T09:44:22.016525+00:00",
-        "end_time": "2026-12-06T09:44:22.017932+00:00",
-        "duration_ms": 1.41,
+        "start_time": "2026-12-07T09:33:29.716761+00:00",
+        "end_time": "2026-12-07T09:33:29.722212+00:00",
+        "duration_ms": 5.45,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-06T09:44:22.017945+00:00",
-        "end_time": "2026-12-06T09:44:22.018553+00:00",
-        "duration_ms": 0.61,
+        "start_time": "2026-12-07T09:33:29.722254+00:00",
+        "end_time": "2026-12-07T09:33:29.723194+00:00",
+        "duration_ms": 0.94,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-06T09:44:22.018563+00:00",
-        "end_time": "2026-12-06T09:44:22.029150+00:00",
-        "duration_ms": 10.59,
+        "start_time": "2026-12-07T09:33:29.723209+00:00",
+        "end_time": "2026-12-07T09:33:29.738133+00:00",
+        "duration_ms": 14.92,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-06T09:44:22.029160+00:00",
-        "end_time": "2026-12-06T09:44:22.029165+00:00",
-        "duration_ms": 0.0,
+        "start_time": "2026-12-07T09:33:29.738163+00:00",
+        "end_time": "2026-12-07T09:33:29.738170+00:00",
+        "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-06T09:44:22.029171+00:00",
-        "end_time": "2026-12-06T09:44:22.083121+00:00",
-        "duration_ms": 53.95,
+        "start_time": "2026-12-07T09:33:29.738178+00:00",
+        "end_time": "2026-12-07T09:33:29.839094+00:00",
+        "duration_ms": 100.91,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-06T09:44:22.349677+00:00",
-        "end_time": "2026-12-06T09:44:22.606502+00:00",
-        "duration_ms": 256.82,
+        "start_time": "2026-12-07T09:33:30.346570+00:00",
+        "end_time": "2026-12-07T09:33:30.783916+00:00",
+        "duration_ms": 437.34,
         "details": {}
       }
     ],
-    "total_duration_ms": 363.45,
+    "total_duration_ms": 651.27,
     "audit_summary": {
       "estimated_total_compute_usd": 7.7504,
       "render_budget_ceiling_usd": 50.0,
@@ -21603,10 +22187,10 @@
       "mean_delta_e_2000": 0.16,
       "max_exposure_jump_stops": 0.04,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-d65f680f | SC01 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]",
-      "archive_bag_id": "bag-d65f680f",
-      "archive_verified_count": 209,
-      "archive_payload_bytes": 729008,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-1a87845d | SC01 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]",
+      "archive_bag_id": "bag-1a87845d",
+      "archive_verified_count": 217,
+      "archive_payload_bytes": 761053,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
       "location_peak_power_kw": 123.93,
@@ -21688,7 +22272,19 @@
       "hmu_max_chair_minutes": 30,
       "sag_session_residuals_usd": 7400.0,
       "dco_residual_multiplier_usd": 867.39,
-      "casting_turnaround_ok": true
+      "casting_turnaround_ok": true,
+      "temporal_identity_token": "[TEMPORAL_IDENTITY: id=TID-AUTO-C994C74A | sim=0.97 | flicker=0.09 | locked=2/2 | anchors=3 | reserve=$2.40/$50.00 | passed=True]",
+      "temporal_mean_identity_sim": 0.97,
+      "temporal_max_flicker_index": 0.085,
+      "temporal_retake_scenes_count": 0,
+      "temporal_retake_reserve_usd": 2.4,
+      "temporal_qa_passed": true,
+      "crew_comms_token": "[CREW_COMMS: id=CRW-AUTO-E4CEA7D1 | headcount=12 | payroll=$64,018.50/$81,139.50 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]",
+      "crew_headcount": 12,
+      "crew_total_payroll_usd": 64018.5,
+      "crew_overtime_share_pct": 18.37,
+      "crew_turnaround_ok": true,
+      "walkie_channels_assigned": 8
     },
     "metadata": {
       "estimated_total_compute_usd": 7.7504,
@@ -21715,10 +22311,10 @@
       "mean_delta_e_2000": 0.16,
       "max_exposure_jump_stops": 0.04,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-d65f680f | SC01 | tier=studio_lto_perpetual | assets=209 | oxum=729008.209 | ready=true]",
-      "archive_bag_id": "bag-d65f680f",
-      "archive_verified_count": 209,
-      "archive_payload_bytes": 729008,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-1a87845d | SC01 | tier=studio_lto_perpetual | assets=217 | oxum=761053.217 | ready=true]",
+      "archive_bag_id": "bag-1a87845d",
+      "archive_verified_count": 217,
+      "archive_payload_bytes": 761053,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
       "location_peak_power_kw": 123.93,
@@ -21800,13 +22396,25 @@
       "hmu_max_chair_minutes": 30,
       "sag_session_residuals_usd": 7400.0,
       "dco_residual_multiplier_usd": 867.39,
-      "casting_turnaround_ok": true
+      "casting_turnaround_ok": true,
+      "temporal_identity_token": "[TEMPORAL_IDENTITY: id=TID-AUTO-C994C74A | sim=0.97 | flicker=0.09 | locked=2/2 | anchors=3 | reserve=$2.40/$50.00 | passed=True]",
+      "temporal_mean_identity_sim": 0.97,
+      "temporal_max_flicker_index": 0.085,
+      "temporal_retake_scenes_count": 0,
+      "temporal_retake_reserve_usd": 2.4,
+      "temporal_qa_passed": true,
+      "crew_comms_token": "[CREW_COMMS: id=CRW-AUTO-E4CEA7D1 | headcount=12 | payroll=$64,018.50/$81,139.50 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]",
+      "crew_headcount": 12,
+      "crew_total_payroll_usd": 64018.5,
+      "crew_overtime_share_pct": 18.37,
+      "crew_turnaround_ok": true,
+      "walkie_channels_assigned": 8
     },
     "artifact_checksums": {
-      "production_bundle.json": "b4f7523358feb5121cd99923ebee05e7a23217315a697395c5cdf596294d09ce",
-      "storyboard_preview.html": "3ca622833f6aff29820e30737593082687db5dcbfd256157a234025e4cf9d1a8",
-      "council_report.json": "a430612a24ae2448261440965d4519dd3b54ee993f4e1e9431759fb660315bbb",
-      "council_report.md": "97a2827ba8c6ce4fa054424417b8d73c5ac9cc9a7902d848498f149e6b43ba7e",
+      "production_bundle.json": "dd2b5e978baa56a401ed9bfe6251669bc1e2c75020645e61b5feb1ce1250a39f",
+      "storyboard_preview.html": "9a2fabbb829518d4ea1b3ff85d5b66f48d5c6f441ec16593320a3a0186d5c371",
+      "council_report.json": "1a29bec4e04454fb0a2367a9956187e41ad61a02f6da7ab060d681e0fc60d15a",
+      "council_report.md": "f8fae3efdd89a01dc67f41b42e760def190cf780155b58e00d5189c1c5db25d7",
       "timeline.edl": "a8b44145a4f25a15bcce822c129a3bec07a4da4d8d46e4244a26a1b803988c2f",
       "sequence.fcpxml": "e3e419eb032e34c6a8e5a795fb94f2d1beb84ce23ecd1ede573c5c6b1689559d",
       "shot_list.csv": "7d182397340499c1564f08a6e54bc901dae0dd6de0e0788f717bac941c9aa11b",
@@ -21844,9 +22452,9 @@
       "openexr_channel_manifest.json": "3f7f6c3629ec42afa3ddbfce8d81a4723d54be7f0951e33e1605413027150622",
       "vfx_compositing_manifest.json": "3f7f6c3629ec42afa3ddbfce8d81a4723d54be7f0951e33e1605413027150622",
       "cryptomatte_manifest.json": "930c1a2299100a87c126f5f9499f396b5f992ed1de662f41113a1c12140d9aff",
-      "nuke_composite.nk": "71ecd8e713c2e71ce0f02352e427d4d52fb69a706f7d99783c1ed397860f50dc",
-      "nuke_composite_template.nk": "71ecd8e713c2e71ce0f02352e427d4d52fb69a706f7d99783c1ed397860f50dc",
-      "nuke_comp_script.nk": "71ecd8e713c2e71ce0f02352e427d4d52fb69a706f7d99783c1ed397860f50dc",
+      "nuke_composite.nk": "e9fc56c7943116aad8c4021f108094823ea6d24c6a94dff19a32ee0562153635",
+      "nuke_composite_template.nk": "e9fc56c7943116aad8c4021f108094823ea6d24c6a94dff19a32ee0562153635",
+      "nuke_comp_script.nk": "e9fc56c7943116aad8c4021f108094823ea6d24c6a94dff19a32ee0562153635",
       "hdr10_metadata.json": "6e21f776ef077736643e0d0eff123a539d70fe7a128ca17ed3732dae4a7e36ba",
       "hlg_broadcast.xml": "03a334477954de39189d1ec818014102deb1945506fd4bf9cb34d16d71f038c1",
       "resolve_hdr_rcm.xml": "4502e0ceb858329c714312b98b747e110973e738cc6d97d4a8862884e854decd",
@@ -21858,12 +22466,12 @@
       "film_emulation_spec.json": "d77ba656c3d6020f1286b3763439ae5f36fe2ab8276fd1379f85363fdd71de91",
       "film_stock_shader.dctl": "2c7f9bb93bc4b6d47533a0f92f25890f4b15ab1b9311082fbecd6fa647d87006",
       "film_stock.ale": "21e00aa9db26f0f2b219c4e05f2242e0085e40e47581a015e4da1a117be69ec2",
-      "slate_manifest.json": "198aa518591357cf3ed9e768776d970407c7b6b99e7ceb869efcc8b0f8364a4a",
-      "asc_mhl_manifest.xml": "e4ea87792404fab108c40f17f252251a1f4f7b3cd5fdefe048c630ed430d3324",
+      "slate_manifest.json": "5dd4b62e7adb4681398aa3e9be54601152652edd8069d4592f44128b3d41d059",
+      "asc_mhl_manifest.xml": "3abc0d5644b1c5e5d798f294a44a216ee7256e61319135cfbfc9f126d30eef52",
       "clapper_slate_log.csv": "90e20bf01978114171962afc849b52ecbff2d016bd8b8b59428afa3a0fd3993b",
       "sound_sync.ale": "b1ac6d2ac2ca3cb6dd5cf6459497cbfc51e6738499db281ae6d2cf35a472a8ea",
       "flight_path.kml": "129d6d0062ecabf9f72268110e207d222f7d5d33545730d485b6b6d518671151",
-      "flight_waypoints.gpx": "ddf43836b4e49a758d31b130911d3da283c82795f1df8e6f3cc38f300d7c7c89",
+      "flight_waypoints.gpx": "f4fe17b299aa91b8a797fbf3c7a479551035d8395f02cb2d6d21798f9e4248d5",
       "drone_flight_sheet.csv": "79d85da03f21168fd0ebae24941dc17a74a5ca259b506d341f9a301785ba0779",
       "drone_flight_sheet.md": "7aa169bfd6337f4528ee490edc893cd7580b384d5f5ede02fd480596f258b6af",
       "drone_flight_manifest.json": "f5443eaa0ebb682574d65bbe31d4114e81f55d05292a34e5b5dd7ab2b506a413",
@@ -21886,8 +22494,8 @@
       "review_notes_frameio.json": "e791b728c3b27f0ae769590d83539fb08a2ba9024e69233b84fad8489c491b66",
       "review_notes.csv": "9478be1e1c5f502f930a9957ba0122c9572b1259b005549a844bbaa5a892e081",
       "client_signoff_report.md": "8af9afa41562abc1c6ee6235b4ed8f6888d2034aa85cc6c2e083b0e780c081eb",
-      "c2pa_manifest.json": "d27258e070936f2cfb8c4b83e1e370e1f25ba6a5635b0125ec598ef143572ba9",
-      "ai_disclosure_certificate.md": "7a783b6db920f33b19a1b361f95e0cd5a766afc7e47e33d3c83da9a9150592d0",
+      "c2pa_manifest.json": "e8ceedc45b4b1e69ea1d36b5a6ec00e495dacebc31f32bc52a5c8f43038adf9b",
+      "ai_disclosure_certificate.md": "2b32057daacc9e9394c1b0ec0752b80e0fba8bb770bdf8a3cafcd98b8c7402f9",
       "likeness_consent_ledger.csv": "4f77264526eb933f7ec690d38195a072cec8f45aaa90192d9dcea70adc3aa770",
       "safety_bulletin.md": "d02368ef22d3d1fddc52e07a1d07612669c85e4b8cdffb447d2bc2ad102c7719",
       "safety_jsa_matrix.csv": "84775bd806307bc80ed4db66082252d2577b73d95574564d6314496b9f963731",
@@ -21913,18 +22521,18 @@
       "motion_graphics_mogrt.json": "a79c7c9e882033605c89a34d2478270b4dffa5d2e2200f3ba3bd035c237cfb6a",
       "broadcast_supers.ass": "995c24faca01c7378a8a0163fd8f80c276d38714c67170e19af3b1ee603f953e",
       "brand_endcard_spec.md": "e84254248604677fd85e67790ba428a945fe9e8943c46b20bfb34bf923e5a5d9",
-      "production_timeline.otio": "7eae30bb2f3424a58398c070f05bc62c012b93120b3549cff3262aa861c0e53b",
-      "coherence_matrix.json": "b79c5a5ab8f67eebb46420c2516b9089d3cb9d3b7b95ff4a7c92cc044d20ab05",
-      "coherence_readiness_report.md": "b9e44fb937d95b19aebb1250b7082014221e8f74d9464a3604fdca2cc2f0198c",
+      "production_timeline.otio": "10c9a2a45200d0d6d1d1455b7c5bb64466ff961bcafd9ddf0eeb01f5cbc34f8a",
+      "coherence_matrix.json": "9e3565530941a39776656af05bc63206bcf07a30ee317f9b159c84f842b5ab61",
+      "coherence_readiness_report.md": "142c1bee9cc23188af516786c2fa7a045f785237bc359e2bedcb3c6430ab29e2",
       "render_job_manifest.json": "0126705c2bc632894b998d3dce68198ca28c1ad8c256e062c946e720fc245462",
       "take_qa_scorecard.csv": "eed189fb9ceab4d58e4d23b53799143d1828c78b82003d52572cbf90b47361fd",
       "rough_cut_assembly.sh": "c61aa6672453a6d136f7bbb942c6080d456874295665694d9fcddc04144b8a46",
       "director_treatment_lookbook.html": "d061e7879252b9293eaf3db963651a740ad27d05ff33f658c97b5b2e2c1d404c",
       "director_treatment_brief.md": "deb4a5fc2dd41aab869e1ddc322619cea4d94352942aa325b950a4080a88f899",
       "pitch_treatment_manifest.json": "d5bb7be85afe8eeed8b1bd705b29030e52bd4b1903cd391a720f5d2d83d0197c",
-      "ASSETMAP.xml": "361442c32a83311c32ca89c3ae694d1db4ef95860c139edbf5b56da62083a309",
-      "PKL.xml": "afabb9595cf96ff051fdc2e0ba74289d6f36f90b4dd89b794c6fc93f6b21f975",
-      "CPL_master.xml": "5593e6ce48ca3f6b6d66512457e4f7bead232d758f0e6d80918185c6e5fcb954",
+      "ASSETMAP.xml": "7dfa298bf572b316a604a23f78ae3af20dce564af3bd2d7aa0fffb853f9b9e61",
+      "PKL.xml": "71b73cc3d7d4a8371a5067d20cfb78187efeccc0a3503a92d5fcb56ac593779c",
+      "CPL_master.xml": "1c56c21ee7b40630c103b361e18a670c3e68c60fa901c40770b3a26239b8c97d",
       "imf_dcp_manifest.json": "cab1941fce4639a894158f7352a81251b7ffaf8668a241893d80ab31238aea77",
       "dcp_cpl_spec.md": "c1a43929bd7b27adae38e9012057a79c2c3c8c8314fe557e50deda69482b9699",
       "voice_casting_script.json": "a53dbe59b8a5bf5f490e54f40d799db28febedd636e4077d3de2a8aa52a269cb",
@@ -21933,11 +22541,11 @@
       "color_continuity_scopes.json": "17c5b59c5ba43d56d2094ce2cf801645ce71efa5d51e046cec9652fa49297b3e",
       "shot_match_cdl_deltas.csv": "6ad93193e5c98b3cbcd49259a53c7c1a26be6c93dec72a9991f695470d20ff4d",
       "finishing_scopes_qc.md": "6739113ef8f888a7d306cbe4a4aac181ec75f3962c119b54499d79478a853554",
-      "archive_vault_manifest.json": "fd8f9eeede082f9f4112a0753c4d1f7954075e71b808e19c15e1a0d49ae52254",
+      "archive_vault_manifest.json": "f3a14de6aa9467965473d49d19b7f12a74a25441946cb392ce02639269ba89bd",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "4ce3d18f217a6af941b7f08d95966a6490401ed9430e8dd03c88361a2e3d7e58",
-      "manifest-sha256.txt": "b251d03f25956b86afa8b47dfb6662ccc1f9fb35bea2bf344f9d948ee27ee3bd",
-      "agency_delivery_readme.md": "27b3a437f1eeebc28f6ac6309c199f5ff0756eacf63bacc0589adb5c5fc0edc6",
+      "bag-info.txt": "f2bc83ae3db7d05af6b2d135405922e4792629605a9afb6999ecd33a3c139e9a",
+      "manifest-sha256.txt": "4aa6cd1ac298ee31c9224af3dad46d9899e01ffa649fb53dd1c63306e553e926",
+      "agency_delivery_readme.md": "0e1634575c2113e473cd5d22a7f3f3c6a71c8c00025234db09defc80b22a38c6",
       "location_scout_manifest.json": "69473ee22ffc456c6a5ffb34f4bf420381295ea854c5c90de3a81f80dd641a34",
       "solar_shoot_windows.csv": "418583b693585fe2b96fac06d941de8aae8ef6989c7a944575c4fa2f95fe3b79",
       "tech_scout_report.md": "3293c4eb67a057de957960a5b375c20f876fada8b6e794eb66d36fa38e4af949",
@@ -21948,41 +22556,41 @@
       "camera_track_solve.chan": "352ebf161bfc81a4d63a741ca9c534becf0649cade038adccc59071808d774e7",
       "lens_distortion_table.csv": "729e386aa0793ab2817acc577ff906e1a46e82c0e930317ed018284a1cbbb5d4",
       "lens_grid_stmap_report.md": "011faa898a7430904364285d9266bad039d3bf441acb36b05d6d42824711a577",
-      "prompt_ab_benchmark.json": "dd004bca9b6639cfcd409958efa48081c617b4795797527a6516936540b531a3",
+      "prompt_ab_benchmark.json": "afc98172bd8e52e55555e78c7b31697c7f685482cd918501990fdf2b7c19f486",
       "prompt_variant_matrix.csv": "9bab6708b8cebd7bb4af516fabc06d40e9d979372a559e432952b8bb5017c3b4",
-      "prompt_coherence_report.md": "2a559f32f5e37e739881c9dce2000e0f684f7a83d517c429ce8336b539547c5f",
-      "dailies_c2c_manifest.json": "e45de328d9d96eba2ed9cef58fcecb7892a5a7e8785abd3267e3ad13e9589fcd",
+      "prompt_coherence_report.md": "edccc7820fe3b89e445c6ccc424396264f833a3fe3195fcf625bba6218fbf47b",
+      "dailies_c2c_manifest.json": "5d08cb1d512b6acad103b1e5f3ad41302e94830eb26ed4e2e7d5625b03d983b3",
       "camera_sound_report.csv": "2827ae27f9857b0001579a08fed566716d905e69d95c445b9fdd765101e1420a",
-      "script_supervisor_facing_pages.md": "d39ba874d68d4195f986bcf8e9025c7ff3a472d7064c75dc3e169a75fc8c018c",
+      "script_supervisor_facing_pages.md": "88501e64fc48845aa9c78ee5525afd2191adf0ab0c3048f27e2f21ceda35387c",
       "daily_progress_report.md": "49b2f1661a3eef71a5da121cd9dbd1a4b78c32e0e88b01648325d636d16abba0",
-      "foley_me_manifest.json": "855cbc4d47ae4309d1de1f557151b3e227e911759992761e203a89d7f1dd0284",
+      "foley_me_manifest.json": "05bd9426b821b0e9f81facf472599eb196ab97bb7a052a4e17f1b18a6548ab5c",
       "foley_cue_sheet.csv": "2b05fe2cb6e3a95068f0f595fe3fda19fc88f42cdcd98f31a19051e833e0dbaf",
       "daw_track_sheet.csv": "31b2bf5eb43d252b57d5916493f5399b10c33ba4aeb4c70a6e9c82209fa0bda0",
-      "me_international_qc_report.md": "bd7ea4ffb5d24378a6691d9b7a0a8eac2e913a8b1d309b562019e8a12cee63f7",
-      "rights_claims_manifest.json": "a7ef6bacf34a18654e38110a9ce50b3785224a13d2f4fd8545cb2299c2e56381",
+      "me_international_qc_report.md": "76d32501a8cd4f6fd3bf3d705a7c1b5d94b7efe9d0b393039c340f97e4b92ed3",
+      "rights_claims_manifest.json": "1faae6152fefd2b2bec78ce0d541c0afc0fb839e3cd492c1d878c31574f1ace4",
       "legal_supers_clearance.csv": "bd53fda9028af61a509c6486784e3ed6813811bce9b8289a8718ad0cca49ccb8",
       "music_talent_licensing_schedule.csv": "d24ea4b35a0ce422336170b8c43305f2ca4183566d97af66e40987fd471ac6a6",
-      "bla_clearcast_compliance_report.md": "6e3f6bd411b6374ca7ed2f35784ecf04a7a251279fa25a0080c4a4f56e4279c4",
-      "power_dmx_sustainability.json": "ddabd083da9f9e7a0f0599cf5b229353ccd5fdb1cdb049780885e64b5542b310",
+      "bla_clearcast_compliance_report.md": "5e6393117c43d329255a5383a3100a53f4f04949b20e84a30eb673be5e79e7db",
+      "power_dmx_sustainability.json": "0b5c1a343ebfe1584c637611106b65d8c879f1a42708d80fe505f57340cf13bc",
       "dmx512_universe_patch.csv": "45b195bf9723818f5e364b5f04801be325e323e7c070f981155f1bc5d286648f",
       "power_load_phase_schedule.csv": "5394a722c8b203a4088ba1afce0a1f6a654cf9d0cad5307d599859431edb5318",
-      "green_production_carbon_audit.md": "aff1d71db1432a9c050aee7e218d3957cf752369c807057cccf510e9c445188b",
-      "vfx_turnover_manifest.json": "fbb821e6213f26b39a3fafc2d370bc02e10038420fc6a0fd137a6a22b4cf0560",
+      "green_production_carbon_audit.md": "09660b562f2a84008eb442764eb23ad129fa788b8f33741f2054ddb1655319da",
+      "vfx_turnover_manifest.json": "9d59520756cf012530f8dff80dfe53f94b04c8ddffbce22671770459a206866a",
       "vfx_pull_list.ale": "e6bfb0d11d4d7071ffee597a4bfba8efd85cc90efbc61d7b6d8fb6a3864971ef",
       "vfx_shotgrid_bids.csv": "257bd823af04da5e9d64a32ec9c81cff4c477d61f9eaab7b75c3d2398b07c71a",
-      "vfx_turnover_brief.md": "58806bbb135d50062664cf2e9c6d76fa576aff490f2cff78c812684372d8c2cc",
-      "insurance_wrap_manifest.json": "17885a0c68adb812915b2b1d3cc4922068a1b8d0877df92c414ac02200874833",
+      "vfx_turnover_brief.md": "4999fe0b8e33a9b0267229743928675d1bf72ecb481314c92e1fed7fad2aa1b2",
+      "insurance_wrap_manifest.json": "5a0bdf29bb3fd03c386092acd8fa7670a289b41da3eb1e1dc14ae526fb04c512",
       "wrap_actuals_variance.csv": "0658c64cdbe22474a2883919334726ff5c9fb032721204e98f6ca3c1254b9d9b",
-      "guild_fringe_coi_checklist.md": "4977ac60b87a60693f5542608f02959bce4ead3f881833243d89568cdf69d884",
-      "editorial_conform_manifest.json": "47b9a61ad3cd4e0667974057e5a94bdec070c2b6f1652e951fbb3e0bcffde7eb",
-      "vast_4_2_ad_tag.xml": "83150f9c16bd91a79f48181cc0f3916a0062d376d138d8e7551b46a2dccaa57e",
+      "guild_fringe_coi_checklist.md": "d7d68ac0f103ada215267c2c1113902fb4274cf6640105939ad07e784151be08",
+      "editorial_conform_manifest.json": "11353c3519815f5d60b6769eaa2219657b1c2450a30c8deeb7534efa1e12300c",
+      "vast_4_2_ad_tag.xml": "cfe799f3579d9d359c78d646b27ad52c36e74bff1e660f81b6e2b770d6a4e26a",
       "conform_reconciliation_edl.edl": "378ca9f85f48578450af3bbb97daee33e5923a33efdefaf00dd5e9de63a34bb3",
       "channel_trafficking_matrix.csv": "61d053f5c20fe350c6f01038e3c94062a39a595103a950b5d16b2763dc5536e1",
-      "editorial_conform_brief.md": "1bb7152e88d78ae67ce16f69ec11aff7d8af3aa52d3658be20aed2ce022959a0",
-      "brand_revision_manifest.json": "5fd754c3af86241d3d97a80e00a40d5f7e3ef58adc8bbddea2baecae19f936a5",
+      "editorial_conform_brief.md": "cf6a5600dee2460bed4a15b4753f8d7cb8a3f5ffb3f4ccd896b329132a88235e",
+      "brand_revision_manifest.json": "25d7cff4d71f0ae883a448dadc87037b7add17ab99271b6a7728e171d8bdeaf4",
       "brand_safety_scorecard.csv": "1c379d9bdc314389954c2c92a1277c618b11a57a8bb0a0ecd048ec060649e421",
-      "revision_patch_audit.md": "5d17aaf496a0d03dbcde346e7f735ac04c77031bdb3a527836e4b70d44f4eeef",
-      "revision_patch_bundle.patch.json": "bd30d4814078489a1acf70e8cf2e8047fd9fb94744decc616fd552b66f830ca6",
+      "revision_patch_audit.md": "3ad5b0551280e01482a97f0532505e8a4d4c0150899b37a7f922fc07996647e3",
+      "revision_patch_bundle.patch.json": "c27c1f63ca6ac774516ae11751ba18a1ba265b61510902f787c48a54e6c3173d",
       "dco_campaign_matrix.json": "becf56c8606ebfc6bb26038ea05e16418cb87d0d4c26fe39358b35defd7e7ad8",
       "dco_trafficking_feed.csv": "f71992df9e2aee39b86e0530c0b5639ee7a0658b951e20cb4b292aeb34ca8516",
       "dco_variant_assembly.fcpxml": "ff6eccf9d695c1e38e968a432fe9f9934676408c92e9725ea0ae35c8521056f0",
@@ -21999,7 +22607,15 @@
       "sag_session_residual_ledger.csv": "419054b85b467833bb19af7004d0cf27134b71814c41782fb9d6f59662fdb24d",
       "hmu_continuity_bible.md": "54b132779419c7a15268c42dbca1ed61580814ea8a753fde46cb84c2526a803f",
       "talent_call_times_schedule.csv": "c290bc0f8305c9585db91a70266c93025f15de2924d71130dfadaedfd4f6770e",
-      "council_audit_report.json": "a430612a24ae2448261440965d4519dd3b54ee993f4e1e9431759fb660315bbb",
+      "temporal_identity_manifest.json": "fa9e137b66372f29b070cd9d835929ff512aa53d0357ddb4f6eb3ca95095f72e",
+      "cross_shot_identity_matrix.csv": "0239a5ebd7f07cb4eb238c8161360240f727fd010f63b2bcc432ec2521967ca8",
+      "temporal_retake_triage.md": "355b1bf833efe825343a4806d68f5ade98a610c988cd2305124f2fa751af974a",
+      "anchor_lineage_graph.json": "4043954bee49d991c42cec57455b98aac058c9c6fff1a663a9c75485549b6043",
+      "crew_payroll_comms_manifest.json": "036b107cf3001a099ef4adbb359cdf6d23333987c12909d34d8ecf9d871681e7",
+      "crew_deal_memos_overtime.csv": "de19937bd0f182547a011c5ce9cd6847fe84aad9735b3da418fbd7748ab1c32c",
+      "walkie_ifb_channel_plan.csv": "61c536b595d6fdb53dc3283cf25e91ad15f6f13e79c2ababe632df428940cae9",
+      "crew_wrap_payroll_summary.md": "0d9e37a1d61f7828f8c7dede2d9f9321a8cf1e08cdf9c0624af13db4fc1952bb",
+      "council_audit_report.json": "1a29bec4e04454fb0a2367a9956187e41ad61a02f6da7ab060d681e0fc60d15a",
       "storyboards/anchor1_character_turnaround.svg": "6fe05754a2307303f0026fafee912853eb5678a6122250fbdaa7e4d27a3de121",
       "storyboards/anchor2_environment_master.svg": "280a27068876a5cd81b6be8ada54eb57417fadb13b22ec65b1f9565f7dff8972",
       "storyboards/anchor3_scene_1_keyframe.svg": "0d4958438163583ed492d93a00a88392becc547a0144d874b35853cd85620678",
@@ -22017,9 +22633,9 @@
     }
   },
   "council_report": {
-    "version": "2.28.0",
+    "version": "2.29.0",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-    "timestamp": "2026-12-06T09:44:22.600692+00:00",
+    "timestamp": "2026-12-07T09:33:30.774286+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -22709,6 +23325,36 @@
           },
           {
             "severity": "info",
+            "category": "temporal_identity_delivery",
+            "message": "Temporal Identity Lock & QA deliverables verified on disk: temporal_identity_manifest.json, cross_shot_identity_matrix.csv, temporal_retake_triage.md, anchor_lineage_graph.json.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "temporal_identity_artifacts": [
+                "temporal_identity_manifest.json",
+                "cross_shot_identity_matrix.csv",
+                "temporal_retake_triage.md",
+                "anchor_lineage_graph.json"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "crew_payroll_comms_delivery",
+            "message": "Crew Payroll & Walkie Comms deliverables verified on disk: crew_payroll_comms_manifest.json, crew_deal_memos_overtime.csv, walkie_ifb_channel_plan.csv, crew_wrap_payroll_summary.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "crew_payroll_comms_artifacts": [
+                "crew_payroll_comms_manifest.json",
+                "crew_deal_memos_overtime.csv",
+                "walkie_ifb_channel_plan.csv",
+                "crew_wrap_payroll_summary.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
             "category": "continuity_blocking_schema",
             "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
             "remediation": null,
@@ -22836,13 +23482,13 @@
           {
             "severity": "info",
             "category": "otio_coherence_schema",
-            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=7eae30bb2f34..., coherence_score=100.0, shoot_day_ready=True).",
+            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=10c9a2a45200..., coherence_score=100.0, shoot_day_ready=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "schema_version": "OTIO_0.16_COMPAT",
               "track_count": 7,
-              "otio_sha256_prefix": "7eae30bb2f34"
+              "otio_sha256_prefix": "10c9a2a45200"
             }
           },
           {
@@ -22909,13 +23555,13 @@
           {
             "severity": "info",
             "category": "archive_vault_schema",
-            "message": "MasterArchiveVaultManifest verified (bag_id=bag-d65f680f, oxum=729008.209, entries=209 across 6 departments).",
+            "message": "MasterArchiveVaultManifest verified (bag_id=bag-1a87845d, oxum=761053.217, entries=217 across 6 departments).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
-              "bag_id": "bag-d65f680f",
-              "payload_oxum": "729008.209",
-              "entries_count": 209
+              "bag_id": "bag-1a87845d",
+              "payload_oxum": "761053.217",
+              "entries_count": 217
             }
           },
           {
@@ -23133,9 +23779,37 @@
               "turnaround_ok": true,
               "all_c2pa_consented": true
             }
+          },
+          {
+            "severity": "info",
+            "category": "temporal_identity_schema",
+            "message": "MasterTemporalIdentityManifest verified (id=TID-AUTO-C994C74A, anchors=3, sim=0.970, flicker=0.085, reserve=$2.40).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "manifest_id": "TID-AUTO-C994C74A",
+              "anchors_count": 3,
+              "mean_identity_similarity": 0.97,
+              "max_flicker_index": 0.085,
+              "temporal_qa_passed": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "crew_payroll_comms_schema",
+            "message": "MasterCrewPayrollCommsManifest verified (id=CRW-AUTO-E4CEA7D1, headcount=12, payroll=$64,018, channels=8, turnaround_ok=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "manifest_id": "CRW-AUTO-E4CEA7D1",
+              "headcount": 12,
+              "total_crew_payroll_usd": 64018.5,
+              "walkie_channels_count": 8,
+              "all_turnaround_ok": true
+            }
           }
         ],
-        "summary": "FDE review completed with score 25.0/25.0. 81 findings."
+        "summary": "FDE review completed with score 25.0/25.0. 85 findings."
       },
       {
         "persona": "council-agent-engineer",
@@ -23381,7 +24055,7 @@
           {
             "severity": "info",
             "category": "archive_vault_schema_compliance",
-            "message": "RFC 8493 Archive Vault contract verified (bag=bag-d65f680f, oxum=729008.209, artifacts=209).",
+            "message": "RFC 8493 Archive Vault contract verified (bag=bag-1a87845d, oxum=761053.217, artifacts=217).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -23532,6 +24206,38 @@
           },
           {
             "severity": "info",
+            "category": "temporal_identity_schema_compliance",
+            "message": "Temporal Identity Lock & QA contract verified (anchors=3, sim=0.970, flicker=0.085, qa_passed=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "crew_payroll_comms_schema_compliance",
+            "message": "Crew Payroll & Walkie Comms contract verified (headcount=12, channels=8, turnaround_ok=True, union_parity=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk16_temporal_identity_coherence",
+            "message": "OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS coherence check passed.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk17_crew_payroll_coherence",
+            "message": "OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "audit_report_continuity_and_review_compliance",
             "message": "Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 2 scene(s).",
             "remediation": null,
@@ -23654,6 +24360,14 @@
             "severity": "info",
             "category": "audit_report_equipment_rental_and_casting_hmu_compliance",
             "message": "Bundle audit_reports verified equipment_rental_compliant=True and casting_hmu_compliant=True across 2 scene(s).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "audit_report_temporal_identity_and_crew_payroll_compliance",
+            "message": "Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across 2 scene(s).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -24339,6 +25053,36 @@
           },
           {
             "severity": "info",
+            "category": "domain_temporal_identity_calibration",
+            "message": "Temporal Identity Lock calibrated for 'automotive_robotics' (mean_sim=0.970, target>=0.90, flicker=0.085, reserve=$2.40).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "automotive_robotics",
+              "mean_identity_similarity": 0.97,
+              "max_flicker_index": 0.085,
+              "estimated_retake_reserve_usd": 2.4,
+              "temporal_qa_passed": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_crew_payroll_calibration",
+            "message": "Crew Payroll & Walkie Comms calibrated for 'automotive_robotics' (mode=union, headcount=12, payroll=$64,018/$81,140, turnaround_ok=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "automotive_robotics",
+              "headcount": 12,
+              "total_crew_payroll_usd": 64018.5,
+              "aicp_section_b_cap_usd": 81139.5,
+              "union_signatory_parity_ok": true,
+              "all_turnaround_ok": true,
+              "emergency_channel_aligned": true
+            }
+          },
+          {
+            "severity": "info",
             "category": "domain_cross_alignment",
             "message": "Domain cross-alignment verified: explicit domain_archetype 'automotive_robotics' matches strategic brief classification.",
             "remediation": null,
@@ -24759,6 +25503,22 @@
           },
           {
             "severity": "info",
+            "category": "animatic_temporal_identity_hud",
+            "message": "Temporal Identity & Drift QA HUD verified (#btn-temporal-identity-animatic / #modal-temporal-identity / #temporal-identity-drift-svg / Command Palette 'temporalidentity' / [F8]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_crew_payroll_hud",
+            "message": "Crew Roster, Overtime Waterfall & Walkie Comms HUD verified (#btn-crew-payroll-animatic / #modal-crew-payroll-comms / #crew-overtime-walkie-svg / Command Palette 'crewpayroll' / [F9]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_cross_cutting_badges_palette",
             "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
             "remediation": null,
@@ -24800,7 +25560,7 @@
           {
             "severity": "info",
             "category": "animatic_hotkey_collision",
-            "message": "Zero duplicate JS keydown hotkey bindings verified across 86 key checks.",
+            "message": "Zero duplicate JS keydown hotkey bindings verified across 88 key checks.",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -25025,6 +25785,22 @@
             "severity": "info",
             "category": "ux_casting_hmu_readiness",
             "message": "Casting/HMU Chair-Time & Turnaround UX telemetry verified (hmu_max_chair=30m, turnaround_ok=True, looks=2).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_temporal_identity_readiness",
+            "message": "Temporal Identity & Drift QA UX telemetry verified (mean_sim=0.970, max_flicker=0.085, anchors=3).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_crew_payroll_comms_readiness",
+            "message": "Crew Overtime Waterfall & Walkie Comms UX telemetry verified (channels=8, ot=18.4%, turnaround_ok=True, emg_aligned=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -26090,6 +26866,56 @@
           "omni_director/tools/archive_vault.py",
           "omni_director/tools/html_compiler.py",
           "omni_director/tools/html_hud_v228.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/tools/__init__.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P1",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-057",
+        "title": "Temporal Identity Lock & Multi-Clip Consistency QA",
+        "problem_statement": "AI directors, VFX supervisors, and finishing colorists for 'Cyberpunk Neon-Lit High-Speed Electric M' lack a deterministic cross-shot temporal identity & flicker QA engine that binds <image_1..3> reference anchors, tracks cosine similarity and Delta-E lock budgets, enforces boundary EV continuity, and caps estimated retake reserves within Render Economics headroom.",
+        "proposed_solution": "Implement IdentityAnchorClassEnum, TemporalArtifactRiskEnum, TemporalQaVerdictEnum, IdentityAnchorBudgetSpec, SceneTemporalIdentitySpec, and MasterTemporalIdentityManifest schemas (master_temporal_identity / scene.temporal_identity_spec); omni_director.tools.temporal_identity_qa (format_temporal_identity_token, compile_temporal_identity_manifest, export_temporal_identity_json, export_cross_shot_identity_matrix_csv, export_temporal_retake_triage_md, export_anchor_lineage_graph_json, export_temporal_identity_bundle); 6-domain calibration via get_domain_temporal_identity_profile(); [TEMPORAL_IDENTITY: ...] telemetry token stripping; OTIO TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS (CHK-16) coherence check; and the Temporal Identity & Drift QA HUD (#modal-temporal-identity, #btn-temporal-identity-animatic, #temporal-identity-drift-svg, Command Palette 'temporalidentity', hotkey 'F8').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/temporal_identity_qa.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v229.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/tools/__init__.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-058",
+        "title": "Below-the-Line Crew Roster, Union Deal Memos, Overtime Waterfall & Set Walkie/IFB Comms",
+        "problem_statement": "Line producers, 1st ADs, UPMs, and production coordinators for 'Cyberpunk Neon-Lit High-Speed Electric M' lack an automated below-the-line crew payroll and radio comms planner that calculates 8h/10h/12h/14h overtime waterfalls, validates union signatory parity and turnaround windows, checks AICP Section B headroom, and assigns CTCSS-isolated walkie/IFB channels with emergency safety override.",
+        "proposed_solution": "Implement CrewUnionLocalEnum, OvertimeTierEnum, CommsChannelScopeEnum, CrewDealMemoSpec, WalkieChannelAssignmentSpec, SceneCrewCommsSpec, and MasterCrewPayrollCommsManifest schemas (master_crew_payroll_comms / scene.crew_comms_spec); omni_director.tools.crew_payroll_comms (format_crew_comms_token, compile_crew_payroll_comms_manifest, export_crew_payroll_comms_json, export_crew_deal_memos_csv, export_walkie_ifb_channel_plan_csv, export_crew_wrap_payroll_summary_md, export_crew_payroll_comms_bundle); 6-domain calibration via get_domain_crew_payroll_comms_profile(); [CREW_COMMS: ...] telemetry token stripping; OTIO CREW_PAYROLL_VS_AICP_SAFETY (CHK-17) coherence check; and the Below-the-Line Crew & Walkie Comms HUD (#modal-crew-payroll-comms, #btn-crew-payroll-animatic, #crew-overtime-walkie-svg, Command Palette 'crewpayroll', hotkey 'F9').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/crew_payroll_comms.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v229.py",
           "omni_director/agents/agent.py",
           "omni_director/agents/council.py",
           "omni_director/tools/nle_export.py",

@@ -96,6 +96,9 @@ from omni_director.presets import (
     get_domain_equipment_rental_profile,
     get_domain_casting_hmu_profile,
     hydrate_equipment_rental_and_casting_hmu_specs,
+    get_domain_temporal_identity_profile,
+    get_domain_crew_payroll_comms_profile,
+    hydrate_temporal_identity_and_crew_comms_specs,
     get_domain_accessibility_spec,
     get_domain_imf_dcp_profile,
     get_domain_optical_lens,
@@ -509,6 +512,21 @@ from omni_director.schemas import (
     HmuLookContinuitySpec,
     SceneCastingHmuSpec,
     MasterCastingHmuManifest,
+    # PM-FEAT-057: Temporal Identity Lock & Multi-Clip Consistency QA
+    IdentityAnchorClassEnum,
+    TemporalArtifactRiskEnum,
+    TemporalQaVerdictEnum,
+    IdentityAnchorBudgetSpec,
+    SceneTemporalIdentitySpec,
+    MasterTemporalIdentityManifest,
+    # PM-FEAT-058: Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix
+    CrewUnionLocalEnum,
+    OvertimeTierEnum,
+    CommsChannelScopeEnum,
+    CrewDealMemoSpec,
+    WalkieChannelAssignmentSpec,
+    SceneCrewCommsSpec,
+    MasterCrewPayrollCommsManifest,
     load_bible_from_json,
 )
 from omni_director.telemetry import (
@@ -1104,6 +1122,31 @@ from omni_director.tools import (
     build_v228_hud_html,
     build_v228_hud_js,
     build_v228_hud_bundle,
+    # Temporal Identity Lock, Anchor Lineage & Retake Triage (PM-FEAT-057)
+    format_temporal_identity_token,
+    compile_temporal_identity_manifest,
+    synthesize_temporal_identity_manifest,
+    export_temporal_identity_json,
+    export_cross_shot_identity_matrix_csv,
+    export_temporal_retake_triage_md,
+    export_anchor_lineage_graph_json,
+    export_temporal_identity_bundle,
+    # Crew Payroll, Union Deal Memos & Walkie/IFB Comms Plan (PM-FEAT-058)
+    format_crew_comms_token,
+    compile_crew_payroll_comms_manifest,
+    synthesize_crew_payroll_comms_manifest,
+    export_crew_payroll_comms_json,
+    export_crew_deal_memos_csv,
+    export_walkie_ifb_channel_plan_csv,
+    export_crew_wrap_payroll_summary_md,
+    export_crew_payroll_comms_bundle,
+    # Dark-Room Cinema v2.29.0 HUD (PM-FEAT-057 & PM-FEAT-058)
+    synthesize_v229_temporal_identity_state,
+    synthesize_v229_crew_payroll_state,
+    build_v229_hud_css,
+    build_v229_hud_html,
+    build_v229_hud_js,
+    build_v229_hud_bundle,
 )
 from omni_director.tools.motion_graphics import (
     compile_motion_graphics_manifest,
@@ -1131,7 +1174,7 @@ from omni_director.tools.otio_coherence import (
     reconcile_cross_department_conflicts,
 )
 
-__version__ = "2.28.0"
+__version__ = "2.29.0"
 
 __all__ = [
     # Top-Level Runner & Config
@@ -1187,6 +1230,9 @@ __all__ = [
     "get_domain_equipment_rental_profile",
     "get_domain_casting_hmu_profile",
     "hydrate_equipment_rental_and_casting_hmu_specs",
+    "get_domain_temporal_identity_profile",
+    "get_domain_crew_payroll_comms_profile",
+    "hydrate_temporal_identity_and_crew_comms_specs",
     "get_domain_accessibility_spec",
     "get_domain_imf_dcp_profile",
     "get_domain_optical_lens",
@@ -2216,6 +2262,44 @@ __all__ = [
     "build_v228_hud_html",
     "build_v228_hud_js",
     "build_v228_hud_bundle",
+    # Temporal Identity Lock, Anchor Lineage & Retake Triage (PM-FEAT-057)
+    "IdentityAnchorClassEnum",
+    "TemporalArtifactRiskEnum",
+    "TemporalQaVerdictEnum",
+    "IdentityAnchorBudgetSpec",
+    "SceneTemporalIdentitySpec",
+    "MasterTemporalIdentityManifest",
+    "format_temporal_identity_token",
+    "compile_temporal_identity_manifest",
+    "synthesize_temporal_identity_manifest",
+    "export_temporal_identity_json",
+    "export_cross_shot_identity_matrix_csv",
+    "export_temporal_retake_triage_md",
+    "export_anchor_lineage_graph_json",
+    "export_temporal_identity_bundle",
+    # Crew Payroll, Union Deal Memos & Walkie/IFB Comms Plan (PM-FEAT-058)
+    "CrewUnionLocalEnum",
+    "OvertimeTierEnum",
+    "CommsChannelScopeEnum",
+    "CrewDealMemoSpec",
+    "WalkieChannelAssignmentSpec",
+    "SceneCrewCommsSpec",
+    "MasterCrewPayrollCommsManifest",
+    "format_crew_comms_token",
+    "compile_crew_payroll_comms_manifest",
+    "synthesize_crew_payroll_comms_manifest",
+    "export_crew_payroll_comms_json",
+    "export_crew_deal_memos_csv",
+    "export_walkie_ifb_channel_plan_csv",
+    "export_crew_wrap_payroll_summary_md",
+    "export_crew_payroll_comms_bundle",
+    # Dark-Room Cinema v2.29.0 HUD (PM-FEAT-057 & PM-FEAT-058)
+    "synthesize_v229_temporal_identity_state",
+    "synthesize_v229_crew_payroll_state",
+    "build_v229_hud_css",
+    "build_v229_hud_html",
+    "build_v229_hud_js",
+    "build_v229_hud_bundle",
     # Prompt Auditor Clean Prose & Inter-Scene Continuity
     "audit_bible_inter_scene_continuity",
     "compile_clean_omni_prompt",

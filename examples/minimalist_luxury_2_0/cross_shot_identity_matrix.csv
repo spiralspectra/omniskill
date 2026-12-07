@@ -1,0 +1,3 @@
+manifest_id,scene_index,bound_anchor_ids,identity_similarity_score,min_cosine_sim_target,predicted_flicker_index,boundary_exposure_delta_ev,delta_e_lock,motion_velocity_risk,verdict,retake_escalation_action
+TID-LUXU-151FFB4A,1,<image_1>;<image_2>,0.971,0.920,0.055,0.050,2.00,morphing,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-LUXU-151FFB4A,2,<image_3>,0.975,0.920,0.055,0.045,2.00,morphing,locked,"NONE (Identity, flicker, and exposure boundary locked)."

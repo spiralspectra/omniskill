@@ -1,0 +1,65 @@
+{
+  "manifest_id": "TID-LUXU-151FFB4A",
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "domain_archetype": "luxury_fashion",
+  "mean_identity_similarity": 0.973,
+  "max_flicker_index": 0.055,
+  "locked_scenes_count": 2,
+  "retake_flagged_scenes": [],
+  "estimated_retake_reserve_usd": 1.8,
+  "temporal_qa_passed": true,
+  "anchor_budgets": [
+    {
+      "anchor_id": "<image_1>",
+      "anchor_class": "character_face",
+      "min_cosine_sim": 0.92,
+      "predicted_cosine_sim": 0.958,
+      "delta_e_lock": 2.0,
+      "notes": "Hero Character Turnaround Reference Sheet"
+    },
+    {
+      "anchor_id": "<image_2>",
+      "anchor_class": "environment_architecture",
+      "min_cosine_sim": 0.92,
+      "predicted_cosine_sim": 0.956,
+      "delta_e_lock": 2.0,
+      "notes": "Master Architectural Environment Anchor"
+    },
+    {
+      "anchor_id": "<image_3>",
+      "anchor_class": "hero_product",
+      "min_cosine_sim": 0.92,
+      "predicted_cosine_sim": 0.954,
+      "delta_e_lock": 2.0,
+      "notes": "Scene 1 Composition Keyframe"
+    }
+  ],
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "bound_anchor_ids": [
+        "<image_1>",
+        "<image_2>"
+      ],
+      "identity_similarity_score": 0.971,
+      "predicted_flicker_index": 0.055,
+      "boundary_exposure_delta_ev": 0.05,
+      "motion_velocity_risk": "morphing",
+      "retake_escalation_action": "NONE (Identity, flicker, and exposure boundary locked).",
+      "verdict": "locked"
+    },
+    {
+      "scene_index": 2,
+      "bound_anchor_ids": [
+        "<image_3>"
+      ],
+      "identity_similarity_score": 0.975,
+      "predicted_flicker_index": 0.055,
+      "boundary_exposure_delta_ev": 0.045,
+      "motion_velocity_risk": "morphing",
+      "retake_escalation_action": "NONE (Identity, flicker, and exposure boundary locked).",
+      "verdict": "locked"
+    }
+  ],
+  "temporal_identity_token": "[TEMPORAL_IDENTITY: id=TID-LUXU-151FFB4A | sim=0.97 | flicker=0.06 | locked=2/2 | anchors=3 | reserve=$1.80/$50.00 | passed=True]"
+}

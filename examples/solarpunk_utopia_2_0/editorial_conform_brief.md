@@ -1,6 +1,6 @@
 # Online Editorial Conform & Multi-Channel Trafficking Brief — `ARCH6415786H`
 
-- **Manifest Version**: `2.28.0`
+- **Manifest Version**: `2.29.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Ad-ID Root**: `ARCH6415786H`
 - **Broadcast Leader**: Head Slate `00:59:50:00` | 2-Pop `00:59:58:00` | FFOA `01:00:00:00`

@@ -1,0 +1,5 @@
+manifest_id,scene_index,bound_anchor_ids,identity_similarity_score,min_cosine_sim_target,predicted_flicker_index,boundary_exposure_delta_ev,delta_e_lock,motion_velocity_risk,verdict,retake_escalation_action
+TID-LUXU-34BB0326,1,<image_1>,0.937,0.920,0.062,0.050,2.00,morphing,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-LUXU-34BB0326,2,<image_2>;End_Frame_01.png,0.939,0.920,0.066,0.024,2.00,morphing,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-LUXU-34BB0326,3,<image_3>;End_Frame_02.png,0.935,0.920,0.066,0.043,2.00,morphing,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-LUXU-34BB0326,4,<image_3>;End_Frame_03.png,0.939,0.920,0.066,0.034,2.00,morphing,locked,"NONE (Identity, flicker, and exposure boundary locked)."

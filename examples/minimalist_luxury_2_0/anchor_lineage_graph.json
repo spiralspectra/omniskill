@@ -1,0 +1,66 @@
+{
+  "manifest_id": "TID-LUXU-151FFB4A",
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "domain_archetype": "luxury_fashion",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "three_anchor_ceiling_respected": true,
+  "nodes": [
+    {
+      "node_id": "<image_1>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "character_face",
+      "min_cosine_sim": 0.92,
+      "predicted_cosine_sim": 0.958,
+      "delta_e_lock": 2.0
+    },
+    {
+      "node_id": "<image_2>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "environment_architecture",
+      "min_cosine_sim": 0.92,
+      "predicted_cosine_sim": 0.956,
+      "delta_e_lock": 2.0
+    },
+    {
+      "node_id": "<image_3>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "hero_product",
+      "min_cosine_sim": 0.92,
+      "predicted_cosine_sim": 0.954,
+      "delta_e_lock": 2.0
+    },
+    {
+      "node_id": "SC01",
+      "node_type": "scene",
+      "scene_index": 1,
+      "identity_similarity_score": 0.971,
+      "predicted_flicker_index": 0.055,
+      "verdict": "locked"
+    },
+    {
+      "node_id": "SC02",
+      "node_type": "scene",
+      "scene_index": 2,
+      "identity_similarity_score": 0.975,
+      "predicted_flicker_index": 0.055,
+      "verdict": "locked"
+    }
+  ],
+  "edges": [
+    {
+      "source": "<image_1>",
+      "target": "SC01",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_2>",
+      "target": "SC01",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_3>",
+      "target": "SC02",
+      "relation": "anchors_identity"
+    }
+  ]
+}

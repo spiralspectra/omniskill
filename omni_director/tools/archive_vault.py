@@ -29,8 +29,6 @@ def _compute_retention_expiry_map() -> Dict[ArchiveRetentionTierEnum, str]:
     }
 
 
-_RETENTION_EXPIRY_MAP: Dict[ArchiveRetentionTierEnum, str] = _compute_retention_expiry_map()
-
 _BAG_TAG_FILENAMES: frozenset[str] = frozenset({
     "bag-info.txt",
     "manifest-sha256.txt",
@@ -304,6 +302,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "sag_session_residual_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "hmu_continuity_bible.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "talent_call_times_schedule.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    # PM-FEAT-057: Temporal Identity Consistency, Cross-Shot Anchor Drift & Retake Triage
+    "temporal_identity_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "cross_shot_identity_matrix.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "temporal_retake_triage.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "anchor_lineage_graph.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-058: Crew Payroll, Deal Memos, Turnaround Penalties & Walkie/IFB Comms
+    "crew_payroll_comms_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "crew_deal_memos_overtime.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "walkie_ifb_channel_plan.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "crew_wrap_payroll_summary.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -478,13 +486,7 @@ def compile_archive_vault_manifest(
     tier = _resolve_retention_tier(bible, domain_profile)
     rights_expiry = _resolve_rights_expiry(bible, tier)
 
-    extra_artifacts = (
-        "color_continuity_scopes.json",
-        "shot_match_cdl_deltas.csv",
-        "finishing_scopes_qc.md",
-        "agency_delivery_readme.md",
-    )
-    catalog_names: List[str] = list(dict.fromkeys([*KNOWN_PRODUCTION_ARTIFACTS, *extra_artifacts]))
+    catalog_names: List[str] = list(dict.fromkeys(KNOWN_PRODUCTION_ARTIFACTS))
 
     entries: List[ArchiveVaultEntrySpec] = []
     if output_dir is not None:

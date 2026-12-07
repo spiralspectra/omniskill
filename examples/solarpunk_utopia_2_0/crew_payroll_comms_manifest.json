@@ -1,0 +1,276 @@
+{
+  "manifest_id": "CRW-ARCH-EFFC693A",
+  "project_title": "Solarpunk Architectural Sanctuary Featur",
+  "domain_archetype": "architectural_sanctuary",
+  "headcount": 8,
+  "union_signatory_parity_ok": true,
+  "total_crew_payroll_usd": 35535.0,
+  "overtime_share_pct": 13.04,
+  "aicp_section_b_cap_usd": 46930.0,
+  "all_turnaround_ok": true,
+  "emergency_channel_aligned": true,
+  "walkie_channels": [
+    {
+      "channel_number": 1,
+      "label": "Production Main / AD Coordination (Architectural Sanctuary)",
+      "scope": "ad_coordination",
+      "ctcss_privacy_code": "CTCSS 103.5 Hz",
+      "primary_users": [
+        "1st AD",
+        "Line Producer",
+        "2nd AD",
+        "Script Supervisor"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 2,
+      "label": "Camera Dept & Video Village (Architectural Sanctuary)",
+      "scope": "camera_dit",
+      "ctcss_privacy_code": "CTCSS 110.9 Hz",
+      "primary_users": [
+        "DP",
+        "1st AC",
+        "2nd AC",
+        "DIT"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 3,
+      "label": "Grip, Rigging & Dolly / Crane (Architectural Sanctuary)",
+      "scope": "grip_rigging",
+      "ctcss_privacy_code": "CTCSS 118.8 Hz",
+      "primary_users": [
+        "Key Grip",
+        "Rigging Grips",
+        "Dolly/Crane Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 4,
+      "label": "Electric, Lighting & DMX512 (Architectural Sanctuary)",
+      "scope": "electric_dimmer",
+      "ctcss_privacy_code": "CTCSS 127.3 Hz",
+      "primary_users": [
+        "Gaffer",
+        "Best Boy Electric",
+        "DMX Board Op"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 5,
+      "label": "Art, Props, Wardrobe & HMU (Architectural Sanctuary)",
+      "scope": "art_hmu",
+      "ctcss_privacy_code": "CTCSS 136.5 Hz",
+      "primary_users": [
+        "Stylist",
+        "Key HMU",
+        "Prop Master"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 6,
+      "label": "Transpo, Aerial Drone & Basecamp (Architectural Sanctuary)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 146.2 Hz",
+      "primary_users": [
+        "Transpo Captain",
+        "Drone RPIC",
+        "Basecamp PA"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 7,
+      "label": "Sound Mixer & Comtek IFB Feed (Architectural Sanctuary)",
+      "scope": "open_production",
+      "ctcss_privacy_code": "CTCSS 156.7 Hz",
+      "primary_users": [
+        "Sound Mixer",
+        "Boom Op",
+        "Client IFB Feed"
+      ],
+      "emergency_override": false
+    },
+    {
+      "channel_number": 9,
+      "label": "CH-09 SAFETY — Medic / Fire / E-Stop Priority",
+      "scope": "safety_emergency",
+      "ctcss_privacy_code": "CSQ OPEN (Priority Override)",
+      "primary_users": [
+        "1st AD",
+        "Set Medic / EMT-P",
+        "Unit Safety Officer",
+        "E-Stop Marshals"
+      ],
+      "emergency_override": true
+    }
+  ],
+  "deal_memos": [
+    {
+      "crew_id": "CRW-01",
+      "role_title": "1st Assistant Director",
+      "department": "Production",
+      "union_local": "iatse_local_80",
+      "base_10h_rate_usd": 1450.0,
+      "hourly_rate_usd": 145.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 217.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1667.5
+    },
+    {
+      "crew_id": "CRW-02",
+      "role_title": "Director of Photography",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 4200.0,
+      "hourly_rate_usd": 420.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 630.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 4830.0
+    },
+    {
+      "crew_id": "CRW-03",
+      "role_title": "1st AC (Tilt-Shift Geometry)",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 1600.0,
+      "hourly_rate_usd": 160.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 240.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1840.0
+    },
+    {
+      "crew_id": "CRW-04",
+      "role_title": "Gaffer (Natural Light & BESS)",
+      "department": "Electric",
+      "union_local": "iatse_local_728",
+      "base_10h_rate_usd": 1550.0,
+      "hourly_rate_usd": 155.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 232.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1782.5
+    },
+    {
+      "crew_id": "CRW-05",
+      "role_title": "Key Grip & Hydraulic Dolly Op",
+      "department": "Grip",
+      "union_local": "iatse_local_80",
+      "base_10h_rate_usd": 1550.0,
+      "hourly_rate_usd": 155.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 232.5,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1782.5
+    },
+    {
+      "crew_id": "CRW-06",
+      "role_title": "Aerial Drone RPIC (Part 107)",
+      "department": "Aerial",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 2200.0,
+      "hourly_rate_usd": 220.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 330.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 2530.0
+    },
+    {
+      "crew_id": "CRW-07",
+      "role_title": "DIT / ACES Colorist",
+      "department": "Camera",
+      "union_local": "iatse_local_600",
+      "base_10h_rate_usd": 1600.0,
+      "hourly_rate_usd": 160.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 240.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1840.0
+    },
+    {
+      "crew_id": "CRW-08",
+      "role_title": "Production Sound / RIR Recordist",
+      "department": "Sound",
+      "union_local": "iatse_local_695",
+      "base_10h_rate_usd": 1300.0,
+      "hourly_rate_usd": 130.0,
+      "scheduled_hours": 11.0,
+      "overtime_tier": "time_half_10h",
+      "overtime_usd": 195.0,
+      "meal_penalty_usd": 0.0,
+      "turnaround_hours": 13.0,
+      "turnaround_ok": true,
+      "total_day_cost_usd": 1495.0
+    }
+  ],
+  "scene_crew": [
+    {
+      "scene_number": 1,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08"
+      ],
+      "call_hhmm": "07:00",
+      "wrap_hhmm": "18:00",
+      "projected_shoot_hours": 11.0,
+      "crew_day_cost_usd": 17767.5,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    },
+    {
+      "scene_number": 2,
+      "active_crew_ids": [
+        "CRW-01",
+        "CRW-02",
+        "CRW-03",
+        "CRW-04",
+        "CRW-05",
+        "CRW-06",
+        "CRW-07",
+        "CRW-08"
+      ],
+      "call_hhmm": "07:00",
+      "wrap_hhmm": "18:00",
+      "projected_shoot_hours": 11.0,
+      "crew_day_cost_usd": 17767.5,
+      "meal_penalty_risk": false,
+      "turnaround_ok": true
+    }
+  ],
+  "crew_comms_token": "[CREW_COMMS: id=CRW-ARCH-EFFC693A | headcount=8 | payroll=$35,535.00/$46,930.00 | ot=13.0% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
+}

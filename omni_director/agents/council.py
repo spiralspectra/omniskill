@@ -59,6 +59,8 @@ from omni_director.presets import (
     get_domain_audio_turnover_profile,
     get_domain_equipment_rental_profile,
     get_domain_casting_hmu_profile,
+    get_domain_temporal_identity_profile,
+    get_domain_crew_payroll_comms_profile,
 )
 from omni_director.schemas import (
     BrandSafetySeverityEnum,
@@ -79,6 +81,7 @@ from omni_director.schemas import (
     SENIOR_PM_PERSONA_PROMPT,
     SolarWindowSuitabilityEnum,
     SpatialClearanceStatusEnum,
+    TemporalQaVerdictEnum,
     WrapVarianceStatusEnum,
     load_bible_from_json,
     __version__,
@@ -1890,6 +1893,89 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v228.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P1",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-057",
+                title="Temporal Identity Lock & Multi-Clip Consistency QA",
+                problem_statement=(
+                    f"AI directors, VFX supervisors, and finishing colorists{project_ctx} lack a deterministic "
+                    "cross-shot temporal identity & flicker QA engine that binds <image_1..3> reference anchors, "
+                    "tracks cosine similarity and Delta-E lock budgets, enforces boundary EV continuity, and "
+                    "caps estimated retake reserves within Render Economics headroom."
+                ),
+                proposed_solution=(
+                    "Implement IdentityAnchorClassEnum, TemporalArtifactRiskEnum, TemporalQaVerdictEnum, "
+                    "IdentityAnchorBudgetSpec, SceneTemporalIdentitySpec, and MasterTemporalIdentityManifest "
+                    "schemas (master_temporal_identity / scene.temporal_identity_spec); "
+                    "omni_director.tools.temporal_identity_qa (format_temporal_identity_token, "
+                    "compile_temporal_identity_manifest, export_temporal_identity_json, "
+                    "export_cross_shot_identity_matrix_csv, export_temporal_retake_triage_md, "
+                    "export_anchor_lineage_graph_json, export_temporal_identity_bundle); "
+                    "6-domain calibration via get_domain_temporal_identity_profile(); [TEMPORAL_IDENTITY: ...] "
+                    "telemetry token stripping; OTIO TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS (CHK-16) coherence check; "
+                    "and the Temporal Identity & Drift QA HUD (#modal-temporal-identity, "
+                    "#btn-temporal-identity-animatic, #temporal-identity-drift-svg, Command Palette 'temporalidentity', hotkey 'F8')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/temporal_identity_qa.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v229.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-058",
+                title="Below-the-Line Crew Roster, Union Deal Memos, Overtime Waterfall & Set Walkie/IFB Comms",
+                problem_statement=(
+                    f"Line producers, 1st ADs, UPMs, and production coordinators{project_ctx} lack an automated "
+                    "below-the-line crew payroll and radio comms planner that calculates 8h/10h/12h/14h overtime "
+                    "waterfalls, validates union signatory parity and turnaround windows, checks AICP Section B "
+                    "headroom, and assigns CTCSS-isolated walkie/IFB channels with emergency safety override."
+                ),
+                proposed_solution=(
+                    "Implement CrewUnionLocalEnum, OvertimeTierEnum, CommsChannelScopeEnum, CrewDealMemoSpec, "
+                    "WalkieChannelAssignmentSpec, SceneCrewCommsSpec, and MasterCrewPayrollCommsManifest schemas "
+                    "(master_crew_payroll_comms / scene.crew_comms_spec); omni_director.tools.crew_payroll_comms "
+                    "(format_crew_comms_token, compile_crew_payroll_comms_manifest, export_crew_payroll_comms_json, "
+                    "export_crew_deal_memos_csv, export_walkie_ifb_channel_plan_csv, "
+                    "export_crew_wrap_payroll_summary_md, export_crew_payroll_comms_bundle); "
+                    "6-domain calibration via get_domain_crew_payroll_comms_profile(); [CREW_COMMS: ...] "
+                    "telemetry token stripping; OTIO CREW_PAYROLL_VS_AICP_SAFETY (CHK-17) coherence check; "
+                    "and the Below-the-Line Crew & Walkie Comms HUD (#modal-crew-payroll-comms, "
+                    "#btn-crew-payroll-animatic, #crew-overtime-walkie-svg, Command Palette 'crewpayroll', hotkey 'F9')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/crew_payroll_comms.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v229.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -4771,6 +4857,213 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Temporal Identity Lock & Multi-Clip Consistency QA deliverables (PM-FEAT-057)
+            ti_candidates = [
+                "temporal_identity_manifest.json",
+                "cross_shot_identity_matrix.csv",
+                "temporal_retake_triage.md",
+                "anchor_lineage_graph.json",
+            ]
+            ti_items = [name for name in ti_candidates if (eval_dir / name).is_file()]
+            if ti_items:
+                missing_ti = [name for name in ti_candidates if name not in ti_items]
+                ti_invalid_reasons: List[str] = []
+                if (eval_dir / "temporal_identity_manifest.json").is_file():
+                    try:
+                        ti_doc = json.loads((eval_dir / "temporal_identity_manifest.json").read_text(encoding="utf-8"))
+                        ti_anchors = ti_doc.get("anchor_budgets") if isinstance(ti_doc, dict) else None
+                        ti_scenes = ti_doc.get("scene_specs") if isinstance(ti_doc, dict) else None
+                        ti_passed = ti_doc.get("temporal_qa_passed") if isinstance(ti_doc, dict) else None
+                        if (
+                            not isinstance(ti_doc, dict)
+                            or not isinstance(ti_anchors, list)
+                            or not ti_anchors
+                            or not isinstance(ti_scenes, list)
+                            or not ti_scenes
+                            or ti_passed is False
+                        ):
+                            ti_invalid_reasons.append(
+                                "temporal_identity_manifest.json failed anchor_budgets/scene_specs non-empty or temporal_qa_passed gate."
+                            )
+                    except Exception as exc:
+                        ti_invalid_reasons.append(f"Invalid JSON in temporal_identity_manifest.json: {exc}")
+                if (eval_dir / "cross_shot_identity_matrix.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "cross_shot_identity_matrix.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            ti_invalid_reasons.append("cross_shot_identity_matrix.csv missing data rows.")
+                    except Exception as exc:
+                        ti_invalid_reasons.append(f"Failed reading cross_shot_identity_matrix.csv: {exc}")
+                if (eval_dir / "temporal_retake_triage.md").is_file() and not (
+                    eval_dir / "temporal_retake_triage.md"
+                ).read_text(encoding="utf-8").strip():
+                    ti_invalid_reasons.append("temporal_retake_triage.md is empty.")
+                if (eval_dir / "anchor_lineage_graph.json").is_file():
+                    try:
+                        alg_doc = json.loads((eval_dir / "anchor_lineage_graph.json").read_text(encoding="utf-8"))
+                        if not isinstance(alg_doc, dict) or not alg_doc.get("nodes"):
+                            ti_invalid_reasons.append("anchor_lineage_graph.json missing nodes.")
+                    except Exception as exc:
+                        ti_invalid_reasons.append(f"Invalid JSON in anchor_lineage_graph.json: {exc}")
+                if ti_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="temporal_identity_delivery",
+                        message=" ".join(ti_invalid_reasons),
+                        suggested_fix="Regenerate Temporal Identity QA deliverables via export_temporal_identity_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_ti and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="temporal_identity_delivery",
+                        message=(
+                            f"Partial Temporal Identity QA deliverables on disk ({', '.join(ti_items)}); "
+                            f"missing: {', '.join(missing_ti)}."
+                        ),
+                        suggested_fix="Run export_temporal_identity_bundle() or export_all_nle_artifacts() to export all PM-FEAT-057 artifacts.",
+                        details={"temporal_identity_artifacts": ti_items, "missing_artifacts": missing_ti},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="temporal_identity_delivery",
+                        message=f"Temporal Identity Lock & QA deliverables verified on disk: {', '.join(ti_items)}.",
+                        details={"temporal_identity_artifacts": ti_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_ti = any(
+                        tok in _nle_src
+                        for tok in ("export_temporal_identity_bundle", "temporal_identity_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_ti = False
+                if _nle_has_ti:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="temporal_identity_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-057 Temporal Identity deliverables "
+                            "(temporal_identity_manifest.json, cross_shot_identity_matrix.csv, temporal_retake_triage.md, anchor_lineage_graph.json)."
+                        ),
+                        suggested_fix="Run export_temporal_identity_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": ti_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Crew Payroll, Union Signatory & Walkie Comms deliverables (PM-FEAT-058)
+            crew_candidates = [
+                "crew_payroll_comms_manifest.json",
+                "crew_deal_memos_overtime.csv",
+                "walkie_ifb_channel_plan.csv",
+                "crew_wrap_payroll_summary.md",
+            ]
+            crew_items = [name for name in crew_candidates if (eval_dir / name).is_file()]
+            if crew_items:
+                missing_crew = [name for name in crew_candidates if name not in crew_items]
+                crew_invalid_reasons: List[str] = []
+                if (eval_dir / "crew_payroll_comms_manifest.json").is_file():
+                    try:
+                        crew_doc = json.loads((eval_dir / "crew_payroll_comms_manifest.json").read_text(encoding="utf-8"))
+                        crew_memos = crew_doc.get("deal_memos") if isinstance(crew_doc, dict) else None
+                        crew_channels = crew_doc.get("walkie_channels") if isinstance(crew_doc, dict) else None
+                        crew_scenes = crew_doc.get("scene_crew") if isinstance(crew_doc, dict) else None
+                        crew_union = crew_doc.get("union_signatory_parity_ok") if isinstance(crew_doc, dict) else None
+                        crew_turn = crew_doc.get("all_turnaround_ok") if isinstance(crew_doc, dict) else None
+                        crew_emg = crew_doc.get("emergency_channel_aligned") if isinstance(crew_doc, dict) else None
+                        if (
+                            not isinstance(crew_doc, dict)
+                            or not isinstance(crew_memos, list)
+                            or not crew_memos
+                            or not isinstance(crew_channels, list)
+                            or not crew_channels
+                            or not isinstance(crew_scenes, list)
+                            or not crew_scenes
+                            or crew_union is False
+                            or crew_turn is False
+                            or crew_emg is False
+                        ):
+                            crew_invalid_reasons.append(
+                                "crew_payroll_comms_manifest.json failed deal_memos/walkie_channels/scene_crew non-empty or union/turnaround/emergency gate."
+                            )
+                    except Exception as exc:
+                        crew_invalid_reasons.append(f"Invalid JSON in crew_payroll_comms_manifest.json: {exc}")
+                for csv_name in ("crew_deal_memos_overtime.csv", "walkie_ifb_channel_plan.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                crew_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            crew_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "crew_wrap_payroll_summary.md").is_file() and not (
+                    eval_dir / "crew_wrap_payroll_summary.md"
+                ).read_text(encoding="utf-8").strip():
+                    crew_invalid_reasons.append("crew_wrap_payroll_summary.md is empty.")
+                if crew_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="crew_payroll_comms_delivery",
+                        message=" ".join(crew_invalid_reasons),
+                        suggested_fix="Regenerate Crew Payroll & Walkie Comms deliverables via export_crew_payroll_comms_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_crew and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="crew_payroll_comms_delivery",
+                        message=(
+                            f"Partial Crew Payroll & Comms deliverables on disk ({', '.join(crew_items)}); "
+                            f"missing: {', '.join(missing_crew)}."
+                        ),
+                        suggested_fix="Run export_crew_payroll_comms_bundle() or export_all_nle_artifacts() to export all PM-FEAT-058 artifacts.",
+                        details={"crew_payroll_comms_artifacts": crew_items, "missing_artifacts": missing_crew},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="crew_payroll_comms_delivery",
+                        message=f"Crew Payroll & Walkie Comms deliverables verified on disk: {', '.join(crew_items)}.",
+                        details={"crew_payroll_comms_artifacts": crew_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_crew = any(
+                        tok in _nle_src
+                        for tok in ("export_crew_payroll_comms_bundle", "crew_payroll_comms_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_crew = False
+                if _nle_has_crew:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="crew_payroll_comms_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-058 Crew Payroll & Comms deliverables "
+                            "(crew_payroll_comms_manifest.json, crew_deal_memos_overtime.csv, walkie_ifb_channel_plan.csv, crew_wrap_payroll_summary.md)."
+                        ),
+                        suggested_fix="Run export_crew_payroll_comms_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": crew_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -5942,6 +6235,122 @@ class ProductCouncilOrchestrator(BaseAgent):
                         category="v228_telemetry_safe_keys",
                         message=f"v2.28 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v228)}.",
                         suggested_fix="Add PM-FEAT-055/056 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
+                    ))
+                    score -= 1.5
+            except Exception:
+                pass
+
+        ti_spec = getattr(bible, "master_temporal_identity", None)
+        if ti_spec is not None:
+            ti_anchors = list(getattr(ti_spec, "anchor_budgets", None) or [])
+            ti_scenes = list(getattr(ti_spec, "scene_specs", None) or [])
+            ti_passed = bool(getattr(ti_spec, "temporal_qa_passed", False))
+            ti_sim = float(getattr(ti_spec, "mean_identity_similarity", 0.0) or 0.0)
+            ti_flicker = float(getattr(ti_spec, "max_flicker_index", 1.0) or 0.0)
+            if not ti_anchors or not ti_scenes or not ti_passed or ti_sim < 0.85 or ti_flicker > 0.25:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="temporal_identity_schema",
+                    message=(
+                        f"MasterTemporalIdentityManifest invalid (anchors={len(ti_anchors)}, scenes={len(ti_scenes)}, "
+                        f"qa_passed={ti_passed}, mean_sim={ti_sim:.3f}, max_flicker={ti_flicker:.3f})."
+                    ),
+                    suggested_fix="Hydrate master_temporal_identity via compile_temporal_identity_manifest() with temporal_qa_passed=True.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="temporal_identity_schema",
+                    message=(
+                        f"MasterTemporalIdentityManifest verified (id={getattr(ti_spec, 'manifest_id', '')}, "
+                        f"anchors={len(ti_anchors)}, sim={ti_sim:.3f}, flicker={ti_flicker:.3f}, "
+                        f"reserve=${float(getattr(ti_spec, 'estimated_retake_reserve_usd', 0.0) or 0.0):,.2f})."
+                    ),
+                    details={
+                        "manifest_id": getattr(ti_spec, "manifest_id", ""),
+                        "anchors_count": len(ti_anchors),
+                        "mean_identity_similarity": ti_sim,
+                        "max_flicker_index": ti_flicker,
+                        "temporal_qa_passed": ti_passed,
+                    },
+                ))
+
+        crew_spec = getattr(bible, "master_crew_payroll_comms", None)
+        if crew_spec is not None:
+            crew_memos = list(getattr(crew_spec, "deal_memos", None) or [])
+            crew_channels = list(getattr(crew_spec, "walkie_channels", None) or [])
+            crew_scenes = list(getattr(crew_spec, "scene_crew", None) or [])
+            crew_union = bool(getattr(crew_spec, "union_signatory_parity_ok", False))
+            crew_turn = bool(getattr(crew_spec, "all_turnaround_ok", False))
+            crew_emg = bool(getattr(crew_spec, "emergency_channel_aligned", False))
+            if (
+                not crew_memos
+                or not crew_channels
+                or not crew_scenes
+                or not crew_union
+                or not crew_turn
+                or not crew_emg
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="crew_payroll_comms_schema",
+                    message=(
+                        f"MasterCrewPayrollCommsManifest invalid (memos={len(crew_memos)}, channels={len(crew_channels)}, "
+                        f"scenes={len(crew_scenes)}, union_parity={crew_union}, turnaround_ok={crew_turn}, "
+                        f"emergency_aligned={crew_emg})."
+                    ),
+                    suggested_fix="Hydrate master_crew_payroll_comms via compile_crew_payroll_comms_manifest() with union/turnaround/emergency gates passing.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="crew_payroll_comms_schema",
+                    message=(
+                        f"MasterCrewPayrollCommsManifest verified (id={getattr(crew_spec, 'manifest_id', '')}, "
+                        f"headcount={len(crew_memos)}, payroll=${float(getattr(crew_spec, 'total_crew_payroll_usd', 0.0) or 0.0):,.0f}, "
+                        f"channels={len(crew_channels)}, turnaround_ok={crew_turn})."
+                    ),
+                    details={
+                        "manifest_id": getattr(crew_spec, "manifest_id", ""),
+                        "headcount": len(crew_memos),
+                        "total_crew_payroll_usd": float(getattr(crew_spec, "total_crew_payroll_usd", 0.0) or 0.0),
+                        "walkie_channels_count": len(crew_channels),
+                        "all_turnaround_ok": crew_turn,
+                    },
+                ))
+
+        if eval_dir and (eval_dir / "telemetry.json").is_file() and (ti_spec is not None or crew_spec is not None):
+            try:
+                _tel_doc = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
+                _tel_meta = _tel_doc.get("metadata") if isinstance(_tel_doc, dict) else {}
+                _tel_audit = _tel_doc.get("audit_summary") if isinstance(_tel_doc, dict) else {}
+                _redacted_v229: List[str] = []
+                for _tel_k in (
+                    "temporal_identity_token",
+                    "temporal_mean_identity_sim",
+                    "temporal_max_flicker_index",
+                    "temporal_retake_scenes_count",
+                    "temporal_retake_reserve_usd",
+                    "temporal_qa_passed",
+                    "crew_comms_token",
+                    "crew_headcount",
+                    "crew_total_payroll_usd",
+                    "crew_overtime_share_pct",
+                    "crew_turnaround_ok",
+                    "walkie_channels_assigned",
+                ):
+                    if isinstance(_tel_meta, dict) and _tel_k in _tel_meta and _tel_meta[_tel_k] == "[REDACTED]":
+                        _redacted_v229.append(f"metadata.{_tel_k}")
+                    if isinstance(_tel_audit, dict) and _tel_k in _tel_audit and _tel_audit[_tel_k] == "[REDACTED]":
+                        _redacted_v229.append(f"audit_summary.{_tel_k}")
+                if _redacted_v229:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="v229_telemetry_safe_keys",
+                        message=f"v2.29 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v229)}.",
+                        suggested_fix="Add PM-FEAT-057/058 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -8026,6 +8435,179 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="OTIO CHK-15-CASTING-HMU-DCO-TURNAROUND coherence check passed.",
                         ))
 
+        # Verify v2.29.0 [TEMPORAL_IDENTITY: ...] and [CREW_COMMS: ...] token stripping, schema contracts & OTIO CHK-16/CHK-17
+        v229_strip_failed: List[int] = []
+        v229_tokens = (
+            "[TEMPORAL_IDENTITY:",
+            "[TEMPORAL-IDENTITY:",
+            "[CREW_COMMS:",
+            "[CREW-COMMS:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v229_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v229_tokens):
+                    v229_strip_failed.append(sc.scene_index)
+        synthetic_v229_probe = compile_clean_omni_prompt(
+            "Camera tracks cleanly. [TEMPORAL_IDENTITY: SC01 | sim=0.94 | flicker=0.06 | anchors=2 | verdict=locked] "
+            "[CREW_COMMS: SC01 | headcount=10 | ot=10.0% | ch=8 | turnaround=ok]"
+        )
+        if "[TEMPORAL_IDENTITY:" in synthetic_v229_probe or "[CREW_COMMS:" in synthetic_v229_probe:
+            if 0 not in v229_strip_failed:
+                v229_strip_failed.append(0)
+        if v229_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="temporal_identity_crew_prompt_strip_failed",
+                message=(
+                    f"Scene(s) {v229_strip_failed} failed to cleanly strip "
+                    "[TEMPORAL_IDENTITY:]/[CREW_COMMS:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.29 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        ti_spec_ae = getattr(bible, "master_temporal_identity", None)
+        if ti_spec_ae is not None:
+            ti_qa_ae = bool(getattr(ti_spec_ae, "temporal_qa_passed", False))
+            ti_sim_ae = float(getattr(ti_spec_ae, "mean_identity_similarity", 0.0) or 0.0)
+            ti_flick_ae = float(getattr(ti_spec_ae, "max_flicker_index", 1.0) or 0.0)
+            ti_anchors_ae = list(getattr(ti_spec_ae, "anchor_budgets", None) or [])
+            ti_scenes_ae = list(getattr(ti_spec_ae, "scene_specs", None) or [])
+            ti_bad_scenes_ae = [
+                getattr(sp, "scene_index", 0)
+                for sp in ti_scenes_ae
+                if str(getattr(getattr(sp, "verdict", None), "value", getattr(sp, "verdict", "")) or "").lower()
+                in (TemporalQaVerdictEnum.RETAKE_REQUIRED.value, TemporalQaVerdictEnum.VFX_PLATE_FALLBACK.value)
+            ]
+            if not ti_qa_ae or ti_sim_ae < 0.85 or ti_flick_ae > 0.25 or not ti_anchors_ae or not ti_scenes_ae or ti_bad_scenes_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="temporal_identity_compliance_failed",
+                    message=(
+                        f"MasterTemporalIdentityManifest failed temporal QA invariants "
+                        f"(qa_passed={ti_qa_ae}, mean_sim={ti_sim_ae:.3f}, max_flicker={ti_flick_ae:.3f}, "
+                        f"anchors={len(ti_anchors_ae)}, scenes={len(ti_scenes_ae)}, bad_scenes={ti_bad_scenes_ae})."
+                    ),
+                    suggested_fix="Ensure temporal_qa_passed=True, mean_identity_similarity >= 0.85, max_flicker_index <= 0.25, and LOCKED verdicts.",
+                ))
+                penalty_points += 2.0
+            elif not v229_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="temporal_identity_schema_compliance",
+                    message=(
+                        f"Temporal Identity Lock & QA contract verified "
+                        f"(anchors={len(ti_anchors_ae)}, sim={ti_sim_ae:.3f}, flicker={ti_flick_ae:.3f}, qa_passed={ti_qa_ae})."
+                    ),
+                ))
+
+        crew_spec_ae = getattr(bible, "master_crew_payroll_comms", None)
+        if crew_spec_ae is not None:
+            crew_union_ae = bool(getattr(crew_spec_ae, "union_signatory_parity_ok", False))
+            crew_turn_ae = bool(getattr(crew_spec_ae, "all_turnaround_ok", False))
+            crew_emg_ae = bool(getattr(crew_spec_ae, "emergency_channel_aligned", False))
+            crew_memos_ae = list(getattr(crew_spec_ae, "deal_memos", None) or [])
+            crew_ch_ae = list(getattr(crew_spec_ae, "walkie_channels", None) or [])
+            crew_cost_ae = float(getattr(crew_spec_ae, "total_crew_payroll_usd", 0.0) or 0.0)
+            crew_cap_ae = float(getattr(crew_spec_ae, "aicp_section_b_cap_usd", 0.0) or 0.0)
+            crew_cap_ok_ae = (crew_cap_ae <= 0.0) or (crew_cost_ae <= crew_cap_ae + 0.01)
+            if (
+                not crew_union_ae
+                or not crew_turn_ae
+                or not crew_emg_ae
+                or not crew_memos_ae
+                or not crew_ch_ae
+                or not crew_cap_ok_ae
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="crew_payroll_comms_compliance_failed",
+                    message=(
+                        f"MasterCrewPayrollCommsManifest failed union/turnaround/comms/AICP Sec B invariants "
+                        f"(union_parity={crew_union_ae}, turnaround_ok={crew_turn_ae}, emergency_aligned={crew_emg_ae}, "
+                        f"memos={len(crew_memos_ae)}, channels={len(crew_ch_ae)}, payroll=${crew_cost_ae:,.0f} vs cap=${crew_cap_ae:,.0f})."
+                    ),
+                    suggested_fix="Ensure union signatory parity, turnaround compliance, emergency walkie alignment, and AICP Section B compliance.",
+                ))
+                penalty_points += 2.0
+            elif not v229_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="crew_payroll_comms_schema_compliance",
+                    message=(
+                        f"Crew Payroll & Walkie Comms contract verified "
+                        f"(headcount={len(crew_memos_ae)}, channels={len(crew_ch_ae)}, turnaround_ok={crew_turn_ae}, union_parity={crew_union_ae})."
+                    ),
+                ))
+
+        if ti_spec_ae is not None or crew_spec_ae is not None:
+            otio_spec_ae_229 = getattr(bible, "master_otio_coherence", None)
+            otio_checks_ae_229 = (
+                list(getattr(otio_spec_ae_229, "coherence_checks", None) or [])
+                if otio_spec_ae_229 is not None
+                else []
+            )
+            if not otio_checks_ae_229:
+                try:
+                    from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+                    otio_checks_ae_229 = list(evaluate_cross_department_coherence(bible) or [])
+                except Exception:
+                    otio_checks_ae_229 = []
+
+            if ti_spec_ae is not None:
+                chk16_hits = [
+                    c for c in otio_checks_ae_229
+                    if getattr(c, "check_id", "") == "CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "temporal_identity_vs_render_economics"
+                ]
+                if chk16_hits:
+                    chk16_bad = [
+                        c for c in chk16_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk16_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk16_temporal_identity_conflict",
+                            message=f"OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS conflict: {getattr(chk16_bad[0], 'delta_summary', 'Temporal QA / retake reserve headroom conflict')}.",
+                            suggested_fix="Pass temporal_qa_passed and keep estimated_retake_reserve_usd within render budget headroom.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk16_temporal_identity_coherence",
+                            message="OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS coherence check passed.",
+                        ))
+
+            if crew_spec_ae is not None:
+                chk17_hits = [
+                    c for c in otio_checks_ae_229
+                    if getattr(c, "check_id", "") == "CHK-17-CREW-PAYROLL-AICP-SAFETY"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "crew_payroll_vs_aicp_safety"
+                ]
+                if chk17_hits:
+                    chk17_bad = [
+                        c for c in chk17_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk17_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk17_crew_payroll_conflict",
+                            message=f"OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY conflict: {getattr(chk17_bad[0], 'delta_summary', 'Crew payroll / union / turnaround / safety comms conflict')}.",
+                            suggested_fix="Reconcile union signatory parity, turnaround compliance, emergency walkie channel, and AICP Section B cap.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk17_crew_payroll_coherence",
+                            message="OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.",
+                        ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -8613,6 +9195,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_equipment_rental_and_casting_hmu_compliance",
                     message=f"Bundle audit_reports verified equipment_rental_compliant=True and casting_hmu_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_ti_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "temporal_identity_compliant",
+                        (getattr(rep, "details", None) or {}).get("temporal_identity_compliant", True),
+                    )
+                )
+            ]
+            non_crew_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "crew_payroll_compliant",
+                        (getattr(rep, "details", None) or {}).get("crew_payroll_compliant", True),
+                    )
+                )
+            ]
+            if non_ti_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_temporal_identity_non_compliant",
+                    message=f"Bundle audit_reports flagged temporal_identity_compliant=False on scene(s): {non_ti_scenes}.",
+                    suggested_fix="Attach [TEMPORAL_IDENTITY:] telemetry token and resolve identity similarity/flicker/EV holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_crew_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_crew_payroll_non_compliant",
+                    message=f"Bundle audit_reports flagged crew_payroll_compliant=False on scene(s): {non_crew_scenes}.",
+                    suggested_fix="Attach [CREW_COMMS:] telemetry token and resolve union/turnaround/AICP Section B holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_ti_scenes and not non_crew_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_temporal_identity_and_crew_payroll_compliance",
+                    message=f"Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -10755,6 +11381,94 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Temporal Identity Lock & Multi-Clip Consistency QA Calibration (PM-FEAT-057)
+        ti_st = getattr(bible, "master_temporal_identity", None)
+        if ti_st is not None:
+            expected_ti = get_domain_temporal_identity_profile(bible)
+            ti_qa_st = bool(getattr(ti_st, "temporal_qa_passed", False))
+            ti_sim_st = float(getattr(ti_st, "mean_identity_similarity", 0.0) or 0.0)
+            ti_flick_st = float(getattr(ti_st, "max_flicker_index", 1.0) or 0.0)
+            ti_res_st = float(getattr(ti_st, "estimated_retake_reserve_usd", 0.0) or 0.0)
+            ti_anchors_st = list(getattr(ti_st, "anchor_budgets", None) or [])
+            if not ti_anchors_st or not ti_qa_st or ti_sim_st < 0.85 or ti_flick_st > 0.25:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_temporal_identity_calibration",
+                    message=(
+                        f"MasterTemporalIdentityManifest misaligned for domain '{detected_domain}' "
+                        f"(qa_passed={ti_qa_st}, mean_sim={ti_sim_st:.3f}, max_flicker={ti_flick_st:.3f}, "
+                        f"anchors={len(ti_anchors_st)})."
+                    ),
+                    suggested_fix="Calibrate master_temporal_identity via get_domain_temporal_identity_profile() with mean_identity_similarity >= 0.85 and temporal_qa_passed=True.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_temporal_identity_calibration",
+                    message=(
+                        f"Temporal Identity Lock calibrated for '{detected_domain}' "
+                        f"(mean_sim={ti_sim_st:.3f}, target>={expected_ti.get('min_cosine_sim', 0.88):.2f}, "
+                        f"flicker={ti_flick_st:.3f}, reserve=${ti_res_st:,.2f})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "mean_identity_similarity": ti_sim_st,
+                        "max_flicker_index": ti_flick_st,
+                        "estimated_retake_reserve_usd": ti_res_st,
+                        "temporal_qa_passed": ti_qa_st,
+                    },
+                ))
+
+        # Verify Crew Payroll, Union Signatory & Walkie Comms Calibration (PM-FEAT-058)
+        crew_st = getattr(bible, "master_crew_payroll_comms", None)
+        if crew_st is not None:
+            expected_crew = get_domain_crew_payroll_comms_profile(bible)
+            crew_union_st = bool(getattr(crew_st, "union_signatory_parity_ok", False))
+            crew_turn_st = bool(getattr(crew_st, "all_turnaround_ok", False))
+            crew_emg_st = bool(getattr(crew_st, "emergency_channel_aligned", False))
+            crew_cost_st = float(getattr(crew_st, "total_crew_payroll_usd", 0.0) or 0.0)
+            crew_cap_st = float(getattr(crew_st, "aicp_section_b_cap_usd", 0.0) or 0.0)
+            crew_cap_ok_st = (crew_cap_st <= 0.0) or (crew_cost_st <= crew_cap_st + 0.01)
+            crew_memos_st = list(getattr(crew_st, "deal_memos", None) or [])
+            if (
+                not crew_memos_st
+                or not crew_union_st
+                or not crew_turn_st
+                or not crew_emg_st
+                or not crew_cap_ok_st
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_crew_payroll_calibration",
+                    message=(
+                        f"MasterCrewPayrollCommsManifest misaligned for domain '{detected_domain}' "
+                        f"(union_parity={crew_union_st}, turnaround_ok={crew_turn_st}, emergency_aligned={crew_emg_st}, "
+                        f"payroll=${crew_cost_st:,.2f} vs cap=${crew_cap_st:,.2f})."
+                    ),
+                    suggested_fix="Calibrate master_crew_payroll_comms via get_domain_crew_payroll_comms_profile() with union parity, turnaround, emergency comms, and AICP Section B compliance.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_crew_payroll_calibration",
+                    message=(
+                        f"Crew Payroll & Walkie Comms calibrated for '{detected_domain}' "
+                        f"(mode={expected_crew.get('union_mode', 'union')}, headcount={len(crew_memos_st)}, "
+                        f"payroll=${crew_cost_st:,.0f}/${crew_cap_st:,.0f}, turnaround_ok={crew_turn_st})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "headcount": len(crew_memos_st),
+                        "total_crew_payroll_usd": crew_cost_st,
+                        "aicp_section_b_cap_usd": crew_cap_st,
+                        "union_signatory_parity_ok": crew_union_st,
+                        "all_turnaround_ok": crew_turn_st,
+                        "emergency_channel_aligned": crew_emg_st,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -11963,6 +12677,54 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Casting Roster, HMU & SAG-AFTRA Residuals HUD verified (#btn-casting-hmu-animatic / #modal-casting-hmu / #casting-hmu-timeline-svg / Command Palette 'castinghmu' / [>]).",
                             ))
 
+                    # PM-FEAT-057 Temporal Identity & Drift QA HUD [F8] check
+                    if 'id="btn-temporal-identity-animatic"' in html_content or any(m in html_content for m in ("modal-temporal-identity", "temporal-identity-drift-svg")):
+                        has_ti_hud = (
+                            'id="modal-temporal-identity"' in html_content
+                            and 'id="btn-temporal-identity-animatic"' in html_content
+                            and 'id="temporal-identity-drift-svg"' in html_content
+                            and "id: 'temporalidentity'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F8'|"F8")""", html_content))
+                        )
+                        if not has_ti_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_temporal_identity_hud",
+                                message="Compiled storyboard HTML lacks complete Temporal Identity & Drift QA HUD controls (#modal-temporal-identity, #btn-temporal-identity-animatic, #temporal-identity-drift-svg, Command Palette 'temporalidentity', 'F8' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-temporal-identity, #btn-temporal-identity-animatic [F8], #temporal-identity-drift-svg, and Command Palette 'temporalidentity'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_temporal_identity_hud",
+                                message="Temporal Identity & Drift QA HUD verified (#btn-temporal-identity-animatic / #modal-temporal-identity / #temporal-identity-drift-svg / Command Palette 'temporalidentity' / [F8]).",
+                            ))
+
+                    # PM-FEAT-058 Crew Roster, Overtime Waterfall & Walkie Comms HUD [F9] check
+                    if 'id="btn-crew-payroll-animatic"' in html_content or any(m in html_content for m in ("modal-crew-payroll-comms", "crew-overtime-walkie-svg")):
+                        has_crew_hud = (
+                            'id="modal-crew-payroll-comms"' in html_content
+                            and 'id="btn-crew-payroll-animatic"' in html_content
+                            and 'id="crew-overtime-walkie-svg"' in html_content
+                            and "id: 'crewpayroll'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F9'|"F9")""", html_content))
+                        )
+                        if not has_crew_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_crew_payroll_hud",
+                                message="Compiled storyboard HTML lacks complete Crew Payroll & Walkie Comms HUD controls (#modal-crew-payroll-comms, #btn-crew-payroll-animatic, #crew-overtime-walkie-svg, Command Palette 'crewpayroll', 'F9' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-crew-payroll-comms, #btn-crew-payroll-animatic [F9], #crew-overtime-walkie-svg, and Command Palette 'crewpayroll'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_crew_payroll_hud",
+                                message="Crew Roster, Overtime Waterfall & Walkie Comms HUD verified (#btn-crew-payroll-animatic / #modal-crew-payroll-comms / #crew-overtime-walkie-svg / Command Palette 'crewpayroll' / [F9]).",
+                            ))
+
                     # Cross-cutting departmental status badge & [?] Palette discoverability check (when full v2.28+ animatic markers exist)
                     if 'id="dept-group-camera"' in html_content and (
                         'id="btn-equipment-rental-animatic"' in html_content
@@ -12486,6 +13248,61 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Casting/HMU Chair-Time & Turnaround UX telemetry verified "
                         f"(hmu_max_chair={cast_chair_ux}m, turnaround_ok={cast_turn_ux}, looks={len(cast_looks_ux)})."
+                    ),
+                ))
+
+        # Verify PM-FEAT-057 (Temporal Identity & Drift QA) & PM-FEAT-058 (Crew Payroll & Walkie Comms) UX telemetry
+        ti_ux = getattr(bible, "master_temporal_identity", None)
+        if ti_ux is not None:
+            ti_qa_ux = bool(getattr(ti_ux, "temporal_qa_passed", False))
+            ti_sim_ux = float(getattr(ti_ux, "mean_identity_similarity", 0.0) or 0.0)
+            ti_flick_ux = float(getattr(ti_ux, "max_flicker_index", 1.0) or 0.0)
+            ti_anchors_ux = list(getattr(ti_ux, "anchor_budgets", None) or [])
+            if not ti_qa_ux or ti_sim_ux < 0.85 or ti_flick_ux > 0.25 or not ti_anchors_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_temporal_identity_readiness",
+                    message=(
+                        f"Temporal Identity UX telemetry flagged issue (qa_passed={ti_qa_ux}, "
+                        f"mean_sim={ti_sim_ux:.3f}, max_flicker={ti_flick_ux:.3f}, anchors={len(ti_anchors_ux)})."
+                    ),
+                    suggested_fix="Ensure temporal_qa_passed=True, mean_identity_similarity >= 0.85, max_flicker_index <= 0.25, and bound anchors.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_temporal_identity_readiness",
+                    message=(
+                        f"Temporal Identity & Drift QA UX telemetry verified "
+                        f"(mean_sim={ti_sim_ux:.3f}, max_flicker={ti_flick_ux:.3f}, anchors={len(ti_anchors_ux)})."
+                    ),
+                ))
+
+        crew_ux = getattr(bible, "master_crew_payroll_comms", None)
+        if crew_ux is not None:
+            crew_turn_ux = bool(getattr(crew_ux, "all_turnaround_ok", False))
+            crew_emg_ux = bool(getattr(crew_ux, "emergency_channel_aligned", False))
+            crew_ch_ux = list(getattr(crew_ux, "walkie_channels", None) or [])
+            crew_ot_ux = float(getattr(crew_ux, "overtime_share_pct", 0.0) or 0.0)
+            if not crew_turn_ux or not crew_emg_ux or not crew_ch_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_crew_payroll_comms_readiness",
+                    message=(
+                        f"Crew Payroll & Walkie Comms UX telemetry flagged issue (turnaround_ok={crew_turn_ux}, "
+                        f"emergency_aligned={crew_emg_ux}, channels={len(crew_ch_ux)})."
+                    ),
+                    suggested_fix="Ensure crew turnaround_ok=True, emergency walkie channel alignment, and populated 16-ch grid.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_crew_payroll_comms_readiness",
+                    message=(
+                        f"Crew Overtime Waterfall & Walkie Comms UX telemetry verified "
+                        f"(channels={len(crew_ch_ux)}, ot={crew_ot_ux:.1f}%, turnaround_ok={crew_turn_ux}, emg_aligned={crew_emg_ux})."
                     ),
                 ))
 

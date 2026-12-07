@@ -725,6 +725,34 @@ from omni_director.tools.html_hud_v228 import (
     synthesize_v228_casting_hmu_state,
     synthesize_v228_equipment_rental_state,
 )
+from omni_director.tools.temporal_identity_qa import (
+    compile_temporal_identity_manifest,
+    export_anchor_lineage_graph_json,
+    export_cross_shot_identity_matrix_csv,
+    export_temporal_identity_bundle,
+    export_temporal_identity_json,
+    export_temporal_retake_triage_md,
+    format_temporal_identity_token,
+    synthesize_temporal_identity_manifest,
+)
+from omni_director.tools.crew_payroll_comms import (
+    compile_crew_payroll_comms_manifest,
+    export_crew_deal_memos_csv,
+    export_crew_payroll_comms_bundle,
+    export_crew_payroll_comms_json,
+    export_crew_wrap_payroll_summary_md,
+    export_walkie_ifb_channel_plan_csv,
+    format_crew_comms_token,
+    synthesize_crew_payroll_comms_manifest,
+)
+from omni_director.tools.html_hud_v229 import (
+    build_v229_hud_bundle,
+    build_v229_hud_css,
+    build_v229_hud_html,
+    build_v229_hud_js,
+    synthesize_v229_crew_payroll_state,
+    synthesize_v229_temporal_identity_state,
+)
 
 __all__ = [
     "audit_omni_scene_prompt",
@@ -1375,5 +1403,30 @@ __all__ = [
     "build_v228_hud_html",
     "build_v228_hud_js",
     "build_v228_hud_bundle",
+    # Temporal Identity Lock, Anchor Lineage & Retake Triage (PM-FEAT-057)
+    "format_temporal_identity_token",
+    "compile_temporal_identity_manifest",
+    "synthesize_temporal_identity_manifest",
+    "export_temporal_identity_json",
+    "export_cross_shot_identity_matrix_csv",
+    "export_temporal_retake_triage_md",
+    "export_anchor_lineage_graph_json",
+    "export_temporal_identity_bundle",
+    # Crew Payroll, Union Deal Memos & Walkie/IFB Comms Plan (PM-FEAT-058)
+    "format_crew_comms_token",
+    "compile_crew_payroll_comms_manifest",
+    "synthesize_crew_payroll_comms_manifest",
+    "export_crew_payroll_comms_json",
+    "export_crew_deal_memos_csv",
+    "export_walkie_ifb_channel_plan_csv",
+    "export_crew_wrap_payroll_summary_md",
+    "export_crew_payroll_comms_bundle",
+    # Dark-Room Cinema v2.29.0 HUD (PM-FEAT-057 & PM-FEAT-058)
+    "synthesize_v229_temporal_identity_state",
+    "synthesize_v229_crew_payroll_state",
+    "build_v229_hud_css",
+    "build_v229_hud_html",
+    "build_v229_hud_js",
+    "build_v229_hud_bundle",
 ]
 

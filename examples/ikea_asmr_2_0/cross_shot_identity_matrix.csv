@@ -1,0 +1,5 @@
+manifest_id,scene_index,bound_anchor_ids,identity_similarity_score,min_cosine_sim_target,predicted_flicker_index,boundary_exposure_delta_ev,delta_e_lock,motion_velocity_risk,verdict,retake_escalation_action
+TID-ARCH-DABB8C0D,1,<image_1>;<image_2>,0.940,0.910,0.055,0.055,3.00,exposure_pop,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-ARCH-DABB8C0D,2,<image_3>,0.941,0.910,0.053,0.040,3.00,exposure_pop,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-ARCH-DABB8C0D,3,<image_3>,0.938,0.910,0.053,0.055,3.00,exposure_pop,locked,"NONE (Identity, flicker, and exposure boundary locked)."
+TID-ARCH-DABB8C0D,4,<image_3>,0.936,0.910,0.063,0.055,3.00,exposure_pop,locked,"NONE (Identity, flicker, and exposure boundary locked)."

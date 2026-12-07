@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.28.0"
+__version__ = "2.29.0"
 
 
 class RegimeType(str, Enum):
@@ -3351,6 +3351,8 @@ class CoherenceDomainPairEnum(str, Enum):
     AUDIO_TURNOVER_VS_EDITORIAL_CONFORM = "audio_turnover_vs_editorial_conform"
     EQUIPMENT_RENTAL_VS_BUDGET_COI = "equipment_rental_vs_budget_coi"
     CASTING_HMU_VS_DCO_TURNAROUND = "casting_hmu_vs_dco_turnaround"
+    TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS = "temporal_identity_vs_render_economics"
+    CREW_PAYROLL_VS_AICP_SAFETY = "crew_payroll_vs_aicp_safety"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -5296,6 +5298,166 @@ class MasterCastingHmuManifest(BaseModel):
     casting_hmu_token: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-057: Temporal Identity Lock & Multi-Clip Consistency QA
+# ==============================================================================
+
+
+class IdentityAnchorClassEnum(str, Enum):
+    """Subject or visual anchor class tracked for temporal identity lock (PM-FEAT-057)."""
+    CHARACTER_FACE = "character_face"
+    HERO_PRODUCT = "hero_product"
+    WARDROBE_SILHOUETTE = "wardrobe_silhouette"
+    ENVIRONMENT_ARCHITECTURE = "environment_architecture"
+
+
+class TemporalArtifactRiskEnum(str, Enum):
+    """Temporal artifact failure mode predicted across clip boundaries (PM-FEAT-057)."""
+    FLICKER = "flicker"
+    MORPHING = "morphing"
+    SPECULAR_ALIASING = "specular_aliasing"
+    EXPOSURE_POP = "exposure_pop"
+    MOTION_SMEAR = "motion_smear"
+
+
+class TemporalQaVerdictEnum(str, Enum):
+    """Temporal identity & flicker QA disposition verdict (PM-FEAT-057)."""
+    LOCKED = "locked"
+    REINJECT_ANCHOR = "reinject_anchor"
+    RETAKE_REQUIRED = "retake_required"
+    VFX_PLATE_FALLBACK = "vfx_plate_fallback"
+
+
+class IdentityAnchorBudgetSpec(BaseModel):
+    """Reference embedding & Delta-E lock budget for a single visual identity anchor (PM-FEAT-057)."""
+    anchor_id: str
+    anchor_class: IdentityAnchorClassEnum
+    min_cosine_sim: float = 0.88
+    predicted_cosine_sim: float = 0.92
+    delta_e_lock: float = 1.5
+    notes: str = ""
+
+
+class SceneTemporalIdentitySpec(BaseModel):
+    """Per-scene temporal identity similarity, flicker index & boundary exposure lock spec (PM-FEAT-057)."""
+    scene_index: int
+    bound_anchor_ids: List[str] = Field(default_factory=list)
+    identity_similarity_score: float = 0.92
+    predicted_flicker_index: float = 0.08
+    boundary_exposure_delta_ev: float = 0.12
+    motion_velocity_risk: TemporalArtifactRiskEnum = TemporalArtifactRiskEnum.FLICKER
+    retake_escalation_action: str = "none"
+    verdict: TemporalQaVerdictEnum = TemporalQaVerdictEnum.LOCKED
+
+
+class MasterTemporalIdentityManifest(BaseModel):
+    """Master Temporal Identity Lock & Multi-Clip Consistency QA Manifest (PM-FEAT-057)."""
+    manifest_id: str
+    project_title: str
+    domain_archetype: str = "general"
+    mean_identity_similarity: float = 0.92
+    max_flicker_index: float = 0.09
+    locked_scenes_count: int = 0
+    retake_flagged_scenes: List[int] = Field(default_factory=list)
+    estimated_retake_reserve_usd: float = 0.0
+    temporal_qa_passed: bool = True
+    anchor_budgets: List[IdentityAnchorBudgetSpec] = Field(default_factory=list)
+    scene_specs: List[SceneTemporalIdentitySpec] = Field(default_factory=list)
+    temporal_identity_token: str = ""
+
+
+# ==============================================================================
+# PM-FEAT-058: Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix
+# ==============================================================================
+
+
+class CrewUnionLocalEnum(str, Enum):
+    """Production crew union local or non-union classification (PM-FEAT-058)."""
+    IATSE_LOCAL_600 = "iatse_local_600"
+    IATSE_LOCAL_728 = "iatse_local_728"
+    IATSE_LOCAL_80 = "iatse_local_80"
+    IATSE_LOCAL_695 = "iatse_local_695"
+    IATSE_LOCAL_706 = "iatse_local_706"
+    DGA_COMMERCIAL = "dga_commercial"
+    NON_UNION = "non_union"
+
+
+class OvertimeTierEnum(str, Enum):
+    """Shoot-day overtime rate tier classification (PM-FEAT-058)."""
+    STRAIGHT_8H = "straight_8h"
+    TIME_HALF_10H = "time_half_10h"
+    DOUBLE_TIME_12H = "double_time_12h"
+    GOLDEN_TIME_14H = "golden_time_14h"
+
+
+class CommsChannelScopeEnum(str, Enum):
+    """On-set walkie-talkie radio channel functional assignment (PM-FEAT-058)."""
+    OPEN_PRODUCTION = "open_production"
+    AD_COORDINATION = "ad_coordination"
+    CAMERA_DIT = "camera_dit"
+    ELECTRIC_DIMMER = "electric_dimmer"
+    GRIP_RIGGING = "grip_rigging"
+    ART_HMU = "art_hmu"
+    SAFETY_EMERGENCY = "safety_emergency"
+
+
+class CrewDealMemoSpec(BaseModel):
+    """Per-crew union deal memo, overtime tier, turnaround & day-cost ledger (PM-FEAT-058)."""
+    crew_id: str
+    role_title: str
+    department: str
+    union_local: CrewUnionLocalEnum
+    base_10h_rate_usd: float
+    hourly_rate_usd: float
+    scheduled_hours: float = 10.0
+    overtime_tier: OvertimeTierEnum = OvertimeTierEnum.TIME_HALF_10H
+    overtime_usd: float = 0.0
+    meal_penalty_usd: float = 0.0
+    turnaround_hours: float = 11.0
+    turnaround_ok: bool = True
+    total_day_cost_usd: float = 0.0
+
+
+class WalkieChannelAssignmentSpec(BaseModel):
+    """On-set walkie-talkie channel assignment, CTCSS privacy tone & safety override spec (PM-FEAT-058)."""
+    channel_number: int
+    label: str
+    scope: CommsChannelScopeEnum
+    ctcss_privacy_code: str = "100.0 Hz"
+    primary_users: List[str] = Field(default_factory=list)
+    emergency_override: bool = False
+
+
+class SceneCrewCommsSpec(BaseModel):
+    """Per-scene active crew call/wrap schedule, day cost & turnaround/meal-penalty risk (PM-FEAT-058)."""
+    scene_number: int
+    active_crew_ids: List[str] = Field(default_factory=list)
+    call_hhmm: str = "07:00"
+    wrap_hhmm: str = "18:00"
+    projected_shoot_hours: float = 11.0
+    crew_day_cost_usd: float = 0.0
+    meal_penalty_risk: bool = False
+    turnaround_ok: bool = True
+
+
+class MasterCrewPayrollCommsManifest(BaseModel):
+    """Master Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix Manifest (PM-FEAT-058)."""
+    manifest_id: str
+    project_title: str
+    domain_archetype: str = "general"
+    headcount: int = 0
+    union_signatory_parity_ok: bool = True
+    total_crew_payroll_usd: float = 0.0
+    overtime_share_pct: float = 0.0
+    aicp_section_b_cap_usd: float = 0.0
+    all_turnaround_ok: bool = True
+    emergency_channel_aligned: bool = True
+    walkie_channels: List[WalkieChannelAssignmentSpec] = Field(default_factory=list)
+    deal_memos: List[CrewDealMemoSpec] = Field(default_factory=list)
+    scene_crew: List[SceneCrewCommsSpec] = Field(default_factory=list)
+    crew_comms_token: str = ""
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -5563,6 +5725,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("casting_hmu_spec", "casting_hmu", "hmu_spec"),
         description="Scene casting roster, HMU continuity & talent residual spec (PM-FEAT-056)"
+    )
+    temporal_identity_spec: Optional[SceneTemporalIdentitySpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("temporal_identity_spec", "temporal_identity"),
+        description="Scene temporal identity lock, flicker index & boundary EV continuity spec (PM-FEAT-057)"
+    )
+    crew_comms_spec: Optional[SceneCrewCommsSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("crew_comms_spec", "crew_comms"),
+        description="Scene active crew payroll, turnaround & walkie comms spec (PM-FEAT-058)"
     )
 
     @model_validator(mode="before")
@@ -6082,6 +6254,22 @@ class ScenePromptSpec(BaseModel):
     def hmu_spec(self, value: Optional[SceneCastingHmuSpec]) -> None:
         self.casting_hmu_spec = value
 
+    @property
+    def temporal_identity(self) -> Optional[SceneTemporalIdentitySpec]:
+        return self.temporal_identity_spec
+
+    @temporal_identity.setter
+    def temporal_identity(self, value: Optional[SceneTemporalIdentitySpec]) -> None:
+        self.temporal_identity_spec = value
+
+    @property
+    def crew_comms(self) -> Optional[SceneCrewCommsSpec]:
+        return self.crew_comms_spec
+
+    @crew_comms.setter
+    def crew_comms(self, value: Optional[SceneCrewCommsSpec]) -> None:
+        self.crew_comms_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -6160,6 +6348,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name in ("casting_hmu", "hmu_spec"):
             super().__setattr__("casting_hmu_spec", value)
+            return
+        if name == "temporal_identity":
+            super().__setattr__("temporal_identity_spec", value)
+            return
+        if name == "crew_comms":
+            super().__setattr__("crew_comms_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -6563,6 +6757,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_casting_hmu", "casting_hmu", "casting_hmu_manifest"),
         description="Master Casting Roster, Hair/Makeup/Prosthetics Continuity & SAG-AFTRA Session/Residual Ledger Manifest (PM-FEAT-056)"
     )
+    master_temporal_identity: Optional[MasterTemporalIdentityManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_temporal_identity", "temporal_identity", "temporal_identity_manifest"),
+        description="Master Temporal Identity Lock & Multi-Clip Consistency QA Manifest (PM-FEAT-057)"
+    )
+    master_crew_payroll_comms: Optional[MasterCrewPayrollCommsManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_crew_payroll_comms", "crew_payroll_comms", "crew_comms_manifest"),
+        description="Master Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix Manifest (PM-FEAT-058)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -6798,6 +7002,10 @@ class MasterProductionBible(BaseModel):
             "equipment_rental_manifest": "master_equipment_rental",
             "casting_hmu": "master_casting_hmu",
             "casting_hmu_manifest": "master_casting_hmu",
+            "temporal_identity": "master_temporal_identity",
+            "temporal_identity_manifest": "master_temporal_identity",
+            "crew_payroll_comms": "master_crew_payroll_comms",
+            "crew_comms_manifest": "master_crew_payroll_comms",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -7217,6 +7425,38 @@ class MasterProductionBible(BaseModel):
     def casting_hmu_manifest(self, value: Optional[MasterCastingHmuManifest]) -> None:
         super().__setattr__("master_casting_hmu", value)
 
+    @property
+    def temporal_identity(self) -> Optional[MasterTemporalIdentityManifest]:
+        return self.master_temporal_identity
+
+    @temporal_identity.setter
+    def temporal_identity(self, value: Optional[MasterTemporalIdentityManifest]) -> None:
+        super().__setattr__("master_temporal_identity", value)
+
+    @property
+    def temporal_identity_manifest(self) -> Optional[MasterTemporalIdentityManifest]:
+        return self.master_temporal_identity
+
+    @temporal_identity_manifest.setter
+    def temporal_identity_manifest(self, value: Optional[MasterTemporalIdentityManifest]) -> None:
+        super().__setattr__("master_temporal_identity", value)
+
+    @property
+    def crew_payroll_comms(self) -> Optional[MasterCrewPayrollCommsManifest]:
+        return self.master_crew_payroll_comms
+
+    @crew_payroll_comms.setter
+    def crew_payroll_comms(self, value: Optional[MasterCrewPayrollCommsManifest]) -> None:
+        super().__setattr__("master_crew_payroll_comms", value)
+
+    @property
+    def crew_comms_manifest(self) -> Optional[MasterCrewPayrollCommsManifest]:
+        return self.master_crew_payroll_comms
+
+    @crew_comms_manifest.setter
+    def crew_comms_manifest(self, value: Optional[MasterCrewPayrollCommsManifest]) -> None:
+        super().__setattr__("master_crew_payroll_comms", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -7280,6 +7520,8 @@ class AuditResult(BaseModel):
     audio_turnover_compliant: bool = True
     equipment_rental_compliant: bool = True
     casting_hmu_compliant: bool = True
+    temporal_identity_compliant: bool = True
+    crew_payroll_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -7900,6 +8142,21 @@ __all__ = [
     "HmuLookContinuitySpec",
     "SceneCastingHmuSpec",
     "MasterCastingHmuManifest",
+    # PM-FEAT-057: Temporal Identity Lock & Multi-Clip Consistency QA
+    "IdentityAnchorClassEnum",
+    "TemporalArtifactRiskEnum",
+    "TemporalQaVerdictEnum",
+    "IdentityAnchorBudgetSpec",
+    "SceneTemporalIdentitySpec",
+    "MasterTemporalIdentityManifest",
+    # PM-FEAT-058: Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix
+    "CrewUnionLocalEnum",
+    "OvertimeTierEnum",
+    "CommsChannelScopeEnum",
+    "CrewDealMemoSpec",
+    "WalkieChannelAssignmentSpec",
+    "SceneCrewCommsSpec",
+    "MasterCrewPayrollCommsManifest",
     "load_bible_from_json",
 ]
 

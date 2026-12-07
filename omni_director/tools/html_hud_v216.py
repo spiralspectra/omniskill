@@ -1226,17 +1226,29 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'scriptsupervisor', name: 'Script Supervisor, Lined Script & C2C Dailies Ledger', dept: 'Prep', key: '^', fn: 'toggleV223ScriptSupervisorHUD' },
       { id: 'foleyme', name: 'Foley Contact-Frame & International M&E QC', dept: 'Audio', key: '&', fn: 'toggleV223FoleyMeHUD' },
       { id: 'rightsclaims', name: 'Commercial Rights, Legal Supers & Licensing', dept: 'Prep', key: '$', fn: 'toggleV224RightsClaimsHUD' },
-      { id: 'powerdmx', name: 'Set Power Load, DMX512 & Sustainability', dept: 'Camera', key: '*', fn: 'toggleV224PowerDmxHUD' }
+      { id: 'powerdmx', name: 'Set Power Load, DMX512 & Sustainability', dept: 'Camera', key: '*', fn: 'toggleV224PowerDmxHUD' },
+      { id: 'vfxturnover', name: 'VFX Shot Turnover & Plate Pull List', dept: 'Delivery', key: '!', fn: 'toggleV225VfxTurnoverHUD' },
+      { id: 'insurancewrap', name: 'Insurance COI/E&O, Guild Fringe & Wrap Variance', dept: 'Prep', key: '_', fn: 'toggleV225InsuranceWrapHUD' },
+      { id: 'editorialconform', name: 'Online Editorial Conform & VAST 4.2', dept: 'Delivery', key: '(', fn: 'toggleV226EditorialConformHUD' },
+      { id: 'brandrevision', name: 'Brand-Safety Guardrails & Revision Patch', dept: 'Prep', key: ')', fn: 'toggleV226BrandRevisionHUD' },
+      { id: 'dcomatrix', name: 'DCO Campaign Matrix & Variant Trafficking', dept: 'Delivery', key: '"', fn: 'toggleV227DcoMatrixHUD' },
+      { id: 'audioturnover', name: 'Audio AAF Turnover & Picture-Lock Recon', dept: 'Audio', key: '|', fn: 'toggleV227AudioTurnoverHUD' },
+      { id: 'equipmentrental', name: 'Equipment Rental & Truck-Pack Logistics', dept: 'Camera', key: '<', fn: 'toggleV228EquipmentRentalHUD' },
+      { id: 'castinghmu', name: 'Casting Roster, HMU & SAG-AFTRA Residuals', dept: 'Prep', key: '>', fn: 'toggleV228CastingHmuHUD' },
+      { id: 'temporalidentity', name: 'Temporal Identity & Drift QA', dept: 'VFX', key: 'F8', fn: 'toggleV229TemporalIdentityHUD' },
+      { id: 'crewpayroll', name: 'Below-the-Line Crew Roster, Overtime & Walkie Comms', dept: 'Prep', key: 'F9', fn: 'toggleV229CrewPayrollHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 
     /**
      * Dynamically registers a departmental HUD command into V216_HUD_COMMANDS
-     * for Unified Command Palette discovery ([/] or [?]).
+     * for Unified Command Palette discovery ([/] or [?]) without duplicate-ID collisions.
      */
     window.registerHudCommand = function(cmd) {
       if (!cmd || !cmd.id) return false;
-      const normId = String(cmd.id);
+      const normId = String(cmd.id).trim();
+      if (!normId) return false;
+      const normKeyLower = normId.toLowerCase();
       const normalized = Object.assign({}, cmd, {
         id: normId,
         name: String(cmd.name || normId),
@@ -1244,7 +1256,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
         key: String(cmd.key || ''),
         fn: String(cmd.fn || '')
       });
-      const existingIdx = V216_HUD_COMMANDS.findIndex((c) => c.id === normId);
+      const existingIdx = V216_HUD_COMMANDS.findIndex(
+        (c) => c && (c.id === normId || String(c.id || '').trim().toLowerCase() === normKeyLower)
+      );
       if (existingIdx === -1) {
         V216_HUD_COMMANDS.push(normalized);
         if (typeof renderHudCommandPalette === 'function') renderHudCommandPalette();

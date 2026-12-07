@@ -492,6 +492,7 @@ def export_all_nle_artifacts(
     output_dir: Union[str, Path],
     fps: int = 24,
     include_archive_vault: bool = True,
+    telemetry: Optional[Any] = None,
 ) -> Dict[str, str]:
     """Write timeline.edl, sequence.fcpxml, shot_list.csv, and call_sheet.md to output_dir."""
     out_path = Path(output_dir)
@@ -830,9 +831,12 @@ def export_all_nle_artifacts(
     except Exception as exc:
         logger.warning("Audio AAF turnover bundle export skipped: %s", exc)
 
+    skipped_subsystems: list[Dict[str, str]] = []
     for _mod_path, _fn_name, _label in (
         ("omni_director.tools.equipment_rental", "export_equipment_rental_bundle", "Equipment rental bundle"),
         ("omni_director.tools.casting_hmu_residuals", "export_casting_hmu_bundle", "Casting & HMU residuals bundle"),
+        ("omni_director.tools.temporal_identity_qa", "export_temporal_identity_bundle", "Temporal identity QA bundle"),
+        ("omni_director.tools.crew_payroll_comms", "export_crew_payroll_comms_bundle", "Crew payroll & comms bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)
@@ -840,7 +844,21 @@ def export_all_nle_artifacts(
             _kwargs = {"fps": fps} if "fps" in inspect.signature(_fn).parameters else {}
             res.update({k: str(v) for k, v in _fn(bible, out_path, **_kwargs).items()})
         except Exception as exc:
-            logger.warning("%s export skipped: %s", _label, exc)
+            skipped_subsystems.append({
+                "subsystem": _label,
+                "module": _mod_path,
+                "function": _fn_name,
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            })
+            logger.warning(
+                "Subsystem export skipped | subsystem=%s module=%s fn=%s error_type=%s error=%s",
+                _label,
+                _mod_path,
+                _fn_name,
+                type(exc).__name__,
+                exc,
+            )
 
     if include_archive_vault:
         try:
@@ -852,7 +870,8 @@ def export_all_nle_artifacts(
             try:
                 from omni_director.presets import get_domain_archive_vault_profile
                 av_profile = get_domain_archive_vault_profile(bible)
-            except Exception:
+            except Exception as av_prof_exc:
+                logger.warning("Archive vault domain profile lookup skipped: %s", av_prof_exc)
                 av_profile = None
             disk_vault_manifest = compile_archive_vault_manifest(
                 bible, output_dir=out_path, domain_profile=av_profile
@@ -864,6 +883,32 @@ def export_all_nle_artifacts(
                 ).items()
             })
         except Exception as exc:
-            logger.warning("Archive vault bundle export skipped: %s", exc)
+            skipped_subsystems.append({
+                "subsystem": "Archive vault bundle",
+                "module": "omni_director.tools.archive_vault",
+                "function": "export_archive_vault_bundle",
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            })
+            logger.warning(
+                "Archive vault bundle export skipped | error_type=%s error=%s",
+                type(exc).__name__,
+                exc,
+            )
+
+    if telemetry is not None and isinstance(getattr(telemetry, "metadata", None), dict):
+        telemetry.metadata["nle_export_exported_count"] = len(res)
+        telemetry.metadata["nle_export_skipped_count"] = len(skipped_subsystems)
+        if skipped_subsystems:
+            telemetry.metadata["nle_export_skipped_subsystems"] = [
+                s["subsystem"] for s in skipped_subsystems
+            ]
+
+    if skipped_subsystems:
+        logger.warning(
+            "export_all_nle_artifacts completed with %d skipped subsystem(s): %s",
+            len(skipped_subsystems),
+            ", ".join(f"{s['subsystem']} ({s['error_type']})" for s in skipped_subsystems),
+        )
 
     return res

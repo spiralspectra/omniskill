@@ -1,0 +1,92 @@
+{
+  "manifest_id": "TID-ARCH-DABB8C0D",
+  "project_title": "IKEA: The Living Room Unfolds",
+  "domain_archetype": "architectural_sanctuary",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "three_anchor_ceiling_respected": true,
+  "nodes": [
+    {
+      "node_id": "<image_1>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "character_face",
+      "min_cosine_sim": 0.91,
+      "predicted_cosine_sim": 0.953,
+      "delta_e_lock": 3.0
+    },
+    {
+      "node_id": "<image_2>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "environment_architecture",
+      "min_cosine_sim": 0.91,
+      "predicted_cosine_sim": 0.951,
+      "delta_e_lock": 3.0
+    },
+    {
+      "node_id": "<image_3>",
+      "node_type": "nano_banana_anchor",
+      "anchor_class": "wardrobe_silhouette",
+      "min_cosine_sim": 0.91,
+      "predicted_cosine_sim": 0.949,
+      "delta_e_lock": 3.0
+    },
+    {
+      "node_id": "SC01",
+      "node_type": "scene",
+      "scene_index": 1,
+      "identity_similarity_score": 0.94,
+      "predicted_flicker_index": 0.055,
+      "verdict": "locked"
+    },
+    {
+      "node_id": "SC02",
+      "node_type": "scene",
+      "scene_index": 2,
+      "identity_similarity_score": 0.941,
+      "predicted_flicker_index": 0.053,
+      "verdict": "locked"
+    },
+    {
+      "node_id": "SC03",
+      "node_type": "scene",
+      "scene_index": 3,
+      "identity_similarity_score": 0.938,
+      "predicted_flicker_index": 0.053,
+      "verdict": "locked"
+    },
+    {
+      "node_id": "SC04",
+      "node_type": "scene",
+      "scene_index": 4,
+      "identity_similarity_score": 0.936,
+      "predicted_flicker_index": 0.063,
+      "verdict": "locked"
+    }
+  ],
+  "edges": [
+    {
+      "source": "<image_1>",
+      "target": "SC01",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_2>",
+      "target": "SC01",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_3>",
+      "target": "SC02",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_3>",
+      "target": "SC03",
+      "relation": "anchors_identity"
+    },
+    {
+      "source": "<image_3>",
+      "target": "SC04",
+      "relation": "anchors_identity"
+    }
+  ]
+}

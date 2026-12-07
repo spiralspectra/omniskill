@@ -1,0 +1,9 @@
+manifest_id,channel_number,label,scope,ctcss_privacy_code,primary_users,emergency_override
+CRW-AUTO-E4CEA7D1,1,Production Main / AD Coordination (Automotive Robotics),ad_coordination,CTCSS 103.5 Hz,1st AD; Line Producer; 2nd AD; Script Supervisor,False
+CRW-AUTO-E4CEA7D1,2,Camera Dept & Video Village (Automotive Robotics),camera_dit,CTCSS 110.9 Hz,DP; 1st AC; 2nd AC; DIT,False
+CRW-AUTO-E4CEA7D1,3,"Grip, Rigging & Dolly / Crane (Automotive Robotics)",grip_rigging,CTCSS 118.8 Hz,Key Grip; Rigging Grips; Dolly/Crane Op,False
+CRW-AUTO-E4CEA7D1,4,"Electric, Lighting & DMX512 (Automotive Robotics)",electric_dimmer,CTCSS 127.3 Hz,Gaffer; Best Boy Electric; DMX Board Op,False
+CRW-AUTO-E4CEA7D1,5,"Art, Props, Wardrobe & HMU (Automotive Robotics)",art_hmu,CTCSS 136.5 Hz,Stylist; Key HMU; Prop Master,False
+CRW-AUTO-E4CEA7D1,6,"Transpo, Aerial Drone & Basecamp (Automotive Robotics)",open_production,CTCSS 146.2 Hz,Transpo Captain; Drone RPIC; Basecamp PA,False
+CRW-AUTO-E4CEA7D1,7,Sound Mixer & Comtek IFB Feed (Automotive Robotics),open_production,CTCSS 156.7 Hz,Sound Mixer; Boom Op; Client IFB Feed,False
+CRW-AUTO-E4CEA7D1,9,CH-09 SAFETY — Medic / Fire / E-Stop Priority,safety_emergency,CSQ OPEN (Priority Override),1st AD; Set Medic / EMT-P; Unit Safety Officer; E-Stop Marshals,True

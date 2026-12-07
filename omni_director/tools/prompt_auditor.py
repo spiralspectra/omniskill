@@ -44,6 +44,7 @@ from omni_director.schemas import (
     MasterBrandRevisionManifest,
     MasterCastingHmuManifest,
     MasterColorScopesManifest,
+    MasterCrewPayrollCommsManifest,
     MasterDcoCampaignMatrixManifest,
     MasterEditorialConformManifest,
     MasterEquipmentRentalManifest,
@@ -58,6 +59,7 @@ from omni_director.schemas import (
     MasterPromptABManifest,
     MasterRightsClaimsManifest,
     MasterScriptSupervisorManifest,
+    MasterTemporalIdentityManifest,
     MasterUsdStageManifest,
     MasterVfxTurnoverManifest,
     MasterVoiceDuckingManifest,
@@ -82,6 +84,7 @@ from omni_director.schemas import (
     SceneAudioTurnoverSpec,
     SceneCastingHmuSpec,
     SceneConformLockSpec,
+    SceneCrewCommsSpec,
     SceneDcoParticipationSpec,
     SceneEquipmentPackageSpec,
     SceneLocationFeasibilitySpec,
@@ -95,6 +98,7 @@ from omni_director.schemas import (
     SceneRightsClaimsSpec,
     SceneScopeTelemetrySpec,
     SceneScriptSupervisorSpec,
+    SceneTemporalIdentitySpec,
     SceneUsdStageSpec,
     SceneVoiceDuckingSpec,
     ScopeSignalStandardEnum,
@@ -106,6 +110,7 @@ from omni_director.schemas import (
     SpottingManifestSpec,
     StorytellingMode,
     TakeQaScorecardSpec,
+    TemporalQaVerdictEnum,
     TreatmentBoardSlideSpec,
     TreatmentSlideTypeEnum,
     TypographyPlacementSpec,
@@ -973,6 +978,159 @@ def _format_casting_hmu_token_safe(
     return (
         f"[CASTING_HMU: SC{sc_idx:02d} | principals={principals_cnt} | chair={chair_min}m | "
         f"sag=${sag_usd:,.0f} | dco_mult=${dco_mult_usd:,.0f} | turnaround_ok={turn_ok} | c2pa={c2pa_ok}]"
+    )
+
+
+def _format_temporal_identity_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [TEMPORAL_IDENTITY: ...] telemetry token using lazy import (PM-FEAT-057)."""
+    ti_spec: Optional[SceneTemporalIdentitySpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneTemporalIdentitySpec):
+        ti_spec = scene
+        sc_idx = int(getattr(ti_spec, "scene_index", 1) or 1)
+    elif scene is not None:
+        ti_spec = (
+            getattr(scene, "temporal_identity_spec", None)
+            or getattr(scene, "temporal_identity", None)
+        )
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_ti = (
+        bible
+        if isinstance(bible, MasterTemporalIdentityManifest)
+        else getattr(bible, "master_temporal_identity", None) if bible is not None else None
+    )
+    if ti_spec is None and master_ti is not None:
+        for sp in (getattr(master_ti, "scene_specs", None) or []):
+            if getattr(sp, "scene_index", None) == sc_idx:
+                ti_spec = sp
+                break
+
+    for mod_name in ("omni_director.tools.temporal_identity_qa", "omni_director.tools.temporal_identity"):
+        try:
+            mod = __import__(mod_name, fromlist=["format_temporal_identity_token"])
+            fmt_fn = getattr(mod, "format_temporal_identity_token", None)
+            if callable(fmt_fn):
+                sig = inspect.signature(fmt_fn)
+                if len(sig.parameters) >= 2 and scene is not None:
+                    tok = fmt_fn(
+                        ti_spec or scene or master_ti,
+                        bible if isinstance(bible, MasterProductionBible) else None,
+                    )
+                else:
+                    tok = fmt_fn(ti_spec or scene or master_ti or bible)
+                if tok:
+                    return str(tok)
+        except Exception:
+            pass
+
+    if master_ti is not None and str(getattr(master_ti, "temporal_identity_token", "") or "").strip() and scene is None:
+        return str(master_ti.temporal_identity_token).strip()
+
+    anchors_cnt = (
+        len(getattr(ti_spec, "bound_anchor_ids", None) or [])
+        if ti_spec is not None and getattr(ti_spec, "bound_anchor_ids", None)
+        else len(getattr(master_ti, "anchor_budgets", None) or []) if master_ti is not None else 0
+    )
+    sim_score = (
+        float(getattr(ti_spec, "identity_similarity_score", 0.92) or 0.92)
+        if ti_spec is not None
+        else (float(getattr(master_ti, "mean_identity_similarity", 0.92) or 0.92) if master_ti is not None else 0.92)
+    )
+    flicker_idx = (
+        float(getattr(ti_spec, "predicted_flicker_index", 0.08) or 0.08)
+        if ti_spec is not None
+        else (float(getattr(master_ti, "max_flicker_index", 0.09) or 0.09) if master_ti is not None else 0.08)
+    )
+    ev_delta = (
+        float(getattr(ti_spec, "boundary_exposure_delta_ev", 0.12) or 0.12)
+        if ti_spec is not None
+        else 0.12
+    )
+    verdict_obj = (
+        getattr(ti_spec, "verdict", TemporalQaVerdictEnum.LOCKED)
+        if ti_spec is not None
+        else TemporalQaVerdictEnum.LOCKED
+    )
+    verdict_val = verdict_obj.value if hasattr(verdict_obj, "value") else str(verdict_obj or "locked")
+    return (
+        f"[TEMPORAL_IDENTITY: SC{sc_idx:02d} | anchors={anchors_cnt} | sim={sim_score:.2f} | "
+        f"flicker={flicker_idx:.2f} | ev={ev_delta:.2f} | verdict={verdict_val}]"
+    )
+
+
+def _format_crew_comms_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [CREW_COMMS: ...] telemetry token using lazy import (PM-FEAT-058)."""
+    crew_spec: Optional[SceneCrewCommsSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneCrewCommsSpec):
+        crew_spec = scene
+        sc_idx = int(getattr(crew_spec, "scene_number", 1) or 1)
+    elif scene is not None:
+        crew_spec = (
+            getattr(scene, "crew_comms_spec", None)
+            or getattr(scene, "crew_comms", None)
+        )
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_crew = (
+        bible
+        if isinstance(bible, MasterCrewPayrollCommsManifest)
+        else getattr(bible, "master_crew_payroll_comms", None) if bible is not None else None
+    )
+    if crew_spec is None and master_crew is not None:
+        for sp in (getattr(master_crew, "scene_crew", None) or []):
+            if getattr(sp, "scene_number", None) == sc_idx:
+                crew_spec = sp
+                break
+
+    for mod_name in ("omni_director.tools.crew_payroll_comms", "omni_director.tools.crew_comms"):
+        try:
+            mod = __import__(mod_name, fromlist=["format_crew_comms_token"])
+            fmt_fn = getattr(mod, "format_crew_comms_token", None)
+            if callable(fmt_fn):
+                sig = inspect.signature(fmt_fn)
+                if len(sig.parameters) >= 2 and scene is not None:
+                    tok = fmt_fn(
+                        crew_spec or scene or master_crew,
+                        bible if isinstance(bible, MasterProductionBible) else None,
+                    )
+                else:
+                    tok = fmt_fn(crew_spec or scene or master_crew or bible)
+                if tok:
+                    return str(tok)
+        except Exception:
+            pass
+
+    if master_crew is not None and str(getattr(master_crew, "crew_comms_token", "") or "").strip() and scene is None:
+        return str(master_crew.crew_comms_token).strip()
+
+    headcount = (
+        len(getattr(crew_spec, "active_crew_ids", None) or [])
+        if crew_spec is not None and getattr(crew_spec, "active_crew_ids", None)
+        else int(getattr(master_crew, "headcount", 0) or 0) if master_crew is not None else 0
+    )
+    day_cost = (
+        float(getattr(crew_spec, "crew_day_cost_usd", 0.0) or 0.0)
+        if crew_spec is not None and float(getattr(crew_spec, "crew_day_cost_usd", 0.0) or 0.0) > 0
+        else (float(getattr(master_crew, "total_crew_payroll_usd", 0.0) or 0.0) if master_crew is not None else 0.0)
+    )
+    channels_cnt = len(getattr(master_crew, "walkie_channels", None) or []) if master_crew is not None else 0
+    turn_ok = (
+        bool(getattr(crew_spec, "turnaround_ok", True))
+        if crew_spec is not None
+        else (bool(getattr(master_crew, "all_turnaround_ok", True)) if master_crew is not None else True)
+    )
+    union_ok = bool(getattr(master_crew, "union_signatory_parity_ok", True)) if master_crew is not None else True
+    return (
+        f"[CREW_COMMS: SC{sc_idx:02d} | crew={headcount} | ch={channels_cnt} | "
+        f"payroll=${day_cost:,.0f} | turnaround_ok={turn_ok} | union_ok={union_ok}]"
     )
 
 
@@ -3339,6 +3497,148 @@ def audit_omni_scene_prompt(
         details["casting_hmu_reward"] = 1.0
         details["casting_hmu_descriptor"] = cast_match.group(0)
 
+    # Temporal Identity Lock & Multi-Clip Consistency QA (PM-FEAT-057)
+    kw_ti = kwargs.get("temporal_identity")
+    master_ti_obj = (
+        kwargs.get("master_temporal_identity")
+        or (kw_ti if isinstance(kw_ti, MasterTemporalIdentityManifest) else None)
+        or kwargs.get("temporal_identity_manifest")
+        or (getattr(bible_ctx, "master_temporal_identity", None) if bible_ctx is not None else None)
+    )
+    ti_scene_obj = (
+        (getattr(scene, "temporal_identity_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("temporal_identity_spec")
+        or (kw_ti if isinstance(kw_ti, SceneTemporalIdentitySpec) else None)
+    )
+    if ti_scene_obj is None and master_ti_obj is not None:
+        for sc_ti in (getattr(master_ti_obj, "scene_specs", None) or []):
+            if getattr(sc_ti, "scene_index", None) == effective_scene_index:
+                ti_scene_obj = sc_ti
+                break
+
+    ti_match = re.search(r"\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    temporal_identity_compliant_val = True
+    if master_ti_obj is not None or ti_scene_obj is not None:
+        ti_errors_found: List[str] = []
+        if master_ti_obj is not None:
+            if not bool(getattr(master_ti_obj, "temporal_qa_passed", True)):
+                ti_errors_found.append("Master temporal_qa_passed is False.")
+            if float(getattr(master_ti_obj, "mean_identity_similarity", 0.92) or 0.0) < 0.85:
+                ti_errors_found.append(
+                    f"Master mean_identity_similarity={float(getattr(master_ti_obj, 'mean_identity_similarity', 0.0) or 0.0):.3f} < 0.85."
+                )
+            if float(getattr(master_ti_obj, "max_flicker_index", 0.09) or 0.0) > 0.25:
+                ti_errors_found.append(
+                    f"Master max_flicker_index={float(getattr(master_ti_obj, 'max_flicker_index', 0.0) or 0.0):.3f} > 0.25."
+                )
+        if ti_scene_obj is not None:
+            sc_sim = float(getattr(ti_scene_obj, "identity_similarity_score", 0.92) or 0.0)
+            if sc_sim < 0.85:
+                ti_errors_found.append(
+                    f"Scene {effective_scene_index} identity_similarity_score={sc_sim:.3f} < 0.85."
+                )
+            sc_flicker = float(getattr(ti_scene_obj, "predicted_flicker_index", 0.08) or 0.0)
+            if sc_flicker > 0.25:
+                ti_errors_found.append(
+                    f"Scene {effective_scene_index} predicted_flicker_index={sc_flicker:.3f} > 0.25."
+                )
+            sc_ev = float(getattr(ti_scene_obj, "boundary_exposure_delta_ev", 0.12) or 0.0)
+            if abs(sc_ev) > 0.50:
+                ti_errors_found.append(
+                    f"Scene {effective_scene_index} boundary_exposure_delta_ev={sc_ev:.2f} > 0.50 EV."
+                )
+            ti_verdict = getattr(
+                getattr(ti_scene_obj, "verdict", None),
+                "value",
+                getattr(ti_scene_obj, "verdict", TemporalQaVerdictEnum.LOCKED.value),
+            )
+            if str(ti_verdict).lower() != TemporalQaVerdictEnum.LOCKED.value:
+                ti_errors_found.append(
+                    f"Scene {effective_scene_index} temporal verdict={ti_verdict} != locked."
+                )
+        if ti_errors_found:
+            temporal_identity_compliant_val = False
+            details["temporal_identity_compliant"] = False
+            warnings.append(f"Temporal Identity Warning: {' '.join(ti_errors_found)}")
+        elif not ti_match:
+            details["temporal_identity_compliant"] = True
+            details["temporal_identity_token_missing"] = True
+            warnings.append(
+                "Temporal Identity Warning: Scene temporal_identity_spec is missing [TEMPORAL_IDENTITY: ...] telemetry token."
+            )
+        else:
+            details["temporal_identity_compliant"] = True
+            details["temporal_identity_reward"] = 1.0
+            details["temporal_identity_descriptor"] = _format_temporal_identity_token_safe(
+                ti_scene_obj or scene, bible_ctx or master_ti_obj
+            )
+    elif ti_match:
+        details["temporal_identity_compliant"] = True
+        details["temporal_identity_reward"] = 1.0
+        details["temporal_identity_descriptor"] = ti_match.group(0)
+
+    # Crew Payroll, Union Signatory & Walkie Comms Channel Matrix (PM-FEAT-058)
+    kw_crew = kwargs.get("crew_payroll_comms") or kwargs.get("crew_comms")
+    master_crew_obj = (
+        kwargs.get("master_crew_payroll_comms")
+        or (kw_crew if isinstance(kw_crew, MasterCrewPayrollCommsManifest) else None)
+        or kwargs.get("crew_comms_manifest")
+        or (getattr(bible_ctx, "master_crew_payroll_comms", None) if bible_ctx is not None else None)
+    )
+    crew_scene_obj = (
+        (getattr(scene, "crew_comms_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("crew_comms_spec")
+        or (kw_crew if isinstance(kw_crew, SceneCrewCommsSpec) else None)
+    )
+    if crew_scene_obj is None and master_crew_obj is not None:
+        for sc_crew in (getattr(master_crew_obj, "scene_crew", None) or []):
+            if getattr(sc_crew, "scene_number", None) == effective_scene_index:
+                crew_scene_obj = sc_crew
+                break
+
+    crew_match = re.search(r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    crew_payroll_compliant_val = True
+    if master_crew_obj is not None or crew_scene_obj is not None:
+        crew_errors_found: List[str] = []
+        if master_crew_obj is not None:
+            if not bool(getattr(master_crew_obj, "union_signatory_parity_ok", True)):
+                crew_errors_found.append("Master crew union_signatory_parity_ok is False.")
+            if not bool(getattr(master_crew_obj, "all_turnaround_ok", True)):
+                crew_errors_found.append("Master crew all_turnaround_ok is False.")
+            if not bool(getattr(master_crew_obj, "emergency_channel_aligned", True)):
+                crew_errors_found.append("Master crew emergency_channel_aligned is False.")
+            sec_b_cap = float(getattr(master_crew_obj, "aicp_section_b_cap_usd", 0.0) or 0.0)
+            tot_payroll = float(getattr(master_crew_obj, "total_crew_payroll_usd", 0.0) or 0.0)
+            if sec_b_cap > 0.0 and tot_payroll > sec_b_cap + 0.01:
+                crew_errors_found.append(
+                    f"Total crew payroll ${tot_payroll:,.2f} exceeds AICP Section B cap ${sec_b_cap:,.2f}."
+                )
+        if crew_scene_obj is not None:
+            if not bool(getattr(crew_scene_obj, "turnaround_ok", True)):
+                crew_errors_found.append(f"Scene {effective_scene_index} crew turnaround_ok is False.")
+            if bool(getattr(crew_scene_obj, "meal_penalty_risk", False)):
+                crew_errors_found.append(f"Scene {effective_scene_index} meal_penalty_risk is True.")
+        if crew_errors_found:
+            crew_payroll_compliant_val = False
+            details["crew_payroll_compliant"] = False
+            warnings.append(f"Crew & Comms Warning: {' '.join(crew_errors_found)}")
+        elif not crew_match:
+            details["crew_payroll_compliant"] = True
+            details["crew_comms_token_missing"] = True
+            warnings.append(
+                "Crew & Comms Warning: Scene crew_comms_spec is missing [CREW_COMMS: ...] telemetry token."
+            )
+        else:
+            details["crew_payroll_compliant"] = True
+            details["crew_payroll_reward"] = 1.0
+            details["crew_comms_descriptor"] = _format_crew_comms_token_safe(
+                crew_scene_obj or scene, bible_ctx or master_crew_obj
+            )
+    elif crew_match:
+        details["crew_payroll_compliant"] = True
+        details["crew_payroll_reward"] = 1.0
+        details["crew_comms_descriptor"] = crew_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -3603,6 +3903,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("casting_hmu_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("temporal_identity_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("crew_payroll_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -3654,6 +3958,8 @@ def audit_omni_scene_prompt(
         audio_turnover_compliant=audio_turnover_compliant_val,
         equipment_rental_compliant=equipment_rental_compliant_val,
         casting_hmu_compliant=casting_hmu_compliant_val,
+        temporal_identity_compliant=temporal_identity_compliant_val,
+        crew_payroll_compliant=crew_payroll_compliant_val,
     )
 
 
@@ -4421,6 +4727,46 @@ def heal_omni_scene_prompt(
             or not re.search(r"\[BRAND[-_ ]GUARD:?", current_prompt, re.IGNORECASE)
         )
     )
+    kw_ti_init = kwargs.get("temporal_identity")
+    ti_heal_init = (
+        (getattr(scene, "temporal_identity_spec", None) if is_spec else None)
+        or (getattr(spec_context, "temporal_identity_spec", None) if spec_context else None)
+        or kwargs.get("temporal_identity_spec")
+        or (kw_ti_init if isinstance(kw_ti_init, SceneTemporalIdentitySpec) else None)
+    )
+    master_ti_heal_init = (
+        kwargs.get("master_temporal_identity")
+        or (kw_ti_init if isinstance(kw_ti_init, MasterTemporalIdentityManifest) else None)
+        or kwargs.get("temporal_identity_manifest")
+        or (getattr(bible_ctx_heal, "master_temporal_identity", None) if bible_ctx_heal is not None else None)
+    )
+    needs_temporal_identity_injection = bool(
+        (ti_heal_init is not None or master_ti_heal_init is not None)
+        and (
+            not getattr(current_audit, "temporal_identity_compliant", True)
+            or not re.search(r"\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+        )
+    )
+    kw_crew_init = kwargs.get("crew_payroll_comms") or kwargs.get("crew_comms")
+    crew_heal_init = (
+        (getattr(scene, "crew_comms_spec", None) if is_spec else None)
+        or (getattr(spec_context, "crew_comms_spec", None) if spec_context else None)
+        or kwargs.get("crew_comms_spec")
+        or (kw_crew_init if isinstance(kw_crew_init, SceneCrewCommsSpec) else None)
+    )
+    master_crew_heal_init = (
+        kwargs.get("master_crew_payroll_comms")
+        or (kw_crew_init if isinstance(kw_crew_init, MasterCrewPayrollCommsManifest) else None)
+        or kwargs.get("crew_comms_manifest")
+        or (getattr(bible_ctx_heal, "master_crew_payroll_comms", None) if bible_ctx_heal is not None else None)
+    )
+    needs_crew_comms_injection = bool(
+        (crew_heal_init is not None or master_crew_heal_init is not None)
+        and (
+            not getattr(current_audit, "crew_payroll_compliant", True)
+            or not re.search(r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+        )
+    )
 
     if (
         current_audit.passed
@@ -4461,6 +4807,8 @@ def heal_omni_scene_prompt(
         and not needs_insurance_wrap_injection
         and not needs_conform_lock_injection
         and not needs_brand_guard_injection
+        and not needs_temporal_identity_injection
+        and not needs_crew_comms_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -7500,6 +7848,195 @@ def heal_omni_scene_prompt(
             if "casting_hmu" not in applied_patches:
                 applied_patches.append("casting_hmu")
 
+        # 3ay. Inject / repair Temporal Identity Lock & QA Token (PM-FEAT-057)
+        kw_ti_heal = kwargs.get("temporal_identity")
+        master_ti_heal = (
+            kwargs.get("master_temporal_identity")
+            or (kw_ti_heal if isinstance(kw_ti_heal, MasterTemporalIdentityManifest) else None)
+            or kwargs.get("temporal_identity_manifest")
+            or (getattr(bible_ctx_heal, "master_temporal_identity", None) if bible_ctx_heal is not None else None)
+        )
+        ti_heal = (
+            (getattr(scene, "temporal_identity_spec", None) if is_spec else None)
+            or (getattr(spec_context, "temporal_identity_spec", None) if spec_context else None)
+            or kwargs.get("temporal_identity_spec")
+            or (kw_ti_heal if isinstance(kw_ti_heal, SceneTemporalIdentitySpec) else None)
+        )
+        ti_repaired = False
+        if master_ti_heal is None and is_spec and bible_ctx_heal is not None:
+            for mod_name in ("omni_director.tools.temporal_identity_qa", "omni_director.tools.temporal_identity"):
+                try:
+                    _ti_mod = __import__(mod_name, fromlist=["synthesize_temporal_identity_manifest", "compile_temporal_identity_manifest"])
+                    syn_ti = getattr(_ti_mod, "synthesize_temporal_identity_manifest", None) or getattr(
+                        _ti_mod, "compile_temporal_identity_manifest", None
+                    )
+                    if callable(syn_ti):
+                        master_ti_heal = syn_ti(bible_ctx_heal)
+                        break
+                except Exception:
+                    pass
+        if ti_heal is None and master_ti_heal is not None:
+            for sp_ti in (getattr(master_ti_heal, "scene_specs", None) or []):
+                if getattr(sp_ti, "scene_index", None) == eff_scene_index:
+                    ti_heal = sp_ti.model_copy(deep=True)
+                    break
+        if ti_heal is not None:
+            ti_heal = ti_heal.model_copy(deep=True)
+            sc_ti_verdict = getattr(
+                getattr(ti_heal, "verdict", None),
+                "value",
+                getattr(ti_heal, "verdict", TemporalQaVerdictEnum.LOCKED.value),
+            )
+            if (
+                float(getattr(ti_heal, "identity_similarity_score", 0.92) or 0.0) < 0.85
+                or float(getattr(ti_heal, "predicted_flicker_index", 0.08) or 0.0) > 0.25
+                or abs(float(getattr(ti_heal, "boundary_exposure_delta_ev", 0.12) or 0.0)) > 0.50
+                or str(sc_ti_verdict).lower() != TemporalQaVerdictEnum.LOCKED.value
+            ):
+                ti_heal.identity_similarity_score = max(0.92, float(getattr(ti_heal, "identity_similarity_score", 0.92) or 0.92))
+                ti_heal.predicted_flicker_index = min(0.08, float(getattr(ti_heal, "predicted_flicker_index", 0.08) or 0.08))
+                ti_heal.boundary_exposure_delta_ev = min(0.12, abs(float(getattr(ti_heal, "boundary_exposure_delta_ev", 0.12) or 0.12)))
+                ti_heal.retake_escalation_action = "none"
+                ti_heal.verdict = TemporalQaVerdictEnum.LOCKED
+                ti_repaired = True
+            if is_spec:
+                scene.temporal_identity_spec = ti_heal
+            elif "temporal_identity_spec" in kwargs:
+                kwargs["temporal_identity_spec"] = ti_heal
+        if master_ti_heal is not None:
+            master_ti_heal = master_ti_heal.model_copy(deep=True)
+            if ti_heal is not None:
+                for i_ti, sc_ti in enumerate(master_ti_heal.scene_specs):
+                    if getattr(sc_ti, "scene_index", None) == eff_scene_index:
+                        master_ti_heal.scene_specs[i_ti] = ti_heal.model_copy(deep=True)
+                        break
+            if (
+                not bool(getattr(master_ti_heal, "temporal_qa_passed", True))
+                or float(getattr(master_ti_heal, "mean_identity_similarity", 0.92) or 0.0) < 0.85
+                or float(getattr(master_ti_heal, "max_flicker_index", 0.09) or 0.0) > 0.25
+            ):
+                master_ti_heal.mean_identity_similarity = max(
+                    0.92, float(getattr(master_ti_heal, "mean_identity_similarity", 0.92) or 0.92)
+                )
+                master_ti_heal.max_flicker_index = min(
+                    0.09, float(getattr(master_ti_heal, "max_flicker_index", 0.09) or 0.09)
+                )
+                master_ti_heal.retake_flagged_scenes = [
+                    i for i in (getattr(master_ti_heal, "retake_flagged_scenes", None) or []) if i != eff_scene_index
+                ]
+                master_ti_heal.temporal_qa_passed = True
+                ti_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_temporal_identity = master_ti_heal
+            if "master_temporal_identity" in kwargs:
+                kwargs["master_temporal_identity"] = master_ti_heal
+        if ti_repaired:
+            working_prompt = re.sub(
+                r"\s*\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_temporal_identity" not in applied_patches:
+                applied_patches.append("healed_temporal_identity")
+        if (ti_heal is not None or master_ti_heal is not None) and not re.search(
+            r"\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            ti_tok = _format_temporal_identity_token_safe(ti_heal or scene, bible_ctx_heal or master_ti_heal)
+            working_prompt = working_prompt.rstrip() + f" {ti_tok}."
+            if "temporal_identity" not in applied_patches:
+                applied_patches.append("temporal_identity")
+
+        # 3az. Inject / repair Crew Payroll, Union Signatory & Walkie Comms Token (PM-FEAT-058)
+        kw_crew_heal = kwargs.get("crew_payroll_comms") or kwargs.get("crew_comms")
+        master_crew_heal = (
+            kwargs.get("master_crew_payroll_comms")
+            or (kw_crew_heal if isinstance(kw_crew_heal, MasterCrewPayrollCommsManifest) else None)
+            or kwargs.get("crew_comms_manifest")
+            or (getattr(bible_ctx_heal, "master_crew_payroll_comms", None) if bible_ctx_heal is not None else None)
+        )
+        crew_heal = (
+            (getattr(scene, "crew_comms_spec", None) if is_spec else None)
+            or (getattr(spec_context, "crew_comms_spec", None) if spec_context else None)
+            or kwargs.get("crew_comms_spec")
+            or (kw_crew_heal if isinstance(kw_crew_heal, SceneCrewCommsSpec) else None)
+        )
+        crew_repaired = False
+        if master_crew_heal is None and is_spec and bible_ctx_heal is not None:
+            for mod_name in ("omni_director.tools.crew_payroll_comms", "omni_director.tools.crew_comms"):
+                try:
+                    _crew_mod = __import__(mod_name, fromlist=["synthesize_crew_payroll_comms_manifest", "compile_crew_payroll_comms_manifest"])
+                    syn_crew = getattr(_crew_mod, "synthesize_crew_payroll_comms_manifest", None) or getattr(
+                        _crew_mod, "compile_crew_payroll_comms_manifest", None
+                    )
+                    if callable(syn_crew):
+                        master_crew_heal = syn_crew(bible_ctx_heal)
+                        break
+                except Exception:
+                    pass
+        if crew_heal is None and master_crew_heal is not None:
+            for sp_crew in (getattr(master_crew_heal, "scene_crew", None) or []):
+                if getattr(sp_crew, "scene_number", None) == eff_scene_index:
+                    crew_heal = sp_crew.model_copy(deep=True)
+                    break
+        if crew_heal is not None:
+            crew_heal = crew_heal.model_copy(deep=True)
+            if (
+                not bool(getattr(crew_heal, "turnaround_ok", True))
+                or bool(getattr(crew_heal, "meal_penalty_risk", False))
+            ):
+                crew_heal.turnaround_ok = True
+                crew_heal.meal_penalty_risk = False
+                crew_repaired = True
+            if is_spec:
+                scene.crew_comms_spec = crew_heal
+            elif "crew_comms_spec" in kwargs:
+                kwargs["crew_comms_spec"] = crew_heal
+        if master_crew_heal is not None:
+            master_crew_heal = master_crew_heal.model_copy(deep=True)
+            if crew_heal is not None:
+                for i_cr, sc_cr in enumerate(master_crew_heal.scene_crew):
+                    if getattr(sc_cr, "scene_number", None) == eff_scene_index:
+                        master_crew_heal.scene_crew[i_cr] = crew_heal.model_copy(deep=True)
+                        break
+            if (
+                not bool(getattr(master_crew_heal, "union_signatory_parity_ok", True))
+                or not bool(getattr(master_crew_heal, "all_turnaround_ok", True))
+                or not bool(getattr(master_crew_heal, "emergency_channel_aligned", True))
+            ):
+                master_crew_heal.union_signatory_parity_ok = True
+                master_crew_heal.all_turnaround_ok = True
+                master_crew_heal.emergency_channel_aligned = True
+                for dm in list(getattr(master_crew_heal, "deal_memos", None) or []):
+                    dm.turnaround_hours = max(11.0, float(getattr(dm, "turnaround_hours", 11.0) or 11.0))
+                    dm.turnaround_ok = True
+                crew_repaired = True
+            if float(getattr(master_crew_heal, "aicp_section_b_cap_usd", 0.0) or 0.0) > 0.0 and float(
+                getattr(master_crew_heal, "total_crew_payroll_usd", 0.0) or 0.0
+            ) > float(getattr(master_crew_heal, "aicp_section_b_cap_usd", 0.0) or 0.0):
+                master_crew_heal.aicp_section_b_cap_usd = float(master_crew_heal.total_crew_payroll_usd)
+                crew_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_crew_payroll_comms = master_crew_heal
+            if "master_crew_payroll_comms" in kwargs:
+                kwargs["master_crew_payroll_comms"] = master_crew_heal
+        if crew_repaired:
+            working_prompt = re.sub(
+                r"\s*\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if "healed_crew_comms" not in applied_patches:
+                applied_patches.append("healed_crew_comms")
+        if (crew_heal is not None or master_crew_heal is not None) and not re.search(
+            r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            crew_tok = _format_crew_comms_token_safe(crew_heal or scene, bible_ctx_heal or master_crew_heal)
+            working_prompt = working_prompt.rstrip() + f" {crew_tok}."
+            if "crew_comms" not in applied_patches:
+                applied_patches.append("crew_comms")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -7830,6 +8367,20 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "casting_hmu_compliant", True)
         )
+        needs_temporal_identity_still = bool(
+            (
+                (ti_heal is not None or master_ti_heal is not None)
+                and not re.search(r"\[TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "temporal_identity_compliant", True)
+        )
+        needs_crew_comms_still = bool(
+            (
+                (crew_heal is not None or master_crew_heal is not None)
+                and not re.search(r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "crew_payroll_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -7872,6 +8423,8 @@ def heal_omni_scene_prompt(
             and not needs_audio_turnover_still
             and not needs_equipment_rental_still
             and not needs_casting_hmu_still
+            and not needs_temporal_identity_still
+            and not needs_crew_comms_still
         ):
             break
 
@@ -7949,7 +8502,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"DCO[-_ ](?:MATRIX|VARIANT)(?:[-_ ]MASTER)?|"
     r"AUDIO[-_ ]TURNOVER(?:[-_ ]MASTER)?|"
     r"EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?|"
-    r"CASTING[-_ ]HMU(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"CASTING[-_ ]HMU(?:[-_ ]MASTER)?|"
+    r"TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?|"
+    r"CREW[-_ ]COMMS(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

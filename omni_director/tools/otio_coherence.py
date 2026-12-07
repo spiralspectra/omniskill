@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 13 production contract pairs without external runtime dependencies:
+coherence gate evaluating 17 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -15,6 +15,10 @@ coherence gate evaluating 13 production contract pairs without external runtime 
 11. Brand Guardrails vs Client Review Patch Sync (`brand_guardrail_vs_review_patch_sync`)
 12. DCO Campaign Matrix vs Render Economics & Rights (`dco_matrix_vs_render_rights`)
 13. Audio AAF Turnover vs Editorial Conform (`audio_turnover_vs_editorial_conform`)
+14. Equipment Rental vs AICP Section E & COI (`equipment_rental_vs_budget_coi`)
+15. Casting & HMU Continuity vs DCO & 12h Turnaround (`casting_hmu_vs_dco_turnaround`)
+16. Temporal Identity Lock vs Render Economics Retake Reserve (`temporal_identity_vs_render_economics`)
+17. Crew Payroll & Union Signatory vs AICP Section B & Safety Comms (`crew_payroll_vs_aicp_safety`)
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ from omni_director.schemas import (
     RevisionPatchTargetEnum,
     ScenePromptSpec,
     StorytellingMode,
+    TemporalQaVerdictEnum,
     TrafficDestinationEnum,
     WrapVarianceStatusEnum,
     __version__,
@@ -296,7 +301,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 11 cross-department coherence pairs and returns structured check findings."""
+    """Evaluates all 17 cross-department coherence pairs (`CHK-01` through `CHK-17`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -1329,6 +1334,164 @@ def evaluate_cross_department_coherence(
             remediation_action=(
                 "Shift HMU/set call times for >=12h turnaround, obtain C2PA talent consent, or reconcile DCO variants with AICP Section H."
                 if cast_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 16. TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS (CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS)
+    ti = (
+        getattr(bible, "master_temporal_identity", None)
+        or getattr(bible, "temporal_identity", None)
+        or getattr(bible, "temporal_identity_manifest", None)
+    )
+    ti_issues: List[str] = []
+    if ti is not None:
+        ti_qa_ok = bool(getattr(ti, "temporal_qa_passed", True))
+        if not ti_qa_ok:
+            ti_issues.append("temporal_qa_passed=False")
+        mean_sim = float(getattr(ti, "mean_identity_similarity", 0.92) or 0.0)
+        max_flicker = float(getattr(ti, "max_flicker_index", 0.09) or 0.0)
+        if mean_sim < 0.85:
+            ti_issues.append(f"mean_identity_similarity={mean_sim:.3f} < 0.85")
+        if max_flicker > 0.25:
+            ti_issues.append(f"max_flicker_index={max_flicker:.3f} > 0.25")
+        for sc_ti in list(getattr(ti, "scene_specs", None) or []):
+            sc_v = getattr(
+                getattr(sc_ti, "verdict", None),
+                "value",
+                getattr(sc_ti, "verdict", TemporalQaVerdictEnum.LOCKED.value),
+            )
+            if str(sc_v).lower() in (
+                TemporalQaVerdictEnum.RETAKE_REQUIRED.value,
+                TemporalQaVerdictEnum.VFX_PLATE_FALLBACK.value,
+            ):
+                ti_issues.append(
+                    f"SC{int(getattr(sc_ti, 'scene_index', 0) or 0):02d} verdict={sc_v}"
+                )
+                break
+        retake_reserve = float(getattr(ti, "estimated_retake_reserve_usd", 0.0) or 0.0)
+        ti_headroom_str = "N/A"
+        if econ is not None and getattr(econ, "guardrail", None) is not None:
+            max_render_cap = float(getattr(econ.guardrail, "max_render_budget_usd", 0.0) or 0.0)
+            est_render_tot = float(getattr(econ.guardrail, "estimated_total_usd", 0.0) or 0.0)
+            headroom_usd = max(0.0, max_render_cap - est_render_tot)
+            ti_headroom_str = f"${headroom_usd:,.2f}"
+            if max_render_cap > 0.0 and retake_reserve > 0.0 and (est_render_tot + retake_reserve) > max_render_cap + 0.01:
+                ti_issues.append(
+                    f"estimated_retake_reserve_usd(${retake_reserve:,.2f}) exceeds render budget headroom(${headroom_usd:,.2f})"
+                )
+        ti_measured = (
+            f"qa_passed={ti_qa_ok}, sim={mean_sim:.3f}, flicker={max_flicker:.3f}, "
+            f"reserve=${retake_reserve:,.2f}, headroom={ti_headroom_str}"
+        )
+    else:
+        ti_measured = "N/A"
+
+    ti_conflict = bool(ti_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS",
+            pair=CoherenceDomainPairEnum.TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS,
+            status=CoherenceCheckStatusEnum.CONFLICT if ti_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_temporal_identity (PM-FEAT-057)",
+            target_spec="master_render_economics_spec.guardrail / temporal QA lock",
+            delta_summary=(
+                "; ".join(ti_issues)
+                if ti_issues
+                else (
+                    "Temporal identity lock QA passed and retake reserve fits within render economics budget headroom"
+                    if ti is not None
+                    else "master_temporal_identity omitted (no temporal identity conflict)"
+                )
+            ),
+            measured_value=ti_measured,
+            expected_bound="temporal_qa_passed=True & estimated_retake_reserve_usd <= render_budget_headroom_usd",
+            auto_reconcilable=False,
+            remediation_action=(
+                "Re-inject visual anchor plates to pass temporal QA or increase max_render_budget_usd to cover retake reserve."
+                if ti_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 17. CREW_PAYROLL_VS_AICP_SAFETY (CHK-17-CREW-PAYROLL-AICP-SAFETY)
+    crew = (
+        getattr(bible, "master_crew_payroll_comms", None)
+        or getattr(bible, "crew_payroll_comms", None)
+        or getattr(bible, "crew_comms_manifest", None)
+    )
+    crew_issues: List[str] = []
+    if crew is not None:
+        union_ok = bool(getattr(crew, "union_signatory_parity_ok", True))
+        crew_turn_ok = bool(getattr(crew, "all_turnaround_ok", True))
+        emerg_ok = bool(getattr(crew, "emergency_channel_aligned", True))
+        if not union_ok:
+            crew_issues.append("union_signatory_parity_ok=False")
+        if not crew_turn_ok:
+            crew_issues.append("all_turnaround_ok=False (crew turnaround violated)")
+        for dm in list(getattr(crew, "deal_memos", None) or []):
+            if not bool(getattr(dm, "turnaround_ok", True)):
+                crew_issues.append(
+                    f"Crew {getattr(dm, 'crew_id', 'CR')} turnaround_ok=False ({float(getattr(dm, 'turnaround_hours', 0.0) or 0.0):.1f}h)"
+                )
+                break
+        for sc_cr in list(getattr(crew, "scene_crew", None) or []):
+            if not bool(getattr(sc_cr, "turnaround_ok", True)):
+                crew_issues.append(
+                    f"SC{int(getattr(sc_cr, 'scene_number', 0) or 0):02d} crew turnaround_ok=False"
+                )
+                break
+        if not emerg_ok:
+            crew_issues.append("emergency_channel_aligned=False (safety walkie channel misaligned)")
+
+        tot_payroll = float(getattr(crew, "total_crew_payroll_usd", 0.0) or 0.0)
+        sec_b_cap = float(getattr(crew, "aicp_section_b_cap_usd", 0.0) or 0.0)
+        if sec_b_cap <= 0.0 and aicp is not None:
+            top_sheet = getattr(aicp, "top_sheet", None)
+            sec_totals = getattr(top_sheet, "section_totals", None) or {}
+            sec_b_cap = float(sec_totals.get("B", sec_totals.get("SECTION_B", 0.0)) or 0.0)
+            if sec_b_cap <= 0.0:
+                sec_b_cap = sum(
+                    float(getattr(li, "total_cost_usd", 0.0) or 0.0)
+                    for li in list(getattr(aicp, "line_items", None) or [])
+                    if str(getattr(li, "section_code", "") or "").upper() == "B"
+                )
+        if sec_b_cap > 0.0 and tot_payroll > sec_b_cap + 0.01:
+            crew_issues.append(
+                f"total_crew_payroll_usd(${tot_payroll:,.0f}) > aicp_section_b_cap_usd(${sec_b_cap:,.0f})"
+            )
+        crew_measured = (
+            f"union_ok={union_ok}, turnaround_ok={crew_turn_ok and not any('turnaround' in m for m in crew_issues)}, "
+            f"emerg_ok={emerg_ok}, payroll=${tot_payroll:,.0f} vs SecB=${sec_b_cap:,.0f}"
+        )
+    else:
+        crew_measured = "N/A"
+
+    crew_conflict = bool(crew_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-17-CREW-PAYROLL-AICP-SAFETY",
+            pair=CoherenceDomainPairEnum.CREW_PAYROLL_VS_AICP_SAFETY,
+            status=CoherenceCheckStatusEnum.CONFLICT if crew_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_crew_payroll_comms (PM-FEAT-058)",
+            target_spec="master_aicp_bid (Section B) / master_safety_risk / emergency walkie channel",
+            delta_summary=(
+                "; ".join(crew_issues)
+                if crew_issues
+                else (
+                    "Crew union signatory parity, turnaround, emergency walkie channel, and AICP Section B payroll cap aligned"
+                    if crew is not None
+                    else "master_crew_payroll_comms omitted (no crew payroll/comms conflict)"
+                )
+            ),
+            measured_value=crew_measured,
+            expected_bound="union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd",
+            auto_reconcilable=False,
+            remediation_action=(
+                "Reconcile union signatory parity, adjust call/wrap times for crew turnaround, align emergency walkie channel, or cap payroll to AICP Section B."
+                if crew_conflict
                 else ""
             ),
         )

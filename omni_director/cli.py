@@ -427,7 +427,7 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), and talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu) through v2.28.0")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), and crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll) through v2.29.0")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
@@ -465,8 +465,10 @@ def handle_export(args_list: List[str]) -> int:
             "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
             "equipment-rental", "equipment-json", "rental-po-csv", "prep-checkout-md", "truck-pack-csv",
             "casting-hmu", "casting-hmu-json", "sag-residuals-csv", "hmu-bible-md", "talent-calls-csv",
+            "temporal-identity", "temporal-json", "identity-matrix-csv", "retake-triage-md", "anchor-lineage-json",
+            "crew-payroll", "crew-json", "deal-memos-csv", "walkie-plan-csv", "crew-summary-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -672,6 +674,18 @@ def handle_export(args_list: List[str]) -> int:
     cast_group.add_argument("--sag-residuals-csv", action="store_true", help="Export SAG-AFTRA Session & DCO Residual Ledger CSV (sag_session_residual_ledger.csv)")
     cast_group.add_argument("--hmu-bible-md", action="store_true", help="Export HMU Continuity & Look-Book Bible Markdown (hmu_continuity_bible.md)")
     cast_group.add_argument("--talent-calls-csv", action="store_true", help="Export Talent Call-Time & Turnaround Compliance Schedule CSV (talent_call_times_schedule.csv)")
+    tid_group = parser.add_argument_group("Export Subsystem: Temporal Identity Lock, Anchor Lineage & Retake Triage (PM-FEAT-057)")
+    tid_group.add_argument("--temporal-identity", action="store_true", help="Export full Temporal Identity QA & Retake Triage bundle (temporal_identity_manifest.json, cross_shot_identity_matrix.csv, temporal_retake_triage.md, anchor_lineage_graph.json)")
+    tid_group.add_argument("--temporal-json", action="store_true", help="Export Temporal Identity QA manifest JSON (temporal_identity_manifest.json)")
+    tid_group.add_argument("--identity-matrix-csv", action="store_true", help="Export Cross-Shot Identity Similarity & Flicker Matrix CSV (cross_shot_identity_matrix.csv)")
+    tid_group.add_argument("--retake-triage-md", action="store_true", help="Export Temporal Retake Triage & Anchor Reinjection Report Markdown (temporal_retake_triage.md)")
+    tid_group.add_argument("--anchor-lineage-json", action="store_true", help="Export Cross-Scene Reference Anchor Lineage Graph JSON (anchor_lineage_graph.json)")
+    crew_group = parser.add_argument_group("Export Subsystem: Crew Payroll, Union Deal Memos & Walkie/IFB Comms Plan (PM-FEAT-058)")
+    crew_group.add_argument("--crew-payroll", action="store_true", help="Export full Crew Payroll, Deal Memos & Walkie/IFB Comms bundle (crew_payroll_comms_manifest.json, crew_deal_memos_overtime.csv, walkie_ifb_channel_plan.csv, crew_wrap_payroll_summary.md)")
+    crew_group.add_argument("--crew-json", action="store_true", help="Export Crew Payroll & Comms manifest JSON (crew_payroll_comms_manifest.json)")
+    crew_group.add_argument("--deal-memos-csv", action="store_true", help="Export Crew Deal Memos, Overtime & Turnaround Compliance CSV (crew_deal_memos_overtime.csv)")
+    crew_group.add_argument("--walkie-plan-csv", action="store_true", help="Export Walkie-Talkie & IFB Radio Channel Plan CSV (walkie_ifb_channel_plan.csv)")
+    crew_group.add_argument("--crew-summary-md", action="store_true", help="Export Executive Crew Wrap Payroll & Comms Summary Markdown (crew_wrap_payroll_summary.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, choices=[24, 25, 30, 48, 60], help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -1466,6 +1480,38 @@ def handle_export(args_list: List[str]) -> int:
                 "sag-residuals-csv": ("export_sag_session_residuals_csv", "sag_session_residual_ledger.csv", "sag_session_residual_ledger_csv"),
                 "hmu-bible-md": ("export_hmu_continuity_bible_md", "hmu_continuity_bible.md", "hmu_continuity_bible_md"),
                 "talent-calls-csv": ("export_talent_call_times_csv", "talent_call_times_schedule.csv", "talent_call_times_schedule_csv"),
+            },
+        },
+        "temporal-identity": {
+            "module": "omni_director.tools.temporal_identity_qa",
+            "label": "Temporal Identity QA",
+            "bundle_fn": "export_temporal_identity_bundle",
+            "manifest_attr": "master_temporal_identity",
+            "compilers": (
+                "compile_temporal_identity_manifest",
+                "synthesize_temporal_identity_manifest",
+            ),
+            "artifacts": {
+                "temporal-json": ("export_temporal_identity_json", "temporal_identity_manifest.json", "temporal_identity_manifest_json"),
+                "identity-matrix-csv": ("export_cross_shot_identity_matrix_csv", "cross_shot_identity_matrix.csv", "cross_shot_identity_matrix_csv"),
+                "retake-triage-md": ("export_temporal_retake_triage_md", "temporal_retake_triage.md", "temporal_retake_triage_md"),
+                "anchor-lineage-json": ("export_anchor_lineage_graph_json", "anchor_lineage_graph.json", "anchor_lineage_graph_json"),
+            },
+        },
+        "crew-payroll": {
+            "module": "omni_director.tools.crew_payroll_comms",
+            "label": "Crew Payroll & Comms",
+            "bundle_fn": "export_crew_payroll_comms_bundle",
+            "manifest_attr": "master_crew_payroll_comms",
+            "compilers": (
+                "compile_crew_payroll_comms_manifest",
+                "synthesize_crew_payroll_comms_manifest",
+            ),
+            "artifacts": {
+                "crew-json": ("export_crew_payroll_comms_json", "crew_payroll_comms_manifest.json", "crew_payroll_comms_manifest_json"),
+                "deal-memos-csv": ("export_crew_deal_memos_csv", "crew_deal_memos_overtime.csv", "crew_deal_memos_overtime_csv"),
+                "walkie-plan-csv": ("export_walkie_ifb_channel_plan_csv", "walkie_ifb_channel_plan.csv", "walkie_ifb_channel_plan_csv"),
+                "crew-summary-md": ("export_crew_wrap_payroll_summary_md", "crew_wrap_payroll_summary.md", "crew_wrap_payroll_summary_md"),
             },
         },
     }
@@ -2446,6 +2492,8 @@ def handle_export(args_list: List[str]) -> int:
     for _sub_key, _sub_bundle_flag in (
         ("equipment-rental", args.equipment_rental),
         ("casting-hmu", args.casting_hmu),
+        ("temporal-identity", args.temporal_identity),
+        ("crew-payroll", args.crew_payroll),
     ):
         if _sub_bundle_flag and fmt not in ("all", _sub_key):
             if not _export_optional_subsystem_bundle_guarded(_sub_key):
@@ -2484,7 +2532,8 @@ def handle_export(args_list: List[str]) -> int:
             try:
                 from omni_director.presets import get_domain_archive_vault_profile
                 av_profile = get_domain_archive_vault_profile(bible)
-            except Exception:
+            except Exception as av_prof_exc:
+                logger.warning("Archive vault domain profile lookup skipped during --format all: %s", av_prof_exc)
                 av_profile = None
             fresh_vault_manifest = compile_archive_vault_manifest(
                 bible, output_dir=out_dir, domain_profile=av_profile
@@ -2497,8 +2546,8 @@ def handle_export(args_list: List[str]) -> int:
                     ).items()
                 }
             )
-        except Exception:
-            pass
+        except Exception as av_exc:
+            logger.warning("BagIt archive vault export skipped during --format all: %s", av_exc)
     elif (
         (out_dir / "archive_vault_manifest.json").is_file()
         and fmt not in ("archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme")
@@ -2517,7 +2566,8 @@ def handle_export(args_list: List[str]) -> int:
             try:
                 from omni_director.presets import get_domain_archive_vault_profile
                 av_profile = get_domain_archive_vault_profile(bible)
-            except Exception:
+            except Exception as av_prof_exc:
+                logger.warning("Archive vault domain profile lookup skipped during targeted refresh: %s", av_prof_exc)
                 av_profile = None
             fresh_vault_manifest = compile_archive_vault_manifest(
                 bible, output_dir=out_dir, domain_profile=av_profile
@@ -2551,7 +2601,11 @@ def handle_export(args_list: List[str]) -> int:
                 existing_telemetry = json.loads(telemetry_path.read_text(encoding="utf-8"))
                 if isinstance(existing_telemetry, dict):
                     telemetry_obj = RuntimeTelemetry(**existing_telemetry)
-            except Exception:
+            except Exception as tel_exc:
+                logger.warning(
+                    "Existing telemetry.json could not be loaded (%s); reinitializing RuntimeTelemetry.",
+                    tel_exc,
+                )
                 telemetry_obj = None
         if telemetry_obj is None:
             telemetry_obj = RuntimeTelemetry(project_title=bible.project_title)

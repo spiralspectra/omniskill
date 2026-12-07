@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 27,
+      "marker_count": 29,
       "total_frames_24fps": 768
     },
     {
@@ -235,12 +235,36 @@
       "expected_bound": "turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd",
       "auto_reconcilable": false,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS",
+      "pair": "temporal_identity_vs_render_economics",
+      "status": "pass",
+      "source_spec": "master_temporal_identity (PM-FEAT-057)",
+      "target_spec": "master_render_economics_spec.guardrail / temporal QA lock",
+      "delta_summary": "Temporal identity lock QA passed and retake reserve fits within render economics budget headroom",
+      "measured_value": "qa_passed=True, sim=0.938, flicker=0.114, reserve=$2.60, headroom=$22.50",
+      "expected_bound": "temporal_qa_passed=True & estimated_retake_reserve_usd <= render_budget_headroom_usd",
+      "auto_reconcilable": false,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-17-CREW-PAYROLL-AICP-SAFETY",
+      "pair": "crew_payroll_vs_aicp_safety",
+      "status": "pass",
+      "source_spec": "master_crew_payroll_comms (PM-FEAT-058)",
+      "target_spec": "master_aicp_bid (Section B) / master_safety_risk / emergency walkie channel",
+      "delta_summary": "Crew union signatory parity, turnaround, emergency walkie channel, and AICP Section B payroll cap aligned",
+      "measured_value": "union_ok=True, turnaround_ok=True, emerg_ok=True, payroll=$62,400 vs SecB=$74,347",
+      "expected_bound": "union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd",
+      "auto_reconcilable": false,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "e201fe729259aaf22212a5cf336856a304b4258e164b6003de62568d79a223b6",
+  "otio_sha256": "3a1bbad54239542d238dd10d391c3eb2c3029bc2ba17ac0509f9b05fe632c90e",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=e201fe729259][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=3a1bbad54239][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

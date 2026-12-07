@@ -167,6 +167,20 @@ SAFE_KEYS = {
     "sag_session_residuals_usd",
     "dco_residual_multiplier_usd",
     "casting_turnaround_ok",
+    # PM-FEAT-057: Temporal Identity Consistency, Cross-Shot Anchor Drift & Retake Triage
+    "temporal_identity_token",
+    "temporal_mean_identity_sim",
+    "temporal_max_flicker_index",
+    "temporal_retake_scenes_count",
+    "temporal_retake_reserve_usd",
+    "temporal_qa_passed",
+    # PM-FEAT-058: Crew Payroll, Deal Memos, Turnaround Penalties & Walkie/IFB Comms
+    "crew_comms_token",
+    "crew_headcount",
+    "crew_total_payroll_usd",
+    "crew_overtime_share_pct",
+    "crew_turnaround_ok",
+    "walkie_channels_assigned",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -434,6 +448,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "sag_session_residual_ledger.csv",
     "hmu_continuity_bible.md",
     "talent_call_times_schedule.csv",
+    # PM-FEAT-057: Temporal Identity Consistency, Cross-Shot Anchor Drift & Retake Triage
+    "temporal_identity_manifest.json",
+    "cross_shot_identity_matrix.csv",
+    "temporal_retake_triage.md",
+    "anchor_lineage_graph.json",
+    # PM-FEAT-058: Crew Payroll, Deal Memos, Turnaround Penalties & Walkie/IFB Comms
+    "crew_payroll_comms_manifest.json",
+    "crew_deal_memos_overtime.csv",
+    "walkie_ifb_channel_plan.csv",
+    "crew_wrap_payroll_summary.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -639,9 +663,13 @@ class RuntimeTelemetry(BaseModel):
         if not self.artifact_checksums and target.parent.is_dir():
             self.compute_artifact_checksums(target.parent)
         payload = self.to_dict()
-        tmp_target = target.with_suffix(f".tmp_{os.getpid()}")
-        tmp_target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        os.replace(tmp_target, target)
+        tmp_target = target.with_suffix(f".tmp_{os.getpid()}_{uuid.uuid4().hex[:8]}")
+        try:
+            tmp_target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            os.replace(tmp_target, target)
+        except Exception:
+            tmp_target.unlink(missing_ok=True)
+            raise
         return target
 
     def save_json(self, file_path: Union[str, Path]) -> Path:
