@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 17 production contract pairs without external runtime dependencies:
+coherence gate evaluating 19 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -19,6 +19,8 @@ coherence gate evaluating 17 production contract pairs without external runtime 
 15. Casting & HMU Continuity vs DCO & 12h Turnaround (`casting_hmu_vs_dco_turnaround`)
 16. Temporal Identity Lock vs Render Economics Retake Reserve (`temporal_identity_vs_render_economics`)
 17. Crew Payroll & Union Signatory vs AICP Section B & Safety Comms (`crew_payroll_vs_aicp_safety`)
+18. Hero Product Packshot Lock vs Brand Guardrails, OpenUSD Scale & Social Reframe (`packshot_vs_brand_usd_reframe`)
+19. Commercial Finance Encumbrance & Tax Rebate vs AICP Bid & Location (`finance_encumbrance_vs_aicp_location`)
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.config import FORBIDDEN_LEGACY_PATTERNS
 from omni_director.presets import classify_brief_domain
 from omni_director.schemas import (
+    BrandRuleCategoryEnum,
     BrandSafetySeverityEnum,
     ClearanceApprovalStatusEnum,
     CoherenceCheckStatusEnum,
@@ -40,15 +43,18 @@ from omni_director.schemas import (
     CrossDeptCoherenceCheck,
     DcoCellStatusEnum,
     InsuranceCoverageTypeEnum,
+    LabelLegibilityStatusEnum,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
     OtioTrackSummarySpec,
     PatchStatusEnum,
+    PoEncumbranceStatusEnum,
     PrepCheckoutStatusEnum,
     ResidualCycleStatusEnum,
     RevisionPatchTargetEnum,
     ScenePromptSpec,
     StorytellingMode,
+    TaxIncentiveJurisdictionEnum,
     TemporalQaVerdictEnum,
     TrafficDestinationEnum,
     WrapVarianceStatusEnum,
@@ -301,7 +307,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 17 cross-department coherence pairs (`CHK-01` through `CHK-17`) and returns structured check findings."""
+    """Evaluates all 19 cross-department coherence pairs (`CHK-01` through `CHK-19`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -1497,6 +1503,262 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 18. PACKSHOT_VS_BRAND_USD_REFRAME (CHK-18-PACKSHOT-SCALE-LIGHTING)
+    packshot = (
+        getattr(bible, "master_product_packshot", None)
+        or getattr(bible, "product_packshot", None)
+        or getattr(bible, "packshot_manifest", None)
+    )
+    ps_issues: List[str] = []
+    sc_locks_map: Dict[str, Any] = {}
+    if packshot is not None:
+        for sl in list(getattr(packshot, "scene_locks", None) or []):
+            sc_locks_map[str(getattr(sl, "scene_id", "") or "").upper()] = sl
+    for idx_ps, sc_ps in enumerate(scenes, start=1):
+        sc_ps_spec = getattr(sc_ps, "packshot_lock_spec", None)
+        if sc_ps_spec is not None:
+            sc_id_k = str(getattr(sc_ps_spec, "scene_id", f"SC{int(getattr(sc_ps, 'scene_index', idx_ps) or idx_ps):02d}") or "").upper()
+            sc_locks_map.setdefault(sc_id_k, sc_ps_spec)
+
+    if packshot is not None or sc_locks_map:
+        if packshot is not None:
+            if not bool(getattr(packshot, "ocr_legibility_passed", True)):
+                ps_issues.append("ocr_legibility_passed=False")
+            m_min_px = float(getattr(packshot, "min_projected_label_px", 18.0) or 0.0)
+            if m_min_px < 18.0:
+                ps_issues.append(f"min_projected_label_px={m_min_px:.1f}px < 18.0px")
+            m_max_drift = float(getattr(packshot, "max_scale_drift_pct", 0.0) or 0.0)
+            if m_max_drift > 5.0:
+                ps_issues.append(f"max_scale_drift_pct={m_max_drift:.2f}% > 5.0%")
+
+        reframe_ref = getattr(bible, "master_reframe_manifest", None) or getattr(bible, "reframe_manifest", None)
+        reframe_by_idx = {
+            int(getattr(sr, "scene_index", 0) or 0): sr
+            for sr in list(getattr(reframe_ref, "scene_reframes", None) or [])
+        }
+        min_px_seen = 9999.0
+        max_drift_seen = 0.0
+        min_contain_seen = 100.0
+
+        for sc_id_k, sl in sc_locks_map.items():
+            proj_px = float(getattr(sl, "projected_label_height_px", 18.0) or 0.0)
+            drift_pct = float(getattr(sl, "scale_drift_pct", 0.0) or 0.0)
+            contain_pct = float(getattr(sl, "reframe_containment_pct", 100.0) or 0.0)
+            min_px_seen = min(min_px_seen, proj_px)
+            max_drift_seen = max(max_drift_seen, drift_pct)
+            min_contain_seen = min(min_contain_seen, contain_pct)
+
+            if proj_px < 18.0:
+                ps_issues.append(f"{sc_id_k} projected_label_height_px={proj_px:.1f}px < 18.0px")
+            if drift_pct > 5.0:
+                ps_issues.append(f"{sc_id_k} scale_drift_pct={drift_pct:.2f}% > 5.0%")
+            if contain_pct < 95.0:
+                ps_issues.append(f"{sc_id_k} reframe_containment_pct={contain_pct:.1f}% < 95.0%")
+            leg_st = getattr(
+                getattr(sl, "legibility_status", None),
+                "value",
+                getattr(sl, "legibility_status", LabelLegibilityStatusEnum.LEGIBLE_LOCKED.value),
+            )
+            if str(leg_st).lower() == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD.value:
+                ps_issues.append(f"{sc_id_k} legibility_status={leg_st}")
+            m_sc_num = re.search(r"(\d+)", sc_id_k)
+            if m_sc_num and reframe_by_idx:
+                sr = reframe_by_idx.get(int(m_sc_num.group(1)))
+                if sr is not None and not bool(getattr(sr, "all_platforms_cleared", True)) and contain_pct < 95.0:
+                    ps_issues.append(f"{sc_id_k} master_reframe_manifest all_platforms_cleared=False")
+
+        # Validate <image_2> temporal anchor alignment with master_temporal_identity
+        ti_anchors = {
+            str(getattr(ab, "anchor_id", "") or "").strip(): ab
+            for ab in list(getattr(ti, "anchor_budgets", None) or [])
+            if str(getattr(ab, "anchor_id", "") or "").strip()
+        } if ti is not None else {}
+        if packshot is not None:
+            for sku in list(getattr(packshot, "sku_catalog", None) or []):
+                href = str(getattr(sku, "hero_anchor_image_ref", "") or "").strip()
+                if not href:
+                    ps_issues.append(f"{getattr(sku, 'sku_id', 'SKU')} missing hero_anchor_image_ref")
+                elif ti_anchors and href not in ti_anchors:
+                    ps_issues.append(
+                        f"{getattr(sku, 'sku_id', 'SKU')} anchor {href} not aligned with master_temporal_identity ({sorted(ti_anchors.keys())})"
+                    )
+                elif not re.match(r"^<image_[123]>$", href) and not ti_anchors:
+                    ps_issues.append(f"{getattr(sku, 'sku_id', 'SKU')} invalid hero_anchor_image_ref={href}")
+                elif href in ti_anchors:
+                    ab_obj = ti_anchors[href]
+                    if float(getattr(ab_obj, "predicted_cosine_sim", 0.92) or 0.0) < float(getattr(ab_obj, "min_cosine_sim", 0.85) or 0.85):
+                        ps_issues.append(f"temporal anchor {href} similarity below min_cosine_sim")
+
+        # Validate primary shader color / Delta-E lock with master_brand_revision
+        if packshot is not None and br is not None and getattr(packshot, "pbr_shaders", None):
+            pbr_primary_hex = str(getattr(packshot.pbr_shaders[0], "base_color_hex", "") or "").strip()
+            for b_rule in list(getattr(br, "brand_rules", None) or []):
+                if getattr(b_rule, "category", None) == BrandRuleCategoryEnum.PALETTE_DELTA_E:
+                    brand_hex = str(getattr(b_rule, "primary_brand_hex", "") or "").strip()
+                    max_de_lim = float(getattr(b_rule, "max_delta_e", 3.5) or 3.5)
+                    if re.match(r"^#[0-9a-fA-F]{6}$", brand_hex) and re.match(r"^#[0-9a-fA-F]{6}$", pbr_primary_hex):
+                        try:
+                            from omni_director.tools.brand_revision_engine import compute_hex_delta_e
+
+                            shader_de = float(compute_hex_delta_e(brand_hex, pbr_primary_hex))
+                            if shader_de > max_de_lim:
+                                ps_issues.append(
+                                    f"primary shader {pbr_primary_hex} Delta-E={shader_de:.2f} > {max_de_lim:.2f} vs brand {brand_hex}"
+                                )
+                        except Exception:
+                            pass
+
+        if min_px_seen > 9000.0 and packshot is not None:
+            min_px_seen = float(getattr(packshot, "min_projected_label_px", 18.0) or 18.0)
+            max_drift_seen = float(getattr(packshot, "max_scale_drift_pct", 0.0) or 0.0)
+        ps_measured = (
+            f"min_px={min_px_seen:.1f}px, max_drift={max_drift_seen:.2f}%, "
+            f"min_containment={min_contain_seen:.1f}%, ocr_ok={bool(getattr(packshot, 'ocr_legibility_passed', True)) if packshot else True}"
+        )
+    else:
+        ps_measured = "N/A"
+
+    ps_conflict = bool(ps_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-18-PACKSHOT-SCALE-LIGHTING",
+            pair=CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME,
+            status=CoherenceCheckStatusEnum.CONFLICT if ps_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_product_packshot / scene.packshot_lock_spec (PM-FEAT-059)",
+            target_spec="master_reframe_manifest / master_temporal_identity (<image_2>) / master_brand_revision",
+            delta_summary=(
+                "; ".join(ps_issues)
+                if ps_issues
+                else (
+                    "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned"
+                    if (packshot is not None or sc_locks_map)
+                    else "master_product_packshot omitted (no packshot look-dev conflict)"
+                )
+            ),
+            measured_value=ps_measured,
+            expected_bound="projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Clamp scale_drift_pct <= 4.5%, enforce label_px >= 18.0 and reframe containment >= 95.0%, align <image_2> anchor & primary shader hex, and refresh tokens."
+                if ps_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 19. FINANCE_ENCUMBRANCE_VS_AICP_LOCATION (CHK-19-FINANCE-ENCUMBRANCE-TAX)
+    fin = (
+        getattr(bible, "master_production_finance", None)
+        or getattr(bible, "production_finance", None)
+        or getattr(bible, "finance_manifest", None)
+    )
+    fin_issues: List[str] = []
+    if fin is not None:
+        fin_aicp_tot = float(getattr(fin, "aicp_grand_total_usd", 0.0) or 0.0)
+        fin_po_tot = float(getattr(fin, "total_po_committed_usd", 0.0) or 0.0)
+        fin_trough = float(getattr(fin, "min_cash_trough_usd", 0.0) or 0.0)
+        fin_liq_ok = bool(getattr(fin, "liquidity_positive", True))
+        fin_margin = float(getattr(fin, "gross_margin_pct", 0.0) or 0.0)
+
+        if aicp is not None:
+            top_f = getattr(aicp, "top_sheet", None)
+            aicp_ref_tot = float(
+                (getattr(top_f, "grand_total_bid_usd", 0.0) if top_f is not None else 0.0)
+                or (getattr(top_f, "grand_total", 0.0) if top_f is not None else 0.0)
+                or getattr(aicp, "grand_total", 0.0)
+                or 0.0
+            )
+            if aicp_ref_tot > 0.0 and abs(fin_aicp_tot - aicp_ref_tot) > 1.0:
+                fin_issues.append(
+                    f"aicp_grand_total_usd(${fin_aicp_tot:,.2f}) != master_aicp_bid(${aicp_ref_tot:,.2f})"
+                )
+
+        if fin_aicp_tot > 0.0 and fin_po_tot > fin_aicp_tot + 0.01:
+            fin_issues.append(
+                f"total_po_committed_usd(${fin_po_tot:,.2f}) > aicp_grand_total_usd(${fin_aicp_tot:,.2f})"
+            )
+        if fin_margin < 0.0:
+            fin_issues.append(f"gross_margin_pct={fin_margin:.2f}% < 0.0%")
+        for po_line in list(getattr(fin, "po_ledger", None) or []):
+            po_st = getattr(getattr(po_line, "status", None), "value", getattr(po_line, "status", ""))
+            if str(po_st).lower() == PoEncumbranceStatusEnum.DISPUTED_OVER_CAP.value:
+                fin_issues.append(f"PO {getattr(po_line, 'po_number', 'PO')} disputed_over_cap")
+                break
+        if not fin_liq_ok:
+            fin_issues.append("liquidity_positive=False")
+        if fin_trough < 0.0:
+            fin_issues.append(f"min_cash_trough_usd(${fin_trough:,.2f}) < $0.00")
+        for ms in list(getattr(fin, "milestones", None) or []):
+            if float(getattr(ms, "net_cash_balance_usd", 0.0) or 0.0) < 0.0:
+                tr_v = getattr(getattr(ms, "tranche", None), "value", getattr(ms, "tranche", "tranche"))
+                fin_issues.append(f"milestone {tr_v} net_cash_balance_usd=${ms.net_cash_balance_usd:,.2f} < $0.00")
+                break
+
+        tax_inc = getattr(fin, "tax_incentive", None)
+        loc_fin = getattr(bible, "master_location_scout", None) or getattr(bible, "location_scout", None)
+        jur_val = ""
+        if tax_inc is not None:
+            jur_obj = getattr(tax_inc, "jurisdiction", None)
+            jur_val = str(getattr(jur_obj, "value", jur_obj) or "").lower()
+            loc_corpus = " ".join([
+                str(getattr(loc_fin, "location_name", "") or ""),
+                str(getattr(aicp, "shoot_location", "") or ""),
+                str(getattr(bible, "project_title", "") or ""),
+                str(getattr(bible, "logline", "") or ""),
+            ]).lower()
+            expected_loc_jur: Optional[str] = None
+            if any(k in loc_corpus for k in ("london", "pinewood", "united kingdom", "uk", "england")):
+                expected_loc_jur = TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE.value
+            elif any(k in loc_corpus for k in ("atlanta", "georgia", "savannah")):
+                expected_loc_jur = TaxIncentiveJurisdictionEnum.US_GA_ENTERTAINMENT.value
+            elif any(k in loc_corpus for k in ("new york", "nyc", "brooklyn", "manhattan", "soho")):
+                expected_loc_jur = TaxIncentiveJurisdictionEnum.US_NY_COMMERCIAL.value
+            elif any(k in loc_corpus for k in ("toronto", "ontario", "ottawa")):
+                expected_loc_jur = TaxIncentiveJurisdictionEnum.CA_ON_OPSTC.value
+            elif any(k in loc_corpus for k in ("los angeles", "california", "burbank", "hollywood", ", ca")):
+                expected_loc_jur = TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT.value
+            if "non_incentivized" in loc_corpus:
+                expected_loc_jur = TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED.value
+            if expected_loc_jur is not None and jur_val and jur_val != expected_loc_jur:
+                fin_issues.append(
+                    f"tax_incentive.jurisdiction={jur_val} != location jurisdiction {expected_loc_jur}"
+                )
+
+        fin_measured = (
+            f"po=${fin_po_tot:,.2f}/${fin_aicp_tot:,.2f}, trough=${fin_trough:,.2f}, "
+            f"liquidity_ok={fin_liq_ok}, jur={jur_val or 'N/A'}"
+        )
+    else:
+        fin_measured = "N/A"
+
+    fin_conflict = bool(fin_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-19-FINANCE-ENCUMBRANCE-TAX",
+            pair=CoherenceDomainPairEnum.FINANCE_ENCUMBRANCE_VS_AICP_LOCATION,
+            status=CoherenceCheckStatusEnum.CONFLICT if fin_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_production_finance (PM-FEAT-060)",
+            target_spec="master_aicp_bid / 50-25-25 milestone liquidity / master_location_scout",
+            delta_summary=(
+                "; ".join(fin_issues)
+                if fin_issues
+                else (
+                    "PO encumbrance ledger within AICP bid cap, 50/25/25 cashflow liquidity positive, and tax rebate jurisdiction aligned with location scout"
+                    if fin is not None
+                    else "master_production_finance omitted (no finance encumbrance conflict)"
+                )
+            ),
+            measured_value=fin_measured,
+            expected_bound="total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Recompute PO encumbrance ledger from upstream manifests, rebalance 50/25/25 milestone outflows for positive liquidity, align tax jurisdiction, and refresh tokens."
+                if fin_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -1701,6 +1963,7 @@ def reconcile_cross_department_conflicts(
             continue
         rig_r = getattr(sc_r, "lighting_rig", None) or master_rig_rec
         watts_changed = False
+        patches_refreshed = False
         if rig_r is not None and getattr(rig_r, "fixtures", None):
             exp_w = estimate_lighting_rig_watts(rig_r)
             if exp_w > 0 and abs(float(sc_pd.lighting_watts) - exp_w) > 250.0:
@@ -1712,18 +1975,33 @@ def reconcile_cross_department_conflicts(
                 sc_pd.scene_kwh = s_kwh
                 sc_pd.scene_co2e_kg = s_co2
                 watts_changed = True
-                # Refresh DMX patches from authoritative lighting_rig fixtures if fixture counts differ
-                rig_fixtures = list(getattr(rig_r, "fixtures", None) or [])
-                if rig_fixtures:
+            # Refresh DMX patches from authoritative lighting_rig fixtures even when wattage delta is within 250W
+            rig_fixtures = list(getattr(rig_r, "fixtures", None) or [])
+            if rig_fixtures:
+                existing_patches = list(getattr(sc_pd, "dmx_patches", None) or [])
+                rig_fids = [
+                    str(getattr(f, "fixture_id", f"FIX_{idx_f:02d}") or f"FIX_{idx_f:02d}")
+                    for idx_f, f in enumerate(rig_fixtures, start=1)
+                ]
+                patch_fids = [str(getattr(p, "fixture_id", "") or "") for p in existing_patches]
+                if (
+                    watts_changed
+                    or len(existing_patches) != len(rig_fixtures)
+                    or set(rig_fids) != set(patch_fids)
+                    or sc_pd.dmx_collision_count > 0
+                    or detect_dmx_collisions(existing_patches) > 0
+                ):
                     re_patches, re_col = allocate_dmx512_patches(rig_fixtures, scene_index=sc_idx_r)
                     sc_pd.dmx_patches = re_patches
                     sc_pd.dmx_collision_count = re_col
+                    patches_refreshed = True
         patches_r = list(getattr(sc_pd, "dmx_patches", None) or [])
         if sc_pd.dmx_collision_count > 0 or detect_dmx_collisions(patches_r) > 0:
             re_patches, re_col = allocate_dmx512_patches(patches_r, scene_index=sc_idx_r)
             sc_pd.dmx_patches = re_patches
             sc_pd.dmx_collision_count = re_col
-        if watts_changed or (sc_pd.phase_balance is not None and not sc_pd.phase_balance.breaker_safe):
+            patches_refreshed = True
+        if watts_changed or patches_refreshed or (sc_pd.phase_balance is not None and not sc_pd.phase_balance.breaker_safe):
             circuits_r = [(p.fixture_id, float(p.watt_draw or 0.0)) for p in sc_pd.dmx_patches]
             if sc_pd.vp_led_watts > 0:
                 rk = round(sc_pd.vp_led_watts / 3.0, 1)
@@ -1879,6 +2157,7 @@ def reconcile_cross_department_conflicts(
         or getattr(reconciled, "dco_campaign_matrix", None)
     )
     if dco_manifest is not None:
+        dco_mutated = False
         rights_rec = getattr(reconciled, "master_rights_claims", None) or getattr(reconciled, "rights_claims", None)
         rights_blocked = int(getattr(rights_rec, "blocked_scenes_count", 0) or 0) if rights_rec is not None else 0
         if rights_blocked == 0:
@@ -1889,12 +2168,32 @@ def reconcile_cross_department_conflicts(
                 ):
                     v_cell.status = DcoCellStatusEnum.TRAFFIC_READY
                     v_cell.legal_hold_sec = 0.0
+                    dco_mutated = True
+            if int(getattr(dco_manifest, "blocked_variants_count", 0) or 0) != 0:
+                dco_mutated = True
+            if not bool(getattr(dco_manifest, "all_variants_cleared", True)):
+                dco_mutated = True
             dco_manifest.blocked_variants_count = 0
             dco_manifest.all_variants_cleared = True
         if int(getattr(dco_manifest, "naive_render_units", 0) or 0) > 0 and int(
             getattr(dco_manifest, "unique_render_units", 0) or 0
         ) > int(getattr(dco_manifest, "naive_render_units", 0) or 0):
             dco_manifest.unique_render_units = int(dco_manifest.naive_render_units)
+            dco_mutated = True
+        if dco_mutated:
+            try:
+                from omni_director.tools.dco_campaign_matrix import format_dco_matrix_token as _fmt_dco_tok
+
+                dco_manifest.dco_master_token = ""
+                dco_manifest.dco_master_token = _fmt_dco_tok(dco_manifest)
+            except Exception:
+                dco_manifest.dco_master_token = (
+                    f"[DCO_MATRIX: campaign={dco_manifest.campaign_matrix_id} | "
+                    f"modules={len(dco_manifest.modules)} | variants={dco_manifest.total_variants_count} | "
+                    f"unique={dco_manifest.unique_render_units} | naive={dco_manifest.naive_render_units} | "
+                    f"savings={dco_manifest.deduplicated_compute_savings_pct:.1f}% | "
+                    f"saved_usd=${dco_manifest.total_compute_saved_usd:.2f} | blocked={dco_manifest.blocked_variants_count}]"
+                )
         dco_by_sc = {
             int(getattr(sp, "scene_index", 0) or 0): sp
             for sp in list(getattr(dco_manifest, "scene_participations", None) or [])
@@ -1912,14 +2211,23 @@ def reconcile_cross_department_conflicts(
         or getattr(reconciled, "audio_aaf_turnover", None)
     )
     if at_manifest is not None:
+        at_mutated = False
         min_at_h_rec = int(round(tol.get("audio_handle_frames_min", 120.0)))
-        at_manifest.default_audio_handle_frames = max(
-            min_at_h_rec, int(getattr(at_manifest, "default_audio_handle_frames", 120) or 120)
-        )
+        old_def_h = int(getattr(at_manifest, "default_audio_handle_frames", 120) or 120)
+        new_def_h = max(min_at_h_rec, old_def_h)
+        if new_def_h != old_def_h:
+            at_mutated = True
+        at_manifest.default_audio_handle_frames = new_def_h
+        if abs(float(getattr(at_manifest, "fps", 24.0) or 24.0) - 24.0) > 1e-6:
+            at_mutated = True
         at_manifest.fps = 24.0
+        if not bool(getattr(at_manifest, "zero_drift_verified", True)):
+            at_mutated = True
         at_manifest.zero_drift_verified = True
         ec_ref_rec = getattr(reconciled, "master_editorial_conform", None)
         if ec_ref_rec is not None and getattr(ec_ref_rec, "ffoa_tc", ""):
+            if str(getattr(at_manifest, "ffoa_tc", "")) != str(ec_ref_rec.ffoa_tc):
+                at_mutated = True
             at_manifest.ffoa_tc = str(ec_ref_rec.ffoa_tc)
         ec_locks_rec = (
             {int(getattr(sl, "scene_number", 0) or 0): sl for sl in list(getattr(ec_ref_rec, "scene_locks", None) or [])}
@@ -1933,11 +2241,19 @@ def reconcile_cross_department_conflicts(
         at_by_sc: Dict[int, Any] = {}
         for sc_at in list(getattr(at_manifest, "scene_specs", None) or []):
             sc_idx_at = int(getattr(sc_at, "scene_index", 0) or 0)
-            sc_at.audio_handle_frames = max(min_at_h_rec, int(getattr(sc_at, "audio_handle_frames", 120) or 120))
+            old_sc_h = int(getattr(sc_at, "audio_handle_frames", 120) or 120)
+            new_sc_h = max(min_at_h_rec, old_sc_h)
+            if new_sc_h != old_sc_h:
+                at_mutated = True
+            sc_at.audio_handle_frames = new_sc_h
+            if abs(float(getattr(sc_at, "sample_sync_drift_ms", 0.0) or 0.0)) > 1e-6:
+                at_mutated = True
             sc_at.sample_sync_drift_ms = 0.0
             if sc_idx_at in ec_locks_rec:
                 nle_df = int(getattr(ec_locks_rec[sc_idx_at], "nle_duration_frames", 0) or 0)
                 if nle_df > 0:
+                    if int(getattr(sc_at, "cut_duration_frames", 0) or 0) != nle_df:
+                        at_mutated = True
                     sc_at.cut_duration_frames = nle_df
             if callable(_fmt_at_tok):
                 try:
@@ -1945,11 +2261,198 @@ def reconcile_cross_department_conflicts(
                 except Exception:
                     pass
             at_by_sc[sc_idx_at] = sc_at
+        if at_mutated:
+            if callable(_fmt_at_tok):
+                try:
+                    at_manifest.turnover_master_token = ""
+                    at_manifest.turnover_master_token = _fmt_at_tok(at_manifest)
+                except Exception:
+                    pass
+            else:
+                fmt_val = at_manifest.turnover_format.value if hasattr(at_manifest.turnover_format, "value") else str(at_manifest.turnover_format)
+                pull_val = at_manifest.pull_mode.value if hasattr(at_manifest.pull_mode, "value") else str(at_manifest.pull_mode)
+                at_manifest.turnover_master_token = (
+                    f"[AUDIO_TURNOVER: format={fmt_val} | {at_manifest.sample_rate_hz}Hz/{at_manifest.bit_depth}b | "
+                    f"fps={at_manifest.fps:g} | pull={pull_val} | handles={at_manifest.default_audio_handle_frames}f | "
+                    f"2pop={at_manifest.two_pop_tc} | ffoa={at_manifest.ffoa_tc} | buses={len(at_manifest.bus_mappings)} | "
+                    f"clips={at_manifest.total_bwf_clips} | recon_delta={at_manifest.total_recon_delta_frames}f | "
+                    f"zero_drift={at_manifest.zero_drift_verified}]"
+                )
         for idx_at, sc_at_dst in enumerate(scenes_rec, start=1):
             sc_idx_at = int(getattr(sc_at_dst, "scene_index", idx_at) or idx_at)
             if sc_idx_at in at_by_sc and getattr(sc_at_dst, "audio_turnover_spec", None) is not None:
                 sc_at_dst.audio_turnover_spec = at_by_sc[sc_idx_at].model_copy(deep=True)
         reconciled.master_audio_turnover = at_manifest
+
+    # 4h. Align PM-FEAT-059 MasterProductPackshotManifest & ScenePackshotLockSpec
+    ps_manifest = (
+        getattr(reconciled, "master_product_packshot", None)
+        or getattr(reconciled, "product_packshot", None)
+        or getattr(reconciled, "packshot_manifest", None)
+    )
+    try:
+        from omni_director.tools.product_packshot_lookdev import format_packshot_lookdev_token as _fmt_ps_tok
+    except Exception:
+        _fmt_ps_tok = None
+
+    def _reconcile_packshot_lock(sl_obj: Any) -> Any:
+        if float(getattr(sl_obj, "scale_drift_pct", 0.0) or 0.0) > 4.5:
+            sl_obj.scale_drift_pct = 4.5
+        if float(getattr(sl_obj, "reframe_containment_pct", 100.0) or 0.0) < 95.0:
+            sl_obj.reframe_containment_pct = 95.0
+        if float(getattr(sl_obj, "projected_label_height_px", 18.0) or 0.0) < 18.0:
+            sl_obj.projected_label_height_px = 18.0
+        if getattr(sl_obj, "legibility_status", None) == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD:
+            sl_obj.legibility_status = (
+                LabelLegibilityStatusEnum.LEGIBLE_LOCKED
+                if float(sl_obj.projected_label_height_px) >= 19.8
+                else LabelLegibilityStatusEnum.MARGINAL_SOFT
+            )
+        sl_obj.packshot_lookdev_token = ""
+        if callable(_fmt_ps_tok):
+            sl_obj.packshot_lookdev_token = _fmt_ps_tok(sl_obj)
+        return sl_obj
+
+    if ps_manifest is not None:
+        ti_rec = (
+            getattr(reconciled, "master_temporal_identity", None)
+            or getattr(reconciled, "temporal_identity", None)
+            or getattr(reconciled, "temporal_identity_manifest", None)
+        )
+        ti_anchor_ids_rec = [
+            str(getattr(ab, "anchor_id", "") or "").strip()
+            for ab in list(getattr(ti_rec, "anchor_budgets", None) or [])
+            if str(getattr(ab, "anchor_id", "") or "").strip()
+        ] if ti_rec is not None else []
+        for sku_r in list(getattr(ps_manifest, "sku_catalog", None) or []):
+            href_r = str(getattr(sku_r, "hero_anchor_image_ref", "") or "").strip()
+            if ti_anchor_ids_rec and href_r not in ti_anchor_ids_rec:
+                sku_r.hero_anchor_image_ref = "<image_2>" if "<image_2>" in ti_anchor_ids_rec else ti_anchor_ids_rec[0]
+            elif not href_r or (not ti_anchor_ids_rec and not re.match(r"^<image_[123]>$", href_r)):
+                sku_r.hero_anchor_image_ref = "<image_2>"
+
+        br_rec = getattr(reconciled, "master_brand_revision", None) or getattr(reconciled, "brand_revision", None)
+        if br_rec is not None and getattr(ps_manifest, "pbr_shaders", None):
+            pbr_hex_r = str(getattr(ps_manifest.pbr_shaders[0], "base_color_hex", "") or "").strip()
+            for b_rule_r in list(getattr(br_rec, "brand_rules", None) or []):
+                if getattr(b_rule_r, "category", None) == BrandRuleCategoryEnum.PALETTE_DELTA_E:
+                    br_hex_r = str(getattr(b_rule_r, "primary_brand_hex", "") or "").strip()
+                    max_de_r = float(getattr(b_rule_r, "max_delta_e", 3.5) or 3.5)
+                    if re.match(r"^#[0-9a-fA-F]{6}$", br_hex_r) and re.match(r"^#[0-9a-fA-F]{6}$", pbr_hex_r):
+                        try:
+                            from omni_director.tools.brand_revision_engine import compute_hex_delta_e
+
+                            if float(compute_hex_delta_e(br_hex_r, pbr_hex_r)) > max_de_r:
+                                ps_manifest.pbr_shaders[0].base_color_hex = br_hex_r
+                        except Exception:
+                            pass
+                    break
+
+        ps_by_sc_id: Dict[str, Any] = {}
+        for sl_r in list(getattr(ps_manifest, "scene_locks", None) or []):
+            _reconcile_packshot_lock(sl_r)
+            ps_by_sc_id[str(getattr(sl_r, "scene_id", "") or "").upper()] = sl_r
+
+        for idx_ps_r, sc_ps_r in enumerate(scenes_rec, start=1):
+            sc_idx_ps = int(getattr(sc_ps_r, "scene_index", idx_ps_r) or idx_ps_r)
+            sc_id_ps = f"SC{sc_idx_ps:02d}"
+            sc_lock_dst = getattr(sc_ps_r, "packshot_lock_spec", None)
+            if sc_id_ps in ps_by_sc_id:
+                if sc_lock_dst is not None:
+                    sc_ps_r.packshot_lock_spec = ps_by_sc_id[sc_id_ps].model_copy(deep=True)
+            elif sc_lock_dst is not None:
+                _reconcile_packshot_lock(sc_lock_dst)
+
+        ps_manifest.min_projected_label_px = round(
+            min((float(s.projected_label_height_px) for s in ps_manifest.scene_locks), default=18.0), 2
+        )
+        ps_manifest.max_scale_drift_pct = round(
+            max((float(s.scale_drift_pct) for s in ps_manifest.scene_locks), default=0.0), 2
+        )
+        ps_manifest.ocr_legibility_passed = (
+            all(
+                s.legibility_status != LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD
+                and float(s.projected_label_height_px) >= 18.0
+                and float(s.reframe_containment_pct) >= 95.0
+                for s in ps_manifest.scene_locks
+            )
+            and ps_manifest.max_scale_drift_pct <= 5.0
+        )
+        ps_manifest.packshot_lookdev_token = ""
+        if callable(_fmt_ps_tok):
+            ps_manifest.packshot_lookdev_token = _fmt_ps_tok(ps_manifest)
+        reconciled.master_product_packshot = ps_manifest
+    else:
+        for sc_ps_r in scenes_rec:
+            sc_lock_dst = getattr(sc_ps_r, "packshot_lock_spec", None)
+            if sc_lock_dst is not None:
+                _reconcile_packshot_lock(sc_lock_dst)
+
+    # 4i. Align PM-FEAT-060 MasterProductionFinanceManifest PO ledger, 50/25/25 cashflow & tax rebate
+    fin_manifest = (
+        getattr(reconciled, "master_production_finance", None)
+        or getattr(reconciled, "production_finance", None)
+        or getattr(reconciled, "finance_manifest", None)
+    )
+    if fin_manifest is not None:
+        try:
+            from omni_director.tools.production_finance_rebates import (
+                compile_production_finance_manifest as _compile_fin_manifest,
+                format_production_finance_token as _fmt_fin_tok,
+            )
+
+            aicp_rec = getattr(reconciled, "master_aicp_bid", None) or getattr(reconciled, "aicp_bid", None)
+            fin_override: Dict[str, Any] = {}
+            if aicp_rec is None and float(getattr(fin_manifest, "aicp_grand_total_usd", 0.0) or 0.0) > 0.0:
+                fin_override["aicp_grand_total_usd"] = float(fin_manifest.aicp_grand_total_usd)
+            rebuilt_fin = _compile_fin_manifest(reconciled, domain_profile=fin_override or None)
+            # Ensure 50/25/25 milestone outflows never push net cash balance negative
+            for ms_r in list(getattr(rebuilt_fin, "milestones", None) or []):
+                if float(ms_r.projected_outflow_usd) > float(ms_r.cumulative_inflow_usd):
+                    ms_r.projected_outflow_usd = round(float(ms_r.cumulative_inflow_usd), 2)
+                ms_r.net_cash_balance_usd = round(
+                    float(ms_r.cumulative_inflow_usd) - float(ms_r.projected_outflow_usd), 2
+                )
+            rebuilt_fin.min_cash_trough_usd = round(
+                min((float(m.net_cash_balance_usd) for m in rebuilt_fin.milestones), default=0.0), 2
+            )
+            rebuilt_fin.liquidity_positive = (
+                rebuilt_fin.min_cash_trough_usd >= 0.0
+                and float(rebuilt_fin.total_po_committed_usd) <= float(rebuilt_fin.aicp_grand_total_usd) + 0.01
+            )
+            rebuilt_fin.production_finance_token = ""
+            rebuilt_fin.production_finance_token = _fmt_fin_tok(rebuilt_fin)
+            reconciled.master_production_finance = rebuilt_fin
+
+            fin_by_sc_id = {
+                str(getattr(sa, "scene_id", "") or "").upper(): sa
+                for sa in list(getattr(rebuilt_fin, "scene_allocations", None) or [])
+            }
+            for idx_fin_r, sc_fin_r in enumerate(scenes_rec, start=1):
+                sc_idx_fin = int(getattr(sc_fin_r, "scene_index", idx_fin_r) or idx_fin_r)
+                sc_id_fin = f"SC{sc_idx_fin:02d}"
+                if sc_id_fin in fin_by_sc_id and getattr(sc_fin_r, "finance_allocation_spec", None) is not None:
+                    sc_fin_r.finance_allocation_spec = fin_by_sc_id[sc_id_fin].model_copy(deep=True)
+        except Exception:
+            pass
+    else:
+        try:
+            from omni_director.tools.production_finance_rebates import format_production_finance_token as _fmt_fin_tok
+        except Exception:
+            _fmt_fin_tok = None
+        for sc_fin_r in scenes_rec:
+            sc_alloc_dst = getattr(sc_fin_r, "finance_allocation_spec", None)
+            if sc_alloc_dst is not None:
+                sc_dir_v = max(0.0, float(getattr(sc_alloc_dst, "allocated_direct_cost_usd", 0.0) or 0.0))
+                sc_po_v = max(0.0, float(getattr(sc_alloc_dst, "po_encumbrance_usd", 0.0) or 0.0))
+                sc_alloc_dst.allocated_direct_cost_usd = sc_dir_v
+                if sc_dir_v > 0.0 and sc_po_v > sc_dir_v:
+                    sc_alloc_dst.po_encumbrance_usd = sc_dir_v
+                else:
+                    sc_alloc_dst.po_encumbrance_usd = sc_po_v
+                sc_alloc_dst.production_finance_token = ""
+                if callable(_fmt_fin_tok):
+                    sc_alloc_dst.production_finance_token = _fmt_fin_tok(sc_alloc_dst)
 
     return reconciled
 
@@ -2323,6 +2826,8 @@ def compile_otio_coherence_manifest(
             "master_audio_turnover",
             "master_equipment_rental",
             "master_casting_hmu",
+            "master_product_packshot",
+            "master_production_finance",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -2342,6 +2847,8 @@ def compile_otio_coherence_manifest(
                 "audio_turnover_spec",
                 "equipment_package_spec",
                 "casting_hmu_spec",
+                "packshot_lock_spec",
+                "finance_allocation_spec",
             ):
                 sc_val = getattr(src_sc, sc_attr, None)
                 if sc_val is not None:

@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Artisanal Japanese Culinary Ceremonial M
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Primary Power Source**: `bess_lithium_battery`
 - **Recommended Generator / BESS Capacity**: `19.52 kVA` / `62.73 kWh`
@@ -12,5 +12,5 @@
 ## Per-Scene Electrical Load & Sustainability Summary
 | Scene | Total Watts | kVA | Imbalance % | NEC Headroom % | Safe | DMX Collisions | kWh | CO2e (kg) |
 |---|---|---|---|---|---|---|---|---|
-| SC01 (Artisanal Japanese Culinary Ceremonial M - Initiation) | 12545 | 15.62 | 0.0% | 18.7% | `True` | 0 | 25.090 | 2.007 |
-| SC02 (Artisanal Japanese Culinary Ceremonial M - Climax) | 12545 | 15.62 | 0.0% | 18.7% | `True` | 0 | 25.090 | 2.007 |
+| SC01 (Artisanal Japanese Culinary Ceremonial M - Initiation) | 12545 | 13.21 | 0.0% | 8.3% | `True` | 0 | 25.090 | 2.007 |
+| SC02 (Artisanal Japanese Culinary Ceremonial M - Climax) | 12545 | 13.21 | 0.0% | 8.3% | `True` | 0 | 25.090 | 2.007 |

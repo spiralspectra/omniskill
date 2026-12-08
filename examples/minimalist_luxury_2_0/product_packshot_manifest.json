@@ -1,0 +1,94 @@
+{
+  "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=56.1px | max_drift=1.45% | ocr_passed=True]",
+  "sku_catalog": [
+    {
+      "sku_id": "SKU-LUX-01",
+      "product_name": "Atelier Fluted Serum Flacon & Horology Case (50ml)",
+      "width_mm": 54.0,
+      "height_mm": 128.0,
+      "depth_mm": 38.0,
+      "label_zone_width_mm": 36.0,
+      "label_zone_height_mm": 34.0,
+      "aspect_ratio_wh": 0.4219,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    },
+    {
+      "sku_id": "SKU-LUX-02",
+      "product_name": "Brushed Titanium Tourbillon Horology Piece",
+      "width_mm": 46.0,
+      "height_mm": 96.0,
+      "depth_mm": 14.0,
+      "label_zone_width_mm": 42.0,
+      "label_zone_height_mm": 36.0,
+      "aspect_ratio_wh": 0.4792,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    }
+  ],
+  "pbr_shaders": [
+    {
+      "material_id": "MAT-01-TITANIUM",
+      "shader_preset": "brushed_titanium",
+      "base_color_hex": "#09090B",
+      "metallic": 0.94,
+      "roughness": 0.28,
+      "ior": 1.54,
+      "clearcoat": 0.95,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 4400
+    },
+    {
+      "material_id": "MAT-02-AMBER",
+      "shader_preset": "translucent_amber",
+      "base_color_hex": "#D18B3E",
+      "metallic": 0.0,
+      "roughness": 0.08,
+      "ior": 1.54,
+      "clearcoat": 0.95,
+      "subsurface_radius_mm": 3.5,
+      "specular_highlight_kelvin": 4400
+    },
+    {
+      "material_id": "MAT-03-GLASS",
+      "shader_preset": "borosilicate_glass",
+      "base_color_hex": "#F0F5F7",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "ior": 1.51,
+      "clearcoat": 0.92,
+      "subsurface_radius_mm": 1.4,
+      "specular_highlight_kelvin": 4400
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_id": "SC01",
+      "sku_id": "SKU-LUX-01",
+      "angle_zone": "silhouette_rim",
+      "projected_label_height_px": 56.09,
+      "scale_drift_pct": 1.45,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "brushed_titanium",
+      "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 56.1px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=silhouette_rim | label_px=56.1px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC02",
+      "sku_id": "SKU-LUX-02",
+      "angle_zone": "silhouette_rim",
+      "projected_label_height_px": 59.38,
+      "scale_drift_pct": 1.45,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "translucent_amber",
+      "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 59.4px label height (gate >= 18.0px), Fresnel F0=0.045 (translucent_amber @ 4400K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=silhouette_rim | label_px=59.4px | drift=1.45% | containment=100.0% | shader=translucent_amber | status=legible_locked]"
+    }
+  ],
+  "min_projected_label_px": 56.09,
+  "max_scale_drift_pct": 1.45,
+  "ocr_legibility_passed": true,
+  "pbr_calibration_summary": "Arch=luxury_fashion | MAT-01-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.28, Pm=0.94, F0=0.802, 4400K]; MAT-02-AMBER[translucent_amber: IOR=1.54, Pr=0.08, Pm=0.00, F0=0.045, 4400K]; MAT-03-GLASS[borosilicate_glass: IOR=1.51, Pr=0.05, Pm=0.00, F0=0.041, 4400K]"
+}

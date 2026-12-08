@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Advanced Quantum Computing Silicon Proce
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `tech_hardware`
 - **Primary Power Source**: `studio_grid_clean`
 - **Recommended Generator / BESS Capacity**: `19.56 kVA` / `62.88 kWh`
@@ -12,5 +12,5 @@
 ## Per-Scene Electrical Load & Sustainability Summary
 | Scene | Total Watts | kVA | Imbalance % | NEC Headroom % | Safe | DMX Collisions | kWh | CO2e (kg) |
 |---|---|---|---|---|---|---|---|---|
-| SC01 (Advanced Quantum Computing Silicon Proce - Initiation) | 12575 | 15.65 | 7.6% | 41.5% | `True` | 0 | 25.150 | 5.281 |
-| SC02 (Advanced Quantum Computing Silicon Proce - Climax) | 12575 | 15.65 | 7.6% | 41.5% | `True` | 0 | 25.150 | 5.281 |
+| SC01 (Advanced Quantum Computing Silicon Proce - Initiation) | 12575 | 13.24 | 2.6% | 52.8% | `True` | 0 | 25.150 | 5.281 |
+| SC02 (Advanced Quantum Computing Silicon Proce - Climax) | 12575 | 13.24 | 2.6% | 52.8% | `True` | 0 | 25.150 | 5.281 |

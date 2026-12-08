@@ -1,0 +1,118 @@
+{
+  "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=72.1px | max_drift=2.28% | ocr_passed=True]",
+  "sku_catalog": [
+    {
+      "sku_id": "SKU-KIN-01",
+      "product_name": "Carbon-Fiber Athletic Wearable & Biometric Rig",
+      "width_mm": 122.0,
+      "height_mm": 138.0,
+      "depth_mm": 285.0,
+      "label_zone_width_mm": 84.0,
+      "label_zone_height_mm": 42.0,
+      "aspect_ratio_wh": 0.8841,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    },
+    {
+      "sku_id": "SKU-KIN-02",
+      "product_name": "Ripstop Aero-Weave Performance Shell",
+      "width_mm": 380.0,
+      "height_mm": 520.0,
+      "depth_mm": 110.0,
+      "label_zone_width_mm": 92.0,
+      "label_zone_height_mm": 44.0,
+      "aspect_ratio_wh": 0.7308,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    }
+  ],
+  "pbr_shaders": [
+    {
+      "material_id": "MAT-01-CARBON",
+      "shader_preset": "carbon_weave",
+      "base_color_hex": "#0F172A",
+      "metallic": 0.18,
+      "roughness": 0.34,
+      "ior": 1.5,
+      "clearcoat": 0.7,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 5600
+    },
+    {
+      "material_id": "MAT-02-TEXTILE",
+      "shader_preset": "satin_textile",
+      "base_color_hex": "#1E2A38",
+      "metallic": 0.0,
+      "roughness": 0.56,
+      "ior": 1.42,
+      "clearcoat": 0.05,
+      "subsurface_radius_mm": 0.6,
+      "specular_highlight_kelvin": 5600
+    },
+    {
+      "material_id": "MAT-03-ALUMINUM",
+      "shader_preset": "anodized_aluminum",
+      "base_color_hex": "#9EA5AE",
+      "metallic": 0.9,
+      "roughness": 0.26,
+      "ior": 1.48,
+      "clearcoat": 0.2,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 5600
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_id": "SC01",
+      "sku_id": "SKU-KIN-01",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 72.06,
+      "scale_drift_pct": 1.96,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "carbon_weave",
+      "packshot_lock_note": "Locked SKU-KIN-01 (122x138x285mm) via <image_2>; 35mm @ 1.35m yields 72.1px label height (gate >= 18.0px), Fresnel F0=0.186 (carbon_weave @ 5600K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-KIN-01 | zone=macro_texture_detail | label_px=72.1px | drift=1.96% | containment=100.0% | shader=carbon_weave | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC02",
+      "sku_id": "SKU-KIN-02",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 75.49,
+      "scale_drift_pct": 1.8,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "satin_textile",
+      "packshot_lock_note": "Locked SKU-KIN-02 (380x520x110mm) via <image_2>; 35mm @ 1.35m yields 75.5px label height (gate >= 18.0px), Fresnel F0=0.030 (satin_textile @ 5600K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-KIN-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.80% | containment=100.0% | shader=satin_textile | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC03",
+      "sku_id": "SKU-KIN-01",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 72.06,
+      "scale_drift_pct": 2.28,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "anodized_aluminum",
+      "packshot_lock_note": "Locked SKU-KIN-01 (122x138x285mm) via <image_2>; 35mm @ 1.35m yields 72.1px label height (gate >= 18.0px), Fresnel F0=0.769 (anodized_aluminum @ 5600K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC03 | sku=SKU-KIN-01 | zone=macro_texture_detail | label_px=72.1px | drift=2.28% | containment=100.0% | shader=anodized_aluminum | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC04",
+      "sku_id": "SKU-KIN-02",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 75.49,
+      "scale_drift_pct": 1.88,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "carbon_weave",
+      "packshot_lock_note": "Locked SKU-KIN-02 (380x520x110mm) via <image_2>; 35mm @ 1.35m yields 75.5px label height (gate >= 18.0px), Fresnel F0=0.186 (carbon_weave @ 5600K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC04 | sku=SKU-KIN-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.88% | containment=100.0% | shader=carbon_weave | status=legible_locked]"
+    }
+  ],
+  "min_projected_label_px": 72.06,
+  "max_scale_drift_pct": 2.28,
+  "ocr_legibility_passed": true,
+  "pbr_calibration_summary": "Arch=kinetic_action | MAT-01-CARBON[carbon_weave: IOR=1.50, Pr=0.34, Pm=0.18, F0=0.186, 5600K]; MAT-02-TEXTILE[satin_textile: IOR=1.42, Pr=0.56, Pm=0.00, F0=0.030, 5600K]; MAT-03-ALUMINUM[anodized_aluminum: IOR=1.48, Pr=0.26, Pm=0.90, F0=0.769, 5600K]"
+}

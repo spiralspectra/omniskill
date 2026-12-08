@@ -191,7 +191,9 @@ from omni_director.tools.prompt_auditor import (
     _format_insurance_wrap_token_safe,
     _format_location_scout_token_safe,
     _format_matchmove_token_safe,
+    _format_packshot_lookdev_token_safe,
     _format_power_dmx_token_safe,
+    _format_production_finance_token_safe,
     _format_prompt_ab_token_safe,
     _format_rights_claims_token_safe,
     _format_script_supervisor_token_safe,
@@ -561,6 +563,8 @@ def synthesize_custom_bible(
         "master_casting_hmu",
         "master_temporal_identity",
         "master_crew_payroll_comms",
+        "master_product_packshot",
+        "master_production_finance",
         "master_otio_coherence",
     ):
         setattr(bible, _m_attr, None)
@@ -588,6 +592,8 @@ def synthesize_custom_bible(
             "casting_hmu_spec",
             "temporal_identity_spec",
             "crew_comms_spec",
+            "packshot_lock_spec",
+            "finance_allocation_spec",
             "otio_sync_token",
         ):
             setattr(sc, _sc_attr, None)
@@ -1557,6 +1563,84 @@ def _backfill_production_specs(
                 if matched_crew is not None:
                     sc.crew_comms_spec = matched_crew.model_copy(deep=True)
 
+    # PM-FEAT-059 & PM-FEAT-060: Product Packshot Geometry Lock/PBR Look-Dev & Production Finance/Rebates
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    _pk_missing_pre = getattr(bible, "master_product_packshot", None) is None
+    _fin_missing_pre = getattr(bible, "master_production_finance", None) is None
+    pk_prof_fn = getattr(_presets_mod, "get_domain_product_packshot_profile", None)
+    fin_prof_fn = getattr(_presets_mod, "get_domain_production_finance_profile", None)
+    hydrate_pk_fin_fn = getattr(_presets_mod, "hydrate_packshot_and_finance_specs", None)
+    pk_profile = pk_prof_fn(arch) if callable(pk_prof_fn) else None
+    fin_profile = fin_prof_fn(arch) if callable(fin_prof_fn) else None
+    if callable(hydrate_pk_fin_fn):
+        try:
+            hydrate_pk_fin_fn(
+                bible,
+                force=False,
+                packshot_profile=pk_profile,
+                finance_profile=fin_profile,
+            )
+        except TypeError:
+            hydrate_pk_fin_fn(bible)
+
+    if not getattr(bible, "master_product_packshot", None):
+        try:
+            from omni_director.tools import product_packshot_lookdev as _pk_mod  # type: ignore
+
+            syn_pk_fn = getattr(_pk_mod, "compile_product_packshot_manifest", None) or getattr(
+                _pk_mod, "synthesize_product_packshot_manifest", None
+            )
+            if callable(syn_pk_fn):
+                try:
+                    bible.master_product_packshot = syn_pk_fn(bible, domain_profile=pk_profile)
+                except TypeError:
+                    bible.master_product_packshot = syn_pk_fn(bible)
+        except Exception:
+            pass
+    master_pk = getattr(bible, "master_product_packshot", None)
+    if master_pk is not None:
+        pk_locks = list(getattr(master_pk, "scene_locks", None) or [])
+        pk_by_sc = {str(getattr(sp, "scene_id", "") or ""): sp for sp in pk_locks}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_id = f"SC{int(getattr(sc, 'scene_index', idx) or idx):02d}"
+            if not getattr(sc, "packshot_lock_spec", None):
+                matched_pk = pk_by_sc.get(sc_id)
+                if matched_pk is None and len(pk_locks) >= idx:
+                    matched_pk = pk_locks[idx - 1]
+                if matched_pk is not None:
+                    sc.packshot_lock_spec = matched_pk.model_copy(deep=True)
+
+    if not getattr(bible, "master_production_finance", None):
+        try:
+            from omni_director.tools import production_finance_rebates as _fin_mod  # type: ignore
+
+            syn_fin_fn = getattr(_fin_mod, "compile_production_finance_manifest", None) or getattr(
+                _fin_mod, "synthesize_production_finance_manifest", None
+            )
+            if callable(syn_fin_fn):
+                try:
+                    bible.master_production_finance = syn_fin_fn(bible, domain_profile=fin_profile)
+                except TypeError:
+                    bible.master_production_finance = syn_fin_fn(bible)
+        except Exception:
+            pass
+    master_fin = getattr(bible, "master_production_finance", None)
+    if master_fin is not None:
+        fin_allocs = list(getattr(master_fin, "scene_allocations", None) or [])
+        fin_by_sc = {str(getattr(sp, "scene_id", "") or ""): sp for sp in fin_allocs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_id = f"SC{int(getattr(sc, 'scene_index', idx) or idx):02d}"
+            if not getattr(sc, "finance_allocation_spec", None):
+                matched_fin = fin_by_sc.get(sc_id)
+                if matched_fin is None and len(fin_allocs) >= idx:
+                    matched_fin = fin_allocs[idx - 1]
+                if matched_fin is not None:
+                    sc.finance_allocation_spec = matched_fin.model_copy(deep=True)
+
+    _pk_or_fin_hydrated = (_pk_missing_pre and getattr(bible, "master_product_packshot", None) is not None) or (
+        _fin_missing_pre and getattr(bible, "master_production_finance", None) is not None
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -1588,7 +1672,7 @@ def _backfill_production_specs(
 
     pre_otio_wrap_snap = _wrap_input_snapshot(bible)
     otio_ran = False
-    if not getattr(bible, "master_otio_coherence", None):
+    if not getattr(bible, "master_otio_coherence", None) or _pk_or_fin_hydrated:
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
@@ -1623,6 +1707,8 @@ def _backfill_production_specs(
                     "master_casting_hmu",
                     "master_temporal_identity",
                     "master_crew_payroll_comms",
+                    "master_product_packshot",
+                    "master_production_finance",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1650,6 +1736,8 @@ def _backfill_production_specs(
                         "casting_hmu_spec",
                         "temporal_identity_spec",
                         "crew_comms_spec",
+                        "packshot_lock_spec",
+                        "finance_allocation_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -1698,6 +1786,36 @@ def _backfill_production_specs(
                 sc.scene_wrap_exposure_usd = round(max(0.0, non_vfx_share + vfx_share), 2)
 
     if otio_ran:
+        _fin_post_ag = getattr(bible, "master_production_finance", None)
+        if _fin_post_ag is not None and getattr(_fin_post_ag, "tax_incentive", None) is not None and isinstance(fin_profile, dict):
+            _p_jur = fin_profile.get("jurisdiction")
+            _p_rate = fin_profile.get("rebate_rate_pct")
+            if (
+                _p_jur is not None
+                and _p_rate is not None
+                and _fin_post_ag.tax_incentive.jurisdiction == _p_jur
+                and abs(float(_fin_post_ag.tax_incentive.rebate_rate_pct) - float(_p_rate)) > 1e-6
+            ):
+                _ti_ag = _fin_post_ag.tax_incentive
+                _ti_ag.rebate_rate_pct = round(float(_p_rate), 2)
+                _ti_ag.estimated_rebate_usd = round(_ti_ag.qualified_spend_usd * (_ti_ag.rebate_rate_pct / 100.0), 2)
+                if _ti_ag.estimated_rebate_usd <= 0.0:
+                    _ti_ag.audit_cpa_fee_usd = 0.0
+                else:
+                    _ti_ag.audit_cpa_fee_usd = round(
+                        min(_ti_ag.estimated_rebate_usd * 0.20, max(1500.0, _ti_ag.estimated_rebate_usd * 0.025)),
+                        2,
+                    )
+                _ti_ag.net_effective_rebate_usd = round(
+                    max(0.0, _ti_ag.estimated_rebate_usd - _ti_ag.audit_cpa_fee_usd), 2
+                )
+                try:
+                    from omni_director.tools.production_finance_rebates import format_production_finance_token
+
+                    _fin_post_ag.production_finance_token = ""
+                    _fin_post_ag.production_finance_token = format_production_finance_token(_fin_post_ag)
+                except ImportError:
+                    pass
         refreshed_av = compile_archive_vault_manifest(bible, domain_profile=av_profile)
         bible.master_archive_vault = refreshed_av
         for sc in bible.scenes:
@@ -2415,6 +2533,40 @@ class ScenePromptAgent(BaseAgent):
                 crew_token = _format_crew_comms_token_safe(scene, bible)
                 if crew_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {crew_token}."
+
+            # Ensure PM-FEAT-059 [PACKSHOT_LOCK: ...] token is attached
+            master_pk = getattr(bible, "master_product_packshot", None)
+            pk_spec = getattr(scene, "packshot_lock_spec", None)
+            if pk_spec is None and master_pk is not None:
+                sc_id_pk = f"SC{int(scene.scene_index):02d}"
+                for sc_pk in (getattr(master_pk, "scene_locks", None) or []):
+                    if str(getattr(sc_pk, "scene_id", "") or "") == sc_id_pk:
+                        pk_spec = sc_pk.model_copy(deep=True)
+                        scene.packshot_lock_spec = pk_spec
+                        break
+            if (master_pk is not None or pk_spec is not None) and not re.search(
+                r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                pk_token = _format_packshot_lookdev_token_safe(scene, bible)
+                if pk_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {pk_token}."
+
+            # Ensure PM-FEAT-060 [FINANCE_LEDGER: ...] token is attached
+            master_fin = getattr(bible, "master_production_finance", None)
+            fin_spec = getattr(scene, "finance_allocation_spec", None)
+            if fin_spec is None and master_fin is not None:
+                sc_id_fin = f"SC{int(scene.scene_index):02d}"
+                for sc_fin in (getattr(master_fin, "scene_allocations", None) or []):
+                    if str(getattr(sc_fin, "scene_id", "") or "") == sc_id_fin:
+                        fin_spec = sc_fin.model_copy(deep=True)
+                        scene.finance_allocation_spec = fin_spec
+                        break
+            if (master_fin is not None or fin_spec is not None) and not re.search(
+                r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                fin_token = _format_production_finance_token_safe(scene, bible)
+                if fin_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {fin_token}."
         return context
 
 
@@ -2754,6 +2906,26 @@ class PromptAuditorAgent(BaseAgent):
                 )
             )
             crew_compliance_fail = not getattr(result, "crew_payroll_compliant", True)
+            pk_spec = getattr(scene, "packshot_lock_spec", None)
+            needs_pk_token = bool(
+                (pk_spec is not None or getattr(bible, "master_product_packshot", None) is not None)
+                and not re.search(
+                    r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            pk_compliance_fail = not getattr(result, "packshot_lookdev_compliant", True)
+            fin_spec = getattr(scene, "finance_allocation_spec", None)
+            needs_fin_token = bool(
+                (fin_spec is not None or getattr(bible, "master_production_finance", None) is not None)
+                and not re.search(
+                    r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            fin_compliance_fail = not getattr(result, "production_finance_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -2826,6 +2998,10 @@ class PromptAuditorAgent(BaseAgent):
                 or ti_compliance_fail
                 or needs_crew_token
                 or crew_compliance_fail
+                or needs_pk_token
+                or pk_compliance_fail
+                or needs_fin_token
+                or fin_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -3891,6 +4067,83 @@ class DirectorPipeline:
             else 0
         )
 
+        # PM-FEAT-059 & PM-FEAT-060 telemetry metrics
+        pk_manifest = getattr(bible, "master_product_packshot", None)
+        packshot_lookdev_token = (
+            str(getattr(pk_manifest, "packshot_lookdev_token", "") or "").strip()
+            if pk_manifest is not None
+            else ""
+        )
+        if not packshot_lookdev_token and pk_manifest is not None:
+            packshot_lookdev_token = _format_packshot_lookdev_token_safe(
+                (getattr(pk_manifest, "scene_locks", None) or [None])[0],
+                bible,
+            )
+        packshot_sku_count = (
+            len(getattr(pk_manifest, "sku_catalog", None) or [])
+            if pk_manifest is not None
+            else 0
+        )
+        packshot_min_label_px = (
+            round(float(getattr(pk_manifest, "min_projected_label_px", 0.0) or 0.0), 2)
+            if pk_manifest is not None
+            else 0.0
+        )
+        packshot_scale_drift_pct = (
+            round(float(getattr(pk_manifest, "max_scale_drift_pct", 0.0) or 0.0), 2)
+            if pk_manifest is not None
+            else 0.0
+        )
+        pk_shaders_list = list(getattr(pk_manifest, "pbr_shaders", None) or []) if pk_manifest is not None else []
+        packshot_pbr_ior = (
+            round(float(getattr(pk_shaders_list[0], "ior", 0.0) or 0.0), 3)
+            if pk_shaders_list
+            else 0.0
+        )
+        packshot_ocr_passed = (
+            bool(getattr(pk_manifest, "ocr_legibility_passed", True))
+            if pk_manifest is not None
+            else True
+        )
+
+        fin_manifest = getattr(bible, "master_production_finance", None)
+        production_finance_token = (
+            str(getattr(fin_manifest, "production_finance_token", "") or "").strip()
+            if fin_manifest is not None
+            else ""
+        )
+        if not production_finance_token and fin_manifest is not None:
+            production_finance_token = _format_production_finance_token_safe(
+                (getattr(fin_manifest, "scene_allocations", None) or [None])[0],
+                bible,
+            )
+        finance_po_committed_usd = (
+            round(float(getattr(fin_manifest, "total_po_committed_usd", 0.0) or 0.0), 2)
+            if fin_manifest is not None
+            else 0.0
+        )
+        finance_aicp_margin_pct = (
+            round(float(getattr(fin_manifest, "gross_margin_pct", 0.0) or 0.0), 2)
+            if fin_manifest is not None
+            else 0.0
+        )
+        finance_milestone_trough_usd = (
+            round(float(getattr(fin_manifest, "min_cash_trough_usd", 0.0) or 0.0), 2)
+            if fin_manifest is not None
+            else 0.0
+        )
+        fin_tax_spec = getattr(fin_manifest, "tax_incentive", None) if fin_manifest is not None else None
+        finance_tax_rebate_usd = (
+            round(float(getattr(fin_tax_spec, "net_effective_rebate_usd", 0.0) or 0.0), 2)
+            if fin_tax_spec is not None
+            else 0.0
+        )
+        finance_liquidity_ok = (
+            bool(getattr(fin_manifest, "liquidity_positive", True))
+            if fin_manifest is not None
+            else True
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4014,6 +4267,18 @@ class DirectorPipeline:
             "crew_overtime_share_pct": crew_overtime_share_pct,
             "crew_turnaround_ok": crew_turnaround_ok,
             "walkie_channels_assigned": walkie_channels_assigned,
+            "packshot_lookdev_token": packshot_lookdev_token,
+            "packshot_sku_count": packshot_sku_count,
+            "packshot_min_label_px": packshot_min_label_px,
+            "packshot_scale_drift_pct": packshot_scale_drift_pct,
+            "packshot_pbr_ior": packshot_pbr_ior,
+            "packshot_ocr_passed": packshot_ocr_passed,
+            "production_finance_token": production_finance_token,
+            "finance_po_committed_usd": finance_po_committed_usd,
+            "finance_aicp_margin_pct": finance_aicp_margin_pct,
+            "finance_milestone_trough_usd": finance_milestone_trough_usd,
+            "finance_tax_rebate_usd": finance_tax_rebate_usd,
+            "finance_liquidity_ok": finance_liquidity_ok,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

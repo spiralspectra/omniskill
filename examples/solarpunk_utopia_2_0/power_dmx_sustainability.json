@@ -1,6 +1,6 @@
 {
   "project_title": "Solarpunk Architectural Sanctuary Featur",
-  "manifest_version": "2.29.0",
+  "manifest_version": "2.30.0",
   "domain_archetype": "architectural_sanctuary",
   "primary_power_source": "bess_lithium_battery",
   "recommended_generator_kva": 19.44,
@@ -25,13 +25,13 @@
       "moco_aux_watts": 2810.0,
       "total_watts": 12485.0,
       "phase_balance": {
-        "leg_a_amps": 67.63,
+        "leg_a_amps": 57.14,
         "leg_b_amps": 0.0,
         "leg_c_amps": 0.0,
-        "neutral_estimate_amps": 67.63,
+        "neutral_estimate_amps": 57.14,
         "phase_imbalance_pct": 0.0,
-        "total_kva": 15.555,
-        "nec_80pct_headroom_pct": 15.46,
+        "total_kva": 13.142,
+        "nec_80pct_headroom_pct": 28.57,
         "breaker_safe": true
       },
       "dmx_patches": [
@@ -43,7 +43,7 @@
           "start_channel": 1,
           "channel_footprint": 20,
           "end_channel": 20,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 1600.0,
           "assigned_phase_leg": "A"
         },
@@ -55,7 +55,7 @@
           "start_channel": 21,
           "channel_footprint": 16,
           "end_channel": 36,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 420.0,
           "assigned_phase_leg": "A"
         },
@@ -67,7 +67,7 @@
           "start_channel": 37,
           "channel_footprint": 16,
           "end_channel": 52,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 72.0,
           "assigned_phase_leg": "A"
         },
@@ -79,7 +79,7 @@
           "start_channel": 53,
           "channel_footprint": 8,
           "end_channel": 60,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 90.0,
           "assigned_phase_leg": "A"
         },
@@ -91,55 +91,7 @@
           "start_channel": 61,
           "channel_footprint": 12,
           "end_channel": 72,
-          "protocol": "crmx_wireless",
-          "watt_draw": 200.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "KEY_SKY_01",
-          "fixture_name": "Arri SkyPanel S360-C",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 73,
-          "channel_footprint": 20,
-          "end_channel": 92,
-          "protocol": "crmx_wireless",
-          "watt_draw": 1600.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "FILL_SKY_02",
-          "fixture_name": "Arri SkyPanel S120-C",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 93,
-          "channel_footprint": 16,
-          "end_channel": 108,
-          "protocol": "crmx_wireless",
-          "watt_draw": 420.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "RIM_ASTERA_01",
-          "fixture_name": "Astera Titan Tube FP1",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 109,
-          "channel_footprint": 16,
-          "end_channel": 124,
-          "protocol": "crmx_wireless",
-          "watt_draw": 72.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "CEILING_LITEMAT_01",
-          "fixture_name": "LiteMat Plus 4",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 125,
-          "channel_footprint": 12,
-          "end_channel": 136,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 200.0,
           "assigned_phase_leg": "A"
         }
@@ -147,7 +99,7 @@
       "dmx_collision_count": 0,
       "scene_kwh": 31.212,
       "scene_co2e_kg": 2.497,
-      "power_dmx_token": "[POWER_DMX: SC01 | 12485W | kva=15.55 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]"
+      "power_dmx_token": "[POWER_DMX: SC01 | 12485W | kva=13.14 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]"
     },
     {
       "scene_index": 2,
@@ -159,13 +111,13 @@
       "moco_aux_watts": 2810.0,
       "total_watts": 12485.0,
       "phase_balance": {
-        "leg_a_amps": 67.63,
+        "leg_a_amps": 57.14,
         "leg_b_amps": 0.0,
         "leg_c_amps": 0.0,
-        "neutral_estimate_amps": 67.63,
+        "neutral_estimate_amps": 57.14,
         "phase_imbalance_pct": 0.0,
-        "total_kva": 15.555,
-        "nec_80pct_headroom_pct": 15.46,
+        "total_kva": 13.142,
+        "nec_80pct_headroom_pct": 28.57,
         "breaker_safe": true
       },
       "dmx_patches": [
@@ -177,7 +129,7 @@
           "start_channel": 1,
           "channel_footprint": 20,
           "end_channel": 20,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 1600.0,
           "assigned_phase_leg": "A"
         },
@@ -189,7 +141,7 @@
           "start_channel": 21,
           "channel_footprint": 16,
           "end_channel": 36,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 420.0,
           "assigned_phase_leg": "A"
         },
@@ -201,7 +153,7 @@
           "start_channel": 37,
           "channel_footprint": 16,
           "end_channel": 52,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 72.0,
           "assigned_phase_leg": "A"
         },
@@ -213,7 +165,7 @@
           "start_channel": 53,
           "channel_footprint": 8,
           "end_channel": 60,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 90.0,
           "assigned_phase_leg": "A"
         },
@@ -225,55 +177,7 @@
           "start_channel": 61,
           "channel_footprint": 12,
           "end_channel": 72,
-          "protocol": "crmx_wireless",
-          "watt_draw": 200.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "KEY_SKY_01",
-          "fixture_name": "Arri SkyPanel S360-C",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 73,
-          "channel_footprint": 20,
-          "end_channel": 92,
-          "protocol": "crmx_wireless",
-          "watt_draw": 1600.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "FILL_SKY_02",
-          "fixture_name": "Arri SkyPanel S120-C",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 93,
-          "channel_footprint": 16,
-          "end_channel": 108,
-          "protocol": "crmx_wireless",
-          "watt_draw": 420.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "RIM_ASTERA_01",
-          "fixture_name": "Astera Titan Tube FP1",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 109,
-          "channel_footprint": 16,
-          "end_channel": 124,
-          "protocol": "crmx_wireless",
-          "watt_draw": 72.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "CEILING_LITEMAT_01",
-          "fixture_name": "LiteMat Plus 4",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 125,
-          "channel_footprint": 12,
-          "end_channel": 136,
-          "protocol": "crmx_wireless",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 200.0,
           "assigned_phase_leg": "A"
         }
@@ -281,7 +185,7 @@
       "dmx_collision_count": 0,
       "scene_kwh": 31.212,
       "scene_co2e_kg": 2.497,
-      "power_dmx_token": "[POWER_DMX: SC02 | 12485W | kva=15.55 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]"
+      "power_dmx_token": "[POWER_DMX: SC02 | 12485W | kva=13.14 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]"
     }
   ],
   "sustainability_token": "[POWER_DMX_MASTER: kva=19.44 | kwh=62.42 | co2e=4.99kg | savings=89.7% | tier=ema_gold_seal | dmx_col=0 | safe=True]"

@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Regulatory Body**: `EU Green Claims / FTC / ARPP`
 - **Total Legal Claims**: `2` (`2` readable >= 30.0px @ 1080p)

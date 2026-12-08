@@ -1,6 +1,6 @@
 {
   "project_title": "Advanced Quantum Computing Silicon Proce",
-  "manifest_version": "2.29.0",
+  "manifest_version": "2.30.0",
   "domain_archetype": "tech_hardware",
   "primary_power_source": "studio_grid_clean",
   "recommended_generator_kva": 19.56,
@@ -25,13 +25,13 @@
       "moco_aux_watts": 2900.0,
       "total_watts": 12575.0,
       "phase_balance": {
-        "leg_a_amps": 41.59,
-        "leg_b_amps": 42.06,
-        "leg_c_amps": 46.76,
-        "neutral_estimate_amps": 4.95,
-        "phase_imbalance_pct": 7.57,
-        "total_kva": 15.649,
-        "nec_80pct_headroom_pct": 41.55,
+        "leg_a_amps": 36.15,
+        "leg_b_amps": 37.73,
+        "leg_c_amps": 36.43,
+        "neutral_estimate_amps": 1.46,
+        "phase_imbalance_pct": 2.61,
+        "total_kva": 13.237,
+        "nec_80pct_headroom_pct": 52.84,
         "breaker_safe": true
       },
       "dmx_patches": [
@@ -43,7 +43,7 @@
           "start_channel": 1,
           "channel_footprint": 20,
           "end_channel": 20,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 1600.0,
           "assigned_phase_leg": "A"
         },
@@ -55,9 +55,9 @@
           "start_channel": 21,
           "channel_footprint": 16,
           "end_channel": 36,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 420.0,
-          "assigned_phase_leg": "A"
+          "assigned_phase_leg": "B"
         },
         {
           "fixture_id": "RIM_01",
@@ -67,9 +67,9 @@
           "start_channel": 37,
           "channel_footprint": 16,
           "end_channel": 52,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 72.0,
-          "assigned_phase_leg": "B"
+          "assigned_phase_leg": "C"
         },
         {
           "fixture_id": "KICKER_01",
@@ -79,7 +79,7 @@
           "start_channel": 53,
           "channel_footprint": 8,
           "end_channel": 60,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 90.0,
           "assigned_phase_leg": "A"
         },
@@ -91,63 +91,15 @@
           "start_channel": 61,
           "channel_footprint": 12,
           "end_channel": 72,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 200.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "KEY_SKY_01",
-          "fixture_name": "Arri SkyPanel S360-C",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 73,
-          "channel_footprint": 20,
-          "end_channel": 92,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 1600.0,
-          "assigned_phase_leg": "B"
-        },
-        {
-          "fixture_id": "FILL_SKY_02",
-          "fixture_name": "Arri SkyPanel S120-C",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 93,
-          "channel_footprint": 16,
-          "end_channel": 108,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 420.0,
-          "assigned_phase_leg": "B"
-        },
-        {
-          "fixture_id": "RIM_ASTERA_01",
-          "fixture_name": "Astera Titan Tube FP1",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 109,
-          "channel_footprint": 16,
-          "end_channel": 124,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 72.0,
-          "assigned_phase_leg": "B"
-        },
-        {
-          "fixture_id": "CEILING_LITEMAT_01",
-          "fixture_name": "LiteMat Plus 4",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 125,
-          "channel_footprint": 12,
-          "end_channel": 136,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 200.0,
-          "assigned_phase_leg": "B"
+          "assigned_phase_leg": "C"
         }
       ],
       "dmx_collision_count": 0,
       "scene_kwh": 25.15,
       "scene_co2e_kg": 5.281,
-      "power_dmx_token": "[POWER_DMX: SC01 | 12575W | kva=15.65 | imbal=7.6% | dmx_col=0 | co2e=5.28kg | safe=True]"
+      "power_dmx_token": "[POWER_DMX: SC01 | 12575W | kva=13.24 | imbal=2.6% | dmx_col=0 | co2e=5.28kg | safe=True]"
     },
     {
       "scene_index": 2,
@@ -159,13 +111,13 @@
       "moco_aux_watts": 2900.0,
       "total_watts": 12575.0,
       "phase_balance": {
-        "leg_a_amps": 41.59,
-        "leg_b_amps": 42.06,
-        "leg_c_amps": 46.76,
-        "neutral_estimate_amps": 4.95,
-        "phase_imbalance_pct": 7.57,
-        "total_kva": 15.649,
-        "nec_80pct_headroom_pct": 41.55,
+        "leg_a_amps": 36.15,
+        "leg_b_amps": 37.73,
+        "leg_c_amps": 36.43,
+        "neutral_estimate_amps": 1.46,
+        "phase_imbalance_pct": 2.61,
+        "total_kva": 13.237,
+        "nec_80pct_headroom_pct": 52.84,
         "breaker_safe": true
       },
       "dmx_patches": [
@@ -177,7 +129,7 @@
           "start_channel": 1,
           "channel_footprint": 20,
           "end_channel": 20,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 1600.0,
           "assigned_phase_leg": "A"
         },
@@ -189,9 +141,9 @@
           "start_channel": 21,
           "channel_footprint": 16,
           "end_channel": 36,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 420.0,
-          "assigned_phase_leg": "A"
+          "assigned_phase_leg": "B"
         },
         {
           "fixture_id": "RIM_01",
@@ -201,9 +153,9 @@
           "start_channel": 37,
           "channel_footprint": 16,
           "end_channel": 52,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 72.0,
-          "assigned_phase_leg": "B"
+          "assigned_phase_leg": "C"
         },
         {
           "fixture_id": "KICKER_01",
@@ -213,7 +165,7 @@
           "start_channel": 53,
           "channel_footprint": 8,
           "end_channel": 60,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 90.0,
           "assigned_phase_leg": "A"
         },
@@ -225,63 +177,15 @@
           "start_channel": 61,
           "channel_footprint": 12,
           "end_channel": 72,
-          "protocol": "sacn_e1_31",
+          "protocol": "dmx512_a_5pin",
           "watt_draw": 200.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "KEY_SKY_01",
-          "fixture_name": "Arri SkyPanel S360-C",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 73,
-          "channel_footprint": 20,
-          "end_channel": 92,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 1600.0,
-          "assigned_phase_leg": "B"
-        },
-        {
-          "fixture_id": "FILL_SKY_02",
-          "fixture_name": "Arri SkyPanel S120-C",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 93,
-          "channel_footprint": 16,
-          "end_channel": 108,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 420.0,
-          "assigned_phase_leg": "B"
-        },
-        {
-          "fixture_id": "RIM_ASTERA_01",
-          "fixture_name": "Astera Titan Tube FP1",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 109,
-          "channel_footprint": 16,
-          "end_channel": 124,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 72.0,
-          "assigned_phase_leg": "B"
-        },
-        {
-          "fixture_id": "CEILING_LITEMAT_01",
-          "fixture_name": "LiteMat Plus 4",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 125,
-          "channel_footprint": 12,
-          "end_channel": 136,
-          "protocol": "sacn_e1_31",
-          "watt_draw": 200.0,
-          "assigned_phase_leg": "B"
+          "assigned_phase_leg": "C"
         }
       ],
       "dmx_collision_count": 0,
       "scene_kwh": 25.15,
       "scene_co2e_kg": 5.281,
-      "power_dmx_token": "[POWER_DMX: SC02 | 12575W | kva=15.65 | imbal=7.6% | dmx_col=0 | co2e=5.28kg | safe=True]"
+      "power_dmx_token": "[POWER_DMX: SC02 | 12575W | kva=13.24 | imbal=2.6% | dmx_col=0 | co2e=5.28kg | safe=True]"
     }
   ],
   "sustainability_token": "[POWER_DMX_MASTER: kva=19.56 | kwh=50.30 | co2e=10.56kg | savings=78.5% | tier=ema_gold_seal | dmx_col=0 | safe=True]"

@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 29,
+      "marker_count": 31,
       "total_frames_24fps": 768
     },
     {
@@ -259,12 +259,36 @@
       "expected_bound": "union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd",
       "auto_reconcilable": false,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-18-PACKSHOT-SCALE-LIGHTING",
+      "pair": "packshot_vs_brand_usd_reframe",
+      "status": "pass",
+      "source_spec": "master_product_packshot / scene.packshot_lock_spec (PM-FEAT-059)",
+      "target_spec": "master_reframe_manifest / master_temporal_identity (<image_2>) / master_brand_revision",
+      "delta_summary": "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned",
+      "measured_value": "min_px=51.4px, max_drift=2.20%, min_containment=100.0%, ocr_ok=True",
+      "expected_bound": "projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-19-FINANCE-ENCUMBRANCE-TAX",
+      "pair": "finance_encumbrance_vs_aicp_location",
+      "status": "pass",
+      "source_spec": "master_production_finance (PM-FEAT-060)",
+      "target_spec": "master_aicp_bid / 50-25-25 milestone liquidity / master_location_scout",
+      "delta_summary": "PO encumbrance ledger within AICP bid cap, 50/25/25 cashflow liquidity positive, and tax rebate jurisdiction aligned with location scout",
+      "measured_value": "po=$123,671.01/$203,145.74, trough=$52,104.47, liquidity_ok=True, jur=ca_on_opstc",
+      "expected_bound": "total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "7868f79dac7baf33a0126b9478d1584cd52133613ded1d0a6d46deca40eca79e",
+  "otio_sha256": "efde6ff08b867973276d9acc4ece9e1ca9c688ce44c24eeb43874b023885c576",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=7868f79dac7b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=efde6ff08b86][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

@@ -1236,7 +1236,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'equipmentrental', name: 'Equipment Rental & Truck-Pack Logistics', dept: 'Camera', key: '<', fn: 'toggleV228EquipmentRentalHUD' },
       { id: 'castinghmu', name: 'Casting Roster, HMU & SAG-AFTRA Residuals', dept: 'Prep', key: '>', fn: 'toggleV228CastingHmuHUD' },
       { id: 'temporalidentity', name: 'Temporal Identity & Drift QA', dept: 'VFX', key: 'F8', fn: 'toggleV229TemporalIdentityHUD' },
-      { id: 'crewpayroll', name: 'Below-the-Line Crew Roster, Overtime & Walkie Comms', dept: 'Prep', key: 'F9', fn: 'toggleV229CrewPayrollHUD' }
+      { id: 'crewpayroll', name: 'Below-the-Line Crew Roster, Overtime & Walkie Comms', dept: 'Prep', key: 'F9', fn: 'toggleV229CrewPayrollHUD' },
+      { id: 'packshotlookdev', name: 'Product Packshot Scale, OCR & PBR LookDev', dept: 'Color', key: 'F2', fn: 'toggleV230PackshotLookdevHUD' },
+      { id: 'productionfinance', name: 'Production Finance, 50/25/25 Cashflow & Tax Rebate', dept: 'Prep', key: 'F4', fn: 'toggleV230ProductionFinanceHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `4c7ce206da7b4f0bb64a0f373dcbb8833461123342d851a6e0d9eef2251e15e9`
+- **OTIO SHA-256**: `69695464d74c35568605557d876690bd2a8654bd6dfd1e8a33b9b7b32f68a273`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 4 | 29 | 960 |
+| `V1_Picture_Master` | Video | 4 | 31 | 960 |
 | `V2_VFX_GFX_Overlay` | Video | 4 | 4 | 960 |
 | `A1_Dialogue` | Audio | 0 | 0 | 960 |
 | `A2_Foley_SFX` | Audio | 4 | 0 | 960 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 4 | 3 | 960 |
 | `A5_Audio_Description` | Audio | 4 | 4 | 960 |
 
-## 17-Pair Cross-Department Coherence Matrix
+## 19-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 0.0T | <= 12.0mm / <= 1.5T | None |
@@ -39,3 +39,5 @@
 | `CHK-15-CASTING-HMU-DCO-TURNAROUND` | `casting_hmu_vs_dco_turnaround` | `PASS` | turnaround_ok=True, c2pa=True, cost=$13,250 vs SecH=$17,290 | turnaround_ok=True & all_c2pa_consented=True & total_casting_cost_usd <= aicp_section_h_cap_usd | None |
 | `CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS` | `temporal_identity_vs_render_economics` | `PASS` | qa_passed=True, sim=0.938, flicker=0.066, reserve=$1.80, headroom=$4.41 | temporal_qa_passed=True & estimated_retake_reserve_usd <= render_budget_headroom_usd | None |
 | `CHK-17-CREW-PAYROLL-AICP-SAFETY` | `crew_payroll_vs_aicp_safety` | `PASS` | union_ok=True, turnaround_ok=True, emerg_ok=True, payroll=$73,868 vs SecB=$83,980 | union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd | None |
+| `CHK-18-PACKSHOT-SCALE-LIGHTING` | `packshot_vs_brand_usd_reframe` | `PASS` | min_px=59.7px, max_drift=1.45%, min_containment=100.0%, ocr_ok=True | projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned | None |
+| `CHK-19-FINANCE-ENCUMBRANCE-TAX` | `finance_encumbrance_vs_aicp_location` | `PASS` | po=$242,521.25/$375,658.39, trough=$90,820.70, liquidity_ok=True, jur=uk_avec_expenditure | total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned | None |

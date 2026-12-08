@@ -1,6 +1,6 @@
 {
   "project_title": "Artisanal Japanese Culinary Ceremonial M",
-  "manifest_version": "2.29.0",
+  "manifest_version": "2.30.0",
   "domain_archetype": "culinary_asmr",
   "primary_power_source": "bess_lithium_battery",
   "recommended_generator_kva": 19.52,
@@ -25,13 +25,13 @@
       "moco_aux_watts": 2870.0,
       "total_watts": 12545.0,
       "phase_balance": {
-        "leg_a_amps": 130.15,
+        "leg_a_amps": 110.04,
         "leg_b_amps": 0.0,
         "leg_c_amps": 0.0,
-        "neutral_estimate_amps": 130.15,
+        "neutral_estimate_amps": 110.04,
         "phase_imbalance_pct": 0.0,
-        "total_kva": 15.618,
-        "nec_80pct_headroom_pct": 18.66,
+        "total_kva": 13.205,
+        "nec_80pct_headroom_pct": 8.3,
         "breaker_safe": true
       },
       "dmx_patches": [
@@ -94,60 +94,12 @@
           "protocol": "dmx512_a_5pin",
           "watt_draw": 200.0,
           "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "KEY_SKY_01",
-          "fixture_name": "Arri SkyPanel S360-C",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 73,
-          "channel_footprint": 20,
-          "end_channel": 92,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 1600.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "FILL_SKY_02",
-          "fixture_name": "Arri SkyPanel S120-C",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 93,
-          "channel_footprint": 16,
-          "end_channel": 108,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 420.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "RIM_ASTERA_01",
-          "fixture_name": "Astera Titan Tube FP1",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 109,
-          "channel_footprint": 16,
-          "end_channel": 124,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 72.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "CEILING_LITEMAT_01",
-          "fixture_name": "LiteMat Plus 4",
-          "scene_index": 1,
-          "dmx_universe": 1,
-          "start_channel": 125,
-          "channel_footprint": 12,
-          "end_channel": 136,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 200.0,
-          "assigned_phase_leg": "A"
         }
       ],
       "dmx_collision_count": 0,
       "scene_kwh": 25.09,
       "scene_co2e_kg": 2.007,
-      "power_dmx_token": "[POWER_DMX: SC01 | 12545W | kva=15.62 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]"
+      "power_dmx_token": "[POWER_DMX: SC01 | 12545W | kva=13.21 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]"
     },
     {
       "scene_index": 2,
@@ -159,13 +111,13 @@
       "moco_aux_watts": 2870.0,
       "total_watts": 12545.0,
       "phase_balance": {
-        "leg_a_amps": 130.15,
+        "leg_a_amps": 110.04,
         "leg_b_amps": 0.0,
         "leg_c_amps": 0.0,
-        "neutral_estimate_amps": 130.15,
+        "neutral_estimate_amps": 110.04,
         "phase_imbalance_pct": 0.0,
-        "total_kva": 15.618,
-        "nec_80pct_headroom_pct": 18.66,
+        "total_kva": 13.205,
+        "nec_80pct_headroom_pct": 8.3,
         "breaker_safe": true
       },
       "dmx_patches": [
@@ -228,60 +180,12 @@
           "protocol": "dmx512_a_5pin",
           "watt_draw": 200.0,
           "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "KEY_SKY_01",
-          "fixture_name": "Arri SkyPanel S360-C",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 73,
-          "channel_footprint": 20,
-          "end_channel": 92,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 1600.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "FILL_SKY_02",
-          "fixture_name": "Arri SkyPanel S120-C",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 93,
-          "channel_footprint": 16,
-          "end_channel": 108,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 420.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "RIM_ASTERA_01",
-          "fixture_name": "Astera Titan Tube FP1",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 109,
-          "channel_footprint": 16,
-          "end_channel": 124,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 72.0,
-          "assigned_phase_leg": "A"
-        },
-        {
-          "fixture_id": "CEILING_LITEMAT_01",
-          "fixture_name": "LiteMat Plus 4",
-          "scene_index": 2,
-          "dmx_universe": 1,
-          "start_channel": 125,
-          "channel_footprint": 12,
-          "end_channel": 136,
-          "protocol": "dmx512_a_5pin",
-          "watt_draw": 200.0,
-          "assigned_phase_leg": "A"
         }
       ],
       "dmx_collision_count": 0,
       "scene_kwh": 25.09,
       "scene_co2e_kg": 2.007,
-      "power_dmx_token": "[POWER_DMX: SC02 | 12545W | kva=15.62 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]"
+      "power_dmx_token": "[POWER_DMX: SC02 | 12545W | kva=13.21 | imbal=0.0% | dmx_col=0 | co2e=2.01kg | safe=True]"
     }
   ],
   "sustainability_token": "[POWER_DMX_MASTER: kva=19.52 | kwh=50.18 | co2e=4.01kg | savings=91.8% | tier=ema_gold_seal | dmx_col=0 | safe=True]"

@@ -1,7 +1,7 @@
 {
-  "version": "2.29.0",
+  "version": "2.30.0",
   "project_title": "IKEA: The Living Room Unfolds",
-  "timestamp": "2026-12-07T09:33:23.418780+00:00",
+  "timestamp": "2026-12-08T12:00:34.012092+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -721,6 +721,37 @@
         },
         {
           "severity": "info",
+          "category": "product_packshot_delivery",
+          "message": "Product Packshot Look-Dev deliverables verified on disk: product_packshot_manifest.json, sku_dimensional_scale_matrix.csv, pbr_shader_lookdev.mtl, packshot_qc_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "product_packshot_artifacts": [
+              "product_packshot_manifest.json",
+              "sku_dimensional_scale_matrix.csv",
+              "pbr_shader_lookdev.mtl",
+              "packshot_qc_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "production_finance_delivery",
+          "message": "Production Finance & Tax-Rebate deliverables verified on disk: production_finance_manifest.json, po_encumbrance_ledger.csv, milestone_invoice_schedule.csv, cashflow_ledger_qbo.iif, tax_incentive_rebate_report.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "production_finance_artifacts": [
+              "production_finance_manifest.json",
+              "po_encumbrance_ledger.csv",
+              "milestone_invoice_schedule.csv",
+              "cashflow_ledger_qbo.iif",
+              "tax_incentive_rebate_report.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -848,13 +879,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=7868f79dac7b..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=efde6ff08b86..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "7868f79dac7b"
+            "otio_sha256_prefix": "efde6ff08b86"
           }
         },
         {
@@ -921,13 +952,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-c071fcae, oxum=761053.217, entries=217 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-fce5602a, oxum=787878.226, entries=226 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-c071fcae",
-            "payload_oxum": "761053.217",
-            "entries_count": 217
+            "bag_id": "bag-fce5602a",
+            "payload_oxum": "787878.226",
+            "entries_count": 226
           }
         },
         {
@@ -1173,9 +1204,37 @@
             "walkie_channels_count": 8,
             "all_turnaround_ok": true
           }
+        },
+        {
+          "severity": "info",
+          "category": "product_packshot_schema",
+          "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=51.4px, max_drift=2.20%, ocr_passed=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "sku_count": 2,
+            "shader_count": 3,
+            "min_projected_label_px": 51.39,
+            "max_scale_drift_pct": 2.2,
+            "ocr_legibility_passed": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "production_finance_schema",
+          "message": "MasterProductionFinanceManifest verified (po=$123,671/$203,146, margin=39.1%, trough=$52,104, net_rebate=$14,893).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "total_po_committed_usd": 123671.01,
+            "aicp_grand_total_usd": 203145.74,
+            "min_cash_trough_usd": 52104.47,
+            "net_effective_rebate_usd": 14892.67,
+            "liquidity_positive": true
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 85 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 89 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1441,7 +1500,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-c071fcae, oxum=761053.217, artifacts=217).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-fce5602a, oxum=787878.226, artifacts=226).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1624,6 +1683,38 @@
         },
         {
           "severity": "info",
+          "category": "product_packshot_schema_compliance",
+          "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=51.4px, max_drift=2.20%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "production_finance_schema_compliance",
+          "message": "Production Finance & Tax-Rebate contract verified (po=$123,671/$203,146, trough=$52,104, liquidity_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk18_packshot_coherence",
+          "message": "OTIO CHK-18-PACKSHOT-SCALE-LIGHTING coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk19_production_finance_coherence",
+          "message": "OTIO CHK-19-FINANCE-ENCUMBRANCE-TAX coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "audit_report_spotting_advisory",
           "message": "Scene(s) [3, 4] within half-beat BPM tolerance (beat_alignment_score >= 70%).",
           "remediation": null,
@@ -1754,6 +1845,14 @@
           "severity": "info",
           "category": "audit_report_temporal_identity_and_crew_payroll_compliance",
           "message": "Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_packshot_and_production_finance_compliance",
+          "message": "Bundle audit_reports verified packshot_lookdev_compliant=True and production_finance_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2210,13 +2309,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-06).",
+          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-07).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "architectural_sanctuary",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-06"
+            "rights_expiry_iso": "2028-12-07"
           }
         },
         {
@@ -2464,6 +2563,39 @@
             "union_signatory_parity_ok": true,
             "all_turnaround_ok": true,
             "emergency_channel_aligned": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_product_packshot_calibration",
+          "message": "Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=51.4px, drift=2.20% <= 3.50%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "sku_count": 2,
+            "shader_count": 3,
+            "min_projected_label_px": 51.39,
+            "max_scale_drift_pct": 2.2,
+            "max_scale_drift_target_pct": 3.5,
+            "ocr_legibility_passed": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_production_finance_calibration",
+          "message": "Production Finance & Tax-Rebate calibrated for 'architectural_sanctuary' (jur=ca_on_opstc, po=$123,671/$203,146, margin=39.1%, trough=$52,104, net_rebate=$14,893).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "jurisdiction": "ca_on_opstc",
+            "total_po_committed_usd": 123671.01,
+            "aicp_grand_total_usd": 203145.74,
+            "gross_margin_pct": 39.12,
+            "min_cash_trough_usd": 52104.47,
+            "net_effective_rebate_usd": 14892.67,
+            "liquidity_positive": true
           }
         },
         {
@@ -2904,6 +3036,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_product_packshot_hud",
+          "message": "Product Packshot Scale, OCR & PBR LookDev HUD verified (#btn-packshot-lookdev-animatic / #modal-product-packshot / #packshot-scale-pbr-svg / Command Palette 'packshotlookdev' / [F2]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_production_finance_hud",
+          "message": "Production Finance, 50/25/25 Cashflow & Tax-Rebate HUD verified (#btn-production-finance-animatic / #modal-production-finance / #finance-cashflow-rebate-svg / Command Palette 'productionfinance' / [F4]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_cross_cutting_badges_palette",
           "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
           "remediation": null,
@@ -2945,7 +3093,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 88 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 90 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3088,6 +3236,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_temporal_crew",
+          "message": "Temporal Identity & Drift QA HUD [F8], Crew Roster, Overtime & Walkie Comms HUD [F9] global keyboard hotkeys verified (v229).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkeys_packshot_finance",
+          "message": "Product Packshot Scale, OCR & PBR LookDev HUD [F2], Production Finance, 50/25/25 Cashflow & Tax Rebate HUD [F4] global keyboard hotkeys verified (v230).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).",
           "remediation": null,
@@ -3186,6 +3350,22 @@
           "severity": "info",
           "category": "ux_crew_payroll_comms_readiness",
           "message": "Crew Overtime Waterfall & Walkie Comms UX telemetry verified (channels=8, ot=13.0%, turnaround_ok=True, emg_aligned=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_product_packshot_readiness",
+          "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=51.4px, max_drift=2.20%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_production_finance_readiness",
+          "message": "Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified (milestones=3, pos=7, trough=$52,104, liquidity_ok=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4301,6 +4481,56 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v229.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P1",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-059",
+      "title": "Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Material Look-Dev Engine",
+      "problem_statement": "Brand directors, tabletop DPs, and CG look-dev supervisors for 'IKEA: The Living Room Unfolds' lack a deterministic product packshot continuity engine that locks physical millimeter SKU CAD envelopes to <image_2>, projects 1080p label OCR pixel height against an 18.0px legibility gate, bounds cross-scene scale drift, and exports calibrated Wavefront .mtl PBR shaders.",
+      "proposed_solution": "Implement PackshotSurfaceShaderEnum, LabelLegibilityStatusEnum, PackshotAngleZoneEnum, SkuDimensionsSpec, PbrMaterialShaderSpec, ScenePackshotLockSpec, and MasterProductPackshotManifest schemas (master_product_packshot / scene.packshot_lock_spec); omni_director.tools.product_packshot_lookdev (format_packshot_lookdev_token, compile_product_packshot_manifest, export_product_packshot_json, export_sku_dimensional_scale_csv, export_pbr_shader_mtl, export_packshot_qc_markdown, export_product_packshot_bundle); 6-domain calibration via get_domain_product_packshot_profile(); [PACKSHOT_LOCK: ...] telemetry token stripping; OTIO PACKSHOT_VS_BRAND_USD_REFRAME (CHK-18) coherence check; and the Product Packshot Scale, OCR & PBR LookDev HUD (#modal-product-packshot, #btn-packshot-lookdev-animatic, #packshot-scale-pbr-svg, Command Palette 'packshotlookdev', hotkey 'F2').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/product_packshot_lookdev.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v230.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-060",
+      "title": "Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance Ledger & Film Tax-Incentive Rebate Engine",
+      "problem_statement": "Executive producers, production accountants, and agency business affairs for 'IKEA: The Living Room Unfolds' lack an automated commercial finance engine reconciling AICP top sheets with vendor PO encumbrances, modeling 50/25/25 milestone liquidity troughs, computing jurisdiction tax-incentive rebates, and exporting QuickBooks .iif cashflow ledgers.",
+      "proposed_solution": "Implement MilestoneTrancheEnum, PoEncumbranceStatusEnum, TaxIncentiveJurisdictionEnum, BillingMilestoneSpec, PoEncumbranceLineSpec, TaxIncentiveEstimateSpec, SceneFinanceAllocationSpec, and MasterProductionFinanceManifest schemas (master_production_finance / scene.finance_allocation_spec); omni_director.tools.production_finance_rebates (format_production_finance_token, compile_production_finance_manifest, export_production_finance_json, export_po_encumbrance_ledger_csv, export_milestone_invoice_schedule_csv, export_cashflow_ledger_iif, export_tax_incentive_rebate_markdown, export_production_finance_bundle); 6-domain calibration via get_domain_production_finance_profile(); [FINANCE_LEDGER: ...] telemetry token stripping; OTIO FINANCE_ENCUMBRANCE_VS_AICP_LOCATION (CHK-19) coherence check; and the Production Finance, Cashflow & Rebate HUD (#modal-production-finance, #btn-production-finance-animatic, #finance-cashflow-rebate-svg, Command Palette 'productionfinance', hotkey 'F4').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/production_finance_rebates.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v230.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

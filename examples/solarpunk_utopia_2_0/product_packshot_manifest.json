@@ -1,0 +1,94 @@
+{
+  "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=75.5px | max_drift=1.96% | ocr_passed=True]",
+  "sku_catalog": [
+    {
+      "sku_id": "SKU-ARCH-01",
+      "product_name": "Sculptural Matte Ceramic Acoustic Luminaire",
+      "width_mm": 240.0,
+      "height_mm": 165.0,
+      "depth_mm": 240.0,
+      "label_zone_width_mm": 110.0,
+      "label_zone_height_mm": 54.0,
+      "aspect_ratio_wh": 1.4545,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    },
+    {
+      "sku_id": "SKU-ARCH-02",
+      "product_name": "Honed Limestone & Brushed Brass Sanctuary Fixture",
+      "width_mm": 310.0,
+      "height_mm": 98.0,
+      "depth_mm": 195.0,
+      "label_zone_width_mm": 124.0,
+      "label_zone_height_mm": 52.0,
+      "aspect_ratio_wh": 3.1633,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    }
+  ],
+  "pbr_shaders": [
+    {
+      "material_id": "MAT-01-CERAMIC",
+      "shader_preset": "matte_ceramic",
+      "base_color_hex": "#1C1917",
+      "metallic": 0.02,
+      "roughness": 0.68,
+      "ior": 1.48,
+      "clearcoat": 0.08,
+      "subsurface_radius_mm": 0.8,
+      "specular_highlight_kelvin": 3800
+    },
+    {
+      "material_id": "MAT-02-TITANIUM",
+      "shader_preset": "brushed_titanium",
+      "base_color_hex": "#878B90",
+      "metallic": 0.92,
+      "roughness": 0.34,
+      "ior": 1.54,
+      "clearcoat": 0.1,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 3800
+    },
+    {
+      "material_id": "MAT-03-TEXTILE",
+      "shader_preset": "satin_textile",
+      "base_color_hex": "#6B675E",
+      "metallic": 0.0,
+      "roughness": 0.58,
+      "ior": 1.42,
+      "clearcoat": 0.0,
+      "subsurface_radius_mm": 0.6,
+      "specular_highlight_kelvin": 3800
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_id": "SC01",
+      "sku_id": "SKU-ARCH-01",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 78.35,
+      "scale_drift_pct": 1.96,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "matte_ceramic",
+      "packshot_lock_note": "Locked SKU-ARCH-01 (240x165x240mm) via <image_2>; 35mm @ 1.50m yields 78.3px label height (gate >= 18.0px), Fresnel F0=0.054 (matte_ceramic @ 3800K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=macro_texture_detail | label_px=78.3px | drift=1.96% | containment=100.0% | shader=matte_ceramic | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC02",
+      "sku_id": "SKU-ARCH-02",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 75.45,
+      "scale_drift_pct": 1.88,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "brushed_titanium",
+      "packshot_lock_note": "Locked SKU-ARCH-02 (310x98x195mm) via <image_2>; 35mm @ 1.50m yields 75.5px label height (gate >= 18.0px), Fresnel F0=0.786 (brushed_titanium @ 3800K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.88% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+    }
+  ],
+  "min_projected_label_px": 75.45,
+  "max_scale_drift_pct": 1.96,
+  "ocr_legibility_passed": true,
+  "pbr_calibration_summary": "Arch=architectural_sanctuary | MAT-01-CERAMIC[matte_ceramic: IOR=1.48, Pr=0.68, Pm=0.02, F0=0.054, 3800K]; MAT-02-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.34, Pm=0.92, F0=0.786, 3800K]; MAT-03-TEXTILE[satin_textile: IOR=1.42, Pr=0.58, Pm=0.00, F0=0.030, 3800K]"
+}

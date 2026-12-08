@@ -1,0 +1,94 @@
+{
+  "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=38.5px | max_drift=3.37% | ocr_passed=True]",
+  "sku_catalog": [
+    {
+      "sku_id": "SKU-AUTO-01",
+      "product_name": "Aerodynamic Chassis Badge & Solid-State LIDAR Pod",
+      "width_mm": 210.0,
+      "height_mm": 88.0,
+      "depth_mm": 34.0,
+      "label_zone_width_mm": 148.0,
+      "label_zone_height_mm": 54.0,
+      "aspect_ratio_wh": 2.3864,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    },
+    {
+      "sku_id": "SKU-AUTO-02",
+      "product_name": "Forged Titanium Caliper & Actuator Housing",
+      "width_mm": 265.0,
+      "height_mm": 130.0,
+      "depth_mm": 115.0,
+      "label_zone_width_mm": 120.0,
+      "label_zone_height_mm": 46.0,
+      "aspect_ratio_wh": 2.0385,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    }
+  ],
+  "pbr_shaders": [
+    {
+      "material_id": "MAT-01-ANODIZED",
+      "shader_preset": "anodized_aluminum",
+      "base_color_hex": "#0B0E14",
+      "metallic": 0.92,
+      "roughness": 0.22,
+      "ior": 1.5,
+      "clearcoat": 0.85,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 6500
+    },
+    {
+      "material_id": "MAT-02-CARBON",
+      "shader_preset": "carbon_weave",
+      "base_color_hex": "#22252A",
+      "metallic": 0.18,
+      "roughness": 0.26,
+      "ior": 1.5,
+      "clearcoat": 0.75,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 6500
+    },
+    {
+      "material_id": "MAT-03-TITANIUM",
+      "shader_preset": "brushed_titanium",
+      "base_color_hex": "#8A9096",
+      "metallic": 0.95,
+      "roughness": 0.3,
+      "ior": 1.54,
+      "clearcoat": 0.2,
+      "subsurface_radius_mm": 0.0,
+      "specular_highlight_kelvin": 6500
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_id": "SC01",
+      "sku_id": "SKU-AUTO-01",
+      "angle_zone": "silhouette_rim",
+      "projected_label_height_px": 45.15,
+      "scale_drift_pct": 3.37,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "anodized_aluminum",
+      "packshot_lock_note": "Locked SKU-AUTO-01 (210x88x34mm) via <image_2>; 35mm @ 1.45m yields 45.1px label height (gate >= 18.0px), Fresnel F0=0.785 (anodized_aluminum @ 6500K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-AUTO-01 | zone=silhouette_rim | label_px=45.1px | drift=3.37% | containment=100.0% | shader=anodized_aluminum | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC02",
+      "sku_id": "SKU-AUTO-02",
+      "angle_zone": "silhouette_rim",
+      "projected_label_height_px": 38.46,
+      "scale_drift_pct": 3.29,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "carbon_weave",
+      "packshot_lock_note": "Locked SKU-AUTO-02 (265x130x115mm) via <image_2>; 35mm @ 1.45m yields 38.5px label height (gate >= 18.0px), Fresnel F0=0.186 (carbon_weave @ 6500K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-AUTO-02 | zone=silhouette_rim | label_px=38.5px | drift=3.29% | containment=100.0% | shader=carbon_weave | status=legible_locked]"
+    }
+  ],
+  "min_projected_label_px": 38.46,
+  "max_scale_drift_pct": 3.37,
+  "ocr_legibility_passed": true,
+  "pbr_calibration_summary": "Arch=automotive_robotics | MAT-01-ANODIZED[anodized_aluminum: IOR=1.50, Pr=0.22, Pm=0.92, F0=0.785, 6500K]; MAT-02-CARBON[carbon_weave: IOR=1.50, Pr=0.26, Pm=0.18, F0=0.186, 6500K]; MAT-03-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.30, Pm=0.95, F0=0.810, 6500K]"
+}

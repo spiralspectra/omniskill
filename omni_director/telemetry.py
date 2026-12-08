@@ -181,6 +181,39 @@ SAFE_KEYS = {
     "crew_overtime_share_pct",
     "crew_turnaround_ok",
     "walkie_channels_assigned",
+    # Non-sensitive production manifest *_token fields audited against SENSITIVE_KEY_TERMS ("token")
+    "shutter_timing_token",
+    "art_prompt_token",
+    "scopes_token",
+    "archive_token",
+    "supervisor_token",
+    "me_token",
+    "vfx_token",
+    "turnover_token",
+    "wrap_compliance_token",
+    "dco_token",
+    "dco_master_token",
+    "turnover_master_token",
+    "rental_token",
+    "crew_payroll_token",
+    "conform_token",
+    "brand_token",
+    "identity_token",
+    "temporal_token",
+    # PM-FEAT-059: Product Packshot Continuity, Dimensional SKU Scale & PBR Shader Lookdev
+    "packshot_lookdev_token",
+    "packshot_sku_count",
+    "packshot_min_label_px",
+    "packshot_scale_drift_pct",
+    "packshot_pbr_ior",
+    "packshot_ocr_passed",
+    # PM-FEAT-060: Production Finance PO Encumbrance, Milestone Cashflow & Tax Incentive Rebate
+    "production_finance_token",
+    "finance_po_committed_usd",
+    "finance_aicp_margin_pct",
+    "finance_milestone_trough_usd",
+    "finance_tax_rebate_usd",
+    "finance_liquidity_ok",
 }
 SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
 SECRET_PATTERN = re.compile(
@@ -458,6 +491,17 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "crew_deal_memos_overtime.csv",
     "walkie_ifb_channel_plan.csv",
     "crew_wrap_payroll_summary.md",
+    # PM-FEAT-059: Product Packshot Continuity, Dimensional SKU Scale & PBR Shader Lookdev
+    "product_packshot_manifest.json",
+    "sku_dimensional_scale_matrix.csv",
+    "pbr_shader_lookdev.mtl",
+    "packshot_qc_brief.md",
+    # PM-FEAT-060: Production Finance PO Encumbrance, Milestone Cashflow & Tax Incentive Rebate
+    "production_finance_manifest.json",
+    "po_encumbrance_ledger.csv",
+    "milestone_invoice_schedule.csv",
+    "cashflow_ledger_qbo.iif",
+    "tax_incentive_rebate_report.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -487,6 +531,8 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".sh",
     ".usda",
     ".chan",
+    ".mtl",
+    ".iif",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({

@@ -312,6 +312,17 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "crew_deal_memos_overtime.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "walkie_ifb_channel_plan.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
     "crew_wrap_payroll_summary.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-059: Product Packshot Continuity, Dimensional SKU Scale & PBR Shader Lookdev
+    "product_packshot_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "sku_dimensional_scale_matrix.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "pbr_shader_lookdev.mtl": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "packshot_qc_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-060: Production Finance PO Encumbrance, Milestone Cashflow & Tax Incentive Rebate
+    "production_finance_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "po_encumbrance_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "milestone_invoice_schedule.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "cashflow_ledger_qbo.iif": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "tax_incentive_rebate_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -332,6 +343,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "shot_list", "call_sheet", "callsheet", "stripboard", "dood", "movie_magic",
             "spotting", "localization", "adr_cue", "subtitles", "rough_cut",
             "script_supervisor_facing_pages", "daily_progress_report",
+            "editorial_conform_", "conform_", "picture_lock_", "talent_call_", "walkie_ifb_",
         )
     ) and "gaffer" not in name:
         return VaultDepartmentEnum.EDITORIAL_TIMELINES
@@ -349,6 +361,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "camera_track_solve", ".chan", "vfx_matchmove",
             "dailies_c2c_manifest", "camera_sound_report",
             "power_dmx_sustainability", "dmx512_universe_patch", "power_load_phase_schedule",
+            "equipment_rental_", "camera_ge_", "truck_pack_", "sku_dimensional_",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -362,8 +375,9 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "stem_ducking", "adr_viseme", "ad_script", "accessibility_ad", "bgm",
             "foley_me_manifest", "foley_cue_sheet", "foley", "daw_track_sheet",
             "me_international_qc_report",
+            "audio_aaf_", "pro_tools_", "audio_turnover_",
         )
-    ):
+    ) and "milestone_invoice_" not in name:
         return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
 
     if any(
@@ -377,6 +391,13 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "location_scout", "prompt_ab", "prompt_variant", "prompt_coherence",
             "rights_claims", "legal_supers", "music_talent_licensing",
             "bla_clearcast", "green_production_carbon",
+            "insurance_wrap_", "wrap_actuals_", "guild_fringe_",
+            "brand_revision_", "brand_safety_", "revision_patch_",
+            "prep_house_", "casting_hmu_", "sag_session_", "hmu_",
+            "cross_shot_identity_", "temporal_retake_",
+            "crew_payroll_", "crew_deal_memos_", "crew_wrap_",
+            "production_finance_", "po_encumbrance_", "milestone_invoice_",
+            "cashflow_ledger_", "tax_incentive_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -388,6 +409,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "bible_revision", "production_bundle", "production_bible",
             "archive_vault", "bag-info", "manifest-sha256", "agency_delivery",
             "council_report",
+            "vast_", "channel_trafficking_", "dco_",
         )
     ):
         return VaultDepartmentEnum.MASTERING_IMF_PITCH
@@ -400,6 +422,9 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "openexr", "cryptomatte", "nuke", ".nk", ".svg", "storyboard_preview",
             "render_job", "take_qa", "render_economics", "take_variant",
             "ai_compute", "motion_graphics", "brand_endcard", "broadcast_supers",
+            "vfx_pull_", "vfx_shotgrid_", "vfx_turnover_",
+            "temporal_identity_", "anchor_lineage_",
+            "product_packshot_", "pbr_shader_", "packshot_qc_",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR
@@ -439,6 +464,8 @@ def _guess_mime_type(filename: str) -> str:
         ".nk": "text/plain",
         ".kml": "application/vnd.google-earth.kml+xml",
         ".gpx": "application/gpx+xml",
+        ".mtl": "text/plain",
+        ".iif": "text/tab-separated-values",
     }
     if ext in custom:
         return custom[ext]

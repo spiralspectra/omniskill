@@ -61,10 +61,14 @@ from omni_director.presets import (
     get_domain_casting_hmu_profile,
     get_domain_temporal_identity_profile,
     get_domain_crew_payroll_comms_profile,
+    get_domain_product_packshot_profile,
+    get_domain_production_finance_profile,
 )
 from omni_director.schemas import (
     BrandSafetySeverityEnum,
     ConformCheckStatusEnum,
+    LabelLegibilityStatusEnum,
+    PoEncumbranceStatusEnum,
     StorytellingMode,
     CouncilFinding,
     CouncilFindingSeverity,
@@ -190,6 +194,14 @@ REQUIRED_HUD_HOTKEYS = (
     ("v228", "animatic_hotkeys_equip_cast", (
         ("<", r"""e\.key\s*===\s*(?:'<'|"<")""", "Equipment Rental & Truck-Pack HUD"),
         (">", r"""e\.key\s*===\s*(?:'>'|">")""", "Casting/HMU & SAG-AFTRA Residuals HUD"),
+    )),
+    ("v229", "animatic_hotkeys_temporal_crew", (
+        ("F8", r"""e\.key\s*===\s*(?:'F8'|"F8")""", "Temporal Identity & Drift QA HUD"),
+        ("F9", r"""e\.key\s*===\s*(?:'F9'|"F9")""", "Crew Roster, Overtime & Walkie Comms HUD"),
+    )),
+    ("v230", "animatic_hotkeys_packshot_finance", (
+        ("F2", r"""e\.key\s*===\s*(?:'F2'|"F2")""", "Product Packshot Scale, OCR & PBR LookDev HUD"),
+        ("F4", r"""e\.key\s*===\s*(?:'F4'|"F4")""", "Production Finance, 50/25/25 Cashflow & Tax Rebate HUD"),
     )),
 )
 
@@ -1976,6 +1988,90 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v229.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P1",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-059",
+                title="Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Material Look-Dev Engine",
+                problem_statement=(
+                    f"Brand directors, tabletop DPs, and CG look-dev supervisors{project_ctx} lack a deterministic "
+                    "product packshot continuity engine that locks physical millimeter SKU CAD envelopes to <image_2>, "
+                    "projects 1080p label OCR pixel height against an 18.0px legibility gate, bounds cross-scene scale "
+                    "drift, and exports calibrated Wavefront .mtl PBR shaders."
+                ),
+                proposed_solution=(
+                    "Implement PackshotSurfaceShaderEnum, LabelLegibilityStatusEnum, PackshotAngleZoneEnum, "
+                    "SkuDimensionsSpec, PbrMaterialShaderSpec, ScenePackshotLockSpec, and MasterProductPackshotManifest "
+                    "schemas (master_product_packshot / scene.packshot_lock_spec); "
+                    "omni_director.tools.product_packshot_lookdev (format_packshot_lookdev_token, "
+                    "compile_product_packshot_manifest, export_product_packshot_json, "
+                    "export_sku_dimensional_scale_csv, export_pbr_shader_mtl, export_packshot_qc_markdown, "
+                    "export_product_packshot_bundle); 6-domain calibration via get_domain_product_packshot_profile(); "
+                    "[PACKSHOT_LOCK: ...] telemetry token stripping; OTIO PACKSHOT_VS_BRAND_USD_REFRAME (CHK-18) "
+                    "coherence check; and the Product Packshot Scale, OCR & PBR LookDev HUD (#modal-product-packshot, "
+                    "#btn-packshot-lookdev-animatic, #packshot-scale-pbr-svg, Command Palette 'packshotlookdev', hotkey 'F2')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/product_packshot_lookdev.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v230.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-060",
+                title="Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance Ledger & Film Tax-Incentive Rebate Engine",
+                problem_statement=(
+                    f"Executive producers, production accountants, and agency business affairs{project_ctx} lack an "
+                    "automated commercial finance engine reconciling AICP top sheets with vendor PO encumbrances, "
+                    "modeling 50/25/25 milestone liquidity troughs, computing jurisdiction tax-incentive rebates, "
+                    "and exporting QuickBooks .iif cashflow ledgers."
+                ),
+                proposed_solution=(
+                    "Implement MilestoneTrancheEnum, PoEncumbranceStatusEnum, TaxIncentiveJurisdictionEnum, "
+                    "BillingMilestoneSpec, PoEncumbranceLineSpec, TaxIncentiveEstimateSpec, "
+                    "SceneFinanceAllocationSpec, and MasterProductionFinanceManifest schemas "
+                    "(master_production_finance / scene.finance_allocation_spec); "
+                    "omni_director.tools.production_finance_rebates (format_production_finance_token, "
+                    "compile_production_finance_manifest, export_production_finance_json, "
+                    "export_po_encumbrance_ledger_csv, export_milestone_invoice_schedule_csv, "
+                    "export_cashflow_ledger_iif, export_tax_incentive_rebate_markdown, export_production_finance_bundle); "
+                    "6-domain calibration via get_domain_production_finance_profile(); [FINANCE_LEDGER: ...] "
+                    "telemetry token stripping; OTIO FINANCE_ENCUMBRANCE_VS_AICP_LOCATION (CHK-19) coherence check; "
+                    "and the Production Finance, Cashflow & Rebate HUD (#modal-production-finance, "
+                    "#btn-production-finance-animatic, #finance-cashflow-rebate-svg, Command Palette 'productionfinance', hotkey 'F4')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/production_finance_rebates.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v230.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -5064,6 +5160,221 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Hero Product / SKU Packshot Geometry Lock & PBR Look-Dev deliverables (PM-FEAT-059)
+            pk_candidates = [
+                "product_packshot_manifest.json",
+                "sku_dimensional_scale_matrix.csv",
+                "pbr_shader_lookdev.mtl",
+                "packshot_qc_brief.md",
+            ]
+            pk_items = [name for name in pk_candidates if (eval_dir / name).is_file()]
+            if pk_items:
+                missing_pk = [name for name in pk_candidates if name not in pk_items]
+                pk_invalid_reasons: List[str] = []
+                if (eval_dir / "product_packshot_manifest.json").is_file():
+                    try:
+                        pk_doc = json.loads((eval_dir / "product_packshot_manifest.json").read_text(encoding="utf-8"))
+                        pk_skus = pk_doc.get("sku_catalog") if isinstance(pk_doc, dict) else None
+                        pk_shaders = pk_doc.get("pbr_shaders") if isinstance(pk_doc, dict) else None
+                        pk_locks = pk_doc.get("scene_locks") if isinstance(pk_doc, dict) else None
+                        pk_ocr = pk_doc.get("ocr_legibility_passed") if isinstance(pk_doc, dict) else None
+                        pk_drift = float(pk_doc.get("max_scale_drift_pct", 0.0) or 0.0) if isinstance(pk_doc, dict) else 99.0
+                        if (
+                            not isinstance(pk_doc, dict)
+                            or not isinstance(pk_skus, list)
+                            or not pk_skus
+                            or not isinstance(pk_shaders, list)
+                            or not pk_shaders
+                            or not isinstance(pk_locks, list)
+                            or not pk_locks
+                            or pk_ocr is False
+                            or pk_drift > 5.0
+                        ):
+                            pk_invalid_reasons.append(
+                                "product_packshot_manifest.json failed sku_catalog/pbr_shaders/scene_locks non-empty or OCR/scale-drift gate."
+                            )
+                    except Exception as exc:
+                        pk_invalid_reasons.append(f"Invalid JSON in product_packshot_manifest.json: {exc}")
+                if (eval_dir / "sku_dimensional_scale_matrix.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "sku_dimensional_scale_matrix.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            pk_invalid_reasons.append("sku_dimensional_scale_matrix.csv missing data rows.")
+                    except Exception as exc:
+                        pk_invalid_reasons.append(f"Failed reading sku_dimensional_scale_matrix.csv: {exc}")
+                if (eval_dir / "pbr_shader_lookdev.mtl").is_file():
+                    mtl_txt = (eval_dir / "pbr_shader_lookdev.mtl").read_text(encoding="utf-8").strip()
+                    if not mtl_txt or "newmtl " not in mtl_txt:
+                        pk_invalid_reasons.append("pbr_shader_lookdev.mtl missing Wavefront newmtl definitions.")
+                if (eval_dir / "packshot_qc_brief.md").is_file() and not (
+                    eval_dir / "packshot_qc_brief.md"
+                ).read_text(encoding="utf-8").strip():
+                    pk_invalid_reasons.append("packshot_qc_brief.md is empty.")
+                if pk_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="product_packshot_delivery",
+                        message=" ".join(pk_invalid_reasons),
+                        suggested_fix="Regenerate Product Packshot Look-Dev deliverables via export_product_packshot_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_pk and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="product_packshot_delivery",
+                        message=(
+                            f"Partial Product Packshot Look-Dev deliverables on disk ({', '.join(pk_items)}); "
+                            f"missing: {', '.join(missing_pk)}."
+                        ),
+                        suggested_fix="Run export_product_packshot_bundle() or export_all_nle_artifacts() to export all PM-FEAT-059 artifacts.",
+                        details={"product_packshot_artifacts": pk_items, "missing_artifacts": missing_pk},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="product_packshot_delivery",
+                        message=f"Product Packshot Look-Dev deliverables verified on disk: {', '.join(pk_items)}.",
+                        details={"product_packshot_artifacts": pk_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_pk = any(
+                        tok in _nle_src
+                        for tok in ("export_product_packshot_bundle", "product_packshot_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_pk = False
+                if _nle_has_pk:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="product_packshot_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-059 Product Packshot deliverables "
+                            "(product_packshot_manifest.json, sku_dimensional_scale_matrix.csv, pbr_shader_lookdev.mtl, packshot_qc_brief.md)."
+                        ),
+                        suggested_fix="Run export_product_packshot_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": pk_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Commercial Cash-Flow Milestone, PO Encumbrance & Tax-Incentive Rebate deliverables (PM-FEAT-060)
+            fin_candidates = [
+                "production_finance_manifest.json",
+                "po_encumbrance_ledger.csv",
+                "milestone_invoice_schedule.csv",
+                "cashflow_ledger_qbo.iif",
+                "tax_incentive_rebate_report.md",
+            ]
+            fin_items = [name for name in fin_candidates if (eval_dir / name).is_file()]
+            if fin_items:
+                missing_fin = [name for name in fin_candidates if name not in fin_items]
+                fin_invalid_reasons: List[str] = []
+                if (eval_dir / "production_finance_manifest.json").is_file():
+                    try:
+                        fin_doc = json.loads((eval_dir / "production_finance_manifest.json").read_text(encoding="utf-8"))
+                        fin_ms = fin_doc.get("milestones") if isinstance(fin_doc, dict) else None
+                        fin_pos = fin_doc.get("po_ledger") if isinstance(fin_doc, dict) else None
+                        fin_scs = fin_doc.get("scene_allocations") if isinstance(fin_doc, dict) else None
+                        fin_liq = fin_doc.get("liquidity_positive") if isinstance(fin_doc, dict) else None
+                        fin_trough = float(fin_doc.get("min_cash_trough_usd", 0.0) or 0.0) if isinstance(fin_doc, dict) else -1.0
+                        fin_po_tot = float(fin_doc.get("total_po_committed_usd", 0.0) or 0.0) if isinstance(fin_doc, dict) else 0.0
+                        fin_aicp_tot = float(fin_doc.get("aicp_grand_total_usd", 0.0) or 0.0) if isinstance(fin_doc, dict) else 0.0
+                        if (
+                            not isinstance(fin_doc, dict)
+                            or not isinstance(fin_ms, list)
+                            or not fin_ms
+                            or not isinstance(fin_pos, list)
+                            or not fin_pos
+                            or not isinstance(fin_scs, list)
+                            or not fin_scs
+                            or fin_liq is False
+                            or fin_trough < 0.0
+                            or (fin_aicp_tot > 0.0 and fin_po_tot > fin_aicp_tot + 0.01)
+                        ):
+                            fin_invalid_reasons.append(
+                                "production_finance_manifest.json failed milestones/po_ledger/scene_allocations non-empty or liquidity/PO-cap gate."
+                            )
+                    except Exception as exc:
+                        fin_invalid_reasons.append(f"Invalid JSON in production_finance_manifest.json: {exc}")
+                for csv_name in ("po_encumbrance_ledger.csv", "milestone_invoice_schedule.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                fin_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            fin_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "cashflow_ledger_qbo.iif").is_file():
+                    iif_txt = (eval_dir / "cashflow_ledger_qbo.iif").read_text(encoding="utf-8").strip()
+                    if not iif_txt or "!TRNS" not in iif_txt:
+                        fin_invalid_reasons.append("cashflow_ledger_qbo.iif missing QuickBooks !TRNS records.")
+                if (eval_dir / "tax_incentive_rebate_report.md").is_file() and not (
+                    eval_dir / "tax_incentive_rebate_report.md"
+                ).read_text(encoding="utf-8").strip():
+                    fin_invalid_reasons.append("tax_incentive_rebate_report.md is empty.")
+                if fin_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="production_finance_delivery",
+                        message=" ".join(fin_invalid_reasons),
+                        suggested_fix="Regenerate Production Finance & Tax-Rebate deliverables via export_production_finance_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_fin and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="production_finance_delivery",
+                        message=(
+                            f"Partial Production Finance deliverables on disk ({', '.join(fin_items)}); "
+                            f"missing: {', '.join(missing_fin)}."
+                        ),
+                        suggested_fix="Run export_production_finance_bundle() or export_all_nle_artifacts() to export all PM-FEAT-060 artifacts.",
+                        details={"production_finance_artifacts": fin_items, "missing_artifacts": missing_fin},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="production_finance_delivery",
+                        message=f"Production Finance & Tax-Rebate deliverables verified on disk: {', '.join(fin_items)}.",
+                        details={"production_finance_artifacts": fin_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_fin = any(
+                        tok in _nle_src
+                        for tok in ("export_production_finance_bundle", "production_finance_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_fin = False
+                if _nle_has_fin:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="production_finance_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-060 Production Finance deliverables "
+                            "(production_finance_manifest.json, po_encumbrance_ledger.csv, milestone_invoice_schedule.csv, cashflow_ledger_qbo.iif, tax_incentive_rebate_report.md)."
+                        ),
+                        suggested_fix="Run export_production_finance_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": fin_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -6351,6 +6662,119 @@ class ProductCouncilOrchestrator(BaseAgent):
                         category="v229_telemetry_safe_keys",
                         message=f"v2.29 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v229)}.",
                         suggested_fix="Add PM-FEAT-057/058 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
+                    ))
+                    score -= 1.5
+            except Exception:
+                pass
+
+        pk_spec = getattr(bible, "master_product_packshot", None)
+        if pk_spec is not None:
+            pk_skus = list(getattr(pk_spec, "sku_catalog", None) or [])
+            pk_shaders = list(getattr(pk_spec, "pbr_shaders", None) or [])
+            pk_locks = list(getattr(pk_spec, "scene_locks", None) or [])
+            pk_ocr = bool(getattr(pk_spec, "ocr_legibility_passed", False))
+            pk_min_px = float(getattr(pk_spec, "min_projected_label_px", 0.0) or 0.0)
+            pk_drift = float(getattr(pk_spec, "max_scale_drift_pct", 99.0) or 0.0)
+            if not pk_skus or not pk_shaders or not pk_locks or not pk_ocr or pk_min_px < 18.0 or pk_drift > 5.0:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="product_packshot_schema",
+                    message=(
+                        f"MasterProductPackshotManifest invalid (skus={len(pk_skus)}, shaders={len(pk_shaders)}, "
+                        f"locks={len(pk_locks)}, ocr_passed={pk_ocr}, min_px={pk_min_px:.1f}, max_drift={pk_drift:.2f}%)."
+                    ),
+                    suggested_fix="Hydrate master_product_packshot via compile_product_packshot_manifest() with OCR >= 18px and drift <= 5.0%.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="product_packshot_schema",
+                    message=(
+                        f"MasterProductPackshotManifest verified (skus={len(pk_skus)}, shaders={len(pk_shaders)}, "
+                        f"min_px={pk_min_px:.1f}px, max_drift={pk_drift:.2f}%, ocr_passed={pk_ocr})."
+                    ),
+                    details={
+                        "sku_count": len(pk_skus),
+                        "shader_count": len(pk_shaders),
+                        "min_projected_label_px": pk_min_px,
+                        "max_scale_drift_pct": pk_drift,
+                        "ocr_legibility_passed": pk_ocr,
+                    },
+                ))
+
+        fin_spec = getattr(bible, "master_production_finance", None)
+        if fin_spec is not None:
+            fin_ms = list(getattr(fin_spec, "milestones", None) or [])
+            fin_pos = list(getattr(fin_spec, "po_ledger", None) or [])
+            fin_scs = list(getattr(fin_spec, "scene_allocations", None) or [])
+            fin_liq = bool(getattr(fin_spec, "liquidity_positive", False))
+            fin_trough = float(getattr(fin_spec, "min_cash_trough_usd", -1.0) or 0.0)
+            fin_po_tot = float(getattr(fin_spec, "total_po_committed_usd", 0.0) or 0.0)
+            fin_aicp_tot = float(getattr(fin_spec, "aicp_grand_total_usd", 0.0) or 0.0)
+            fin_cap_ok = (fin_aicp_tot <= 0.0) or (fin_po_tot <= fin_aicp_tot + 0.01)
+            if not fin_ms or not fin_pos or not fin_scs or not fin_liq or fin_trough < 0.0 or not fin_cap_ok:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="production_finance_schema",
+                    message=(
+                        f"MasterProductionFinanceManifest invalid (milestones={len(fin_ms)}, pos={len(fin_pos)}, "
+                        f"scenes={len(fin_scs)}, liquidity_ok={fin_liq}, trough=${fin_trough:,.2f}, "
+                        f"po=${fin_po_tot:,.2f} vs aicp=${fin_aicp_tot:,.2f})."
+                    ),
+                    suggested_fix="Hydrate master_production_finance via compile_production_finance_manifest() with positive liquidity and POs within AICP cap.",
+                ))
+                score -= 2.0
+            else:
+                fin_tax_obj = getattr(fin_spec, "tax_incentive", None)
+                fin_rebate = float(getattr(fin_tax_obj, "net_effective_rebate_usd", 0.0) or 0.0) if fin_tax_obj else 0.0
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="production_finance_schema",
+                    message=(
+                        f"MasterProductionFinanceManifest verified (po=${fin_po_tot:,.0f}/${fin_aicp_tot:,.0f}, "
+                        f"margin={float(getattr(fin_spec, 'gross_margin_pct', 0.0) or 0.0):.1f}%, "
+                        f"trough=${fin_trough:,.0f}, net_rebate=${fin_rebate:,.0f})."
+                    ),
+                    details={
+                        "total_po_committed_usd": fin_po_tot,
+                        "aicp_grand_total_usd": fin_aicp_tot,
+                        "min_cash_trough_usd": fin_trough,
+                        "net_effective_rebate_usd": fin_rebate,
+                        "liquidity_positive": fin_liq,
+                    },
+                ))
+
+        if eval_dir and (eval_dir / "telemetry.json").is_file() and (pk_spec is not None or fin_spec is not None):
+            try:
+                _tel_doc = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
+                _tel_meta = _tel_doc.get("metadata") if isinstance(_tel_doc, dict) else {}
+                _tel_audit = _tel_doc.get("audit_summary") if isinstance(_tel_doc, dict) else {}
+                _redacted_v230: List[str] = []
+                for _tel_k in (
+                    "packshot_lookdev_token",
+                    "packshot_sku_count",
+                    "packshot_min_label_px",
+                    "packshot_scale_drift_pct",
+                    "packshot_pbr_ior",
+                    "packshot_ocr_passed",
+                    "production_finance_token",
+                    "finance_po_committed_usd",
+                    "finance_aicp_margin_pct",
+                    "finance_milestone_trough_usd",
+                    "finance_tax_rebate_usd",
+                    "finance_liquidity_ok",
+                ):
+                    if isinstance(_tel_meta, dict) and _tel_k in _tel_meta and _tel_meta[_tel_k] == "[REDACTED]":
+                        _redacted_v230.append(f"metadata.{_tel_k}")
+                    if isinstance(_tel_audit, dict) and _tel_k in _tel_audit and _tel_audit[_tel_k] == "[REDACTED]":
+                        _redacted_v230.append(f"audit_summary.{_tel_k}")
+                if _redacted_v230:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="v230_telemetry_safe_keys",
+                        message=f"v2.30 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v230)}.",
+                        suggested_fix="Add PM-FEAT-059/060 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -8608,6 +9032,194 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.",
                         ))
 
+        # Verify v2.30.0 [PACKSHOT_LOCK: ...] and [FINANCE_LEDGER: ...] token stripping, schema contracts & OTIO CHK-18/CHK-19
+        v230_strip_failed: List[int] = []
+        v230_tokens = (
+            "[PACKSHOT_LOCK:",
+            "[PACKSHOT-LOCK:",
+            "[FINANCE_LEDGER:",
+            "[FINANCE-LEDGER:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v230_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v230_tokens):
+                    v230_strip_failed.append(sc.scene_index)
+        synthetic_v230_probe = compile_clean_omni_prompt(
+            "Camera tracks cleanly. [PACKSHOT_LOCK: SC01 | sku=SKU-01 | zone=three_quarter_hero | label_px=28.0px | drift=1.35% | status=legible_locked] "
+            "[FINANCE_LEDGER: SC01 | direct=$50,000.00 | po=$45,000.00 | tranche=award_pre_prod_50]"
+        )
+        if "[PACKSHOT_LOCK:" in synthetic_v230_probe or "[FINANCE_LEDGER:" in synthetic_v230_probe:
+            if 0 not in v230_strip_failed:
+                v230_strip_failed.append(0)
+        if v230_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="packshot_finance_prompt_strip_failed",
+                message=(
+                    f"Scene(s) {v230_strip_failed} failed to cleanly strip "
+                    "[PACKSHOT_LOCK:]/[FINANCE_LEDGER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.30 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        pk_spec_ae = getattr(bible, "master_product_packshot", None)
+        if pk_spec_ae is not None:
+            pk_ocr_ae = bool(getattr(pk_spec_ae, "ocr_legibility_passed", False))
+            pk_min_px_ae = float(getattr(pk_spec_ae, "min_projected_label_px", 0.0) or 0.0)
+            pk_drift_ae = float(getattr(pk_spec_ae, "max_scale_drift_pct", 99.0) or 0.0)
+            pk_skus_ae = list(getattr(pk_spec_ae, "sku_catalog", None) or [])
+            pk_shaders_ae = list(getattr(pk_spec_ae, "pbr_shaders", None) or [])
+            pk_locks_ae = list(getattr(pk_spec_ae, "scene_locks", None) or [])
+            pk_bad_scenes_ae = [
+                getattr(sp, "scene_id", "?")
+                for sp in pk_locks_ae
+                if str(getattr(getattr(sp, "legibility_status", None), "value", getattr(sp, "legibility_status", "")) or "").lower()
+                == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD.value
+            ]
+            if (
+                not pk_ocr_ae
+                or pk_min_px_ae < 18.0
+                or pk_drift_ae > 5.0
+                or not pk_skus_ae
+                or not pk_shaders_ae
+                or not pk_locks_ae
+                or pk_bad_scenes_ae
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="product_packshot_compliance_failed",
+                    message=(
+                        f"MasterProductPackshotManifest failed packshot look-dev invariants "
+                        f"(ocr_passed={pk_ocr_ae}, min_px={pk_min_px_ae:.1f}, max_drift={pk_drift_ae:.2f}%, "
+                        f"skus={len(pk_skus_ae)}, shaders={len(pk_shaders_ae)}, locks={len(pk_locks_ae)}, "
+                        f"illegible_scenes={pk_bad_scenes_ae})."
+                    ),
+                    suggested_fix="Ensure ocr_legibility_passed=True, min_projected_label_px >= 18.0, max_scale_drift_pct <= 5.0%, and valid SKUs/shaders.",
+                ))
+                penalty_points += 2.0
+            elif not v230_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="product_packshot_schema_compliance",
+                    message=(
+                        f"Product Packshot Look-Dev contract verified "
+                        f"(skus={len(pk_skus_ae)}, shaders={len(pk_shaders_ae)}, min_px={pk_min_px_ae:.1f}px, max_drift={pk_drift_ae:.2f}%)."
+                    ),
+                ))
+
+        fin_spec_ae = getattr(bible, "master_production_finance", None)
+        if fin_spec_ae is not None:
+            fin_liq_ae = bool(getattr(fin_spec_ae, "liquidity_positive", False))
+            fin_trough_ae = float(getattr(fin_spec_ae, "min_cash_trough_usd", -1.0) or 0.0)
+            fin_po_ae = float(getattr(fin_spec_ae, "total_po_committed_usd", 0.0) or 0.0)
+            fin_aicp_ae = float(getattr(fin_spec_ae, "aicp_grand_total_usd", 0.0) or 0.0)
+            fin_cap_ok_ae = (fin_aicp_ae <= 0.0) or (fin_po_ae <= fin_aicp_ae + 0.01)
+            fin_ms_ae = list(getattr(fin_spec_ae, "milestones", None) or [])
+            fin_pos_ae = list(getattr(fin_spec_ae, "po_ledger", None) or [])
+            fin_disputed_ae = [
+                getattr(po, "po_number", "PO")
+                for po in fin_pos_ae
+                if str(getattr(getattr(po, "status", None), "value", getattr(po, "status", "")) or "").lower()
+                == PoEncumbranceStatusEnum.DISPUTED_OVER_CAP.value
+            ]
+            if (
+                not fin_liq_ae
+                or fin_trough_ae < 0.0
+                or not fin_cap_ok_ae
+                or not fin_ms_ae
+                or not fin_pos_ae
+                or fin_disputed_ae
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="production_finance_compliance_failed",
+                    message=(
+                        f"MasterProductionFinanceManifest failed cashflow/PO/rebate invariants "
+                        f"(liquidity_ok={fin_liq_ae}, trough=${fin_trough_ae:,.2f}, po=${fin_po_ae:,.0f} vs aicp=${fin_aicp_ae:,.0f}, "
+                        f"disputed_pos={fin_disputed_ae})."
+                    ),
+                    suggested_fix="Ensure positive 50/25/25 cash trough >= $0.00, POs within AICP cap, and zero disputed_over_cap POs.",
+                ))
+                penalty_points += 2.0
+            elif not v230_strip_failed:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="production_finance_schema_compliance",
+                    message=(
+                        f"Production Finance & Tax-Rebate contract verified "
+                        f"(po=${fin_po_ae:,.0f}/${fin_aicp_ae:,.0f}, trough=${fin_trough_ae:,.0f}, liquidity_ok={fin_liq_ae})."
+                    ),
+                ))
+
+        if pk_spec_ae is not None or fin_spec_ae is not None:
+            otio_spec_ae_230 = getattr(bible, "master_otio_coherence", None)
+            otio_checks_ae_230 = (
+                list(getattr(otio_spec_ae_230, "coherence_checks", None) or [])
+                if otio_spec_ae_230 is not None
+                else []
+            )
+            if not otio_checks_ae_230:
+                try:
+                    from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+                    otio_checks_ae_230 = list(evaluate_cross_department_coherence(bible) or [])
+                except Exception:
+                    otio_checks_ae_230 = []
+
+            if pk_spec_ae is not None:
+                chk18_hits = [
+                    c for c in otio_checks_ae_230
+                    if getattr(c, "check_id", "") == "CHK-18-PACKSHOT-SCALE-LIGHTING"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "packshot_vs_brand_usd_reframe"
+                ]
+                if chk18_hits:
+                    chk18_bad = [
+                        c for c in chk18_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk18_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk18_packshot_conflict",
+                            message=f"OTIO CHK-18-PACKSHOT-SCALE-LIGHTING conflict: {getattr(chk18_bad[0], 'delta_summary', 'Packshot OCR / scale drift / reframe / brand Delta-E conflict')}.",
+                            suggested_fix="Align packshot label OCR >= 18px, scale drift <= 5%, 9:16 containment >= 95%, <image_2> anchor, and brand Delta-E.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk18_packshot_coherence",
+                            message="OTIO CHK-18-PACKSHOT-SCALE-LIGHTING coherence check passed.",
+                        ))
+
+            if fin_spec_ae is not None:
+                chk19_hits = [
+                    c for c in otio_checks_ae_230
+                    if getattr(c, "check_id", "") == "CHK-19-FINANCE-ENCUMBRANCE-TAX"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "finance_encumbrance_vs_aicp_location"
+                ]
+                if chk19_hits:
+                    chk19_bad = [
+                        c for c in chk19_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk19_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk19_production_finance_conflict",
+                            message=f"OTIO CHK-19-FINANCE-ENCUMBRANCE-TAX conflict: {getattr(chk19_bad[0], 'delta_summary', 'PO encumbrance / cashflow liquidity / tax jurisdiction conflict')}.",
+                            suggested_fix="Reconcile PO ledger within AICP bid cap, maintain positive 50/25/25 cash trough, and align tax jurisdiction.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk19_production_finance_coherence",
+                            message="OTIO CHK-19-FINANCE-ENCUMBRANCE-TAX coherence check passed.",
+                        ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -9239,6 +9851,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_temporal_identity_and_crew_payroll_compliance",
                     message=f"Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_pk_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "packshot_lookdev_compliant",
+                        (getattr(rep, "details", None) or {}).get("packshot_lookdev_compliant", True),
+                    )
+                )
+            ]
+            non_fin_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "production_finance_compliant",
+                        (getattr(rep, "details", None) or {}).get("production_finance_compliant", True),
+                    )
+                )
+            ]
+            if non_pk_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_product_packshot_non_compliant",
+                    message=f"Bundle audit_reports flagged packshot_lookdev_compliant=False on scene(s): {non_pk_scenes}.",
+                    suggested_fix="Attach [PACKSHOT_LOCK:] telemetry token and resolve label OCR / scale-drift / reframe holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_fin_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_production_finance_non_compliant",
+                    message=f"Bundle audit_reports flagged production_finance_compliant=False on scene(s): {non_fin_scenes}.",
+                    suggested_fix="Attach [FINANCE_LEDGER:] telemetry token and resolve PO encumbrance / cashflow liquidity holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_pk_scenes and not non_fin_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_packshot_and_production_finance_compliance",
+                    message=f"Bundle audit_reports verified packshot_lookdev_compliant=True and production_finance_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -11469,6 +12125,110 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Product Packshot Geometry Lock, OCR & PBR Look-Dev Calibration (PM-FEAT-059)
+        pk_st = getattr(bible, "master_product_packshot", None)
+        if pk_st is not None:
+            expected_pk = get_domain_product_packshot_profile(bible)
+            pk_ocr_st = bool(getattr(pk_st, "ocr_legibility_passed", False))
+            pk_min_px_st = float(getattr(pk_st, "min_projected_label_px", 0.0) or 0.0)
+            pk_drift_st = float(getattr(pk_st, "max_scale_drift_pct", 99.0) or 0.0)
+            pk_drift_target = float(expected_pk.get("max_scale_drift_target_pct", 5.0) or 5.0)
+            pk_skus_st = list(getattr(pk_st, "sku_catalog", None) or [])
+            pk_shaders_st = list(getattr(pk_st, "pbr_shaders", None) or [])
+            if (
+                not pk_skus_st
+                or not pk_shaders_st
+                or not pk_ocr_st
+                or pk_min_px_st < 18.0
+                or pk_drift_st > pk_drift_target
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_product_packshot_calibration",
+                    message=(
+                        f"MasterProductPackshotManifest misaligned for domain '{detected_domain}' "
+                        f"(ocr_passed={pk_ocr_st}, min_px={pk_min_px_st:.1f}px, max_drift={pk_drift_st:.2f}% "
+                        f"vs target <= {pk_drift_target:.2f}%, skus={len(pk_skus_st)}, shaders={len(pk_shaders_st)})."
+                    ),
+                    suggested_fix="Calibrate master_product_packshot via get_domain_product_packshot_profile() with 18.0px OCR gate and domain drift ceiling.",
+                ))
+                score -= 1.5
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_product_packshot_calibration",
+                    message=(
+                        f"Product Packshot & PBR Look-Dev calibrated for '{detected_domain}' "
+                        f"(skus={len(pk_skus_st)}, shaders={len(pk_shaders_st)}, min_px={pk_min_px_st:.1f}px, "
+                        f"drift={pk_drift_st:.2f}% <= {pk_drift_target:.2f}%)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "sku_count": len(pk_skus_st),
+                        "shader_count": len(pk_shaders_st),
+                        "min_projected_label_px": pk_min_px_st,
+                        "max_scale_drift_pct": pk_drift_st,
+                        "max_scale_drift_target_pct": pk_drift_target,
+                        "ocr_legibility_passed": pk_ocr_st,
+                    },
+                ))
+
+        # Verify Commercial Cash-Flow Milestone, PO Encumbrance & Tax-Rebate Calibration (PM-FEAT-060)
+        fin_st = getattr(bible, "master_production_finance", None)
+        if fin_st is not None:
+            expected_fin = get_domain_production_finance_profile(bible)
+            fin_liq_st = bool(getattr(fin_st, "liquidity_positive", False))
+            fin_trough_st = float(getattr(fin_st, "min_cash_trough_usd", -1.0) or 0.0)
+            fin_po_st = float(getattr(fin_st, "total_po_committed_usd", 0.0) or 0.0)
+            fin_aicp_st = float(getattr(fin_st, "aicp_grand_total_usd", 0.0) or 0.0)
+            fin_margin_st = float(getattr(fin_st, "gross_margin_pct", 0.0) or 0.0)
+            fin_margin_target = float(expected_fin.get("target_gross_margin_pct", 10.0) or 10.0)
+            fin_cap_ok_st = (fin_aicp_st <= 0.0) or (fin_po_st <= fin_aicp_st + 0.01)
+            fin_pos_st = list(getattr(fin_st, "po_ledger", None) or [])
+            fin_ms_st = list(getattr(fin_st, "milestones", None) or [])
+            if (
+                not fin_pos_st
+                or not fin_ms_st
+                or not fin_liq_st
+                or fin_trough_st < 0.0
+                or not fin_cap_ok_st
+                or fin_margin_st < fin_margin_target
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_production_finance_calibration",
+                    message=(
+                        f"MasterProductionFinanceManifest misaligned for domain '{detected_domain}' "
+                        f"(liquidity_ok={fin_liq_st}, trough=${fin_trough_st:,.2f}, po=${fin_po_st:,.0f}/${fin_aicp_st:,.0f}, "
+                        f"margin={fin_margin_st:.2f}% vs target >= {fin_margin_target:.2f}%)."
+                    ),
+                    suggested_fix="Calibrate master_production_finance via get_domain_production_finance_profile() with positive cash trough, AICP cap compliance, and margin target.",
+                ))
+                score -= 1.5
+            else:
+                fin_tax_st = getattr(fin_st, "tax_incentive", None)
+                fin_jur_st = str(getattr(getattr(fin_tax_st, "jurisdiction", None), "value", getattr(fin_tax_st, "jurisdiction", "")) or "")
+                fin_reb_st = float(getattr(fin_tax_st, "net_effective_rebate_usd", 0.0) or 0.0) if fin_tax_st else 0.0
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_production_finance_calibration",
+                    message=(
+                        f"Production Finance & Tax-Rebate calibrated for '{detected_domain}' "
+                        f"(jur={fin_jur_st}, po=${fin_po_st:,.0f}/${fin_aicp_st:,.0f}, margin={fin_margin_st:.1f}%, "
+                        f"trough=${fin_trough_st:,.0f}, net_rebate=${fin_reb_st:,.0f})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "jurisdiction": fin_jur_st,
+                        "total_po_committed_usd": fin_po_st,
+                        "aicp_grand_total_usd": fin_aicp_st,
+                        "gross_margin_pct": fin_margin_st,
+                        "min_cash_trough_usd": fin_trough_st,
+                        "net_effective_rebate_usd": fin_reb_st,
+                        "liquidity_positive": fin_liq_st,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -12725,6 +13485,54 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Crew Roster, Overtime Waterfall & Walkie Comms HUD verified (#btn-crew-payroll-animatic / #modal-crew-payroll-comms / #crew-overtime-walkie-svg / Command Palette 'crewpayroll' / [F9]).",
                             ))
 
+                    # PM-FEAT-059 Product Packshot Scale, OCR & PBR LookDev HUD [F2] check
+                    if 'id="btn-packshot-lookdev-animatic"' in html_content or any(m in html_content for m in ("modal-product-packshot", "packshot-scale-pbr-svg")):
+                        has_pk_hud = (
+                            'id="modal-product-packshot"' in html_content
+                            and 'id="btn-packshot-lookdev-animatic"' in html_content
+                            and 'id="packshot-scale-pbr-svg"' in html_content
+                            and "id: 'packshotlookdev'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F2'|"F2")""", html_content))
+                        )
+                        if not has_pk_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_product_packshot_hud",
+                                message="Compiled storyboard HTML lacks complete Product Packshot Scale, OCR & PBR LookDev HUD controls (#modal-product-packshot, #btn-packshot-lookdev-animatic, #packshot-scale-pbr-svg, Command Palette 'packshotlookdev', 'F2' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-product-packshot, #btn-packshot-lookdev-animatic [F2], #packshot-scale-pbr-svg, and Command Palette 'packshotlookdev'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_product_packshot_hud",
+                                message="Product Packshot Scale, OCR & PBR LookDev HUD verified (#btn-packshot-lookdev-animatic / #modal-product-packshot / #packshot-scale-pbr-svg / Command Palette 'packshotlookdev' / [F2]).",
+                            ))
+
+                    # PM-FEAT-060 Production Finance, 50/25/25 Cashflow & Tax-Incentive Rebate HUD [F4] check
+                    if 'id="btn-production-finance-animatic"' in html_content or any(m in html_content for m in ("modal-production-finance", "finance-cashflow-rebate-svg")):
+                        has_fin_hud = (
+                            'id="modal-production-finance"' in html_content
+                            and 'id="btn-production-finance-animatic"' in html_content
+                            and 'id="finance-cashflow-rebate-svg"' in html_content
+                            and "id: 'productionfinance'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F4'|"F4")""", html_content))
+                        )
+                        if not has_fin_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_production_finance_hud",
+                                message="Compiled storyboard HTML lacks complete Production Finance, Cashflow & Tax-Rebate HUD controls (#modal-production-finance, #btn-production-finance-animatic, #finance-cashflow-rebate-svg, Command Palette 'productionfinance', 'F4' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-production-finance, #btn-production-finance-animatic [F4], #finance-cashflow-rebate-svg, and Command Palette 'productionfinance'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_production_finance_hud",
+                                message="Production Finance, 50/25/25 Cashflow & Tax-Rebate HUD verified (#btn-production-finance-animatic / #modal-production-finance / #finance-cashflow-rebate-svg / Command Palette 'productionfinance' / [F4]).",
+                            ))
+
                     # Cross-cutting departmental status badge & [?] Palette discoverability check (when full v2.28+ animatic markers exist)
                     if 'id="dept-group-camera"' in html_content and (
                         'id="btn-equipment-rental-animatic"' in html_content
@@ -12949,6 +13757,10 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-audio-aaf-turnover", ("_closeRegisteredHudModals", "v227AudioTurnoverOpen", "toggleV227AudioTurnoverHUD", "modal-audio-aaf-turnover")),
                             ("modal-equipment-rental", ("_closeRegisteredHudModals", "v228EquipmentRentalOpen", "toggleV228EquipmentRentalHUD", "modal-equipment-rental")),
                             ("modal-casting-hmu", ("_closeRegisteredHudModals", "v228CastingHmuOpen", "toggleV228CastingHmuHUD", "modal-casting-hmu")),
+                            ("modal-temporal-identity", ("_closeRegisteredHudModals", "v229TemporalIdentityOpen", "toggleV229TemporalIdentityHUD", "modal-temporal-identity")),
+                            ("modal-crew-payroll-comms", ("_closeRegisteredHudModals", "v229CrewPayrollOpen", "toggleV229CrewPayrollHUD", "modal-crew-payroll-comms")),
+                            ("modal-product-packshot", ("_closeRegisteredHudModals", "v230PackshotLookdevOpen", "toggleV230PackshotLookdevHUD", "modal-product-packshot")),
+                            ("modal-production-finance", ("_closeRegisteredHudModals", "v230ProductionFinanceOpen", "toggleV230ProductionFinanceHUD", "modal-production-finance")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -13303,6 +14115,62 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Crew Overtime Waterfall & Walkie Comms UX telemetry verified "
                         f"(channels={len(crew_ch_ux)}, ot={crew_ot_ux:.1f}%, turnaround_ok={crew_turn_ux}, emg_aligned={crew_emg_ux})."
+                    ),
+                ))
+
+        # Verify PM-FEAT-059 (Product Packshot Scale, OCR & PBR LookDev) & PM-FEAT-060 (Production Finance, Cashflow & Rebates) UX telemetry
+        pk_ux = getattr(bible, "master_product_packshot", None)
+        if pk_ux is not None:
+            pk_ocr_ux = bool(getattr(pk_ux, "ocr_legibility_passed", False))
+            pk_min_px_ux = float(getattr(pk_ux, "min_projected_label_px", 0.0) or 0.0)
+            pk_drift_ux = float(getattr(pk_ux, "max_scale_drift_pct", 99.0) or 0.0)
+            pk_skus_ux = list(getattr(pk_ux, "sku_catalog", None) or [])
+            pk_shaders_ux = list(getattr(pk_ux, "pbr_shaders", None) or [])
+            if not pk_ocr_ux or pk_min_px_ux < 18.0 or pk_drift_ux > 5.0 or not pk_skus_ux or not pk_shaders_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_product_packshot_readiness",
+                    message=(
+                        f"Product Packshot Look-Dev UX telemetry flagged issue (ocr_passed={pk_ocr_ux}, "
+                        f"min_px={pk_min_px_ux:.1f}px, max_drift={pk_drift_ux:.2f}%, skus={len(pk_skus_ux)}, shaders={len(pk_shaders_ux)})."
+                    ),
+                    suggested_fix="Ensure ocr_legibility_passed=True, min_projected_label_px >= 18.0, max_scale_drift_pct <= 5.0%, and populated SKUs/shaders.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_product_packshot_readiness",
+                    message=(
+                        f"Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified "
+                        f"(skus={len(pk_skus_ux)}, shaders={len(pk_shaders_ux)}, min_px={pk_min_px_ux:.1f}px, max_drift={pk_drift_ux:.2f}%)."
+                    ),
+                ))
+
+        fin_ux = getattr(bible, "master_production_finance", None)
+        if fin_ux is not None:
+            fin_liq_ux = bool(getattr(fin_ux, "liquidity_positive", False))
+            fin_trough_ux = float(getattr(fin_ux, "min_cash_trough_usd", -1.0) or 0.0)
+            fin_ms_ux = list(getattr(fin_ux, "milestones", None) or [])
+            fin_pos_ux = list(getattr(fin_ux, "po_ledger", None) or [])
+            if not fin_liq_ux or fin_trough_ux < 0.0 or not fin_ms_ux or not fin_pos_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_production_finance_readiness",
+                    message=(
+                        f"Production Finance UX telemetry flagged issue (liquidity_ok={fin_liq_ux}, "
+                        f"trough=${fin_trough_ux:,.2f}, milestones={len(fin_ms_ux)}, pos={len(fin_pos_ux)})."
+                    ),
+                    suggested_fix="Ensure liquidity_positive=True, min_cash_trough_usd >= 0.0, and populated 50/25/25 milestones and PO ledger.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_production_finance_readiness",
+                    message=(
+                        f"Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified "
+                        f"(milestones={len(fin_ms_ux)}, pos={len(fin_pos_ux)}, trough=${fin_trough_ux:,.0f}, liquidity_ok={fin_liq_ux})."
                     ),
                 ))
 

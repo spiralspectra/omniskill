@@ -32,6 +32,7 @@ from omni_director.schemas import (
     ImfAssetTrackSpec,
     ImfCompositionPlaylistSpec,
     InterSceneCutCheckSpec,
+    LabelLegibilityStatusEnum,
     LegalDisclaimerSuperSpec,
     LensDistortionModelEnum,
     LikenessConsentStatus,
@@ -55,7 +56,9 @@ from omni_director.schemas import (
     MasterMatchmoveManifest,
     MasterOtioCoherenceManifest,
     MasterPowerDmxSustainabilityManifest,
+    MasterProductPackshotManifest,
     MasterProductionBible,
+    MasterProductionFinanceManifest,
     MasterPromptABManifest,
     MasterRightsClaimsManifest,
     MasterScriptSupervisorManifest,
@@ -70,6 +73,7 @@ from omni_director.schemas import (
     PatchStatusEnum,
     PermitRiskTierEnum,
     PhaseLoadBalanceSpec,
+    PoEncumbranceStatusEnum,
     PowerSourceTypeEnum,
     PrepCheckoutStatusEnum,
     PromptAuditResult,
@@ -87,10 +91,12 @@ from omni_director.schemas import (
     SceneCrewCommsSpec,
     SceneDcoParticipationSpec,
     SceneEquipmentPackageSpec,
+    SceneFinanceAllocationSpec,
     SceneLocationFeasibilitySpec,
     SceneMatchmoveSolveSpec,
     SceneMeDeliverySpec,
     SceneMotionGraphicsSpec,
+    ScenePackshotLockSpec,
     ScenePowerDmxSpec,
     ScenePromptABSpec,
     ScenePromptSpec,
@@ -1131,6 +1137,149 @@ def _format_crew_comms_token_safe(
     return (
         f"[CREW_COMMS: SC{sc_idx:02d} | crew={headcount} | ch={channels_cnt} | "
         f"payroll=${day_cost:,.0f} | turnaround_ok={turn_ok} | union_ok={union_ok}]"
+    )
+
+
+def _format_packshot_lookdev_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [PACKSHOT_LOCK: ...] telemetry token using lazy import (PM-FEAT-059)."""
+    ps_spec: Optional[ScenePackshotLockSpec] = None
+    sc_idx = 1
+    if isinstance(scene, ScenePackshotLockSpec):
+        ps_spec = scene
+        m_idx = re.search(r"(\d+)", str(getattr(ps_spec, "scene_id", "") or "1"))
+        sc_idx = int(m_idx.group(1)) if m_idx else 1
+    elif scene is not None:
+        ps_spec = (
+            getattr(scene, "packshot_lock_spec", None)
+            or getattr(scene, "packshot_lock", None)
+        )
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_ps = (
+        bible
+        if isinstance(bible, MasterProductPackshotManifest)
+        else (
+            getattr(bible, "master_product_packshot", None)
+            or getattr(bible, "product_packshot", None)
+        ) if bible is not None else None
+    )
+    if ps_spec is None and master_ps is not None:
+        sc_id = f"SC{sc_idx:02d}"
+        for sp in (getattr(master_ps, "scene_locks", None) or []):
+            if str(getattr(sp, "scene_id", "") or "").upper() == sc_id:
+                ps_spec = sp
+                break
+
+    for mod_name in ("omni_director.tools.product_packshot_lookdev",):
+        try:
+            mod = __import__(mod_name, fromlist=["format_packshot_lookdev_token"])
+            fmt_fn = getattr(mod, "format_packshot_lookdev_token", None)
+            if callable(fmt_fn):
+                sig = inspect.signature(fmt_fn)
+                if len(sig.parameters) >= 2 and scene is not None:
+                    tok = fmt_fn(
+                        ps_spec or scene or master_ps,
+                        bible if isinstance(bible, MasterProductionBible) else None,
+                    )
+                else:
+                    tok = fmt_fn(ps_spec or scene or master_ps or bible)
+                if tok:
+                    return str(tok)
+        except Exception:
+            pass
+
+    if master_ps is not None and str(getattr(master_ps, "packshot_lookdev_token", "") or "").strip() and scene is None:
+        return str(master_ps.packshot_lookdev_token).strip()
+
+    sku_id = str(getattr(ps_spec, "sku_id", "SKU-01") or "SKU-01") if ps_spec is not None else "SKU-01"
+    zone_obj = getattr(ps_spec, "angle_zone", "three_quarter_hero") if ps_spec is not None else "three_quarter_hero"
+    zone_val = zone_obj.value if hasattr(zone_obj, "value") else str(zone_obj)
+    label_px = float(getattr(ps_spec, "projected_label_height_px", 24.0) or 24.0) if ps_spec is not None else (
+        float(getattr(master_ps, "min_projected_label_px", 24.0) or 24.0) if master_ps is not None else 24.0
+    )
+    drift_pct = float(getattr(ps_spec, "scale_drift_pct", 1.35) or 0.0) if ps_spec is not None else (
+        float(getattr(master_ps, "max_scale_drift_pct", 1.35) or 0.0) if master_ps is not None else 1.35
+    )
+    contain_pct = float(getattr(ps_spec, "reframe_containment_pct", 100.0) or 100.0) if ps_spec is not None else 100.0
+    shader_obj = getattr(ps_spec, "primary_shader", "anodized_aluminum") if ps_spec is not None else "anodized_aluminum"
+    shader_val = shader_obj.value if hasattr(shader_obj, "value") else str(shader_obj)
+    status_obj = getattr(ps_spec, "legibility_status", LabelLegibilityStatusEnum.LEGIBLE_LOCKED) if ps_spec is not None else LabelLegibilityStatusEnum.LEGIBLE_LOCKED
+    status_val = status_obj.value if hasattr(status_obj, "value") else str(status_obj)
+    return (
+        f"[PACKSHOT_LOCK: SC{sc_idx:02d} | sku={sku_id} | zone={zone_val} | label_px={label_px:.1f}px | "
+        f"drift={drift_pct:.2f}% | containment={contain_pct:.1f}% | shader={shader_val} | status={status_val}]"
+    )
+
+
+def _format_production_finance_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [FINANCE_LEDGER: ...] telemetry token using lazy import (PM-FEAT-060)."""
+    fin_spec: Optional[SceneFinanceAllocationSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneFinanceAllocationSpec):
+        fin_spec = scene
+        m_idx = re.search(r"(\d+)", str(getattr(fin_spec, "scene_id", "") or "1"))
+        sc_idx = int(m_idx.group(1)) if m_idx else 1
+    elif scene is not None:
+        fin_spec = (
+            getattr(scene, "finance_allocation_spec", None)
+            or getattr(scene, "finance_allocation", None)
+        )
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_fin = (
+        bible
+        if isinstance(bible, MasterProductionFinanceManifest)
+        else (
+            getattr(bible, "master_production_finance", None)
+            or getattr(bible, "production_finance", None)
+        ) if bible is not None else None
+    )
+    if fin_spec is None and master_fin is not None:
+        sc_id = f"SC{sc_idx:02d}"
+        for sp in (getattr(master_fin, "scene_allocations", None) or []):
+            if str(getattr(sp, "scene_id", "") or "").upper() == sc_id:
+                fin_spec = sp
+                break
+
+    for mod_name in ("omni_director.tools.production_finance_rebates",):
+        try:
+            mod = __import__(mod_name, fromlist=["format_production_finance_token"])
+            fmt_fn = getattr(mod, "format_production_finance_token", None)
+            if callable(fmt_fn):
+                sig = inspect.signature(fmt_fn)
+                if len(sig.parameters) >= 2 and scene is not None:
+                    tok = fmt_fn(
+                        fin_spec or scene or master_fin,
+                        bible if isinstance(bible, MasterProductionBible) else None,
+                    )
+                else:
+                    tok = fmt_fn(fin_spec or scene or master_fin or bible)
+                if tok:
+                    return str(tok)
+        except Exception:
+            pass
+
+    if master_fin is not None and str(getattr(master_fin, "production_finance_token", "") or "").strip() and scene is None:
+        return str(master_fin.production_finance_token).strip()
+
+    direct_usd = float(getattr(fin_spec, "allocated_direct_cost_usd", 50000.0) or 0.0) if fin_spec is not None else (
+        float(getattr(master_fin, "aicp_grand_total_usd", 250000.0) or 0.0) if master_fin is not None else 50000.0
+    )
+    po_usd = float(getattr(fin_spec, "po_encumbrance_usd", 45000.0) or 0.0) if fin_spec is not None else (
+        float(getattr(master_fin, "total_po_committed_usd", 200000.0) or 0.0) if master_fin is not None else 45000.0
+    )
+    qual_usd = float(getattr(fin_spec, "qualified_incentive_spend_usd", 35000.0) or 0.0) if fin_spec is not None else 35000.0
+    tr_obj = getattr(fin_spec, "tranche_tag", "award_pre_prod_50") if fin_spec is not None else "award_pre_prod_50"
+    tr_val = tr_obj.value if hasattr(tr_obj, "value") else str(tr_obj)
+    return (
+        f"[FINANCE_LEDGER: SC{sc_idx:02d} | direct=${direct_usd:,.2f} | "
+        f"po=${po_usd:,.2f} | qual=${qual_usd:,.2f} | tranche={tr_val}]"
     )
 
 
@@ -3639,6 +3788,175 @@ def audit_omni_scene_prompt(
         details["crew_payroll_reward"] = 1.0
         details["crew_comms_descriptor"] = crew_match.group(0)
 
+    # Hero Product / SKU Packshot Lock & PBR Look-Dev (PM-FEAT-059)
+    kw_ps = kwargs.get("product_packshot") or kwargs.get("packshot_lock")
+    master_ps_obj = (
+        kwargs.get("master_product_packshot")
+        or (kw_ps if isinstance(kw_ps, MasterProductPackshotManifest) else None)
+        or kwargs.get("product_packshot_manifest")
+        or (getattr(bible_ctx, "master_product_packshot", None) if bible_ctx is not None else None)
+    )
+    ps_scene_obj = (
+        (getattr(scene, "packshot_lock_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("packshot_lock_spec")
+        or (kw_ps if isinstance(kw_ps, ScenePackshotLockSpec) else None)
+    )
+    if ps_scene_obj is None and master_ps_obj is not None:
+        sc_id_ps = f"SC{effective_scene_index:02d}"
+        for sc_ps in (getattr(master_ps_obj, "scene_locks", None) or []):
+            if str(getattr(sc_ps, "scene_id", "") or "").upper() == sc_id_ps:
+                ps_scene_obj = sc_ps
+                break
+
+    packshot_match = re.search(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    packshot_full_match = re.search(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    packshot_lookdev_compliant_val = True
+    if master_ps_obj is not None or ps_scene_obj is not None or packshot_full_match is not None:
+        ps_errors_found: List[str] = []
+        if packshot_full_match is not None:
+            ps_tok_lower = packshot_full_match.group(0).lower()
+            if "illegible_below_threshold" in ps_tok_lower or "ocr_passed=false" in ps_tok_lower:
+                ps_errors_found.append("Prompt [PACKSHOT_LOCK] token indicates failed OCR/legibility lock.")
+        if master_ps_obj is not None:
+            if not bool(getattr(master_ps_obj, "ocr_legibility_passed", True)):
+                ps_errors_found.append("Master packshot ocr_legibility_passed is False.")
+            if float(getattr(master_ps_obj, "min_projected_label_px", 18.0) or 0.0) < 18.0:
+                ps_errors_found.append(
+                    f"Master min_projected_label_px={float(getattr(master_ps_obj, 'min_projected_label_px', 0.0) or 0.0):.1f}px < 18.0px."
+                )
+            if float(getattr(master_ps_obj, "max_scale_drift_pct", 0.0) or 0.0) > 5.0:
+                ps_errors_found.append(
+                    f"Master max_scale_drift_pct={float(getattr(master_ps_obj, 'max_scale_drift_pct', 0.0) or 0.0):.2f}% > 5.0%."
+                )
+        if ps_scene_obj is not None:
+            sc_proj_px = float(getattr(ps_scene_obj, "projected_label_height_px", 18.0) or 0.0)
+            if sc_proj_px < 18.0:
+                ps_errors_found.append(
+                    f"Scene {effective_scene_index} projected_label_height_px={sc_proj_px:.1f}px < 18.0px."
+                )
+            sc_drift = float(getattr(ps_scene_obj, "scale_drift_pct", 0.0) or 0.0)
+            if sc_drift > 5.0:
+                ps_errors_found.append(
+                    f"Scene {effective_scene_index} scale_drift_pct={sc_drift:.2f}% > 5.0%."
+                )
+            sc_contain = float(getattr(ps_scene_obj, "reframe_containment_pct", 100.0) or 0.0)
+            if sc_contain < 95.0:
+                ps_errors_found.append(
+                    f"Scene {effective_scene_index} reframe_containment_pct={sc_contain:.1f}% < 95.0%."
+                )
+            sc_leg = getattr(
+                getattr(ps_scene_obj, "legibility_status", None),
+                "value",
+                getattr(ps_scene_obj, "legibility_status", LabelLegibilityStatusEnum.LEGIBLE_LOCKED.value),
+            )
+            if str(sc_leg).lower() == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD.value:
+                ps_errors_found.append(
+                    f"Scene {effective_scene_index} legibility_status={sc_leg}."
+                )
+        if ps_errors_found:
+            packshot_lookdev_compliant_val = False
+            details["packshot_lookdev_compliant"] = False
+            warnings.append(f"Packshot Look-Dev Warning: {' '.join(ps_errors_found)}")
+        elif (master_ps_obj is not None or ps_scene_obj is not None) and not packshot_match:
+            details["packshot_lookdev_compliant"] = True
+            details["packshot_lookdev_token_missing"] = True
+            warnings.append(
+                "Packshot Look-Dev Warning: Scene packshot_lock_spec is missing [PACKSHOT_LOCK: ...] telemetry token."
+            )
+        else:
+            details["packshot_lookdev_compliant"] = True
+            details["packshot_lookdev_reward"] = 1.0
+            details["packshot_lookdev_descriptor"] = (
+                _format_packshot_lookdev_token_safe(ps_scene_obj or scene, bible_ctx or master_ps_obj)
+                if (master_ps_obj is not None or ps_scene_obj is not None)
+                else packshot_match.group(0)
+            )
+    elif packshot_match:
+        details["packshot_lookdev_compliant"] = True
+        details["packshot_lookdev_reward"] = 1.0
+        details["packshot_lookdev_descriptor"] = packshot_match.group(0)
+
+    # Commercial Cash-Flow Milestone Billing, PO Encumbrance & Tax Rebate (PM-FEAT-060)
+    kw_fin = kwargs.get("production_finance") or kwargs.get("finance_allocation")
+    master_fin_obj = (
+        kwargs.get("master_production_finance")
+        or (kw_fin if isinstance(kw_fin, MasterProductionFinanceManifest) else None)
+        or kwargs.get("production_finance_manifest")
+        or (getattr(bible_ctx, "master_production_finance", None) if bible_ctx is not None else None)
+    )
+    fin_scene_obj = (
+        (getattr(scene, "finance_allocation_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("finance_allocation_spec")
+        or (kw_fin if isinstance(kw_fin, SceneFinanceAllocationSpec) else None)
+    )
+    if fin_scene_obj is None and master_fin_obj is not None:
+        sc_id_fin = f"SC{effective_scene_index:02d}"
+        for sc_fin in (getattr(master_fin_obj, "scene_allocations", None) or []):
+            if str(getattr(sc_fin, "scene_id", "") or "").upper() == sc_id_fin:
+                fin_scene_obj = sc_fin
+                break
+
+    fin_match = re.search(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    fin_full_match = re.search(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    production_finance_compliant_val = True
+    if master_fin_obj is not None or fin_scene_obj is not None or fin_full_match is not None:
+        fin_errors_found: List[str] = []
+        if fin_full_match is not None:
+            fin_tok_lower = fin_full_match.group(0).lower()
+            if "liquidity_ok=false" in fin_tok_lower or "disputed_over_cap" in fin_tok_lower:
+                fin_errors_found.append("Prompt [FINANCE_LEDGER] token indicates liquidity/over-cap failure.")
+        if master_fin_obj is not None:
+            if not bool(getattr(master_fin_obj, "liquidity_positive", True)):
+                fin_errors_found.append("Master finance liquidity_positive is False.")
+            if float(getattr(master_fin_obj, "min_cash_trough_usd", 0.0) or 0.0) < 0.0:
+                fin_errors_found.append(
+                    f"Master min_cash_trough_usd=${float(getattr(master_fin_obj, 'min_cash_trough_usd', 0.0) or 0.0):,.2f} < $0.00."
+                )
+            aicp_grand = float(getattr(master_fin_obj, "aicp_grand_total_usd", 0.0) or 0.0)
+            po_committed = float(getattr(master_fin_obj, "total_po_committed_usd", 0.0) or 0.0)
+            if aicp_grand > 0.0 and po_committed > aicp_grand + 0.01:
+                fin_errors_found.append(
+                    f"Total PO committed ${po_committed:,.2f} exceeds AICP grand total ${aicp_grand:,.2f}."
+                )
+            for po_line in list(getattr(master_fin_obj, "po_ledger", None) or []):
+                po_st = getattr(getattr(po_line, "status", None), "value", getattr(po_line, "status", ""))
+                if str(po_st).lower() == PoEncumbranceStatusEnum.DISPUTED_OVER_CAP.value:
+                    fin_errors_found.append(
+                        f"PO {getattr(po_line, 'po_number', 'PO')} status is disputed_over_cap."
+                    )
+                    break
+        if fin_scene_obj is not None:
+            sc_dir = float(getattr(fin_scene_obj, "allocated_direct_cost_usd", 0.0) or 0.0)
+            sc_po = float(getattr(fin_scene_obj, "po_encumbrance_usd", 0.0) or 0.0)
+            if sc_dir < 0.0 or sc_po < 0.0:
+                fin_errors_found.append(f"Scene {effective_scene_index} has negative finance allocation.")
+            elif sc_dir > 0.0 and sc_po > sc_dir + 0.01:
+                fin_errors_found.append(
+                    f"Scene {effective_scene_index} po_encumbrance_usd(${sc_po:,.2f}) > allocated_direct_cost_usd(${sc_dir:,.2f})."
+                )
+        if fin_errors_found:
+            production_finance_compliant_val = False
+            details["production_finance_compliant"] = False
+            warnings.append(f"Production Finance Warning: {' '.join(fin_errors_found)}")
+        elif (master_fin_obj is not None or fin_scene_obj is not None) and not fin_match:
+            details["production_finance_compliant"] = True
+            details["production_finance_token_missing"] = True
+            warnings.append(
+                "Production Finance Warning: Scene finance_allocation_spec is missing [FINANCE_LEDGER: ...] telemetry token."
+            )
+        else:
+            details["production_finance_compliant"] = True
+            details["production_finance_reward"] = 1.0
+            details["production_finance_descriptor"] = (
+                _format_production_finance_token_safe(fin_scene_obj or scene, bible_ctx or master_fin_obj)
+                if (master_fin_obj is not None or fin_scene_obj is not None)
+                else fin_match.group(0)
+            )
+    elif fin_match:
+        details["production_finance_compliant"] = True
+        details["production_finance_reward"] = 1.0
+        details["production_finance_descriptor"] = fin_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -3907,6 +4225,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("crew_payroll_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("packshot_lookdev_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("production_finance_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -3960,6 +4282,8 @@ def audit_omni_scene_prompt(
         casting_hmu_compliant=casting_hmu_compliant_val,
         temporal_identity_compliant=temporal_identity_compliant_val,
         crew_payroll_compliant=crew_payroll_compliant_val,
+        packshot_lookdev_compliant=packshot_lookdev_compliant_val,
+        production_finance_compliant=production_finance_compliant_val,
     )
 
 
@@ -4767,6 +5091,46 @@ def heal_omni_scene_prompt(
             or not re.search(r"\[CREW[-_ ]COMMS(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
         )
     )
+    kw_ps_init = kwargs.get("product_packshot") or kwargs.get("packshot_lock")
+    ps_heal_init = (
+        (getattr(scene, "packshot_lock_spec", None) if is_spec else None)
+        or (getattr(spec_context, "packshot_lock_spec", None) if spec_context else None)
+        or kwargs.get("packshot_lock_spec")
+        or (kw_ps_init if isinstance(kw_ps_init, ScenePackshotLockSpec) else None)
+    )
+    master_ps_heal_init = (
+        kwargs.get("master_product_packshot")
+        or (kw_ps_init if isinstance(kw_ps_init, MasterProductPackshotManifest) else None)
+        or kwargs.get("product_packshot_manifest")
+        or (getattr(bible_ctx_heal, "master_product_packshot", None) if bible_ctx_heal is not None else None)
+    )
+    needs_packshot_lookdev_injection = bool(
+        (ps_heal_init is not None or master_ps_heal_init is not None)
+        and (
+            not getattr(current_audit, "packshot_lookdev_compliant", True)
+            or not re.search(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+        )
+    )
+    kw_fin_init = kwargs.get("production_finance") or kwargs.get("finance_allocation")
+    fin_heal_init = (
+        (getattr(scene, "finance_allocation_spec", None) if is_spec else None)
+        or (getattr(spec_context, "finance_allocation_spec", None) if spec_context else None)
+        or kwargs.get("finance_allocation_spec")
+        or (kw_fin_init if isinstance(kw_fin_init, SceneFinanceAllocationSpec) else None)
+    )
+    master_fin_heal_init = (
+        kwargs.get("master_production_finance")
+        or (kw_fin_init if isinstance(kw_fin_init, MasterProductionFinanceManifest) else None)
+        or kwargs.get("production_finance_manifest")
+        or (getattr(bible_ctx_heal, "master_production_finance", None) if bible_ctx_heal is not None else None)
+    )
+    needs_production_finance_injection = bool(
+        (fin_heal_init is not None or master_fin_heal_init is not None)
+        and (
+            not getattr(current_audit, "production_finance_compliant", True)
+            or not re.search(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+        )
+    )
 
     if (
         current_audit.passed
@@ -4809,6 +5173,8 @@ def heal_omni_scene_prompt(
         and not needs_brand_guard_injection
         and not needs_temporal_identity_injection
         and not needs_crew_comms_injection
+        and not needs_packshot_lookdev_injection
+        and not needs_production_finance_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -8037,6 +8403,246 @@ def heal_omni_scene_prompt(
             if "crew_comms" not in applied_patches:
                 applied_patches.append("crew_comms")
 
+        # 3ba. Inject / repair Hero Product / SKU Packshot Look-Dev Token (PM-FEAT-059)
+        kw_ps_heal = kwargs.get("product_packshot") or kwargs.get("packshot_lock")
+        master_ps_heal = (
+            kwargs.get("master_product_packshot")
+            or (kw_ps_heal if isinstance(kw_ps_heal, MasterProductPackshotManifest) else None)
+            or kwargs.get("product_packshot_manifest")
+            or (getattr(bible_ctx_heal, "master_product_packshot", None) if bible_ctx_heal is not None else None)
+        )
+        ps_heal = (
+            (getattr(scene, "packshot_lock_spec", None) if is_spec else None)
+            or (getattr(spec_context, "packshot_lock_spec", None) if spec_context else None)
+            or kwargs.get("packshot_lock_spec")
+            or (kw_ps_heal if isinstance(kw_ps_heal, ScenePackshotLockSpec) else None)
+        )
+        ps_repaired = False
+        sc_id_ps_heal = f"SC{eff_scene_index:02d}"
+        if ps_heal is None and master_ps_heal is not None:
+            for sp_ps in (getattr(master_ps_heal, "scene_locks", None) or []):
+                if str(getattr(sp_ps, "scene_id", "") or "").upper() == sc_id_ps_heal:
+                    ps_heal = sp_ps.model_copy(deep=True)
+                    break
+        if ps_heal is not None:
+            ps_heal = ps_heal.model_copy(deep=True)
+            sc_ps_leg = getattr(
+                getattr(ps_heal, "legibility_status", None),
+                "value",
+                getattr(ps_heal, "legibility_status", LabelLegibilityStatusEnum.LEGIBLE_LOCKED.value),
+            )
+            if (
+                float(getattr(ps_heal, "projected_label_height_px", 18.0) or 0.0) < 18.0
+                or float(getattr(ps_heal, "scale_drift_pct", 0.0) or 0.0) > 5.0
+                or float(getattr(ps_heal, "reframe_containment_pct", 100.0) or 0.0) < 95.0
+                or str(sc_ps_leg).lower() == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD.value
+            ):
+                ps_heal.projected_label_height_px = max(
+                    18.0, float(getattr(ps_heal, "projected_label_height_px", 18.0) or 18.0)
+                )
+                ps_heal.scale_drift_pct = min(
+                    4.5, float(getattr(ps_heal, "scale_drift_pct", 1.5) or 1.5)
+                )
+                ps_heal.reframe_containment_pct = max(
+                    95.0, float(getattr(ps_heal, "reframe_containment_pct", 95.0) or 95.0)
+                )
+                ps_heal.legibility_status = (
+                    LabelLegibilityStatusEnum.LEGIBLE_LOCKED
+                    if ps_heal.projected_label_height_px >= 19.8
+                    else LabelLegibilityStatusEnum.MARGINAL_SOFT
+                )
+                ps_heal.packshot_lookdev_token = ""
+                ps_heal.packshot_lookdev_token = _format_packshot_lookdev_token_safe(ps_heal)
+                ps_repaired = True
+            if is_spec:
+                scene.packshot_lock_spec = ps_heal
+            elif "packshot_lock_spec" in kwargs:
+                kwargs["packshot_lock_spec"] = ps_heal
+        if master_ps_heal is not None:
+            master_ps_heal = master_ps_heal.model_copy(deep=True)
+            if ps_heal is not None:
+                for i_ps, sc_ps in enumerate(master_ps_heal.scene_locks):
+                    if str(getattr(sc_ps, "scene_id", "") or "").upper() == sc_id_ps_heal:
+                        master_ps_heal.scene_locks[i_ps] = ps_heal.model_copy(deep=True)
+                        break
+            if (
+                not bool(getattr(master_ps_heal, "ocr_legibility_passed", True))
+                or float(getattr(master_ps_heal, "min_projected_label_px", 18.0) or 0.0) < 18.0
+                or float(getattr(master_ps_heal, "max_scale_drift_pct", 0.0) or 0.0) > 5.0
+            ):
+                for sc_ps in list(getattr(master_ps_heal, "scene_locks", None) or []):
+                    if float(getattr(sc_ps, "projected_label_height_px", 18.0) or 0.0) < 18.0:
+                        sc_ps.projected_label_height_px = 18.0
+                    if float(getattr(sc_ps, "scale_drift_pct", 0.0) or 0.0) > 4.5:
+                        sc_ps.scale_drift_pct = 4.5
+                    if float(getattr(sc_ps, "reframe_containment_pct", 100.0) or 0.0) < 95.0:
+                        sc_ps.reframe_containment_pct = 95.0
+                    if getattr(sc_ps, "legibility_status", None) == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD:
+                        sc_ps.legibility_status = (
+                            LabelLegibilityStatusEnum.LEGIBLE_LOCKED
+                            if sc_ps.projected_label_height_px >= 19.8
+                            else LabelLegibilityStatusEnum.MARGINAL_SOFT
+                        )
+                    sc_ps.packshot_lookdev_token = ""
+                    sc_ps.packshot_lookdev_token = _format_packshot_lookdev_token_safe(sc_ps)
+                master_ps_heal.min_projected_label_px = max(
+                    18.0,
+                    min(
+                        (float(s.projected_label_height_px) for s in master_ps_heal.scene_locks),
+                        default=max(18.0, float(getattr(master_ps_heal, "min_projected_label_px", 18.0) or 18.0)),
+                    ),
+                )
+                master_ps_heal.max_scale_drift_pct = min(
+                    4.5,
+                    max(
+                        (float(s.scale_drift_pct) for s in master_ps_heal.scene_locks),
+                        default=min(4.5, float(getattr(master_ps_heal, "max_scale_drift_pct", 1.5) or 1.5)),
+                    ),
+                )
+                master_ps_heal.ocr_legibility_passed = True
+                master_ps_heal.packshot_lookdev_token = ""
+                master_ps_heal.packshot_lookdev_token = _format_packshot_lookdev_token_safe(None, master_ps_heal)
+                ps_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_product_packshot = master_ps_heal
+            if "master_product_packshot" in kwargs:
+                kwargs["master_product_packshot"] = master_ps_heal
+        if ps_repaired or not getattr(current_audit, "packshot_lookdev_compliant", True):
+            prev_ps_w = working_prompt
+            working_prompt = re.sub(
+                r"\s*\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if (ps_repaired or working_prompt != prev_ps_w) and "healed_packshot_lookdev" not in applied_patches:
+                applied_patches.append("healed_packshot_lookdev")
+        if (ps_heal is not None or master_ps_heal is not None) and not re.search(
+            r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            ps_tok = _format_packshot_lookdev_token_safe(ps_heal or scene, bible_ctx_heal or master_ps_heal)
+            working_prompt = working_prompt.rstrip() + f" {ps_tok}."
+            if "packshot_lookdev" not in applied_patches:
+                applied_patches.append("packshot_lookdev")
+
+        # 3bb. Inject / repair Production Finance, Milestone & Tax-Rebate Token (PM-FEAT-060)
+        kw_fin_heal = kwargs.get("production_finance") or kwargs.get("finance_allocation")
+        master_fin_heal = (
+            kwargs.get("master_production_finance")
+            or (kw_fin_heal if isinstance(kw_fin_heal, MasterProductionFinanceManifest) else None)
+            or kwargs.get("production_finance_manifest")
+            or (getattr(bible_ctx_heal, "master_production_finance", None) if bible_ctx_heal is not None else None)
+        )
+        fin_heal = (
+            (getattr(scene, "finance_allocation_spec", None) if is_spec else None)
+            or (getattr(spec_context, "finance_allocation_spec", None) if spec_context else None)
+            or kwargs.get("finance_allocation_spec")
+            or (kw_fin_heal if isinstance(kw_fin_heal, SceneFinanceAllocationSpec) else None)
+        )
+        fin_repaired = False
+        sc_id_fin_heal = f"SC{eff_scene_index:02d}"
+        if fin_heal is None and master_fin_heal is not None:
+            for sp_fin in (getattr(master_fin_heal, "scene_allocations", None) or []):
+                if str(getattr(sp_fin, "scene_id", "") or "").upper() == sc_id_fin_heal:
+                    fin_heal = sp_fin.model_copy(deep=True)
+                    break
+        if fin_heal is not None:
+            fin_heal = fin_heal.model_copy(deep=True)
+            sc_dir_h = float(getattr(fin_heal, "allocated_direct_cost_usd", 0.0) or 0.0)
+            sc_po_h = float(getattr(fin_heal, "po_encumbrance_usd", 0.0) or 0.0)
+            if sc_dir_h < 0.0 or sc_po_h < 0.0 or (sc_dir_h > 0.0 and sc_po_h > sc_dir_h + 0.01):
+                fin_heal.allocated_direct_cost_usd = max(0.0, sc_dir_h)
+                fin_heal.po_encumbrance_usd = (
+                    max(0.0, min(sc_po_h, fin_heal.allocated_direct_cost_usd))
+                    if fin_heal.allocated_direct_cost_usd > 0.0
+                    else max(0.0, sc_po_h)
+                )
+                fin_heal.production_finance_token = ""
+                fin_heal.production_finance_token = _format_production_finance_token_safe(fin_heal)
+                fin_repaired = True
+            if is_spec:
+                scene.finance_allocation_spec = fin_heal
+            elif "finance_allocation_spec" in kwargs:
+                kwargs["finance_allocation_spec"] = fin_heal
+        if master_fin_heal is not None:
+            master_fin_heal = master_fin_heal.model_copy(deep=True)
+            if fin_heal is not None:
+                for i_fin, sc_fin in enumerate(master_fin_heal.scene_allocations):
+                    if str(getattr(sc_fin, "scene_id", "") or "").upper() == sc_id_fin_heal:
+                        master_fin_heal.scene_allocations[i_fin] = fin_heal.model_copy(deep=True)
+                        break
+            aicp_grand_h = float(getattr(master_fin_heal, "aicp_grand_total_usd", 0.0) or 0.0)
+            po_comm_h = float(getattr(master_fin_heal, "total_po_committed_usd", 0.0) or 0.0)
+            has_disputed_h = any(
+                getattr(getattr(po, "status", None), "value", getattr(po, "status", ""))
+                == PoEncumbranceStatusEnum.DISPUTED_OVER_CAP.value
+                for po in list(getattr(master_fin_heal, "po_ledger", None) or [])
+            )
+            if (
+                not bool(getattr(master_fin_heal, "liquidity_positive", True))
+                or float(getattr(master_fin_heal, "min_cash_trough_usd", 0.0) or 0.0) < 0.0
+                or (aicp_grand_h > 0.0 and po_comm_h > aicp_grand_h + 0.01)
+                or has_disputed_h
+            ):
+                if has_disputed_h and master_fin_heal.po_ledger:
+                    cleaned_po = [
+                        po for po in master_fin_heal.po_ledger
+                        if getattr(getattr(po, "status", None), "value", getattr(po, "status", ""))
+                        != PoEncumbranceStatusEnum.DISPUTED_OVER_CAP.value
+                    ]
+                    if cleaned_po:
+                        master_fin_heal.po_ledger = cleaned_po
+                    else:
+                        for po in master_fin_heal.po_ledger:
+                            po.status = PoEncumbranceStatusEnum.OPEN_COMMITTED
+                po_sum = round(sum(float(po.committed_usd) for po in (master_fin_heal.po_ledger or [])), 2)
+                if aicp_grand_h > 0.0 and po_sum > aicp_grand_h:
+                    target_po_h = round(aicp_grand_h * 0.90, 2)
+                    scale_h = target_po_h / max(1.0, po_sum)
+                    for po in (master_fin_heal.po_ledger or []):
+                        po.committed_usd = round(float(po.committed_usd) * scale_h, 2)
+                    po_sum = round(sum(float(po.committed_usd) for po in (master_fin_heal.po_ledger or [])), 2)
+                master_fin_heal.total_po_committed_usd = po_sum if master_fin_heal.po_ledger else min(po_comm_h, aicp_grand_h)
+                if aicp_grand_h > 0.0:
+                    master_fin_heal.unencumbered_contingency_usd = round(
+                        max(0.0, aicp_grand_h - master_fin_heal.total_po_committed_usd), 2
+                    )
+                    master_fin_heal.gross_margin_pct = round(
+                        ((aicp_grand_h - master_fin_heal.total_po_committed_usd) / max(1.0, aicp_grand_h)) * 100.0, 2
+                    )
+                for ms in list(getattr(master_fin_heal, "milestones", None) or []):
+                    if float(ms.projected_outflow_usd) > float(ms.cumulative_inflow_usd):
+                        ms.projected_outflow_usd = round(float(ms.cumulative_inflow_usd), 2)
+                    ms.net_cash_balance_usd = round(float(ms.cumulative_inflow_usd) - float(ms.projected_outflow_usd), 2)
+                master_fin_heal.min_cash_trough_usd = round(
+                    max(0.0, min((float(ms.net_cash_balance_usd) for ms in master_fin_heal.milestones), default=0.0)), 2
+                )
+                master_fin_heal.liquidity_positive = True
+                master_fin_heal.production_finance_token = ""
+                master_fin_heal.production_finance_token = _format_production_finance_token_safe(None, master_fin_heal)
+                fin_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_production_finance = master_fin_heal
+            if "master_production_finance" in kwargs:
+                kwargs["master_production_finance"] = master_fin_heal
+        if fin_repaired or not getattr(current_audit, "production_finance_compliant", True):
+            prev_fin_w = working_prompt
+            working_prompt = re.sub(
+                r"\s*\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if (fin_repaired or working_prompt != prev_fin_w) and "healed_production_finance" not in applied_patches:
+                applied_patches.append("healed_production_finance")
+        if (fin_heal is not None or master_fin_heal is not None) and not re.search(
+            r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            fin_tok = _format_production_finance_token_safe(fin_heal or scene, bible_ctx_heal or master_fin_heal)
+            working_prompt = working_prompt.rstrip() + f" {fin_tok}."
+            if "production_finance" not in applied_patches:
+                applied_patches.append("production_finance")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -8381,6 +8987,20 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "crew_payroll_compliant", True)
         )
+        needs_packshot_lookdev_still = bool(
+            (
+                (ps_heal is not None or master_ps_heal is not None)
+                and not re.search(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "packshot_lookdev_compliant", True)
+        )
+        needs_production_finance_still = bool(
+            (
+                (fin_heal is not None or master_fin_heal is not None)
+                and not re.search(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "production_finance_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -8425,6 +9045,8 @@ def heal_omni_scene_prompt(
             and not needs_casting_hmu_still
             and not needs_temporal_identity_still
             and not needs_crew_comms_still
+            and not needs_packshot_lookdev_still
+            and not needs_production_finance_still
         ):
             break
 
@@ -8504,7 +9126,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"EQUIPMENT[-_ ]RENTAL(?:[-_ ]MASTER)?|"
     r"CASTING[-_ ]HMU(?:[-_ ]MASTER)?|"
     r"TEMPORAL[-_ ]IDENTITY(?:[-_ ]MASTER)?|"
-    r"CREW[-_ ]COMMS(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"CREW[-_ ]COMMS(?:[-_ ]MASTER)?|"
+    r"PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?|"
+    r"FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

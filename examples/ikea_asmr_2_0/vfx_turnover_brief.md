@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — IKEA: The Living Room Unfolds
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Default Frame Handles**: `+8 / +8` frames
 - **Total VFX Shots / Mandays**: `4` shots / `3.80` mandays

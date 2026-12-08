@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.29.0"
+    DEFAULT_DOCTOR_VERSION = "2.30.0"
 
 
 class CheckStatus(str, Enum):
@@ -375,6 +375,39 @@ def run_doctor(
             "crew_overtime_share_pct",
             "crew_turnaround_ok",
             "walkie_channels_assigned",
+            # Extra production manifest *_token keys
+            "shutter_timing_token",
+            "art_prompt_token",
+            "scopes_token",
+            "archive_token",
+            "supervisor_token",
+            "me_token",
+            "vfx_token",
+            "turnover_token",
+            "wrap_compliance_token",
+            "dco_token",
+            "dco_master_token",
+            "turnover_master_token",
+            "rental_token",
+            "crew_payroll_token",
+            "conform_token",
+            "brand_token",
+            "identity_token",
+            "temporal_token",
+            # PM-FEAT-059
+            "packshot_lookdev_token",
+            "packshot_sku_count",
+            "packshot_min_label_px",
+            "packshot_scale_drift_pct",
+            "packshot_pbr_ior",
+            "packshot_ocr_passed",
+            # PM-FEAT-060
+            "production_finance_token",
+            "finance_po_committed_usd",
+            "finance_aicp_margin_pct",
+            "finance_milestone_trough_usd",
+            "finance_tax_rebate_usd",
+            "finance_liquidity_ok",
         )
         required_recent_artifacts = (
             # PM-FEAT-047
@@ -431,6 +464,17 @@ def run_doctor(
             "crew_deal_memos_overtime.csv",
             "walkie_ifb_channel_plan.csv",
             "crew_wrap_payroll_summary.md",
+            # PM-FEAT-059
+            "product_packshot_manifest.json",
+            "sku_dimensional_scale_matrix.csv",
+            "pbr_shader_lookdev.mtl",
+            "packshot_qc_brief.md",
+            # PM-FEAT-060
+            "production_finance_manifest.json",
+            "po_encumbrance_ledger.csv",
+            "milestone_invoice_schedule.csv",
+            "cashflow_ledger_qbo.iif",
+            "tax_incentive_rebate_report.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -453,6 +497,8 @@ def run_doctor(
             ".cdl",
             ".cube",
             ".sh",
+            ".mtl",
+            ".iif",
         )
         missing_extensions = [
             ext for ext in required_extensions if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
@@ -525,6 +571,8 @@ def run_doctor(
         import omni_director.schemas as _schemas_mod
         from omni_director.tools import drone_flight as _drone_mod
         from omni_director.tools import html_compiler as _html_mod
+        from omni_director.tools import html_hud_v229 as _hud_v229_mod
+        from omni_director.tools import html_hud_v230 as _hud_v230_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -543,9 +591,30 @@ def run_doctor(
             "doctor_runtime": str(DEFAULT_DOCTOR_VERSION or "").strip(),
             "drone_flight_runtime": str(getattr(_drone_mod, "_OMNI_VERSION", "") or "").strip(),
             "html_compiler_runtime": str(getattr(_html_mod, "__version__", "") or "").strip(),
+            "html_hud_v229_runtime": str(getattr(_hud_v229_mod, "__version__", "") or "").strip(),
+            "html_hud_v230_runtime": str(getattr(_hud_v230_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
+
+        stale_hud_issues: Dict[str, List[str]] = {}
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py"):
+            _hud_path = pkg_root / "tools" / _hud_filename
+            if _hud_path.is_file():
+                _hud_text = _hud_path.read_text(encoding="utf-8")
+                _hud_issues: List[str] = []
+                if not re.search(
+                    r"from\s+omni_director\.schemas\s+import\s+[^\n]*\b__version__\b",
+                    _hud_text,
+                ):
+                    _hud_issues.append("missing `from omni_director.schemas import __version__`")
+                _quoted_vers = re.findall(r"""["']v?(\d+\.\d+\.\d+)["']""", _hud_text)
+                if _quoted_vers:
+                    _hud_issues.append(
+                        f"hardcoded version literal(s): {', '.join(sorted(set(_quoted_vers)))}"
+                    )
+                if _hud_issues:
+                    stale_hud_issues[_hud_filename] = _hud_issues
 
         doctor_src_path = Path(__file__).resolve()
         if doctor_src_path.is_file():
@@ -607,7 +676,18 @@ def run_doctor(
         distinct = {v for v in versions_found.values() if v}
         missing_sources = [k for k, v in versions_found.items() if not v]
 
-        if len(distinct) == 1 and not missing_sources and pyproject_ver is not None:
+        if stale_hud_issues:
+            checks.append(DiagnosticCheck(
+                name="version_metadata_parity",
+                status=CheckStatus.FAIL,
+                message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
+                remediation=(
+                    "Ensure html_hud_v229.py and html_hud_v230.py import `__version__` from `omni_director.schemas` "
+                    "with zero hardcoded version string literals."
+                ),
+                details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
+            ))
+        elif len(distinct) == 1 and not missing_sources and pyproject_ver is not None:
             ver_str = next(iter(distinct))
             checks.append(DiagnosticCheck(
                 name="version_metadata_parity",
@@ -624,7 +704,8 @@ def run_doctor(
                 message=f"Version metadata mismatch detected: {versions_found}",
                 remediation=(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
-                    "drone_flight.py, imf_dcp_packager.py, html_compiler.py, and scripts/run_daily_council.py."
+                    "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
+                    "html_hud_v230.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

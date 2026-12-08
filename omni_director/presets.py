@@ -82,10 +82,13 @@ from omni_director.schemas import (
     MasterProductionSlateSpec,
     MasterSafetyRiskSpec,
     MasterStripboardScheduleSpec,
+    MilestoneTrancheEnum,
     MocoRigSpec,
     MotionControlRigType,
     NanoBananaReference,
     OpticalLensSpec,
+    PackshotAngleZoneEnum,
+    PackshotSurfaceShaderEnum,
     PseFlashCheckSpec,
     QcVerdictStatus,
     ReframePanMode,
@@ -125,6 +128,7 @@ from omni_director.schemas import (
     SyntheticDisclosureTier,
     TalentContractCategoryEnum,
     TalentLikenessRecordSpec,
+    TaxIncentiveJurisdictionEnum,
     TemporalArtifactRiskEnum,
     ToneMappingOperator,
     TrafficDestinationEnum,
@@ -7549,6 +7553,685 @@ def hydrate_temporal_identity_and_crew_comms_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-059: Hero Product / SKU Packshot Geometry Lock, OCR & PBR Look-Dev
+# ==============================================================================
+
+_DOMAIN_PRODUCT_PACKSHOT_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "sku_catalog": [
+            {
+                "sku_id": "SKU-AUTO-01",
+                "product_name": "Aerodynamic Chassis Badge & Solid-State LIDAR Pod",
+                "width_mm": 210.0,
+                "height_mm": 88.0,
+                "depth_mm": 34.0,
+                "label_zone_width_mm": 148.0,
+                "label_zone_height_mm": 54.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+            {
+                "sku_id": "SKU-AUTO-02",
+                "product_name": "Forged Titanium Caliper & Actuator Housing",
+                "width_mm": 265.0,
+                "height_mm": 130.0,
+                "depth_mm": 115.0,
+                "label_zone_width_mm": 120.0,
+                "label_zone_height_mm": 46.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+        ],
+        "pbr_shaders": [
+            {
+                "material_id": "MAT-01-ANODIZED",
+                "shader_preset": PackshotSurfaceShaderEnum.ANODIZED_ALUMINUM.value,
+                "base_color_hex": "#1C2430",
+                "metallic": 0.92,
+                "roughness": 0.22,
+                "ior": 1.50,
+                "clearcoat": 0.85,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 6500,
+            },
+            {
+                "material_id": "MAT-02-CARBON",
+                "shader_preset": PackshotSurfaceShaderEnum.CARBON_WEAVE.value,
+                "base_color_hex": "#22252A",
+                "metallic": 0.18,
+                "roughness": 0.26,
+                "ior": 1.50,
+                "clearcoat": 0.75,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 6500,
+            },
+            {
+                "material_id": "MAT-03-TITANIUM",
+                "shader_preset": PackshotSurfaceShaderEnum.BRUSHED_TITANIUM.value,
+                "base_color_hex": "#8A9096",
+                "metallic": 0.95,
+                "roughness": 0.30,
+                "ior": 1.54,
+                "clearcoat": 0.20,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 6500,
+            },
+        ],
+        "shader_presets": [
+            (PackshotSurfaceShaderEnum.ANODIZED_ALUMINUM, "#1C2430"),
+            (PackshotSurfaceShaderEnum.CARBON_WEAVE, "#22252A"),
+            (PackshotSurfaceShaderEnum.BRUSHED_TITANIUM, "#8A9096"),
+        ],
+        "angle_zones": [
+            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+            PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+            PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
+            PackshotAngleZoneEnum.SILHOUETTE_RIM.value,
+        ],
+        "preferred_angle_zone": PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+        "max_scale_drift_target_pct": 4.5,
+        "camera_distance_m": 1.45,
+        "focal_length_mm": 35.0,
+        "specular_kelvin": 6500,
+    },
+    "culinary_asmr": {
+        "sku_catalog": [
+            {
+                "sku_id": "SKU-CUL-01",
+                "product_name": "Embossed Borosilicate Sauce & Beverage Vessel",
+                "width_mm": 88.0,
+                "height_mm": 164.0,
+                "depth_mm": 88.0,
+                "label_zone_width_mm": 64.0,
+                "label_zone_height_mm": 48.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+            {
+                "sku_id": "SKU-CUL-02",
+                "product_name": "Ceremonial Stoneware Matcha Canister",
+                "width_mm": 118.0,
+                "height_mm": 142.0,
+                "depth_mm": 118.0,
+                "label_zone_width_mm": 56.0,
+                "label_zone_height_mm": 40.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+        ],
+        "pbr_shaders": [
+            {
+                "material_id": "MAT-01-GLASS",
+                "shader_preset": PackshotSurfaceShaderEnum.BOROSILICATE_GLASS.value,
+                "base_color_hex": "#E8F4F8",
+                "metallic": 0.0,
+                "roughness": 0.06,
+                "ior": 1.47,
+                "clearcoat": 0.88,
+                "subsurface_radius_mm": 4.5,
+                "specular_highlight_kelvin": 3200,
+            },
+            {
+                "material_id": "MAT-02-CERAMIC",
+                "shader_preset": PackshotSurfaceShaderEnum.MATTE_CERAMIC.value,
+                "base_color_hex": "#EAE4D7",
+                "metallic": 0.02,
+                "roughness": 0.68,
+                "ior": 1.48,
+                "clearcoat": 0.06,
+                "subsurface_radius_mm": 0.6,
+                "specular_highlight_kelvin": 3200,
+            },
+            {
+                "material_id": "MAT-03-AMBER",
+                "shader_preset": PackshotSurfaceShaderEnum.TRANSLUCENT_AMBER.value,
+                "base_color_hex": "#B97228",
+                "metallic": 0.0,
+                "roughness": 0.09,
+                "ior": 1.51,
+                "clearcoat": 0.72,
+                "subsurface_radius_mm": 4.5,
+                "specular_highlight_kelvin": 3200,
+            },
+        ],
+        "shader_presets": [
+            (PackshotSurfaceShaderEnum.BOROSILICATE_GLASS, "#E8F4F8"),
+            (PackshotSurfaceShaderEnum.MATTE_CERAMIC, "#EAE4D7"),
+            (PackshotSurfaceShaderEnum.TRANSLUCENT_AMBER, "#B97228"),
+        ],
+        "angle_zones": [
+            PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
+            PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+        ],
+        "preferred_angle_zone": PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
+        "max_scale_drift_target_pct": 3.5,
+        "camera_distance_m": 1.15,
+        "focal_length_mm": 50.0,
+        "specular_kelvin": 3200,
+    },
+    "luxury_fashion": {
+        "sku_catalog": [
+            {
+                "sku_id": "SKU-LUX-01",
+                "product_name": "Atelier Fluted Serum Flacon & Horology Case (50ml)",
+                "width_mm": 54.0,
+                "height_mm": 128.0,
+                "depth_mm": 38.0,
+                "label_zone_width_mm": 36.0,
+                "label_zone_height_mm": 34.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+            {
+                "sku_id": "SKU-LUX-02",
+                "product_name": "Brushed Titanium Tourbillon Horology Piece",
+                "width_mm": 46.0,
+                "height_mm": 96.0,
+                "depth_mm": 14.0,
+                "label_zone_width_mm": 42.0,
+                "label_zone_height_mm": 36.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+        ],
+        "pbr_shaders": [
+            {
+                "material_id": "MAT-01-TITANIUM",
+                "shader_preset": PackshotSurfaceShaderEnum.BRUSHED_TITANIUM.value,
+                "base_color_hex": "#8D8B86",
+                "metallic": 0.94,
+                "roughness": 0.28,
+                "ior": 1.54,
+                "clearcoat": 0.95,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 4400,
+            },
+            {
+                "material_id": "MAT-02-AMBER",
+                "shader_preset": PackshotSurfaceShaderEnum.TRANSLUCENT_AMBER.value,
+                "base_color_hex": "#D18B3E",
+                "metallic": 0.0,
+                "roughness": 0.08,
+                "ior": 1.54,
+                "clearcoat": 0.95,
+                "subsurface_radius_mm": 3.5,
+                "specular_highlight_kelvin": 4400,
+            },
+            {
+                "material_id": "MAT-03-GLASS",
+                "shader_preset": PackshotSurfaceShaderEnum.BOROSILICATE_GLASS.value,
+                "base_color_hex": "#F0F5F7",
+                "metallic": 0.0,
+                "roughness": 0.05,
+                "ior": 1.51,
+                "clearcoat": 0.92,
+                "subsurface_radius_mm": 1.4,
+                "specular_highlight_kelvin": 4400,
+            },
+        ],
+        "shader_presets": [
+            (PackshotSurfaceShaderEnum.BRUSHED_TITANIUM, "#8D8B86"),
+            (PackshotSurfaceShaderEnum.TRANSLUCENT_AMBER, "#D18B3E"),
+            (PackshotSurfaceShaderEnum.BOROSILICATE_GLASS, "#F0F5F7"),
+        ],
+        "angle_zones": [
+            PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+            PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
+        ],
+        "preferred_angle_zone": PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+        "scale_drift_pct": 1.45,
+        "max_scale_drift_target_pct": 2.0,
+        "camera_distance_m": 1.05,
+        "focal_length_mm": 50.0,
+        "specular_kelvin": 4400,
+    },
+    "kinetic_action": {
+        "sku_catalog": [
+            {
+                "sku_id": "SKU-KIN-01",
+                "product_name": "Carbon-Fiber Athletic Wearable & Biometric Rig",
+                "width_mm": 122.0,
+                "height_mm": 138.0,
+                "depth_mm": 285.0,
+                "label_zone_width_mm": 84.0,
+                "label_zone_height_mm": 42.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+            {
+                "sku_id": "SKU-KIN-02",
+                "product_name": "Ripstop Aero-Weave Performance Shell",
+                "width_mm": 380.0,
+                "height_mm": 520.0,
+                "depth_mm": 110.0,
+                "label_zone_width_mm": 92.0,
+                "label_zone_height_mm": 44.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+        ],
+        "pbr_shaders": [
+            {
+                "material_id": "MAT-01-CARBON",
+                "shader_preset": PackshotSurfaceShaderEnum.CARBON_WEAVE.value,
+                "base_color_hex": "#202329",
+                "metallic": 0.18,
+                "roughness": 0.34,
+                "ior": 1.50,
+                "clearcoat": 0.70,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 5600,
+            },
+            {
+                "material_id": "MAT-02-TEXTILE",
+                "shader_preset": PackshotSurfaceShaderEnum.SATIN_TEXTILE.value,
+                "base_color_hex": "#1E2A38",
+                "metallic": 0.0,
+                "roughness": 0.56,
+                "ior": 1.42,
+                "clearcoat": 0.05,
+                "subsurface_radius_mm": 0.6,
+                "specular_highlight_kelvin": 5600,
+            },
+            {
+                "material_id": "MAT-03-ALUMINUM",
+                "shader_preset": PackshotSurfaceShaderEnum.ANODIZED_ALUMINUM.value,
+                "base_color_hex": "#9EA5AE",
+                "metallic": 0.90,
+                "roughness": 0.26,
+                "ior": 1.48,
+                "clearcoat": 0.20,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 5600,
+            },
+        ],
+        "shader_presets": [
+            (PackshotSurfaceShaderEnum.CARBON_WEAVE, "#202329"),
+            (PackshotSurfaceShaderEnum.SATIN_TEXTILE, "#1E2A38"),
+            (PackshotSurfaceShaderEnum.ANODIZED_ALUMINUM, "#9EA5AE"),
+        ],
+        "angle_zones": [
+            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+            PackshotAngleZoneEnum.SILHOUETTE_RIM.value,
+            PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
+        ],
+        "preferred_angle_zone": PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+        "max_scale_drift_target_pct": 4.5,
+        "camera_distance_m": 1.35,
+        "focal_length_mm": 35.0,
+        "specular_kelvin": 5600,
+    },
+    "tech_hardware": {
+        "sku_catalog": [
+            {
+                "sku_id": "SKU-TECH-01",
+                "product_name": "Bead-Blasted Unibody Flagship Compute Device",
+                "width_mm": 148.0,
+                "height_mm": 74.0,
+                "depth_mm": 9.2,
+                "label_zone_width_mm": 68.0,
+                "label_zone_height_mm": 32.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+            {
+                "sku_id": "SKU-TECH-02",
+                "product_name": "Sapphire & Borosilicate Optical Sensor Module",
+                "width_mm": 44.0,
+                "height_mm": 44.0,
+                "depth_mm": 12.4,
+                "label_zone_width_mm": 32.0,
+                "label_zone_height_mm": 28.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+        ],
+        "pbr_shaders": [
+            {
+                "material_id": "MAT-01-ALUMINUM",
+                "shader_preset": PackshotSurfaceShaderEnum.ANODIZED_ALUMINUM.value,
+                "base_color_hex": "#A2A9B1",
+                "metallic": 0.92,
+                "roughness": 0.20,
+                "ior": 1.52,
+                "clearcoat": 0.35,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 5800,
+            },
+            {
+                "material_id": "MAT-02-OPTICS",
+                "shader_preset": PackshotSurfaceShaderEnum.BOROSILICATE_GLASS.value,
+                "base_color_hex": "#E6F2F5",
+                "metallic": 0.0,
+                "roughness": 0.12,
+                "ior": 1.52,
+                "clearcoat": 0.92,
+                "subsurface_radius_mm": 1.0,
+                "specular_highlight_kelvin": 5800,
+            },
+            {
+                "material_id": "MAT-03-TITANIUM",
+                "shader_preset": PackshotSurfaceShaderEnum.BRUSHED_TITANIUM.value,
+                "base_color_hex": "#6E737B",
+                "metallic": 0.95,
+                "roughness": 0.30,
+                "ior": 1.54,
+                "clearcoat": 0.15,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 5800,
+            },
+        ],
+        "shader_presets": [
+            (PackshotSurfaceShaderEnum.ANODIZED_ALUMINUM, "#A2A9B1"),
+            (PackshotSurfaceShaderEnum.BOROSILICATE_GLASS, "#E6F2F5"),
+            (PackshotSurfaceShaderEnum.BRUSHED_TITANIUM, "#6E737B"),
+        ],
+        "angle_zones": [
+            PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+            PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
+            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+        ],
+        "preferred_angle_zone": PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+        "max_scale_drift_target_pct": 3.5,
+        "camera_distance_m": 1.15,
+        "focal_length_mm": 65.0,
+        "specular_kelvin": 5800,
+    },
+    "architectural_sanctuary": {
+        "sku_catalog": [
+            {
+                "sku_id": "SKU-ARCH-01",
+                "product_name": "Sculptural Matte Ceramic Acoustic Luminaire",
+                "width_mm": 240.0,
+                "height_mm": 165.0,
+                "depth_mm": 240.0,
+                "label_zone_width_mm": 110.0,
+                "label_zone_height_mm": 54.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+            {
+                "sku_id": "SKU-ARCH-02",
+                "product_name": "Honed Limestone & Brushed Brass Sanctuary Fixture",
+                "width_mm": 310.0,
+                "height_mm": 98.0,
+                "depth_mm": 195.0,
+                "label_zone_width_mm": 124.0,
+                "label_zone_height_mm": 52.0,
+                "min_label_px_at_1080p": 18.0,
+                "hero_anchor_image_ref": "<image_2>",
+            },
+        ],
+        "pbr_shaders": [
+            {
+                "material_id": "MAT-01-CERAMIC",
+                "shader_preset": PackshotSurfaceShaderEnum.MATTE_CERAMIC.value,
+                "base_color_hex": "#DFD9CE",
+                "metallic": 0.02,
+                "roughness": 0.68,
+                "ior": 1.48,
+                "clearcoat": 0.08,
+                "subsurface_radius_mm": 0.8,
+                "specular_highlight_kelvin": 3800,
+            },
+            {
+                "material_id": "MAT-02-TITANIUM",
+                "shader_preset": PackshotSurfaceShaderEnum.BRUSHED_TITANIUM.value,
+                "base_color_hex": "#878B90",
+                "metallic": 0.92,
+                "roughness": 0.34,
+                "ior": 1.54,
+                "clearcoat": 0.10,
+                "subsurface_radius_mm": 0.0,
+                "specular_highlight_kelvin": 3800,
+            },
+            {
+                "material_id": "MAT-03-TEXTILE",
+                "shader_preset": PackshotSurfaceShaderEnum.SATIN_TEXTILE.value,
+                "base_color_hex": "#6B675E",
+                "metallic": 0.0,
+                "roughness": 0.58,
+                "ior": 1.42,
+                "clearcoat": 0.0,
+                "subsurface_radius_mm": 0.6,
+                "specular_highlight_kelvin": 3800,
+            },
+        ],
+        "shader_presets": [
+            (PackshotSurfaceShaderEnum.MATTE_CERAMIC, "#DFD9CE"),
+            (PackshotSurfaceShaderEnum.BRUSHED_TITANIUM, "#878B90"),
+            (PackshotSurfaceShaderEnum.SATIN_TEXTILE, "#6B675E"),
+        ],
+        "angle_zones": [
+            PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
+            PackshotAngleZoneEnum.SILHOUETTE_RIM.value,
+        ],
+        "preferred_angle_zone": PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
+        "max_scale_drift_target_pct": 3.5,
+        "camera_distance_m": 1.50,
+        "focal_length_mm": 35.0,
+        "specular_kelvin": 3800,
+    },
+}
+
+
+def get_domain_product_packshot_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Hero SKU Packshot Geometry, OCR & PBR Look-Dev profile across the 6 archetypes (PM-FEAT-059)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    src = _DOMAIN_PRODUCT_PACKSHOT_CALIBRATIONS[resolved]
+    return {
+        **src,
+        "sku_catalog": [dict(item) for item in src["sku_catalog"]],
+        "pbr_shaders": [dict(item) for item in src["pbr_shaders"]],
+        "shader_presets": list(src["shader_presets"]),
+        "angle_zones": list(src["angle_zones"]),
+        "domain_archetype": resolved,
+    }
+
+
+# ==============================================================================
+# PM-FEAT-060: Commercial Cash-Flow Milestone Billing, PO Ledger & Tax Rebates
+# ==============================================================================
+
+_DOMAIN_PRODUCTION_FINANCE_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "jurisdiction": TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT,
+        "rebate_rate_pct": 20.0,
+        "po_schedule_terms": "Net 30 Stage & Precision Rigging",
+        "target_gross_margin_pct": 18.0,
+        "fx_buffer_pct": 0.0,
+        "cpa_audit_fee_rate_pct": 2.5,
+        "milestone_reserve_tranche": MilestoneTrancheEnum.AWARD_PRE_PROD_50.value,
+        "aicp_grand_total_usd": 365000.0,
+        "contingency_pct": 10.0,
+        "crew_fallback_usd": 65700.0,
+        "equipment_fallback_usd": 46240.0,
+        "casting_fallback_usd": 13650.0,
+        "location_fallback_usd": 48500.0,
+        "vfx_fallback_usd": 18400.0,
+        "post_compute_fallback_usd": 34200.0,
+        "insurance_misc_fallback_usd": 24800.0,
+    },
+    "culinary_asmr": {
+        "jurisdiction": TaxIncentiveJurisdictionEnum.US_NY_COMMERCIAL,
+        "rebate_rate_pct": 20.0,
+        "po_schedule_terms": "Net 15 Studio Tabletop",
+        "target_gross_margin_pct": 18.0,
+        "fx_buffer_pct": 0.0,
+        "cpa_audit_fee_rate_pct": 2.5,
+        "milestone_reserve_tranche": MilestoneTrancheEnum.AWARD_PRE_PROD_50.value,
+        "aicp_grand_total_usd": 205000.0,
+        "contingency_pct": 10.0,
+        "crew_fallback_usd": 35535.0,
+        "equipment_fallback_usd": 23120.0,
+        "casting_fallback_usd": 4200.0,
+        "location_fallback_usd": 24500.0,
+        "vfx_fallback_usd": 4500.0,
+        "post_compute_fallback_usd": 21800.0,
+        "insurance_misc_fallback_usd": 14900.0,
+    },
+    "luxury_fashion": {
+        "jurisdiction": TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE,
+        "rebate_rate_pct": 25.5,
+        "po_schedule_terms": "Net 30 Atelier & UK AVEC",
+        "target_gross_margin_pct": 18.0,
+        "fx_buffer_pct": 3.5,
+        "cpa_audit_fee_rate_pct": 2.5,
+        "milestone_reserve_tranche": MilestoneTrancheEnum.AWARD_PRE_PROD_50.value,
+        "aicp_grand_total_usd": 375000.0,
+        "contingency_pct": 10.0,
+        "crew_fallback_usd": 73867.5,
+        "equipment_fallback_usd": 36550.0,
+        "casting_fallback_usd": 13250.0,
+        "location_fallback_usd": 52000.0,
+        "vfx_fallback_usd": 14500.0,
+        "post_compute_fallback_usd": 36800.0,
+        "insurance_misc_fallback_usd": 26500.0,
+    },
+    "kinetic_action": {
+        "jurisdiction": TaxIncentiveJurisdictionEnum.US_GA_ENTERTAINMENT,
+        "rebate_rate_pct": 30.0,
+        "po_schedule_terms": "Net 15 Stunt & Pyro",
+        "target_gross_margin_pct": 18.0,
+        "fx_buffer_pct": 0.0,
+        "cpa_audit_fee_rate_pct": 2.5,
+        "milestone_reserve_tranche": MilestoneTrancheEnum.AWARD_PRE_PROD_50.value,
+        "aicp_grand_total_usd": 366000.0,
+        "contingency_pct": 10.0,
+        "crew_fallback_usd": 62400.0,
+        "equipment_fallback_usd": 46240.0,
+        "casting_fallback_usd": 13650.0,
+        "location_fallback_usd": 44000.0,
+        "vfx_fallback_usd": 16200.0,
+        "post_compute_fallback_usd": 32400.0,
+        "insurance_misc_fallback_usd": 25900.0,
+    },
+    "tech_hardware": {
+        "jurisdiction": TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT,
+        "rebate_rate_pct": 20.0,
+        "po_schedule_terms": "Net 30 Post & USD Finishing",
+        "target_gross_margin_pct": 18.0,
+        "fx_buffer_pct": 0.0,
+        "cpa_audit_fee_rate_pct": 2.5,
+        "milestone_reserve_tranche": MilestoneTrancheEnum.ROUGH_CUT_25.value,
+        "aicp_grand_total_usd": 285000.0,
+        "contingency_pct": 10.0,
+        "crew_fallback_usd": 45000.0,
+        "equipment_fallback_usd": 34800.0,
+        "casting_fallback_usd": 6800.0,
+        "location_fallback_usd": 36000.0,
+        "vfx_fallback_usd": 22500.0,
+        "post_compute_fallback_usd": 29500.0,
+        "insurance_misc_fallback_usd": 19400.0,
+    },
+    "architectural_sanctuary": {
+        "jurisdiction": TaxIncentiveJurisdictionEnum.CA_ON_OPSTC,
+        "rebate_rate_pct": 21.5,
+        "po_schedule_terms": "Net 15 Minimal Crew Architectural",
+        "target_gross_margin_pct": 18.0,
+        "fx_buffer_pct": 1.5,
+        "cpa_audit_fee_rate_pct": 2.5,
+        "milestone_reserve_tranche": MilestoneTrancheEnum.FINAL_MASTER_25.value,
+        "aicp_grand_total_usd": 240000.0,
+        "contingency_pct": 10.0,
+        "crew_fallback_usd": 38000.0,
+        "equipment_fallback_usd": 26500.0,
+        "casting_fallback_usd": 5400.0,
+        "location_fallback_usd": 32000.0,
+        "vfx_fallback_usd": 7800.0,
+        "post_compute_fallback_usd": 24000.0,
+        "insurance_misc_fallback_usd": 17200.0,
+    },
+}
+
+
+def get_domain_production_finance_profile(
+    bible_or_domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Commercial Cash-Flow Milestone, PO Encumbrance & Tax-Rebate profile across the 6 archetypes (PM-FEAT-060)."""
+    resolved = _normalize_domain_key(
+        bible_or_domain if bible_or_domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_PRODUCTION_FINANCE_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_packshot_and_finance_specs(
+    bible: MasterProductionBible,
+    force: bool = False,
+    packshot_profile: Optional[Dict[str, Any]] = None,
+    finance_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Product Packshot Look-Dev (PM-FEAT-059) and Production Finance/Rebate (PM-FEAT-060) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_pk = packshot_profile or get_domain_product_packshot_profile(arch)
+    resolved_fin = finance_profile or get_domain_production_finance_profile(arch)
+
+    existing_pk = getattr(bible, "master_product_packshot", None)
+    if force or existing_pk is None or not getattr(existing_pk, "scene_locks", None):
+        try:
+            from omni_director.tools.product_packshot_lookdev import compile_product_packshot_manifest
+
+            bible.master_product_packshot = compile_product_packshot_manifest(
+                bible,
+                domain_profile=resolved_pk,
+            )
+        except ImportError:
+            pass
+
+    master_pk = getattr(bible, "master_product_packshot", None)
+    pk_list = list(getattr(master_pk, "scene_locks", None) or []) if master_pk is not None else []
+    pk_by_sc = {str(getattr(sp, "scene_id", "") or ""): sp for sp in pk_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        sc_id = f"SC{sc_idx:02d}"
+        if (force or not getattr(scene, "packshot_lock_spec", None)) and master_pk is not None:
+            matched_pk = pk_by_sc.get(sc_id)
+            if matched_pk is None and len(pk_list) >= idx:
+                matched_pk = pk_list[idx - 1]
+            if matched_pk is not None:
+                scene.packshot_lock_spec = matched_pk.model_copy(deep=True)
+
+    existing_fin = getattr(bible, "master_production_finance", None)
+    if force or existing_fin is None or not getattr(existing_fin, "scene_allocations", None):
+        try:
+            from omni_director.tools.production_finance_rebates import compile_production_finance_manifest
+
+            bible.master_production_finance = compile_production_finance_manifest(
+                bible,
+                domain_profile=resolved_fin,
+            )
+        except ImportError:
+            pass
+
+    master_fin = getattr(bible, "master_production_finance", None)
+    fin_list = list(getattr(master_fin, "scene_allocations", None) or []) if master_fin is not None else []
+    fin_by_sc = {str(getattr(sp, "scene_id", "") or ""): sp for sp in fin_list}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        sc_id = f"SC{sc_idx:02d}"
+        if (force or not getattr(scene, "finance_allocation_spec", None)) and master_fin is not None:
+            matched_fin = fin_by_sc.get(sc_id)
+            if matched_fin is None and len(fin_list) >= idx:
+                matched_fin = fin_list[idx - 1]
+            if matched_fin is not None:
+                scene.finance_allocation_spec = matched_fin.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -8093,8 +8776,26 @@ KINETIC_FABRIC_BIBLE = MasterProductionBible(
 SEPHORA_LONDON_PULSE_BIBLE = SEPHORA_PULSE_BIBLE
 
 
+def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
+    """Lightweight identity snapshot of upstream master/scene specs excluding OTIO coherence."""
+    _otio_fields = {"master_otio_coherence", "otio_coherence_manifest", "otio_manifest"}
+    bible_sig = tuple(
+        (fname, id(getattr(bible, fname, None)))
+        for fname, finfo in MasterProductionBible.model_fields.items()
+        if finfo.default is None and fname not in _otio_fields
+    )
+    scene_sig = tuple(
+        (idx, fname, id(getattr(sc, fname, None)))
+        for idx, sc in enumerate(list(getattr(bible, "scenes", None) or []))
+        for fname, finfo in ScenePromptSpec.model_fields.items()
+        if finfo.default is None and fname != "otio_sync_token"
+    )
+    return (bible_sig, scene_sig)
+
+
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
+    _before_upstream_snap = _upstream_manifest_snapshot(bible)
     arch = bible.domain_archetype or classify_brief_domain(f"{bible.project_title} {bible.logline}")
     bible.domain_archetype = arch
 
@@ -8303,6 +9004,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         temporal_profile=get_domain_temporal_identity_profile(arch),
         crew_profile=get_domain_crew_payroll_comms_profile(arch),
     )
+    hydrate_packshot_and_finance_specs(
+        bible,
+        packshot_profile=get_domain_product_packshot_profile(arch),
+        finance_profile=get_domain_production_finance_profile(arch),
+    )
 
     for idx, scene in enumerate(bible.scenes, 1):
         if not scene.speed_ramp:
@@ -8468,15 +9174,47 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
             if matched_tr is not None:
                 scene.treatment_spec = matched_tr
 
-    # Hydrate PM-FEAT-034 LAST so all 33 prior department specs are present for cross-department reconciliation
-    if not getattr(bible, "master_otio_coherence", None):
+    # Hydrate PM-FEAT-034 LAST so all prior department specs are present for cross-department reconciliation.
+    # Recompute OTIO coherence whenever unset OR any upstream manifest/scene spec was hydrated/changed.
+    upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
+    if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)
-    else:
-        coherence_tok = getattr(bible.master_otio_coherence, "coherence_token", "")
-        if coherence_tok:
-            for sc in bible.scenes:
-                if not getattr(sc, "otio_sync_token", None):
-                    sc.otio_sync_token = coherence_tok
+    # Preserve domain-calibrated tax-rebate rate (e.g. kinetic_action 30.0% GA credit) if OTIO auto-reconcile
+    # rebuilt master_production_finance without passing domain_profile["rebate_rate_pct"].
+    _fin_post = getattr(bible, "master_production_finance", None)
+    if _fin_post is not None and getattr(_fin_post, "tax_incentive", None) is not None:
+        _fin_prof = get_domain_production_finance_profile(arch)
+        _prof_jur = _fin_prof.get("jurisdiction")
+        _prof_rate = _fin_prof.get("rebate_rate_pct")
+        if (
+            _prof_jur is not None
+            and _prof_rate is not None
+            and _fin_post.tax_incentive.jurisdiction == _prof_jur
+            and abs(float(_fin_post.tax_incentive.rebate_rate_pct) - float(_prof_rate)) > 1e-6
+        ):
+            _ti = _fin_post.tax_incentive
+            _ti.rebate_rate_pct = round(float(_prof_rate), 2)
+            _ti.estimated_rebate_usd = round(_ti.qualified_spend_usd * (_ti.rebate_rate_pct / 100.0), 2)
+            if _ti.estimated_rebate_usd <= 0.0:
+                _ti.audit_cpa_fee_usd = 0.0
+            else:
+                _ti.audit_cpa_fee_usd = round(
+                    min(_ti.estimated_rebate_usd * 0.20, max(1500.0, _ti.estimated_rebate_usd * 0.025)),
+                    2,
+                )
+            _ti.net_effective_rebate_usd = round(max(0.0, _ti.estimated_rebate_usd - _ti.audit_cpa_fee_usd), 2)
+            try:
+                from omni_director.tools.production_finance_rebates import format_production_finance_token
+
+                _fin_post.production_finance_token = ""
+                _fin_post.production_finance_token = format_production_finance_token(_fin_post)
+            except ImportError:
+                pass
+    coherence_tok = getattr(getattr(bible, "master_otio_coherence", None), "coherence_token", "")
+    if coherence_tok:
+        for sc in bible.scenes:
+            if upstream_changed or not getattr(sc, "otio_sync_token", None):
+                sc.otio_sync_token = coherence_tok
 
     return bible
 
@@ -8552,71 +9290,46 @@ def create_bible(
         bible.project_title = resolved_title
         bible.logline = brief
         bible.domain_archetype = domain_key
-        bible.localization_manifest = None
-        bible.spotting_manifest = None
-        bible.master_s3d_spec = None
-        bible.master_accessibility_spec = None
-        bible.master_wardrobe_prop_bible = None
-        bible.master_render_economics_spec = None
-        bible.master_motion_graphics = None
-        bible.master_render_jobs = None
-        bible.master_pitch_treatment = None
-        bible.master_imf_dcp = None
-        bible.master_voice_ducking = None
-        bible.master_color_scopes = None
-        bible.master_archive_vault = None
-        bible.master_location_scout = None
-        bible.master_usd_stage = None
-        bible.master_matchmove = None
-        bible.master_prompt_ab = None
-        bible.master_script_supervisor = None
-        bible.master_foley_me = None
-        bible.master_rights_claims = None
-        bible.master_power_dmx = None
-        bible.master_vfx_turnover = None
-        bible.master_insurance_wrap = None
-        bible.master_editorial_conform = None
-        bible.master_brand_revision = None
-        bible.master_dco_matrix = None
-        bible.master_audio_turnover = None
-        bible.master_equipment_rental = None
-        bible.master_casting_hmu = None
-        bible.master_temporal_identity = None
-        bible.master_crew_payroll_comms = None
-        bible.master_otio_coherence = None
+        _keep_bible_fields = frozenset({
+            "version",
+            "project_title",
+            "logline",
+            "creative_regime",
+            "storytelling_mode",
+            "aspect_ratio",
+            "total_runtime_seconds",
+            "color_palette",
+            "characters",
+            "environment",
+            "camera_rig",
+            "sonic_blueprint",
+            "master_bgm",
+            "nano_banana_assets",
+            "scenes",
+            "domain_archetype",
+        })
+        for _fname, _finfo in MasterProductionBible.model_fields.items():
+            if _fname not in _keep_bible_fields and _finfo.default is None:
+                setattr(bible, _fname, None)
+
+        _keep_scene_fields = frozenset({
+            "scene_index",
+            "timestamp_range",
+            "scene_title",
+            "regime",
+            "action_beats",
+            "kinetic_contact_chain",
+            "craft_camera",
+            "diegetic_sonic",
+            "omni_prose_prompt",
+            "conversational_edit_deltas",
+            "keyframe_spec",
+        })
         for sc in bible.scenes:
             sc.locale_tracks = []
-            sc.edit_bridge_in = None
-            sc.s3d_spec = None
-            sc.accessibility_spec = None
-            sc.art_continuity_spec = None
-            sc.compute_estimate_spec = None
-            sc.motion_graphics_spec = None
-            sc.render_job_spec = None
-            sc.treatment_spec = None
-            sc.imf_dcp_profile = None
-            sc.voice_ducking_spec = None
-            sc.color_scopes_spec = None
-            sc.archive_vault_token = None
-            sc.location_feasibility = None
-            sc.usd_stage_spec = None
-            sc.matchmove_solve_spec = None
-            sc.prompt_ab_spec = None
-            sc.script_supervisor_spec = None
-            sc.foley_me_spec = None
-            sc.rights_claims_spec = None
-            sc.power_dmx_spec = None
-            sc.vfx_turnover_spec = None
-            sc.scene_wrap_exposure_usd = None
-            sc.conform_lock_spec = None
-            sc.brand_safety_spec = None
-            sc.dco_participation_spec = None
-            sc.audio_turnover_spec = None
-            sc.equipment_package_spec = None
-            sc.casting_hmu_spec = None
-            sc.temporal_identity_spec = None
-            sc.crew_comms_spec = None
-            sc.otio_sync_token = None
+            for _sfname, _sfinfo in ScenePromptSpec.model_fields.items():
+                if _sfname not in _keep_scene_fields and _sfinfo.default is None:
+                    setattr(sc, _sfname, None)
     else:
         bible = MasterProductionBible(
             project_title=resolved_title,

@@ -1,0 +1,38 @@
+# Omni Movie Director PBR Look-Dev Material Library (PM-FEAT-059)
+# Token: [PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=104.7px | max_drift=2.28% | ocr_passed=True]
+
+# Preset: anodized_aluminum | Specular CCT: 5800K | SSS Radius: 0.00mm
+newmtl MAT-01-ALUMINUM
+Kd 0.0118 0.0275 0.0706
+Ks 0.0737 0.0881 0.1278
+Ns 1000.00
+Ni 1.5200
+Pr 0.2000
+Pm 0.9200
+Pc 0.3500
+d 1.0000
+illum 2
+
+# Preset: borosilicate_glass | Specular CCT: 5800K | SSS Radius: 1.00mm
+newmtl MAT-02-OPTICS
+Kd 0.9020 0.9490 0.9608
+Ks 0.0426 0.0426 0.0426
+Ns 1000.00
+Ni 1.5200
+Pr 0.1200
+Pm 0.0000
+Pc 0.9200
+d 0.7200
+illum 2
+
+# Preset: brushed_titanium | Specular CCT: 5800K | SSS Radius: 0.00mm
+newmtl MAT-03-TITANIUM
+Kd 0.4314 0.4510 0.4824
+Ks 0.4503 0.4689 0.4988
+Ns 241.90
+Ni 1.5400
+Pr 0.3000
+Pm 0.9500
+Pc 0.1500
+d 1.0000
+illum 2

@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — SEPHORA: London Pulse (Continuous 40s Oner)
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Primary Power Source**: `studio_grid_clean`
 - **Recommended Generator / BESS Capacity**: `10.00 kVA` / `58.43 kWh`

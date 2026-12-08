@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Total Script Eighths**: `2/8 pp`
 - **Circled Prints**: `2` across `4` setups

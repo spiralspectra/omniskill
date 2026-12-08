@@ -1,0 +1,94 @@
+{
+  "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=115.1px | max_drift=2.28% | ocr_passed=True]",
+  "sku_catalog": [
+    {
+      "sku_id": "SKU-CUL-01",
+      "product_name": "Embossed Borosilicate Sauce & Beverage Vessel",
+      "width_mm": 88.0,
+      "height_mm": 164.0,
+      "depth_mm": 88.0,
+      "label_zone_width_mm": 64.0,
+      "label_zone_height_mm": 48.0,
+      "aspect_ratio_wh": 0.5366,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    },
+    {
+      "sku_id": "SKU-CUL-02",
+      "product_name": "Ceremonial Stoneware Matcha Canister",
+      "width_mm": 118.0,
+      "height_mm": 142.0,
+      "depth_mm": 118.0,
+      "label_zone_width_mm": 56.0,
+      "label_zone_height_mm": 40.0,
+      "aspect_ratio_wh": 0.831,
+      "min_label_px_at_1080p": 18.0,
+      "hero_anchor_image_ref": "<image_2>"
+    }
+  ],
+  "pbr_shaders": [
+    {
+      "material_id": "MAT-01-GLASS",
+      "shader_preset": "borosilicate_glass",
+      "base_color_hex": "#1C1917",
+      "metallic": 0.0,
+      "roughness": 0.06,
+      "ior": 1.47,
+      "clearcoat": 0.88,
+      "subsurface_radius_mm": 4.5,
+      "specular_highlight_kelvin": 3200
+    },
+    {
+      "material_id": "MAT-02-CERAMIC",
+      "shader_preset": "matte_ceramic",
+      "base_color_hex": "#EAE4D7",
+      "metallic": 0.02,
+      "roughness": 0.68,
+      "ior": 1.48,
+      "clearcoat": 0.06,
+      "subsurface_radius_mm": 0.6,
+      "specular_highlight_kelvin": 3200
+    },
+    {
+      "material_id": "MAT-03-AMBER",
+      "shader_preset": "translucent_amber",
+      "base_color_hex": "#B97228",
+      "metallic": 0.0,
+      "roughness": 0.09,
+      "ior": 1.51,
+      "clearcoat": 0.72,
+      "subsurface_radius_mm": 4.5,
+      "specular_highlight_kelvin": 3200
+    }
+  ],
+  "scene_locks": [
+    {
+      "scene_id": "SC01",
+      "sku_id": "SKU-CUL-01",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 138.11,
+      "scale_drift_pct": 1.96,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "borosilicate_glass",
+      "packshot_lock_note": "Locked SKU-CUL-01 (88x164x88mm) via <image_2>; 50mm @ 1.15m yields 138.1px label height (gate >= 18.0px), Fresnel F0=0.036 (borosilicate_glass @ 3200K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-CUL-01 | zone=macro_texture_detail | label_px=138.1px | drift=1.96% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]"
+    },
+    {
+      "scene_id": "SC02",
+      "sku_id": "SKU-CUL-02",
+      "angle_zone": "macro_texture_detail",
+      "projected_label_height_px": 115.09,
+      "scale_drift_pct": 2.28,
+      "reframe_containment_pct": 100.0,
+      "legibility_status": "legible_locked",
+      "primary_shader": "matte_ceramic",
+      "packshot_lock_note": "Locked SKU-CUL-02 (118x142x118mm) via <image_2>; 50mm @ 1.15m yields 115.1px label height (gate >= 18.0px), Fresnel F0=0.054 (matte_ceramic @ 3200K).",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-CUL-02 | zone=macro_texture_detail | label_px=115.1px | drift=2.28% | containment=100.0% | shader=matte_ceramic | status=legible_locked]"
+    }
+  ],
+  "min_projected_label_px": 115.09,
+  "max_scale_drift_pct": 2.28,
+  "ocr_legibility_passed": true,
+  "pbr_calibration_summary": "Arch=culinary_asmr | MAT-01-GLASS[borosilicate_glass: IOR=1.47, Pr=0.06, Pm=0.00, F0=0.036, 3200K]; MAT-02-CERAMIC[matte_ceramic: IOR=1.48, Pr=0.68, Pm=0.02, F0=0.054, 3200K]; MAT-03-AMBER[translucent_amber: IOR=1.51, Pr=0.09, Pm=0.00, F0=0.041, 3200K]"
+}

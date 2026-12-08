@@ -99,6 +99,9 @@ from omni_director.presets import (
     get_domain_temporal_identity_profile,
     get_domain_crew_payroll_comms_profile,
     hydrate_temporal_identity_and_crew_comms_specs,
+    get_domain_product_packshot_profile,
+    get_domain_production_finance_profile,
+    hydrate_packshot_and_finance_specs,
     get_domain_accessibility_spec,
     get_domain_imf_dcp_profile,
     get_domain_optical_lens,
@@ -527,6 +530,23 @@ from omni_director.schemas import (
     WalkieChannelAssignmentSpec,
     SceneCrewCommsSpec,
     MasterCrewPayrollCommsManifest,
+    # PM-FEAT-059: Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Look-Dev
+    PackshotSurfaceShaderEnum,
+    LabelLegibilityStatusEnum,
+    PackshotAngleZoneEnum,
+    SkuDimensionsSpec,
+    PbrMaterialShaderSpec,
+    ScenePackshotLockSpec,
+    MasterProductPackshotManifest,
+    # PM-FEAT-060: Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance & Tax-Incentive Rebate
+    MilestoneTrancheEnum,
+    PoEncumbranceStatusEnum,
+    TaxIncentiveJurisdictionEnum,
+    BillingMilestoneSpec,
+    PoEncumbranceLineSpec,
+    TaxIncentiveEstimateSpec,
+    SceneFinanceAllocationSpec,
+    MasterProductionFinanceManifest,
     load_bible_from_json,
 )
 from omni_director.telemetry import (
@@ -1147,6 +1167,32 @@ from omni_director.tools import (
     build_v229_hud_html,
     build_v229_hud_js,
     build_v229_hud_bundle,
+    # Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Look-Dev (PM-FEAT-059)
+    format_packshot_lookdev_token,
+    compile_product_packshot_manifest,
+    synthesize_product_packshot_manifest,
+    export_product_packshot_json,
+    export_sku_dimensional_scale_csv,
+    export_pbr_shader_mtl,
+    export_packshot_qc_markdown,
+    export_product_packshot_bundle,
+    # Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance & Tax-Incentive Rebate (PM-FEAT-060)
+    format_production_finance_token,
+    compile_production_finance_manifest,
+    synthesize_production_finance_manifest,
+    export_production_finance_json,
+    export_po_encumbrance_ledger_csv,
+    export_milestone_invoice_schedule_csv,
+    export_cashflow_ledger_iif,
+    export_tax_incentive_rebate_markdown,
+    export_production_finance_bundle,
+    # Dark-Room Cinema v2.30.0 HUD (PM-FEAT-059 & PM-FEAT-060)
+    synthesize_v230_packshot_lookdev_state,
+    synthesize_v230_production_finance_state,
+    build_v230_hud_css,
+    build_v230_hud_html,
+    build_v230_hud_js,
+    build_v230_hud_bundle,
 )
 from omni_director.tools.motion_graphics import (
     compile_motion_graphics_manifest,
@@ -1174,7 +1220,7 @@ from omni_director.tools.otio_coherence import (
     reconcile_cross_department_conflicts,
 )
 
-__version__ = "2.29.0"
+__version__ = "2.30.0"
 
 __all__ = [
     # Top-Level Runner & Config
@@ -2300,6 +2346,50 @@ __all__ = [
     "build_v229_hud_html",
     "build_v229_hud_js",
     "build_v229_hud_bundle",
+    # Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Look-Dev (PM-FEAT-059)
+    "PackshotSurfaceShaderEnum",
+    "LabelLegibilityStatusEnum",
+    "PackshotAngleZoneEnum",
+    "SkuDimensionsSpec",
+    "PbrMaterialShaderSpec",
+    "ScenePackshotLockSpec",
+    "MasterProductPackshotManifest",
+    "get_domain_product_packshot_profile",
+    "hydrate_packshot_and_finance_specs",
+    "format_packshot_lookdev_token",
+    "compile_product_packshot_manifest",
+    "synthesize_product_packshot_manifest",
+    "export_product_packshot_json",
+    "export_sku_dimensional_scale_csv",
+    "export_pbr_shader_mtl",
+    "export_packshot_qc_markdown",
+    "export_product_packshot_bundle",
+    # Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance & Tax-Incentive Rebate (PM-FEAT-060)
+    "MilestoneTrancheEnum",
+    "PoEncumbranceStatusEnum",
+    "TaxIncentiveJurisdictionEnum",
+    "BillingMilestoneSpec",
+    "PoEncumbranceLineSpec",
+    "TaxIncentiveEstimateSpec",
+    "SceneFinanceAllocationSpec",
+    "MasterProductionFinanceManifest",
+    "get_domain_production_finance_profile",
+    "format_production_finance_token",
+    "compile_production_finance_manifest",
+    "synthesize_production_finance_manifest",
+    "export_production_finance_json",
+    "export_po_encumbrance_ledger_csv",
+    "export_milestone_invoice_schedule_csv",
+    "export_cashflow_ledger_iif",
+    "export_tax_incentive_rebate_markdown",
+    "export_production_finance_bundle",
+    # Dark-Room Cinema v2.30.0 HUD (PM-FEAT-059 & PM-FEAT-060)
+    "synthesize_v230_packshot_lookdev_state",
+    "synthesize_v230_production_finance_state",
+    "build_v230_hud_css",
+    "build_v230_hud_html",
+    "build_v230_hud_js",
+    "build_v230_hud_bundle",
     # Prompt Auditor Clean Prose & Inter-Scene Continuity
     "audit_bible_inter_scene_continuity",
     "compile_clean_omni_prompt",

@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — IKEA: The Living Room Unfolds
 
-- **Benchmark Version**: `2.29.0`
+- **Benchmark Version**: `2.30.0`
 - **Variants Evaluated**: `12`
 - **Mean Baseline Score**: `94.10`
 - **Mean Winner Score**: `95.95` (`+1.85` pts lift)

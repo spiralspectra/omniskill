@@ -1,19 +1,11 @@
 scene_index,fixture_id,fixture_name,dmx_universe,start_channel,channel_footprint,end_channel,protocol,watt_draw,assigned_phase_leg
-1,KEY_01,ARRI SkyPanel S360-C,1,1,20,20,crmx_wireless,1600.0,A
-1,FILL_01,ARRI SkyPanel S120-C,1,21,16,36,crmx_wireless,420.0,A
-1,RIM_01,Astera Titan Tube FP1,1,37,16,52,crmx_wireless,72.0,A
-1,KICKER_01,Dedolight DLED9-BI,1,53,8,60,crmx_wireless,90.0,A
-1,AMBIENT_01,LiteMat Plus 4,1,61,12,72,crmx_wireless,200.0,A
-1,KEY_SKY_01,Arri SkyPanel S360-C,1,73,20,92,crmx_wireless,1600.0,A
-1,FILL_SKY_02,Arri SkyPanel S120-C,1,93,16,108,crmx_wireless,420.0,A
-1,RIM_ASTERA_01,Astera Titan Tube FP1,1,109,16,124,crmx_wireless,72.0,A
-1,CEILING_LITEMAT_01,LiteMat Plus 4,1,125,12,136,crmx_wireless,200.0,A
-2,KEY_01,ARRI SkyPanel S360-C,1,1,20,20,crmx_wireless,1600.0,A
-2,FILL_01,ARRI SkyPanel S120-C,1,21,16,36,crmx_wireless,420.0,A
-2,RIM_01,Astera Titan Tube FP1,1,37,16,52,crmx_wireless,72.0,A
-2,KICKER_01,Dedolight DLED9-BI,1,53,8,60,crmx_wireless,90.0,A
-2,AMBIENT_01,LiteMat Plus 4,1,61,12,72,crmx_wireless,200.0,A
-2,KEY_SKY_01,Arri SkyPanel S360-C,1,73,20,92,crmx_wireless,1600.0,A
-2,FILL_SKY_02,Arri SkyPanel S120-C,1,93,16,108,crmx_wireless,420.0,A
-2,RIM_ASTERA_01,Astera Titan Tube FP1,1,109,16,124,crmx_wireless,72.0,A
-2,CEILING_LITEMAT_01,LiteMat Plus 4,1,125,12,136,crmx_wireless,200.0,A
+1,KEY_01,ARRI SkyPanel S360-C,1,1,20,20,dmx512_a_5pin,1600.0,A
+1,FILL_01,ARRI SkyPanel S120-C,1,21,16,36,dmx512_a_5pin,420.0,A
+1,RIM_01,Astera Titan Tube FP1,1,37,16,52,dmx512_a_5pin,72.0,A
+1,KICKER_01,Dedolight DLED9-BI,1,53,8,60,dmx512_a_5pin,90.0,A
+1,AMBIENT_01,LiteMat Plus 4,1,61,12,72,dmx512_a_5pin,200.0,A
+2,KEY_01,ARRI SkyPanel S360-C,1,1,20,20,dmx512_a_5pin,1600.0,A
+2,FILL_01,ARRI SkyPanel S120-C,1,21,16,36,dmx512_a_5pin,420.0,A
+2,RIM_01,Astera Titan Tube FP1,1,37,16,52,dmx512_a_5pin,72.0,A
+2,KICKER_01,Dedolight DLED9-BI,1,53,8,60,dmx512_a_5pin,90.0,A
+2,AMBIENT_01,LiteMat Plus 4,1,61,12,72,dmx512_a_5pin,200.0,A

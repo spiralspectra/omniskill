@@ -9,10 +9,12 @@ import io
 import logging
 import re
 from pathlib import Path
-from typing import Any, Dict, Tuple, Union
+from typing import Any, Dict, Optional, Tuple, Union
 from xml.sax.saxutils import escape as xml_escape
 
 from omni_director.schemas import MasterProductionBible, ScenePromptSpec
+from omni_director.tools.product_packshot_lookdev import export_product_packshot_bundle
+from omni_director.tools.production_finance_rebates import export_production_finance_bundle
 
 logger = logging.getLogger("omni_director.nle_export")
 
@@ -515,6 +517,25 @@ def export_all_nle_artifacts(
         "call_sheet": str(md_path),
     }
 
+    skipped_subsystems: list[Dict[str, str]] = []
+
+    def _record_skipped(subsystem: str, module: str, fn_name: str, exc: Exception) -> None:
+        skipped_subsystems.append({
+            "subsystem": subsystem,
+            "module": module,
+            "function": fn_name,
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+        })
+        logger.warning(
+            "Subsystem export skipped | subsystem=%s module=%s fn=%s error_type=%s error=%s",
+            subsystem,
+            module,
+            fn_name,
+            type(exc).__name__,
+            exc,
+        )
+
     try:
         from omni_director.tools.color_grade import export_asc_cdl_file
         from omni_director.tools.audio_mixer import export_audio_stems_file
@@ -523,7 +544,12 @@ def export_all_nle_artifacts(
         res["cdl"] = str(cdl_path)
         res["audio_stems"] = str(stems_path)
     except Exception as exc:
-        logger.warning("CDL/audio stems export skipped: %s", exc)
+        _record_skipped(
+            "CDL & audio stems bundle",
+            "omni_director.tools.color_grade",
+            "export_asc_cdl_file",
+            exc,
+        )
 
     try:
         from omni_director.tools.optical_lens import export_lens_metadata_file
@@ -533,55 +559,12 @@ def export_all_nle_artifacts(
         res["lens"] = str(lens_path)
         res.update({k: str(v) for k, v in export_virtual_production_bundle(bible, out_path).items()})
     except Exception as exc:
-        logger.warning("Optical lens/virtual production export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.moco_kinematics import export_moco_bundle
-        res.update({k: str(v) for k, v in export_moco_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("MoCo bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.lighting_rig import export_lighting_bundle
-        res.update({k: str(v) for k, v in export_lighting_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Lighting bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.dof_simulator import export_dof_bundle
-        res.update({k: str(v) for k, v in export_dof_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("DoF bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.dit_lut import export_dit_bundle
-        res.update({k: str(v) for k, v in export_dit_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("DIT LUT bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.spatial_audio import export_spatial_audio_bundle
-        res.update({k: str(v) for k, v in export_spatial_audio_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Spatial audio bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.vfx_compositor import export_vfx_compositing_bundle
-        res.update({k: str(v) for k, v in export_vfx_compositing_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("VFX compositing bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.hdr_signal import export_hdr_bundle
-        res.update({k: str(v) for k, v in export_hdr_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("HDR bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.stripboard_scheduler import export_stripboard_bundle
-        res.update({k: str(v) for k, v in export_stripboard_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Stripboard bundle export skipped: %s", exc)
+        _record_skipped(
+            "Optical lens & virtual production bundle",
+            "omni_director.tools.virtual_production",
+            "export_virtual_production_bundle",
+            exc,
+        )
 
     try:
         from omni_director.tools.film_emulation import export_film_emulation_bundle, synthesize_default_film_stock
@@ -598,7 +581,12 @@ def export_all_nle_artifacts(
                 film_spec = synthesize_default_film_stock()
         res.update({k: str(v) for k, v in export_film_emulation_bundle(film_spec, out_path, bible=bible).items()})
     except Exception as exc:
-        logger.warning("Film emulation bundle export skipped: %s", exc)
+        _record_skipped(
+            "Film emulation bundle",
+            "omni_director.tools.film_emulation",
+            "export_film_emulation_bundle",
+            exc,
+        )
 
     try:
         from omni_director.tools.clapper_slate import export_slate_bundle, synthesize_default_slate_spec
@@ -615,224 +603,57 @@ def export_all_nle_artifacts(
                 slate_spec = synthesize_default_slate_spec(bible)
         res.update({k: str(v) for k, v in export_slate_bundle(slate_spec, out_path, bible=bible).items()})
     except Exception as exc:
-        logger.warning("Clapper slate bundle export skipped: %s", exc)
+        _record_skipped(
+            "Clapper slate bundle",
+            "omni_director.tools.clapper_slate",
+            "export_slate_bundle",
+            exc,
+        )
 
-    try:
-        from omni_director.tools.drone_flight import export_drone_flight_bundle
-        res.update({k: str(v) for k, v in export_drone_flight_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Drone flight bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.aicp_budget import export_aicp_budget_bundle
-        res.update({k: str(v) for k, v in export_aicp_budget_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("AICP budget bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.delivery_reframe import export_reframe_bundle
-        res.update({k: str(v) for k, v in export_reframe_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Delivery reframe bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.broadcast_qc import export_broadcast_qc_bundle
-        res.update({k: str(v) for k, v in export_broadcast_qc_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Broadcast QC bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.continuity_blocking import export_continuity_bundle
-        res.update({k: str(v) for k, v in export_continuity_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Continuity blocking bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.review_notes import export_review_bundle
-        res.update({k: str(v) for k, v in export_review_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("Client review bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.c2pa_provenance import export_c2pa_bundle
-        res.update({k: str(v) for k, v in export_c2pa_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("C2PA provenance bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.safety_risk import export_safety_bundle
-        res.update({k: str(v) for k, v in export_safety_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("On-set safety risk bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.localization_adr import export_localization_bundle
-        res.update({k: str(v) for k, v in export_localization_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Localization ADR bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.editorial_spotting import export_spotting_bundle
-        res.update({k: str(v) for k, v in export_spotting_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("Editorial spotting bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.stereoscopic_3d import export_s3d_bundle
-        res.update({k: str(v) for k, v in export_s3d_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("S3D bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.accessibility_ad import export_accessibility_bundle
-        res.update({k: str(v) for k, v in export_accessibility_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Accessibility bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.wardrobe_props import export_wardrobe_prop_bundle
-        res.update({k: str(v) for k, v in export_wardrobe_prop_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Wardrobe & prop continuity bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.render_economics import export_render_economics_bundle
-        res.update({k: str(v) for k, v in export_render_economics_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Render economics bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.motion_graphics import export_motion_graphics_bundle
-        res.update({k: str(v) for k, v in export_motion_graphics_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("Motion graphics bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.otio_coherence import export_otio_coherence_bundle
-        res.update({k: str(v) for k, v in export_otio_coherence_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("OTIO coherence bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.render_orchestrator import export_render_jobs_bundle
-        res.update({k: str(v) for k, v in export_render_jobs_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("Render orchestrator bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.pitch_treatment import export_pitch_treatment_bundle
-        res.update({k: str(v) for k, v in export_pitch_treatment_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Pitch treatment bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.imf_dcp_packager import export_imf_dcp_bundle
-        res.update({k: str(v) for k, v in export_imf_dcp_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("IMF/DCP bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.voice_ducking import export_voice_ducking_bundle
-        res.update({k: str(v) for k, v in export_voice_ducking_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("Voice ducking bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.color_scopes import export_color_scopes_bundle
-        res.update({k: str(v) for k, v in export_color_scopes_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Color scopes bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.location_scout import export_location_scout_bundle
-        res.update({k: str(v) for k, v in export_location_scout_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Location scout bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.usd_stage_export import export_usd_stage_bundle
-        res.update({k: str(v) for k, v in export_usd_stage_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("OpenUSD stage bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.vfx_matchmove import export_vfx_matchmove_bundle
-        res.update({k: str(v) for k, v in export_vfx_matchmove_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("VFX matchmove bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.prompt_ab_harness import export_prompt_ab_bundle
-        res.update({k: str(v) for k, v in export_prompt_ab_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Prompt A/B benchmark bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.script_supervisor import export_script_supervisor_bundle
-        res.update({k: str(v) for k, v in export_script_supervisor_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Script supervisor bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.foley_me_delivery import export_foley_me_bundle
-        res.update({k: str(v) for k, v in export_foley_me_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Foley & M&E bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.rights_claims_clearance import export_rights_claims_bundle
-        res.update({k: str(v) for k, v in export_rights_claims_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Rights & claims clearance bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.power_dmx_sustainability import export_power_dmx_bundle
-        res.update({k: str(v) for k, v in export_power_dmx_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Power/DMX sustainability bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.vfx_turnover import export_vfx_turnover_bundle
-        res.update({k: str(v) for k, v in export_vfx_turnover_bundle(bible, out_path, fps=fps).items()})
-    except Exception as exc:
-        logger.warning("VFX turnover bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.insurance_wrap_actuals import export_insurance_wrap_bundle
-        res.update({k: str(v) for k, v in export_insurance_wrap_bundle(bible, out_path).items()})
-    except Exception as exc:
-        logger.warning("Insurance & wrap variance bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.editorial_conform import export_editorial_conform_bundle
-        ec_kwargs = {"fps": fps} if "fps" in inspect.signature(export_editorial_conform_bundle).parameters else {}
-        res.update({k: str(v) for k, v in export_editorial_conform_bundle(bible, out_path, **ec_kwargs).items()})
-    except Exception as exc:
-        logger.warning("Editorial conform bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.brand_revision_engine import export_brand_revision_bundle
-        br_kwargs = {"fps": fps} if "fps" in inspect.signature(export_brand_revision_bundle).parameters else {}
-        res.update({k: str(v) for k, v in export_brand_revision_bundle(bible, out_path, **br_kwargs).items()})
-    except Exception as exc:
-        logger.warning("Brand revision bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.dco_campaign_matrix import export_dco_campaign_bundle
-        dco_kwargs = {"fps": fps} if "fps" in inspect.signature(export_dco_campaign_bundle).parameters else {}
-        res.update({k: str(v) for k, v in export_dco_campaign_bundle(bible, out_path, **dco_kwargs).items()})
-    except Exception as exc:
-        logger.warning("DCO campaign matrix bundle export skipped: %s", exc)
-
-    try:
-        from omni_director.tools.audio_aaf_turnover import export_audio_turnover_bundle
-        aaf_kwargs = {"fps": fps} if "fps" in inspect.signature(export_audio_turnover_bundle).parameters else {}
-        res.update({k: str(v) for k, v in export_audio_turnover_bundle(bible, out_path, **aaf_kwargs).items()})
-    except Exception as exc:
-        logger.warning("Audio AAF turnover bundle export skipped: %s", exc)
-
-    skipped_subsystems: list[Dict[str, str]] = []
     for _mod_path, _fn_name, _label in (
+        ("omni_director.tools.moco_kinematics", "export_moco_bundle", "MoCo bundle"),
+        ("omni_director.tools.lighting_rig", "export_lighting_bundle", "Lighting bundle"),
+        ("omni_director.tools.dof_simulator", "export_dof_bundle", "DoF bundle"),
+        ("omni_director.tools.dit_lut", "export_dit_bundle", "DIT LUT bundle"),
+        ("omni_director.tools.spatial_audio", "export_spatial_audio_bundle", "Spatial audio bundle"),
+        ("omni_director.tools.vfx_compositor", "export_vfx_compositing_bundle", "VFX compositing bundle"),
+        ("omni_director.tools.hdr_signal", "export_hdr_bundle", "HDR bundle"),
+        ("omni_director.tools.stripboard_scheduler", "export_stripboard_bundle", "Stripboard bundle"),
+        ("omni_director.tools.drone_flight", "export_drone_flight_bundle", "Drone flight bundle"),
+        ("omni_director.tools.aicp_budget", "export_aicp_budget_bundle", "AICP budget bundle"),
+        ("omni_director.tools.delivery_reframe", "export_reframe_bundle", "Delivery reframe bundle"),
+        ("omni_director.tools.broadcast_qc", "export_broadcast_qc_bundle", "Broadcast QC bundle"),
+        ("omni_director.tools.continuity_blocking", "export_continuity_bundle", "Continuity blocking bundle"),
+        ("omni_director.tools.review_notes", "export_review_bundle", "Client review bundle"),
+        ("omni_director.tools.c2pa_provenance", "export_c2pa_bundle", "C2PA provenance bundle"),
+        ("omni_director.tools.safety_risk", "export_safety_bundle", "On-set safety risk bundle"),
+        ("omni_director.tools.localization_adr", "export_localization_bundle", "Localization ADR bundle"),
+        ("omni_director.tools.editorial_spotting", "export_spotting_bundle", "Editorial spotting bundle"),
+        ("omni_director.tools.stereoscopic_3d", "export_s3d_bundle", "S3D bundle"),
+        ("omni_director.tools.accessibility_ad", "export_accessibility_bundle", "Accessibility bundle"),
+        ("omni_director.tools.wardrobe_props", "export_wardrobe_prop_bundle", "Wardrobe & prop continuity bundle"),
+        ("omni_director.tools.render_economics", "export_render_economics_bundle", "Render economics bundle"),
+        ("omni_director.tools.motion_graphics", "export_motion_graphics_bundle", "Motion graphics bundle"),
+        ("omni_director.tools.otio_coherence", "export_otio_coherence_bundle", "OTIO coherence bundle"),
+        ("omni_director.tools.render_orchestrator", "export_render_jobs_bundle", "Render orchestrator bundle"),
+        ("omni_director.tools.pitch_treatment", "export_pitch_treatment_bundle", "Pitch treatment bundle"),
+        ("omni_director.tools.imf_dcp_packager", "export_imf_dcp_bundle", "IMF/DCP bundle"),
+        ("omni_director.tools.voice_ducking", "export_voice_ducking_bundle", "Voice ducking bundle"),
+        ("omni_director.tools.color_scopes", "export_color_scopes_bundle", "Color scopes bundle"),
+        ("omni_director.tools.location_scout", "export_location_scout_bundle", "Location scout bundle"),
+        ("omni_director.tools.usd_stage_export", "export_usd_stage_bundle", "OpenUSD stage bundle"),
+        ("omni_director.tools.vfx_matchmove", "export_vfx_matchmove_bundle", "VFX matchmove bundle"),
+        ("omni_director.tools.prompt_ab_harness", "export_prompt_ab_bundle", "Prompt A/B benchmark bundle"),
+        ("omni_director.tools.script_supervisor", "export_script_supervisor_bundle", "Script supervisor bundle"),
+        ("omni_director.tools.foley_me_delivery", "export_foley_me_bundle", "Foley & M&E bundle"),
+        ("omni_director.tools.rights_claims_clearance", "export_rights_claims_bundle", "Rights & claims clearance bundle"),
+        ("omni_director.tools.power_dmx_sustainability", "export_power_dmx_bundle", "Power/DMX sustainability bundle"),
+        ("omni_director.tools.vfx_turnover", "export_vfx_turnover_bundle", "VFX turnover bundle"),
+        ("omni_director.tools.insurance_wrap_actuals", "export_insurance_wrap_bundle", "Insurance & wrap variance bundle"),
+        ("omni_director.tools.editorial_conform", "export_editorial_conform_bundle", "Editorial conform bundle"),
+        ("omni_director.tools.brand_revision_engine", "export_brand_revision_bundle", "Brand revision bundle"),
+        ("omni_director.tools.dco_campaign_matrix", "export_dco_campaign_bundle", "DCO campaign matrix bundle"),
+        ("omni_director.tools.audio_aaf_turnover", "export_audio_turnover_bundle", "Audio AAF turnover bundle"),
         ("omni_director.tools.equipment_rental", "export_equipment_rental_bundle", "Equipment rental bundle"),
         ("omni_director.tools.casting_hmu_residuals", "export_casting_hmu_bundle", "Casting & HMU residuals bundle"),
         ("omni_director.tools.temporal_identity_qa", "export_temporal_identity_bundle", "Temporal identity QA bundle"),
@@ -844,21 +665,27 @@ def export_all_nle_artifacts(
             _kwargs = {"fps": fps} if "fps" in inspect.signature(_fn).parameters else {}
             res.update({k: str(v) for k, v in _fn(bible, out_path, **_kwargs).items()})
         except Exception as exc:
-            skipped_subsystems.append({
-                "subsystem": _label,
-                "module": _mod_path,
-                "function": _fn_name,
-                "error_type": type(exc).__name__,
-                "error": str(exc),
-            })
-            logger.warning(
-                "Subsystem export skipped | subsystem=%s module=%s fn=%s error_type=%s error=%s",
-                _label,
-                _mod_path,
-                _fn_name,
-                type(exc).__name__,
-                exc,
-            )
+            _record_skipped(_label, _mod_path, _fn_name, exc)
+
+    try:
+        res.update({k: str(v) for k, v in export_product_packshot_bundle(bible, out_path).items()})
+    except Exception as exc:
+        _record_skipped(
+            "Product packshot look-dev bundle",
+            "omni_director.tools.product_packshot_lookdev",
+            "export_product_packshot_bundle",
+            exc,
+        )
+
+    try:
+        res.update({k: str(v) for k, v in export_production_finance_bundle(bible, out_path).items()})
+    except Exception as exc:
+        _record_skipped(
+            "Production finance & rebates bundle",
+            "omni_director.tools.production_finance_rebates",
+            "export_production_finance_bundle",
+            exc,
+        )
 
     if include_archive_vault:
         try:
@@ -883,16 +710,10 @@ def export_all_nle_artifacts(
                 ).items()
             })
         except Exception as exc:
-            skipped_subsystems.append({
-                "subsystem": "Archive vault bundle",
-                "module": "omni_director.tools.archive_vault",
-                "function": "export_archive_vault_bundle",
-                "error_type": type(exc).__name__,
-                "error": str(exc),
-            })
-            logger.warning(
-                "Archive vault bundle export skipped | error_type=%s error=%s",
-                type(exc).__name__,
+            _record_skipped(
+                "Archive vault bundle",
+                "omni_director.tools.archive_vault",
+                "export_archive_vault_bundle",
                 exc,
             )
 

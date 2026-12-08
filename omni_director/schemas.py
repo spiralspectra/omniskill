@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.29.0"
+__version__ = "2.30.0"
 
 
 class RegimeType(str, Enum):
@@ -3353,6 +3353,8 @@ class CoherenceDomainPairEnum(str, Enum):
     CASTING_HMU_VS_DCO_TURNAROUND = "casting_hmu_vs_dco_turnaround"
     TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS = "temporal_identity_vs_render_economics"
     CREW_PAYROLL_VS_AICP_SAFETY = "crew_payroll_vs_aicp_safety"
+    PACKSHOT_VS_BRAND_USD_REFRAME = "packshot_vs_brand_usd_reframe"
+    FINANCE_ENCUMBRANCE_VS_AICP_LOCATION = "finance_encumbrance_vs_aicp_location"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -5458,6 +5460,179 @@ class MasterCrewPayrollCommsManifest(BaseModel):
     crew_comms_token: str = ""
 
 
+# ==============================================================================
+# PM-FEAT-059: Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Material Look-Dev Engine
+# ==============================================================================
+
+
+class PackshotSurfaceShaderEnum(str, Enum):
+    """Physically-based surface shader presets for hero SKU packshot look-dev (PM-FEAT-059)."""
+    ANODIZED_ALUMINUM = "anodized_aluminum"
+    BOROSILICATE_GLASS = "borosilicate_glass"
+    MATTE_CERAMIC = "matte_ceramic"
+    BRUSHED_TITANIUM = "brushed_titanium"
+    GLOSS_LACQUER = "gloss_lacquer"
+    SATIN_TEXTILE = "satin_textile"
+    CARBON_WEAVE = "carbon_weave"
+    TRANSLUCENT_AMBER = "translucent_amber"
+
+
+class LabelLegibilityStatusEnum(str, Enum):
+    """Projected 1080p label OCR legibility disposition for packshot framing (PM-FEAT-059)."""
+    LEGIBLE_LOCKED = "legible_locked"
+    MARGINAL_SOFT = "marginal_soft"
+    ILLEGIBLE_BELOW_THRESHOLD = "illegible_below_threshold"
+
+
+class PackshotAngleZoneEnum(str, Enum):
+    """Canonical packshot camera angle zone classification (PM-FEAT-059)."""
+    THREE_QUARTER_HERO = "three_quarter_hero"
+    FRONT_ORTHO_LABEL = "front_ortho_label"
+    MACRO_TEXTURE_DETAIL = "macro_texture_detail"
+    SILHOUETTE_RIM = "silhouette_rim"
+
+
+class SkuDimensionsSpec(BaseModel):
+    """Physical CAD dimensions and label-zone bounds for a hero product SKU (PM-FEAT-059)."""
+    sku_id: str
+    product_name: str
+    width_mm: float
+    height_mm: float
+    depth_mm: float
+    label_zone_width_mm: float
+    label_zone_height_mm: float
+    aspect_ratio_wh: float
+    min_label_px_at_1080p: float = 18.0
+    hero_anchor_image_ref: str = "<image_2>"
+
+
+class PbrMaterialShaderSpec(BaseModel):
+    """Calibrated PBR shader parameters and specular highlight Kelvin target (PM-FEAT-059)."""
+    material_id: str
+    shader_preset: PackshotSurfaceShaderEnum
+    base_color_hex: str
+    metallic: float = Field(..., ge=0.0, le=1.0)
+    roughness: float = Field(..., ge=0.0, le=1.0)
+    ior: float = Field(..., ge=1.0, le=2.5)
+    clearcoat: float = Field(..., ge=0.0, le=1.0)
+    subsurface_radius_mm: float = Field(..., ge=0.0)
+    specular_highlight_kelvin: int
+
+
+class ScenePackshotLockSpec(BaseModel):
+    """Per-scene SKU geometry scale drift, 1080p label OCR px, and PBR look-dev lock (PM-FEAT-059)."""
+    scene_id: str
+    sku_id: str
+    angle_zone: PackshotAngleZoneEnum
+    projected_label_height_px: float
+    scale_drift_pct: float
+    reframe_containment_pct: float
+    legibility_status: LabelLegibilityStatusEnum
+    primary_shader: PackshotSurfaceShaderEnum
+    packshot_lock_note: str
+    packshot_lookdev_token: str = ""
+
+
+class MasterProductPackshotManifest(BaseModel):
+    """Master Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Look-Dev Manifest (PM-FEAT-059)."""
+    packshot_lookdev_token: str
+    sku_catalog: List[SkuDimensionsSpec] = Field(default_factory=list)
+    pbr_shaders: List[PbrMaterialShaderSpec] = Field(default_factory=list)
+    scene_locks: List[ScenePackshotLockSpec] = Field(default_factory=list)
+    min_projected_label_px: float
+    max_scale_drift_pct: float
+    ocr_legibility_passed: bool
+    pbr_calibration_summary: str
+
+
+# ==============================================================================
+# PM-FEAT-060: Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance Ledger & Film Tax-Incentive Rebate Engine
+# ==============================================================================
+
+
+class MilestoneTrancheEnum(str, Enum):
+    """Commercial agency-to-production milestone billing tranche (PM-FEAT-060)."""
+    AWARD_PRE_PROD_50 = "award_pre_prod_50"
+    ROUGH_CUT_25 = "rough_cut_25"
+    FINAL_MASTER_25 = "final_master_25"
+
+
+class PoEncumbranceStatusEnum(str, Enum):
+    """Purchase order encumbrance lifecycle and budget cap status (PM-FEAT-060)."""
+    OPEN_COMMITTED = "open_committed"
+    PARTIAL_DRAWN = "partial_drawn"
+    LIQUIDATED_PAID = "liquidated_paid"
+    DISPUTED_OVER_CAP = "disputed_over_cap"
+
+
+class TaxIncentiveJurisdictionEnum(str, Enum):
+    """Production film/commercial tax-incentive & expenditure rebate jurisdiction (PM-FEAT-060)."""
+    US_CA_FILM_CREDIT = "us_ca_film_credit"
+    US_GA_ENTERTAINMENT = "us_ga_entertainment"
+    US_NY_COMMERCIAL = "us_ny_commercial"
+    UK_AVEC_EXPENDITURE = "uk_avec_expenditure"
+    CA_ON_OPSTC = "ca_on_opstc"
+    NON_INCENTIVIZED = "non_incentivized"
+
+
+class BillingMilestoneSpec(BaseModel):
+    """50/25/25 milestone billing tranche, inflow/outflow and net cash balance (PM-FEAT-060)."""
+    tranche: MilestoneTrancheEnum
+    share_pct: float
+    invoice_amount_usd: float
+    due_offset_days: int
+    cumulative_inflow_usd: float
+    projected_outflow_usd: float
+    net_cash_balance_usd: float
+
+
+class PoEncumbranceLineSpec(BaseModel):
+    """Vendor purchase order encumbrance line tied to AICP section & rebate eligibility (PM-FEAT-060)."""
+    po_number: str
+    vendor_department: str
+    aicp_section_ref: str
+    committed_usd: float
+    payment_terms: str
+    status: PoEncumbranceStatusEnum
+    qualifies_for_rebate: bool
+
+
+class TaxIncentiveEstimateSpec(BaseModel):
+    """Film/commercial tax-incentive rebate & CPA audit fee calculation (PM-FEAT-060)."""
+    jurisdiction: TaxIncentiveJurisdictionEnum
+    qualified_spend_usd: float
+    rebate_rate_pct: float
+    estimated_rebate_usd: float
+    audit_cpa_fee_usd: float
+    net_effective_rebate_usd: float
+
+
+class SceneFinanceAllocationSpec(BaseModel):
+    """Per-scene direct cost, PO encumbrance, qualified spend, and tranche tag (PM-FEAT-060)."""
+    scene_id: str
+    allocated_direct_cost_usd: float
+    po_encumbrance_usd: float
+    qualified_incentive_spend_usd: float
+    tranche_tag: MilestoneTrancheEnum
+    finance_gate_note: str
+    production_finance_token: str = ""
+
+
+class MasterProductionFinanceManifest(BaseModel):
+    """Master Commercial Cash-Flow Milestone Billing, PO Encumbrance & Tax-Incentive Rebate Manifest (PM-FEAT-060)."""
+    production_finance_token: str
+    aicp_grand_total_usd: float
+    total_po_committed_usd: float
+    unencumbered_contingency_usd: float
+    gross_margin_pct: float
+    min_cash_trough_usd: float
+    liquidity_positive: bool
+    milestones: List[BillingMilestoneSpec] = Field(default_factory=list)
+    po_ledger: List[PoEncumbranceLineSpec] = Field(default_factory=list)
+    tax_incentive: TaxIncentiveEstimateSpec
+    scene_allocations: List[SceneFinanceAllocationSpec] = Field(default_factory=list)
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -5735,6 +5910,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("crew_comms_spec", "crew_comms"),
         description="Scene active crew payroll, turnaround & walkie comms spec (PM-FEAT-058)"
+    )
+    packshot_lock_spec: Optional[ScenePackshotLockSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("packshot_lock_spec", "product_packshot", "packshot_lock"),
+        description="Scene hero SKU packshot geometry lock, label OCR px & PBR shader spec (PM-FEAT-059)"
+    )
+    finance_allocation_spec: Optional[SceneFinanceAllocationSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("finance_allocation_spec", "production_finance", "finance_allocation"),
+        description="Scene direct cost, PO encumbrance & tax-incentive tranche allocation spec (PM-FEAT-060)"
     )
 
     @model_validator(mode="before")
@@ -6270,6 +6455,38 @@ class ScenePromptSpec(BaseModel):
     def crew_comms(self, value: Optional[SceneCrewCommsSpec]) -> None:
         self.crew_comms_spec = value
 
+    @property
+    def packshot_lock(self) -> Optional[ScenePackshotLockSpec]:
+        return self.packshot_lock_spec
+
+    @packshot_lock.setter
+    def packshot_lock(self, value: Optional[ScenePackshotLockSpec]) -> None:
+        self.packshot_lock_spec = value
+
+    @property
+    def product_packshot(self) -> Optional[ScenePackshotLockSpec]:
+        return self.packshot_lock_spec
+
+    @product_packshot.setter
+    def product_packshot(self, value: Optional[ScenePackshotLockSpec]) -> None:
+        self.packshot_lock_spec = value
+
+    @property
+    def finance_allocation(self) -> Optional[SceneFinanceAllocationSpec]:
+        return self.finance_allocation_spec
+
+    @finance_allocation.setter
+    def finance_allocation(self, value: Optional[SceneFinanceAllocationSpec]) -> None:
+        self.finance_allocation_spec = value
+
+    @property
+    def production_finance(self) -> Optional[SceneFinanceAllocationSpec]:
+        return self.finance_allocation_spec
+
+    @production_finance.setter
+    def production_finance(self, value: Optional[SceneFinanceAllocationSpec]) -> None:
+        self.finance_allocation_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -6354,6 +6571,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "crew_comms":
             super().__setattr__("crew_comms_spec", value)
+            return
+        if name in ("product_packshot", "packshot_lock"):
+            super().__setattr__("packshot_lock_spec", value)
+            return
+        if name in ("production_finance", "finance_allocation"):
+            super().__setattr__("finance_allocation_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -6767,6 +6990,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_crew_payroll_comms", "crew_payroll_comms", "crew_comms_manifest"),
         description="Master Crew Payroll, Union Signatory & Walkie-Talkie Comms Channel Matrix Manifest (PM-FEAT-058)"
     )
+    master_product_packshot: Optional[MasterProductPackshotManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_product_packshot", "product_packshot", "packshot_manifest"),
+        description="Master Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Look-Dev Manifest (PM-FEAT-059)"
+    )
+    master_production_finance: Optional[MasterProductionFinanceManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_production_finance", "production_finance", "finance_manifest"),
+        description="Master Commercial Cash-Flow Milestone Billing, PO Encumbrance & Tax-Incentive Rebate Manifest (PM-FEAT-060)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -7006,6 +7239,10 @@ class MasterProductionBible(BaseModel):
             "temporal_identity_manifest": "master_temporal_identity",
             "crew_payroll_comms": "master_crew_payroll_comms",
             "crew_comms_manifest": "master_crew_payroll_comms",
+            "product_packshot": "master_product_packshot",
+            "packshot_manifest": "master_product_packshot",
+            "production_finance": "master_production_finance",
+            "finance_manifest": "master_production_finance",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -7457,6 +7694,38 @@ class MasterProductionBible(BaseModel):
     def crew_comms_manifest(self, value: Optional[MasterCrewPayrollCommsManifest]) -> None:
         super().__setattr__("master_crew_payroll_comms", value)
 
+    @property
+    def product_packshot(self) -> Optional[MasterProductPackshotManifest]:
+        return self.master_product_packshot
+
+    @product_packshot.setter
+    def product_packshot(self, value: Optional[MasterProductPackshotManifest]) -> None:
+        super().__setattr__("master_product_packshot", value)
+
+    @property
+    def packshot_manifest(self) -> Optional[MasterProductPackshotManifest]:
+        return self.master_product_packshot
+
+    @packshot_manifest.setter
+    def packshot_manifest(self, value: Optional[MasterProductPackshotManifest]) -> None:
+        super().__setattr__("master_product_packshot", value)
+
+    @property
+    def production_finance(self) -> Optional[MasterProductionFinanceManifest]:
+        return self.master_production_finance
+
+    @production_finance.setter
+    def production_finance(self, value: Optional[MasterProductionFinanceManifest]) -> None:
+        super().__setattr__("master_production_finance", value)
+
+    @property
+    def finance_manifest(self) -> Optional[MasterProductionFinanceManifest]:
+        return self.master_production_finance
+
+    @finance_manifest.setter
+    def finance_manifest(self, value: Optional[MasterProductionFinanceManifest]) -> None:
+        super().__setattr__("master_production_finance", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -7522,6 +7791,8 @@ class AuditResult(BaseModel):
     casting_hmu_compliant: bool = True
     temporal_identity_compliant: bool = True
     crew_payroll_compliant: bool = True
+    packshot_lookdev_compliant: bool = True
+    production_finance_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -8157,6 +8428,23 @@ __all__ = [
     "WalkieChannelAssignmentSpec",
     "SceneCrewCommsSpec",
     "MasterCrewPayrollCommsManifest",
+    # PM-FEAT-059: Hero Product / SKU Packshot Geometry Lock, Label OCR Legibility & PBR Material Look-Dev Engine
+    "PackshotSurfaceShaderEnum",
+    "LabelLegibilityStatusEnum",
+    "PackshotAngleZoneEnum",
+    "SkuDimensionsSpec",
+    "PbrMaterialShaderSpec",
+    "ScenePackshotLockSpec",
+    "MasterProductPackshotManifest",
+    # PM-FEAT-060: Commercial Cash-Flow Milestone Billing (50/25/25), PO Encumbrance Ledger & Film Tax-Incentive Rebate Engine
+    "MilestoneTrancheEnum",
+    "PoEncumbranceStatusEnum",
+    "TaxIncentiveJurisdictionEnum",
+    "BillingMilestoneSpec",
+    "PoEncumbranceLineSpec",
+    "TaxIncentiveEstimateSpec",
+    "SceneFinanceAllocationSpec",
+    "MasterProductionFinanceManifest",
     "load_bible_from_json",
 ]
 

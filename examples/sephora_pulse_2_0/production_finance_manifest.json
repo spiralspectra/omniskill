@@ -1,0 +1,149 @@
+{
+  "production_finance_token": "[FINANCE_LEDGER: aicp=$375,658.39 | po=$242,517.25 | trough=$90,822.30 | rebate_net=$39,123.41 (uk_avec_expenditure) | liquidity_ok=True]",
+  "aicp_grand_total_usd": 375658.39,
+  "total_po_committed_usd": 242517.25,
+  "unencumbered_contingency_usd": 133141.14,
+  "gross_margin_pct": 35.44,
+  "min_cash_trough_usd": 90822.3,
+  "liquidity_positive": true,
+  "milestones": [
+    {
+      "tranche": "award_pre_prod_50",
+      "share_pct": 50.0,
+      "invoice_amount_usd": 187829.2,
+      "due_offset_days": 0,
+      "cumulative_inflow_usd": 187829.2,
+      "projected_outflow_usd": 97006.9,
+      "net_cash_balance_usd": 90822.3
+    },
+    {
+      "tranche": "rough_cut_25",
+      "share_pct": 25.0,
+      "invoice_amount_usd": 93914.6,
+      "due_offset_days": 18,
+      "cumulative_inflow_usd": 281743.8,
+      "projected_outflow_usd": 174612.42,
+      "net_cash_balance_usd": 107131.38
+    },
+    {
+      "tranche": "final_master_25",
+      "share_pct": 25.0,
+      "invoice_amount_usd": 93914.59,
+      "due_offset_days": 35,
+      "cumulative_inflow_usd": 375658.39,
+      "projected_outflow_usd": 242517.25,
+      "net_cash_balance_usd": 133141.14
+    }
+  ],
+  "po_ledger": [
+    {
+      "po_number": "PO-101-CRW",
+      "vendor_department": "Crew Payroll & Union Signatory",
+      "aicp_section_ref": "B",
+      "committed_usd": 73867.5,
+      "payment_terms": "Weekly Payroll / Net 7",
+      "status": "partial_drawn",
+      "qualifies_for_rebate": true
+    },
+    {
+      "po_number": "PO-102-EQP",
+      "vendor_department": "Camera, Grip & Electric Rental",
+      "aicp_section_ref": "E",
+      "committed_usd": 36550.0,
+      "payment_terms": "Prep Checkout 50% / Net 15",
+      "status": "open_committed",
+      "qualifies_for_rebate": true
+    },
+    {
+      "po_number": "PO-103-LOC",
+      "vendor_department": "Location Stage, Permits & Basecamp",
+      "aicp_section_ref": "D",
+      "committed_usd": 29640.0,
+      "payment_terms": "Due on Hold / Net 15",
+      "status": "liquidated_paid",
+      "qualifies_for_rebate": true
+    },
+    {
+      "po_number": "PO-104-CST",
+      "vendor_department": "Casting, Talent & HMU Department",
+      "aicp_section_ref": "H",
+      "committed_usd": 13250.0,
+      "payment_terms": "Session Wrap / Net 15",
+      "status": "open_committed",
+      "qualifies_for_rebate": true
+    },
+    {
+      "po_number": "PO-105-VFX",
+      "vendor_department": "VFX Turnover & Finishing Vendor",
+      "aicp_section_ref": "K",
+      "committed_usd": 6000.0,
+      "payment_terms": "50% Turnover / 50% Final EXR",
+      "status": "open_committed",
+      "qualifies_for_rebate": true
+    },
+    {
+      "po_number": "PO-106-PST",
+      "vendor_department": "Editorial, Sound & Gemini Omni Compute",
+      "aicp_section_ref": "J",
+      "committed_usd": 11131.59,
+      "payment_terms": "Net 30 Final Master",
+      "status": "open_committed",
+      "qualifies_for_rebate": false
+    },
+    {
+      "po_number": "PO-107-INS",
+      "vendor_department": "Production Insurance COI & Direct Misc",
+      "aicp_section_ref": "G/M",
+      "committed_usd": 72078.16,
+      "payment_terms": "Bind Prior to Shoot",
+      "status": "liquidated_paid",
+      "qualifies_for_rebate": false
+    }
+  ],
+  "tax_incentive": {
+    "jurisdiction": "uk_avec_expenditure",
+    "qualified_spend_usd": 159307.5,
+    "rebate_rate_pct": 25.5,
+    "estimated_rebate_usd": 40623.41,
+    "audit_cpa_fee_usd": 1500.0,
+    "net_effective_rebate_usd": 39123.41
+  },
+  "scene_allocations": [
+    {
+      "scene_id": "SC01",
+      "allocated_direct_cost_usd": 87920.05,
+      "po_encumbrance_usd": 56759.36,
+      "qualified_incentive_spend_usd": 37284.73,
+      "tranche_tag": "award_pre_prod_50",
+      "finance_gate_note": "PO encumbered $56,759.36 vs direct $87,920.05; qualified rebate spend $37,284.73 under uk_avec_expenditure.",
+      "production_finance_token": "[FINANCE_LEDGER: SC01 | direct=$87,920.05 | po=$56,759.36 | qual=$37,284.73 | tranche=award_pre_prod_50]"
+    },
+    {
+      "scene_id": "SC02",
+      "allocated_direct_cost_usd": 105903.7,
+      "po_encumbrance_usd": 68369.22,
+      "qualified_incentive_spend_usd": 44911.16,
+      "tranche_tag": "award_pre_prod_50",
+      "finance_gate_note": "PO encumbered $68,369.22 vs direct $105,903.70; qualified rebate spend $44,911.16 under uk_avec_expenditure.",
+      "production_finance_token": "[FINANCE_LEDGER: SC02 | direct=$105,903.70 | po=$68,369.22 | qual=$44,911.16 | tranche=award_pre_prod_50]"
+    },
+    {
+      "scene_id": "SC03",
+      "allocated_direct_cost_usd": 87920.05,
+      "po_encumbrance_usd": 56759.36,
+      "qualified_incentive_spend_usd": 37284.73,
+      "tranche_tag": "rough_cut_25",
+      "finance_gate_note": "PO encumbered $56,759.36 vs direct $87,920.05; qualified rebate spend $37,284.73 under uk_avec_expenditure.",
+      "production_finance_token": "[FINANCE_LEDGER: SC03 | direct=$87,920.05 | po=$56,759.36 | qual=$37,284.73 | tranche=rough_cut_25]"
+    },
+    {
+      "scene_id": "SC04",
+      "allocated_direct_cost_usd": 93914.59,
+      "po_encumbrance_usd": 60629.31,
+      "qualified_incentive_spend_usd": 39826.88,
+      "tranche_tag": "final_master_25",
+      "finance_gate_note": "PO encumbered $60,629.31 vs direct $93,914.59; qualified rebate spend $39,826.88 under uk_avec_expenditure.",
+      "production_finance_token": "[FINANCE_LEDGER: SC04 | direct=$93,914.59 | po=$60,629.31 | qual=$39,826.88 | tranche=final_master_25]"
+    }
+  ]
+}

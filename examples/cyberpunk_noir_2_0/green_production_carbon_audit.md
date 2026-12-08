@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `automotive_robotics`
 - **Primary Power Source**: `hvo100_renewable_diesel_gen`
 - **Recommended Generator / BESS Capacity**: `20.00 kVA` / `80.66 kWh`
@@ -12,5 +12,5 @@
 ## Per-Scene Electrical Load & Sustainability Summary
 | Scene | Total Watts | kVA | Imbalance % | NEC Headroom % | Safe | DMX Collisions | kWh | CO2e (kg) |
 |---|---|---|---|---|---|---|---|---|
-| SC01 (Cyberpunk Neon-Lit High-Speed Electric M - Initiation) | 12905 | 16.00 | 7.2% | 70.2% | `True` | 0 | 32.262 | 3.549 |
-| SC02 (Cyberpunk Neon-Lit High-Speed Electric M - Climax) | 12905 | 16.00 | 7.2% | 70.2% | `True` | 0 | 32.262 | 3.549 |
+| SC01 (Cyberpunk Neon-Lit High-Speed Electric M - Initiation) | 12905 | 13.58 | 3.5% | 51.2% | `True` | 0 | 32.262 | 3.549 |
+| SC02 (Cyberpunk Neon-Lit High-Speed Electric M - Climax) | 12905 | 13.58 | 3.5% | 51.2% | `True` | 0 | 32.262 | 3.549 |

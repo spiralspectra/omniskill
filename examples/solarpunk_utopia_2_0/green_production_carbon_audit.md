@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **Primary Power Source**: `bess_lithium_battery`
 - **Recommended Generator / BESS Capacity**: `19.44 kVA` / `78.03 kWh`
@@ -12,5 +12,5 @@
 ## Per-Scene Electrical Load & Sustainability Summary
 | Scene | Total Watts | kVA | Imbalance % | NEC Headroom % | Safe | DMX Collisions | kWh | CO2e (kg) |
 |---|---|---|---|---|---|---|---|---|
-| SC01 (Solarpunk Architectural Sanctuary Featur - Initiation) | 12485 | 15.55 | 0.0% | 15.5% | `True` | 0 | 31.212 | 2.497 |
-| SC02 (Solarpunk Architectural Sanctuary Featur - Climax) | 12485 | 15.55 | 0.0% | 15.5% | `True` | 0 | 31.212 | 2.497 |
+| SC01 (Solarpunk Architectural Sanctuary Featur - Initiation) | 12485 | 13.14 | 0.0% | 28.6% | `True` | 0 | 31.212 | 2.497 |
+| SC02 (Solarpunk Architectural Sanctuary Featur - Climax) | 12485 | 13.14 | 0.0% | 28.6% | `True` | 0 | 31.212 | 2.497 |

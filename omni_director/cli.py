@@ -427,7 +427,7 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), and crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll) through v2.29.0")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll), product packshot SKU scale, OCR legibility & PBR look-dev (packshot-lookdev), and production finance PO encumbrance, 50/25/25 cashflow & tax-incentive rebates (production-finance)")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
@@ -467,8 +467,10 @@ def handle_export(args_list: List[str]) -> int:
             "casting-hmu", "casting-hmu-json", "sag-residuals-csv", "hmu-bible-md", "talent-calls-csv",
             "temporal-identity", "temporal-json", "identity-matrix-csv", "retake-triage-md", "anchor-lineage-json",
             "crew-payroll", "crew-json", "deal-memos-csv", "walkie-plan-csv", "crew-summary-md",
+            "packshot-lookdev", "packshot-json", "sku-scale-csv", "pbr-mtl", "packshot-md",
+            "production-finance", "finance-json", "po-ledger-csv", "milestone-billing-csv", "cashflow-iif", "tax-rebate-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -686,6 +688,19 @@ def handle_export(args_list: List[str]) -> int:
     crew_group.add_argument("--deal-memos-csv", action="store_true", help="Export Crew Deal Memos, Overtime & Turnaround Compliance CSV (crew_deal_memos_overtime.csv)")
     crew_group.add_argument("--walkie-plan-csv", action="store_true", help="Export Walkie-Talkie & IFB Radio Channel Plan CSV (walkie_ifb_channel_plan.csv)")
     crew_group.add_argument("--crew-summary-md", action="store_true", help="Export Executive Crew Wrap Payroll & Comms Summary Markdown (crew_wrap_payroll_summary.md)")
+    packshot_group = parser.add_argument_group("Export Subsystem: Product Packshot Continuity, Dimensional SKU Scale & PBR Look-Dev (PM-FEAT-059)")
+    packshot_group.add_argument("--packshot-lookdev", action="store_true", help="Export full Product Packshot Look-Dev bundle (product_packshot_manifest.json, sku_dimensional_scale_matrix.csv, pbr_shader_lookdev.mtl, packshot_qc_brief.md)")
+    packshot_group.add_argument("--packshot-json", action="store_true", help="Export Product Packshot Look-Dev manifest JSON (product_packshot_manifest.json)")
+    packshot_group.add_argument("--sku-scale-csv", action="store_true", help="Export SKU Dimensional Projection & Scale Drift Matrix CSV (sku_dimensional_scale_matrix.csv)")
+    packshot_group.add_argument("--pbr-mtl", action="store_true", help="Export Wavefront PBR Shader Look-Dev material library (pbr_shader_lookdev.mtl)")
+    packshot_group.add_argument("--packshot-md", action="store_true", help="Export Packshot Geometry Lock & Label OCR QC brief Markdown (packshot_qc_brief.md)")
+    finance_group = parser.add_argument_group("Export Subsystem: Production Finance PO Encumbrance, Milestone Cashflow & Tax Incentive Rebate (PM-FEAT-060)")
+    finance_group.add_argument("--production-finance", action="store_true", help="Export full Production Finance & Tax Rebate bundle (production_finance_manifest.json, po_encumbrance_ledger.csv, milestone_invoice_schedule.csv, cashflow_ledger_qbo.iif, tax_incentive_rebate_report.md)")
+    finance_group.add_argument("--finance-json", action="store_true", help="Export Production Finance manifest JSON (production_finance_manifest.json)")
+    finance_group.add_argument("--po-ledger-csv", action="store_true", help="Export PO Encumbrance Ledger CSV (po_encumbrance_ledger.csv)")
+    finance_group.add_argument("--milestone-billing-csv", action="store_true", help="Export 50/25/25 Milestone Invoice & Cashflow Schedule CSV (milestone_invoice_schedule.csv)")
+    finance_group.add_argument("--cashflow-iif", action="store_true", help="Export QuickBooks-compatible IIF double-entry cashflow ledger (cashflow_ledger_qbo.iif)")
+    finance_group.add_argument("--tax-rebate-md", action="store_true", help="Export Cash-Flow, PO Encumbrance & Tax-Incentive Rebate report Markdown (tax_incentive_rebate_report.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, choices=[24, 25, 30, 48, 60], help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -1514,6 +1529,39 @@ def handle_export(args_list: List[str]) -> int:
                 "crew-summary-md": ("export_crew_wrap_payroll_summary_md", "crew_wrap_payroll_summary.md", "crew_wrap_payroll_summary_md"),
             },
         },
+        "packshot-lookdev": {
+            "module": "omni_director.tools.product_packshot_lookdev",
+            "label": "Product Packshot Look-Dev",
+            "bundle_fn": "export_product_packshot_bundle",
+            "manifest_attr": "master_product_packshot",
+            "compilers": (
+                "compile_product_packshot_manifest",
+                "synthesize_product_packshot_manifest",
+            ),
+            "artifacts": {
+                "packshot-json": ("export_product_packshot_json", "product_packshot_manifest.json", "product_packshot_manifest_json"),
+                "sku-scale-csv": ("export_sku_dimensional_scale_csv", "sku_dimensional_scale_matrix.csv", "sku_dimensional_scale_matrix_csv"),
+                "pbr-mtl": ("export_pbr_shader_mtl", "pbr_shader_lookdev.mtl", "pbr_shader_lookdev_mtl"),
+                "packshot-md": ("export_packshot_qc_markdown", "packshot_qc_brief.md", "packshot_qc_brief_md"),
+            },
+        },
+        "production-finance": {
+            "module": "omni_director.tools.production_finance_rebates",
+            "label": "Production Finance & Tax Rebates",
+            "bundle_fn": "export_production_finance_bundle",
+            "manifest_attr": "master_production_finance",
+            "compilers": (
+                "compile_production_finance_manifest",
+                "synthesize_production_finance_manifest",
+            ),
+            "artifacts": {
+                "finance-json": ("export_production_finance_json", "production_finance_manifest.json", "production_finance_manifest_json"),
+                "po-ledger-csv": ("export_po_encumbrance_ledger_csv", "po_encumbrance_ledger.csv", "po_encumbrance_ledger_csv"),
+                "milestone-billing-csv": ("export_milestone_invoice_schedule_csv", "milestone_invoice_schedule.csv", "milestone_invoice_schedule_csv"),
+                "cashflow-iif": ("export_cashflow_ledger_iif", "cashflow_ledger_qbo.iif", "cashflow_ledger_qbo_iif"),
+                "tax-rebate-md": ("export_tax_incentive_rebate_markdown", "tax_incentive_rebate_report.md", "tax_incentive_rebate_report_md"),
+            },
+        },
     }
 
     def _export_optional_subsystem_bundle_guarded(subsystem_key: str) -> bool:
@@ -1557,7 +1605,7 @@ def handle_export(args_list: List[str]) -> int:
             return _export_optional_subsystem_bundle_guarded(subsystem_key)
 
         sig_params = inspect.signature(fn).parameters
-        if any(p_name in sig_params for p_name in ("output_dir", "out_dir", "output_path", "file_path")):
+        if any(p_name in sig_params for p_name in ("output_dir", "out_dir", "output_path", "file_path", "out_path")):
             target = out_dir if ("output_dir" in sig_params or "out_dir" in sig_params) else (out_dir / filename)
             call_kwargs: Dict[str, Any] = {}
             if "fps" in sig_params:
@@ -2494,6 +2542,8 @@ def handle_export(args_list: List[str]) -> int:
         ("casting-hmu", args.casting_hmu),
         ("temporal-identity", args.temporal_identity),
         ("crew-payroll", args.crew_payroll),
+        ("packshot-lookdev", args.packshot_lookdev),
+        ("production-finance", args.production_finance),
     ):
         if _sub_bundle_flag and fmt not in ("all", _sub_key):
             if not _export_optional_subsystem_bundle_guarded(_sub_key):

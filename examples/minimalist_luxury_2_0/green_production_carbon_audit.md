@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.29.0`
+- **Manifest Version**: `2.30.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Primary Power Source**: `studio_grid_clean`
 - **Recommended Generator / BESS Capacity**: `19.60 kVA` / `69.33 kWh`
@@ -12,5 +12,5 @@
 ## Per-Scene Electrical Load & Sustainability Summary
 | Scene | Total Watts | kVA | Imbalance % | NEC Headroom % | Safe | DMX Collisions | kWh | CO2e (kg) |
 |---|---|---|---|---|---|---|---|---|
-| SC01 (Minimalist Luxury Haute Couture Silk Vel - Initiation) | 12605 | 15.68 | 8.0% | 69.3% | `True` | 0 | 27.731 | 5.824 |
-| SC02 (Minimalist Luxury Haute Couture Silk Vel - Climax) | 12605 | 15.68 | 8.0% | 69.3% | `True` | 0 | 27.731 | 5.824 |
+| SC01 (Minimalist Luxury Haute Couture Silk Vel - Initiation) | 12605 | 13.27 | 2.7% | 75.3% | `True` | 0 | 27.731 | 5.824 |
+| SC02 (Minimalist Luxury Haute Couture Silk Vel - Climax) | 12605 | 13.27 | 2.7% | 75.3% | `True` | 0 | 27.731 | 5.824 |

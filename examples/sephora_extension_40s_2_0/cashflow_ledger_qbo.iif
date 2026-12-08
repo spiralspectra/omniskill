@@ -1,0 +1,33 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	CLASS	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	CLASS	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	1	INVOICE	01/01/2026	Accounts Receivable	Agency Client	SEPHORA: London Pulse (Continuous 40s On	187829.20	INV-OMNI-01	Milestone award_pre_prod_50 (50%)
+SPL	10	INVOICE	01/01/2026	Commercial Production Revenue	Agency Client	SEPHORA: London Pulse (Continuous 40s On	-187829.20	INV-OMNI-01	Milestone award_pre_prod_50
+ENDTRNS
+TRNS	2	INVOICE	01/19/2026	Accounts Receivable	Agency Client	SEPHORA: London Pulse (Continuous 40s On	93914.60	INV-OMNI-02	Milestone rough_cut_25 (25%)
+SPL	20	INVOICE	01/19/2026	Commercial Production Revenue	Agency Client	SEPHORA: London Pulse (Continuous 40s On	-93914.60	INV-OMNI-02	Milestone rough_cut_25
+ENDTRNS
+TRNS	3	INVOICE	02/28/2026	Accounts Receivable	Agency Client	SEPHORA: London Pulse (Continuous 40s On	93914.59	INV-OMNI-03	Milestone final_master_25 (25%)
+SPL	30	INVOICE	02/28/2026	Commercial Production Revenue	Agency Client	SEPHORA: London Pulse (Continuous 40s On	-93914.59	INV-OMNI-03	Milestone final_master_25
+ENDTRNS
+TRNS	100	BILL	01/05/2026	Accounts Payable	Crew Payroll & Union Signatory	SEPHORA: London Pulse (Continuous 40s On	-73867.50	PO-101-CRW	AICP Sec B (Weekly Payroll / Net 7)
+SPL	1000	BILL	01/05/2026	Production Cost Encumbrance	Crew Payroll & Union Signatory	SEPHORA: London Pulse (Continuous 40s On	73867.50	PO-101-CRW	Rebate Eligible=True
+ENDTRNS
+TRNS	101	BILL	01/05/2026	Accounts Payable	Camera, Grip & Electric Rental	SEPHORA: London Pulse (Continuous 40s On	-36550.00	PO-102-EQP	AICP Sec E (Prep Checkout 50% / Net 15)
+SPL	1010	BILL	01/05/2026	Production Cost Encumbrance	Camera, Grip & Electric Rental	SEPHORA: London Pulse (Continuous 40s On	36550.00	PO-102-EQP	Rebate Eligible=True
+ENDTRNS
+TRNS	102	BILL	01/05/2026	Accounts Payable	Location Stage, Permits & Basecamp	SEPHORA: London Pulse (Continuous 40s On	-29640.00	PO-103-LOC	AICP Sec D (Due on Hold / Net 15)
+SPL	1020	BILL	01/05/2026	Production Cost Encumbrance	Location Stage, Permits & Basecamp	SEPHORA: London Pulse (Continuous 40s On	29640.00	PO-103-LOC	Rebate Eligible=True
+ENDTRNS
+TRNS	103	BILL	01/05/2026	Accounts Payable	Casting, Talent & HMU Department	SEPHORA: London Pulse (Continuous 40s On	-13250.00	PO-104-CST	AICP Sec H (Session Wrap / Net 15)
+SPL	1030	BILL	01/05/2026	Production Cost Encumbrance	Casting, Talent & HMU Department	SEPHORA: London Pulse (Continuous 40s On	13250.00	PO-104-CST	Rebate Eligible=True
+ENDTRNS
+TRNS	104	BILL	01/05/2026	Accounts Payable	VFX Turnover & Finishing Vendor	SEPHORA: London Pulse (Continuous 40s On	-6000.00	PO-105-VFX	AICP Sec K (50% Turnover / 50% Final EXR)
+SPL	1040	BILL	01/05/2026	Production Cost Encumbrance	VFX Turnover & Finishing Vendor	SEPHORA: London Pulse (Continuous 40s On	6000.00	PO-105-VFX	Rebate Eligible=True
+ENDTRNS
+TRNS	105	BILL	01/05/2026	Accounts Payable	Editorial, Sound & Gemini Omni Compute	SEPHORA: London Pulse (Continuous 40s On	-11135.59	PO-106-PST	AICP Sec J (Net 30 Final Master)
+SPL	1050	BILL	01/05/2026	Production Cost Encumbrance	Editorial, Sound & Gemini Omni Compute	SEPHORA: London Pulse (Continuous 40s On	11135.59	PO-106-PST	Rebate Eligible=False
+ENDTRNS
+TRNS	106	BILL	01/05/2026	Accounts Payable	Production Insurance COI & Direct Misc	SEPHORA: London Pulse (Continuous 40s On	-72078.16	PO-107-INS	AICP Sec G/M (Bind Prior to Shoot)
+SPL	1060	BILL	01/05/2026	Production Cost Encumbrance	Production Insurance COI & Direct Misc	SEPHORA: London Pulse (Continuous 40s On	72078.16	PO-107-INS	Rebate Eligible=False
+ENDTRNS

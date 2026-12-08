@@ -854,6 +854,50 @@
               "check_id": "CHK-17-CREW-PAYROLL-AICP-SAFETY",
               "delta": "Crew union signatory parity, turnaround, emergency walkie channel, and AICP Section B payroll cap aligned"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_packshot_vs_brand_usd_reframe:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-18-PACKSHOT-SCALE-LIGHTING",
+              "delta": "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_finance_encumbrance_vs_aicp_location:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-19-FINANCE-ENCUMBRANCE-TAX",
+              "delta": "PO encumbrance ledger within AICP bid cap, 50/25/25 cashflow liquidity positive, and tax rebate jurisdiction aligned with location scout"
+            }
           }
         ],
         "metadata": {}
@@ -2100,7 +2144,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.29.0",
+      "omni_version": "2.30.0",
       "domain_archetype": "luxury_fashion",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 768

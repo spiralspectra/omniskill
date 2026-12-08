@@ -13,6 +13,8 @@ import re
 from html import escape as html_escape
 from typing import Any, Dict, List, Optional
 
+from omni_director.schemas import __version__
+
 
 def _escape_json_for_script(payload: Any) -> str:
     """Serializes JSON safely for embedding inside HTML <script> tags."""
@@ -183,7 +185,7 @@ def synthesize_v229_temporal_identity_state(
         result.setdefault("project_title", project_title)
         result.setdefault("domain_archetype", domain_archetype)
         result.setdefault("project_slug", project_slug)
-        result.setdefault("manifest_version", "2.29.0")
+        result.setdefault("manifest_version", __version__)
         result.setdefault("manifest_id", f"TIQA-{project_slug.upper()[:10]}")
         result.setdefault("locked_threshold", 0.88)
         result.setdefault("retake_threshold", 0.80)
@@ -237,7 +239,7 @@ def synthesize_v229_temporal_identity_state(
             "project_title": project_title,
             "domain_archetype": domain_archetype,
             "project_slug": project_slug,
-            "manifest_version": "2.29.0",
+            "manifest_version": __version__,
             "manifest_id": f"TIQA-{project_slug.upper()[:10]}",
             "locked_threshold": 0.88,
             "retake_threshold": 0.80,
@@ -428,7 +430,7 @@ def synthesize_v229_crew_payroll_state(
         result.setdefault("project_title", project_title)
         result.setdefault("domain_archetype", domain_archetype)
         result.setdefault("project_slug", project_slug)
-        result.setdefault("manifest_version", "2.29.0")
+        result.setdefault("manifest_version", __version__)
         result.setdefault("manifest_id", f"CREW-{project_slug.upper()[:10]}")
         if result.get("crew_comms_token") and not result.get("crew_payroll_token"):
             result["crew_payroll_token"] = str(result["crew_comms_token"])
@@ -510,7 +512,7 @@ def synthesize_v229_crew_payroll_state(
             "project_title": project_title,
             "domain_archetype": domain_archetype,
             "project_slug": project_slug,
-            "manifest_version": "2.29.0",
+            "manifest_version": __version__,
             "manifest_id": f"CREW-{project_slug.upper()[:10]}",
             "crew_roster": default_roster,
             "walkie_channels": default_walkie_channels,
@@ -1662,12 +1664,18 @@ def build_v229_hud_js(
       if (typeof window.registerHudModal === 'function') {
         window.registerHudModal({
           id: 'temporalidentity',
+          open: () => window.toggleV229TemporalIdentityHUD(true),
+          close: () => window.toggleV229TemporalIdentityHUD(false),
+          isOpen: () => Boolean(window.v229TemporalIdentityOpen),
           toggleFn: window.toggleV229TemporalIdentityHUD,
           closeFn: () => window.toggleV229TemporalIdentityHUD(false),
           isOpenFn: () => Boolean(window.v229TemporalIdentityOpen)
         });
         window.registerHudModal({
           id: 'crewpayroll',
+          open: () => window.toggleV229CrewPayrollHUD(true),
+          close: () => window.toggleV229CrewPayrollHUD(false),
+          isOpen: () => Boolean(window.v229CrewPayrollOpen),
           toggleFn: window.toggleV229CrewPayrollHUD,
           closeFn: () => window.toggleV229CrewPayrollHUD(false),
           isOpenFn: () => Boolean(window.v229CrewPayrollOpen)
