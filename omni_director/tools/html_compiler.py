@@ -9726,7 +9726,8 @@ def compile_storyboard_html(
         return;
       }}
       const _activeModalOpen = Boolean(
-        document.querySelector('.hud-modal.open, [role="dialog"][aria-hidden="false"], .modal-backdrop.active')
+        document.querySelector('[role="dialog"][aria-hidden="false"], [role="dialog"].open, [role="dialog"].active, .cinema-modal.open, .cinema-modal.active, .hud-modal.open, .modal-backdrop.active')
+        || Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]')).some((el) => (window.getComputedStyle ? (window.getComputedStyle(el).display !== 'none' && window.getComputedStyle(el).visibility !== 'hidden') : (Boolean(el.style && el.style.display) && el.style.display !== 'none')))
         || (typeof _getOpenModalDialog === 'function' && _getOpenModalDialog())
         || (activeEl && typeof activeEl.closest === 'function' && activeEl.closest('[role="dialog"][aria-modal="true"]'))
         || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen()))))

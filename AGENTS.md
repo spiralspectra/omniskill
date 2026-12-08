@@ -48,7 +48,7 @@ All production bundles, daily feature releases, and codebase modifications are g
 
 ### Senior Product Manager (`council-product-manager`)
 - **Persona Directive**: *"You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it."*
-- Every daily run consults `ProductManagerAgent` first to inspect the product, recommend new features and improvements, have the Product Council implement and test them, bump the semantic version release (`pyproject.toml`, `omni_director/__init__.py`, `CHANGELOG.md`, git tag `vX.Y.Z`), and push to `origin`.
+- Every daily run consults `ProductManagerAgent` first to inspect the product, recommend new features and improvements, have the Product Council implement them with mandatory end-to-end **integration tests** and **adversarial tests** (verified by a fresh-eyes `adversary` review pass), bump the semantic version release (`pyproject.toml`, `omni_director/__init__.py`, `omni_director/doctor.py`, `omni_director/schemas.py`, `CHANGELOG.md`, git tag `vX.Y.Z`), and push to `origin main`.
 
 ### The Four Scoring Personas (100-Point Rubric)
 1. **Forward Deployed Engineer (`council-fde`, 25 Points)**:
@@ -64,6 +64,7 @@ All production bundles, daily feature releases, and codebase modifications are g
 - **Passing Threshold**: Composite score $\ge 88.0 / 100.0$ and `critical_findings_count == 0`.
 - **Excellence Standard**: Canonical showcase bundles must maintain a composite score $\ge 90.0 / 100.0$.
 - **Per-Scene Quality Gate**: Every scene prompt must achieve an audit score $\ge 90 / 100$ before reaching the compiler.
+- **Integration & Adversarial Testing Gate**: Every new feature or behavioral change MUST ship with both (a) end-to-end integration tests (pipeline, CLI, NLE/BagIt export, telemetry, HTML/JS compilation, council audit) and (b) adversarial tests (boundary/zero/negative/malformed inputs, bypass/tampering/XSS/redaction probes, and explicit failure-path assertions) in `tests/test_director_suite.py`, audited by a fresh-eyes `adversary` subagent pass before pushing to `origin main`.
 - **Strict Enforcement**: CLI `--council-strict` exits with status `2` on any bundle failing the quality gate.
 
 ---

@@ -522,12 +522,12 @@ def run_daily_council(
                     check=True,
                 )
                 print(f"✓ Tagged release: {tag_name}")
-                subprocess.run(["git", "push", "origin", "HEAD"], check=True)
+                subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
                 subprocess.run(["git", "push", "origin", tag_name, "--force"], check=True)
-                print(f"✓ Pushed branch HEAD and release tag {tag_name} to origin.")
+                print(f"✓ Pushed branch main and release tag {tag_name} to origin.")
             else:
-                subprocess.run(["git", "push", "origin", "HEAD"], check=True)
-                print("✓ Pushed branch HEAD to origin.")
+                subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+                print("✓ Pushed branch main to origin.")
         return 0
     else:
         print("❌ QUALITY GATE FAILURE: Composite score < 90.0 or scene score < 90 (Exit 1)")

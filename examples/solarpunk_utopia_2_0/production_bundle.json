@@ -165,7 +165,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage with damp low-end reverb"
         },
-        "omni_prose_prompt": "Wide establishing tracking shot. Solarpunk architectural sanctuary featuring cascading vertical gardens, curved bamboo pavilions, photovoltaic glass domes, and quiet magnetic levitation transport in morning mist.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 24mm Tilt-Shift Prime on heavy hydraulic dolly with perspective control with Low-angle golden hour sunlight casting geometric window shadows through dust motes. Gentle macro motion with tactile physics, kinetic continuity, and continuous velocity vector. Diegetic audio captures synchronous Acoustic reverberation in tall stone hall and Gentle water fountain trickle. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=60 bridge=l_cut jcut=0f lcut=30f beat_offset=0f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"Solarpunk Architectural Sanctuar\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Resident Spatial Architect / Meditator:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=weathered@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC01 | cues=1 | max_wpm=120.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=bd427a7276cd][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T2 | seed=1695265637 | qa=96.5 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: b425e3d0-3a1 | SC01 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.4 | dE2000=0.31 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-21da06a0 | SC01 | tier=campaign_2_year | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=8 | f=24.0mm | min_dist=2.37m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 24mm | k1=-0.0680 | overscan=7.5% | rs_skew=3.00px | rmse=0.29px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+1.37 | attn_eff=99.0 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Clear Flat @ T4 | 1.76GB]. [FOLEY-ME: SC01 | 4 cues | -69.1dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.67s | alloc_hold=4.17s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12485W | kva=13.14 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=COMP_CLEANUP | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$998]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$30,357 | actual=$155,353 | var=-13.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=ARCH6415786H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-ARCH6415786H-4CDA1C | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-ARCH-39E6A869 | house=ARRI Rental Stockholm / Cinelease | cost=$23,120/29,640 | coi=$860,000/1,250,000 | stalls=2 | wt=3645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-ARCH-0C508DE1 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.96 | flicker=0.05 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=8 | ot=13.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=macro_texture_detail | label_px=78.3px | drift=1.96% | containment=100.0% | shader=matte_ceramic | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$92,697.57 | po=$55,516.93 | qual=$33,881.06 | tranche=award_pre_prod_50].",
+        "omni_prose_prompt": "Wide establishing tracking shot. Solarpunk architectural sanctuary featuring cascading vertical gardens, curved bamboo pavilions, photovoltaic glass domes, and quiet magnetic levitation transport in morning mist.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 24mm Tilt-Shift Prime on heavy hydraulic dolly with perspective control with Low-angle golden hour sunlight casting geometric window shadows through dust motes. Gentle macro motion with tactile physics, kinetic continuity, and continuous velocity vector. Diegetic audio captures synchronous Acoustic reverberation in tall stone hall and Gentle water fountain trickle. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=60 bridge=l_cut jcut=0f lcut=30f beat_offset=0f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"Solarpunk Architectural Sanctuar\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Resident Spatial Architect / Meditator:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=weathered@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC01 | cues=1 | max_wpm=120.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=bd427a7276cd][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T2 | seed=1695265637 | qa=96.5 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: b425e3d0-3a1 | SC01 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.4 | dE2000=0.31 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-21da06a0 | SC01 | tier=campaign_2_year | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC01 | window=06:00 - 08:00 | noise=29.0dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=8 | f=24.0mm | min_dist=2.37m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 24mm | k1=-0.0680 | overscan=7.5% | rs_skew=3.00px | rmse=0.29px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+1.37 | attn_eff=99.0 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Clear Flat @ T4 | 1.76GB]. [FOLEY-ME: SC01 | 4 cues | -69.1dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.67s | alloc_hold=4.17s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12485W | kva=13.14 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=COMP_CLEANUP | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$998]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$30,357 | actual=$155,353 | var=-13.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=ARCH6415786H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-ARCH6415786H-4CDA1C | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-ARCH-39E6A869 | house=ARRI Rental Stockholm / Cinelease | cost=$23,120/29,640 | coi=$860,000/1,250,000 | stalls=2 | wt=3645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-ARCH-0C508DE1 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.96 | flicker=0.05 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=8 | ot=13.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=front_ortho_label | label_px=53.3px | drift=0.61% | containment=100.0% | shader=matte_ceramic | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$92,697.57 | po=$55,516.93 | qual=$33,881.06 | tranche=award_pre_prod_50].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -2339,14 +2339,14 @@
         "packshot_lock_spec": {
           "scene_id": "SC01",
           "sku_id": "SKU-ARCH-01",
-          "angle_zone": "macro_texture_detail",
-          "projected_label_height_px": 78.35,
-          "scale_drift_pct": 1.96,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 53.28,
+          "scale_drift_pct": 0.61,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "matte_ceramic",
-          "packshot_lock_note": "Locked SKU-ARCH-01 (240x165x240mm) via <image_2>; 35mm @ 1.50m yields 78.3px label height (gate >= 18.0px), Fresnel F0=0.054 (matte_ceramic @ 3800K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=macro_texture_detail | label_px=78.3px | drift=1.96% | containment=100.0% | shader=matte_ceramic | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-ARCH-01 (240x165x240mm) via <image_2>; 35mm @ 1.50m yields 53.3px label height (gate >= 18.0px), Fresnel F0=0.054 (matte_ceramic @ 3800K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=front_ortho_label | label_px=53.3px | drift=0.61% | containment=100.0% | shader=matte_ceramic | status=legible_locked]"
         },
         "finance_allocation_spec": {
           "scene_id": "SC01",
@@ -2404,7 +2404,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Reflective dynamic spatial acoustics with crisp decay"
         },
-        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Solarpunk architectural sanctuary featuring cascading vertical gardens, curved bamboo pavilions, photovoltaic glass domes, and quiet magnetic levitation transport in morning mist.. Maintaining continuity with keyframe <image_3>. 24mm Tilt-Shift Prime on heavy hydraulic dolly with perspective control maneuver at eye-level with Low-angle golden hour sunlight casting geometric window shadows through dust motes. Controlled tactile interaction with micro-acoustic detail and kinetic continuity. Diegetic sound design features immediate Acoustic reverberation in tall stone hall and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=60 bridge=l_cut jcut=0f lcut=30f beat_offset=0f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"Solarpunk Architectural Sanctuar\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Resident Spatial Architect / Meditator:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=weathered@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Solarpunk Architectural Sanctuary Featur]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=bd427a7276cd][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T2 | seed=2012334497 | qa=96.9 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: b425e3d0-3a1 | SC02 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=16.8 | dE2000=0.31 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-21da06a0 | SC02 | tier=campaign_2_year | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC02 | window=06:00 - 08:00 | noise=29.8dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=8 | f=24.0mm | min_dist=2.37m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 24mm | k1=-0.0680 | overscan=7.5% | rs_skew=3.00px | rmse=0.29px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+0.98 | attn_eff=98.5 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Clear Flat @ T4 | 1.76GB]. [FOLEY-ME: SC02 | 4 cues | -69.1dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12485W | kva=13.14 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=COMP_CLEANUP | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$998]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$30,357 | actual=$155,353 | var=-13.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=ARCH6415786H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-ARCH6415786H-4CDA1C | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-ARCH-39E6A869 | house=ARRI Rental Stockholm / Cinelease | cost=$23,120/29,640 | coi=$860,000/1,250,000 | stalls=2 | wt=3645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-ARCH-0C508DE1 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.96 | flicker=0.05 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=8 | ot=13.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.88% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$110,448.17 | po=$66,147.83 | qual=$40,368.93 | tranche=award_pre_prod_50].",
+        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Solarpunk architectural sanctuary featuring cascading vertical gardens, curved bamboo pavilions, photovoltaic glass domes, and quiet magnetic levitation transport in morning mist.. Maintaining continuity with keyframe <image_3>. 24mm Tilt-Shift Prime on heavy hydraulic dolly with perspective control maneuver at eye-level with Low-angle golden hour sunlight casting geometric window shadows through dust motes. Controlled tactile interaction with micro-acoustic detail and kinetic continuity. Diegetic sound design features immediate Acoustic reverberation in tall stone hall and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,da-DK,fr-FR,de-DE,ja-JP sync=1.00x wps=2.10 supers=tight_wrap]. [SPOTTING_SYNC: bpm=60 bridge=l_cut jcut=0f lcut=30f beat_offset=0f]. [S3D-RIG: 100.0mm IO | Conv: 16.56m | +Parallax: 1.20% | fmt=mv_hevc]. [AD-CUE: \"Solarpunk Architectural Sanctuar\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Resident Spatial Architect / Meditator:LOOK_A(soft_draped)][PROP-STATE: PROP_VESSEL_01=weathered@cedar_low_table | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Solarpunk Architectural Sanctuary Featur]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=bd427a7276cd][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T2 | seed=2012334497 | qa=96.9 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Serene Spatial Minimalism & Quiet Light Choreography | hook=Calm Nordic light and honest materiality transforming empty s...]. [IMF-CPL: b425e3d0-3a1 | SC02 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 4K_FLAT_3996x2160 @ 220.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-7.5dB,amb=-4.5dB | VISEME-SYNC: cues=1,pass=100%,snr=9.0dB]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=16.8 | dE2000=0.31 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-21da06a0 | SC02 | tier=campaign_2_year | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=interior_practical | SC02 | window=06:00 - 08:00 | noise=29.8dBA | load=117.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=8 | f=24.0mm | min_dist=2.37m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 24mm | k1=-0.0680 | overscan=7.5% | rs_skew=3.00px | rmse=0.29px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+0.98 | attn_eff=98.5 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Clear Flat @ T4 | 1.76GB]. [FOLEY-ME: SC02 | 4 cues | -69.1dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12485W | kva=13.14 | imbal=0.0% | dmx_col=0 | co2e=2.50kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=COMP_CLEANUP | pull=1001-1136 (+8/+8) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$998]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$30,357 | actual=$155,353 | var=-13.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=ARCH6415786H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-ARCH6415786H-4CDA1C | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-ARCH-39E6A869 | house=ARRI Rental Stockholm / Cinelease | cost=$23,120/29,640 | coi=$860,000/1,250,000 | stalls=2 | wt=3645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-ARCH-0C508DE1 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.96 | flicker=0.05 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=8 | ot=13.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=front_ortho_label | label_px=51.3px | drift=0.53% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$110,448.17 | po=$66,147.83 | qual=$40,368.93 | tranche=award_pre_prod_50].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -4577,14 +4577,14 @@
         "packshot_lock_spec": {
           "scene_id": "SC02",
           "sku_id": "SKU-ARCH-02",
-          "angle_zone": "macro_texture_detail",
-          "projected_label_height_px": 75.45,
-          "scale_drift_pct": 1.88,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 51.31,
+          "scale_drift_pct": 0.53,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "brushed_titanium",
-          "packshot_lock_note": "Locked SKU-ARCH-02 (310x98x195mm) via <image_2>; 35mm @ 1.50m yields 75.5px label height (gate >= 18.0px), Fresnel F0=0.786 (brushed_titanium @ 3800K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.88% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-ARCH-02 (310x98x195mm) via <image_2>; 35mm @ 1.50m yields 51.3px label height (gate >= 18.0px), Fresnel F0=0.786 (brushed_titanium @ 3800K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=front_ortho_label | label_px=51.3px | drift=0.53% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
         },
         "finance_allocation_spec": {
           "scene_id": "SC02",
@@ -5442,7 +5442,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Solarpunk Architectural Sanctuary Featur",
-        "creation_date": "2026-12-08T12:00:38.749655+00:00",
+        "creation_date": "2026-12-08T15:17:46.633743+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5450,7 +5450,7 @@
             "xxhash64": "6e2473d70caf149e",
             "sha1": "1569f096a91205d4a4713be0f07c882193cd912f",
             "md5": "064840538ec9bf8e761844cd2492de26",
-            "hash_timestamp": "2026-12-08T12:00:38.749644+00:00"
+            "hash_timestamp": "2026-12-08T15:17:46.633733+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5458,7 +5458,7 @@
             "xxhash64": "4972654f5496af9b",
             "sha1": "6efd09cb7f64e30cc3c49f21caf720757dfc1171",
             "md5": "e98ac29f07bbeb0c2b9a65944ff473fb",
-            "hash_timestamp": "2026-12-08T12:00:38.749652+00:00"
+            "hash_timestamp": "2026-12-08T15:17:46.633741+00:00"
           }
         ]
       }
@@ -5514,7 +5514,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Solarpunk Architectural Sanctuary Featur",
-        "creation_date": "2026-12-08T12:00:38.749655+00:00",
+        "creation_date": "2026-12-08T15:17:46.633743+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5522,7 +5522,7 @@
             "xxhash64": "6e2473d70caf149e",
             "sha1": "1569f096a91205d4a4713be0f07c882193cd912f",
             "md5": "064840538ec9bf8e761844cd2492de26",
-            "hash_timestamp": "2026-12-08T12:00:38.749644+00:00"
+            "hash_timestamp": "2026-12-08T15:17:46.633733+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5530,7 +5530,7 @@
             "xxhash64": "4972654f5496af9b",
             "sha1": "6efd09cb7f64e30cc3c49f21caf720757dfc1171",
             "md5": "e98ac29f07bbeb0c2b9a65944ff473fb",
-            "hash_timestamp": "2026-12-08T12:00:38.749652+00:00"
+            "hash_timestamp": "2026-12-08T15:17:46.633741+00:00"
           }
         ]
       }
@@ -13653,7 +13653,7 @@
           "source_spec": "master_product_packshot / scene.packshot_lock_spec (PM-FEAT-059)",
           "target_spec": "master_reframe_manifest / master_temporal_identity (<image_2>) / master_brand_revision",
           "delta_summary": "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned",
-          "measured_value": "min_px=75.5px, max_drift=1.96%, min_containment=100.0%, ocr_ok=True",
+          "measured_value": "min_px=51.3px, max_drift=0.61%, min_containment=100.0%, ocr_ok=True",
           "expected_bound": "projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned",
           "auto_reconcilable": true,
           "remediation_action": ""
@@ -14608,14 +14608,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=16.4 | dE2000=0.31 | ev_delta=+0.04EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-47157fa6",
+      "bag_id": "bag-ca1aa39a",
       "bagit_version": "1.0",
-      "payload_oxum": "6011981.223",
+      "payload_oxum": "6016223.223",
       "retention_tier": "campaign_2_year",
       "total_artifacts": 223,
       "verified_artifacts": 223,
       "missing_artifacts": 0,
-      "total_payload_bytes": 6011981,
+      "total_payload_bytes": 6016223,
       "estimated_media_footprint_gb": 1.806,
       "rights_expiry_iso": "2028-12-07",
       "vault_summaries": [
@@ -14631,14 +14631,14 @@
           "folder_name": "02_Camera_Optics_VP",
           "artifact_count": 49,
           "verified_count": 49,
-          "total_bytes": 158924
+          "total_bytes": 158918
         },
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
           "artifact_count": 42,
           "verified_count": 42,
-          "total_bytes": 4132886
+          "total_bytes": 4136225
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -14659,7 +14659,7 @@
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 16,
           "verified_count": 16,
-          "total_bytes": 1390135
+          "total_bytes": 1391044
         }
       ],
       "entries": [
@@ -14778,7 +14778,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "c1430fb381c2b5b030902b8e3b50439873159da43731a8fae6e39bc6cf3576b8",
+          "sha256_digest": "bc2d8b0f2b5fd591bbc4a8a62b3139e65fb219cdcec70235c2429f227f054f5b",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -14834,7 +14834,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "6fab3cd04507241db8ba36c3be0be24c9e018a9e2c0cba88463b4ea5e621eb01",
+          "sha256_digest": "50bba2595a1be6f0ad07a9ce683a989528b0be527122e36deb31e0ff4f3e2998",
           "size_bytes": 3194,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -14914,7 +14914,7 @@
         {
           "filename": "cashflow_ledger_qbo.iif",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "893da9c3f5e10bfe2e975f61cd6b9fe9d268101c537a9f2b7028f5fb444d1c44",
+          "sha256_digest": "102ce999db38d0f2e85916fb275cb50d733f0d8143c260f35c0b9b318a91ee48",
           "size_bytes": 3554,
           "present_on_disk": true,
           "mime_type": "text/tab-separated-values"
@@ -14954,7 +14954,7 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "eb9070cc48ab0b8da7bb24e15bb8a1df575c76b543afd4e0f4d1503e541bbb2e",
+          "sha256_digest": "2b509707654a7c17f6b47d2729e3db1f571abc4e78f875383044bbfc7302eb0b",
           "size_bytes": 13237,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -14962,7 +14962,7 @@
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "d2297327c5c05e27df39971a84c6c17be6d5eb347a3847020f105cf7a27f6b36",
+          "sha256_digest": "20d6770c168ff2a7c09cd057afd273c3b9ac2d0480050e6fb0d5ec511c17690e",
           "size_bytes": 4682,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15002,7 +15002,7 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "968611380cd90b00c4b9c8cedb2c205da5af226565e7dd63612000da4fea50ed",
+          "sha256_digest": "d73ac223bf0e3f2eca577089928bc5f461b4606cb31d8e5626ba6aec072a80d6",
           "size_bytes": 237037,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15010,7 +15010,7 @@
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "968611380cd90b00c4b9c8cedb2c205da5af226565e7dd63612000da4fea50ed",
+          "sha256_digest": "d73ac223bf0e3f2eca577089928bc5f461b4606cb31d8e5626ba6aec072a80d6",
           "size_bytes": 237037,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15018,7 +15018,7 @@
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "86babb5e675731027164181fc96e94f6b1120f2d7506ac5a3f31dd152c789b39",
+          "sha256_digest": "18bc1ca66955d2a947c9da5763334d75b85e671c14c047b59447ddfd239a596c",
           "size_bytes": 117710,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15618,15 +15618,15 @@
         {
           "filename": "packshot_qc_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "f9dbeabca643caa42865bdfb741e1a30d3185474648440377cb4ca6ee10d842d",
-          "size_bytes": 2029,
+          "sha256_digest": "fe2c658d664f96fb3225b98b63cb838bff6d76d2e3ac3383c4237bcbd8f81175",
+          "size_bytes": 2023,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
         {
           "filename": "pbr_shader_lookdev.mtl",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "82f3aca47ebaf33525c42ff6970358ac249961eb56bf635905fa19eab2b7a314",
+          "sha256_digest": "090761e4ee48fbc76a0705aa37cbecc9c32c99a6e78cd7e05dae4b53051e6f05",
           "size_bytes": 779,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -15690,8 +15690,8 @@
         {
           "filename": "product_packshot_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "8d1ceead93832767c1c9f8951bdb380f012beec665eeb5c095d20bf5b3af6497",
-          "size_bytes": 3622,
+          "sha256_digest": "38d0f5adc964eb192faacb1e4b16dbe52cafcd8cdcfe0f4d46808925ec7dbda8",
+          "size_bytes": 3610,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -15706,8 +15706,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "7ded95f860252b0fb682159162f34ce6f1a90ca219e102883d2665285ba460f5",
-          "size_bytes": 894038,
+          "sha256_digest": "b285ba8448b7253c50c198802fa24202bf2d5629c75d90f0a3ca6ed3d5d222a4",
+          "size_bytes": 894947,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -15858,7 +15858,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "262bbca971f2de398b83b0584eb8dddfbd7f8f4fcff7d018595ce47276be8f42",
+          "sha256_digest": "879870f5edffa6c58c5eac2a57816a9f916f110632ea20b6ffbc674b2903589e",
           "size_bytes": 2352,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15866,7 +15866,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "9e66b456f30af25f987b56475a7e6fa8764ac5c3258982a3bdf676e265076ed6",
+          "sha256_digest": "86765660d244477256ef4a50c8d26198171ca183b40b0a767c7964c1e74dc008",
           "size_bytes": 1622,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15970,15 +15970,15 @@
         {
           "filename": "sku_dimensional_scale_matrix.csv",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "d3730c3a91e59a291c678cf6ede5a0ce876e3d5a63949230b6a572c5f8c9ebfa",
-          "size_bytes": 618,
+          "sha256_digest": "012ed41c614d2fcf4e5945d09b7456b887ac17dfa519c9ff3b889c4a7b5b92e0",
+          "size_bytes": 612,
           "present_on_disk": true,
           "mime_type": "text/csv"
         },
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "fe9c5f281a366bd8c150b00a719f2b63c6685d1d9dbdc1fbadee422209ccba6a",
+          "sha256_digest": "e12806b05eab45db244895e7e6966fc25a1ce059d95d59d7f78268bd2213a47c",
           "size_bytes": 2016,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16082,8 +16082,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "b90c8048d4089035108e8af15c9f0f91e0d947dd391f8315b659c7f62c048355",
-          "size_bytes": 2851652,
+          "sha256_digest": "e7202ef2c07ba562928e479b4d09ce6c3cad8dfb5989290e1b3361f337be48d2",
+          "size_bytes": 2855009,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -16449,7 +16449,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-47157fa6 | SC01 | tier=campaign_2_year | assets=223 | oxum=6011981.223 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-ca1aa39a | SC01 | tier=campaign_2_year | assets=223 | oxum=6016223.223 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Architectural Sanctuary Sanctuary",
@@ -18958,7 +18958,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "726fda5a178ac80e0ea690b8742a62288f559572f12c85ed6dfdff43bbf9065f"
+      "rollback_snapshot_sha256": "6a8c420b9caad6ee566102c05203949b1ffa6b08fba7aa5dea646789de70f525"
     },
     "master_dco_matrix": {
       "project_title": "Solarpunk Architectural Sanctuary Featur",
@@ -20222,7 +20222,7 @@
       "crew_comms_token": "[CREW_COMMS: id=CRW-ARCH-EFFC693A | headcount=8 | payroll=$35,535.00/$46,930.00 | ot=13.0% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
     },
     "master_product_packshot": {
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=75.5px | max_drift=1.96% | ocr_passed=True]",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=51.3px | max_drift=0.61% | ocr_passed=True]",
       "sku_catalog": [
         {
           "sku_id": "SKU-ARCH-01",
@@ -20288,30 +20288,30 @@
         {
           "scene_id": "SC01",
           "sku_id": "SKU-ARCH-01",
-          "angle_zone": "macro_texture_detail",
-          "projected_label_height_px": 78.35,
-          "scale_drift_pct": 1.96,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 53.28,
+          "scale_drift_pct": 0.61,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "matte_ceramic",
-          "packshot_lock_note": "Locked SKU-ARCH-01 (240x165x240mm) via <image_2>; 35mm @ 1.50m yields 78.3px label height (gate >= 18.0px), Fresnel F0=0.054 (matte_ceramic @ 3800K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=macro_texture_detail | label_px=78.3px | drift=1.96% | containment=100.0% | shader=matte_ceramic | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-ARCH-01 (240x165x240mm) via <image_2>; 35mm @ 1.50m yields 53.3px label height (gate >= 18.0px), Fresnel F0=0.054 (matte_ceramic @ 3800K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=front_ortho_label | label_px=53.3px | drift=0.61% | containment=100.0% | shader=matte_ceramic | status=legible_locked]"
         },
         {
           "scene_id": "SC02",
           "sku_id": "SKU-ARCH-02",
-          "angle_zone": "macro_texture_detail",
-          "projected_label_height_px": 75.45,
-          "scale_drift_pct": 1.88,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 51.31,
+          "scale_drift_pct": 0.53,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "brushed_titanium",
-          "packshot_lock_note": "Locked SKU-ARCH-02 (310x98x195mm) via <image_2>; 35mm @ 1.50m yields 75.5px label height (gate >= 18.0px), Fresnel F0=0.786 (brushed_titanium @ 3800K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.88% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-ARCH-02 (310x98x195mm) via <image_2>; 35mm @ 1.50m yields 51.3px label height (gate >= 18.0px), Fresnel F0=0.786 (brushed_titanium @ 3800K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=front_ortho_label | label_px=51.3px | drift=0.53% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
         }
       ],
-      "min_projected_label_px": 75.45,
-      "max_scale_drift_pct": 1.96,
+      "min_projected_label_px": 51.31,
+      "max_scale_drift_pct": 0.61,
       "ocr_legibility_passed": true,
       "pbr_calibration_summary": "Arch=architectural_sanctuary | MAT-01-CERAMIC[matte_ceramic: IOR=1.48, Pr=0.68, Pm=0.02, F0=0.054, 3800K]; MAT-02-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.34, Pm=0.92, F0=0.786, 3800K]; MAT-03-TEXTILE[satin_textile: IOR=1.42, Pr=0.58, Pm=0.00, F0=0.030, 3800K]"
     },
@@ -20628,7 +20628,7 @@
         "crew_comms_descriptor": "[CREW_COMMS: SC01 | headcount=8 | ot=13.0% | ch=8 | turnaround=ok]",
         "packshot_lookdev_compliant": true,
         "packshot_lookdev_reward": 1.0,
-        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=macro_texture_detail | label_px=78.3px | drift=1.96% | containment=100.0% | shader=matte_ceramic | status=legible_locked]",
+        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC01 | sku=SKU-ARCH-01 | zone=front_ortho_label | label_px=53.3px | drift=0.61% | containment=100.0% | shader=matte_ceramic | status=legible_locked]",
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC01 | direct=$92,697.57 | po=$55,516.93 | qual=$33,881.06 | tranche=award_pre_prod_50]",
@@ -20637,8 +20637,8 @@
         "shutter_angle_reward": 5.0,
         "craft_camera_configured": true,
         "image_refs_detected": [
-          "<image_2>",
-          "<image_1>"
+          "<image_1>",
+          "<image_2>"
         ]
       },
       "drone_flight_compliant": false,
@@ -20840,7 +20840,7 @@
         "crew_comms_descriptor": "[CREW_COMMS: SC02 | headcount=8 | ot=13.0% | ch=8 | turnaround=ok]",
         "packshot_lookdev_compliant": true,
         "packshot_lookdev_reward": 1.0,
-        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=macro_texture_detail | label_px=75.5px | drift=1.88% | containment=100.0% | shader=brushed_titanium | status=legible_locked]",
+        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC02 | sku=SKU-ARCH-02 | zone=front_ortho_label | label_px=51.3px | drift=0.53% | containment=100.0% | shader=brushed_titanium | status=legible_locked]",
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC02 | direct=$110,448.17 | po=$66,147.83 | qual=$40,368.93 | tranche=award_pre_prod_50]",
@@ -20897,9 +20897,9 @@
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "443e651c-fc1d-48a4-be82-5a5cbde9bd34",
+    "session_id": "b06c308f-4bcc-4d4e-9c5f-891bb3108317",
     "project_title": "Solarpunk Architectural Sanctuary Featur",
-    "timestamp": "2026-12-08T12:00:38.747108+00:00",
+    "timestamp": "2026-12-08T15:17:46.631213+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -20909,62 +20909,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-08T12:00:38.747125+00:00",
-        "end_time": "2026-12-08T12:00:38.747616+00:00",
+        "start_time": "2026-12-08T15:17:46.631232+00:00",
+        "end_time": "2026-12-08T15:17:46.631725+00:00",
         "duration_ms": 0.49,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-08T12:00:38.747630+00:00",
-        "end_time": "2026-12-08T12:00:38.784276+00:00",
-        "duration_ms": 36.65,
+        "start_time": "2026-12-08T15:17:46.631741+00:00",
+        "end_time": "2026-12-08T15:17:46.675958+00:00",
+        "duration_ms": 44.22,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-08T12:00:38.784524+00:00",
-        "end_time": "2026-12-08T12:00:38.786115+00:00",
-        "duration_ms": 1.59,
+        "start_time": "2026-12-08T15:17:46.676242+00:00",
+        "end_time": "2026-12-08T15:17:46.678156+00:00",
+        "duration_ms": 1.91,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-08T12:00:38.786131+00:00",
-        "end_time": "2026-12-08T12:00:38.786813+00:00",
-        "duration_ms": 0.68,
+        "start_time": "2026-12-08T15:17:46.678186+00:00",
+        "end_time": "2026-12-08T15:17:46.679018+00:00",
+        "duration_ms": 0.83,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-08T12:00:38.786826+00:00",
-        "end_time": "2026-12-08T12:00:38.799079+00:00",
-        "duration_ms": 12.25,
+        "start_time": "2026-12-08T15:17:46.679034+00:00",
+        "end_time": "2026-12-08T15:17:46.691838+00:00",
+        "duration_ms": 12.8,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-08T12:00:38.799090+00:00",
-        "end_time": "2026-12-08T12:00:38.799095+00:00",
-        "duration_ms": 0.0,
+        "start_time": "2026-12-08T15:17:46.691858+00:00",
+        "end_time": "2026-12-08T15:17:46.691864+00:00",
+        "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-08T12:00:38.799101+00:00",
-        "end_time": "2026-12-08T12:00:38.858363+00:00",
-        "duration_ms": 59.26,
+        "start_time": "2026-12-08T15:17:46.691871+00:00",
+        "end_time": "2026-12-08T15:17:46.756475+00:00",
+        "duration_ms": 64.6,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-08T12:00:39.132610+00:00",
-        "end_time": "2026-12-08T12:00:39.405646+00:00",
-        "duration_ms": 273.04,
+        "start_time": "2026-12-08T15:17:47.077060+00:00",
+        "end_time": "2026-12-08T15:17:47.405897+00:00",
+        "duration_ms": 328.84,
         "details": {}
       }
     ],
-    "total_duration_ms": 383.96,
+    "total_duration_ms": 453.7,
     "audit_summary": {
       "estimated_total_compute_usd": 5.2504,
       "render_budget_ceiling_usd": 50.0,
@@ -21088,10 +21088,10 @@
       "crew_overtime_share_pct": 13.04,
       "crew_turnaround_ok": true,
       "walkie_channels_assigned": 8,
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=75.5px | max_drift=1.96% | ocr_passed=True]",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=51.3px | max_drift=0.61% | ocr_passed=True]",
       "packshot_sku_count": 2,
-      "packshot_min_label_px": 75.45,
-      "packshot_scale_drift_pct": 1.96,
+      "packshot_min_label_px": 51.31,
+      "packshot_scale_drift_pct": 0.61,
       "packshot_pbr_ior": 1.48,
       "packshot_ocr_passed": true,
       "production_finance_token": "[FINANCE_LEDGER: aicp=$203,145.74 | po=$121,664.76 | trough=$52,906.97 | rebate_net=$14,463.75 (ca_on_opstc) | liquidity_ok=True]",
@@ -21224,10 +21224,10 @@
       "crew_overtime_share_pct": 13.04,
       "crew_turnaround_ok": true,
       "walkie_channels_assigned": 8,
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=75.5px | max_drift=1.96% | ocr_passed=True]",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=51.3px | max_drift=0.61% | ocr_passed=True]",
       "packshot_sku_count": 2,
-      "packshot_min_label_px": 75.45,
-      "packshot_scale_drift_pct": 1.96,
+      "packshot_min_label_px": 51.31,
+      "packshot_scale_drift_pct": 0.61,
       "packshot_pbr_ior": 1.48,
       "packshot_ocr_passed": true,
       "production_finance_token": "[FINANCE_LEDGER: aicp=$203,145.74 | po=$121,664.76 | trough=$52,906.97 | rebate_net=$14,463.75 (ca_on_opstc) | liquidity_ok=True]",
@@ -21238,10 +21238,10 @@
       "finance_liquidity_ok": true
     },
     "artifact_checksums": {
-      "production_bundle.json": "7ded95f860252b0fb682159162f34ce6f1a90ca219e102883d2665285ba460f5",
-      "storyboard_preview.html": "b90c8048d4089035108e8af15c9f0f91e0d947dd391f8315b659c7f62c048355",
-      "council_report.json": "291ee1a2df8c493125305bd6bd7a1e5f139cfc15fea357b90bf884b0ff82a57d",
-      "council_report.md": "1f116c63e4ee190a79901e3c707733ac7fdda91ef8743afa9f8a272cd2f53126",
+      "production_bundle.json": "b285ba8448b7253c50c198802fa24202bf2d5629c75d90f0a3ca6ed3d5d222a4",
+      "storyboard_preview.html": "e7202ef2c07ba562928e479b4d09ce6c3cad8dfb5989290e1b3361f337be48d2",
+      "council_report.json": "968611380cd90b00c4b9c8cedb2c205da5af226565e7dd63612000da4fea50ed",
+      "council_report.md": "86babb5e675731027164181fc96e94f6b1120f2d7506ac5a3f31dd152c789b39",
       "timeline.edl": "992030a649f2f03be9e93796792424642142632c24925afe0436b5e8d0bbaa4c",
       "sequence.fcpxml": "ba64b8e54570a1bb8b718f6b3fd2e03b6fc7869fa75d7f3ded88b9d298a6a8f1",
       "shot_list.csv": "9f952d7eebeece6c9defba91fda2c08472817a40655e695c179c92680da9dd21",
@@ -21293,8 +21293,8 @@
       "film_emulation_spec.json": "efa4d4949ea3a61ac7fe6afbed25da2c1e4a074573284b607c79d6731b2c8467",
       "film_stock_shader.dctl": "255ff7cb535010d280ebb1368d92450844b9f34a28bcdbbdf9848a2dbdb93ee2",
       "film_stock.ale": "9e8d53c9eb129c3f2b533f94d1b89f6870397b45fca0189c697babea1e936bfe",
-      "slate_manifest.json": "fe9c5f281a366bd8c150b00a719f2b63c6685d1d9dbdc1fbadee422209ccba6a",
-      "asc_mhl_manifest.xml": "c1430fb381c2b5b030902b8e3b50439873159da43731a8fae6e39bc6cf3576b8",
+      "slate_manifest.json": "e12806b05eab45db244895e7e6966fc25a1ce059d95d59d7f78268bd2213a47c",
+      "asc_mhl_manifest.xml": "bc2d8b0f2b5fd591bbc4a8a62b3139e65fb219cdcec70235c2429f227f054f5b",
       "clapper_slate_log.csv": "d93f399d115ca9452a9d32c3271e8c5329faeb6e5043fb1050d2fdb6973bfef6",
       "sound_sync.ale": "159bfded9e1cefa099793218ea2e23b8b1362c99c131d24b6ec54da650d55781",
       "flight_path.kml": "a2f8ac7f2eac7b5f42d4285a7d80dbd1ea92b62bdc8d20417e2f3c2795eb69f3",
@@ -21349,8 +21349,8 @@
       "broadcast_supers.ass": "3fa218ffac18185bd88e95c29f792cda3794ef1291858e95916bb06b1307c12e",
       "brand_endcard_spec.md": "2978728f8e2a0df193728563edff1a60f95678ed3e6f2a50b2579e188482b990",
       "production_timeline.otio": "bd427a7276cdc92a75dd50e8dff6443cb9850402bf98e28d174e583c541e23fe",
-      "coherence_matrix.json": "eb9070cc48ab0b8da7bb24e15bb8a1df575c76b543afd4e0f4d1503e541bbb2e",
-      "coherence_readiness_report.md": "d2297327c5c05e27df39971a84c6c17be6d5eb347a3847020f105cf7a27f6b36",
+      "coherence_matrix.json": "2b509707654a7c17f6b47d2729e3db1f571abc4e78f875383044bbfc7302eb0b",
+      "coherence_readiness_report.md": "20d6770c168ff2a7c09cd057afd273c3b9ac2d0480050e6fb0d5ec511c17690e",
       "render_job_manifest.json": "45f07f3c0b96a543b3b5f8b3f7922567f66f02c47ec8bec233058b5078ddf119",
       "take_qa_scorecard.csv": "e6574a55555186e9d7ed3bdd88c1bcb0625fbb85b09142375a0ed6120a678bfc",
       "rough_cut_assembly.sh": "0f46ab84e5104307a2f8cdcc6df20803fc4df0d78311c7dab11a9d08327f7eb6",
@@ -21368,11 +21368,11 @@
       "color_continuity_scopes.json": "139843be8608336fa8b1030877063cb101840aa70894e341a47b4462a6d8a977",
       "shot_match_cdl_deltas.csv": "13b5a59a2dd6a0efcdcb0fedacd12d289aab88f780a57cd4bcf4145b34227531",
       "finishing_scopes_qc.md": "8e836f8eb4f6695caf7e1832cbad13cc4f115f8844161ae733b7c4440b7f332e",
-      "archive_vault_manifest.json": "f48a8f114f640ccb277b62ec783af1cc384050417fe6e48986caf55ceb27a51b",
+      "archive_vault_manifest.json": "acf3241378762485213a4f88ca2482be055a404eb00cf74e5cd3fb94a8b64ade",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "2be9e3d723ee03c10e12cd492091409fab511c12339f62c8921e0bf63b636d9f",
-      "manifest-sha256.txt": "7525ed24b0c003e7916e55324a857158b58b053d986eb995b53bd757dab76357",
-      "agency_delivery_readme.md": "a83bc7f8f1fa73f0a214ab464cbabcd06a66677e806182d616306b5ec7584b90",
+      "bag-info.txt": "a6dd78b3bff95224431012c0366874cb8eae7a6107204c5db84bb60abb1384b1",
+      "manifest-sha256.txt": "49b62a52db1f9c61aa6009c01c2e4d674c079b4c8ba86e5784b3db83b10262f3",
+      "agency_delivery_readme.md": "749d7ac16c1ed441717c3260fcd5c8c2ed1ceaeb8527edbb52c64b6f320b12ad",
       "location_scout_manifest.json": "77521fdbd4cba26b3aaec9069d6fc3ddbad2afb26165b10e7e9a0623b03bae52",
       "solar_shoot_windows.csv": "56a9518ed4357bac7656b9ef3c1a216dc54683ef46b6f54cc12e960655ae2e04",
       "tech_scout_report.md": "5d9fa8f30b84446a58babfeb1cf33e38b8046e6970f267360fff14c02c89b2e2",
@@ -21414,10 +21414,10 @@
       "conform_reconciliation_edl.edl": "772d9317ef9b956d01bde1be83c3fbb86de84ed2aa0a6edd85fc48afcf34fe1b",
       "channel_trafficking_matrix.csv": "a58a84a462d9468c07ab601443fcbb9f1558f44bf186c0877cab6cdf8528ab5d",
       "editorial_conform_brief.md": "f9821d5683e18ec4f044c08eda3b4aa335facc9800066c3f683d5818e1079a4e",
-      "brand_revision_manifest.json": "6fab3cd04507241db8ba36c3be0be24c9e018a9e2c0cba88463b4ea5e621eb01",
+      "brand_revision_manifest.json": "50bba2595a1be6f0ad07a9ce683a989528b0be527122e36deb31e0ff4f3e2998",
       "brand_safety_scorecard.csv": "e3a435e41b358b0c5fa6d0fc42abdcc995227e4263825971896ef2f0fadbdbb2",
-      "revision_patch_audit.md": "262bbca971f2de398b83b0584eb8dddfbd7f8f4fcff7d018595ce47276be8f42",
-      "revision_patch_bundle.patch.json": "9e66b456f30af25f987b56475a7e6fa8764ac5c3258982a3bdf676e265076ed6",
+      "revision_patch_audit.md": "879870f5edffa6c58c5eac2a57816a9f916f110632ea20b6ffbc674b2903589e",
+      "revision_patch_bundle.patch.json": "86765660d244477256ef4a50c8d26198171ca183b40b0a767c7964c1e74dc008",
       "dco_campaign_matrix.json": "96679dfd68ee4f7e78b00988ef3c953eb39c223058eeca40aeb2f9bec47b0cf0",
       "dco_trafficking_feed.csv": "e073ee3b2105ec0fae6c338834f1e4e4271a2f2a44b0be2b860f26d69ed84e14",
       "dco_variant_assembly.fcpxml": "f7586a4ed01839f8631a792f90a92884ee31f083e2032477985c4dd4352ca356",
@@ -21442,16 +21442,16 @@
       "crew_deal_memos_overtime.csv": "83e5e6d160270dd4f671a1f56915ce455b85dca3e4909b8c0849de80a4294a02",
       "walkie_ifb_channel_plan.csv": "a67cd8a82c6b703b6a970d4eb39e057b5fa4aa288c6ee953ee1d1d5f1341329f",
       "crew_wrap_payroll_summary.md": "86e70ce47f5aebefa40c9fba05dc1f99d3faa01810b49c0a35d2d3b669c3a625",
-      "product_packshot_manifest.json": "8d1ceead93832767c1c9f8951bdb380f012beec665eeb5c095d20bf5b3af6497",
-      "sku_dimensional_scale_matrix.csv": "d3730c3a91e59a291c678cf6ede5a0ce876e3d5a63949230b6a572c5f8c9ebfa",
-      "pbr_shader_lookdev.mtl": "82f3aca47ebaf33525c42ff6970358ac249961eb56bf635905fa19eab2b7a314",
-      "packshot_qc_brief.md": "f9dbeabca643caa42865bdfb741e1a30d3185474648440377cb4ca6ee10d842d",
+      "product_packshot_manifest.json": "38d0f5adc964eb192faacb1e4b16dbe52cafcd8cdcfe0f4d46808925ec7dbda8",
+      "sku_dimensional_scale_matrix.csv": "012ed41c614d2fcf4e5945d09b7456b887ac17dfa519c9ff3b889c4a7b5b92e0",
+      "pbr_shader_lookdev.mtl": "090761e4ee48fbc76a0705aa37cbecc9c32c99a6e78cd7e05dae4b53051e6f05",
+      "packshot_qc_brief.md": "fe2c658d664f96fb3225b98b63cb838bff6d76d2e3ac3383c4237bcbd8f81175",
       "production_finance_manifest.json": "8506532335df854c00682605c313b1c78b9040eb537518361fc1ea0a92b27bf8",
       "po_encumbrance_ledger.csv": "6b3948c3b2b9f7e77c93aa86e5502373dbbb0aa883571f2504797859de5ae102",
       "milestone_invoice_schedule.csv": "26f8a40ed2cba581e6e4f13f8132cbd96fc1def01ca594cf482ab9e70a8a9e44",
-      "cashflow_ledger_qbo.iif": "893da9c3f5e10bfe2e975f61cd6b9fe9d268101c537a9f2b7028f5fb444d1c44",
+      "cashflow_ledger_qbo.iif": "102ce999db38d0f2e85916fb275cb50d733f0d8143c260f35c0b9b318a91ee48",
       "tax_incentive_rebate_report.md": "59eda65655ce1072b916a20bd480cb5d39a1c4ad5936ce2e9d3c15f528f3b2df",
-      "council_audit_report.json": "291ee1a2df8c493125305bd6bd7a1e5f139cfc15fea357b90bf884b0ff82a57d",
+      "council_audit_report.json": "968611380cd90b00c4b9c8cedb2c205da5af226565e7dd63612000da4fea50ed",
       "storyboards/anchor1_character_turnaround.svg": "9dd047344bc05a328dc994056be2b82e5e8cacf07325a8c6927a5ccab01cadff",
       "storyboards/anchor2_environment_master.svg": "80a0fb2ebe918241aa3e9ae74249335c4d21b7aeed62da444b86b66ead4c2293",
       "storyboards/anchor3_scene_1_keyframe.svg": "947d6d5380ec25dffe62c6f15c49348d747e2e51405cc8b446c8482bfeac20ff",
@@ -21471,7 +21471,7 @@
   "council_report": {
     "version": "2.30.0",
     "project_title": "Solarpunk Architectural Sanctuary Featur",
-    "timestamp": "2026-12-08T12:00:39.398614+00:00",
+    "timestamp": "2026-12-08T15:17:47.397680+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -22678,14 +22678,14 @@
           {
             "severity": "info",
             "category": "product_packshot_schema",
-            "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=75.5px, max_drift=1.96%, ocr_passed=True).",
+            "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=51.3px, max_drift=0.61%, ocr_passed=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "sku_count": 2,
               "shader_count": 3,
-              "min_projected_label_px": 75.45,
-              "max_scale_drift_pct": 1.96,
+              "min_projected_label_px": 51.31,
+              "max_scale_drift_pct": 0.61,
               "ocr_legibility_passed": true
             }
           },
@@ -23134,7 +23134,7 @@
           {
             "severity": "info",
             "category": "product_packshot_schema_compliance",
-            "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=75.5px, max_drift=1.96%).",
+            "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=51.3px, max_drift=0.61%).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -24019,15 +24019,15 @@
           {
             "severity": "info",
             "category": "domain_product_packshot_calibration",
-            "message": "Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=75.5px, drift=1.96% <= 3.50%).",
+            "message": "Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=51.3px, drift=0.61% <= 3.50%).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "domain": "architectural_sanctuary",
               "sku_count": 2,
               "shader_count": 3,
-              "min_projected_label_px": 75.45,
-              "max_scale_drift_pct": 1.96,
+              "min_projected_label_px": 51.31,
+              "max_scale_drift_pct": 0.61,
               "max_scale_drift_target_pct": 3.5,
               "ocr_legibility_passed": true
             }
@@ -24808,7 +24808,7 @@
           {
             "severity": "info",
             "category": "ux_product_packshot_readiness",
-            "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=75.5px, max_drift=1.96%).",
+            "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=51.3px, max_drift=0.61%).",
             "remediation": null,
             "suggested_fix": null,
             "details": null

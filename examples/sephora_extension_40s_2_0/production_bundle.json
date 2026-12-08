@@ -154,7 +154,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage"
         },
-        "omni_prose_prompt": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stiletto boots, her eyes adorned with vivid holographic emerald eyeshadow. Maya's stride preserves forward kinetic momentum conservation and continuous physical inertia with crisp ground contact. Neon signage from vintage clubs reflects across the wet asphalt with genuine physical reflections as an iconic red London bus streaks past in the background with wet asphalt tire hiss. Maya approaches the glowing glass facade of a SEPHORA flagship, her heels clicking crisply against the stones with unyielding physical gravity. Synchronized diegetic audio features rhythmic stiletto clicks, wet tire hisses, city rain mist, and a skipping 138 BPM UK Garage drum rhythm, ending as Maya extends her hand to push open the store entrance. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Soho Approach: Smooth glide \" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=weathered@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC01 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=1697037668 | qa=94.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC01 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC01 | window=18:00 - 19:00 (Blue/Night) | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC01 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+6.00 | attn_eff=85.5 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC01 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-LUXF0720006H-7A064E | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.94 | flicker=0.06 | anchors=1 | verdict=locked]. [CREW_COMMS: SC01 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=silhouette_rim | label_px=59.7px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$96,499.40 | po=$62,299.04 | qual=$40,923.03 | tranche=award_pre_prod_50]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: INT. NIGHT (Green Strip), 6/8 pgs, Location: THE SOHO APPROACH, Cast: 1, Props: glass]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 1, Take 1, Roll A01/SR01, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:00:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=e58cd2ad]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=12.4 | dE2000=1.68 | ev_delta=+0.03EV | status=matched].",
+        "omni_prose_prompt": "A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya matching <image_1>, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stiletto boots, her eyes adorned with vivid holographic emerald eyeshadow. Maya's stride preserves forward kinetic momentum conservation and continuous physical inertia with crisp ground contact. Neon signage from vintage clubs reflects across the wet asphalt with genuine physical reflections as an iconic red London bus streaks past in the background with wet asphalt tire hiss. Maya approaches the glowing glass facade of a SEPHORA flagship, her heels clicking crisply against the stones with unyielding physical gravity. Synchronized diegetic audio features rhythmic stiletto clicks, wet tire hisses, city rain mist, and a skipping 138 BPM UK Garage drum rhythm, ending as Maya extends her hand to push open the store entrance. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Soho Approach: Smooth glide \" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=weathered@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC01 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=1697037668 | qa=94.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC01 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC01 | window=18:00 - 19:00 (Blue/Night) | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC01 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+6.00 | attn_eff=85.5 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC01 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-LUXF0720006H-7A064E | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.94 | flicker=0.06 | anchors=1 | verdict=locked]. [CREW_COMMS: SC01 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.77% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$96,499.40 | po=$62,299.04 | qual=$40,923.03 | tranche=award_pre_prod_50]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: INT. NIGHT (Green Strip), 6/8 pgs, Location: THE SOHO APPROACH, Cast: 1, Props: glass]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 1, Take 1, Roll A01/SR01, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:00:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=e58cd2ad]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=12.4 | dE2000=1.68 | ev_delta=+0.03EV | status=matched].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -2378,14 +2378,14 @@
         "packshot_lock_spec": {
           "scene_id": "SC01",
           "sku_id": "SKU-LUX-01",
-          "angle_zone": "silhouette_rim",
-          "projected_label_height_px": 59.68,
-          "scale_drift_pct": 1.45,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 72.86,
+          "scale_drift_pct": 0.77,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "brushed_titanium",
-          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 59.7px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=silhouette_rim | label_px=59.7px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 72.9px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.77% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
         },
         "finance_allocation_spec": {
           "scene_id": "SC01",
@@ -2430,7 +2430,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage"
         },
-        "omni_prose_prompt": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both models advance. The lighting shifts dynamically from wet moody London night into brilliant 5600K diffused beauty lighting bouncing off black-lacquered mirrored aisles. Model Kaelen from <image_2>, wearing a tailored charcoal blazer with chalk-white striped cuffs, steps smoothly into frame alongside her. Kaelen flicks open a gold lipstick case with a crisp mechanical snap, smiling as Maya whispers: 'London, wake up.' The 138 BPM music drops into a heavy Moog bassline as both models strut in side-by-side synchronization down the central cosmetics corridor with rigid physical postures. One continuous shot, no jump cuts. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Store Transition: Heavy drap\" @ 10.10-13.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=damaged@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC02 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T1 | seed=111941104 | qa=94.2 | status=qa_passed] [FRAME-ANCHOR: S01->S02 | end_frame=End_Frame_01.png | luma_drift=1.7% | locked=True]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC02 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC02 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC02 | window=18:00 - 19:00 (Blue/Night) | noise=43.3dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC02 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+9.36 | attn_eff=72.8 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC02 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-LUXF0720006H-7A064E | role=body | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.94 | flicker=0.07 | anchors=2 | verdict=locked]. [CREW_COMMS: SC02 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=1.45% | containment=100.0% | shader=translucent_amber | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$91,329.79 | po=$58,961.59 | qual=$38,730.72 | tranche=award_pre_prod_50]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: INT. NIGHT (Green Strip), 5/8 pgs, Location: WITHOUT MISSING A BEAT, Cast: 1, Props: glass]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 2, Take 1, Roll A02/SR02, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:10:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=CU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=3162f1c2]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC02 | std=p3_d65 | avg_ire=12.6 | dE2000=1.68 | ev_delta=+0.03EV | status=matched].",
+        "omni_prose_prompt": "The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, continuing at 1.0x real-time speed. The unbroken camera preserves continuous kinetic momentum conservation and physical inertia as both models advance. The lighting shifts dynamically from wet moody London night into brilliant 5600K diffused beauty lighting bouncing off black-lacquered mirrored aisles. Model Kaelen from <image_2>, wearing a tailored charcoal blazer with chalk-white striped cuffs, steps smoothly into frame alongside her. Kaelen flicks open a gold lipstick case with a crisp mechanical snap, smiling as Maya whispers: 'London, wake up.' The 138 BPM music drops into a heavy Moog bassline as both models strut in side-by-side synchronization down the central cosmetics corridor with rigid physical postures. One continuous shot, no jump cuts. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Store Transition: Heavy drap\" @ 10.10-13.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=damaged@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC02 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T1 | seed=111941104 | qa=94.2 | status=qa_passed] [FRAME-ANCHOR: S01->S02 | end_frame=End_Frame_01.png | luma_drift=1.7% | locked=True]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC02 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC02 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC02 | window=18:00 - 19:00 (Blue/Night) | noise=43.3dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC02 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+9.36 | attn_eff=72.8 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC02 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-LUXF0720006H-7A064E | role=body | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.94 | flicker=0.07 | anchors=2 | verdict=locked]. [CREW_COMMS: SC02 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.61% | containment=100.0% | shader=translucent_amber | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$91,329.79 | po=$58,961.59 | qual=$38,730.72 | tranche=award_pre_prod_50]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: INT. NIGHT (Green Strip), 5/8 pgs, Location: WITHOUT MISSING A BEAT, Cast: 1, Props: glass]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 2, Take 1, Roll A02/SR02, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:10:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=CU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=3162f1c2]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC02 | std=p3_d65 | avg_ire=12.6 | dE2000=1.68 | ev_delta=+0.03EV | status=matched].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -4666,12 +4666,12 @@
           "sku_id": "SKU-LUX-02",
           "angle_zone": "front_ortho_label",
           "projected_label_height_px": 77.14,
-          "scale_drift_pct": 1.45,
+          "scale_drift_pct": 0.61,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "translucent_amber",
           "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 77.1px label height (gate >= 18.0px), Fresnel F0=0.045 (translucent_amber @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=1.45% | containment=100.0% | shader=translucent_amber | status=legible_locked]"
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.61% | containment=100.0% | shader=translucent_amber | status=legible_locked]"
         },
         "finance_allocation_spec": {
           "scene_id": "SC02",
@@ -4716,7 +4716,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage"
         },
-        "omni_prose_prompt": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and physical inertia as the shopping bag swings forward. In one fluid motion without stopping her stride, she picks up the iconic black-and-white striped SEPHORA shopping bag from <image_3> by its braided black rope handles. The bag swings forward in a controlled arc, its sharp paper folds and clean monochrome stripes catching the overhead beauty lights with pristine geometric rigidity and natural fabric weight. Kaelen pivots smoothly in the background, examining a shimmering powder compact. Synchronized diegetic audio features the crisp rustle of thick luxury paper, rope handle tension, stiletto clicks echoing on mirrored tiles, and a building bassline with white-noise sweeps. One continuous shot, no jump cuts. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Product Flourish: Catching t\" @ 20.10-23.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=damaged@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC03 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC03 | take=SC03_T1 | seed=91244029 | qa=94.0 | status=qa_passed] [FRAME-ANCHOR: S02->S03 | end_frame=End_Frame_02.png | luma_drift=3.0% | locked=True]. [TREATMENT-BEAT: SC03 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC03 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC03 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC03 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC03 | window=16:00 - 18:00 | noise=44.1dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC03 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC03 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC03 | winner=SC03_V_C(conflict_reconciled) | lift=+2.99 | attn_eff=93.0 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC03 | 1/8pp | 100% cov | Roll SC03_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC03 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC03 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC03 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_003_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC03 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC03 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC03 | campaign=DCO-LUXF0720006H-7A064E | role=offer | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC03 | sim=0.94 | flicker=0.07 | anchors=2 | verdict=locked]. [CREW_COMMS: SC03 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=macro_texture_detail | label_px=107.1px | drift=1.45% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]. [FINANCE_LEDGER: SC03 | direct=$96,499.40 | po=$62,299.04 | qual=$40,923.03 | tranche=rough_cut_25]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: INT. DAY (White Strip), 5/8 pgs, Location: CONTROLLED ARC, Cast: 1, Props: camera]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 3, Take 1, Roll A03/SR03, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:20:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=ac0158c8]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC03 | std=p3_d65 | avg_ire=13.3 | dE2000=1.70 | ev_delta=+0.08EV | status=matched].",
+        "omni_prose_prompt": "The camera continues its unbroken vertical tracking movement at 1.0x real-time speed, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. Maya's fluid stride preserves continuous kinetic momentum conservation and physical inertia as the shopping bag swings forward. In one fluid motion without stopping her stride, she picks up the iconic black-and-white striped SEPHORA shopping bag from <image_3> by its braided black rope handles. The bag swings forward in a controlled arc, its sharp paper folds and clean monochrome stripes catching the overhead beauty lights with pristine geometric rigidity and natural fabric weight. Kaelen pivots smoothly in the background, examining a shimmering powder compact. Synchronized diegetic audio features the crisp rustle of thick luxury paper, rope handle tension, stiletto clicks echoing on mirrored tiles, and a building bassline with white-noise sweeps. One continuous shot, no jump cuts. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Product Flourish: Catching t\" @ 20.10-23.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=damaged@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC03 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC03 | take=SC03_T1 | seed=91244029 | qa=94.0 | status=qa_passed] [FRAME-ANCHOR: S02->S03 | end_frame=End_Frame_02.png | luma_drift=3.0% | locked=True]. [TREATMENT-BEAT: SC03 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC03 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC03 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC03 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC03 | window=16:00 - 18:00 | noise=44.1dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC03 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC03 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC03 | winner=SC03_V_C(conflict_reconciled) | lift=+2.99 | attn_eff=93.0 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC03 | 1/8pp | 100% cov | Roll SC03_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC03 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC03 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC03 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_003_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC03 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC03 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC03 | campaign=DCO-LUXF0720006H-7A064E | role=offer | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC03 | sim=0.94 | flicker=0.07 | anchors=2 | verdict=locked]. [CREW_COMMS: SC03 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.61% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]. [FINANCE_LEDGER: SC03 | direct=$96,499.40 | po=$62,299.04 | qual=$40,923.03 | tranche=rough_cut_25]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: INT. DAY (White Strip), 5/8 pgs, Location: CONTROLLED ARC, Cast: 1, Props: camera]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 3, Take 1, Roll A03/SR03, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:20:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=ac0158c8]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC03 | std=p3_d65 | avg_ire=13.3 | dE2000=1.70 | ev_delta=+0.08EV | status=matched].",
         "s3d_spec": {
           "scene_number": 3,
           "camera_spec": {
@@ -6949,14 +6949,14 @@
         "packshot_lock_spec": {
           "scene_id": "SC03",
           "sku_id": "SKU-LUX-01",
-          "angle_zone": "macro_texture_detail",
-          "projected_label_height_px": 107.14,
-          "scale_drift_pct": 1.45,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 72.86,
+          "scale_drift_pct": 0.61,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "borosilicate_glass",
-          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 107.1px label height (gate >= 18.0px), Fresnel F0=0.041 (borosilicate_glass @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=macro_texture_detail | label_px=107.1px | drift=1.45% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 72.9px label height (gate >= 18.0px), Fresnel F0=0.041 (borosilicate_glass @ 4400K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.61% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]"
         },
         "finance_allocation_spec": {
           "scene_id": "SC03",
@@ -7001,7 +7001,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage"
         },
-        "omni_prose_prompt": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical inertia before snapping into the final static freeze-frame. Maya holds the bag firmly at chest height as she reaches the outdoor threshold once more, glancing over her shoulder directly into the lens. At second 38, all motion snaps into an immaculate high-fashion freeze-frame on the crisp bag with unyielding geometric precision, with Maya's scarlet trench and the glowing store interior blurring into lush bokeh behind. Synchronized audio hits a climactic percussion impact and cuts instantly to dead silence, leaving only a single crisp SNAP and a faint decaying sub-bass hum. One continuous shot, no jump cuts. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Climactic Hero Lock: Smooth \" @ 30.10-33.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=activated@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC04 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:37:05 | cta=SEPHORA: London Pulse (Continuous]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC04 | take=SC04_T2 | seed=305310658 | qa=94.1 | status=qa_passed] [FRAME-ANCHOR: S03->S04 | end_frame=End_Frame_03.png | luma_drift=2.4% | locked=True]. [TREATMENT-BEAT: SC04 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC04 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC04 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC04 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC04 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC04 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC04 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC04 | winner=SC04_V_C(conflict_reconciled) | lift=+5.87 | attn_eff=82.5 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC04 | 1/8pp | 100% cov | Roll SC04_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC04 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC04 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC04 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_004_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC04 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC04 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC04 | campaign=DCO-LUXF0720006H-7A064E | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC04 | sim=0.94 | flicker=0.07 | anchors=2 | verdict=locked]. [CREW_COMMS: SC04 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=silhouette_rim | label_px=63.2px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC04 | direct=$91,329.80 | po=$58,961.58 | qual=$38,730.72 | tranche=final_master_25]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: EXT. DAY (Yellow Strip), 5/8 pgs, Location: THE CLIMACTIC HERO LOCK, Cast: 1, Props: lens]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 4, Take 1, Roll A04/SR04, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:30:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=CU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=65cd4f22]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC04 | std=p3_d65 | avg_ire=13.4 | dE2000=1.70 | ev_delta=+0.01EV | status=matched].",
+        "omni_prose_prompt": "The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag from <image_3>, locking the embossed brand logo dead-center in the vertical frame at 1.0x real-time playback speed. The smooth camera move preserves continuous kinetic momentum conservation and physical inertia before snapping into the final static freeze-frame. Maya holds the bag firmly at chest height as she reaches the outdoor threshold once more, glancing over her shoulder directly into the lens. At second 38, all motion snaps into an immaculate high-fashion freeze-frame on the crisp bag with unyielding geometric precision, with Maya's scarlet trench and the glowing store interior blurring into lush bokeh behind. Synchronized audio hits a climactic percussion impact and cuts instantly to dead silence, leaving only a single crisp SNAP and a faint decaying sub-bass hum. One continuous shot, no jump cuts. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=138 bridge=l_cut jcut=0f lcut=20f beat_offset=0f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"The Climactic Hero Lock: Smooth \" @ 30.10-33.30s | CVAA=True]. [WARDROBE-LOCK: Model Maya (The Neon Siren):LOOK_A(runway_pressed), Model Kaelen (The Shimmer Rebel):LOOK_B(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=activated@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC04 | mode_b_6step | takes=2 | dur=10s | est=$5.15]. [GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:37:05 | cta=SEPHORA: London Pulse (Continuous]. [OTIO-SYNC: frames=960 | tracks=7 | sha256=69695464d74c][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC04 | take=SC04_T2 | seed=305310658 | qa=94.1 | status=qa_passed] [FRAME-ANCHOR: S03->S04 | end_frame=End_Frame_03.png | luma_drift=2.4% | locked=True]. [TREATMENT-BEAT: SC04 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 266cd3dc-850 | SC04 | profile=ST_2067_21_App2E | cpls=10 | reuse=90.0% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC04 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [ARCHIVE-VAULT: bag=bag-216ff481 | SC04 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC04 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC04 | prims=8 | f=50.0mm | min_dist=1.26m | clearance=tight_focus_margin]. [VFX-MATCHMOVE: SC04 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC04 | winner=SC04_V_C(conflict_reconciled) | lift=+5.87 | attn_eff=82.5 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC04 | 1/8pp | 100% cov | Roll SC04_A_T02* | Hollywood Black Magic 1/8 @ T2.0 | 6.21GB]. [FOLEY-ME: SC04 | 5 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC04 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC04 | 5312W | kva=5.59 | imbal=2.8% | dmx_col=0 | co2e=2.45kg | safe=True]. [VFX_TURNOVER: shot=SH_004_010 | tier=COMP_CLEANUP | pull=1001-1260 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC04 | ad_id=LUXF0720006H | ffoa=01:00:00:00 | nle=240f | vfx=240f | delta=0f | status=locked]. [BRAND_GUARD: SC04 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/4 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC04 | campaign=DCO-LUXF0720006H-7A064E | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-8C65ECB3 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-BDB3C28A | union=SAG_AFTRA_COMMERCIAL | principals=2 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC04 | sim=0.94 | flicker=0.07 | anchors=2 | verdict=locked]. [CREW_COMMS: SC04 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.69% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC04 | direct=$91,329.80 | po=$58,961.58 | qual=$38,730.72 | tranche=final_master_25]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Executed on precision robotic motion control (MoCo) technocrane rig following calibrated 6-DOF trajectory waypoints. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 7 1 4, RT60=1.45s (Furnished Residential), Objects: obj_couture_silk_rustle (az:+15°, el:+0°, 1.8m); obj_runway_sub_bass (az:+0°, el:+10°, 12.0m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.5m-40.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: DCI-P3 D65, Peak: 1000 nits, MaxCLL: 880 nits, MaxFALL: 280 nits]. [1st AD Breakdown: EXT. DAY (Yellow Strip), 5/8 pgs, Location: THE CLIMACTIC HERO LOCK, Cast: 1, Props: lens]. [FILM_STOCK: Fuji Eterna 500T (8543), 35mm 4-perf Academy negative, ISO 500 3200K Tungsten, RMS granularity 4.0 (8.0μm dye clouds), halation glow r=7.5px intensity=0.42 (rem-jet 82%), gate weave ±0.6μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 4, Take 1, Roll A04/SR04, Cam A 24.0fps, INT NIGHT, Filter Black Pro-Mist 1/4, 180.0° Shutter, TC 01:00:30:00]. [DRONE_FLIGHT: RIG=compact_cinema_inspire3 ALT=8-20m PROFILE=architectural_fashion_sweep GIMBAL_PITCH=-12° SPEED=4.5mps WIND=6kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.48,0.44) | ease_in_out_coi | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=toward_camera scale=CU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=virtual_digital_replica synthid=true eu_art50=PASS likeness=CLEARED digest=65cd4f22]. [SAFETY_JSA: risk=moderate exclusion=4.5m hazards=2 status=MITIGATED]. [COLOR-SCOPES: SC04 | std=p3_d65 | avg_ire=13.4 | dE2000=1.70 | ev_delta=+0.01EV | status=matched].",
         "s3d_spec": {
           "scene_number": 4,
           "camera_spec": {
@@ -9237,14 +9237,14 @@
         "packshot_lock_spec": {
           "scene_id": "SC04",
           "sku_id": "SKU-LUX-02",
-          "angle_zone": "silhouette_rim",
-          "projected_label_height_px": 63.2,
-          "scale_drift_pct": 1.45,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 77.14,
+          "scale_drift_pct": 0.69,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "brushed_titanium",
-          "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 63.2px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=silhouette_rim | label_px=63.2px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 77.1px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.69% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
         },
         "finance_allocation_spec": {
           "scene_id": "SC04",
@@ -10174,7 +10174,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-        "creation_date": "2026-12-08T12:00:32.446249+00:00",
+        "creation_date": "2026-12-08T15:17:38.812326+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -10182,7 +10182,7 @@
             "xxhash64": "480d99674fed6961",
             "sha1": "f9b2862b290b1cec165044f37816fa476a8c782f",
             "md5": "83bc52e359f2d2c4ee87089178851b6f",
-            "hash_timestamp": "2026-12-08T12:00:32.446226+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812301+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -10190,7 +10190,7 @@
             "xxhash64": "3350140bb01d4d0d",
             "sha1": "c9c9fad0b90e8a37d115ffe38c014164610cd927",
             "md5": "7d45280945ff69a224175314c05ce8c5",
-            "hash_timestamp": "2026-12-08T12:00:32.446238+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812315+00:00"
           },
           {
             "file_path": "A03_03_take01.mov",
@@ -10198,7 +10198,7 @@
             "xxhash64": "6ff1087ff04a69de",
             "sha1": "2c1904a19b3869b90b2501543a3b4d2bae6f0dc2",
             "md5": "12f71e6b06d7caf054e326eb19cb425d",
-            "hash_timestamp": "2026-12-08T12:00:32.446242+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812320+00:00"
           },
           {
             "file_path": "A04_04_take01.mov",
@@ -10206,7 +10206,7 @@
             "xxhash64": "e8ee1abb4e9af531",
             "sha1": "538b5446ee2b1196b50deefdda99a5e2fface301",
             "md5": "f8b682d1404b65402ffe37623f1a8ab7",
-            "hash_timestamp": "2026-12-08T12:00:32.446247+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812324+00:00"
           }
         ]
       }
@@ -10304,7 +10304,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-        "creation_date": "2026-12-08T12:00:32.446249+00:00",
+        "creation_date": "2026-12-08T15:17:38.812326+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -10312,7 +10312,7 @@
             "xxhash64": "480d99674fed6961",
             "sha1": "f9b2862b290b1cec165044f37816fa476a8c782f",
             "md5": "83bc52e359f2d2c4ee87089178851b6f",
-            "hash_timestamp": "2026-12-08T12:00:32.446226+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812301+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -10320,7 +10320,7 @@
             "xxhash64": "3350140bb01d4d0d",
             "sha1": "c9c9fad0b90e8a37d115ffe38c014164610cd927",
             "md5": "7d45280945ff69a224175314c05ce8c5",
-            "hash_timestamp": "2026-12-08T12:00:32.446238+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812315+00:00"
           },
           {
             "file_path": "A03_03_take01.mov",
@@ -10328,7 +10328,7 @@
             "xxhash64": "6ff1087ff04a69de",
             "sha1": "2c1904a19b3869b90b2501543a3b4d2bae6f0dc2",
             "md5": "12f71e6b06d7caf054e326eb19cb425d",
-            "hash_timestamp": "2026-12-08T12:00:32.446242+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812320+00:00"
           },
           {
             "file_path": "A04_04_take01.mov",
@@ -10336,7 +10336,7 @@
             "xxhash64": "e8ee1abb4e9af531",
             "sha1": "538b5446ee2b1196b50deefdda99a5e2fface301",
             "md5": "f8b682d1404b65402ffe37623f1a8ab7",
-            "hash_timestamp": "2026-12-08T12:00:32.446247+00:00"
+            "hash_timestamp": "2026-12-08T15:17:38.812324+00:00"
           }
         ]
       }
@@ -22780,7 +22780,7 @@
           "source_spec": "master_product_packshot / scene.packshot_lock_spec (PM-FEAT-059)",
           "target_spec": "master_reframe_manifest / master_temporal_identity (<image_2>) / master_brand_revision",
           "delta_summary": "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned",
-          "measured_value": "min_px=59.7px, max_drift=1.45%, min_containment=100.0%, ocr_ok=True",
+          "measured_value": "min_px=72.9px, max_drift=0.77%, min_containment=100.0%, ocr_ok=True",
           "expected_bound": "projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned",
           "auto_reconcilable": true,
           "remediation_action": ""
@@ -24257,14 +24257,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=12.4 | dE2000=1.68 | ev_delta=+0.03EV | status=out_of_gamut]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-38ac9713",
+      "bag_id": "bag-18c0fa28",
       "bagit_version": "1.0",
-      "payload_oxum": "7878173.228",
+      "payload_oxum": "7882611.228",
       "retention_tier": "studio_lto_perpetual",
       "total_artifacts": 228,
       "verified_artifacts": 228,
       "missing_artifacts": 0,
-      "total_payload_bytes": 7878173,
+      "total_payload_bytes": 7882611,
       "estimated_media_footprint_gb": 7.207,
       "rights_expiry_iso": "2099-12-31",
       "vault_summaries": [
@@ -24280,14 +24280,14 @@
           "folder_name": "02_Camera_Optics_VP",
           "artifact_count": 49,
           "verified_count": 49,
-          "total_bytes": 285018
+          "total_bytes": 285020
         },
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
           "artifact_count": 44,
           "verified_count": 44,
-          "total_bytes": 5121258
+          "total_bytes": 5124734
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -24308,7 +24308,7 @@
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 16,
           "verified_count": 16,
-          "total_bytes": 1967773
+          "total_bytes": 1968733
         }
       ],
       "entries": [
@@ -24427,7 +24427,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "c8e3ce30a17803368ceba492b1fcd471635a2bc17da7061a475c34720c1c20c8",
+          "sha256_digest": "17d84d8d8b9fd78438f8cfb0124702678982cf8c518400ef0e0e89f48440ba11",
           "size_bytes": 1309,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -24483,7 +24483,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "e1ec1eb82ef0ebbb3ef33f19b6f624b73df0df6b3f9b4e9c79b4fb9db4289ba5",
+          "sha256_digest": "5a8450d27c941c53df836b645c2b2feed272b71b88ff26ab33280b6f1fe7b4b3",
           "size_bytes": 3831,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -24563,7 +24563,7 @@
         {
           "filename": "cashflow_ledger_qbo.iif",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "552d1238a7e8b4c6abd7aeeca2d701deb888977305f3658dd8a0e8d9f02b6a91",
+          "sha256_digest": "53bbff15e84f5d78e811080ace18764f8440c6334271e6c893a369933aabcbe2",
           "size_bytes": 3560,
           "present_on_disk": true,
           "mime_type": "text/tab-separated-values"
@@ -24603,7 +24603,7 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "873111ae35094ff385774b0769a18a29ab072977429501875bff4fb538f1bd10",
+          "sha256_digest": "447e0ca5a37c25e407c89b524d172bb57f70db7d1cfdc040bea095ee6b504c0b",
           "size_bytes": 13255,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -24611,7 +24611,7 @@
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ea9c4cbe833e5489c0ffb8f23c773d081c264cf77a688adc14771f7e270764e5",
+          "sha256_digest": "04190d29674b22c399c66ac8d087f7109aa5c69d3b02dfc8882fa0d38eb4fa3a",
           "size_bytes": 4691,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -24651,7 +24651,7 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "546b3d28a6832dd1f7349007785e55b7fc6bb6abf75844084620749d373e1244",
+          "sha256_digest": "5a2c76c7e1b80080f3c12c96e6a18dd4ea608a0e15061e2b532b247964115b6c",
           "size_bytes": 237015,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -24659,7 +24659,7 @@
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "546b3d28a6832dd1f7349007785e55b7fc6bb6abf75844084620749d373e1244",
+          "sha256_digest": "5a2c76c7e1b80080f3c12c96e6a18dd4ea608a0e15061e2b532b247964115b6c",
           "size_bytes": 237015,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -24667,7 +24667,7 @@
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "380c4748ce2eee610176f8ef8be8e3c85a02aaab0b47bdae8dd7921f5ac7104c",
+          "sha256_digest": "9a8e21717997372fb2ec116e8cde6ee7180117d3438e3a1c15a0a772a0c6b36b",
           "size_bytes": 117482,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -25275,15 +25275,15 @@
         {
           "filename": "packshot_qc_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "8404d5ccb5f0570a78783635fda6e3c57a58a5e0aa112295f4dd09d05c16d9d4",
-          "size_bytes": 2249,
+          "sha256_digest": "61dca165d3d70b162cedb61b8094f4df1e281995e5b36666c9c501be4f895322",
+          "size_bytes": 2251,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
         {
           "filename": "pbr_shader_lookdev.mtl",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "36d8d4cbdcce5fda132336c2497567f338fafa172a2024831e625368d64cc8ea",
+          "sha256_digest": "813cf9cfacc85b55da4542f56756c801d41bad741644f472c4ebe5b671d6e7b9",
           "size_bytes": 789,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -25347,8 +25347,8 @@
         {
           "filename": "product_packshot_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "dfa67fbc5a4a8176b754080727750cb4f20319d9c66cff614f96aaeeccc868df",
-          "size_bytes": 4995,
+          "sha256_digest": "8d5218bd638fe111665212842ee34148f646185715aaaeb2f28c2245fd56df51",
+          "size_bytes": 4999,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -25363,8 +25363,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "18c9257eea8e240735789c2ec0f9cff15695c0d20ba3cf9b72f7fa374c18523a",
-          "size_bytes": 1442390,
+          "sha256_digest": "c55465509659ee3e85350fe5c77334c66adc686f22a4235d479efc289ea26571",
+          "size_bytes": 1443350,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -25515,7 +25515,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ce669c94e158c99867533d695015ac125e8b8b8d03746f3dfddce8e33113ba0f",
+          "sha256_digest": "dce03e533616bf87e80f1d379c8dd08db55491609d9c2df5188e2523ccf9bbb5",
           "size_bytes": 2628,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -25523,7 +25523,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ee67ee1837800ce7f024d7a40ffc23277b9794a3d78613122b699b0e95e69a6d",
+          "sha256_digest": "3fa192278ba93115a5d90447af2cbe3b9923f6bf7841a14660502bb0cb96992d",
           "size_bytes": 2238,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -25627,15 +25627,15 @@
         {
           "filename": "sku_dimensional_scale_matrix.csv",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "77137786bb685de6a239b530ef8ef63b3868b376927dd388f6f283919b644ebd",
-          "size_bytes": 963,
+          "sha256_digest": "93eb87e47c0043dfa5d9dbe85bcf4ffdc67df184baf01ed68be673ec49f78a58",
+          "size_bytes": 965,
           "present_on_disk": true,
           "mime_type": "text/csv"
         },
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "7a23d157246150850dac78230579420396df2637e899c5c9437f0a05f263636c",
+          "sha256_digest": "e9c5a32e17c891fd7db917abb064c3f56c114be3a58204795eef38bcdb552d68",
           "size_bytes": 3718,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -25739,8 +25739,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "f8b118a0dd15eca23f7468e88f519a5c152383f982c8d12be11b8f8b59ad5ce4",
-          "size_bytes": 3812202,
+          "sha256_digest": "741d4a7b9c959879a960a4abe9d6c0f09fde58a009b1f8b99d7f1567bfcd813f",
+          "size_bytes": 3815672,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -26138,7 +26138,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-38ac9713 | SC01 | tier=studio_lto_perpetual | assets=228 | oxum=7878173.228 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-18c0fa28 | SC01 | tier=studio_lto_perpetual | assets=228 | oxum=7882611.228 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Midnight Soho to SEPHORA Flagship",
@@ -30478,7 +30478,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "f7e9c36df050adf29bbb42f36526a23662e92066725b22db437927aa8d24022d"
+      "rollback_snapshot_sha256": "12631c2c83dfbf21741118e870fca78a139dde75fcbb40271ab1d9a86af33def"
     },
     "master_dco_matrix": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
@@ -32271,7 +32271,7 @@
       "crew_comms_token": "[CREW_COMMS: id=CRW-LUXU-99CDFE14 | headcount=11 | payroll=$73,867.50/$83,980.00 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]"
     },
     "master_product_packshot": {
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=59.7px | max_drift=1.45% | ocr_passed=True]",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=72.9px | max_drift=0.77% | ocr_passed=True]",
       "sku_catalog": [
         {
           "sku_id": "SKU-LUX-01",
@@ -32337,54 +32337,54 @@
         {
           "scene_id": "SC01",
           "sku_id": "SKU-LUX-01",
-          "angle_zone": "silhouette_rim",
-          "projected_label_height_px": 59.68,
-          "scale_drift_pct": 1.45,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 72.86,
+          "scale_drift_pct": 0.77,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "brushed_titanium",
-          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 59.7px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=silhouette_rim | label_px=59.7px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 72.9px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.77% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
         },
         {
           "scene_id": "SC02",
           "sku_id": "SKU-LUX-02",
           "angle_zone": "front_ortho_label",
           "projected_label_height_px": 77.14,
-          "scale_drift_pct": 1.45,
+          "scale_drift_pct": 0.61,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "translucent_amber",
           "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 77.1px label height (gate >= 18.0px), Fresnel F0=0.045 (translucent_amber @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=1.45% | containment=100.0% | shader=translucent_amber | status=legible_locked]"
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.61% | containment=100.0% | shader=translucent_amber | status=legible_locked]"
         },
         {
           "scene_id": "SC03",
           "sku_id": "SKU-LUX-01",
-          "angle_zone": "macro_texture_detail",
-          "projected_label_height_px": 107.14,
-          "scale_drift_pct": 1.45,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 72.86,
+          "scale_drift_pct": 0.61,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "borosilicate_glass",
-          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 107.1px label height (gate >= 18.0px), Fresnel F0=0.041 (borosilicate_glass @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=macro_texture_detail | label_px=107.1px | drift=1.45% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-LUX-01 (54x128x38mm) via <image_2>; 50mm @ 1.05m yields 72.9px label height (gate >= 18.0px), Fresnel F0=0.041 (borosilicate_glass @ 4400K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.61% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]"
         },
         {
           "scene_id": "SC04",
           "sku_id": "SKU-LUX-02",
-          "angle_zone": "silhouette_rim",
-          "projected_label_height_px": 63.2,
-          "scale_drift_pct": 1.45,
+          "angle_zone": "front_ortho_label",
+          "projected_label_height_px": 77.14,
+          "scale_drift_pct": 0.69,
           "reframe_containment_pct": 100.0,
           "legibility_status": "legible_locked",
           "primary_shader": "brushed_titanium",
-          "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 63.2px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
-          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=silhouette_rim | label_px=63.2px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
+          "packshot_lock_note": "Locked SKU-LUX-02 (46x96x14mm) via <image_2>; 50mm @ 1.05m yields 77.1px label height (gate >= 18.0px), Fresnel F0=0.802 (brushed_titanium @ 4400K).",
+          "packshot_lookdev_token": "[PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.69% | containment=100.0% | shader=brushed_titanium | status=legible_locked]"
         }
       ],
-      "min_projected_label_px": 59.68,
-      "max_scale_drift_pct": 1.45,
+      "min_projected_label_px": 72.86,
+      "max_scale_drift_pct": 0.77,
       "ocr_legibility_passed": true,
       "pbr_calibration_summary": "Arch=luxury_fashion | MAT-01-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.28, Pm=0.94, F0=0.802, 4400K]; MAT-02-AMBER[translucent_amber: IOR=1.54, Pr=0.08, Pm=0.00, F0=0.045, 4400K]; MAT-03-GLASS[borosilicate_glass: IOR=1.51, Pr=0.05, Pm=0.00, F0=0.041, 4400K]"
     },
@@ -32739,7 +32739,7 @@
         "crew_comms_descriptor": "[CREW_COMMS: SC01 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]",
         "packshot_lookdev_compliant": true,
         "packshot_lookdev_reward": 1.0,
-        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=silhouette_rim | label_px=59.7px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]",
+        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.77% | containment=100.0% | shader=brushed_titanium | status=legible_locked]",
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC01 | direct=$96,499.40 | po=$62,299.04 | qual=$40,923.03 | tranche=award_pre_prod_50]",
@@ -33006,7 +33006,7 @@
         "crew_comms_descriptor": "[CREW_COMMS: SC02 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]",
         "packshot_lookdev_compliant": true,
         "packshot_lookdev_reward": 1.0,
-        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=1.45% | containment=100.0% | shader=translucent_amber | status=legible_locked]",
+        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.61% | containment=100.0% | shader=translucent_amber | status=legible_locked]",
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC02 | direct=$91,329.79 | po=$58,961.59 | qual=$38,730.72 | tranche=award_pre_prod_50]",
@@ -33273,7 +33273,7 @@
         "crew_comms_descriptor": "[CREW_COMMS: SC03 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]",
         "packshot_lookdev_compliant": true,
         "packshot_lookdev_reward": 1.0,
-        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=macro_texture_detail | label_px=107.1px | drift=1.45% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]",
+        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC03 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=72.9px | drift=0.61% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]",
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC03 | direct=$96,499.40 | po=$62,299.04 | qual=$40,923.03 | tranche=rough_cut_25]",
@@ -33540,7 +33540,7 @@
         "crew_comms_descriptor": "[CREW_COMMS: SC04 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]",
         "packshot_lookdev_compliant": true,
         "packshot_lookdev_reward": 1.0,
-        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=silhouette_rim | label_px=63.2px | drift=1.45% | containment=100.0% | shader=brushed_titanium | status=legible_locked]",
+        "packshot_lookdev_descriptor": "[PACKSHOT_LOCK: SC04 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=77.1px | drift=0.69% | containment=100.0% | shader=brushed_titanium | status=legible_locked]",
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC04 | direct=$91,329.80 | po=$58,961.58 | qual=$38,730.72 | tranche=final_master_25]",
@@ -33647,9 +33647,9 @@
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "023015af-afce-4416-b442-ce28e9d93dc2",
+    "session_id": "ddec4d13-4ec7-43fd-ab33-6f0ae675b8b4",
     "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-    "timestamp": "2026-12-08T12:00:35.074581+00:00",
+    "timestamp": "2026-12-08T15:17:42.089908+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -33659,62 +33659,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-08T12:00:35.074604+00:00",
-        "end_time": "2026-12-08T12:00:35.074611+00:00",
+        "start_time": "2026-12-08T15:17:42.089927+00:00",
+        "end_time": "2026-12-08T15:17:42.089934+00:00",
         "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-08T12:00:35.074628+00:00",
-        "end_time": "2026-12-08T12:00:35.084226+00:00",
-        "duration_ms": 9.6,
+        "start_time": "2026-12-08T15:17:42.089947+00:00",
+        "end_time": "2026-12-08T15:17:42.108411+00:00",
+        "duration_ms": 18.46,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-08T12:00:35.084558+00:00",
-        "end_time": "2026-12-08T12:00:35.086503+00:00",
-        "duration_ms": 1.95,
+        "start_time": "2026-12-08T15:17:42.108832+00:00",
+        "end_time": "2026-12-08T15:17:42.114519+00:00",
+        "duration_ms": 5.69,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-08T12:00:35.086521+00:00",
-        "end_time": "2026-12-08T12:00:35.087829+00:00",
-        "duration_ms": 1.31,
+        "start_time": "2026-12-08T15:17:42.114554+00:00",
+        "end_time": "2026-12-08T15:17:42.116062+00:00",
+        "duration_ms": 1.51,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-08T12:00:35.087841+00:00",
-        "end_time": "2026-12-08T12:00:35.193102+00:00",
-        "duration_ms": 105.26,
+        "start_time": "2026-12-08T15:17:42.116080+00:00",
+        "end_time": "2026-12-08T15:17:42.231557+00:00",
+        "duration_ms": 115.48,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-08T12:00:35.193126+00:00",
-        "end_time": "2026-12-08T12:00:35.193133+00:00",
+        "start_time": "2026-12-08T15:17:42.231588+00:00",
+        "end_time": "2026-12-08T15:17:42.231596+00:00",
         "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-08T12:00:35.193139+00:00",
-        "end_time": "2026-12-08T12:00:35.300603+00:00",
-        "duration_ms": 107.46,
+        "start_time": "2026-12-08T15:17:42.231604+00:00",
+        "end_time": "2026-12-08T15:17:42.351506+00:00",
+        "duration_ms": 119.9,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-08T12:00:35.596698+00:00",
-        "end_time": "2026-12-08T12:00:36.009772+00:00",
-        "duration_ms": 413.08,
+        "start_time": "2026-12-08T15:17:42.698014+00:00",
+        "end_time": "2026-12-08T15:17:43.164485+00:00",
+        "duration_ms": 466.47,
         "details": {}
       }
     ],
-    "total_duration_ms": 638.68,
+    "total_duration_ms": 727.53,
     "audit_summary": {
       "estimated_total_compute_usd": 20.586,
       "render_budget_ceiling_usd": 50.0,
@@ -33838,10 +33838,10 @@
       "crew_overtime_share_pct": 18.37,
       "crew_turnaround_ok": true,
       "walkie_channels_assigned": 8,
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=59.7px | max_drift=1.45% | ocr_passed=True]",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=72.9px | max_drift=0.77% | ocr_passed=True]",
       "packshot_sku_count": 2,
-      "packshot_min_label_px": 59.68,
-      "packshot_scale_drift_pct": 1.45,
+      "packshot_min_label_px": 72.86,
+      "packshot_scale_drift_pct": 0.77,
       "packshot_pbr_ior": 1.54,
       "packshot_ocr_passed": true,
       "production_finance_token": "[FINANCE_LEDGER: aicp=$375,658.39 | po=$242,521.25 | trough=$90,820.70 | rebate_net=$39,123.41 (uk_avec_expenditure) | liquidity_ok=True]",
@@ -33974,10 +33974,10 @@
       "crew_overtime_share_pct": 18.37,
       "crew_turnaround_ok": true,
       "walkie_channels_assigned": 8,
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=59.7px | max_drift=1.45% | ocr_passed=True]",
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=72.9px | max_drift=0.77% | ocr_passed=True]",
       "packshot_sku_count": 2,
-      "packshot_min_label_px": 59.68,
-      "packshot_scale_drift_pct": 1.45,
+      "packshot_min_label_px": 72.86,
+      "packshot_scale_drift_pct": 0.77,
       "packshot_pbr_ior": 1.54,
       "packshot_ocr_passed": true,
       "production_finance_token": "[FINANCE_LEDGER: aicp=$375,658.39 | po=$242,521.25 | trough=$90,820.70 | rebate_net=$39,123.41 (uk_avec_expenditure) | liquidity_ok=True]",
@@ -33988,10 +33988,10 @@
       "finance_liquidity_ok": true
     },
     "artifact_checksums": {
-      "production_bundle.json": "18c9257eea8e240735789c2ec0f9cff15695c0d20ba3cf9b72f7fa374c18523a",
-      "storyboard_preview.html": "f8b118a0dd15eca23f7468e88f519a5c152383f982c8d12be11b8f8b59ad5ce4",
-      "council_report.json": "22d606319f1abde32bc988ccd77ad15177fdf3c2ac79b53c8d0efc857c813973",
-      "council_report.md": "f3582d060f5d6c95a64625ac133d09e53fde7d14390aa2176ef2ccb9f7334e3c",
+      "production_bundle.json": "c55465509659ee3e85350fe5c77334c66adc686f22a4235d479efc289ea26571",
+      "storyboard_preview.html": "741d4a7b9c959879a960a4abe9d6c0f09fde58a009b1f8b99d7f1567bfcd813f",
+      "council_report.json": "546b3d28a6832dd1f7349007785e55b7fc6bb6abf75844084620749d373e1244",
+      "council_report.md": "380c4748ce2eee610176f8ef8be8e3c85a02aaab0b47bdae8dd7921f5ac7104c",
       "timeline.edl": "07893f135293dc36f03214ca3e58687afcaf9bc3b8d9572f2ab5550ebb646f2d",
       "sequence.fcpxml": "2086bd57527a11560fef1df5681202b2e0b8ae81f93478b268147ae4685e779e",
       "shot_list.csv": "7a56b9656c2185e1e851215f50bf492115726b73a46d2cf6ad29ef9f7524cbab",
@@ -34043,8 +34043,8 @@
       "film_emulation_spec.json": "dacf2f9453598ba9d505ce6ead0fbf426431828c7f23a79563d94e15bf888eda",
       "film_stock_shader.dctl": "5c1af26c9e396cac2a5cdbf95ffc95157ce1d4b3f22c89359945f25febd4c109",
       "film_stock.ale": "45fe36406da613ee96c1f22f90ea6ff90d7521b1f9913e0603ef43b2a43a2c70",
-      "slate_manifest.json": "7a23d157246150850dac78230579420396df2637e899c5c9437f0a05f263636c",
-      "asc_mhl_manifest.xml": "c8e3ce30a17803368ceba492b1fcd471635a2bc17da7061a475c34720c1c20c8",
+      "slate_manifest.json": "e9c5a32e17c891fd7db917abb064c3f56c114be3a58204795eef38bcdb552d68",
+      "asc_mhl_manifest.xml": "17d84d8d8b9fd78438f8cfb0124702678982cf8c518400ef0e0e89f48440ba11",
       "clapper_slate_log.csv": "395b4063d1ea49fed00aa09faae7a4eaae722e1aceae9d946166b04d950f0ed4",
       "sound_sync.ale": "6a2e984e18ad3046d1d9dba29c190a3d6535133bd44be76af306877809433aaa",
       "flight_path.kml": "36640d173b971c823366e4de437d51f3bb32b47481d0145090f0adc0cab1a3be",
@@ -34100,8 +34100,8 @@
       "broadcast_supers.ass": "6c391d09243e060796e28ccb6f7e17ad24c5b6f323d0a3802b4ce1162c495f40",
       "brand_endcard_spec.md": "73450bf151ca374307e1fef2d6c846a729431e66e534267d2ff978e4fc678616",
       "production_timeline.otio": "15004e85b44ca1abaa4d3f0c2d43aba69b9683649ed2dcafd5571a134c05146c",
-      "coherence_matrix.json": "873111ae35094ff385774b0769a18a29ab072977429501875bff4fb538f1bd10",
-      "coherence_readiness_report.md": "ea9c4cbe833e5489c0ffb8f23c773d081c264cf77a688adc14771f7e270764e5",
+      "coherence_matrix.json": "447e0ca5a37c25e407c89b524d172bb57f70db7d1cfdc040bea095ee6b504c0b",
+      "coherence_readiness_report.md": "04190d29674b22c399c66ac8d087f7109aa5c69d3b02dfc8882fa0d38eb4fa3a",
       "render_job_manifest.json": "83dd3fd53bde977cd11dd5a4e9e30b1df393c8a8f8d6fa26441604530510a303",
       "take_qa_scorecard.csv": "7709ad73005573243e1bfa4d05fecde166e2f47523fd9a895728ede590214ea8",
       "rough_cut_assembly.sh": "1271db6e3f42512c51b4cacba4a914738dcf9495180e4872dc3c55f195c00abc",
@@ -34119,11 +34119,11 @@
       "color_continuity_scopes.json": "02cf5a3a58e2c08eb2f83964a5e18e878fb30b74499453c530ccf85da804c72f",
       "shot_match_cdl_deltas.csv": "9dae5941c6c030986f5650b51e653e7f549d6926e0ca4f207a9ec5a8d6d01ffd",
       "finishing_scopes_qc.md": "7c8b45fe291fa3fc1dfc70201ccbb0cce77cc70f421354775d7f45a606261fc9",
-      "archive_vault_manifest.json": "9bb4f38900cf39f78ef7db1f9fb329c8b4463fe1745c36446d314a286652b093",
+      "archive_vault_manifest.json": "6789cebb8862a2c2a4feb03665275ac962c9ec09826ce5077d14b2a4d5615847",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "f560c84949bd2bdb56e0da988e23f453c4bc9400c16da80bacff63ea8549acb8",
-      "manifest-sha256.txt": "14964b137a0823467d759ca72535c1d67d1370ef26d7251de19e35f33cb4b3ff",
-      "agency_delivery_readme.md": "5dbdd3c149363509917a5f3c7485b47b0a8ce741cefd3695a7cf7a2fadf8a07d",
+      "bag-info.txt": "1772bb9febfb7de4f27cf567d1186a858726704d1ffbf0a36b63458a92f4ac01",
+      "manifest-sha256.txt": "d51b8969d38942db6acf3fea7af5834ad089b25b27c2e418f3f12e7f26bf7462",
+      "agency_delivery_readme.md": "5add6f66550a4b575e0c25b2c565dc4c6c7bff5760027aa3a58e10dab5f72c1c",
       "location_scout_manifest.json": "3c787aa289bc515efef21d246b5b7e859b45dff6cc66891b9379a99c48a8db19",
       "solar_shoot_windows.csv": "4d5f41ad47333f0d515c4b24271bfc707968a42790b476ca2c9778e5992eb444",
       "tech_scout_report.md": "13c995c3ddb720f211bc4222c237d5b0e049daf6e4f4e6963105106963ff9cab",
@@ -34165,10 +34165,10 @@
       "conform_reconciliation_edl.edl": "f0e6e8e6a9feee0c9533d002a4b58dcb24a440729f646b0761087c2a7c5049a4",
       "channel_trafficking_matrix.csv": "cd44eae61b2ca088f006496029b717f0805a5435285c2e5f2cb859bdc9af41cf",
       "editorial_conform_brief.md": "0ce735a7d70cc6e163b4bf30d1f80a3f06036d1913dff6743c5a805dfe81bcb3",
-      "brand_revision_manifest.json": "e1ec1eb82ef0ebbb3ef33f19b6f624b73df0df6b3f9b4e9c79b4fb9db4289ba5",
+      "brand_revision_manifest.json": "5a8450d27c941c53df836b645c2b2feed272b71b88ff26ab33280b6f1fe7b4b3",
       "brand_safety_scorecard.csv": "3d6fd1f37c60569f1b957ad658a73c62129e112a76789663693b2f319f7dd185",
-      "revision_patch_audit.md": "ce669c94e158c99867533d695015ac125e8b8b8d03746f3dfddce8e33113ba0f",
-      "revision_patch_bundle.patch.json": "ee67ee1837800ce7f024d7a40ffc23277b9794a3d78613122b699b0e95e69a6d",
+      "revision_patch_audit.md": "dce03e533616bf87e80f1d379c8dd08db55491609d9c2df5188e2523ccf9bbb5",
+      "revision_patch_bundle.patch.json": "3fa192278ba93115a5d90447af2cbe3b9923f6bf7841a14660502bb0cb96992d",
       "dco_campaign_matrix.json": "155d7e657ff00196acd9517b9d5b939403d23c61c6c28f66546b8badf973eae2",
       "dco_trafficking_feed.csv": "b09fcc1bd74b9f31771d25837d861ec367ad6996de3974dc709471daf8c91142",
       "dco_variant_assembly.fcpxml": "a1714b7518246eaa5035d89ef24b57774ef191b0bd3708bf652245e3562b8783",
@@ -34193,16 +34193,16 @@
       "crew_deal_memos_overtime.csv": "382dab63d799c324a60eec943f775d6f1fca341a0d83025f6629e03b6034d328",
       "walkie_ifb_channel_plan.csv": "0aab1892cea04bda81ae32fb9edcde0676d26616397a11260da6f9a880595a21",
       "crew_wrap_payroll_summary.md": "838bd5c54dfc10f431143f44948c4825b7195dda82357cb4fd3dcdccbed04f32",
-      "product_packshot_manifest.json": "dfa67fbc5a4a8176b754080727750cb4f20319d9c66cff614f96aaeeccc868df",
-      "sku_dimensional_scale_matrix.csv": "77137786bb685de6a239b530ef8ef63b3868b376927dd388f6f283919b644ebd",
-      "pbr_shader_lookdev.mtl": "36d8d4cbdcce5fda132336c2497567f338fafa172a2024831e625368d64cc8ea",
-      "packshot_qc_brief.md": "8404d5ccb5f0570a78783635fda6e3c57a58a5e0aa112295f4dd09d05c16d9d4",
+      "product_packshot_manifest.json": "8d5218bd638fe111665212842ee34148f646185715aaaeb2f28c2245fd56df51",
+      "sku_dimensional_scale_matrix.csv": "93eb87e47c0043dfa5d9dbe85bcf4ffdc67df184baf01ed68be673ec49f78a58",
+      "pbr_shader_lookdev.mtl": "813cf9cfacc85b55da4542f56756c801d41bad741644f472c4ebe5b671d6e7b9",
+      "packshot_qc_brief.md": "61dca165d3d70b162cedb61b8094f4df1e281995e5b36666c9c501be4f895322",
       "production_finance_manifest.json": "901d12976375adfb7fbd54814b27bd01b7661e5be443f1c8003e0dc957f3bbf7",
       "po_encumbrance_ledger.csv": "e4cd3f31ade8b45ffeb5c865f7d09193b8d737e26ca0ade13a7c9619d54ad0cb",
       "milestone_invoice_schedule.csv": "3b7ddbacf0043d79a348c7e3495cd31251f1657753d4720401d2bf63c2ed896e",
-      "cashflow_ledger_qbo.iif": "552d1238a7e8b4c6abd7aeeca2d701deb888977305f3658dd8a0e8d9f02b6a91",
+      "cashflow_ledger_qbo.iif": "53bbff15e84f5d78e811080ace18764f8440c6334271e6c893a369933aabcbe2",
       "tax_incentive_rebate_report.md": "515c012a985c7c457ef90428f3f73917c3f42ae1f24e87f301a6535e685fbb01",
-      "council_audit_report.json": "22d606319f1abde32bc988ccd77ad15177fdf3c2ac79b53c8d0efc857c813973",
+      "council_audit_report.json": "546b3d28a6832dd1f7349007785e55b7fc6bb6abf75844084620749d373e1244",
       "storyboards/anchor1_character_turnaround.svg": "9bc527c205ef75a024ae1a5ae3f40a4b2c287bb827c07a132f0cd20321593f77",
       "storyboards/anchor2_environment_master.svg": "a92b798d752a8d2cc0e496cc33bc37b1773eb04f9684a43827a6b70070392db3",
       "storyboards/anchor3_scene_1_keyframe.svg": "9e5481a296afa51106653036d9682e5f173ec57b6021ac21740d14b6cecb13c1",
@@ -34226,7 +34226,7 @@
   "council_report": {
     "version": "2.30.0",
     "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-    "timestamp": "2026-12-08T12:00:35.972000+00:00",
+    "timestamp": "2026-12-08T15:17:43.155948+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -35434,14 +35434,14 @@
           {
             "severity": "info",
             "category": "product_packshot_schema",
-            "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=59.7px, max_drift=1.45%, ocr_passed=True).",
+            "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=72.9px, max_drift=0.77%, ocr_passed=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "sku_count": 2,
               "shader_count": 3,
-              "min_projected_label_px": 59.68,
-              "max_scale_drift_pct": 1.45,
+              "min_projected_label_px": 72.86,
+              "max_scale_drift_pct": 0.77,
               "ocr_legibility_passed": true
             }
           },
@@ -35911,7 +35911,7 @@
           {
             "severity": "info",
             "category": "product_packshot_schema_compliance",
-            "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=59.7px, max_drift=1.45%).",
+            "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=72.9px, max_drift=0.77%).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -36796,15 +36796,15 @@
           {
             "severity": "info",
             "category": "domain_product_packshot_calibration",
-            "message": "Product Packshot & PBR Look-Dev calibrated for 'luxury_fashion' (skus=2, shaders=3, min_px=59.7px, drift=1.45% <= 2.00%).",
+            "message": "Product Packshot & PBR Look-Dev calibrated for 'luxury_fashion' (skus=2, shaders=3, min_px=72.9px, drift=0.77% <= 2.00%).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "domain": "luxury_fashion",
               "sku_count": 2,
               "shader_count": 3,
-              "min_projected_label_px": 59.68,
-              "max_scale_drift_pct": 1.45,
+              "min_projected_label_px": 72.86,
+              "max_scale_drift_pct": 0.77,
               "max_scale_drift_target_pct": 2.0,
               "ocr_legibility_passed": true
             }
@@ -37585,7 +37585,7 @@
           {
             "severity": "info",
             "category": "ux_product_packshot_readiness",
-            "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=59.7px, max_drift=1.45%).",
+            "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=72.9px, max_drift=0.77%).",
             "remediation": null,
             "suggested_fix": null,
             "details": null

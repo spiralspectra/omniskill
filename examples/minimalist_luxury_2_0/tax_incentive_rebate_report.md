@@ -1,6 +1,6 @@
 # Production Cash-Flow, PO Encumbrance & Tax-Incentive Rebate Report — Minimalist Luxury Haute Couture Silk Vel
 
-- **Telemetry Token**: `[FINANCE_LEDGER: aicp=$375,658.39 | po=$239,505.95 | trough=$92,026.82 | rebate_net=$29,761.50 (us_ny_commercial) | liquidity_ok=True]`
+- **Telemetry Token**: `[FINANCE_LEDGER: aicp=$375,658.39 | po=$239,505.95 | trough=$92,026.82 | rebate_net=$38,358.41 (uk_avec_expenditure) | liquidity_ok=True]`
 - **AICP Grand Total**: `$375,658.39`
 - **Total PO Encumbered**: `$239,505.95`
 - **Unencumbered Contingency / Reserve**: `$136,152.44`
@@ -8,12 +8,12 @@
 - **Minimum Cash Trough**: `$92,026.82` (`liquidity_positive=True`)
 
 ## Tax-Incentive Jurisdiction & Net Rebate Estimate
-- **Jurisdiction**: `us_ny_commercial` — New York Commercial Production Tax Credit (20.0%)
+- **Jurisdiction**: `uk_avec_expenditure` — UK Audio-Visual Expenditure Credit (AVEC 25.5%)
 - **Qualified Production Spend**: `$156,307.50`
-- **Headline Rebate Rate**: `20.00%`
-- **Estimated Gross Rebate**: `$31,261.50`
+- **Headline Rebate Rate**: `25.50%`
+- **Estimated Gross Rebate**: `$39,858.41`
 - **CPA Audit / Filing Fee**: `$1,500.00`
-- **Net Effective Rebate**: `$29,761.50`
+- **Net Effective Rebate**: `$38,358.41`
 
 ## Commercial 50/25/25 Milestone Cash-Flow Schedule
 | Tranche | Share % | Invoice USD | Due Offset | Cumulative Inflow | Projected Outflow | Net Cash Balance |

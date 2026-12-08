@@ -7,7 +7,7 @@ description: Convene the Senior Product Manager and autonomous 4-persona Product
 
 The **Omni Product Council** is an autonomous multi-agent product and governance board established to drive daily feature innovation and maintain production excellence across all facets of the Omni Movie Director cinematic production suite.
 
-Every daily cycle begins by consulting the **Senior Product Manager (`council-product-manager`)**, followed by the four specialist engineering/design personas who implement the recommended features, audit all 10 showcase bundles, expand the pytest verification suite, and cut a version release pushed to `origin`.
+Every daily cycle begins by consulting the **Senior Product Manager (`council-product-manager`)**, followed by the four specialist engineering/design personas who implement the recommended features, add end-to-end **integration tests** and **adversarial tests** (validated by a fresh-eyes `adversary` review pass), audit all 10 showcase bundles, expand the pytest verification suite, and cut a version release pushed to `origin main`.
 
 ---
 
@@ -91,12 +91,13 @@ for persona_res in report.reviews:
     print(f"  [{persona_res.persona.value}] {persona_res.score}/25.0 - {len(persona_res.findings)} findings")
 ```
 
-### Step 4: Validate Quality Gates
+### Step 4: Validate Quality Gates (Including Integration & Adversarial Testing)
 Verify that all quality gates are satisfied:
 1. `report.overall_score >= 88.0` (Target $\ge 90.0$ for showcase bundles)
 2. `report.critical_findings_count == 0`
 3. All scene prompt audit scores $\ge 90 / 100$
 4. Output HTML contains `#btn-play-animatic`, `#smpte-timecode`, `.scrubber-track`, `.audit-drawer`, and zero blocking dialog calls.
+5. **Integration & Adversarial Test Gate**: Every release adds both end-to-end integration tests (pipeline, CLI, NLE/BagIt export, telemetry, HTML/JS syntax, and council audit) and adversarial tests (malformed/zero/negative/boundary inputs, injection/XSS/redaction/bypass attempts, and negative failure paths) in `tests/test_director_suite.py`, reviewed by a fresh-eyes `adversary` subagent pass with all concrete findings resolved before pushing to `origin main`.
 
 ### Step 5: Verification, Version Release & Daily Routine
 Run the full test suite and daily PM + council release routine:

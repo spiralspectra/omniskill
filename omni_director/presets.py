@@ -1,4 +1,5 @@
 import hashlib
+import json
 import math
 import re
 from datetime import datetime, timezone
@@ -7778,11 +7779,8 @@ _DOMAIN_PRODUCT_PACKSHOT_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
         ],
         "angle_zones": [
             PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
-            PackshotAngleZoneEnum.THREE_QUARTER_HERO.value,
-            PackshotAngleZoneEnum.MACRO_TEXTURE_DETAIL.value,
         ],
         "preferred_angle_zone": PackshotAngleZoneEnum.FRONT_ORTHO_LABEL.value,
-        "scale_drift_pct": 1.45,
         "max_scale_drift_target_pct": 2.0,
         "camera_distance_m": 1.05,
         "focal_length_mm": 50.0,
@@ -8777,15 +8775,25 @@ SEPHORA_LONDON_PULSE_BIBLE = SEPHORA_PULSE_BIBLE
 
 
 def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
-    """Lightweight identity snapshot of upstream master/scene specs excluding OTIO coherence."""
+    """Content-hash snapshot of upstream master/scene specs excluding OTIO coherence."""
     _otio_fields = {"master_otio_coherence", "otio_coherence_manifest", "otio_manifest"}
+
+    def _hash_spec(val: Any) -> Optional[str]:
+        if val is None:
+            return None
+        if hasattr(val, "model_dump_json"):
+            payload = val.model_dump_json()
+        else:
+            payload = json.dumps(val, default=str, sort_keys=True)
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
     bible_sig = tuple(
-        (fname, id(getattr(bible, fname, None)))
+        (fname, _hash_spec(getattr(bible, fname, None)))
         for fname, finfo in MasterProductionBible.model_fields.items()
         if finfo.default is None and fname not in _otio_fields
     )
     scene_sig = tuple(
-        (idx, fname, id(getattr(sc, fname, None)))
+        (idx, fname, _hash_spec(getattr(sc, fname, None)))
         for idx, sc in enumerate(list(getattr(bible, "scenes", None) or []))
         for fname, finfo in ScenePromptSpec.model_fields.items()
         if finfo.default is None and fname != "otio_sync_token"
@@ -9330,6 +9338,16 @@ def create_bible(
             for _sfname, _sfinfo in ScenePromptSpec.model_fields.items():
                 if _sfname not in _keep_scene_fields and _sfinfo.default is None:
                     setattr(sc, _sfname, None)
+
+        if kwargs:
+            for _k, _v in kwargs.items():
+                if _k in MasterProductionBible.model_fields:
+                    try:
+                        MasterProductionBible.__pydantic_validator__.validate_assignment(bible, _k, _v)
+                    except Exception:
+                        setattr(bible, _k, _v)
+                elif hasattr(bible, _k):
+                    setattr(bible, _k, _v)
     else:
         bible = MasterProductionBible(
             project_title=resolved_title,

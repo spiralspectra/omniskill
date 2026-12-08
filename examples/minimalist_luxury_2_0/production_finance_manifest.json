@@ -1,5 +1,5 @@
 {
-  "production_finance_token": "[FINANCE_LEDGER: aicp=$375,658.39 | po=$239,505.95 | trough=$92,026.82 | rebate_net=$29,761.50 (us_ny_commercial) | liquidity_ok=True]",
+  "production_finance_token": "[FINANCE_LEDGER: aicp=$375,658.39 | po=$239,505.95 | trough=$92,026.82 | rebate_net=$38,358.41 (uk_avec_expenditure) | liquidity_ok=True]",
   "aicp_grand_total_usd": 375658.39,
   "total_po_committed_usd": 239505.95,
   "unencumbered_contingency_usd": 136152.44,
@@ -101,12 +101,12 @@
     }
   ],
   "tax_incentive": {
-    "jurisdiction": "us_ny_commercial",
+    "jurisdiction": "uk_avec_expenditure",
     "qualified_spend_usd": 156307.5,
-    "rebate_rate_pct": 20.0,
-    "estimated_rebate_usd": 31261.5,
+    "rebate_rate_pct": 25.5,
+    "estimated_rebate_usd": 39858.41,
     "audit_cpa_fee_usd": 1500.0,
-    "net_effective_rebate_usd": 29761.5
+    "net_effective_rebate_usd": 38358.41
   },
   "scene_allocations": [
     {
@@ -115,7 +115,7 @@
       "po_encumbrance_usd": 112109.17,
       "qualified_incentive_spend_usd": 73165.21,
       "tranche_tag": "award_pre_prod_50",
-      "finance_gate_note": "PO encumbered $112,109.17 vs direct $175,840.10; qualified rebate spend $73,165.21 under us_ny_commercial.",
+      "finance_gate_note": "PO encumbered $112,109.17 vs direct $175,840.10; qualified rebate spend $73,165.21 under uk_avec_expenditure.",
       "production_finance_token": "[FINANCE_LEDGER: SC01 | direct=$175,840.10 | po=$112,109.17 | qual=$73,165.21 | tranche=award_pre_prod_50]"
     },
     {
@@ -124,7 +124,7 @@
       "po_encumbrance_usd": 127396.78,
       "qualified_incentive_spend_usd": 83142.29,
       "tranche_tag": "award_pre_prod_50",
-      "finance_gate_note": "PO encumbered $127,396.78 vs direct $199,818.29; qualified rebate spend $83,142.29 under us_ny_commercial.",
+      "finance_gate_note": "PO encumbered $127,396.78 vs direct $199,818.29; qualified rebate spend $83,142.29 under uk_avec_expenditure.",
       "production_finance_token": "[FINANCE_LEDGER: SC02 | direct=$199,818.29 | po=$127,396.78 | qual=$83,142.29 | tranche=award_pre_prod_50]"
     }
   ]

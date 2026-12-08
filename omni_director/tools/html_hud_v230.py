@@ -9,16 +9,37 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from html import escape as html_escape
 from typing import Any, Dict, List, Optional
 
 from omni_director.schemas import __version__
 
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+
+
+def _sanitize_hex_color(value: Any, fallback: str = "#94a3b8") -> str:
+    """Validates a CSS hex color against ^#[0-9a-fA-F]{3,8}$ to prevent CSS injection."""
+    raw = str(value or "").strip()
+    return raw if _HEX_COLOR_RE.match(raw) else fallback
+
+
+def _sanitize_json_value(obj: Any) -> Any:
+    """Recursively converts non-finite floats (NaN/Inf) to None for strict JSON serialization."""
+    if isinstance(obj, float):
+        return None if (math.isnan(obj) or math.isinf(obj)) else obj
+    if isinstance(obj, dict):
+        return {k: _sanitize_json_value(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_json_value(v) for v in obj]
+    return obj
+
 
 def _escape_json_for_script(payload: Any) -> str:
     """Serializes JSON safely for embedding inside HTML <script> tags."""
-    return re.sub(r"</(script)", r"<\/\1", json.dumps(payload), flags=re.IGNORECASE)
+    serialized = json.dumps(_sanitize_json_value(payload), allow_nan=False)
+    return serialized.replace("</", r"<\/").replace("<!--", r"<\!--")
 
 
 def _to_plain(obj: Any) -> Any:
@@ -72,12 +93,25 @@ def _packshot_verdict_badge(verdict_val: str) -> tuple[str, str]:
     return (key.upper().replace("_", " "), "v230-badge-info")
 
 
+def _norm_po_status(raw_st: str) -> str:
+    s = str(raw_st or "committed").strip().lower()
+    if s in ("settled", "liquidated_paid", "paid"):
+        return "settled"
+    if s in ("invoiced", "partial_drawn", "drawn"):
+        return "invoiced"
+    if s in ("disputed_over_cap", "disputed", "over_cap"):
+        return "disputed_over_cap"
+    return "committed"
+
+
 def _po_status_badge(status_val: str) -> tuple[str, str]:
-    key = str(status_val or "committed").strip().lower()
+    key = _norm_po_status(status_val)
     if key == "settled":
         return ("SETTLED", "v230-badge-pass")
     if key == "invoiced":
         return ("INVOICED", "v230-badge-warn")
+    if key == "disputed_over_cap":
+        return ("DISPUTED OVER CAP", "v230-badge-fail")
     if key == "committed":
         return ("COMMITTED", "v230-badge-info")
     return (key.upper().replace("_", " "), "v230-badge-info")
@@ -376,13 +410,40 @@ def synthesize_v230_packshot_lookdev_state(
             or sc.get("packshot_spec")
             or sc.get("product_packshot")
         ) or {}
-        ocr_px = round(float(sc_pk.get("ocr_pixel_height_px", ocr_pattern[idx % len(ocr_pattern)])), 1)
-        cov_pct = round(float(sc_pk.get("hero_screen_coverage_pct", cov_pattern[idx % len(cov_pattern)])), 1)
-        clip_pct = round(float(sc_pk.get("specular_highlight_clip_pct", 1.8 if idx % 2 == 0 else 2.4)), 1)
+        ocr_raw = (
+            sc_pk["ocr_pixel_height_px"]
+            if sc_pk.get("ocr_pixel_height_px") is not None
+            else (
+                sc_pk["projected_label_height_px"]
+                if sc_pk.get("projected_label_height_px") is not None
+                else ocr_pattern[idx % len(ocr_pattern)]
+            )
+        )
+        ocr_px = round(float(ocr_raw), 1)
+        reframe_raw = (
+            sc_pk["reframe_containment_pct"]
+            if sc_pk.get("reframe_containment_pct") is not None
+            else (
+                sc_pk["hero_screen_coverage_pct"]
+                if sc_pk.get("hero_screen_coverage_pct") is not None
+                else cov_pattern[idx % len(cov_pattern)]
+            )
+        )
+        reframe_pct = round(float(reframe_raw), 1)
+        drift_raw = (
+            sc_pk["scale_drift_pct"]
+            if sc_pk.get("scale_drift_pct") is not None
+            else (
+                sc_pk["specular_highlight_clip_pct"]
+                if sc_pk.get("specular_highlight_clip_pct") is not None
+                else (1.8 if idx % 2 == 0 else 2.4)
+            )
+        )
+        drift_pct = round(float(drift_raw), 1)
         mat = default_materials[idx % len(default_materials)]
         verdict = str(
             sc_pk.get("verdict")
-            or ("locked" if ocr_px >= ocr_threshold and clip_pct <= 4.0 else ("adjust_framing" if ocr_px >= 15.0 else "retake_required"))
+            or ("locked" if ocr_px >= ocr_threshold and drift_pct <= 4.0 else ("adjust_framing" if ocr_px >= 15.0 else "retake_required"))
         ).lower()
         default_scene_metrics.append(
             {
@@ -391,14 +452,16 @@ def synthesize_v230_packshot_lookdev_state(
                 "ocr_pixel_height_px": ocr_px,
                 "ocr_min_threshold_px": ocr_threshold,
                 "ocr_legible": ocr_px >= ocr_threshold,
-                "hero_screen_coverage_pct": cov_pct,
-                "specular_highlight_clip_pct": clip_pct,
+                "reframe_containment_pct": reframe_pct,
+                "scale_drift_pct": drift_pct,
+                "hero_screen_coverage_pct": reframe_pct,
+                "specular_highlight_clip_pct": drift_pct,
                 "pbr_shader_id": str(sc_pk.get("pbr_shader_id") or mat["shader_id"]),
                 "verdict": verdict,
                 "notes": str(
                     sc_pk.get("notes")
                     or (
-                        f"1080p OCR {ocr_px:.1f}px >= 18.0px gate · Specular clip {clip_pct:.1f}%"
+                        f"1080p OCR {ocr_px:.1f}px >= 18.0px gate · Scale drift {drift_pct:.1f}%"
                         if ocr_px >= ocr_threshold
                         else f"OCR {ocr_px:.1f}px below 18.0px 1080p legibility floor — push macro lens"
                     )
@@ -450,12 +513,12 @@ def synthesize_v230_packshot_lookdev_state(
             m.setdefault("shader_id", str(m.get("material_id") or f"PBR-MAT-{idx + 1:02d}"))
             m.setdefault("material_name", sh_preset or f"Hero Material {idx + 1}")
             m.setdefault("shader_class", "metallic" if float(m.get("metallic", 0.0)) >= 0.5 else ("dielectric" if float(m.get("roughness", 0.5)) <= 0.35 else "matte"))
-            m["ior"] = round(float(m.get("ior", 1.50)), 2)
-            m["roughness"] = round(float(m.get("roughness", 0.25)), 2)
-            m["metallic"] = round(float(m.get("metallic", 0.15)), 2)
-            m["clearcoat"] = round(float(m.get("clearcoat", 0.50)), 2)
-            m.setdefault("swatch_hex", str(m.get("base_color_hex") or "#38BDF8"))
-            m.setdefault("specular_tint_hex", "#F8FAFC")
+            m["ior"] = round(float(m["ior"] if m.get("ior") is not None else 1.50), 2)
+            m["roughness"] = round(float(m["roughness"] if m.get("roughness") is not None else 0.25), 2)
+            m["metallic"] = round(float(m["metallic"] if m.get("metallic") is not None else 0.15), 2)
+            m["clearcoat"] = round(float(m["clearcoat"] if m.get("clearcoat") is not None else 0.50), 2)
+            m["swatch_hex"] = _sanitize_hex_color(m.get("swatch_hex") or m.get("base_color_hex"), "#94a3b8")
+            m["specular_tint_hex"] = _sanitize_hex_color(m.get("specular_tint_hex"), "#F8FAFC")
             mats.append(m)
         result["pbr_materials"] = mats or default_materials
 
@@ -470,12 +533,43 @@ def synthesize_v230_packshot_lookdev_state(
             s_num = int(sr.get("scene_number") or sr.get("scene_index") or (int(sid_match.group(1)) if sid_match else (idx + 1)))
             sr["scene_number"] = s_num
             sr.setdefault("scene_title", scene_title_map.get(s_num, f"Scene {s_num}"))
-            ocr_v = round(float(sr.get("ocr_pixel_height_px") if sr.get("ocr_pixel_height_px") is not None else sr.get("projected_label_height_px", 22.0)), 1)
+            ocr_raw = (
+                sr["ocr_pixel_height_px"]
+                if sr.get("ocr_pixel_height_px") is not None
+                else (
+                    sr["projected_label_height_px"]
+                    if sr.get("projected_label_height_px") is not None
+                    else 22.0
+                )
+            )
+            ocr_v = round(float(ocr_raw), 1)
             sr["ocr_pixel_height_px"] = ocr_v
-            sr["ocr_min_threshold_px"] = float(sr.get("ocr_min_threshold_px", result["ocr_threshold_px"]))
+            sr["ocr_min_threshold_px"] = float(sr["ocr_min_threshold_px"] if sr.get("ocr_min_threshold_px") is not None else result["ocr_threshold_px"])
             sr["ocr_legible"] = ocr_v >= sr["ocr_min_threshold_px"]
-            sr["hero_screen_coverage_pct"] = round(float(sr.get("hero_screen_coverage_pct") if sr.get("hero_screen_coverage_pct") is not None else sr.get("reframe_containment_pct", 24.0)), 1)
-            sr["specular_highlight_clip_pct"] = round(float(sr.get("specular_highlight_clip_pct") if sr.get("specular_highlight_clip_pct") is not None else sr.get("scale_drift_pct", 1.8)), 1)
+            reframe_raw = (
+                sr["reframe_containment_pct"]
+                if sr.get("reframe_containment_pct") is not None
+                else (
+                    sr["hero_screen_coverage_pct"]
+                    if sr.get("hero_screen_coverage_pct") is not None
+                    else 24.0
+                )
+            )
+            reframe_v = round(float(reframe_raw), 1)
+            drift_raw = (
+                sr["scale_drift_pct"]
+                if sr.get("scale_drift_pct") is not None
+                else (
+                    sr["specular_highlight_clip_pct"]
+                    if sr.get("specular_highlight_clip_pct") is not None
+                    else 0.0
+                )
+            )
+            drift_v = round(float(drift_raw), 1)
+            sr["reframe_containment_pct"] = reframe_v
+            sr["scale_drift_pct"] = drift_v
+            sr["hero_screen_coverage_pct"] = reframe_v
+            sr["specular_highlight_clip_pct"] = drift_v
             if not sr.get("pbr_shader_id"):
                 prim = str(sr.get("primary_shader") or "").lower()
                 matched_mat = next((mt for mt in result["pbr_materials"] if str(mt.get("shader_preset", "")).lower() == prim), None)
@@ -489,7 +583,7 @@ def synthesize_v230_packshot_lookdev_state(
                 elif leg_st == "illegible_below_threshold":
                     sr["verdict"] = "retake_required"
                 else:
-                    sr["verdict"] = "locked" if sr["ocr_legible"] else "adjust_framing"
+                    sr["verdict"] = "locked" if sr["ocr_legible"] else ("retake_required" if ocr_v < 15.0 else "adjust_framing")
             else:
                 sr["verdict"] = str(sr["verdict"]).lower()
             sr.setdefault("notes", str(sr.get("packshot_lock_note") or f"1080p OCR {ocr_v:.1f}px"))
@@ -513,7 +607,7 @@ def synthesize_v230_packshot_lookdev_state(
         }
 
     sc_list = result["scene_metrics"]
-    ocrs = [float(s.get("ocr_pixel_height_px", 22.0)) for s in sc_list]
+    ocrs = [float(s["ocr_pixel_height_px"]) if s.get("ocr_pixel_height_px") is not None else 22.0 for s in sc_list]
     pass_cnt = sum(1 for s in sc_list if bool(s.get("ocr_legible", True)))
     retake_cnt = sum(1 for s in sc_list if s.get("verdict") == "retake_required")
     adjust_cnt = sum(1 for s in sc_list if s.get("verdict") == "adjust_framing")
@@ -664,14 +758,7 @@ def synthesize_v230_production_finance_state(
         for i, sc in enumerate(scenes)
     }
 
-    def _norm_po_status(raw_st: str) -> str:
-        s = str(raw_st or "committed").strip().lower()
-        if s in ("settled", "liquidated_paid", "paid"):
-            return "settled"
-        if s in ("invoiced", "partial_drawn", "drawn"):
-            return "invoiced"
-        return "committed"
-
+    has_existing_manifest = False
     if isinstance(plain, dict) and (
         plain.get("cashflow_phases")
         or plain.get("milestones")
@@ -682,6 +769,7 @@ def synthesize_v230_production_finance_state(
         or plain.get("manifest_id")
         or plain.get("production_finance_token")
     ):
+        has_existing_manifest = True
         result = dict(plain)
         result.setdefault("project_title", project_title)
         result.setdefault("domain_archetype", domain_archetype)
@@ -690,7 +778,16 @@ def synthesize_v230_production_finance_state(
         result.setdefault("manifest_id", f"FIN-{project_slug.upper()[:10]}")
         if result.get("production_finance_token") and not result.get("finance_token"):
             result["finance_token"] = str(result["production_finance_token"])
-        result["gross_budget_usd"] = round(float(result.get("gross_budget_usd") or result.get("aicp_grand_total_usd") or base_budget), 2)
+        gross_raw = (
+            result["gross_budget_usd"]
+            if result.get("gross_budget_usd") is not None
+            else (
+                result["aicp_grand_total_usd"]
+                if result.get("aicp_grand_total_usd") is not None
+                else base_budget
+            )
+        )
+        result["gross_budget_usd"] = round(float(gross_raw), 2)
         result.setdefault("payment_schedule", "50 / 25 / 25")
 
         ti_raw = result.get("tax_incentive") if isinstance(result.get("tax_incentive"), dict) else {}
@@ -745,11 +842,25 @@ def synthesize_v230_production_finance_state(
                 )
             result["po_items"] = po_norm or default_po_items
         else:
-            result.setdefault("po_items", default_po_items)
+            raw_pos = result.get("po_items")
+            if isinstance(raw_pos, list) and raw_pos:
+                result["po_items"] = [
+                    {**p, "status": _norm_po_status(str(p.get("status") or "committed"))}
+                    if isinstance(p, dict)
+                    else p
+                    for p in raw_pos
+                ]
+            else:
+                result["po_items"] = default_po_items
 
         raw_sc_allocs = result.get("scene_allocations") or default_scene_allocs
         sc_norm: List[Dict[str, Any]] = []
-        rate_pct = float(ti_raw.get("rebate_rate_pct", 20.0))
+        is_non_inc_ti = str(ti_raw.get("jurisdiction") or "").strip().lower() == "non_incentivized"
+        rate_pct = float(
+            ti_raw["rebate_rate_pct"]
+            if ti_raw.get("rebate_rate_pct") is not None
+            else (0.0 if is_non_inc_ti else 20.0)
+        )
         for idx, sa_raw in enumerate(raw_sc_allocs):
             if not isinstance(sa_raw, dict):
                 continue
@@ -760,19 +871,59 @@ def synthesize_v230_production_finance_state(
             sa.setdefault("scene_title", scene_title_map.get(s_num, f"Scene {s_num}"))
             sa.setdefault("milestone_phase", str(sa.get("tranche_tag") or "50/25/25").replace("_", " ").upper())
             sa["allocated_cost_usd"] = round(float(sa.get("allocated_cost_usd") if sa.get("allocated_cost_usd") is not None else sa.get("allocated_direct_cost_usd", per_sc_base)), 2)
-            qual_u = float(sa.get("qualified_spend_usd") if sa.get("qualified_spend_usd") is not None else sa.get("qualified_incentive_spend_usd", sa["allocated_cost_usd"] * 0.88))
+            qual_u = float(
+                sa["qualified_spend_usd"]
+                if sa.get("qualified_spend_usd") is not None
+                else (
+                    sa["qualified_incentive_spend_usd"]
+                    if sa.get("qualified_incentive_spend_usd") is not None
+                    else (0.0 if is_non_inc_ti else sa["allocated_cost_usd"] * 0.88)
+                )
+            )
             sa["qualified_spend_usd"] = round(qual_u, 2)
-            sa["estimated_rebate_usd"] = round(float(sa.get("estimated_rebate_usd", qual_u * (rate_pct / 100.0))), 2)
+            sa["estimated_rebate_usd"] = round(
+                float(
+                    sa["estimated_rebate_usd"]
+                    if sa.get("estimated_rebate_usd") is not None
+                    else qual_u * (rate_pct / 100.0)
+                ),
+                2,
+            )
             sa["po_status"] = _norm_po_status(str(sa.get("po_status") or ("settled" if idx == 0 else ("invoiced" if idx == 1 else "committed"))))
             sc_norm.append(sa)
         result["scene_allocations"] = sc_norm or default_scene_allocs
 
         if ti_raw and not result.get("rebate_waterfall"):
-            qual_s = round(float(ti_raw.get("qualified_spend_usd", result["gross_budget_usd"] * 0.88)), 2)
-            rate_p = round(float(ti_raw.get("rebate_rate_pct", 20.0)), 1)
-            gross_r = round(float(ti_raw.get("estimated_rebate_usd", qual_s * (rate_p / 100.0))), 2)
-            fee_r = round(float(ti_raw.get("audit_cpa_fee_usd", gross_r * 0.08)), 2)
-            net_r = round(float(ti_raw.get("net_effective_rebate_usd", max(0.0, gross_r - fee_r))), 2)
+            qual_s = round(
+                float(ti_raw["qualified_spend_usd"])
+                if ti_raw.get("qualified_spend_usd") is not None
+                else (0.0 if is_non_inc_ti else result["gross_budget_usd"] * 0.88),
+                2,
+            )
+            rate_p = round(
+                float(ti_raw["rebate_rate_pct"])
+                if ti_raw.get("rebate_rate_pct") is not None
+                else (0.0 if is_non_inc_ti else 20.0),
+                1,
+            )
+            gross_r = round(
+                float(ti_raw["estimated_rebate_usd"])
+                if ti_raw.get("estimated_rebate_usd") is not None
+                else qual_s * (rate_p / 100.0),
+                2,
+            )
+            fee_r = round(
+                float(ti_raw["audit_cpa_fee_usd"])
+                if ti_raw.get("audit_cpa_fee_usd") is not None
+                else gross_r * 0.08,
+                2,
+            )
+            net_r = round(
+                float(ti_raw["net_effective_rebate_usd"])
+                if ti_raw.get("net_effective_rebate_usd") is not None
+                else max(0.0, gross_r - fee_r),
+                2,
+            )
             result["rebate_waterfall"] = {
                 "gross_spend_usd": result["gross_budget_usd"],
                 "qualified_spend_usd": qual_s,
@@ -799,19 +950,56 @@ def synthesize_v230_production_finance_state(
             "scene_allocations": default_scene_allocs,
         }
 
-    gross_b = round(float(result.get("gross_budget_usd") or base_budget), 2)
+    gross_b = round(float(result["gross_budget_usd"]) if result.get("gross_budget_usd") is not None else base_budget, 2)
     phases = result.get("cashflow_phases") or default_cashflow_phases
     pos = result.get("po_items") or default_po_items
-    qual_spend = round(sum(float(p.get("amount_usd", 0.0)) for p in pos if p.get("qualified_rebate", True)), 2)
-    if qual_spend <= 0:
-        qual_spend = round(gross_b * 0.88, 2)
-
     rw = result.get("rebate_waterfall") if isinstance(result.get("rebate_waterfall"), dict) else {}
-    base_pct = float(rw.get("base_credit_pct", 20.0))
-    uplift_pct = float(rw.get("uplift_pct", 10.0))
-    gross_reb = round(float(rw.get("gross_rebate_usd", qual_spend * ((base_pct + uplift_pct) / 100.0))), 2)
-    broker_fee = round(float(rw.get("audit_brokerage_fee_usd", gross_reb * 0.08)), 2)
-    net_reb = round(float(rw.get("net_rebate_usd", max(0.0, gross_reb - broker_fee))), 2)
+    ti_dict = result.get("tax_incentive") if isinstance(result.get("tax_incentive"), dict) else {}
+    is_non_incentivized = (
+        "non_incentivized" in str(result.get("rebate_jurisdiction") or "").lower().replace(" ", "_")
+        or str(ti_dict.get("jurisdiction") or "").strip().lower() == "non_incentivized"
+    )
+
+    if rw.get("qualified_spend_usd") is not None:
+        qual_spend = round(float(rw["qualified_spend_usd"]), 2)
+    elif has_existing_manifest:
+        if is_non_incentivized:
+            qual_spend = 0.0
+        else:
+            qual_spend = round(sum(float(p.get("amount_usd", 0.0)) for p in pos if p.get("qualified_rebate", True)), 2)
+    else:
+        qual_spend = round(sum(float(p.get("amount_usd", 0.0)) for p in pos if p.get("qualified_rebate", True)), 2)
+        if qual_spend <= 0:
+            qual_spend = round(gross_b * 0.88, 2)
+
+    base_pct = (
+        float(rw["base_credit_pct"])
+        if rw.get("base_credit_pct") is not None
+        else (0.0 if is_non_incentivized else 20.0)
+    )
+    uplift_pct = (
+        float(rw["uplift_pct"])
+        if rw.get("uplift_pct") is not None
+        else (0.0 if (has_existing_manifest or is_non_incentivized) else 10.0)
+    )
+    gross_reb = round(
+        float(rw["gross_rebate_usd"])
+        if rw.get("gross_rebate_usd") is not None
+        else qual_spend * ((base_pct + uplift_pct) / 100.0),
+        2,
+    )
+    broker_fee = round(
+        float(rw["audit_brokerage_fee_usd"])
+        if rw.get("audit_brokerage_fee_usd") is not None
+        else gross_reb * 0.08,
+        2,
+    )
+    net_reb = round(
+        float(rw["net_rebate_usd"])
+        if rw.get("net_rebate_usd") is not None
+        else max(0.0, gross_reb - broker_fee),
+        2,
+    )
 
     result["rebate_waterfall"] = {
         "gross_spend_usd": gross_b,
@@ -827,6 +1015,14 @@ def synthesize_v230_production_finance_state(
 
     min_cash = min([float(ph.get("net_cash_usd", float(ph.get("cumulative_inflow_usd", 0.0)) - float(ph.get("cumulative_po_usd", 0.0)))) for ph in phases] or [0.0])
     total_po = round(sum(float(p.get("amount_usd", 0.0)) for p in pos), 2)
+    po_status_counts = {
+        "settled": sum(1 for p in pos if _norm_po_status(str(p.get("status", ""))) == "settled"),
+        "invoiced": sum(1 for p in pos if _norm_po_status(str(p.get("status", ""))) == "invoiced"),
+        "committed": sum(1 for p in pos if _norm_po_status(str(p.get("status", ""))) == "committed"),
+        "disputed_over_cap": sum(1 for p in pos if _norm_po_status(str(p.get("status", ""))) == "disputed_over_cap"),
+    }
+    result["po_status_counts"] = po_status_counts
+    result["disputed_po_count"] = po_status_counts["disputed_over_cap"]
     result["total_inflow_usd"] = round(float(phases[-1].get("cumulative_inflow_usd", gross_b)) if phases else gross_b, 2)
     result["total_po_encumbrance_usd"] = total_po
     result["min_cash_balance_usd"] = round(min_cash, 2)
@@ -1158,16 +1354,16 @@ def build_v230_hud_html(
     for idx, mat in enumerate(pk_mats):
         sh_id = str(mat.get("shader_id", f"PBR-MAT-{idx + 1:02d}"))
         sh_cls = str(mat.get("shader_class", "dielectric")).lower()
-        sw_hex = str(mat.get("swatch_hex", "#38BDF8"))
+        sw_hex = _sanitize_hex_color(mat.get("swatch_hex") or mat.get("base_color_hex"), "#94a3b8")
         mat_rows.append(
-            f'<tr data-v230-pbr-class="{html_escape(sh_cls)}" data-v230-shader-id="{html_escape(sh_id)}">'
-            f'<td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{html_escape(sw_hex)};border:1px solid #F8FAFC;vertical-align:middle;margin-right:6px;" aria-hidden="true"></span>'
+            f'<tr data-v230-pbr-class="{html_escape(sh_cls, quote=True)}" data-v230-shader-id="{html_escape(sh_id, quote=True)}">'
+            f'<td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{sw_hex};border:1px solid #F8FAFC;vertical-align:middle;margin-right:6px;" aria-hidden="true"></span>'
             f'<strong class="v230-code">{html_escape(sh_id)}</strong>'
             f'<div class="v230-sub">{html_escape(str(mat.get("material_name", "")))}</div></td>'
-            f'<td><code class="v230-code">IOR {float(mat.get("ior", 1.50)):.2f}</code>'
-            f'<div class="v230-sub">R: {float(mat.get("roughness", 0.25)):.2f} · M: {float(mat.get("metallic", 0.15)):.2f}</div></td>'
+            f'<td><code class="v230-code">IOR {float(mat["ior"] if mat.get("ior") is not None else 1.50):.2f}</code>'
+            f'<div class="v230-sub">R: {float(mat["roughness"] if mat.get("roughness") is not None else 0.25):.2f} · M: {float(mat["metallic"] if mat.get("metallic") is not None else 0.15):.2f}</div></td>'
             f'<td><span class="v230-badge v230-badge-info">{html_escape(sh_cls.upper())}</span></td>'
-            f'<td><button type="button" class="v230-row-btn" onclick="selectV230PbrShader(\'{html_escape(sh_id)}\')" aria-label="Preview PBR sphere for {html_escape(sh_id)}">Inspect</button></td>'
+            f'<td><button type="button" class="v230-row-btn" data-shader-id="{html_escape(sh_id, quote=True)}" onclick="selectV230PbrShader(this.dataset.shaderId)" aria-label="Preview PBR sphere for {html_escape(sh_id, quote=True)}">Inspect</button></td>'
             f'</tr>'
         )
     mat_tbody_html = "\n".join(mat_rows)
@@ -1175,9 +1371,27 @@ def build_v230_hud_html(
     pk_scene_rows: List[str] = []
     for sm in pk_scenes:
         s_num = int(sm.get("scene_number", 1))
-        ocr_px = float(sm.get("ocr_pixel_height_px", 22.0))
-        thr_px = float(sm.get("ocr_min_threshold_px", 18.0))
+        ocr_px = float(sm["ocr_pixel_height_px"]) if sm.get("ocr_pixel_height_px") is not None else 22.0
+        thr_px = float(sm["ocr_min_threshold_px"]) if sm.get("ocr_min_threshold_px") is not None else 18.0
         ocr_ok = ocr_px >= thr_px
+        reframe_pct = (
+            float(sm["reframe_containment_pct"])
+            if sm.get("reframe_containment_pct") is not None
+            else (
+                float(sm["hero_screen_coverage_pct"])
+                if sm.get("hero_screen_coverage_pct") is not None
+                else 24.0
+            )
+        )
+        drift_pct = (
+            float(sm["scale_drift_pct"])
+            if sm.get("scale_drift_pct") is not None
+            else (
+                float(sm["specular_highlight_clip_pct"])
+                if sm.get("specular_highlight_clip_pct") is not None
+                else 0.0
+            )
+        )
         v_raw = str(sm.get("verdict", "locked")).lower()
         v_lbl, v_cls = _packshot_verdict_badge(v_raw)
         pk_scene_rows.append(
@@ -1186,8 +1400,8 @@ def build_v230_hud_html(
             f'<div class="v230-sub">{html_escape(str(sm.get("scene_title", "")))}</div></td>'
             f'<td><code class="v230-code">{ocr_px:.1f} px</code>'
             f'<div class="v230-sub">{"≥" if ocr_ok else "<"} {thr_px:.1f}px 1080p Gate</div></td>'
-            f'<td><code class="v230-code">{float(sm.get("hero_screen_coverage_pct", 24.0)):.1f}%</code>'
-            f'<div class="v230-sub">Clip {float(sm.get("specular_highlight_clip_pct", 2.0)):.1f}%</div></td>'
+            f'<td><code class="v230-code">{reframe_pct:.1f}%</code>'
+            f'<div class="v230-sub">Scale Drift {drift_pct:.1f}%</div></td>'
             f'<td><span class="v230-badge {v_cls}">{html_escape(v_lbl)}</span></td>'
             f'</tr>'
         )
@@ -1198,14 +1412,26 @@ def build_v230_hud_html(
     fin_scenes = finance_state.get("scene_allocations") or []
     rw = finance_state.get("rebate_waterfall") or {}
     cash_ok = bool(finance_state.get("cashflow_healthy", True))
+    po_counts = finance_state.get("po_status_counts") or {
+        "settled": sum(1 for p in fin_pos if _norm_po_status(str(p.get("status", ""))) == "settled"),
+        "invoiced": sum(1 for p in fin_pos if _norm_po_status(str(p.get("status", ""))) == "invoiced"),
+        "committed": sum(1 for p in fin_pos if _norm_po_status(str(p.get("status", ""))) == "committed"),
+        "disputed_over_cap": sum(1 for p in fin_pos if _norm_po_status(str(p.get("status", ""))) == "disputed_over_cap"),
+    }
+    disputed_cnt = int(po_counts.get("disputed_over_cap", 0))
+    disputed_badge_html = (
+        f'<span class="v230-badge v230-badge-fail" id="v230-finance-disputed-badge">Disputed Over Cap: {disputed_cnt}</span>'
+        if disputed_cnt > 0
+        else ""
+    )
 
     po_rows: List[str] = []
     for po in fin_pos:
-        st_raw = str(po.get("status", "committed")).lower()
+        st_raw = _norm_po_status(str(po.get("status", "committed")))
         st_lbl, st_cls = _po_status_badge(st_raw)
         qual = bool(po.get("qualified_rebate", True))
         po_rows.append(
-            f'<tr data-v230-po-status="{html_escape(st_raw)}">'
+            f'<tr data-v230-po-status="{html_escape(st_raw, quote=True)}">'
             f'<td><strong class="v230-code">{html_escape(str(po.get("po_id", "")))} · {html_escape(str(po.get("vendor", "")))}</strong>'
             f'<div class="v230-sub">{html_escape(str(po.get("department", "")))} · {html_escape(str(po.get("milestone", "")))}</div></td>'
             f'<td><strong class="v230-code">${float(po.get("amount_usd", 0.0)):,.2f}</strong></td>'
@@ -1233,7 +1459,7 @@ def build_v230_hud_html(
 
     return f"""
 <!-- PM-FEAT-059: Product Packshot Scale, 1080p OCR Legibility & PBR LookDev HUD -->
-<div id="modal-product-packshot" role="dialog" aria-modal="true" aria-labelledby="v230PackshotLookdevTitle" tabindex="-1">
+<div id="modal-product-packshot" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v230PackshotLookdevTitle" tabindex="-1">
   <div class="v230-modal-card">
     <div class="v230-modal-header">
       <div>
@@ -1287,13 +1513,13 @@ def build_v230_hud_html(
         </div>
 
         <div class="v230-panel">
-          <h3 class="v230-section-title">Per-Scene 1080p OCR Legibility &amp; Specular Gate (Playhead Synced)</h3>
-          <table class="v230-table" aria-label="Per-Scene Packshot OCR and Specular Gate Table">
+          <h3 class="v230-section-title">Per-Scene 1080p OCR Legibility &amp; Scale Drift Gate (Playhead Synced)</h3>
+          <table class="v230-table" aria-label="Per-Scene Packshot OCR and Scale Drift Gate Table">
             <thead>
               <tr>
                 <th>Scene</th>
                 <th>1080p OCR</th>
-                <th>Hero Cov / Clip</th>
+                <th>Reframe / Scale Drift</th>
                 <th>Gate</th>
               </tr>
             </thead>
@@ -1313,7 +1539,7 @@ def build_v230_hud_html(
 </div>
 
 <!-- PM-FEAT-060: Production Finance, 50/25/25 Cashflow & Tax-Incentive Rebate HUD -->
-<div id="modal-production-finance" role="dialog" aria-modal="true" aria-labelledby="v230ProductionFinanceTitle" tabindex="-1">
+<div id="modal-production-finance" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v230ProductionFinanceTitle" tabindex="-1">
   <div class="v230-modal-card">
     <div class="v230-modal-header">
       <div>
@@ -1326,8 +1552,9 @@ def build_v230_hud_html(
       <div class="v230-kpi-row">
         <div class="v230-badge-group">
           <span class="v230-badge {'v230-badge-pass' if cash_ok else 'v230-badge-fail'}" id="v230-finance-cashflow-badge">Cash Trough: ${float(finance_state.get("min_cash_balance_usd", 0.0)):,.2f} ({"LIQUID" if cash_ok else "DEFICIT"})</span>
+          {disputed_badge_html}
           <span class="v230-badge v230-badge-info">Gross Bid: ${float(finance_state.get("gross_budget_usd", 0.0)):,.2f}</span>
-          <span class="v230-badge v230-badge-pass">Net Rebate: ${float(rw.get("net_rebate_usd", 0.0)):,.2f} ({float(rw.get("effective_rebate_pct", 24.0)):.1f}%)</span>
+          <span class="v230-badge v230-badge-pass">Net Rebate: ${float(rw.get("net_rebate_usd", 0.0)):,.2f} ({float(rw["effective_rebate_pct"] if rw.get("effective_rebate_pct") is not None else 0.0):.1f}%)</span>
           <span class="v230-badge v230-badge-info">Net Out-of-Pocket: ${float(rw.get("net_out_of_pocket_usd", 0.0)):,.2f}</span>
         </div>
         <span class="v230-sub">Token: <strong class="v230-code">{html_escape(str(finance_state.get("finance_token", "FIN-OMNI")))}</strong> · PO Total: <strong class="v230-code">${float(finance_state.get("total_po_encumbrance_usd", 0.0)):,.2f}</strong></span>
@@ -1336,9 +1563,10 @@ def build_v230_hud_html(
       <div class="v230-controls-bar">
         <div class="v230-pill-group" role="group" aria-label="Filter Purchase Orders by Settlement Status">
           <button type="button" class="v230-pill-btn active" data-v230-po-pill="all" aria-pressed="true" onclick="filterV230PoStatus('all')">All POs ({len(fin_pos)})</button>
-          <button type="button" class="v230-pill-btn" data-v230-po-pill="settled" aria-pressed="false" onclick="filterV230PoStatus('settled')">Settled</button>
-          <button type="button" class="v230-pill-btn" data-v230-po-pill="invoiced" aria-pressed="false" onclick="filterV230PoStatus('invoiced')">Invoiced</button>
-          <button type="button" class="v230-pill-btn" data-v230-po-pill="committed" aria-pressed="false" onclick="filterV230PoStatus('committed')">Committed</button>
+          <button type="button" class="v230-pill-btn" data-v230-po-pill="settled" aria-pressed="false" onclick="filterV230PoStatus('settled')">Settled ({int(po_counts.get("settled", 0))})</button>
+          <button type="button" class="v230-pill-btn" data-v230-po-pill="invoiced" aria-pressed="false" onclick="filterV230PoStatus('invoiced')">Invoiced ({int(po_counts.get("invoiced", 0))})</button>
+          <button type="button" class="v230-pill-btn" data-v230-po-pill="committed" aria-pressed="false" onclick="filterV230PoStatus('committed')">Committed ({int(po_counts.get("committed", 0))})</button>
+          <button type="button" class="v230-pill-btn" data-v230-po-pill="disputed_over_cap" aria-pressed="false" onclick="filterV230PoStatus('disputed_over_cap')">Disputed Over Cap ({disputed_cnt})</button>
         </div>
         <span class="v230-code" id="v230-finance-readout" aria-live="polite">50/25/25 Cashflow Curve &amp; Tax Rebate Waterfall · Playhead Sync Ready</span>
       </div>
@@ -1548,7 +1776,9 @@ def build_v230_hud_js(
       const mats = V230_PACKSHOT_STATE.pbr_materials || [];
       const found = mats.find((m) => m.shader_id === _v230SelectedShaderId) || mats[0];
       if (found) {
-        _v230ShowToast('PBR Swatch: ' + found.material_name + ' (IOR ' + Number(found.ior || 1.5).toFixed(2) + ', R ' + Number(found.roughness || 0.2).toFixed(2) + ')');
+        const iorVal = found.ior != null ? Number(found.ior) : 1.5;
+        const roughVal = found.roughness != null ? Number(found.roughness) : 0.2;
+        _v230ShowToast('PBR Swatch: ' + found.material_name + ' (IOR ' + iorVal.toFixed(2) + ', R ' + roughVal.toFixed(2) + ')');
       }
     };
 
@@ -1577,9 +1807,9 @@ def build_v230_hud_js(
       hdrL.textContent = 'SKU SCALE BLUEPRINT (mm)';
       svg.appendChild(hdrL);
 
-      const wMm = Number(V230_PACKSHOT_STATE.width_mm || 76.0);
-      const hMm = Number(V230_PACKSHOT_STATE.height_mm || 158.0);
-      const dMm = Number(V230_PACKSHOT_STATE.depth_mm || 12.0);
+      const wMm = V230_PACKSHOT_STATE.width_mm != null ? Number(V230_PACKSHOT_STATE.width_mm) : 76.0;
+      const hMm = V230_PACKSHOT_STATE.height_mm != null ? Number(V230_PACKSHOT_STATE.height_mm) : 158.0;
+      const dMm = V230_PACKSHOT_STATE.depth_mm != null ? Number(V230_PACKSHOT_STATE.depth_mm) : 12.0;
       const maxDim = Math.max(wMm, hMm, 40);
       const boxW = Math.max(36, Math.min(96, (wMm / maxDim) * 106));
       const boxH = Math.max(44, Math.min(118, (hMm / maxDim) * 118));
@@ -1617,7 +1847,7 @@ def build_v230_hud_js(
       const ocrMin = 10.0;
       const ocrMax = 36.0;
       const ocrToY = (pxVal) => cy + (1 - Math.max(0, Math.min(1, (pxVal - ocrMin) / (ocrMax - ocrMin)))) * ch;
-      const gatePx = Number(V230_PACKSHOT_STATE.ocr_threshold_px || 18.0);
+      const gatePx = V230_PACKSHOT_STATE.ocr_threshold_px != null ? Number(V230_PACKSHOT_STATE.ocr_threshold_px) : 18.0;
       const gateY = ocrToY(gatePx);
 
       svg.appendChild(_v230SvgEl('rect', { x: cx, y: cy, width: cw, height: Math.max(2, gateY - cy).toFixed(1), fill: 'rgba(16, 185, 129, 0.08)' }));
@@ -1639,7 +1869,7 @@ def build_v230_hud_js(
       const barSpan = cw / nSc;
       const barW = Math.min(34, Math.max(14, barSpan * 0.48));
       scenes.forEach((sc, idx) => {
-        const ocrV = Number(sc.ocr_pixel_height_px || 20.0);
+        const ocrV = sc.ocr_pixel_height_px != null ? Number(sc.ocr_pixel_height_px) : 20.0;
         const bxPos = cx + idx * barSpan + (barSpan - barW) * 0.5;
         const byTop = ocrToY(ocrV);
         const bh = Math.max(4, (cy + ch) - byTop);
@@ -1674,8 +1904,10 @@ def build_v230_hud_js(
       const rough = Math.max(0.03, Math.min(1.0, Number(activeMat.roughness != null ? activeMat.roughness : 0.25)));
       const metal = Math.max(0.0, Math.min(1.0, Number(activeMat.metallic != null ? activeMat.metallic : 0.15)));
       const ior = Number(activeMat.ior != null ? activeMat.ior : 1.52);
-      const baseCol = String(activeMat.swatch_hex || '#38BDF8');
-      const specCol = String(activeMat.specular_tint_hex || '#F8FAFC');
+      const rawBaseCol = String(activeMat.swatch_hex || '').trim();
+      const rawSpecCol = String(activeMat.specular_tint_hex || '').trim();
+      const baseCol = /^#[0-9a-fA-F]{3,8}$/.test(rawBaseCol) ? rawBaseCol : '#94a3b8';
+      const specCol = /^#[0-9a-fA-F]{3,8}$/.test(rawSpecCol) ? rawSpecCol : '#F8FAFC';
 
       const radGrad = _v230SvgEl('radialGradient', { id: gradId, cx: '34%', cy: '30%', r: '68%', fx: '30%', fy: '26%' });
       radGrad.appendChild(_v230SvgEl('stop', { offset: '0%', 'stop-color': specCol, 'stop-opacity': (1.0 - rough * 0.45).toFixed(2) }));
@@ -1698,8 +1930,10 @@ def build_v230_hud_js(
       matVals.textContent = 'IOR ' + ior.toFixed(2) + ' · Rough ' + rough.toFixed(2) + ' · Metal ' + metal.toFixed(2);
       svg.appendChild(matVals);
 
+      const scReframe = activeSc.reframe_containment_pct != null ? Number(activeSc.reframe_containment_pct) : (activeSc.hero_screen_coverage_pct != null ? Number(activeSc.hero_screen_coverage_pct) : 24.0);
+      const scDrift = activeSc.scale_drift_pct != null ? Number(activeSc.scale_drift_pct) : (activeSc.specular_highlight_clip_pct != null ? Number(activeSc.specular_highlight_clip_pct) : 0);
       const matSc = _v230SvgEl('text', { x: 672, y: 218, fill: '#A7F3D0', 'font-family': 'JetBrains Mono, ui-monospace, monospace', 'font-size': 8.6 });
-      matSc.textContent = 'SC' + String(sIdx).padStart(2, '0') + ' Coverage: ' + Number(activeSc.hero_screen_coverage_pct || 24).toFixed(1) + '% · Clip: ' + Number(activeSc.specular_highlight_clip_pct || 2).toFixed(1) + '%';
+      matSc.textContent = 'SC' + String(sIdx).padStart(2, '0') + ' Reframe: ' + scReframe.toFixed(1) + '% · Scale Drift: ' + scDrift.toFixed(1) + '%';
       svg.appendChild(matSc);
 
       const leg = _v230SvgEl('text', { x: 16, y: 266, fill: '#CBD5E1', 'font-family': 'JetBrains Mono, ui-monospace, monospace', 'font-size': 9 });
@@ -1715,7 +1949,8 @@ def build_v230_hud_js(
       window.renderV230PackshotSvg(sIdx);
       const readout = document.getElementById('v230-packshot-readout');
       if (readout && activeSc) {
-        readout.textContent = 'SC' + String(sIdx).padStart(2, '0') + ' Active · 1080p OCR ' + Number(activeSc.ocr_pixel_height_px || 20).toFixed(1) + 'px · Shader ' + String(activeSc.pbr_shader_id || '') + ' · ' + String(activeSc.verdict || 'locked').toUpperCase();
+        const activeOcr = activeSc.ocr_pixel_height_px != null ? Number(activeSc.ocr_pixel_height_px) : 20.0;
+        readout.textContent = 'SC' + String(sIdx).padStart(2, '0') + ' Active · 1080p OCR ' + activeOcr.toFixed(1) + 'px · Shader ' + String(activeSc.pbr_shader_id || '') + ' · ' + String(activeSc.verdict || 'locked').toUpperCase();
       }
     };
 
@@ -1736,6 +1971,8 @@ def build_v230_hud_js(
         btn.classList.toggle('active', shouldOpen);
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
+      modal.classList.toggle('open', shouldOpen);
+      modal.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
       if (shouldOpen) {
         lastV230PackshotOpener = openerEl;
         modal.style.display = 'flex';
@@ -1751,16 +1988,20 @@ def build_v230_hud_js(
     };
 
     window.downloadV230PackshotCsv = function() {
-      const rows = [['Scene_Number', 'Scene_Title', 'OCR_Pixel_Height_px', 'OCR_Threshold_px', 'OCR_Legible', 'Hero_Coverage_Pct', 'Specular_Clip_Pct', 'PBR_Shader_ID', 'Verdict', 'Notes']];
+      const rows = [['Scene_Number', 'Scene_Title', 'OCR_Pixel_Height_px', 'OCR_Threshold_px', 'OCR_Legible', 'Reframe_Containment_Pct', 'Scale_Drift_Pct', 'PBR_Shader_ID', 'Verdict', 'Notes']];
       (V230_PACKSHOT_STATE.scene_metrics || []).forEach((s) => {
+        const ocrPx = s.ocr_pixel_height_px != null ? Number(s.ocr_pixel_height_px) : 20.0;
+        const thrPx = s.ocr_min_threshold_px != null ? Number(s.ocr_min_threshold_px) : 18.0;
+        const reframePct = s.reframe_containment_pct != null ? Number(s.reframe_containment_pct) : (s.hero_screen_coverage_pct != null ? Number(s.hero_screen_coverage_pct) : 24.0);
+        const driftPct = s.scale_drift_pct != null ? Number(s.scale_drift_pct) : (s.specular_highlight_clip_pct != null ? Number(s.specular_highlight_clip_pct) : 0);
         rows.push([
-          s.scene_number || 1,
+          s.scene_number != null ? s.scene_number : 1,
           s.scene_title || '',
-          s.ocr_pixel_height_px || 20,
-          s.ocr_min_threshold_px || 18,
+          ocrPx,
+          thrPx,
           Boolean(s.ocr_legible),
-          s.hero_screen_coverage_pct || 24,
-          s.specular_highlight_clip_pct || 2,
+          reframePct,
+          driftPct,
           s.pbr_shader_id || '',
           s.verdict || 'locked',
           s.notes || ''
@@ -1895,11 +2136,11 @@ def build_v230_hud_js(
       hdrR.textContent = 'TAX-INCENTIVE REBATE WATERFALL';
       svg.appendChild(hdrR);
 
-      const qualS = Number(rw.qualified_spend_usd || grossB * 0.88);
-      const grossR = Number(rw.gross_rebate_usd || qualS * 0.30);
-      const feeR = Number(rw.audit_brokerage_fee_usd || grossR * 0.08);
-      const netR = Number(rw.net_rebate_usd || Math.max(0, grossR - feeR));
-      const netOop = Number(rw.net_out_of_pocket_usd || Math.max(0, grossB - netR));
+      const qualS = rw.qualified_spend_usd != null ? Number(rw.qualified_spend_usd) : grossB * 0.88;
+      const grossR = rw.gross_rebate_usd != null ? Number(rw.gross_rebate_usd) : qualS * 0.30;
+      const feeR = rw.audit_brokerage_fee_usd != null ? Number(rw.audit_brokerage_fee_usd) : grossR * 0.08;
+      const netR = rw.net_rebate_usd != null ? Number(rw.net_rebate_usd) : Math.max(0, grossR - feeR);
+      const netOop = rw.net_out_of_pocket_usd != null ? Number(rw.net_out_of_pocket_usd) : Math.max(0, grossB - netR);
 
       const wfRows = [
         { label: 'Gross Budget', val: grossB, col: '#38BDF8' },
@@ -1917,7 +2158,7 @@ def build_v230_hud_js(
         svg.appendChild(lbl);
         const bx = 674;
         svg.appendChild(_v230SvgEl('rect', { x: bx, y: y0 + 3, width: maxBarW, height: 12, rx: 3, fill: '#1E293B' }));
-        const frac = Math.min(1, Math.max(0.04, Math.abs(row.val) / grossB));
+        const frac = Math.abs(row.val) === 0 ? 0 : Math.min(1, Math.max(0.04, Math.abs(row.val) / grossB));
         svg.appendChild(_v230SvgEl('rect', { x: bx, y: y0 + 3, width: (frac * maxBarW).toFixed(1), height: 12, rx: 3, fill: row.col }));
         const vLbl = _v230SvgEl('text', { x: bx + maxBarW + 6, y: y0 + 13, fill: row.val < 0 ? '#FECACA' : '#F8FAFC', 'font-family': 'JetBrains Mono, ui-monospace, monospace', 'font-size': 8.2, 'font-weight': 700 });
         vLbl.textContent = (row.val < 0 ? '-$' : '$') + Math.round(Math.abs(row.val)).toLocaleString();
@@ -1925,7 +2166,8 @@ def build_v230_hud_js(
       });
 
       const leg = _v230SvgEl('text', { x: 16, y: 266, fill: '#CBD5E1', 'font-family': 'JetBrains Mono, ui-monospace, monospace', 'font-size': 9 });
-      leg.textContent = 'Green Step: 50/25/25 Client Cash Inflow · Amber Dash: PO Encumbrance · SC' + String(sIdx).padStart(2, '0') + ' Alloc: $' + Math.round(Number(activeSc.allocated_cost_usd || 0)).toLocaleString();
+      const activeAlloc = activeSc.allocated_cost_usd != null ? Number(activeSc.allocated_cost_usd) : 0;
+      leg.textContent = 'Green Step: 50/25/25 Client Cash Inflow · Amber Dash: PO Encumbrance · SC' + String(sIdx).padStart(2, '0') + ' Alloc: $' + Math.round(activeAlloc).toLocaleString();
       svg.appendChild(leg);
     };
 
@@ -1936,7 +2178,9 @@ def build_v230_hud_js(
       window.renderV230FinanceSvg(sIdx);
       const readout = document.getElementById('v230-finance-readout');
       if (readout && activeSc) {
-        readout.textContent = 'SC' + String(sIdx).padStart(2, '0') + ' Active · Phase ' + String(activeSc.milestone_phase || '') + ' · Cost $' + Number(activeSc.allocated_cost_usd || 0).toLocaleString() + ' · Rebate Est $' + Number(activeSc.estimated_rebate_usd || 0).toLocaleString();
+        const scCost = activeSc.allocated_cost_usd != null ? Number(activeSc.allocated_cost_usd) : 0;
+        const scReb = activeSc.estimated_rebate_usd != null ? Number(activeSc.estimated_rebate_usd) : 0;
+        readout.textContent = 'SC' + String(sIdx).padStart(2, '0') + ' Active · Phase ' + String(activeSc.milestone_phase || '') + ' · Cost $' + scCost.toLocaleString() + ' · Rebate Est $' + scReb.toLocaleString();
       }
     };
 
@@ -1957,6 +2201,8 @@ def build_v230_hud_js(
         btn.classList.toggle('active', shouldOpen);
         btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
       }
+      modal.classList.toggle('open', shouldOpen);
+      modal.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
       if (shouldOpen) {
         lastV230FinanceOpener = openerEl;
         modal.style.display = 'flex';
@@ -1981,7 +2227,7 @@ def build_v230_hud_js(
           p.vendor || '',
           p.department || '',
           p.milestone || '',
-          p.amount_usd || 0,
+          p.amount_usd != null ? Number(p.amount_usd) : 0,
           Boolean(p.qualified_rebate),
           p.status || 'committed'
         ]);
@@ -1997,17 +2243,23 @@ def build_v230_hud_js(
     window.downloadV230TaxRebateMd = function() {
       const st = V230_FINANCE_STATE;
       const rw = st.rebate_waterfall || {};
+      const grossMd = rw.gross_spend_usd != null ? Number(rw.gross_spend_usd) : (st.gross_budget_usd != null ? Number(st.gross_budget_usd) : 0);
+      const qualMd = rw.qualified_spend_usd != null ? Number(rw.qualified_spend_usd) : 0;
+      const grossRebMd = rw.gross_rebate_usd != null ? Number(rw.gross_rebate_usd) : 0;
+      const feeMd = rw.audit_brokerage_fee_usd != null ? Number(rw.audit_brokerage_fee_usd) : 0;
+      const netRebMd = rw.net_rebate_usd != null ? Number(rw.net_rebate_usd) : 0;
+      const netOopMd = rw.net_out_of_pocket_usd != null ? Number(rw.net_out_of_pocket_usd) : 0;
       const lines = [
         '# Film Tax-Incentive Rebate Waterfall & 50/25/25 Cashflow: ' + (st.project_title || 'Omni Production'),
         '',
         '- **Payment Schedule**: `' + (st.payment_schedule || '50 / 25 / 25') + '`',
         '- **Rebate Jurisdiction**: `' + (st.rebate_jurisdiction || 'Film Tax Credit') + '`',
-        '- **Gross Budget**: `$' + Number(rw.gross_spend_usd || st.gross_budget_usd || 0).toLocaleString() + '`',
-        '- **Qualified Spend**: `$' + Number(rw.qualified_spend_usd || 0).toLocaleString() + '`',
-        '- **Gross Tax Credit**: `$' + Number(rw.gross_rebate_usd || 0).toLocaleString() + '`',
-        '- **Audit / Brokerage Fee**: `-$' + Number(rw.audit_brokerage_fee_usd || 0).toLocaleString() + '`',
-        '- **Net Cash Rebate**: `$' + Number(rw.net_rebate_usd || 0).toLocaleString() + '`',
-        '- **Net Out-of-Pocket Cost**: `$' + Number(rw.net_out_of_pocket_usd || 0).toLocaleString() + '`',
+        '- **Gross Budget**: `$' + grossMd.toLocaleString() + '`',
+        '- **Qualified Spend**: `$' + qualMd.toLocaleString() + '`',
+        '- **Gross Tax Credit**: `$' + grossRebMd.toLocaleString() + '`',
+        '- **Audit / Brokerage Fee**: `-$' + feeMd.toLocaleString() + '`',
+        '- **Net Cash Rebate**: `$' + netRebMd.toLocaleString() + '`',
+        '- **Net Out-of-Pocket Cost**: `$' + netOopMd.toLocaleString() + '`',
         '',
         '| Phase | Milestone | Cumulative Inflow (USD) | Cumulative PO (USD) | Net Cash (USD) |',
         '|---|---|---|---|---|'
@@ -2032,7 +2284,8 @@ def build_v230_hud_js(
         window.updateDeptStatusBadge('color', 'warn', 'WARN');
       }
       const cashHealthy = Boolean(V230_FINANCE_STATE.cashflow_healthy !== false);
-      if (!cashHealthy) {
+      const disputedCnt = Number(V230_FINANCE_STATE.disputed_po_count || 0);
+      if (!cashHealthy || disputedCnt > 0) {
         window.updateDeptStatusBadge('prep', 'hold', 'HOLD');
       }
     }

@@ -3809,14 +3809,18 @@ def audit_omni_scene_prompt(
                 break
 
     packshot_match = re.search(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
-    packshot_full_match = re.search(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    packshot_full_matches = list(
+        re.finditer(r"\[PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    )
+    packshot_full_match = packshot_full_matches[0] if packshot_full_matches else None
     packshot_lookdev_compliant_val = True
     if master_ps_obj is not None or ps_scene_obj is not None or packshot_full_match is not None:
         ps_errors_found: List[str] = []
-        if packshot_full_match is not None:
-            ps_tok_lower = packshot_full_match.group(0).lower()
+        for m_ps in packshot_full_matches:
+            ps_tok_lower = m_ps.group(0).lower()
             if "illegible_below_threshold" in ps_tok_lower or "ocr_passed=false" in ps_tok_lower:
                 ps_errors_found.append("Prompt [PACKSHOT_LOCK] token indicates failed OCR/legibility lock.")
+                break
         if master_ps_obj is not None:
             if not bool(getattr(master_ps_obj, "ocr_legibility_passed", True)):
                 ps_errors_found.append("Master packshot ocr_legibility_passed is False.")
@@ -3858,7 +3862,8 @@ def audit_omni_scene_prompt(
             details["packshot_lookdev_compliant"] = False
             warnings.append(f"Packshot Look-Dev Warning: {' '.join(ps_errors_found)}")
         elif (master_ps_obj is not None or ps_scene_obj is not None) and not packshot_match:
-            details["packshot_lookdev_compliant"] = True
+            packshot_lookdev_compliant_val = False
+            details["packshot_lookdev_compliant"] = False
             details["packshot_lookdev_token_missing"] = True
             warnings.append(
                 "Packshot Look-Dev Warning: Scene packshot_lock_spec is missing [PACKSHOT_LOCK: ...] telemetry token."
@@ -3897,14 +3902,18 @@ def audit_omni_scene_prompt(
                 break
 
     fin_match = re.search(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
-    fin_full_match = re.search(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    fin_full_matches = list(
+        re.finditer(r"\[FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    )
+    fin_full_match = fin_full_matches[0] if fin_full_matches else None
     production_finance_compliant_val = True
     if master_fin_obj is not None or fin_scene_obj is not None or fin_full_match is not None:
         fin_errors_found: List[str] = []
-        if fin_full_match is not None:
-            fin_tok_lower = fin_full_match.group(0).lower()
+        for m_fin in fin_full_matches:
+            fin_tok_lower = m_fin.group(0).lower()
             if "liquidity_ok=false" in fin_tok_lower or "disputed_over_cap" in fin_tok_lower:
                 fin_errors_found.append("Prompt [FINANCE_LEDGER] token indicates liquidity/over-cap failure.")
+                break
         if master_fin_obj is not None:
             if not bool(getattr(master_fin_obj, "liquidity_positive", True)):
                 fin_errors_found.append("Master finance liquidity_positive is False.")
@@ -3939,7 +3948,8 @@ def audit_omni_scene_prompt(
             details["production_finance_compliant"] = False
             warnings.append(f"Production Finance Warning: {' '.join(fin_errors_found)}")
         elif (master_fin_obj is not None or fin_scene_obj is not None) and not fin_match:
-            details["production_finance_compliant"] = True
+            production_finance_compliant_val = False
+            details["production_finance_compliant"] = False
             details["production_finance_token_missing"] = True
             warnings.append(
                 "Production Finance Warning: Scene finance_allocation_spec is missing [FINANCE_LEDGER: ...] telemetry token."
@@ -8437,14 +8447,17 @@ def heal_omni_scene_prompt(
                 or float(getattr(ps_heal, "reframe_containment_pct", 100.0) or 0.0) < 95.0
                 or str(sc_ps_leg).lower() == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD.value
             ):
+                raw_proj_px = getattr(ps_heal, "projected_label_height_px", None)
                 ps_heal.projected_label_height_px = max(
-                    18.0, float(getattr(ps_heal, "projected_label_height_px", 18.0) or 18.0)
+                    18.0, float(raw_proj_px if raw_proj_px is not None else 18.0)
                 )
+                raw_drift_pct = getattr(ps_heal, "scale_drift_pct", None)
                 ps_heal.scale_drift_pct = min(
-                    4.5, float(getattr(ps_heal, "scale_drift_pct", 1.5) or 1.5)
+                    4.5, max(0.0, float(raw_drift_pct if raw_drift_pct is not None else 1.5))
                 )
+                raw_contain_pct = getattr(ps_heal, "reframe_containment_pct", None)
                 ps_heal.reframe_containment_pct = max(
-                    95.0, float(getattr(ps_heal, "reframe_containment_pct", 95.0) or 95.0)
+                    95.0, float(raw_contain_pct if raw_contain_pct is not None else 95.0)
                 )
                 ps_heal.legibility_status = (
                     LabelLegibilityStatusEnum.LEGIBLE_LOCKED
@@ -8492,11 +8505,15 @@ def heal_omni_scene_prompt(
                         default=max(18.0, float(getattr(master_ps_heal, "min_projected_label_px", 18.0) or 18.0)),
                     ),
                 )
+                raw_master_drift = getattr(master_ps_heal, "max_scale_drift_pct", None)
                 master_ps_heal.max_scale_drift_pct = min(
                     4.5,
                     max(
                         (float(s.scale_drift_pct) for s in master_ps_heal.scene_locks),
-                        default=min(4.5, float(getattr(master_ps_heal, "max_scale_drift_pct", 1.5) or 1.5)),
+                        default=min(
+                            4.5,
+                            max(0.0, float(raw_master_drift if raw_master_drift is not None else 1.5)),
+                        ),
                     ),
                 )
                 master_ps_heal.ocr_legibility_passed = True
@@ -8618,6 +8635,82 @@ def heal_omni_scene_prompt(
                     max(0.0, min((float(ms.net_cash_balance_usd) for ms in master_fin_heal.milestones), default=0.0)), 2
                 )
                 master_fin_heal.liquidity_positive = True
+                ti_h = getattr(master_fin_heal, "tax_incentive", None)
+                if ti_h is not None:
+                    if master_fin_heal.po_ledger:
+                        qual_h = round(
+                            sum(
+                                max(0.0, float(po.committed_usd))
+                                for po in master_fin_heal.po_ledger
+                                if bool(getattr(po, "qualifies_for_rebate", False))
+                            ),
+                            2,
+                        )
+                    else:
+                        qual_h = round(
+                            min(
+                                max(0.0, float(getattr(ti_h, "qualified_spend_usd", 0.0) or 0.0)),
+                                master_fin_heal.total_po_committed_usd,
+                            ),
+                            2,
+                        )
+                    qual_h = round(min(max(0.0, qual_h), master_fin_heal.total_po_committed_usd), 2)
+                    ti_h.qualified_spend_usd = qual_h
+                    jur_h = getattr(ti_h, "jurisdiction", None)
+                    jur_h_val = str(getattr(jur_h, "value", jur_h) or "").lower()
+                    rate_h = (
+                        0.0
+                        if jur_h_val == "non_incentivized"
+                        else max(0.0, float(getattr(ti_h, "rebate_rate_pct", 0.0) or 0.0))
+                    )
+                    ti_h.rebate_rate_pct = round(rate_h, 2)
+                    est_reb_h = round(qual_h * (rate_h / 100.0), 2)
+                    ti_h.estimated_rebate_usd = est_reb_h
+                    if est_reb_h <= 0.0:
+                        cpa_h = 0.0
+                    else:
+                        cpa_h = round(min(est_reb_h * 0.20, max(1500.0, est_reb_h * 0.025)), 2)
+                    ti_h.audit_cpa_fee_usd = cpa_h
+                    ti_h.net_effective_rebate_usd = round(max(0.0, est_reb_h - cpa_h), 2)
+                allocs_h = list(getattr(master_fin_heal, "scene_allocations", None) or [])
+                if allocs_h:
+                    n_al = len(allocs_h)
+                    raw_ws = [max(0.0, float(getattr(sa, "allocated_direct_cost_usd", 0.0) or 0.0)) for sa in allocs_h]
+                    w_sum = sum(raw_ws)
+                    if w_sum <= 0.0:
+                        raw_ws = [1.0] * n_al
+                        w_sum = float(n_al)
+                    tot_dir_h = aicp_grand_h if aicp_grand_h > 0.0 else round(sum(raw_ws), 2)
+                    tot_po_h = master_fin_heal.total_po_committed_usd
+                    tot_qual_h = float(getattr(ti_h, "qualified_spend_usd", 0.0) or 0.0) if ti_h is not None else 0.0
+                    rem_d, rem_p, rem_q = tot_dir_h, tot_po_h, tot_qual_h
+                    for i_al, sa in enumerate(allocs_h):
+                        if i_al < n_al - 1:
+                            frac = raw_ws[i_al] / w_sum
+                            ad = round(tot_dir_h * frac, 2)
+                            ap = round(tot_po_h * frac, 2)
+                            aq = round(tot_qual_h * frac, 2)
+                            rem_d = round(rem_d - ad, 2)
+                            rem_p = round(rem_p - ap, 2)
+                            rem_q = round(rem_q - aq, 2)
+                        else:
+                            ad = round(max(0.0, rem_d), 2)
+                            ap = round(max(0.0, rem_p), 2)
+                            aq = round(max(0.0, rem_q), 2)
+                        if ad > 0.0 and ap > ad:
+                            ap = ad
+                        aq = min(aq, ap)
+                        sa.allocated_direct_cost_usd = ad
+                        sa.po_encumbrance_usd = ap
+                        sa.qualified_incentive_spend_usd = aq
+                        sa.production_finance_token = ""
+                        sa.production_finance_token = _format_production_finance_token_safe(sa)
+                        if str(getattr(sa, "scene_id", "") or "").upper() == sc_id_fin_heal:
+                            fin_heal = sa.model_copy(deep=True)
+                            if is_spec:
+                                scene.finance_allocation_spec = fin_heal
+                            elif "finance_allocation_spec" in kwargs:
+                                kwargs["finance_allocation_spec"] = fin_heal
                 master_fin_heal.production_finance_token = ""
                 master_fin_heal.production_finance_token = _format_production_finance_token_safe(None, master_fin_heal)
                 fin_repaired = True

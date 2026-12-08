@@ -15472,7 +15472,7 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         skip_tel = RuntimeTelemetry(project_title="skip_test")
         export_all_nle_artifacts(ikea, skip_dir, fps=24, telemetry=skip_tel)
         assert skip_tel.metadata.get("nle_export_skipped_count", 0) >= 1
-        assert "CDL & audio stems bundle" in skip_tel.metadata.get("nle_export_skipped_subsystems", [])
+        assert "ASC CDL bundle" in skip_tel.metadata.get("nle_export_skipped_subsystems", [])
         monkeypatch.undo()
 
         # Fix #7: doctor Check #9 (known_artifacts >= 226, safe_keys_count >= 190) & Check #10 (13+ sources)
@@ -15594,14 +15594,20 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         ):
             assert marker in html, f"Missing v2.30 HUD marker: {marker}"
 
-        # Keydown guard ordering: Escape -> F2/F4/F8/F9 -> _activeModalOpen guard -> single-key '/'/'?'/Space
-        idx_esc = html.find("if (e.key === 'Escape')")
-        idx_f2 = html.find("if (e.key === 'F2')")
-        idx_f4 = html.find("if (e.key === 'F4')")
-        idx_f8 = html.find("if (e.key === 'F8')")
-        idx_f9 = html.find("if (e.key === 'F9')")
-        idx_guard = html.find("if (_activeModalOpen) return;")
-        idx_slash = html.find("if (e.key === '/')")
+        # Keydown guard ordering scoped strictly inside window.addEventListener('keydown', ...):
+        # Escape -> F2/F4/F8/F9 -> _activeModalOpen guard -> single-key '/'/'?'/Space
+        kd_start = html.find("window.addEventListener('keydown'")
+        assert kd_start != -1, "Missing window.addEventListener('keydown', ...) listener"
+        kd_end = html.find("document.addEventListener('DOMContentLoaded'", kd_start)
+        assert kd_end > kd_start, "Could not bound window.addEventListener('keydown', ...) block"
+        keydown_block = html[kd_start:kd_end]
+        idx_esc = keydown_block.find("if (e.key === 'Escape')")
+        idx_f2 = keydown_block.find("if (e.key === 'F2')")
+        idx_f4 = keydown_block.find("if (e.key === 'F4')")
+        idx_f8 = keydown_block.find("if (e.key === 'F8')")
+        idx_f9 = keydown_block.find("if (e.key === 'F9')")
+        idx_guard = keydown_block.find("if (_activeModalOpen) return;")
+        idx_slash = keydown_block.find("if (e.key === '/')")
         assert 0 < idx_esc < idx_f2 < idx_f4 < idx_f8 < idx_f9 < idx_guard < idx_slash
 
         node_bin = shutil.which("node")
@@ -15612,4 +15618,738 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
             js_file.write_text("\n".join(scripts), encoding="utf-8")
             proc = subprocess.run([node_bin, "--check", str(js_file)], capture_output=True, text=True)
             assert proc.returncode == 0, f"node --check failed: {proc.stderr}"
+
+
+class TestV230AdversarialAndIntegrationSuite:
+    """Comprehensive v2.30 adversarial security, boundary-physics, finance, auditor, OTIO, vault & NLE integration tests."""
+
+    def test_adversarial_telemetry_redaction_and_secret_patterns(self, tmp_path):
+        import hashlib
+        import json
+        from omni_director.telemetry import (
+            SAFE_KEYS,
+            SECRET_PATTERN,
+            RuntimeTelemetry,
+            _is_sensitive_key,
+        )
+
+        jwt_val = (
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+            "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ik9tbmkiLCJpYXQiOjE3MzU2ODk2MDB9."
+            "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+        )
+        aws_key = "AKIAIOSFODNN7EXAMPLE"
+        pem_block = (
+            "-----BEGIN PRIVATE KEY-----\n"
+            "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCtest\n"
+            "-----END PRIVATE KEY-----"
+        )
+        sha256_digest = hashlib.sha256(b"omni-v230-canonical-payload").hexdigest()
+
+        # Sensitive compound/explicit keys must redact even when containing safe-looking prefixes
+        for sensitive_k in (
+            "authorization",
+            "Authorization",
+            "authorization_token",
+            "author_api_key",
+            "author_password",
+            "authority_secret",
+            "keyframe_access_key",
+            "identity_token",
+        ):
+            assert _is_sensitive_key(sensitive_k) is True, f"Expected sensitive key: {sensitive_k}"
+
+        # Safe domain manifest tokens must remain allowlisted
+        for safe_k in (
+            "temporal_identity_token",
+            "packshot_lookdev_token",
+            "production_finance_token",
+        ):
+            assert safe_k in SAFE_KEYS
+            assert _is_sensitive_key(safe_k) is False
+
+        tel = RuntimeTelemetry(
+            project_title="v230_adv_telemetry_redaction",
+            metadata={
+                "authorization": "raw-auth-header-secret",
+                "Authorization": f"Bearer {jwt_val}",
+                "authorization_token": "auth-tok-secret-999",
+                "author_api_key": "AIzaSyAdvTestKey9876543210",
+                "author_password": "Sup3rS3cretPassword!",
+                "authority_secret": "authority-signing-secret-xyz",
+                "keyframe_access_key": aws_key,
+                "identity_token": jwt_val,
+                "upstream_bearer_note": "Header Bearer AbCdEf1234567890_secretToken",
+                "upstream_basic_note": "Header Basic dXNlcjpwYXNzMTIzNA==",
+                "upstream_aws_note": f"Leaked AWS id {aws_key} in log",
+                "upstream_pem_note": f"Key material: {pem_block}",
+                "upstream_jwt_note": f"Signed payload {jwt_val}",
+                "otio_sha256": sha256_digest,
+                "temporal_identity_token": "[TEMPORAL_ID: SC01 | cos=0.94 | ok=True]",
+                "packshot_lookdev_token": "[PACKSHOT_LOCK: SC01 | label_px=42.0px | status=legible_locked]",
+                "production_finance_token": "[FINANCE_LEDGER: SC01 | liquidity_ok=True]",
+                "lighting_note": "Basic lighting setup with soft bounced key",
+            },
+        )
+        tel_path = tel.write_json(tmp_path / "telemetry.json")
+        raw_text = tel_path.read_text(encoding="utf-8")
+        assert not SECRET_PATTERN.search(raw_text), "Secret pattern leaked into telemetry.json"
+        for leaked_snippet in (
+            "raw-auth-header-secret",
+            "auth-tok-secret-999",
+            "AIzaSyAdvTestKey9876543210",
+            "Sup3rS3cretPassword!",
+            "authority-signing-secret-xyz",
+            aws_key,
+            jwt_val,
+            "AbCdEf1234567890_secretToken",
+            "dXNlcjpwYXNzMTIzNA==",
+            "BEGIN PRIVATE KEY",
+        ):
+            assert leaked_snippet not in raw_text, f"Unredacted secret found in telemetry.json: {leaked_snippet}"
+
+        parsed = json.loads(raw_text)
+        md = parsed["metadata"]
+        for sensitive_k in (
+            "authorization",
+            "Authorization",
+            "authorization_token",
+            "author_api_key",
+            "author_password",
+            "authority_secret",
+            "keyframe_access_key",
+            "identity_token",
+        ):
+            assert md[sensitive_k] == "[REDACTED]", f"{sensitive_k} was not redacted"
+
+        for note_k in (
+            "upstream_bearer_note",
+            "upstream_basic_note",
+            "upstream_aws_note",
+            "upstream_pem_note",
+            "upstream_jwt_note",
+        ):
+            assert "[REDACTED]" in md[note_k], f"{note_k} value secret was not redacted"
+
+        # Non-secret digests, SAFE_KEYS tokens, and benign prose ("Basic lighting") must be preserved
+        assert md["otio_sha256"] == sha256_digest
+        assert md["temporal_identity_token"] == "[TEMPORAL_ID: SC01 | cos=0.94 | ok=True]"
+        assert md["packshot_lookdev_token"] == "[PACKSHOT_LOCK: SC01 | label_px=42.0px | status=legible_locked]"
+        assert md["production_finance_token"] == "[FINANCE_LEDGER: SC01 | liquidity_ok=True]"
+        assert md["lighting_note"] == "Basic lighting setup with soft bounced key"
+
+    def test_adversarial_hud_xss_css_injection_and_zero_value_fidelity(self, tmp_path):
+        import re
+        import shutil
+        import subprocess
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            PoEncumbranceLineSpec,
+            PoEncumbranceStatusEnum,
+            ProductionBundle,
+            TaxIncentiveJurisdictionEnum,
+        )
+        from omni_director.tools import html_hud_v230
+        from omni_director.tools.html_compiler import compile_storyboard_html
+
+        bible = get_preset_bible("ikea-asmr")
+        assert bible.master_product_packshot is not None
+        assert bible.master_production_finance is not None
+
+        # Inject XSS material_id, CSS injection hex, exact 0.0 metrics, and </script><!-- breakout strings
+        bible.master_product_packshot.pbr_shaders[0].material_id = "MAT_1');alert(1);//"
+        bible.master_product_packshot.pbr_shaders[0].base_color_hex = "#fff;background:url(x)"
+        bible.master_product_packshot.scene_locks[0].projected_label_height_px = 0.0
+        bible.master_product_packshot.scene_locks[0].scale_drift_pct = 0.0
+        bible.master_product_packshot.scene_locks[0].packshot_lock_note = "Adv note </script><!-- xss"
+        if bible.scenes[0].packshot_lock_spec is not None:
+            bible.scenes[0].packshot_lock_spec.projected_label_height_px = 0.0
+            bible.scenes[0].packshot_lock_spec.scale_drift_pct = 0.0
+            bible.scenes[0].packshot_lock_spec.packshot_lock_note = "Adv note </script><!-- xss"
+
+        # Configure NON_INCENTIVIZED zero-value tax incentive + DISPUTED_OVER_CAP PO line + script breakout note
+        ti = bible.master_production_finance.tax_incentive
+        ti.jurisdiction = TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED
+        ti.qualified_spend_usd = 0.0
+        ti.rebate_rate_pct = 0.0
+        ti.estimated_rebate_usd = 0.0
+        ti.audit_cpa_fee_usd = 0.0
+        ti.net_effective_rebate_usd = 0.0
+        for sa in bible.master_production_finance.scene_allocations:
+            sa.qualified_incentive_spend_usd = 0.0
+            sa.finance_gate_note = "Finance note </script><!-- breakout"
+        bible.master_production_finance.po_ledger.append(
+            PoEncumbranceLineSpec(
+                po_number="PO-999-DISPUTED",
+                vendor_department="Over Cap Vendor </script><!--",
+                aicp_section_ref="G",
+                committed_usd=12500.0,
+                payment_terms="Disputed Hold",
+                status=PoEncumbranceStatusEnum.DISPUTED_OVER_CAP,
+                qualifies_for_rebate=False,
+            )
+        )
+
+        # Zero-value fidelity in HUD state synthesizers (no fake 88% qualified, no fake 30% rebate, no fake 20.0px OCR)
+        pk_state = html_hud_v230.synthesize_v230_packshot_lookdev_state(bible)
+        assert pk_state["scene_metrics"][0]["ocr_pixel_height_px"] == 0.0
+        assert pk_state["scene_metrics"][0]["scale_drift_pct"] == 0.0
+        assert pk_state["min_ocr_px"] == 0.0
+        assert pk_state["pbr_materials"][0]["swatch_hex"] == "#94a3b8"
+
+        fin_state = html_hud_v230.synthesize_v230_production_finance_state(bible)
+        rw = fin_state["rebate_waterfall"]
+        assert rw["qualified_spend_usd"] == 0.0
+        assert rw["base_credit_pct"] == 0.0
+        assert rw["uplift_pct"] == 0.0
+        assert rw["gross_rebate_usd"] == 0.0
+        assert rw["net_rebate_usd"] == 0.0
+        assert fin_state["net_rebate_usd"] == 0.0
+        assert fin_state["disputed_po_count"] == 1
+        assert fin_state["po_status_counts"]["disputed_over_cap"] == 1
+
+        # Full storyboard HTML compilation checks
+        hud_dir = tmp_path / "adv_hud_v230"
+        bundle = ProductionBundle(
+            bible=bible,
+            storyboard_html_path=str(hud_dir / "storyboard_preview.html"),
+            bundle_json_path=str(hud_dir / "production_bundle.json"),
+        )
+        html = compile_storyboard_html(bundle, hud_dir).read_text(encoding="utf-8")
+
+        # No raw JS alert(1) interpolation in any onclick attribute; safe data-shader-id + this.dataset.shaderId used
+        for onclick_val in re.findall(r'onclick="([^"]*)"', html):
+            assert "alert(1)" not in onclick_val, f"XSS leaked into onclick: {onclick_val}"
+        assert 'data-shader-id="MAT_1&#x27;);alert(1);//"' in html
+        assert 'onclick="selectV230PbrShader(this.dataset.shaderId)"' in html
+
+        # CSS injection neutralized to fallback #94a3b8
+        assert "background:#fff;background:url(x)" not in html
+        assert "background:#94a3b8;" in html
+
+        # DISPUTED OVER CAP badge and count rendered
+        assert "DISPUTED OVER CAP" in html
+        assert 'id="v230-finance-disputed-badge">Disputed Over Cap: 1<' in html
+
+        # Script-tag breakout strings escaped inside <script> blocks
+        scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.DOTALL)
+        assert len(scripts) >= 1
+        joined_scripts = "\n".join(scripts)
+        assert "Adv note </script><!--" not in joined_scripts
+        assert "Finance note </script><!--" not in joined_scripts
+        assert "Over Cap Vendor </script><!--" not in joined_scripts
+        assert r"Adv note <\/script><\!-- xss" in joined_scripts
+        assert r"Finance note <\/script><\!-- breakout" in joined_scripts
+
+        # Scoped keydown _activeModalOpen guard inside window.addEventListener('keydown', ...)
+        kd_start = html.find("window.addEventListener('keydown'")
+        assert kd_start != -1
+        kd_end = html.find("document.addEventListener('DOMContentLoaded'", kd_start)
+        assert kd_end > kd_start
+        keydown_block = html[kd_start:kd_end]
+        idx_esc = keydown_block.find("if (e.key === 'Escape')")
+        idx_f2 = keydown_block.find("if (e.key === 'F2')")
+        idx_guard = keydown_block.find("if (_activeModalOpen) return;")
+        idx_slash = keydown_block.find("if (e.key === '/')")
+        assert 0 < idx_esc < idx_f2 < idx_guard < idx_slash
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            js_file = hud_dir / "adv_hud_scripts_check.js"
+            js_file.write_text(joined_scripts, encoding="utf-8")
+            proc = subprocess.run([node_bin, "--check", str(js_file)], capture_output=True, text=True)
+            assert proc.returncode == 0, f"node --check failed on adversarial HUD scripts: {proc.stderr}"
+
+    def test_adversarial_packshot_boundaries_real_drift_and_mtl_sanitization(self, tmp_path):
+        import math
+        from omni_director.presets import (
+            create_bible,
+            get_domain_product_packshot_profile,
+            get_preset_bible,
+        )
+        from omni_director.schemas import (
+            BrandGuidelineRuleSpec,
+            BrandRuleCategoryEnum,
+            PackshotAngleZoneEnum,
+            SkuDimensionsSpec,
+        )
+        from omni_director.tools.product_packshot_lookdev import (
+            _extract_usd_scale_anomaly_pct,
+            compile_product_packshot_manifest,
+            compute_fresnel_f0,
+            compute_projected_label_px,
+            compute_reframe_containment_pct,
+            compute_scale_drift_pct,
+            export_pbr_shader_mtl,
+        )
+
+        ikea = get_preset_bible("ikea-asmr")
+
+        # Empty sku_catalog and empty pbr_shaders/shader_presets must safely fall back without ZeroDivisionError
+        m_empty_sku = compile_product_packshot_manifest(ikea, domain_profile={"sku_catalog": []})
+        assert len(m_empty_sku.sku_catalog) >= 1
+        assert len(m_empty_sku.scene_locks) == len(ikea.scenes)
+
+        m_empty_sh = compile_product_packshot_manifest(
+            ikea, domain_profile={"pbr_shaders": [], "shader_presets": []}
+        )
+        assert len(m_empty_sh.pbr_shaders) >= 1
+        assert len(m_empty_sh.scene_locks) == len(ikea.scenes)
+
+        # luxury_fashion profile has no hardcoded scale_drift_pct override and genuinely computes <= 2.0%
+        lux_prof = get_domain_product_packshot_profile("luxury_fashion")
+        assert "scale_drift_pct" not in lux_prof
+        lux_bible = create_bible("luxury_fashion", project_title="v230_lux_real_drift")
+        lux_manifest = compile_product_packshot_manifest(lux_bible, domain_profile=lux_prof)
+        assert lux_manifest.max_scale_drift_pct <= 2.0
+        usd_anom = _extract_usd_scale_anomaly_pct(lux_bible)
+        for sc_obj, sc_lock in zip(lux_bible.scenes, lux_manifest.scene_locks):
+            squeeze = float(getattr(getattr(sc_obj, "optical_lens", None), "anamorphic_squeeze", 1.0) or 1.0)
+            expected_drift = compute_scale_drift_pct(
+                angle_zone=sc_lock.angle_zone,
+                anamorphic_squeeze=squeeze,
+                usd_scale_anomaly_pct=usd_anom,
+                seed_key=f"{lux_bible.project_title}:{sc_lock.scene_id}:{sc_lock.sku_id}",
+            )
+            assert abs(sc_lock.scale_drift_pct - expected_drift) < 1e-6
+            assert sc_lock.scale_drift_pct <= 2.0
+
+        # BrandGuidelineRuleSpec(primary_brand_hex="#123456") propagates into shader base_color_hex
+        b_brand = ikea.model_copy(deep=True)
+        assert b_brand.master_brand_revision is not None
+        b_brand.master_brand_revision.brand_rules = [
+            BrandGuidelineRuleSpec(
+                rule_id="BR-ADV-HEX-01",
+                category=BrandRuleCategoryEnum.PALETTE_DELTA_E,
+                primary_brand_hex="#123456",
+                max_delta_e=3.5,
+            )
+        ]
+        m_brand = compile_product_packshot_manifest(b_brand)
+        assert m_brand.pbr_shaders[0].base_color_hex == "#123456"
+
+        # Oversized SKU overflowing the crop window must report containment < 100.0
+        oversized_sku = SkuDimensionsSpec(
+            sku_id="SKU-GIANT-99",
+            product_name="Oversized Display Monolith",
+            width_mm=1400.0,
+            height_mm=2000.0,
+            depth_mm=500.0,
+            label_zone_width_mm=350.0,
+            label_zone_height_mm=500.0,
+            aspect_ratio_wh=0.70,
+            min_label_px_at_1080p=18.0,
+            hero_anchor_image_ref="<image_2>",
+        )
+        containment = compute_reframe_containment_pct(
+            bible=ikea,
+            scene_index=1,
+            sku=oversized_sku,
+            projected_label_height_px=650.0,
+        )
+        assert 0.0 <= containment < 100.0
+
+        # export_pbr_shader_mtl sanitizes whitespace/newlines in material_id and supports dotted non-existent dirs
+        m_mtl = m_brand.model_copy(deep=True)
+        m_mtl.pbr_shaders[0].material_id = "MAT BAD\nnewmtl INJECTED\tNAME\r"
+        dotted_dir = tmp_path / "packshot_v2.30"
+        assert not dotted_dir.exists()
+        mtl_path = export_pbr_shader_mtl(ikea, dotted_dir, manifest=m_mtl)
+        assert mtl_path == dotted_dir / "pbr_shader_lookdev.mtl"
+        assert mtl_path.is_file()
+        mtl_lines = mtl_path.read_text(encoding="utf-8").splitlines()
+        newmtl_lines = [ln for ln in mtl_lines if ln.startswith("newmtl ")]
+        assert len(newmtl_lines) == len(m_mtl.pbr_shaders)
+        assert not any(ln == "newmtl INJECTED" for ln in newmtl_lines)
+        for ln in newmtl_lines:
+            mat_tok = ln[len("newmtl "):]
+            assert mat_tok and not any(ch.isspace() for ch in mat_tok)
+
+        # Negative / NaN / Inf inputs to compute_projected_label_px & compute_fresnel_f0 never crash or yield NaN/Inf
+        for bad_val in (-50.0, -0.001, 0.0, float("nan"), float("inf"), float("-inf")):
+            px_val = compute_projected_label_px(
+                label_zone_height_mm=bad_val,
+                focal_length_mm=bad_val,
+                distance_m=bad_val,
+                sensor_height_mm=bad_val,
+                angle_zone=PackshotAngleZoneEnum.FRONT_ORTHO_LABEL,
+                frame_height_px=bad_val,
+            )
+            assert math.isfinite(px_val) and px_val >= 0.0
+            f0_val = compute_fresnel_f0(ior=bad_val, metallic=bad_val)
+            assert math.isfinite(f0_val) and 0.0 <= f0_val <= 1.0
+
+    def test_adversarial_finance_iif_calendar_injection_and_jurisdiction(self, tmp_path):
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            BillingMilestoneSpec,
+            CoherenceCheckStatusEnum,
+            MilestoneTrancheEnum,
+            PoEncumbranceLineSpec,
+            PoEncumbranceStatusEnum,
+            TaxIncentiveJurisdictionEnum,
+        )
+        from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+        from omni_director.tools.production_finance_rebates import (
+            compile_production_finance_manifest,
+            export_cashflow_ledger_iif,
+            infer_tax_jurisdiction,
+        )
+
+        ikea = get_preset_bible("ikea-asmr")
+        fin_man = ikea.master_production_finance.model_copy(deep=True)
+        offsets = [0, 15, 35, 60, 400]
+        expected_dates = ["01/01/2026", "01/16/2026", "02/05/2026", "03/02/2026", "02/05/2027"]
+        tranches = [
+            MilestoneTrancheEnum.AWARD_PRE_PROD_50,
+            MilestoneTrancheEnum.ROUGH_CUT_25,
+            MilestoneTrancheEnum.ROUGH_CUT_25,
+            MilestoneTrancheEnum.FINAL_MASTER_25,
+            MilestoneTrancheEnum.FINAL_MASTER_25,
+        ]
+        fin_man.milestones = [
+            BillingMilestoneSpec(
+                tranche=tranches[i],
+                share_pct=20.0,
+                invoice_amount_usd=10000.0 + i * 500.0,
+                due_offset_days=off,
+                cumulative_inflow_usd=(i + 1) * 10000.0,
+                projected_outflow_usd=(i + 1) * 5000.0,
+                net_cash_balance_usd=(i + 1) * 5000.0,
+            )
+            for i, off in enumerate(offsets)
+        ]
+        fin_man.po_ledger = [
+            PoEncumbranceLineSpec(
+                po_number="PO-ADV\t01\nINJ",
+                vendor_department="Stage\tGrip\r\nElectric",
+                aicp_section_ref="E\t1",
+                committed_usd=18250.50,
+                payment_terms="Net\t15\nHold",
+                status=PoEncumbranceStatusEnum.OPEN_COMMITTED,
+                qualifies_for_rebate=True,
+            ),
+            PoEncumbranceLineSpec(
+                po_number="PO-ADV-02",
+                vendor_department="Post Finishing",
+                aicp_section_ref="J",
+                committed_usd=9400.25,
+                payment_terms="Net 30",
+                status=PoEncumbranceStatusEnum.OPEN_COMMITTED,
+                qualifies_for_rebate=False,
+            ),
+        ]
+
+        dotted_dir = tmp_path / "fin_v2.30"
+        assert not dotted_dir.exists()
+        iif_path = export_cashflow_ledger_iif(ikea, dotted_dir, manifest=fin_man)
+        assert iif_path == dotted_dir / "cashflow_ledger_qbo.iif"
+        assert iif_path.is_file()
+
+        raw_lines = [ln for ln in iif_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        trns_invoice_dates = []
+        spl_invoice_dates = []
+        total_amount_sum = 0.0
+        block_sum = 0.0
+        for ln in raw_lines:
+            if ln.startswith("!"):
+                continue
+            if ln == "ENDTRNS":
+                assert abs(block_sum) < 0.01, f"Unbalanced IIF transaction block: {block_sum}"
+                block_sum = 0.0
+                continue
+            cols = ln.split("\t")
+            assert len(cols) == 10, f"Malformed IIF column count ({len(cols)}): {ln!r}"
+            rec_type, _, trns_type, date_col, _, _, _, amt_col, _, _ = cols
+            amt = float(amt_col)
+            block_sum += amt
+            total_amount_sum += amt
+            if trns_type == "INVOICE":
+                if rec_type == "TRNS":
+                    trns_invoice_dates.append(date_col)
+                elif rec_type == "SPL":
+                    spl_invoice_dates.append(date_col)
+
+        assert trns_invoice_dates == expected_dates
+        assert spl_invoice_dates == expected_dates
+        assert abs(total_amount_sum) < 0.01
+
+        # Jurisdiction word-boundary checks: false-positive 'uk' substrings must NOT match UK_AVEC_EXPENDITURE
+        for fp_loc in ("Fukuoka studio", "bunker", "duke", "lukewarm"):
+            assert infer_tax_jurisdiction(fp_loc, default=None) != TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE
+
+        # Explicit non_incentivized overrides city keyword ("London non_incentivized") in both helper and CHK-19
+        assert (
+            infer_tax_jurisdiction("London non_incentivized")
+            == TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED
+        )
+        b_ni = ikea.model_copy(deep=True)
+        b_ni.project_title = "London non_incentivized Commercial"
+        b_ni.logline = "Tabletop shoot in London non_incentivized territory"
+        if b_ni.master_location_scout is not None:
+            b_ni.master_location_scout.location_name = "London non_incentivized Stage"
+        if b_ni.master_aicp_bid is not None and hasattr(b_ni.master_aicp_bid, "shoot_location"):
+            b_ni.master_aicp_bid.shoot_location = "London non_incentivized"
+
+        # Mismatched UK jurisdiction should trigger CHK-19 conflict expecting non_incentivized
+        b_ni.master_production_finance.tax_incentive.jurisdiction = (
+            TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE
+        )
+        chk_bad = {
+            c.check_id: c for c in evaluate_cross_department_coherence(b_ni)
+        }["CHK-19-FINANCE-ENCUMBRANCE-TAX"]
+        assert chk_bad.status == CoherenceCheckStatusEnum.CONFLICT
+        assert "non_incentivized" in chk_bad.delta_summary.lower()
+
+        # Recompiled manifest for London non_incentivized resolves to NON_INCENTIVIZED and passes CHK-19
+        b_ni.master_production_finance = compile_production_finance_manifest(b_ni)
+        assert (
+            b_ni.master_production_finance.tax_incentive.jurisdiction
+            == TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED
+        )
+        chk_ok = {
+            c.check_id: c for c in evaluate_cross_department_coherence(b_ni)
+        }["CHK-19-FINANCE-ENCUMBRANCE-TAX"]
+        assert chk_ok.status == CoherenceCheckStatusEnum.PASS
+
+        # Negative audit_cpa_fee_usd is clamped >= 0.0
+        fin_neg_cpa = compile_production_finance_manifest(
+            ikea, domain_profile={"audit_cpa_fee_usd": -3500.0}
+        )
+        assert fin_neg_cpa.tax_incentive.audit_cpa_fee_usd >= 0.0
+        assert fin_neg_cpa.tax_incentive.audit_cpa_fee_usd == 0.0
+        assert (
+            fin_neg_cpa.tax_incentive.net_effective_rebate_usd
+            <= fin_neg_cpa.tax_incentive.estimated_rebate_usd
+        )
+
+    def test_adversarial_prompt_auditor_and_self_healing_failing_manifests(self):
+        import re
+        from omni_director.presets import get_preset_bible
+        from omni_director.tools.prompt_auditor import (
+            audit_omni_scene_prompt,
+            heal_omni_scene_prompt,
+        )
+
+        ikea = get_preset_bible("ikea-asmr")
+        sc_base = ikea.scenes[0].model_copy(deep=True)
+        sc_stripped = sc_base.model_copy(deep=True)
+        sc_stripped.omni_prose_prompt = re.sub(
+            r"\[(?:PACKSHOT[-_ ]LOCK|FINANCE[-_ ]LEDGER)[^\]]*\]",
+            "",
+            sc_stripped.omni_prose_prompt,
+            flags=re.IGNORECASE,
+        ).strip()
+
+        # Stripped tokens on a hydrated bible must fail compliance
+        audit_missing = audit_omni_scene_prompt(sc_stripped, bible=ikea)
+        assert audit_missing.packshot_lookdev_compliant is False
+        assert audit_missing.production_finance_compliant is False
+
+        # Duplicate [PACKSHOT_LOCK:...] tokens: first passes, second fails -> overall non-compliant
+        sc_dup_ps = sc_stripped.model_copy(deep=True)
+        sc_dup_ps.omni_prose_prompt += (
+            " [PACKSHOT_LOCK: SC01 | sku=SKU-01 | label_px=36.0px | status=legible_locked]"
+            " [PACKSHOT_LOCK: SC01 | sku=SKU-01 | label_px=9.0px | status=illegible_below_threshold]"
+            " [FINANCE_LEDGER: SC01 | direct=$50,000.00 | liquidity_ok=True]"
+        )
+        audit_dup_ps = audit_omni_scene_prompt(sc_dup_ps, bible=ikea)
+        assert audit_dup_ps.packshot_lookdev_compliant is False
+
+        # Duplicate [FINANCE_LEDGER:...] tokens: first passes, second fails -> overall non-compliant
+        sc_dup_fin = sc_stripped.model_copy(deep=True)
+        sc_dup_fin.omni_prose_prompt += (
+            " [PACKSHOT_LOCK: SC01 | sku=SKU-01 | label_px=36.0px | status=legible_locked]"
+            " [FINANCE_LEDGER: SC01 | direct=$50,000.00 | liquidity_ok=True]"
+            " [FINANCE_LEDGER: SC01 | direct=$50,000.00 | liquidity_ok=False | disputed_over_cap]"
+        )
+        audit_dup_fin = audit_omni_scene_prompt(sc_dup_fin, bible=ikea)
+        assert audit_dup_fin.production_finance_compliant is False
+
+        # heal_omni_scene_prompt on over-cap po_ledger + scene with scale_drift_pct == 0.0
+        b_heal = ikea.model_copy(deep=True)
+        assert b_heal.master_production_finance is not None
+        assert b_heal.master_product_packshot is not None
+        aicp_cap = float(b_heal.master_production_finance.aicp_grand_total_usd)
+        b_heal.master_production_finance.po_ledger[0].committed_usd = round(aicp_cap * 1.45, 2)
+        b_heal.master_production_finance.total_po_committed_usd = round(
+            sum(p.committed_usd for p in b_heal.master_production_finance.po_ledger), 2
+        )
+        b_heal.master_production_finance.liquidity_positive = False
+        b_heal.master_production_finance.tax_incentive.qualified_spend_usd = round(aicp_cap * 1.35, 2)
+
+        # Preserve exact 0.0 scale_drift_pct even when packshot repair triggers on another field
+        b_heal.scenes[0].packshot_lock_spec.scale_drift_pct = 0.0
+        b_heal.scenes[0].packshot_lock_spec.projected_label_height_px = 12.0
+        b_heal.master_product_packshot.scene_locks[0].scale_drift_pct = 0.0
+        b_heal.master_product_packshot.scene_locks[0].projected_label_height_px = 12.0
+        b_heal.master_product_packshot.ocr_legibility_passed = False
+
+        healed = heal_omni_scene_prompt(b_heal.scenes[0], bible=b_heal)
+        assert healed.audit.packshot_lookdev_compliant is True
+        assert healed.audit.production_finance_compliant is True
+        assert (
+            b_heal.master_production_finance.total_po_committed_usd
+            <= b_heal.master_production_finance.aicp_grand_total_usd
+        )
+        assert (
+            b_heal.master_production_finance.tax_incentive.qualified_spend_usd
+            <= b_heal.master_production_finance.total_po_committed_usd
+        )
+        assert b_heal.scenes[0].packshot_lock_spec.scale_drift_pct == 0.0
+        assert b_heal.master_product_packshot.scene_locks[0].scale_drift_pct == 0.0
+        assert "drift=0.00%" in healed.healed_prompt
+
+    def test_integration_otio_reconcile_and_presets_hydration_mutations(self):
+        from omni_director.presets import (
+            _hydrate_bible_domain_specs,
+            create_bible,
+            get_preset_bible,
+        )
+        from omni_director.schemas import (
+            BrandGuidelineRuleSpec,
+            BrandRuleCategoryEnum,
+            CoherenceCheckStatusEnum,
+            TaxIncentiveJurisdictionEnum,
+        )
+        from omni_director.tools.otio_coherence import (
+            evaluate_cross_department_coherence,
+            reconcile_cross_department_conflicts,
+        )
+
+        # Direct reconcile_cross_department_conflicts on kinetic_action preserves Georgia 30.0% rebate rate
+        kin = create_bible("kinetic_action", project_title="v230_kinetic_ga_30pct")
+        assert kin.master_production_finance is not None
+        assert (
+            kin.master_production_finance.tax_incentive.jurisdiction
+            == TaxIncentiveJurisdictionEnum.US_GA_ENTERTAINMENT
+        )
+        assert kin.master_production_finance.tax_incentive.rebate_rate_pct == 30.0
+        kin_rec = reconcile_cross_department_conflicts(kin)
+        assert kin_rec.master_production_finance is not None
+        assert kin_rec.master_production_finance.tax_incentive.rebate_rate_pct == 30.0
+
+        # create_bible("luxury_fashion", total_runtime_seconds=16) preserves total_runtime_seconds == 16
+        lux16 = create_bible("luxury_fashion", total_runtime_seconds=16)
+        assert lux16.total_runtime_seconds == 16
+
+        # Mutate master_product_packshot in place (object stays non-None) -> _hydrate_bible_domain_specs recomputes OTIO
+        b_mut = get_preset_bible("ikea-asmr")
+        assert b_mut.master_product_packshot is not None
+        assert b_mut.master_otio_coherence is not None
+        b_mut.master_otio_coherence.coherence_token = "STALE_INPLACE_OTIO_TOKEN"
+        b_mut.master_product_packshot.scene_locks.clear()
+        b_mut_after = _hydrate_bible_domain_specs(b_mut)
+        assert len(b_mut_after.master_product_packshot.scene_locks) == len(b_mut_after.scenes)
+        assert b_mut_after.master_otio_coherence.coherence_token != "STALE_INPLACE_OTIO_TOKEN"
+
+        # CHK-18 detects corrupted scene.packshot_lock_spec AND multi-rule PALETTE_DELTA_E mismatch;
+        # reconcile_cross_department_conflicts repairs both AND 4f clamps DCO unique_render_units -> savings == 0.0
+        b_chk = get_preset_bible("ikea-asmr")
+        assert b_chk.master_product_packshot is not None
+        assert b_chk.master_brand_revision is not None
+        assert b_chk.master_dco_matrix is not None
+
+        orig_hex = b_chk.master_product_packshot.pbr_shaders[0].base_color_hex
+        b_chk.scenes[0].packshot_lock_spec.projected_label_height_px = 11.0
+        b_chk.scenes[0].packshot_lock_spec.scale_drift_pct = 9.5
+        # Multi-rule PALETTE_DELTA_E: rule 1 passes (wide tolerance), rule 2 fails (tight mismatch)
+        b_chk.master_brand_revision.brand_rules = [
+            BrandGuidelineRuleSpec(
+                rule_id="BR-MULTI-DE-01",
+                category=BrandRuleCategoryEnum.PALETTE_DELTA_E,
+                primary_brand_hex=orig_hex,
+                max_delta_e=100.0,
+            ),
+            BrandGuidelineRuleSpec(
+                rule_id="BR-MULTI-DE-02",
+                category=BrandRuleCategoryEnum.PALETTE_DELTA_E,
+                primary_brand_hex="#FF00AA",
+                max_delta_e=2.0,
+            ),
+        ]
+        # Inflate DCO unique_render_units beyond naive_render_units to test 4f clamp & savings recompute
+        b_chk.master_dco_matrix.unique_render_units = b_chk.master_dco_matrix.naive_render_units + 6
+        b_chk.master_dco_matrix.deduplicated_compute_savings_pct = 45.0
+        b_chk.master_dco_matrix.total_compute_saved_usd = 250.0
+
+        chk18_before = {
+            c.check_id: c for c in evaluate_cross_department_coherence(b_chk)
+        }["CHK-18-PACKSHOT-SCALE-LIGHTING"]
+        assert chk18_before.status == CoherenceCheckStatusEnum.CONFLICT
+        assert "11.0px" in chk18_before.delta_summary
+        assert "9.50%" in chk18_before.delta_summary
+        assert "#FF00AA" in chk18_before.delta_summary
+
+        b_rep = reconcile_cross_department_conflicts(b_chk)
+        assert b_rep.master_product_packshot.pbr_shaders[0].base_color_hex == "#FF00AA"
+        assert b_rep.scenes[0].packshot_lock_spec.projected_label_height_px >= 18.0
+        assert b_rep.scenes[0].packshot_lock_spec.scale_drift_pct <= 4.5
+        chk18_after = {
+            c.check_id: c for c in evaluate_cross_department_coherence(b_rep)
+        }["CHK-18-PACKSHOT-SCALE-LIGHTING"]
+        assert chk18_after.status == CoherenceCheckStatusEnum.PASS
+
+        assert b_rep.master_dco_matrix.unique_render_units == b_rep.master_dco_matrix.naive_render_units
+        assert b_rep.master_dco_matrix.deduplicated_compute_savings_pct == 0.0
+        assert b_rep.master_dco_matrix.total_compute_saved_usd == 0.0
+
+    def test_adversarial_archive_vault_and_nle_failure_attribution(self, tmp_path, monkeypatch):
+        from pathlib import Path
+        from omni_director.presets import get_preset_bible
+        from omni_director.telemetry import RuntimeTelemetry
+        from omni_director.tools import audio_mixer, optical_lens
+        from omni_director.tools.archive_vault import (
+            VaultDepartmentEnum,
+            _guess_mime_type,
+            classify_artifact_department,
+        )
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        # Invoice filename routing to LEGAL_SAFETY_QC
+        for inv_name in ("agency_invoice.csv", "vendor_invoice_01.pdf", "po_invoice.csv"):
+            assert (
+                classify_artifact_department(inv_name) == VaultDepartmentEnum.LEGAL_SAFETY_QC
+            ), f"Misrouted invoice artifact: {inv_name}"
+
+        # MIME type resolution for .mtl and .iif
+        assert _guess_mime_type(Path("lookdev.mtl")) == "text/plain"
+        assert _guess_mime_type(Path("ledger.iif")) == "text/tab-separated-values"
+
+        # Isolated NLE subsystem failure attribution with secret redaction in nle_export_skipped_details
+        def _boom_audio(*args, **kwargs):
+            raise RuntimeError("boom api_key=sk-secret123456")
+
+        def _boom_lens(*args, **kwargs):
+            raise RuntimeError("boom api_key=sk-secret123456")
+
+        monkeypatch.setattr(audio_mixer, "export_audio_stems_file", _boom_audio)
+        monkeypatch.setattr(optical_lens, "export_lens_metadata_file", _boom_lens)
+
+        ikea = get_preset_bible("ikea-asmr")
+        tel = RuntimeTelemetry(project_title="v230_nle_attribution_adv")
+        out_dir = tmp_path / "nle_attr_adv"
+        res = export_all_nle_artifacts(ikea, out_dir, fps=24, telemetry=tel)
+
+        # CDL must still succeed in its isolated try/except block
+        assert "cdl" in res
+        skipped_names = tel.metadata.get("nle_export_skipped_subsystems", [])
+        assert "Audio stems bundle" in skipped_names
+        assert "Optical lens bundle" in skipped_names
+        assert "ASC CDL bundle" not in skipped_names
+
+        details = tel.metadata.get("nle_export_skipped_details", [])
+        by_sub = {entry["subsystem"]: entry for entry in details}
+        assert "Audio stems bundle" in by_sub
+        assert "Optical lens bundle" in by_sub
+        assert by_sub["Audio stems bundle"]["function"] == "export_audio_stems_file"
+        assert by_sub["Optical lens bundle"]["function"] == "export_lens_metadata_file"
+        for sub_name in ("Audio stems bundle", "Optical lens bundle"):
+            err_msg = by_sub[sub_name]["error"]
+            assert "sk-secret123456" not in err_msg
+            assert "[REDACTED]" in err_msg
+
+        sanitized = tel.to_dict()
+        assert "sk-secret123456" not in str(sanitized)
+
 

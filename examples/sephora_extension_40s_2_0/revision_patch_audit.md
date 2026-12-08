@@ -4,7 +4,7 @@
 - **Domain Archetype**: `luxury_fashion`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `f7e9c36df050adf29bbb42f36526a23662e92066725b22db437927aa8d24022d`
+- **Rollback Snapshot SHA-256**: `12631c2c83dfbf21741118e870fca78a139dde75fcbb40271ab1d9a86af33def`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

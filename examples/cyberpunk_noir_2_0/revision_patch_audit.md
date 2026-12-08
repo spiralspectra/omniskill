@@ -4,7 +4,7 @@
 - **Domain Archetype**: `automotive_robotics`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `86e7dd6c44528574f2eb363b0d6ecbd4438cb7d6e4567e9a7dae43f21ac891d8`
+- **Rollback Snapshot SHA-256**: `7e5c8e219ff593e072a9b98ba5c39edd8992ee7ec6f1b9b825ab9156935ad4c0`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

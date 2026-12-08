@@ -4,7 +4,7 @@
 - **Domain Archetype**: `culinary_asmr`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `9dcadeb5fb34d296c2d8011ad735944d44c310e18ec489968e254c8733746f66`
+- **Rollback Snapshot SHA-256**: `87671465ad4f6fb0f4ebd4a640313786853149e2ce90217610e9b3942276f388`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

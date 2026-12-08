@@ -4,7 +4,7 @@
 - **Domain Archetype**: `tech_hardware`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `3d6cc776d348cfb53059a333e423bd5c1d5ff8ef422bb616a82fbd3faa24aa69`
+- **Rollback Snapshot SHA-256**: `93410b6a63dad470422bf351fb01f3ecc5c25f24f3673dc556e18d85f671838d`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

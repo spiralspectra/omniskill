@@ -1510,26 +1510,36 @@ def evaluate_cross_department_coherence(
         or getattr(bible, "packshot_manifest", None)
     )
     ps_issues: List[str] = []
-    sc_locks_map: Dict[str, Any] = {}
+    sc_locks_entries: List[Tuple[str, Any]] = []
+    seen_lock_ids: set = set()
     if packshot is not None:
         for sl in list(getattr(packshot, "scene_locks", None) or []):
-            sc_locks_map[str(getattr(sl, "scene_id", "") or "").upper()] = sl
+            sc_id_k = str(getattr(sl, "scene_id", "") or "").upper()
+            sc_locks_entries.append((sc_id_k, sl))
+            seen_lock_ids.add(id(sl))
     for idx_ps, sc_ps in enumerate(scenes, start=1):
         sc_ps_spec = getattr(sc_ps, "packshot_lock_spec", None)
-        if sc_ps_spec is not None:
-            sc_id_k = str(getattr(sc_ps_spec, "scene_id", f"SC{int(getattr(sc_ps, 'scene_index', idx_ps) or idx_ps):02d}") or "").upper()
-            sc_locks_map.setdefault(sc_id_k, sc_ps_spec)
+        if sc_ps_spec is not None and id(sc_ps_spec) not in seen_lock_ids:
+            sc_id_k = str(
+                getattr(sc_ps_spec, "scene_id", f"SC{int(getattr(sc_ps, 'scene_index', idx_ps) or idx_ps):02d}") or ""
+            ).upper()
+            sc_locks_entries.append((sc_id_k, sc_ps_spec))
+            seen_lock_ids.add(id(sc_ps_spec))
 
-    if packshot is not None or sc_locks_map:
+    def _add_ps_issue(msg: str) -> None:
+        if msg not in ps_issues:
+            ps_issues.append(msg)
+
+    if packshot is not None or sc_locks_entries:
         if packshot is not None:
             if not bool(getattr(packshot, "ocr_legibility_passed", True)):
-                ps_issues.append("ocr_legibility_passed=False")
+                _add_ps_issue("ocr_legibility_passed=False")
             m_min_px = float(getattr(packshot, "min_projected_label_px", 18.0) or 0.0)
             if m_min_px < 18.0:
-                ps_issues.append(f"min_projected_label_px={m_min_px:.1f}px < 18.0px")
+                _add_ps_issue(f"min_projected_label_px={m_min_px:.1f}px < 18.0px")
             m_max_drift = float(getattr(packshot, "max_scale_drift_pct", 0.0) or 0.0)
             if m_max_drift > 5.0:
-                ps_issues.append(f"max_scale_drift_pct={m_max_drift:.2f}% > 5.0%")
+                _add_ps_issue(f"max_scale_drift_pct={m_max_drift:.2f}% > 5.0%")
 
         reframe_ref = getattr(bible, "master_reframe_manifest", None) or getattr(bible, "reframe_manifest", None)
         reframe_by_idx = {
@@ -1540,7 +1550,7 @@ def evaluate_cross_department_coherence(
         max_drift_seen = 0.0
         min_contain_seen = 100.0
 
-        for sc_id_k, sl in sc_locks_map.items():
+        for sc_id_k, sl in sc_locks_entries:
             proj_px = float(getattr(sl, "projected_label_height_px", 18.0) or 0.0)
             drift_pct = float(getattr(sl, "scale_drift_pct", 0.0) or 0.0)
             contain_pct = float(getattr(sl, "reframe_containment_pct", 100.0) or 0.0)
@@ -1549,23 +1559,23 @@ def evaluate_cross_department_coherence(
             min_contain_seen = min(min_contain_seen, contain_pct)
 
             if proj_px < 18.0:
-                ps_issues.append(f"{sc_id_k} projected_label_height_px={proj_px:.1f}px < 18.0px")
+                _add_ps_issue(f"{sc_id_k} projected_label_height_px={proj_px:.1f}px < 18.0px")
             if drift_pct > 5.0:
-                ps_issues.append(f"{sc_id_k} scale_drift_pct={drift_pct:.2f}% > 5.0%")
+                _add_ps_issue(f"{sc_id_k} scale_drift_pct={drift_pct:.2f}% > 5.0%")
             if contain_pct < 95.0:
-                ps_issues.append(f"{sc_id_k} reframe_containment_pct={contain_pct:.1f}% < 95.0%")
+                _add_ps_issue(f"{sc_id_k} reframe_containment_pct={contain_pct:.1f}% < 95.0%")
             leg_st = getattr(
                 getattr(sl, "legibility_status", None),
                 "value",
                 getattr(sl, "legibility_status", LabelLegibilityStatusEnum.LEGIBLE_LOCKED.value),
             )
             if str(leg_st).lower() == LabelLegibilityStatusEnum.ILLEGIBLE_BELOW_THRESHOLD.value:
-                ps_issues.append(f"{sc_id_k} legibility_status={leg_st}")
+                _add_ps_issue(f"{sc_id_k} legibility_status={leg_st}")
             m_sc_num = re.search(r"(\d+)", sc_id_k)
             if m_sc_num and reframe_by_idx:
                 sr = reframe_by_idx.get(int(m_sc_num.group(1)))
                 if sr is not None and not bool(getattr(sr, "all_platforms_cleared", True)) and contain_pct < 95.0:
-                    ps_issues.append(f"{sc_id_k} master_reframe_manifest all_platforms_cleared=False")
+                    _add_ps_issue(f"{sc_id_k} master_reframe_manifest all_platforms_cleared=False")
 
         # Validate <image_2> temporal anchor alignment with master_temporal_identity
         ti_anchors = {
@@ -1631,7 +1641,7 @@ def evaluate_cross_department_coherence(
                 if ps_issues
                 else (
                     "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned"
-                    if (packshot is not None or sc_locks_map)
+                    if (packshot is not None or sc_locks_entries)
                     else "master_product_packshot omitted (no packshot look-dev conflict)"
                 )
             ),
@@ -1706,19 +1716,10 @@ def evaluate_cross_department_coherence(
                 str(getattr(bible, "project_title", "") or ""),
                 str(getattr(bible, "logline", "") or ""),
             ]).lower()
-            expected_loc_jur: Optional[str] = None
-            if any(k in loc_corpus for k in ("london", "pinewood", "united kingdom", "uk", "england")):
-                expected_loc_jur = TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE.value
-            elif any(k in loc_corpus for k in ("atlanta", "georgia", "savannah")):
-                expected_loc_jur = TaxIncentiveJurisdictionEnum.US_GA_ENTERTAINMENT.value
-            elif any(k in loc_corpus for k in ("new york", "nyc", "brooklyn", "manhattan", "soho")):
-                expected_loc_jur = TaxIncentiveJurisdictionEnum.US_NY_COMMERCIAL.value
-            elif any(k in loc_corpus for k in ("toronto", "ontario", "ottawa")):
-                expected_loc_jur = TaxIncentiveJurisdictionEnum.CA_ON_OPSTC.value
-            elif any(k in loc_corpus for k in ("los angeles", "california", "burbank", "hollywood", ", ca")):
-                expected_loc_jur = TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT.value
-            if "non_incentivized" in loc_corpus:
-                expected_loc_jur = TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED.value
+            from omni_director.tools.production_finance_rebates import infer_tax_jurisdiction as _infer_tax_jur
+
+            inferred_jur = _infer_tax_jur(loc_corpus, default=None)
+            expected_loc_jur: Optional[str] = inferred_jur.value if inferred_jur is not None else None
             if expected_loc_jur is not None and jur_val and jur_val != expected_loc_jur:
                 fin_issues.append(
                     f"tax_incentive.jurisdiction={jur_val} != location jurisdiction {expected_loc_jur}"
@@ -2178,7 +2179,12 @@ def reconcile_cross_department_conflicts(
         if int(getattr(dco_manifest, "naive_render_units", 0) or 0) > 0 and int(
             getattr(dco_manifest, "unique_render_units", 0) or 0
         ) > int(getattr(dco_manifest, "naive_render_units", 0) or 0):
-            dco_manifest.unique_render_units = int(dco_manifest.naive_render_units)
+            naive_u_rec = int(dco_manifest.naive_render_units)
+            dco_manifest.unique_render_units = naive_u_rec
+            dco_manifest.deduplicated_compute_savings_pct = round(
+                max(0.0, (1.0 - (dco_manifest.unique_render_units / float(naive_u_rec))) * 100.0), 2
+            )
+            dco_manifest.total_compute_saved_usd = 0.0
             dco_mutated = True
         if dco_mutated:
             try:
@@ -2333,20 +2339,22 @@ def reconcile_cross_department_conflicts(
 
         br_rec = getattr(reconciled, "master_brand_revision", None) or getattr(reconciled, "brand_revision", None)
         if br_rec is not None and getattr(ps_manifest, "pbr_shaders", None):
-            pbr_hex_r = str(getattr(ps_manifest.pbr_shaders[0], "base_color_hex", "") or "").strip()
             for b_rule_r in list(getattr(br_rec, "brand_rules", None) or []):
                 if getattr(b_rule_r, "category", None) == BrandRuleCategoryEnum.PALETTE_DELTA_E:
+                    pbr_hex_r = str(getattr(ps_manifest.pbr_shaders[0], "base_color_hex", "") or "").strip()
                     br_hex_r = str(getattr(b_rule_r, "primary_brand_hex", "") or "").strip()
                     max_de_r = float(getattr(b_rule_r, "max_delta_e", 3.5) or 3.5)
-                    if re.match(r"^#[0-9a-fA-F]{6}$", br_hex_r) and re.match(r"^#[0-9a-fA-F]{6}$", pbr_hex_r):
-                        try:
-                            from omni_director.tools.brand_revision_engine import compute_hex_delta_e
+                    if re.match(r"^#[0-9a-fA-F]{6}$", br_hex_r):
+                        if not re.match(r"^#[0-9a-fA-F]{6}$", pbr_hex_r):
+                            ps_manifest.pbr_shaders[0].base_color_hex = br_hex_r
+                        else:
+                            try:
+                                from omni_director.tools.brand_revision_engine import compute_hex_delta_e
 
-                            if float(compute_hex_delta_e(br_hex_r, pbr_hex_r)) > max_de_r:
-                                ps_manifest.pbr_shaders[0].base_color_hex = br_hex_r
-                        except Exception:
-                            pass
-                    break
+                                if float(compute_hex_delta_e(br_hex_r, pbr_hex_r)) > max_de_r:
+                                    ps_manifest.pbr_shaders[0].base_color_hex = br_hex_r
+                            except Exception:
+                                pass
 
         ps_by_sc_id: Dict[str, Any] = {}
         for sl_r in list(getattr(ps_manifest, "scene_locks", None) or []):
@@ -2396,15 +2404,42 @@ def reconcile_cross_department_conflicts(
     )
     if fin_manifest is not None:
         try:
+            from omni_director.presets import get_domain_production_finance_profile as _get_dom_fin_prof
             from omni_director.tools.production_finance_rebates import (
                 compile_production_finance_manifest as _compile_fin_manifest,
                 format_production_finance_token as _fmt_fin_tok,
+                infer_tax_jurisdiction as _infer_tax_jur_rec,
             )
 
             aicp_rec = getattr(reconciled, "master_aicp_bid", None) or getattr(reconciled, "aicp_bid", None)
+            loc_rec = getattr(reconciled, "master_location_scout", None) or getattr(reconciled, "location_scout", None)
+            dom_fin_prof = _get_dom_fin_prof(_resolve_domain_key(reconciled))
             fin_override: Dict[str, Any] = {}
             if aicp_rec is None and float(getattr(fin_manifest, "aicp_grand_total_usd", 0.0) or 0.0) > 0.0:
                 fin_override["aicp_grand_total_usd"] = float(fin_manifest.aicp_grand_total_usd)
+            if dom_fin_prof.get("jurisdiction") is not None:
+                fin_override["default_jurisdiction"] = dom_fin_prof["jurisdiction"]
+            loc_corpus_rec = " ".join([
+                str(getattr(loc_rec, "location_name", "") or ""),
+                str(getattr(aicp_rec, "shoot_location", "") or ""),
+                str(getattr(reconciled, "project_title", "") or ""),
+                str(getattr(reconciled, "logline", "") or ""),
+            ])
+            target_jur_rec = _infer_tax_jur_rec(loc_corpus_rec, default=dom_fin_prof.get("jurisdiction"))
+            existing_ti_rec = getattr(fin_manifest, "tax_incentive", None)
+            if target_jur_rec == TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED:
+                fin_override["rebate_rate_pct"] = 0.0
+            elif (
+                existing_ti_rec is not None
+                and getattr(existing_ti_rec, "jurisdiction", None) == target_jur_rec
+                and float(getattr(existing_ti_rec, "rebate_rate_pct", 0.0) or 0.0) > 0.0
+            ):
+                fin_override["rebate_rate_pct"] = float(existing_ti_rec.rebate_rate_pct)
+            elif (
+                dom_fin_prof.get("jurisdiction") == target_jur_rec
+                and dom_fin_prof.get("rebate_rate_pct") is not None
+            ):
+                fin_override["rebate_rate_pct"] = float(dom_fin_prof["rebate_rate_pct"])
             rebuilt_fin = _compile_fin_manifest(reconciled, domain_profile=fin_override or None)
             # Ensure 50/25/25 milestone outflows never push net cash balance negative
             for ms_r in list(getattr(rebuilt_fin, "milestones", None) or []):

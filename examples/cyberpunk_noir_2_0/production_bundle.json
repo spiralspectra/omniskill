@@ -5796,7 +5796,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-        "creation_date": "2026-12-08T12:00:38.013188+00:00",
+        "creation_date": "2026-12-08T15:17:45.665636+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5804,7 +5804,7 @@
             "xxhash64": "da7ed89d863c1524",
             "sha1": "a5d258bf9b9e5ee8eee0c0ab3c4f6983feb1ff86",
             "md5": "f30b3fa2fbaa83b6a72d70e80184ed2d",
-            "hash_timestamp": "2026-12-08T12:00:38.013177+00:00"
+            "hash_timestamp": "2026-12-08T15:17:45.665619+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5812,7 +5812,7 @@
             "xxhash64": "c576bc3f88b50a70",
             "sha1": "6e3cb39865b6f7895f21a2c0a40f8e22b92f8ce5",
             "md5": "2bf44d76136743e2250de7f19a0284a0",
-            "hash_timestamp": "2026-12-08T12:00:38.013185+00:00"
+            "hash_timestamp": "2026-12-08T15:17:45.665633+00:00"
           }
         ]
       }
@@ -5868,7 +5868,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-        "creation_date": "2026-12-08T12:00:38.013188+00:00",
+        "creation_date": "2026-12-08T15:17:45.665636+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5876,7 +5876,7 @@
             "xxhash64": "da7ed89d863c1524",
             "sha1": "a5d258bf9b9e5ee8eee0c0ab3c4f6983feb1ff86",
             "md5": "f30b3fa2fbaa83b6a72d70e80184ed2d",
-            "hash_timestamp": "2026-12-08T12:00:38.013177+00:00"
+            "hash_timestamp": "2026-12-08T15:17:45.665619+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5884,7 +5884,7 @@
             "xxhash64": "c576bc3f88b50a70",
             "sha1": "6e3cb39865b6f7895f21a2c0a40f8e22b92f8ce5",
             "md5": "2bf44d76136743e2250de7f19a0284a0",
-            "hash_timestamp": "2026-12-08T12:00:38.013185+00:00"
+            "hash_timestamp": "2026-12-08T15:17:45.665633+00:00"
           }
         ]
       }
@@ -15671,14 +15671,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-33e2dcc7",
+      "bag_id": "bag-29b50078",
       "bagit_version": "1.0",
-      "payload_oxum": "6165486.223",
+      "payload_oxum": "6169868.223",
       "retention_tier": "studio_lto_perpetual",
       "total_artifacts": 223,
       "verified_artifacts": 223,
       "missing_artifacts": 0,
-      "total_payload_bytes": 6165486,
+      "total_payload_bytes": 6169868,
       "estimated_media_footprint_gb": 1.806,
       "rights_expiry_iso": "2099-12-31",
       "vault_summaries": [
@@ -15701,7 +15701,7 @@
           "folder_name": "03_Color_VFX_HDR",
           "artifact_count": 42,
           "verified_count": 42,
-          "total_bytes": 4209427
+          "total_bytes": 4212862
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -15722,7 +15722,7 @@
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 16,
           "verified_count": 16,
-          "total_bytes": 1442335
+          "total_bytes": 1443282
         }
       ],
       "entries": [
@@ -15841,7 +15841,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "194060ca31b125818e798d089001e30324385615aca6f8b00c4eeb872637ef7f",
+          "sha256_digest": "5f5b2bfe8868f02b72ad485183a1840545aa74440b124375eeda2024297c8e55",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15897,7 +15897,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "e050649525c5633c269136f95425264fe71e8f7045e6d1ac4ba011ccb96780c0",
+          "sha256_digest": "32ad374b4b9d9aa31321c4991056fd49d0ec3c078da4d58fa2e82a2d8b241b85",
           "size_bytes": 3239,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15977,7 +15977,7 @@
         {
           "filename": "cashflow_ledger_qbo.iif",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "38d68978f9db45dbf9891080340a40ffaca4fb38192bd60c8f47170703d41ffe",
+          "sha256_digest": "161f339392738d7f618d4fa6f967c6443f79a5e37c4d421b803b3bf80ded1e0c",
           "size_bytes": 3558,
           "present_on_disk": true,
           "mime_type": "text/tab-separated-values"
@@ -16065,7 +16065,7 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "67c6bff4e3b0e61557c9e22fcbdfb47f6db48c6e0b20e0ce8b4d568546e809b7",
+          "sha256_digest": "006c8968e6fa70999be93d539d3d4fdafc96d3297384f58ba1d7c385ce544701",
           "size_bytes": 236651,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16073,7 +16073,7 @@
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "67c6bff4e3b0e61557c9e22fcbdfb47f6db48c6e0b20e0ce8b4d568546e809b7",
+          "sha256_digest": "006c8968e6fa70999be93d539d3d4fdafc96d3297384f58ba1d7c385ce544701",
           "size_bytes": 236651,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16081,7 +16081,7 @@
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "8c22cca4277fd2866f4684ac12dbbeb14b5e162b3899de8f4726f885093e8e6a",
+          "sha256_digest": "4c55095a6691af897483585751474d6baac0aefc49ee37c139e65a7c3cb5fff6",
           "size_bytes": 117507,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16769,8 +16769,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "ea6ad1ae12b99cc17d4581a4c8968daa23c2833097fc5234d1b654f73b60a628",
-          "size_bytes": 944938,
+          "sha256_digest": "0a1da09e836508482782dd9c412ffa89b1e21342c9a34dce36ed68fe0be7b7dc",
+          "size_bytes": 945885,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -16921,7 +16921,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "fa843a514abeee136faac6bcc87a833a37ec0a4772edef325afcc832552603ea",
+          "sha256_digest": "36a85a8173ee5a785db5bf744f9ba00ae33cca89f3085a237e4406b5ce7413c5",
           "size_bytes": 2355,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16929,7 +16929,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "c705fb982182bc6dcf494d49dcc38ed2af0e97591a252973d20fbf6fad3bb2c0",
+          "sha256_digest": "d76c860c97ee2217e62b3678d8017d88589e645a2f61af1c8282ad809a04f167",
           "size_bytes": 1625,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17041,7 +17041,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "95d454eb22afc25a5163ddeebd76c681ee377ade9ea53e4e7be30310ec6a73b8",
+          "sha256_digest": "25a3bf6fc328cc1dc6203531618db27064cba7599693634a8057537e67348651",
           "size_bytes": 2026,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17145,8 +17145,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "0c42a3217b51ac6d0a872cbffd50f89ffce7d9558a2e0ea8060cda1d44dc56de",
-          "size_bytes": 2925592,
+          "sha256_digest": "fcffcbdcb5b6103e59320498bf52b43a161523ba88d63b6c7c74f52d7ddc1a32",
+          "size_bytes": 2929027,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -17512,7 +17512,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-33e2dcc7 | SC01 | tier=studio_lto_perpetual | assets=223 | oxum=6165486.223 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-29b50078 | SC01 | tier=studio_lto_perpetual | assets=223 | oxum=6169868.223 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Automotive Robotics Sanctuary",
@@ -20205,7 +20205,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "86e7dd6c44528574f2eb363b0d6ecbd4438cb7d6e4567e9a7dae43f21ac891d8"
+      "rollback_snapshot_sha256": "7e5c8e219ff593e072a9b98ba5c39edd8992ee7ec6f1b9b825ab9156935ad4c0"
     },
     "master_dco_matrix": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
@@ -22021,8 +22021,8 @@
         "shutter_angle_reward": 5.0,
         "craft_camera_configured": true,
         "image_refs_detected": [
-          "<image_2>",
-          "<image_1>"
+          "<image_1>",
+          "<image_2>"
         ]
       },
       "drone_flight_compliant": false,
@@ -22281,9 +22281,9 @@
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "63f40087-9a9a-4a39-ac0f-1c82f193265b",
+    "session_id": "f7f534ce-02bc-425b-9737-9472dc7cf829",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-    "timestamp": "2026-12-08T12:00:38.008248+00:00",
+    "timestamp": "2026-12-08T15:17:45.660260+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -22293,62 +22293,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-08T12:00:38.008267+00:00",
-        "end_time": "2026-12-08T12:00:38.010192+00:00",
-        "duration_ms": 1.93,
+        "start_time": "2026-12-08T15:17:45.660278+00:00",
+        "end_time": "2026-12-08T15:17:45.662192+00:00",
+        "duration_ms": 1.91,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-08T12:00:38.010206+00:00",
-        "end_time": "2026-12-08T12:00:38.050008+00:00",
-        "duration_ms": 39.8,
+        "start_time": "2026-12-08T15:17:45.662207+00:00",
+        "end_time": "2026-12-08T15:17:45.709740+00:00",
+        "duration_ms": 47.53,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-08T12:00:38.050285+00:00",
-        "end_time": "2026-12-08T12:00:38.051848+00:00",
-        "duration_ms": 1.56,
+        "start_time": "2026-12-08T15:17:45.710158+00:00",
+        "end_time": "2026-12-08T15:17:45.715242+00:00",
+        "duration_ms": 5.08,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-08T12:00:38.051863+00:00",
-        "end_time": "2026-12-08T12:00:38.052586+00:00",
-        "duration_ms": 0.72,
+        "start_time": "2026-12-08T15:17:45.715321+00:00",
+        "end_time": "2026-12-08T15:17:45.716254+00:00",
+        "duration_ms": 0.93,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-08T12:00:38.052597+00:00",
-        "end_time": "2026-12-08T12:00:38.064173+00:00",
-        "duration_ms": 11.58,
+        "start_time": "2026-12-08T15:17:45.716272+00:00",
+        "end_time": "2026-12-08T15:17:45.729578+00:00",
+        "duration_ms": 13.3,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-08T12:00:38.064184+00:00",
-        "end_time": "2026-12-08T12:00:38.064188+00:00",
-        "duration_ms": 0.0,
+        "start_time": "2026-12-08T15:17:45.729606+00:00",
+        "end_time": "2026-12-08T15:17:45.729612+00:00",
+        "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-08T12:00:38.064194+00:00",
-        "end_time": "2026-12-08T12:00:38.127314+00:00",
-        "duration_ms": 63.12,
+        "start_time": "2026-12-08T15:17:45.729619+00:00",
+        "end_time": "2026-12-08T15:17:45.800499+00:00",
+        "duration_ms": 70.88,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-08T12:00:38.407344+00:00",
-        "end_time": "2026-12-08T12:00:38.684478+00:00",
-        "duration_ms": 277.13,
+        "start_time": "2026-12-08T15:17:46.153456+00:00",
+        "end_time": "2026-12-08T15:17:46.555870+00:00",
+        "duration_ms": 402.41,
         "details": {}
       }
     ],
-    "total_duration_ms": 395.84,
+    "total_duration_ms": 542.05,
     "audit_summary": {
       "estimated_total_compute_usd": 7.7504,
       "render_budget_ceiling_usd": 50.0,
@@ -22622,10 +22622,10 @@
       "finance_liquidity_ok": true
     },
     "artifact_checksums": {
-      "production_bundle.json": "ea6ad1ae12b99cc17d4581a4c8968daa23c2833097fc5234d1b654f73b60a628",
-      "storyboard_preview.html": "0c42a3217b51ac6d0a872cbffd50f89ffce7d9558a2e0ea8060cda1d44dc56de",
-      "council_report.json": "bdda0b5f2a81dd6729aa1515987d173cd4e4f7c16a7e27b995ec14b0b28fa5eb",
-      "council_report.md": "a77dd1b602cd77b89fea53673a87f3f7e2967a2f21f9c4de5337c1e8cead3a4a",
+      "production_bundle.json": "0a1da09e836508482782dd9c412ffa89b1e21342c9a34dce36ed68fe0be7b7dc",
+      "storyboard_preview.html": "fcffcbdcb5b6103e59320498bf52b43a161523ba88d63b6c7c74f52d7ddc1a32",
+      "council_report.json": "67c6bff4e3b0e61557c9e22fcbdfb47f6db48c6e0b20e0ce8b4d568546e809b7",
+      "council_report.md": "8c22cca4277fd2866f4684ac12dbbeb14b5e162b3899de8f4726f885093e8e6a",
       "timeline.edl": "a8b44145a4f25a15bcce822c129a3bec07a4da4d8d46e4244a26a1b803988c2f",
       "sequence.fcpxml": "e3e419eb032e34c6a8e5a795fb94f2d1beb84ce23ecd1ede573c5c6b1689559d",
       "shot_list.csv": "7d182397340499c1564f08a6e54bc901dae0dd6de0e0788f717bac941c9aa11b",
@@ -22677,8 +22677,8 @@
       "film_emulation_spec.json": "d77ba656c3d6020f1286b3763439ae5f36fe2ab8276fd1379f85363fdd71de91",
       "film_stock_shader.dctl": "2c7f9bb93bc4b6d47533a0f92f25890f4b15ab1b9311082fbecd6fa647d87006",
       "film_stock.ale": "21e00aa9db26f0f2b219c4e05f2242e0085e40e47581a015e4da1a117be69ec2",
-      "slate_manifest.json": "95d454eb22afc25a5163ddeebd76c681ee377ade9ea53e4e7be30310ec6a73b8",
-      "asc_mhl_manifest.xml": "194060ca31b125818e798d089001e30324385615aca6f8b00c4eeb872637ef7f",
+      "slate_manifest.json": "25a3bf6fc328cc1dc6203531618db27064cba7599693634a8057537e67348651",
+      "asc_mhl_manifest.xml": "5f5b2bfe8868f02b72ad485183a1840545aa74440b124375eeda2024297c8e55",
       "clapper_slate_log.csv": "90e20bf01978114171962afc849b52ecbff2d016bd8b8b59428afa3a0fd3993b",
       "sound_sync.ale": "b1ac6d2ac2ca3cb6dd5cf6459497cbfc51e6738499db281ae6d2cf35a472a8ea",
       "flight_path.kml": "129d6d0062ecabf9f72268110e207d222f7d5d33545730d485b6b6d518671151",
@@ -22752,11 +22752,11 @@
       "color_continuity_scopes.json": "17c5b59c5ba43d56d2094ce2cf801645ce71efa5d51e046cec9652fa49297b3e",
       "shot_match_cdl_deltas.csv": "6ad93193e5c98b3cbcd49259a53c7c1a26be6c93dec72a9991f695470d20ff4d",
       "finishing_scopes_qc.md": "6739113ef8f888a7d306cbe4a4aac181ec75f3962c119b54499d79478a853554",
-      "archive_vault_manifest.json": "6573d6eb880a3ba3ca69c2f2eafb8e93535fbd35453628c4f9b782db9931602e",
+      "archive_vault_manifest.json": "9902358ec82fd6ad0b1f8cf476837f9ec1e1ef19cd4244061dc5117267ca37d2",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "30046d19a3d19bfd8802135b1435d3a184eaf90610812e9ffe34d966b55d2724",
-      "manifest-sha256.txt": "362f8bc6843064e75ccc51e2c1233929470112ceef94330143d8f979ac7d5567",
-      "agency_delivery_readme.md": "2f74fd2ad6ebf75c1c1ec77d7fde76241e297df3d1e6e046171655f308316869",
+      "bag-info.txt": "48f9efe33e3d6111d2a5488e10f71519d3ddb248f4b18cd5444011a028b8bb8e",
+      "manifest-sha256.txt": "553213127c72002196289af16e6490ec0496d35ef574e1b181f212afc56f5f49",
+      "agency_delivery_readme.md": "c666bc842a17ca84075f28629c3c9cbbeede4a60ce2fc9d35dcb5c7392aa8384",
       "location_scout_manifest.json": "69473ee22ffc456c6a5ffb34f4bf420381295ea854c5c90de3a81f80dd641a34",
       "solar_shoot_windows.csv": "418583b693585fe2b96fac06d941de8aae8ef6989c7a944575c4fa2f95fe3b79",
       "tech_scout_report.md": "3293c4eb67a057de957960a5b375c20f876fada8b6e794eb66d36fa38e4af949",
@@ -22798,10 +22798,10 @@
       "conform_reconciliation_edl.edl": "378ca9f85f48578450af3bbb97daee33e5923a33efdefaf00dd5e9de63a34bb3",
       "channel_trafficking_matrix.csv": "61d053f5c20fe350c6f01038e3c94062a39a595103a950b5d16b2763dc5536e1",
       "editorial_conform_brief.md": "319a7efdba6a0ca9cde384767112d0c8f47b24c5590d93dedf533866f9919d92",
-      "brand_revision_manifest.json": "e050649525c5633c269136f95425264fe71e8f7045e6d1ac4ba011ccb96780c0",
+      "brand_revision_manifest.json": "32ad374b4b9d9aa31321c4991056fd49d0ec3c078da4d58fa2e82a2d8b241b85",
       "brand_safety_scorecard.csv": "1c379d9bdc314389954c2c92a1277c618b11a57a8bb0a0ecd048ec060649e421",
-      "revision_patch_audit.md": "fa843a514abeee136faac6bcc87a833a37ec0a4772edef325afcc832552603ea",
-      "revision_patch_bundle.patch.json": "c705fb982182bc6dcf494d49dcc38ed2af0e97591a252973d20fbf6fad3bb2c0",
+      "revision_patch_audit.md": "36a85a8173ee5a785db5bf744f9ba00ae33cca89f3085a237e4406b5ce7413c5",
+      "revision_patch_bundle.patch.json": "d76c860c97ee2217e62b3678d8017d88589e645a2f61af1c8282ad809a04f167",
       "dco_campaign_matrix.json": "becf56c8606ebfc6bb26038ea05e16418cb87d0d4c26fe39358b35defd7e7ad8",
       "dco_trafficking_feed.csv": "f71992df9e2aee39b86e0530c0b5639ee7a0658b951e20cb4b292aeb34ca8516",
       "dco_variant_assembly.fcpxml": "ff6eccf9d695c1e38e968a432fe9f9934676408c92e9725ea0ae35c8521056f0",
@@ -22833,9 +22833,9 @@
       "production_finance_manifest.json": "cb4fb889a7a1c3efdba3b706961d246994ea1e9b4cf576924c290b7d0253b36b",
       "po_encumbrance_ledger.csv": "ae01aecfbcfbaca282a66c85bc7037f4643eecfac274641ee0a7276af6920e27",
       "milestone_invoice_schedule.csv": "6a94de38af17bafbce42d0e44fba8f1094692e3def92af1d0ec735e00c6d9d23",
-      "cashflow_ledger_qbo.iif": "38d68978f9db45dbf9891080340a40ffaca4fb38192bd60c8f47170703d41ffe",
+      "cashflow_ledger_qbo.iif": "161f339392738d7f618d4fa6f967c6443f79a5e37c4d421b803b3bf80ded1e0c",
       "tax_incentive_rebate_report.md": "f2869fb8b298cbb41fe37d664af0ded138fdfb23598c4a373809af44da468f2c",
-      "council_audit_report.json": "bdda0b5f2a81dd6729aa1515987d173cd4e4f7c16a7e27b995ec14b0b28fa5eb",
+      "council_audit_report.json": "67c6bff4e3b0e61557c9e22fcbdfb47f6db48c6e0b20e0ce8b4d568546e809b7",
       "storyboards/anchor1_character_turnaround.svg": "6fe05754a2307303f0026fafee912853eb5678a6122250fbdaa7e4d27a3de121",
       "storyboards/anchor2_environment_master.svg": "280a27068876a5cd81b6be8ada54eb57417fadb13b22ec65b1f9565f7dff8972",
       "storyboards/anchor3_scene_1_keyframe.svg": "0d4958438163583ed492d93a00a88392becc547a0144d874b35853cd85620678",
@@ -22855,7 +22855,7 @@
   "council_report": {
     "version": "2.30.0",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-    "timestamp": "2026-12-08T12:00:38.676371+00:00",
+    "timestamp": "2026-12-08T15:17:46.547824+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,

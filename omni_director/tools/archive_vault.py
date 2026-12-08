@@ -330,11 +330,14 @@ _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
 }
 
 
-def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
+def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentEnum:
     """Deterministically routes an artifact filename into one of the 6 BagIt vault departments."""
     name = Path(str(filename or "")).name.lower()
     if name in _EXACT_ARTIFACT_DEPARTMENT_LOWER:
         return _EXACT_ARTIFACT_DEPARTMENT_LOWER[name]
+
+    if "invoice" in name:
+        return VaultDepartmentEnum.LEGAL_SAFETY_QC
 
     if any(
         tok in name
@@ -377,7 +380,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "me_international_qc_report",
             "audio_aaf_", "pro_tools_", "audio_turnover_",
         )
-    ) and "milestone_invoice_" not in name:
+    ) and "invoice" not in name:
         return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
 
     if any(
@@ -396,7 +399,7 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
             "prep_house_", "casting_hmu_", "sag_session_", "hmu_",
             "cross_shot_identity_", "temporal_retake_",
             "crew_payroll_", "crew_deal_memos_", "crew_wrap_",
-            "production_finance_", "po_encumbrance_", "milestone_invoice_",
+            "production_finance_", "po_encumbrance_", "milestone_invoice_", "invoice",
             "cashflow_ledger_", "tax_incentive_",
         )
     ):
@@ -432,11 +435,12 @@ def classify_artifact_department(filename: str) -> VaultDepartmentEnum:
     return VaultDepartmentEnum.MASTERING_IMF_PITCH
 
 
-def _guess_mime_type(filename: str) -> str:
-    lower_name = filename.lower()
-    if lower_name.endswith(".patch.json"):
+def _guess_mime_type(filename: Union[str, Path]) -> str:
+    raw_name = str(filename or "")
+    name = raw_name.lower()
+    if name.endswith(".patch.json"):
         return "application/json"
-    ext = Path(filename).suffix.lower()
+    ext = Path(raw_name).suffix.lower()
     custom = {
         ".json": "application/json",
         ".patch.json": "application/json",
@@ -469,7 +473,7 @@ def _guess_mime_type(filename: str) -> str:
     }
     if ext in custom:
         return custom[ext]
-    guessed, _ = mimetypes.guess_type(filename)
+    guessed, _ = mimetypes.guess_type(raw_name)
     return guessed or "application/octet-stream"
 
 

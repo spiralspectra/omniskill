@@ -1,7 +1,7 @@
 {
   "version": "2.30.0",
   "project_title": "Solarpunk Architectural Sanctuary Featur",
-  "timestamp": "2026-12-08T12:00:39.398614+00:00",
+  "timestamp": "2026-12-08T15:17:47.397680+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -1208,14 +1208,14 @@
         {
           "severity": "info",
           "category": "product_packshot_schema",
-          "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=75.5px, max_drift=1.96%, ocr_passed=True).",
+          "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=51.3px, max_drift=0.61%, ocr_passed=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "sku_count": 2,
             "shader_count": 3,
-            "min_projected_label_px": 75.45,
-            "max_scale_drift_pct": 1.96,
+            "min_projected_label_px": 51.31,
+            "max_scale_drift_pct": 0.61,
             "ocr_legibility_passed": true
           }
         },
@@ -1664,7 +1664,7 @@
         {
           "severity": "info",
           "category": "product_packshot_schema_compliance",
-          "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=75.5px, max_drift=1.96%).",
+          "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=51.3px, max_drift=0.61%).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2549,15 +2549,15 @@
         {
           "severity": "info",
           "category": "domain_product_packshot_calibration",
-          "message": "Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=75.5px, drift=1.96% <= 3.50%).",
+          "message": "Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=51.3px, drift=0.61% <= 3.50%).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "architectural_sanctuary",
             "sku_count": 2,
             "shader_count": 3,
-            "min_projected_label_px": 75.45,
-            "max_scale_drift_pct": 1.96,
+            "min_projected_label_px": 51.31,
+            "max_scale_drift_pct": 0.61,
             "max_scale_drift_target_pct": 3.5,
             "ocr_legibility_passed": true
           }
@@ -3338,7 +3338,7 @@
         {
           "severity": "info",
           "category": "ux_product_packshot_readiness",
-          "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=75.5px, max_drift=1.96%).",
+          "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=51.3px, max_drift=0.61%).",
           "remediation": null,
           "suggested_fix": null,
           "details": null

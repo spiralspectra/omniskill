@@ -1,8 +1,8 @@
 # Product Packshot Look-Dev & Label OCR QC Brief — Minimalist Luxury Haute Couture Silk Vel
 
-- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=56.1px | max_drift=1.45% | ocr_passed=True]`
-- **Min Projected 1080p Label Height**: `56.09 px`
-- **Max Cross-Scene Scale Drift**: `1.45%` (Gate `<= 5.0%`)
+- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=68.5px | max_drift=1.53% | ocr_passed=True]`
+- **Min Projected 1080p Label Height**: `68.46 px`
+- **Max Cross-Scene Scale Drift**: `1.53%` (Gate `<= 5.0%`)
 - **OCR Legibility Gate Passed**: `True`
 - **PBR Calibration Summary**: Arch=luxury_fashion | MAT-01-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.28, Pm=0.94, F0=0.802, 4400K]; MAT-02-AMBER[translucent_amber: IOR=1.54, Pr=0.08, Pm=0.00, F0=0.045, 4400K]; MAT-03-GLASS[borosilicate_glass: IOR=1.51, Pr=0.05, Pm=0.00, F0=0.041, 4400K]
 
@@ -22,5 +22,5 @@
 ## Per-Scene Packshot Lock & Reframe Containment
 | Scene | SKU | Angle Zone | Label px (1080p) | Scale Drift | Reframe Containment | Legibility | Primary Shader |
 |---|---|---|---|---|---|---|---|
-| SC01 | `SKU-LUX-01` | `silhouette_rim` | 56.09 px | 1.45% | 100.0% | `legible_locked` | `brushed_titanium` |
-| SC02 | `SKU-LUX-02` | `silhouette_rim` | 59.38 px | 1.45% | 100.0% | `legible_locked` | `translucent_amber` |
+| SC01 | `SKU-LUX-01` | `front_ortho_label` | 68.46 px | 1.37% | 100.0% | `legible_locked` | `brushed_titanium` |
+| SC02 | `SKU-LUX-02` | `front_ortho_label` | 72.49 px | 1.53% | 100.0% | `legible_locked` | `translucent_amber` |

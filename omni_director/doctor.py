@@ -392,7 +392,6 @@ def run_doctor(
             "crew_payroll_token",
             "conform_token",
             "brand_token",
-            "identity_token",
             "temporal_token",
             # PM-FEAT-059
             "packshot_lookdev_token",
@@ -408,6 +407,8 @@ def run_doctor(
             "finance_milestone_trough_usd",
             "finance_tax_rebate_usd",
             "finance_liquidity_ok",
+            # NLE export skip diagnostics metadata
+            "nle_export_skipped_details",
         )
         required_recent_artifacts = (
             # PM-FEAT-047

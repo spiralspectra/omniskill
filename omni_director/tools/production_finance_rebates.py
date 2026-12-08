@@ -13,8 +13,10 @@ to guarantee:
 from __future__ import annotations
 
 import csv
+import datetime
 import hashlib
 import io
+import math
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -159,9 +161,49 @@ def _pick_enum(enum_cls: Any, *candidates: str) -> Any:
     return members[0]
 
 
+def _safe_float(
+    val: Any,
+    default: float = 0.0,
+    min_val: Optional[float] = None,
+    max_val: Optional[float] = None,
+) -> float:
+    try:
+        f = float(val)
+    except (TypeError, ValueError):
+        f = float(default)
+    if not math.isfinite(f):
+        f = float(default)
+    if min_val is not None and f < min_val:
+        f = float(min_val)
+    if max_val is not None and f > max_val:
+        f = float(max_val)
+    return f
+
+
+def _pos_float(val: Any, default: float, min_val: float = 0.01) -> float:
+    try:
+        f = float(val)
+    except (TypeError, ValueError):
+        return max(min_val, float(default))
+    if not math.isfinite(f) or f <= 0.0:
+        return max(min_val, float(default))
+    return max(min_val, f)
+
+
+def _clean_iif_field(val: Any, max_len: Optional[int] = None) -> str:
+    cleaned = re.sub(r"[\t\r\n]+", " ", str(val or "")).strip()
+    return cleaned[:max_len] if max_len is not None else cleaned
+
+
 def _resolve_out_file(out_path: Union[str, Path], default_filename: str) -> Path:
     p = Path(out_path)
-    if (p.exists() and p.is_dir()) or not p.suffix:
+    expected_suffix = Path(default_filename).suffix.lower()
+    if p.exists() and p.is_dir():
+        p.mkdir(parents=True, exist_ok=True)
+        return p / default_filename
+    if p.exists() and p.is_file():
+        return p
+    if not p.suffix or (expected_suffix and p.suffix.lower() != expected_suffix):
         p.mkdir(parents=True, exist_ok=True)
         return p / default_filename
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -198,12 +240,36 @@ def _resolve_profile(bible: Any, domain_profile: Optional[Dict[str, Any]]) -> Di
     return merged
 
 
+def infer_tax_jurisdiction(
+    loc_text: str,
+    default: Optional[TaxIncentiveJurisdictionEnum] = None,
+) -> Optional[TaxIncentiveJurisdictionEnum]:
+    """Infers TaxIncentiveJurisdictionEnum from location/title/logline text with word-boundary safety."""
+    text = str(loc_text or "").lower()
+    if "non_incentivized" in text or "non-incentivized" in text:
+        return TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED
+    if (
+        any(k in text for k in ("london", "pinewood", "united kingdom", "england"))
+        or re.search(r"\buk\b", text)
+    ):
+        return TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE
+    if any(k in text for k in ("atlanta", "georgia", "savannah")):
+        return TaxIncentiveJurisdictionEnum.US_GA_ENTERTAINMENT
+    if any(k in text for k in ("new york", "nyc", "brooklyn", "manhattan", "soho")):
+        return TaxIncentiveJurisdictionEnum.US_NY_COMMERCIAL
+    if any(k in text for k in ("toronto", "ontario", "ottawa")):
+        return TaxIncentiveJurisdictionEnum.CA_ON_OPSTC
+    if any(k in text for k in ("los angeles", "california", "burbank", "hollywood", ", ca")):
+        return TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT
+    return default
+
+
 def _resolve_jurisdiction(
     bible: Any,
     profile: Dict[str, Any],
     explicit_override: Dict[str, Any],
 ) -> TaxIncentiveJurisdictionEnum:
-    if "jurisdiction" in explicit_override:
+    if "jurisdiction" in explicit_override and explicit_override["jurisdiction"] is not None:
         raw_j = explicit_override["jurisdiction"]
         if isinstance(raw_j, TaxIncentiveJurisdictionEnum):
             return raw_j
@@ -216,57 +282,56 @@ def _resolve_jurisdiction(
         str(_get(aicp, "shoot_location", "") or ""),
         str(_get(bible, "project_title", "") or ""),
         str(_get(bible, "logline", "") or ""),
-    ]).lower()
+    ])
 
-    if any(k in loc_text for k in ("london", "pinewood", "united kingdom", "uk", "england")):
-        return TaxIncentiveJurisdictionEnum.UK_AVEC_EXPENDITURE
-    if any(k in loc_text for k in ("atlanta", "georgia", "savannah")):
-        return TaxIncentiveJurisdictionEnum.US_GA_ENTERTAINMENT
-    if any(k in loc_text for k in ("new york", "nyc", "brooklyn", "manhattan", "soho")):
-        return TaxIncentiveJurisdictionEnum.US_NY_COMMERCIAL
-    if any(k in loc_text for k in ("toronto", "ontario", "ottawa")):
-        return TaxIncentiveJurisdictionEnum.CA_ON_OPSTC
-    if any(k in loc_text for k in ("los angeles", "california", "burbank", "hollywood", ", ca")):
-        return TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT
-    if "non_incentivized" in loc_text:
-        return TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED
-
-    default_j = profile.get("default_jurisdiction", TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT)
-    return default_j if isinstance(default_j, TaxIncentiveJurisdictionEnum) else _pick_enum(TaxIncentiveJurisdictionEnum, str(default_j))
+    default_j_raw = profile.get("default_jurisdiction", TaxIncentiveJurisdictionEnum.US_CA_FILM_CREDIT)
+    default_j = (
+        default_j_raw
+        if isinstance(default_j_raw, TaxIncentiveJurisdictionEnum)
+        else _pick_enum(TaxIncentiveJurisdictionEnum, str(default_j_raw))
+    )
+    inferred = infer_tax_jurisdiction(loc_text, default=default_j)
+    return inferred if inferred is not None else default_j
 
 
 def _extract_aicp_totals(bible: Any, profile: Dict[str, Any]) -> Tuple[float, float, float, Dict[str, float]]:
     """Returns (grand_total_usd, contingency_usd, production_fee_usd, section_totals)."""
     aicp = _get(bible, "master_aicp_bid", None) or _get(bible, "aicp_bid", None)
-    fallback_total = float(profile["aicp_grand_total_usd"])
+    fallback_total = _pos_float(profile.get("aicp_grand_total_usd", 240000.0), 240000.0, min_val=1.0)
     if aicp is None:
-        cont = round(fallback_total * (float(profile.get("contingency_pct", 10.0)) / 100.0), 2)
+        cont_pct = _safe_float(profile.get("contingency_pct", 10.0), 10.0, min_val=0.0, max_val=50.0)
+        cont = round(fallback_total * (cont_pct / 100.0), 2)
         fee = round(fallback_total * 0.14, 2)
-        return fallback_total, cont, fee, {}
+        return round(fallback_total, 2), cont, fee, {}
 
     top = _get(aicp, "top_sheet", None)
     sec_raw = _get(top, "section_totals", None) if top is not None else None
-    sec_totals = {str(k).upper(): float(v or 0.0) for k, v in sec_raw.items()} if isinstance(sec_raw, dict) else {}
+    sec_totals = (
+        {str(k).upper(): _safe_float(v, 0.0, min_val=0.0) for k, v in sec_raw.items()}
+        if isinstance(sec_raw, dict)
+        else {}
+    )
 
-    grand = float(
+    raw_grand = (
         (_get(top, "grand_total_bid_usd", 0.0) if top is not None else 0.0)
         or (_get(top, "grand_total", 0.0) if top is not None else 0.0)
         or _get(aicp, "grand_total", 0.0)
         or fallback_total
     )
-    if grand <= 0.0:
-        grand = fallback_total
+    grand = _pos_float(raw_grand, fallback_total, min_val=1.0)
 
-    cont = float(
+    raw_cont = (
         (_get(top, "contingency_usd", 0.0) if top is not None else 0.0)
         or (_get(top, "total_contingency", 0.0) if top is not None else 0.0)
         or round(grand * 0.085, 2)
     )
-    fee = float(
+    cont = _safe_float(raw_cont, round(grand * 0.085, 2), min_val=0.0)
+    raw_fee = (
         (_get(top, "production_fee_usd", 0.0) if top is not None else 0.0)
         or (_get(top, "total_markup", 0.0) if top is not None else 0.0)
         or round(grand * 0.14, 2)
     )
+    fee = _safe_float(raw_fee, round(grand * 0.14, 2), min_val=0.0)
     return round(grand, 2), round(cont, 2), round(fee, 2), sec_totals
 
 
@@ -292,7 +357,7 @@ def _build_reconciled_po_ledger(
                         po_number=str(item.get("po_number", f"PO-{len(out)+1:03d}")),
                         vendor_department=str(item.get("vendor_department", "Production Vendor")),
                         aicp_section_ref=str(item.get("aicp_section_ref", "B")),
-                        committed_usd=round(float(item.get("committed_usd", 0.0)), 2),
+                        committed_usd=round(_safe_float(item.get("committed_usd", 0.0), 0.0, min_val=0.0), 2),
                         payment_terms=str(item.get("payment_terms", "Net 30")),
                         status=st_enum,
                         qualifies_for_rebate=bool(item.get("qualifies_for_rebate", True)),
@@ -307,27 +372,27 @@ def _build_reconciled_po_ledger(
     econ_mod = _get(bible, "master_render_economics_spec", None) or _get(bible, "render_economics_manifest", None)
     loc_mod = _get(bible, "master_location_scout", None) or _get(bible, "location_scout", None)
 
-    crew_usd = float(_get(crew_mod, "total_crew_payroll_usd", 0.0) or section_totals.get("B", 0.0) or profile["crew_fallback_usd"])
-    equip_usd = float(_get(equip_mod, "total_rental_cost_usd", 0.0) or section_totals.get("E", 0.0) or profile["equipment_fallback_usd"])
-    cast_usd = float(_get(cast_mod, "total_casting_cost_usd", 0.0) or section_totals.get("H", 0.0) or profile["casting_fallback_usd"])
-    vfx_usd = float(_get(vfx_mod, "total_vendor_bid_usd", 0.0) or section_totals.get("K", 0.0) or profile["vfx_fallback_usd"])
+    crew_usd = _pos_float(_get(crew_mod, "total_crew_payroll_usd", 0.0) or section_totals.get("B", 0.0), _pos_float(profile.get("crew_fallback_usd", 38000.0), 38000.0))
+    equip_usd = _pos_float(_get(equip_mod, "total_rental_cost_usd", 0.0) or section_totals.get("E", 0.0), _pos_float(profile.get("equipment_fallback_usd", 26500.0), 26500.0))
+    cast_usd = _pos_float(_get(cast_mod, "total_casting_cost_usd", 0.0) or section_totals.get("H", 0.0), _pos_float(profile.get("casting_fallback_usd", 5400.0), 5400.0))
+    vfx_usd = _pos_float(_get(vfx_mod, "total_vendor_bid_usd", 0.0) or section_totals.get("K", 0.0), _pos_float(profile.get("vfx_fallback_usd", 7800.0), 7800.0))
 
     guard = _get(econ_mod, "guardrail", None) if econ_mod is not None else None
-    ai_compute_usd = float(_get(guard, "estimated_total_usd", 0.0) or 22.0)
+    ai_compute_usd = _safe_float(_get(guard, "estimated_total_usd", 0.0) or 22.0, 22.0, min_val=0.0)
 
-    loc_sec_d = float(section_totals.get("D", 0.0) or 0.0)
+    loc_sec_d = _safe_float(section_totals.get("D", 0.0), 0.0, min_val=0.0)
     if loc_sec_d <= 0.0:
-        loc_base = float(profile["location_fallback_usd"])
+        loc_base = _pos_float(profile.get("location_fallback_usd", 32000.0), 32000.0)
         if loc_mod is not None and bool(_get(loc_mod, "weather_cover_set_ready", False)):
             loc_base = round(loc_base * 1.04, 2)
         loc_sec_d = loc_base
 
-    editorial_j = float(section_totals.get("J", 0.0) or profile["post_compute_fallback_usd"])
+    editorial_j = _pos_float(section_totals.get("J", 0.0), _pos_float(profile.get("post_compute_fallback_usd", 24000.0), 24000.0))
     post_ai_usd = round(editorial_j + ai_compute_usd, 2)
 
-    ins_m = float(section_totals.get("M", 0.0) or 0.0) + float(section_totals.get("G", 0.0) or 0.0)
+    ins_m = _safe_float(section_totals.get("M", 0.0), 0.0, min_val=0.0) + _safe_float(section_totals.get("G", 0.0), 0.0, min_val=0.0)
     if ins_m <= 0.0:
-        ins_m = float(profile["insurance_misc_fallback_usd"])
+        ins_m = _pos_float(profile.get("insurance_misc_fallback_usd", 17200.0), 17200.0)
 
     incentivized = jurisdiction != TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED
 
@@ -341,7 +406,7 @@ def _build_reconciled_po_ledger(
         ("PO-107-INS", "Production Insurance COI & Direct Misc", "G/M", ins_m, "Bind Prior to Shoot", PoEncumbranceStatusEnum.LIQUIDATED_PAID, False),
     ]
 
-    extra_po_usd = float(explicit_override.get("force_over_cap_usd", 0.0) or 0.0)
+    extra_po_usd = _safe_float(explicit_override.get("force_over_cap_usd", 0.0) or 0.0, 0.0, min_val=0.0)
     if extra_po_usd > 0.0:
         raw_specs.append((
             "PO-999-OVR",
@@ -435,16 +500,16 @@ def _build_tax_incentive(
     po_ledger: List[PoEncumbranceLineSpec],
     explicit_override: Dict[str, Any],
 ) -> TaxIncentiveEstimateSpec:
-    qualified_spend = round(sum(po.committed_usd for po in po_ledger if po.qualifies_for_rebate), 2)
+    qualified_spend = round(sum(max(0.0, _safe_float(po.committed_usd, 0.0)) for po in po_ledger if po.qualifies_for_rebate), 2)
     default_rate, _ = _JURISDICTION_REBATE_RATES[jurisdiction]
-    rate_pct = float(explicit_override.get("rebate_rate_pct", default_rate))
+    rate_pct = _safe_float(explicit_override.get("rebate_rate_pct", default_rate), default_rate, min_val=0.0, max_val=100.0)
     if jurisdiction == TaxIncentiveJurisdictionEnum.NON_INCENTIVIZED:
         rate_pct = 0.0
     est_rebate = round(qualified_spend * (rate_pct / 100.0), 2)
     if est_rebate <= 0.0:
         cpa_fee = 0.0
-    elif "audit_cpa_fee_usd" in explicit_override:
-        cpa_fee = round(float(explicit_override["audit_cpa_fee_usd"]), 2)
+    elif "audit_cpa_fee_usd" in explicit_override and explicit_override["audit_cpa_fee_usd"] is not None:
+        cpa_fee = round(max(0.0, _safe_float(explicit_override["audit_cpa_fee_usd"], 0.0)), 2)
     else:
         cpa_fee = round(min(est_rebate * 0.20, max(1500.0, est_rebate * 0.025)), 2)
     net_rebate = round(max(0.0, est_rebate - cpa_fee), 2)
@@ -514,8 +579,10 @@ def compile_production_finance_manifest(
     title = str(_get(bible, "project_title", "Omni Production") or "Omni Production")
 
     aicp_grand_total_usd, contingency_usd, _, section_totals = _extract_aicp_totals(bible, profile)
-    if "aicp_grand_total_usd" in explicit_override:
-        aicp_grand_total_usd = round(float(explicit_override["aicp_grand_total_usd"]), 2)
+    if "aicp_grand_total_usd" in explicit_override and explicit_override["aicp_grand_total_usd"] is not None:
+        ov_grand = _safe_float(explicit_override["aicp_grand_total_usd"], -1.0)
+        if ov_grand > 0.0:
+            aicp_grand_total_usd = round(ov_grand, 2)
 
     jurisdiction = _resolve_jurisdiction(bible, profile, explicit_override)
     po_ledger = _build_reconciled_po_ledger(
@@ -739,7 +806,7 @@ def export_cashflow_ledger_iif(
     resolved = _resolve_manifest(bible, manifest)
     target = _resolve_out_file(out_path, "cashflow_ledger_qbo.iif")
     title = str(_get(bible, "project_title", "Omni Production") or "Omni Production")
-    clean_class = re.sub(r"[\t\r\n]+", " ", title)[:40]
+    clean_class = _clean_iif_field(title, max_len=40)
 
     lines: List[str] = [
         "!TRNS\tTRNSID\tTRNSTYPE\tDATE\tACCNT\tNAME\tCLASS\tAMOUNT\tDOCNUM\tMEMO",
@@ -749,12 +816,11 @@ def export_cashflow_ledger_iif(
 
     # Milestone Accounts Receivable invoices (balanced double-entry)
     for idx, ms in enumerate(resolved.milestones, start=1):
-        tr = ms.tranche.value if hasattr(ms.tranche, "value") else str(ms.tranche)
-        day_num = min(28, 1 + ms.due_offset_days)
-        month_num = 1 + (ms.due_offset_days // 28)
-        date_str = f"{month_num:02d}/{day_num:02d}/2026"
+        tr = _clean_iif_field(ms.tranche.value if hasattr(ms.tranche, "value") else str(ms.tranche))
+        due_date = datetime.date(2026, 1, 1) + datetime.timedelta(days=max(0, int(ms.due_offset_days)))
+        date_str = due_date.strftime("%m/%d/%Y")
         docnum = f"INV-OMNI-{idx:02d}"
-        amt = ms.invoice_amount_usd
+        amt = _safe_float(ms.invoice_amount_usd, 0.0)
         lines.append(
             f"TRNS\t{idx}\tINVOICE\t{date_str}\tAccounts Receivable\tAgency Client\t{clean_class}\t{amt:.2f}\t{docnum}\tMilestone {tr} ({ms.share_pct:.0f}%)"
         )
@@ -766,13 +832,16 @@ def export_cashflow_ledger_iif(
     # PO Encumbrance Accounts Payable bills (balanced double-entry)
     for p_idx, po in enumerate(resolved.po_ledger, start=100):
         date_str = "01/05/2026"
-        dept_clean = re.sub(r"[\t\r\n]+", " ", po.vendor_department)[:40]
-        amt = po.committed_usd
+        dept_clean = _clean_iif_field(po.vendor_department, max_len=40)
+        po_num_clean = _clean_iif_field(po.po_number)
+        sec_clean = _clean_iif_field(po.aicp_section_ref)
+        terms_clean = _clean_iif_field(po.payment_terms)
+        amt = _safe_float(po.committed_usd, 0.0)
         lines.append(
-            f"TRNS\t{p_idx}\tBILL\t{date_str}\tAccounts Payable\t{dept_clean}\t{clean_class}\t{-amt:.2f}\t{po.po_number}\tAICP Sec {po.aicp_section_ref} ({po.payment_terms})"
+            f"TRNS\t{p_idx}\tBILL\t{date_str}\tAccounts Payable\t{dept_clean}\t{clean_class}\t{-amt:.2f}\t{po_num_clean}\tAICP Sec {sec_clean} ({terms_clean})"
         )
         lines.append(
-            f"SPL\t{p_idx * 10}\tBILL\t{date_str}\tProduction Cost Encumbrance\t{dept_clean}\t{clean_class}\t{amt:.2f}\t{po.po_number}\tRebate Eligible={po.qualifies_for_rebate}"
+            f"SPL\t{p_idx * 10}\tBILL\t{date_str}\tProduction Cost Encumbrance\t{dept_clean}\t{clean_class}\t{amt:.2f}\t{po_num_clean}\tRebate Eligible={po.qualifies_for_rebate}"
         )
         lines.append("ENDTRNS")
 
@@ -872,6 +941,7 @@ def export_production_finance_bundle(
 
 
 __all__ = [
+    "infer_tax_jurisdiction",
     "format_production_finance_token",
     "compile_production_finance_manifest",
     "synthesize_production_finance_manifest",

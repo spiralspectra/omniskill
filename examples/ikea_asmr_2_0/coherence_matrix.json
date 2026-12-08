@@ -267,7 +267,7 @@
       "source_spec": "master_product_packshot / scene.packshot_lock_spec (PM-FEAT-059)",
       "target_spec": "master_reframe_manifest / master_temporal_identity (<image_2>) / master_brand_revision",
       "delta_summary": "Packshot label OCR (>=18px), scale drift (<=5%), 9:16 reframe containment (>=95%), <image_2> anchor & brand Delta-E aligned",
-      "measured_value": "min_px=51.4px, max_drift=2.20%, min_containment=100.0%, ocr_ok=True",
+      "measured_value": "min_px=51.4px, max_drift=1.75%, min_containment=100.0%, ocr_ok=True",
       "expected_bound": "projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned",
       "auto_reconcilable": true,
       "remediation_action": ""

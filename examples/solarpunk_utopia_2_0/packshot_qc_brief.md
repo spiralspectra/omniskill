@@ -1,8 +1,8 @@
 # Product Packshot Look-Dev & Label OCR QC Brief — Solarpunk Architectural Sanctuary Featur
 
-- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=75.5px | max_drift=1.96% | ocr_passed=True]`
-- **Min Projected 1080p Label Height**: `75.45 px`
-- **Max Cross-Scene Scale Drift**: `1.96%` (Gate `<= 5.0%`)
+- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=51.3px | max_drift=0.61% | ocr_passed=True]`
+- **Min Projected 1080p Label Height**: `51.31 px`
+- **Max Cross-Scene Scale Drift**: `0.61%` (Gate `<= 5.0%`)
 - **OCR Legibility Gate Passed**: `True`
 - **PBR Calibration Summary**: Arch=architectural_sanctuary | MAT-01-CERAMIC[matte_ceramic: IOR=1.48, Pr=0.68, Pm=0.02, F0=0.054, 3800K]; MAT-02-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.34, Pm=0.92, F0=0.786, 3800K]; MAT-03-TEXTILE[satin_textile: IOR=1.42, Pr=0.58, Pm=0.00, F0=0.030, 3800K]
 
@@ -22,5 +22,5 @@
 ## Per-Scene Packshot Lock & Reframe Containment
 | Scene | SKU | Angle Zone | Label px (1080p) | Scale Drift | Reframe Containment | Legibility | Primary Shader |
 |---|---|---|---|---|---|---|---|
-| SC01 | `SKU-ARCH-01` | `macro_texture_detail` | 78.35 px | 1.96% | 100.0% | `legible_locked` | `matte_ceramic` |
-| SC02 | `SKU-ARCH-02` | `macro_texture_detail` | 75.45 px | 1.88% | 100.0% | `legible_locked` | `brushed_titanium` |
+| SC01 | `SKU-ARCH-01` | `front_ortho_label` | 53.28 px | 0.61% | 100.0% | `legible_locked` | `matte_ceramic` |
+| SC02 | `SKU-ARCH-02` | `front_ortho_label` | 51.31 px | 0.53% | 100.0% | `legible_locked` | `brushed_titanium` |

@@ -18,6 +18,23 @@ from omni_director.tools.production_finance_rebates import export_production_fin
 
 logger = logging.getLogger("omni_director.nle_export")
 
+_INLINE_SECRET_KV_RE = re.compile(
+    r"(?i)\b(api[_-]?key|apikey|password|passwd|pwd|secret|access[_-]?key|private[_-]?key|"
+    r"client[_-]?secret|auth[_-]?token|refresh[_-]?token|id[_-]?token|authorization|bearer|credential)\b"
+    r"(\s*[:=]\s*)([^\s,;\"'\]})]+)"
+)
+
+
+def _sanitize_error_message(raw_message: Any, max_len: int = 500) -> str:
+    """Sanitize exception text to prevent leaking credentials or tokens in telemetry/logs."""
+    from omni_director.telemetry import _sanitize_value
+
+    cleaned = str(_sanitize_value(str(raw_message or "")))
+    cleaned = _INLINE_SECRET_KV_RE.sub(r"\1\2[REDACTED]", cleaned)
+    if len(cleaned) > max_len:
+        cleaned = cleaned[:max_len].rstrip() + "..."
+    return cleaned
+
 
 def _seconds_to_smpte_frames(seconds: float, fps: int = 24) -> str:
     """Format seconds as SMPTE timecode HH:MM:SS:FF at given fps."""
@@ -520,12 +537,13 @@ def export_all_nle_artifacts(
     skipped_subsystems: list[Dict[str, str]] = []
 
     def _record_skipped(subsystem: str, module: str, fn_name: str, exc: Exception) -> None:
+        safe_error = _sanitize_error_message(exc)
         skipped_subsystems.append({
             "subsystem": subsystem,
             "module": module,
             "function": fn_name,
             "error_type": type(exc).__name__,
-            "error": str(exc),
+            "error": safe_error,
         })
         logger.warning(
             "Subsystem export skipped | subsystem=%s module=%s fn=%s error_type=%s error=%s",
@@ -533,34 +551,52 @@ def export_all_nle_artifacts(
             module,
             fn_name,
             type(exc).__name__,
-            exc,
+            safe_error,
         )
 
     try:
         from omni_director.tools.color_grade import export_asc_cdl_file
-        from omni_director.tools.audio_mixer import export_audio_stems_file
         cdl_path = export_asc_cdl_file(bible, out_path / "production_grade.cdl")
-        stems_path = export_audio_stems_file(bible, out_path / "audio_stems_manifest.json")
         res["cdl"] = str(cdl_path)
-        res["audio_stems"] = str(stems_path)
     except Exception as exc:
         _record_skipped(
-            "CDL & audio stems bundle",
+            "ASC CDL bundle",
             "omni_director.tools.color_grade",
             "export_asc_cdl_file",
             exc,
         )
 
     try:
+        from omni_director.tools.audio_mixer import export_audio_stems_file
+        stems_path = export_audio_stems_file(bible, out_path / "audio_stems_manifest.json")
+        res["audio_stems"] = str(stems_path)
+    except Exception as exc:
+        _record_skipped(
+            "Audio stems bundle",
+            "omni_director.tools.audio_mixer",
+            "export_audio_stems_file",
+            exc,
+        )
+
+    try:
         from omni_director.tools.optical_lens import export_lens_metadata_file
-        from omni_director.tools.virtual_production import export_virtual_production_bundle
         lens_path = out_path / "lens_package.csv"
         export_lens_metadata_file(bible, lens_path)
         res["lens"] = str(lens_path)
+    except Exception as exc:
+        _record_skipped(
+            "Optical lens bundle",
+            "omni_director.tools.optical_lens",
+            "export_lens_metadata_file",
+            exc,
+        )
+
+    try:
+        from omni_director.tools.virtual_production import export_virtual_production_bundle
         res.update({k: str(v) for k, v in export_virtual_production_bundle(bible, out_path).items()})
     except Exception as exc:
         _record_skipped(
-            "Optical lens & virtual production bundle",
+            "Virtual production bundle",
             "omni_director.tools.virtual_production",
             "export_virtual_production_bundle",
             exc,
@@ -723,6 +759,16 @@ def export_all_nle_artifacts(
         if skipped_subsystems:
             telemetry.metadata["nle_export_skipped_subsystems"] = [
                 s["subsystem"] for s in skipped_subsystems
+            ]
+            telemetry.metadata["nle_export_skipped_details"] = [
+                {
+                    "subsystem": s["subsystem"],
+                    "module": s["module"],
+                    "function": s["function"],
+                    "error_type": s["error_type"],
+                    "error": s["error"],
+                }
+                for s in skipped_subsystems
             ]
 
     if skipped_subsystems:

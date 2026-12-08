@@ -1,7 +1,7 @@
 {
   "version": "2.30.0",
   "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-  "timestamp": "2026-12-08T12:00:40.165235+00:00",
+  "timestamp": "2026-12-08T15:17:48.396804+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -1209,28 +1209,28 @@
         {
           "severity": "info",
           "category": "product_packshot_schema",
-          "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=56.1px, max_drift=1.45%, ocr_passed=True).",
+          "message": "MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=68.5px, max_drift=1.53%, ocr_passed=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "sku_count": 2,
             "shader_count": 3,
-            "min_projected_label_px": 56.09,
-            "max_scale_drift_pct": 1.45,
+            "min_projected_label_px": 68.46,
+            "max_scale_drift_pct": 1.53,
             "ocr_legibility_passed": true
           }
         },
         {
           "severity": "info",
           "category": "production_finance_schema",
-          "message": "MasterProductionFinanceManifest verified (po=$239,506/$375,658, margin=36.2%, trough=$92,027, net_rebate=$29,762).",
+          "message": "MasterProductionFinanceManifest verified (po=$239,506/$375,658, margin=36.2%, trough=$92,027, net_rebate=$38,358).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "total_po_committed_usd": 239505.95,
             "aicp_grand_total_usd": 375658.39,
             "min_cash_trough_usd": 92026.82,
-            "net_effective_rebate_usd": 29761.5,
+            "net_effective_rebate_usd": 38358.41,
             "liquidity_positive": true
           }
         }
@@ -1666,7 +1666,7 @@
         {
           "severity": "info",
           "category": "product_packshot_schema_compliance",
-          "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=56.1px, max_drift=1.45%).",
+          "message": "Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=68.5px, max_drift=1.53%).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2552,15 +2552,15 @@
         {
           "severity": "info",
           "category": "domain_product_packshot_calibration",
-          "message": "Product Packshot & PBR Look-Dev calibrated for 'luxury_fashion' (skus=2, shaders=3, min_px=56.1px, drift=1.45% <= 2.00%).",
+          "message": "Product Packshot & PBR Look-Dev calibrated for 'luxury_fashion' (skus=2, shaders=3, min_px=68.5px, drift=1.53% <= 2.00%).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "luxury_fashion",
             "sku_count": 2,
             "shader_count": 3,
-            "min_projected_label_px": 56.09,
-            "max_scale_drift_pct": 1.45,
+            "min_projected_label_px": 68.46,
+            "max_scale_drift_pct": 1.53,
             "max_scale_drift_target_pct": 2.0,
             "ocr_legibility_passed": true
           }
@@ -2568,17 +2568,17 @@
         {
           "severity": "info",
           "category": "domain_production_finance_calibration",
-          "message": "Production Finance & Tax-Rebate calibrated for 'luxury_fashion' (jur=us_ny_commercial, po=$239,506/$375,658, margin=36.2%, trough=$92,027, net_rebate=$29,762).",
+          "message": "Production Finance & Tax-Rebate calibrated for 'luxury_fashion' (jur=uk_avec_expenditure, po=$239,506/$375,658, margin=36.2%, trough=$92,027, net_rebate=$38,358).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "luxury_fashion",
-            "jurisdiction": "us_ny_commercial",
+            "jurisdiction": "uk_avec_expenditure",
             "total_po_committed_usd": 239505.95,
             "aicp_grand_total_usd": 375658.39,
             "gross_margin_pct": 36.24,
             "min_cash_trough_usd": 92026.82,
-            "net_effective_rebate_usd": 29761.5,
+            "net_effective_rebate_usd": 38358.41,
             "liquidity_positive": true
           }
         },
@@ -3341,7 +3341,7 @@
         {
           "severity": "info",
           "category": "ux_product_packshot_readiness",
-          "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=56.1px, max_drift=1.45%).",
+          "message": "Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=68.5px, max_drift=1.53%).",
           "remediation": null,
           "suggested_fix": null,
           "details": null

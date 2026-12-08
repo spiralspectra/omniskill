@@ -1,8 +1,8 @@
 # Product Packshot Look-Dev & Label OCR QC Brief — IKEA: The Living Room Unfolds
 
-- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=51.4px | max_drift=2.20% | ocr_passed=True]`
+- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=51.4px | max_drift=1.75% | ocr_passed=True]`
 - **Min Projected 1080p Label Height**: `51.39 px`
-- **Max Cross-Scene Scale Drift**: `2.20%` (Gate `<= 5.0%`)
+- **Max Cross-Scene Scale Drift**: `1.75%` (Gate `<= 5.0%`)
 - **OCR Legibility Gate Passed**: `True`
 - **PBR Calibration Summary**: Arch=architectural_sanctuary | MAT-01-CERAMIC[matte_ceramic: IOR=1.48, Pr=0.68, Pm=0.02, F0=0.054, 3800K]; MAT-02-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.34, Pm=0.92, F0=0.786, 3800K]; MAT-03-TEXTILE[satin_textile: IOR=1.42, Pr=0.58, Pm=0.00, F0=0.030, 3800K]
 
@@ -23,6 +23,6 @@
 | Scene | SKU | Angle Zone | Label px (1080p) | Scale Drift | Reframe Containment | Legibility | Primary Shader |
 |---|---|---|---|---|---|---|---|
 | SC01 | `SKU-ARCH-01` | `three_quarter_hero` | 51.39 px | 1.75% | 100.0% | `legible_locked` | `matte_ceramic` |
-| SC02 | `SKU-ARCH-02` | `macro_texture_detail` | 80.29 px | 2.20% | 100.0% | `legible_locked` | `brushed_titanium` |
-| SC03 | `SKU-ARCH-01` | `macro_texture_detail` | 83.38 px | 1.80% | 100.0% | `legible_locked` | `satin_textile` |
-| SC04 | `SKU-ARCH-02` | `macro_texture_detail` | 80.29 px | 2.12% | 100.0% | `legible_locked` | `matte_ceramic` |
+| SC02 | `SKU-ARCH-02` | `front_ortho_label` | 54.60 px | 0.85% | 100.0% | `legible_locked` | `brushed_titanium` |
+| SC03 | `SKU-ARCH-01` | `front_ortho_label` | 56.70 px | 0.45% | 100.0% | `legible_locked` | `satin_textile` |
+| SC04 | `SKU-ARCH-02` | `front_ortho_label` | 54.60 px | 0.77% | 100.0% | `legible_locked` | `matte_ceramic` |

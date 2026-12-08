@@ -1,6 +1,6 @@
 # Product Council Audit Report: SEPHORA: London Pulse (Continuous 40s Oner)
 
-**Version**: 2.30.0 | **Timestamp**: `2026-12-08T12:00:35.972000+00:00`
+**Version**: 2.30.0 | **Timestamp**: `2026-12-08T15:17:43.155948+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -103,7 +103,7 @@
 - [INFO] **casting_hmu_schema**: MasterCastingHmuManifest verified (id=CAST-LUXU-BDB3C28A, union=SAG_AFTRA_COMMERCIAL, cost=$13,250, chair=60m, turnaround_ok=True).
 - [INFO] **temporal_identity_schema**: MasterTemporalIdentityManifest verified (id=TID-LUXU-34BB0326, anchors=3, sim=0.938, flicker=0.066, reserve=$1.80).
 - [INFO] **crew_payroll_comms_schema**: MasterCrewPayrollCommsManifest verified (id=CRW-LUXU-99CDFE14, headcount=11, payroll=$73,868, channels=8, turnaround_ok=True).
-- [INFO] **product_packshot_schema**: MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=59.7px, max_drift=1.45%, ocr_passed=True).
+- [INFO] **product_packshot_schema**: MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=72.9px, max_drift=0.77%, ocr_passed=True).
 - [INFO] **production_finance_schema**: MasterProductionFinanceManifest verified (po=$242,521/$375,658, margin=35.4%, trough=$90,821, net_rebate=$39,123).
 
 ### COUNCIL-AGENT-ENGINEER
@@ -155,7 +155,7 @@
 - [INFO] **crew_payroll_comms_schema_compliance**: Crew Payroll & Walkie Comms contract verified (headcount=11, channels=8, turnaround_ok=True, union_parity=True).
 - [INFO] **otio_chk16_temporal_identity_coherence**: OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS coherence check passed.
 - [INFO] **otio_chk17_crew_payroll_coherence**: OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.
-- [INFO] **product_packshot_schema_compliance**: Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=59.7px, max_drift=1.45%).
+- [INFO] **product_packshot_schema_compliance**: Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=72.9px, max_drift=0.77%).
 - [INFO] **production_finance_schema_compliance**: Production Finance & Tax-Rebate contract verified (po=$242,521/$375,658, trough=$90,821, liquidity_ok=True).
 - [INFO] **otio_chk18_packshot_coherence**: OTIO CHK-18-PACKSHOT-SCALE-LIGHTING coherence check passed.
 - [INFO] **otio_chk19_production_finance_coherence**: OTIO CHK-19-FINANCE-ENCUMBRANCE-TAX coherence check passed.
@@ -232,7 +232,7 @@
 - [INFO] **domain_casting_hmu_calibration**: Casting Roster, HMU & SAG-AFTRA Residuals calibrated for 'luxury_fashion' (union=SAG_AFTRA_COMMERCIAL, cost=$13,250/$17,290, dco_linked=12, expected_state=beauty_shade_lock).
 - [INFO] **domain_temporal_identity_calibration**: Temporal Identity Lock calibrated for 'luxury_fashion' (mean_sim=0.938, target>=0.92, flicker=0.066, reserve=$1.80).
 - [INFO] **domain_crew_payroll_calibration**: Crew Payroll & Walkie Comms calibrated for 'luxury_fashion' (mode=union, headcount=11, payroll=$73,868/$83,980, turnaround_ok=True).
-- [INFO] **domain_product_packshot_calibration**: Product Packshot & PBR Look-Dev calibrated for 'luxury_fashion' (skus=2, shaders=3, min_px=59.7px, drift=1.45% <= 2.00%).
+- [INFO] **domain_product_packshot_calibration**: Product Packshot & PBR Look-Dev calibrated for 'luxury_fashion' (skus=2, shaders=3, min_px=72.9px, drift=0.77% <= 2.00%).
 - [INFO] **domain_production_finance_calibration**: Production Finance & Tax-Rebate calibrated for 'luxury_fashion' (jur=uk_avec_expenditure, po=$242,521/$375,658, margin=35.4%, trough=$90,821, net_rebate=$39,123).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.
 
@@ -329,7 +329,7 @@
 - [INFO] **ux_casting_hmu_readiness**: Casting/HMU Chair-Time & Turnaround UX telemetry verified (hmu_max_chair=60m, turnaround_ok=True, looks=8).
 - [INFO] **ux_temporal_identity_readiness**: Temporal Identity & Drift QA UX telemetry verified (mean_sim=0.938, max_flicker=0.066, anchors=3).
 - [INFO] **ux_crew_payroll_comms_readiness**: Crew Overtime Waterfall & Walkie Comms UX telemetry verified (channels=8, ot=18.4%, turnaround_ok=True, emg_aligned=True).
-- [INFO] **ux_product_packshot_readiness**: Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=59.7px, max_drift=1.45%).
+- [INFO] **ux_product_packshot_readiness**: Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=72.9px, max_drift=0.77%).
 - [INFO] **ux_production_finance_readiness**: Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified (milestones=3, pos=7, trough=$90,821, liquidity_ok=True).
 
 ## Senior Product Manager Roadmap & Feature Inspection

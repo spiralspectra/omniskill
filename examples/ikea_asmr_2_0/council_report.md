@@ -1,6 +1,6 @@
 # Product Council Audit Report: IKEA: The Living Room Unfolds
 
-**Version**: 2.30.0 | **Timestamp**: `2026-12-08T12:00:34.012092+00:00`
+**Version**: 2.30.0 | **Timestamp**: `2026-12-08T15:17:40.803336+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -103,7 +103,7 @@
 - [INFO] **casting_hmu_schema**: MasterCastingHmuManifest verified (id=CAST-ARCH-51C23C5A, union=NON_UNION_COMMERCIAL, cost=$3,720, chair=25m, turnaround_ok=True).
 - [INFO] **temporal_identity_schema**: MasterTemporalIdentityManifest verified (id=TID-ARCH-DABB8C0D, anchors=3, sim=0.939, flicker=0.063, reserve=$1.40).
 - [INFO] **crew_payroll_comms_schema**: MasterCrewPayrollCommsManifest verified (id=CRW-ARCH-5E235EE6, headcount=8, payroll=$35,535, channels=8, turnaround_ok=True).
-- [INFO] **product_packshot_schema**: MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=51.4px, max_drift=2.20%, ocr_passed=True).
+- [INFO] **product_packshot_schema**: MasterProductPackshotManifest verified (skus=2, shaders=3, min_px=51.4px, max_drift=1.75%, ocr_passed=True).
 - [INFO] **production_finance_schema**: MasterProductionFinanceManifest verified (po=$123,671/$203,146, margin=39.1%, trough=$52,104, net_rebate=$14,893).
 
 ### COUNCIL-AGENT-ENGINEER
@@ -155,7 +155,7 @@
 - [INFO] **crew_payroll_comms_schema_compliance**: Crew Payroll & Walkie Comms contract verified (headcount=8, channels=8, turnaround_ok=True, union_parity=True).
 - [INFO] **otio_chk16_temporal_identity_coherence**: OTIO CHK-16-TEMPORAL-IDENTITY-RENDER-ECONOMICS coherence check passed.
 - [INFO] **otio_chk17_crew_payroll_coherence**: OTIO CHK-17-CREW-PAYROLL-AICP-SAFETY coherence check passed.
-- [INFO] **product_packshot_schema_compliance**: Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=51.4px, max_drift=2.20%).
+- [INFO] **product_packshot_schema_compliance**: Product Packshot Look-Dev contract verified (skus=2, shaders=3, min_px=51.4px, max_drift=1.75%).
 - [INFO] **production_finance_schema_compliance**: Production Finance & Tax-Rebate contract verified (po=$123,671/$203,146, trough=$52,104, liquidity_ok=True).
 - [INFO] **otio_chk18_packshot_coherence**: OTIO CHK-18-PACKSHOT-SCALE-LIGHTING coherence check passed.
 - [INFO] **otio_chk19_production_finance_coherence**: OTIO CHK-19-FINANCE-ENCUMBRANCE-TAX coherence check passed.
@@ -232,7 +232,7 @@
 - [INFO] **domain_casting_hmu_calibration**: Casting Roster, HMU & SAG-AFTRA Residuals calibrated for 'architectural_sanctuary' (union=NON_UNION_COMMERCIAL, cost=$3,720/$4,940, dco_linked=12, expected_state=clean_base).
 - [INFO] **domain_temporal_identity_calibration**: Temporal Identity Lock calibrated for 'architectural_sanctuary' (mean_sim=0.939, target>=0.91, flicker=0.063, reserve=$1.40).
 - [INFO] **domain_crew_payroll_calibration**: Crew Payroll & Walkie Comms calibrated for 'architectural_sanctuary' (mode=union, headcount=8, payroll=$35,535/$46,930, turnaround_ok=True).
-- [INFO] **domain_product_packshot_calibration**: Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=51.4px, drift=2.20% <= 3.50%).
+- [INFO] **domain_product_packshot_calibration**: Product Packshot & PBR Look-Dev calibrated for 'architectural_sanctuary' (skus=2, shaders=3, min_px=51.4px, drift=1.75% <= 3.50%).
 - [INFO] **domain_production_finance_calibration**: Production Finance & Tax-Rebate calibrated for 'architectural_sanctuary' (jur=ca_on_opstc, po=$123,671/$203,146, margin=39.1%, trough=$52,104, net_rebate=$14,893).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.
 
@@ -329,7 +329,7 @@
 - [INFO] **ux_casting_hmu_readiness**: Casting/HMU Chair-Time & Turnaround UX telemetry verified (hmu_max_chair=25m, turnaround_ok=True, looks=4).
 - [INFO] **ux_temporal_identity_readiness**: Temporal Identity & Drift QA UX telemetry verified (mean_sim=0.939, max_flicker=0.063, anchors=3).
 - [INFO] **ux_crew_payroll_comms_readiness**: Crew Overtime Waterfall & Walkie Comms UX telemetry verified (channels=8, ot=13.0%, turnaround_ok=True, emg_aligned=True).
-- [INFO] **ux_product_packshot_readiness**: Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=51.4px, max_drift=2.20%).
+- [INFO] **ux_product_packshot_readiness**: Product Packshot Scale, OCR & PBR Look-Dev UX telemetry verified (skus=2, shaders=3, min_px=51.4px, max_drift=1.75%).
 - [INFO] **ux_production_finance_readiness**: Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified (milestones=3, pos=7, trough=$52,104, liquidity_ok=True).
 
 ## Senior Product Manager Roadmap & Feature Inspection

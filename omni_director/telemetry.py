@@ -198,7 +198,6 @@ SAFE_KEYS = {
     "crew_payroll_token",
     "conform_token",
     "brand_token",
-    "identity_token",
     "temporal_token",
     # PM-FEAT-059: Product Packshot Continuity, Dimensional SKU Scale & PBR Shader Lookdev
     "packshot_lookdev_token",
@@ -214,10 +213,58 @@ SAFE_KEYS = {
     "finance_milestone_trough_usd",
     "finance_tax_rebate_usd",
     "finance_liquidity_ok",
+    # NLE export skip diagnostics metadata
+    "nle_export_skipped_details",
 }
-SENSITIVE_KEY_TERMS = ("token", "secret", "password", "credential", "auth_token", "api_key", "private_key", "access_key", "secret_key")
+EXPLICIT_SENSITIVE_KEY_TERMS = (
+    "authorization",
+    "api_key",
+    "apikey",
+    "password",
+    "passwd",
+    "pwd",
+    "secret",
+    "access_key",
+    "private_key",
+    "client_secret",
+    "bearer",
+    "credential",
+    "auth_token",
+    "refresh_token",
+    "id_token",
+    "jwt",
+)
+SENSITIVE_KEY_TERMS = (
+    "token",
+    "secret",
+    "password",
+    "passwd",
+    "pwd",
+    "credential",
+    "authorization",
+    "bearer",
+    "auth_token",
+    "refresh_token",
+    "id_token",
+    "jwt",
+    "api_key",
+    "apikey",
+    "private_key",
+    "access_key",
+    "secret_key",
+    "client_secret",
+)
 SECRET_PATTERN = re.compile(
-    r"AIza[0-9A-Za-z\-_]+|(?<![A-Za-z0-9_\-])sk-[0-9A-Za-z\-_]{6,}|ya29\.[0-9A-Za-z\-_]+|ghp_[0-9A-Za-z]+|github_pat_[0-9A-Za-z_]+"
+    r"AIza[0-9A-Za-z\-_]+"
+    r"|(?<![A-Za-z0-9_\-])sk-[0-9A-Za-z\-_]{6,}"
+    r"|ya29\.[0-9A-Za-z\-_]+"
+    r"|ghp_[0-9A-Za-z]+"
+    r"|github_pat_[0-9A-Za-z_]+"
+    r"|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"
+    r"|\bBearer\s+[A-Za-z0-9._\-+/=]{8,}"
+    r"|\bBasic\s+(?=[A-Za-z0-9+/=]*(?:[0-9+/=]|[a-z][A-Z]|[A-Z]{2}[a-z]))[A-Za-z0-9+/=]{8,}"
+    r"|\bAKIA[0-9A-Z]{16}\b"
+    r"|-----BEGIN [A-Z ]*PRIVATE KEY-----(?:[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----)?"
 )
 
 KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
@@ -555,13 +602,40 @@ def _is_skippable_artifact(rel_path: Path) -> bool:
 
 def _is_sensitive_key(key: str) -> bool:
     """Checks if a dictionary key contains sensitive credential terms while preserving safe keys."""
-    k_lower = str(key).lower()
-    if k_lower in SAFE_KEYS or any(safe in k_lower for safe in ("keyframe", "preset_key", "key_signature", "musical_key", "author", "authenticity", "authority", "prompt_token")):
-        return False
-    # Check exact match or boundary match for 'key' or 'auth' to avoid redacting legitimate descriptive fields
-    if k_lower in ("key", "auth"):
+    k_lower = str(key).strip().lower()
+    k_norm = k_lower.replace("-", "_")
+
+    # Explicit credential/auth terms ALWAYS redact, even when combined with otherwise safe
+    # words such as "author", "authority", "keyframe", or "prompt_token".
+    if any(term in k_norm for term in EXPLICIT_SENSITIVE_KEY_TERMS):
         return True
-    return any(term in k_lower for term in SENSITIVE_KEY_TERMS)
+
+    # Exact match for bare 'key' or 'auth' always redacts.
+    if k_norm in ("key", "auth"):
+        return True
+
+    # Exact allowlisted non-sensitive production keys and safe *_prompt_token suffixes.
+    if k_lower in SAFE_KEYS or k_norm in SAFE_KEYS:
+        return False
+    if k_norm == "prompt_token" or k_norm.endswith("_prompt_token"):
+        return False
+
+    # Descriptive domain substrings only bypass when they do not also carry a generic sensitive term.
+    if any(
+        safe in k_norm
+        for safe in (
+            "keyframe",
+            "preset_key",
+            "key_signature",
+            "musical_key",
+            "author",
+            "authenticity",
+            "authority",
+        )
+    ):
+        return any(term in k_norm for term in SENSITIVE_KEY_TERMS)
+
+    return any(term in k_norm for term in SENSITIVE_KEY_TERMS)
 
 
 def _sanitize_value(val: Any) -> Any:

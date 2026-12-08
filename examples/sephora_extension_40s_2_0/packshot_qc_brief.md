@@ -1,8 +1,8 @@
 # Product Packshot Look-Dev & Label OCR QC Brief — SEPHORA: London Pulse (Continuous 40s Oner)
 
-- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=59.7px | max_drift=1.45% | ocr_passed=True]`
-- **Min Projected 1080p Label Height**: `59.68 px`
-- **Max Cross-Scene Scale Drift**: `1.45%` (Gate `<= 5.0%`)
+- **Telemetry Token**: `[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=72.9px | max_drift=0.77% | ocr_passed=True]`
+- **Min Projected 1080p Label Height**: `72.86 px`
+- **Max Cross-Scene Scale Drift**: `0.77%` (Gate `<= 5.0%`)
 - **OCR Legibility Gate Passed**: `True`
 - **PBR Calibration Summary**: Arch=luxury_fashion | MAT-01-TITANIUM[brushed_titanium: IOR=1.54, Pr=0.28, Pm=0.94, F0=0.802, 4400K]; MAT-02-AMBER[translucent_amber: IOR=1.54, Pr=0.08, Pm=0.00, F0=0.045, 4400K]; MAT-03-GLASS[borosilicate_glass: IOR=1.51, Pr=0.05, Pm=0.00, F0=0.041, 4400K]
 
@@ -22,7 +22,7 @@
 ## Per-Scene Packshot Lock & Reframe Containment
 | Scene | SKU | Angle Zone | Label px (1080p) | Scale Drift | Reframe Containment | Legibility | Primary Shader |
 |---|---|---|---|---|---|---|---|
-| SC01 | `SKU-LUX-01` | `silhouette_rim` | 59.68 px | 1.45% | 100.0% | `legible_locked` | `brushed_titanium` |
-| SC02 | `SKU-LUX-02` | `front_ortho_label` | 77.14 px | 1.45% | 100.0% | `legible_locked` | `translucent_amber` |
-| SC03 | `SKU-LUX-01` | `macro_texture_detail` | 107.14 px | 1.45% | 100.0% | `legible_locked` | `borosilicate_glass` |
-| SC04 | `SKU-LUX-02` | `silhouette_rim` | 63.20 px | 1.45% | 100.0% | `legible_locked` | `brushed_titanium` |
+| SC01 | `SKU-LUX-01` | `front_ortho_label` | 72.86 px | 0.77% | 100.0% | `legible_locked` | `brushed_titanium` |
+| SC02 | `SKU-LUX-02` | `front_ortho_label` | 77.14 px | 0.61% | 100.0% | `legible_locked` | `translucent_amber` |
+| SC03 | `SKU-LUX-01` | `front_ortho_label` | 72.86 px | 0.61% | 100.0% | `legible_locked` | `borosilicate_glass` |
+| SC04 | `SKU-LUX-02` | `front_ortho_label` | 77.14 px | 0.69% | 100.0% | `legible_locked` | `brushed_titanium` |
