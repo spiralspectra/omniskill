@@ -16,6 +16,7 @@ from omni_director.schemas import (
     AscMhlHashEntry,
     AscMhlManifestSpec,
     AspectRatio,
+    AttentionPlatformBenchmarkEnum,
     AudioBridgeType,
     AudioStemMixerSpec,
     AudioTurnoverFormatEnum,
@@ -90,6 +91,7 @@ from omni_director.schemas import (
     OpticalLensSpec,
     PackshotAngleZoneEnum,
     PackshotSurfaceShaderEnum,
+    PracticalSfxTriggerModeEnum,
     PseFlashCheckSpec,
     QcVerdictStatus,
     ReframePanMode,
@@ -102,6 +104,7 @@ from omni_director.schemas import (
     SafetyHazardCategory,
     SafetyHazardControlSpec,
     SafetySignoffStatus,
+    SaliencyFocusZoneEnum,
     SceneBlockingSpec,
     SceneC2paProvenanceSpec,
     ScenePromptSpec,
@@ -126,6 +129,7 @@ from omni_director.schemas import (
     StemChannelStrip,
     StemType,
     StorytellingMode,
+    StuntDisciplineEnum,
     SyntheticDisclosureTier,
     TalentContractCategoryEnum,
     TalentLikenessRecordSpec,
@@ -8230,6 +8234,351 @@ def hydrate_packshot_and_finance_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-061: Stunt Rigging, Practical SFX Physics & Precision Action Choreography
+# ==============================================================================
+
+_DOMAIN_STUNT_SFX_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "discipline": StuntDisciplineEnum.PRECISION_DRIVING,
+        "vehicle_speed_kmh": 65.0,
+        "surface_friction_mu": 0.42,
+        "reaction_sec": 0.25,
+        "perimeter_setback_m": 68.0,
+        "rated_breaking_strength_kn": 95.0,
+        "dynamic_load_kg": 320.0,
+        "arrest_g_factor": 2.0,
+        "haze_mg_m3": 0.80,
+        "sync_tolerance_ms": 10.0,
+        "trigger_mode": PracticalSfxTriggerModeEnum.SMPTE_TIMECODE_PULSE,
+        "effect_type": "Russian-arm pursuit wetdown tire spray & hydraulic camera-car sync",
+        "anchor_point_label": "RUSSIAN-ARM-GANTRY-A1 (Certified Steel Boom Mount)",
+        "exclusion_radius_m": 68.0,
+        "requires_stunt_coi_rider": True,
+        "min_wll_target_x": 12.0,
+        "max_haze_target_mg_m3": 1.5,
+        "barrier_setback_multiplier": 1.5,
+    },
+    "culinary_asmr": {
+        "discipline": StuntDisciplineEnum.TABLETOP_FLUID_RIG,
+        "vehicle_speed_kmh": 0.0,
+        "surface_friction_mu": 0.70,
+        "reaction_sec": 0.25,
+        "perimeter_setback_m": 4.0,
+        "rated_breaking_strength_kn": 22.0,
+        "dynamic_load_kg": 35.0,
+        "arrest_g_factor": 2.0,
+        "haze_mg_m3": 0.35,
+        "sync_tolerance_ms": 8.0,
+        "trigger_mode": PracticalSfxTriggerModeEnum.PNEUMATIC_SOLENOID,
+        "effect_type": "Pneumatic precision drop/pour solenoid & high-speed shutter steam sync",
+        "anchor_point_label": "TABLETOP-FLUID-RIG-B1 (Speed-Rail Overhead Grid)",
+        "exclusion_radius_m": 3.5,
+        "requires_stunt_coi_rider": False,
+        "min_wll_target_x": 10.0,
+        "max_haze_target_mg_m3": 0.5,
+        "max_sync_tolerance_target_ms": 8.0,
+    },
+    "luxury_fashion": {
+        "discipline": StuntDisciplineEnum.ATMOSPHERIC_WIND_HAZE,
+        "vehicle_speed_kmh": 0.0,
+        "surface_friction_mu": 0.70,
+        "reaction_sec": 0.25,
+        "perimeter_setback_m": 5.0,
+        "rated_breaking_strength_kn": 32.0,
+        "dynamic_load_kg": 65.0,
+        "arrest_g_factor": 2.0,
+        "haze_mg_m3": 1.00,
+        "sync_tolerance_ms": 12.0,
+        "trigger_mode": PracticalSfxTriggerModeEnum.DMX_RELAY,
+        "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+        "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+        "exclusion_radius_m": 4.5,
+        "requires_stunt_coi_rider": False,
+        "min_wll_target_x": 10.0,
+        "max_haze_target_mg_m3": 1.8,
+        "laminar_wind_speed_ms": 6.5,
+        "water_tank_slab_load_kg_m2": 280.0,
+    },
+    "kinetic_action": {
+        "discipline": StuntDisciplineEnum.WIRE_RIGGING_STUNT,
+        "vehicle_speed_kmh": 0.0,
+        "surface_friction_mu": 0.72,
+        "reaction_sec": 0.25,
+        "perimeter_setback_m": 6.0,
+        "rated_breaking_strength_kn": 65.0,
+        "dynamic_load_kg": 180.0,
+        "arrest_g_factor": 2.5,
+        "haze_mg_m3": 0.90,
+        "sync_tolerance_ms": 10.0,
+        "trigger_mode": PracticalSfxTriggerModeEnum.MANUAL_DEADMAN_SWITCH,
+        "effect_type": "ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance)",
+        "anchor_point_label": "ANSI-E1.6-FLY-RIG-D1 (Dual-Shackle Rated Bridle)",
+        "exclusion_radius_m": 6.0,
+        "requires_stunt_coi_rider": True,
+        "min_wll_target_x": 12.0,
+        "max_haze_target_mg_m3": 1.5,
+        "cold_spark_pyro_clearance_m": 4.5,
+    },
+    "tech_hardware": {
+        "discipline": StuntDisciplineEnum.PNEUMATIC_ESD_BENCH,
+        "vehicle_speed_kmh": 0.0,
+        "surface_friction_mu": 0.75,
+        "reaction_sec": 0.25,
+        "perimeter_setback_m": 4.0,
+        "rated_breaking_strength_kn": 25.0,
+        "dynamic_load_kg": 40.0,
+        "arrest_g_factor": 2.0,
+        "haze_mg_m3": 0.0,
+        "sync_tolerance_ms": 6.0,
+        "trigger_mode": PracticalSfxTriggerModeEnum.PNEUMATIC_SOLENOID,
+        "effect_type": "Vibration-isolated pneumatic actuator, ESD grounding & Class-1 eye-safe optical interlock",
+        "anchor_point_label": "CLEANROOM-ESD-BENCH-E1 (Grounded Vibration-Isolated Gantry)",
+        "exclusion_radius_m": 3.5,
+        "requires_stunt_coi_rider": False,
+        "min_wll_target_x": 10.0,
+        "max_haze_target_mg_m3": 0.0,
+        "esd_grounding_required": True,
+        "class1_optical_interlock": True,
+    },
+    "architectural_sanctuary": {
+        "discipline": StuntDisciplineEnum.STRUCTURAL_WATER_WEATHER,
+        "vehicle_speed_kmh": 0.0,
+        "surface_friction_mu": 0.68,
+        "reaction_sec": 0.25,
+        "perimeter_setback_m": 6.0,
+        "rated_breaking_strength_kn": 48.0,
+        "dynamic_load_kg": 110.0,
+        "arrest_g_factor": 2.0,
+        "haze_mg_m3": 0.60,
+        "sync_tolerance_ms": 12.0,
+        "trigger_mode": PracticalSfxTriggerModeEnum.DMX_RELAY,
+        "effect_type": "Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",
+        "anchor_point_label": "RAIN-TOWER-F1 (Ballasted Truss Span <= 300 kg/m2)",
+        "exclusion_radius_m": 6.0,
+        "requires_stunt_coi_rider": False,
+        "min_wll_target_x": 10.0,
+        "max_haze_target_mg_m3": 1.2,
+        "rain_tower_flow_l_min": 45.0,
+        "slab_load_limit_kg_m2": 300.0,
+        "wind_gust_cutoff_kmh": 28.0,
+    },
+}
+
+
+def get_domain_stunt_sfx_profile(
+    domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Stunt Rigging, Practical SFX Physics & OSHA/ANSI WLL profile across the 6 archetypes (PM-FEAT-061)."""
+    resolved = _normalize_domain_key(
+        domain if domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_STUNT_SFX_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-062: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing
+# ==============================================================================
+
+_DOMAIN_ATTENTION_SALIENCY_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "platform_benchmark": AttentionPlatformBenchmarkEnum.YOUTUBE_ABCD,
+        "secondary_platform_benchmark": AttentionPlatformBenchmarkEnum.CTV_LIVING_ROOM,
+        "primary_zone": SaliencyFocusZoneEnum.KINETIC_ACTION_VECTOR,
+        "end_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "contrast_delta": 0.86,
+        "motion_energy": 0.85,
+        "audio_onset_sec": 0.20,
+        "brand_entry_sec": 1.40,
+        "brand_fixation_pct": 32.5,
+        "super_word_count": 4,
+        "active_focal_zones": 2,
+        "contrast_ratio": 7.5,
+        "base_focal_xy": (0.50, 0.46),
+        "min_hook_target": 86.0,
+        "min_brand_fixation_target_pct": 26.0,
+        "max_clutter_target": 58.0,
+        "max_saccade_target_mode_a": 0.45,
+        "max_saccade_target_mode_b": 0.25,
+    },
+    "culinary_asmr": {
+        "platform_benchmark": AttentionPlatformBenchmarkEnum.TIKTOK_REELS_9X16,
+        "primary_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "end_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "contrast_delta": 0.84,
+        "motion_energy": 0.72,
+        "audio_onset_sec": 0.15,
+        "brand_entry_sec": 1.20,
+        "brand_fixation_pct": 36.0,
+        "super_word_count": 3,
+        "active_focal_zones": 2,
+        "contrast_ratio": 7.2,
+        "base_focal_xy": (0.50, 0.48),
+        "min_hook_target": 82.0,
+        "max_audio_onset_target_sec": 0.35,
+        "min_brand_fixation_target_pct": 32.0,
+        "max_clutter_target": 45.0,
+        "max_saccade_target_mode_a": 0.45,
+        "max_saccade_target_mode_b": 0.25,
+    },
+    "luxury_fashion": {
+        "platform_benchmark": AttentionPlatformBenchmarkEnum.META_FEED_4X5,
+        "primary_zone": SaliencyFocusZoneEnum.TALENT_GAZE_FACE,
+        "end_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "contrast_delta": 0.82,
+        "motion_energy": 0.68,
+        "audio_onset_sec": 0.25,
+        "brand_entry_sec": 1.60,
+        "brand_fixation_pct": 31.0,
+        "super_word_count": 3,
+        "active_focal_zones": 2,
+        "contrast_ratio": 6.8,
+        "base_focal_xy": (0.48, 0.42),
+        "min_hook_target": 80.0,
+        "min_brand_fixation_target_pct": 24.0,
+        "max_clutter_target": 42.0,
+        "max_saccade_target_mode_a": 0.45,
+        "max_saccade_target_mode_b": 0.25,
+    },
+    "kinetic_action": {
+        "platform_benchmark": AttentionPlatformBenchmarkEnum.YOUTUBE_ABCD,
+        "primary_zone": SaliencyFocusZoneEnum.KINETIC_ACTION_VECTOR,
+        "end_zone": SaliencyFocusZoneEnum.TYPOGRAPHY_CTA_SUPER,
+        "contrast_delta": 0.88,
+        "motion_energy": 0.90,
+        "audio_onset_sec": 0.18,
+        "brand_entry_sec": 1.50,
+        "brand_fixation_pct": 29.5,
+        "super_word_count": 4,
+        "active_focal_zones": 2,
+        "contrast_ratio": 7.8,
+        "base_focal_xy": (0.52, 0.45),
+        "min_hook_target": 88.0,
+        "min_brand_fixation_target_pct": 24.0,
+        "max_clutter_target": 62.0,
+        "max_saccade_target_mode_a": 0.40,
+        "max_saccade_target_mode_b": 0.25,
+    },
+    "tech_hardware": {
+        "platform_benchmark": AttentionPlatformBenchmarkEnum.YOUTUBE_ABCD,
+        "primary_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "end_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "contrast_delta": 0.87,
+        "motion_energy": 0.74,
+        "audio_onset_sec": 0.20,
+        "brand_entry_sec": 1.10,
+        "brand_fixation_pct": 38.0,
+        "super_word_count": 4,
+        "active_focal_zones": 2,
+        "contrast_ratio": 8.2,
+        "base_focal_xy": (0.50, 0.47),
+        "min_hook_target": 84.0,
+        "min_brand_fixation_target_pct": 30.0,
+        "max_clutter_target": 50.0,
+        "max_saccade_target_mode_a": 0.45,
+        "max_saccade_target_mode_b": 0.25,
+    },
+    "architectural_sanctuary": {
+        "platform_benchmark": AttentionPlatformBenchmarkEnum.CINEMA_PREROLL,
+        "primary_zone": SaliencyFocusZoneEnum.ARCHITECTURAL_VANISHING_POINT,
+        "end_zone": SaliencyFocusZoneEnum.HERO_SKU_PACKSHOT,
+        "contrast_delta": 0.79,
+        "motion_energy": 0.62,
+        "audio_onset_sec": 0.30,
+        "brand_entry_sec": 1.80,
+        "brand_fixation_pct": 28.5,
+        "super_word_count": 2,
+        "active_focal_zones": 2,
+        "contrast_ratio": 7.0,
+        "base_focal_xy": (0.50, 0.46),
+        "min_hook_target": 78.0,
+        "min_brand_fixation_target_pct": 25.0,
+        "max_clutter_target": 38.0,
+        "max_saccade_target_mode_a": 0.45,
+        "max_saccade_target_mode_b": 0.25,
+    },
+}
+
+
+def get_domain_attention_saliency_profile(
+    domain: Any = "architectural_sanctuary",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Creative Attention, Visual Saliency & ABCD Hook-Retention profile across the 6 archetypes (PM-FEAT-062)."""
+    resolved = _normalize_domain_key(
+        domain if domain is not None else "architectural_sanctuary"
+    )
+    out = dict(_DOMAIN_ATTENTION_SALIENCY_CALIBRATIONS[resolved])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_stunt_sfx_and_attention_specs(
+    bible: MasterProductionBible,
+    force: bool = False,
+    stunt_sfx_profile: Optional[Dict[str, Any]] = None,
+    attention_saliency_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Stunt/Practical SFX Physics (PM-FEAT-061) and Creative Attention/Saliency QA (PM-FEAT-062) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_stunt = stunt_sfx_profile or get_domain_stunt_sfx_profile(arch)
+    resolved_attn = attention_saliency_profile or get_domain_attention_saliency_profile(arch)
+
+    existing_stunt = getattr(bible, "master_stunt_sfx", None)
+    if force or existing_stunt is None or not getattr(existing_stunt, "scene_specs", None):
+        try:
+            from omni_director.tools.stunt_sfx_choreography import compile_stunt_sfx_manifest
+
+            bible.master_stunt_sfx = compile_stunt_sfx_manifest(
+                bible,
+                domain_profile=resolved_stunt,
+            )
+        except ImportError:
+            pass
+
+    master_stunt = getattr(bible, "master_stunt_sfx", None)
+    stunt_list = list(getattr(master_stunt, "scene_specs", None) or []) if master_stunt is not None else []
+    stunt_by_num = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in stunt_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "stunt_sfx_spec", None)) and master_stunt is not None:
+            matched_stunt = stunt_by_num.get(sc_idx)
+            if matched_stunt is None and len(stunt_list) >= idx:
+                matched_stunt = stunt_list[idx - 1]
+            if matched_stunt is not None:
+                scene.stunt_sfx_spec = matched_stunt.model_copy(deep=True)
+
+    existing_attn = getattr(bible, "master_attention_saliency", None)
+    if force or existing_attn is None or not getattr(existing_attn, "scene_specs", None):
+        try:
+            from omni_director.tools.attention_saliency_qa import compile_attention_saliency_manifest
+
+            bible.master_attention_saliency = compile_attention_saliency_manifest(
+                bible,
+                domain_profile=resolved_attn,
+            )
+        except ImportError:
+            pass
+
+    master_attn = getattr(bible, "master_attention_saliency", None)
+    attn_list = list(getattr(master_attn, "scene_specs", None) or []) if master_attn is not None else []
+    attn_by_num = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in attn_list}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "attention_saliency_spec", None)) and master_attn is not None:
+            matched_attn = attn_by_num.get(sc_idx)
+            if matched_attn is None and len(attn_list) >= idx:
+                matched_attn = attn_list[idx - 1]
+            if matched_attn is not None:
+                scene.attention_saliency_spec = matched_attn.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -9016,6 +9365,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         bible,
         packshot_profile=get_domain_product_packshot_profile(arch),
         finance_profile=get_domain_production_finance_profile(arch),
+    )
+    hydrate_stunt_sfx_and_attention_specs(
+        bible,
+        stunt_sfx_profile=get_domain_stunt_sfx_profile(arch),
+        attention_saliency_profile=get_domain_attention_saliency_profile(arch),
     )
 
     for idx, scene in enumerate(bible.scenes, 1):

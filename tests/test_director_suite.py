@@ -1944,7 +1944,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1956,7 +1956,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2855,7 +2855,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5357,7 +5357,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5399,7 +5399,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5836,7 +5836,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6449,7 +6449,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7129,7 +7129,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7715,7 +7715,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7837,7 +7837,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8461,7 +8461,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8814,7 +8814,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9006,7 +9006,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9492,7 +9492,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9886,14 +9886,14 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -9930,7 +9930,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10321,14 +10321,14 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10367,7 +10367,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10883,14 +10883,14 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10932,7 +10932,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert hasattr(presets_mod, "get_domain_matchmove_profile")
         expected_043 = (
             "LensDistortionModelEnum",
@@ -11260,13 +11260,13 @@ class TestV222VfxMatchmoveAndPromptAB:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -11311,7 +11311,7 @@ class TestV223ScriptSupervisorAndFoleyMe:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert hasattr(presets_mod, "get_domain_script_supervisor_profile")
         assert hasattr(presets_mod, "hydrate_script_supervisor_and_foley_me_specs")
         expected_045 = (
@@ -11838,13 +11838,13 @@ class TestV223ScriptSupervisorAndFoleyMe:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -12143,7 +12143,7 @@ class TestV224RightsClaimsAndPowerDmx:
         from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS, SECRET_PATTERN
         from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP, classify_artifact_department
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
 
         # 1. P1/P2 Exact BagIt Vault parity & telemetry SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12245,14 +12245,14 @@ class TestV224RightsClaimsAndPowerDmx:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.24.0/v2.26.0
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -12684,7 +12684,7 @@ class TestV225VfxTurnoverAndInsuranceWrap:
         from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
         from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
 
         # 1. EXACT_ARTIFACT_DEPARTMENT_MAP vs KNOWN_PRODUCTION_ARTIFACTS 100% parity, .ale extension, & SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12830,13 +12830,13 @@ class TestV225VfxTurnoverAndInsuranceWrap:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -13385,15 +13385,15 @@ class TestV226EditorialConformAndBrandRevision:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.26.0
-        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         doc = run_doctor()
-        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0")
+        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -14570,7 +14570,7 @@ class TestV229Suite:
         otio_ok = compile_otio_coherence_manifest(seph40)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 19
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 21
 
         b_bad = seph40.model_copy(deep=True)
         b_bad.master_temporal_identity.temporal_qa_passed = False
@@ -15030,7 +15030,7 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         otio_ok = compile_otio_coherence_manifest(ikea)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 19
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 21
         chk18_ok = [c for c in otio_ok.coherence_checks if c.pair == CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME]
         assert chk18_ok and chk18_ok[0].status == CoherenceCheckStatusEnum.PASS
 
@@ -16353,3 +16353,1044 @@ class TestV230AdversarialAndIntegrationSuite:
         assert "sk-secret123456" not in str(sanitized)
 
 
+
+
+# ============================================================================
+# v2.31.0: PM-FEAT-061 Stunt Rigging & Practical SFX + PM-FEAT-062 Creative Attention & Visual Saliency
+# ============================================================================
+
+import csv
+import json
+import math
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List
+
+import pytest
+
+from omni_director.agents.council import ProductCouncilOrchestrator, ProductManagerAgent
+from omni_director.cli import main as cli_main
+from omni_director.doctor import CheckStatus, run_doctor
+from omni_director.agents.agent import DirectorPipeline
+from omni_director.presets import (
+    DOMAIN_ARCHETYPES,
+    create_bible,
+    get_domain_attention_saliency_profile,
+    get_domain_stunt_sfx_profile,
+    get_preset_bible,
+)
+from omni_director.schemas import (
+    AbcdScorecardSpec,
+    AttentionPlatformBenchmarkEnum,
+    AttentionPretestVerdictEnum,
+    AuditResult,
+    CoherenceCheckStatusEnum,
+    CoherenceDomainPairEnum,
+    CouncilFindingSeverity,
+    ProductionBundle,
+    SaliencyFixationPointSpec,
+    SceneAttentionSaliencySpec,
+    SceneStuntSfxSpec,
+    StorytellingMode,
+    StuntDisciplineEnum,
+    StuntPhysicsClearanceEnum,
+)
+from omni_director.telemetry import (
+    KNOWN_PRODUCTION_ARTIFACTS,
+    SAFE_KEYS,
+    SECRET_PATTERN,
+    RuntimeTelemetry,
+    _is_sensitive_key,
+    verify_bundle_checksums,
+)
+from omni_director.tools.archive_vault import (
+    EXACT_ARTIFACT_DEPARTMENT_MAP,
+    VaultDepartmentEnum,
+    classify_artifact_department,
+)
+from omni_director.tools.attention_saliency_qa import (
+    compile_attention_saliency_manifest,
+    compute_cognitive_clutter_index,
+    compute_first_3s_hook_score,
+    compute_saccade_jump_norm,
+    evaluate_abcd_pillars,
+    export_attention_saliency_bundle,
+    format_attention_saliency_token,
+)
+from omni_director.tools.html_compiler import compile_storyboard_html
+from omni_director.tools.html_hud_v231 import (
+    _seconds_to_smpte,
+    build_v231_hud_bundle,
+    synthesize_v231_attention_saliency_state,
+    synthesize_v231_stunt_sfx_state,
+)
+from omni_director.tools.otio_coherence import (
+    evaluate_cross_department_coherence,
+    reconcile_cross_department_conflicts,
+)
+from omni_director.tools.prompt_auditor import (
+    audit_omni_scene_prompt,
+    compile_clean_omni_prompt,
+    heal_omni_scene_prompt,
+)
+from omni_director.tools.stunt_sfx_choreography import (
+    compile_stunt_sfx_manifest,
+    compute_cumulative_haze_mg_m3,
+    compute_rigging_wll_safety_factor,
+    compute_stopping_distance_m,
+    export_stunt_sfx_bundle,
+    format_stunt_sfx_token,
+)
+
+
+class TestV231StuntSfxAndAttentionSaliencyFeatures:
+    """Comprehensive test suite for v2.31.0: PM-FEAT-061 & PM-FEAT-062, integration, and adversarial tests."""
+
+    def test_pm_feat_061_six_archetype_and_mode_ab_stunt_sfx_physics(self, tmp_path: Path):
+        """Verify PM-FEAT-061 across all 6 archetypes, Mode A vs B, deterministic physics, and export bundle."""
+        for dom in DOMAIN_ARCHETYPES:
+            prof = get_domain_stunt_sfx_profile(dom)
+            assert prof["domain_archetype"] == dom
+            assert isinstance(prof["discipline"], StuntDisciplineEnum)
+            assert prof["rated_breaking_strength_kn"] > 0.0
+            assert prof["dynamic_load_kg"] > 0.0
+            wll = compute_rigging_wll_safety_factor(
+                prof["rated_breaking_strength_kn"],
+                prof["dynamic_load_kg"],
+                prof["arrest_g_factor"],
+            )
+            assert wll >= 10.0
+
+            # Insurance rider required for high kinetic/automotive disciplines
+            if dom in ("automotive_robotics", "kinetic_action"):
+                assert prof["requires_stunt_coi_rider"] is True
+            else:
+                assert prof["requires_stunt_coi_rider"] is False
+
+            # Test deterministic stopping distance physics: v*t_r + v^2 / (2*mu*g)
+            spd_kmh = prof["vehicle_speed_kmh"]
+            v_ms = spd_kmh / 3.6
+            mu = prof["surface_friction_mu"]
+            t_r = prof["reaction_sec"]
+            if spd_kmh > 0.0 and mu > 0.0:
+                expected_stop = round((v_ms * t_r) + ((v_ms * v_ms) / (2.0 * mu * 9.80665)), 3)
+                computed_stop = compute_stopping_distance_m(spd_kmh, mu, t_r)
+                assert abs(computed_stop - expected_stop) <= 0.02
+
+            # Test Mode A and Mode B hydration
+            for mode_enum, mode_code in (
+                (StorytellingMode.MODE_A_PARALLEL_CUT, "A"),
+                (StorytellingMode.MODE_B_CONTINUOUS_CHAIN, "B"),
+            ):
+                bible = create_bible(dom, storytelling_mode=mode_enum, project_title=f"v231_stunt_{dom}_{mode_code}")
+                assert bible.master_stunt_sfx is not None
+                manifest = bible.master_stunt_sfx
+                assert manifest.commercial_domain == dom
+                assert f"Mode {mode_code}" in manifest.storytelling_mode
+                assert manifest.all_physics_cleared is True
+                assert manifest.min_wll_safety_factor >= 10.0
+                assert manifest.clearance_status == StuntPhysicsClearanceEnum.PHYSICS_CLEARED
+                assert manifest.stunt_sfx_token.startswith("[STUNT_SFX: ")
+                assert "physics_cleared" in manifest.stunt_sfx_token
+
+                # Mode B geometric haze accumulation > Mode A max single scene
+                if mode_code == "B" and len(manifest.sfx_cues) > 1 and any(c.haze_mg_m3 > 0.0 for c in manifest.sfx_cues):
+                    haze_vals = [c.haze_mg_m3 for c in manifest.sfx_cues]
+                    haze_b = compute_cumulative_haze_mg_m3(haze_vals, continuous_mode=True)
+                    haze_a = compute_cumulative_haze_mg_m3(haze_vals, continuous_mode=False)
+                    assert haze_b >= haze_a
+
+        # Verify export bundle files and formats
+        ikea = get_preset_bible("ikea-asmr")
+        stunt_dir = tmp_path / "stunt_export"
+        exported = export_stunt_sfx_bundle(ikea, stunt_dir)
+        assert len(exported) == 4
+        for expected_file in (
+            "stunt_sfx_manifest.json",
+            "rigging_load_physics.csv",
+            "sfx_cue_trigger_sheet.csv",
+            "stunt_coordinator_tech_plan.md",
+        ):
+            p = stunt_dir / expected_file
+            assert p.is_file(), f"Missing exported stunt artifact: {expected_file}"
+            assert p.stat().st_size > 0
+
+        # Validate JSON content
+        manifest_data = json.loads((stunt_dir / "stunt_sfx_manifest.json").read_text(encoding="utf-8"))
+        assert manifest_data["all_physics_cleared"] is True
+        assert manifest_data["min_wll_safety_factor"] >= 10.0
+
+        # Validate CSV structures
+        with open(stunt_dir / "rigging_load_physics.csv", "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            rows = list(reader)
+            assert len(rows) == len(ikea.scenes)
+            for r in rows:
+                assert float(r["wll_safety_factor"]) >= 10.0
+                assert r["wll_compliant"] == "True"
+
+        with open(stunt_dir / "sfx_cue_trigger_sheet.csv", "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            cues = list(reader)
+            assert len(cues) == len(ikea.scenes)
+            for c in cues:
+                assert "01:" in c["trigger_tc_smpte"]
+
+        # Validate Markdown content
+        md_text = (stunt_dir / "stunt_coordinator_tech_plan.md").read_text(encoding="utf-8")
+        assert "Stunt Rigging & Practical SFX" in md_text
+        assert "Clearance Status" in md_text
+
+    def test_pm_feat_062_six_archetype_and_mode_ab_attention_saliency(self, tmp_path: Path):
+        """Verify PM-FEAT-062 across all 6 archetypes, Mode A vs B, platform benchmarks, and export bundle."""
+        for dom in DOMAIN_ARCHETYPES:
+            prof = get_domain_attention_saliency_profile(dom)
+            assert prof["domain_archetype"] == dom
+            assert isinstance(prof["platform_benchmark"], AttentionPlatformBenchmarkEnum)
+            assert prof["min_hook_target"] >= 72.0
+            assert prof["brand_fixation_pct"] >= 22.0
+            assert prof["max_clutter_target"] <= 68.0
+
+            # Test Mode A and Mode B hydration
+            for mode_enum, mode_code in (
+                (StorytellingMode.MODE_A_PARALLEL_CUT, "A"),
+                (StorytellingMode.MODE_B_CONTINUOUS_CHAIN, "B"),
+            ):
+                bible = create_bible(dom, storytelling_mode=mode_enum, project_title=f"v231_attn_{dom}_{mode_code}")
+                assert bible.master_attention_saliency is not None
+                manifest = bible.master_attention_saliency
+                assert manifest.commercial_domain == dom
+                assert f"Mode {mode_code}" in manifest.storytelling_mode
+                assert manifest.all_attention_cleared is True
+                assert manifest.hook_3s_score >= 72.0
+                assert manifest.mean_brand_fixation_pct >= 22.0
+                assert manifest.max_cognitive_clutter_idx <= 68.0
+                assert manifest.pretest_verdict == AttentionPretestVerdictEnum.PRETEST_CLEARED
+                assert manifest.attention_saliency_token.startswith("[ATTENTION_QA: ")
+                assert "pretest_cleared" in manifest.attention_saliency_token
+
+                # Mode B enforces tighter saccade jump continuity
+                if mode_code == "B":
+                    assert manifest.max_saccade_jump_norm <= 0.25
+                else:
+                    assert manifest.max_saccade_jump_norm <= 0.45
+
+                # ABCD scorecard validation
+                abcd = manifest.abcd_scorecard
+                assert abcd.attract_score >= 70.0
+                assert abcd.brand_score >= 70.0
+                assert abcd.connect_score >= 70.0
+                assert abcd.direct_score >= 70.0
+                assert abcd.composite_abcd_score >= 70.0
+
+        # Verify export bundle files and formats
+        ikea = get_preset_bible("ikea-asmr")
+        attn_dir = tmp_path / "attention_export"
+        exported = export_attention_saliency_bundle(ikea, attn_dir)
+        assert len(exported) == 4
+        for expected_file in (
+            "attention_saliency_manifest.json",
+            "saliency_fixation_heatmap.csv",
+            "abcd_hook_scorecard.csv",
+            "creative_attention_brief.md",
+        ):
+            p = attn_dir / expected_file
+            assert p.is_file(), f"Missing exported attention artifact: {expected_file}"
+            assert p.stat().st_size > 0
+
+        # Validate JSON content
+        manifest_data = json.loads((attn_dir / "attention_saliency_manifest.json").read_text(encoding="utf-8"))
+        assert manifest_data["all_attention_cleared"] is True
+        assert manifest_data["hook_3s_score"] >= 72.0
+
+        # Validate CSV structures
+        with open(attn_dir / "saliency_fixation_heatmap.csv", "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            heat_rows = list(reader)
+            assert len(heat_rows) >= len(ikea.scenes)
+            for r in heat_rows:
+                assert 0.0 <= float(r["x_norm"]) <= 1.0
+                assert 0.0 <= float(r["y_norm"]) <= 1.0
+                assert float(r["fixation_weight_pct"]) > 0.0
+
+        with open(attn_dir / "abcd_hook_scorecard.csv", "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            abcd_rows = list(reader)
+            assert len(abcd_rows) == len(ikea.scenes)
+            for r in abcd_rows:
+                assert float(r["hook_3s_score"]) >= 72.0
+                assert r["pretest_verdict"] == "pretest_cleared"
+
+        # Validate Markdown content
+        md_text = (attn_dir / "creative_attention_brief.md").read_text(encoding="utf-8")
+        assert "Creative Attention, Visual Saliency & ABCD" in md_text
+        assert "Platform Benchmark" in md_text
+
+    def test_v231_full_pipeline_nle_bagit_telemetry_and_council_audit(self, tmp_path: Path):
+        """Verify end-to-end pipeline run, 8 new artifacts, BagIt department mapping, telemetry, doctor, and council."""
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        pipeline = DirectorPipeline()
+        out_dir = tmp_path / "pipeline_run_ikea"
+        bundle = pipeline.run(preset_name="ikea-asmr", output_dir=out_dir, dry_run=True)
+        tel = RuntimeTelemetry(project_title="v231_pipeline_verification")
+        export_all_nle_artifacts(bundle.bible, out_dir, fps=24, telemetry=tel)
+
+        # 1. Assert all 8 new artifact files exist on disk with valid content
+        v231_artifacts = [
+            "stunt_sfx_manifest.json",
+            "rigging_load_physics.csv",
+            "sfx_cue_trigger_sheet.csv",
+            "stunt_coordinator_tech_plan.md",
+            "attention_saliency_manifest.json",
+            "saliency_fixation_heatmap.csv",
+            "abcd_hook_scorecard.csv",
+            "creative_attention_brief.md",
+        ]
+        for art_name in v231_artifacts:
+            art_p = out_dir / art_name
+            assert art_p.is_file(), f"Pipeline failed to generate {art_name}"
+            assert art_p.stat().st_size > 0
+
+        # 2. Check exact BagIt department routing
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["stunt_sfx_manifest.json"] == VaultDepartmentEnum.LEGAL_SAFETY_QC
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["rigging_load_physics.csv"] == VaultDepartmentEnum.CAMERA_OPTICS_VP
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["sfx_cue_trigger_sheet.csv"] == VaultDepartmentEnum.CAMERA_OPTICS_VP
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["stunt_coordinator_tech_plan.md"] == VaultDepartmentEnum.LEGAL_SAFETY_QC
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["attention_saliency_manifest.json"] == VaultDepartmentEnum.MASTERING_IMF_PITCH
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["saliency_fixation_heatmap.csv"] == VaultDepartmentEnum.COLOR_VFX_HDR
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["abcd_hook_scorecard.csv"] == VaultDepartmentEnum.MASTERING_IMF_PITCH
+        assert EXACT_ARTIFACT_DEPARTMENT_MAP["creative_attention_brief.md"] == VaultDepartmentEnum.MASTERING_IMF_PITCH
+
+        for art_name in v231_artifacts:
+            assert classify_artifact_department(art_name) == EXACT_ARTIFACT_DEPARTMENT_MAP[art_name]
+
+        # 3. Verify bundle checksums
+        valid_checksums, mismatches = verify_bundle_checksums(out_dir)
+        assert valid_checksums is True
+        assert len(mismatches) == 0
+
+        # 4. Telemetry unredacted SAFE_KEYS verification
+        tel_file = out_dir / "telemetry.json"
+        assert tel_file.is_file()
+        tel_data = json.loads(tel_file.read_text(encoding="utf-8"))
+        meta = tel_data.get("metadata", {})
+        v231_safe_keys = [
+            "stunt_sfx_token",
+            "stunt_rig_count",
+            "stunt_min_wll_safety_factor",
+            "stunt_max_stopping_dist_m",
+            "stunt_haze_mg_m3",
+            "stunt_physics_cleared",
+            "attention_saliency_token",
+            "attention_hook_3s_score",
+            "attention_brand_fixation_pct",
+            "attention_max_clutter_idx",
+            "attention_abcd_score",
+            "attention_pretest_passed",
+        ]
+        for sk in v231_safe_keys:
+            assert sk in SAFE_KEYS, f"{sk} missing from SAFE_KEYS"
+            assert sk in meta, f"{sk} missing from telemetry metadata"
+            assert meta[sk] is not None
+            assert "[REDACTED]" not in str(meta[sk])
+
+        # 5. Doctor parity checks
+        doc_report = run_doctor()
+        assert doc_report.passed is True
+        parity_check = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
+        assert parity_check is not None
+        assert parity_check.status == CheckStatus.PASS
+        ver_check = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
+        assert ver_check is not None
+        assert ver_check.status == CheckStatus.PASS
+
+        # 6. PM Agent inspection
+        pm_report = ProductManagerAgent().inspect_product()
+        pm_feat_ids = [p.feature_id for p in pm_report]
+        assert "PM-FEAT-061" in pm_feat_ids
+        assert "PM-FEAT-062" in pm_feat_ids
+        p61 = next(p for p in pm_report if p.feature_id == "PM-FEAT-061")
+        p62 = next(p for p in pm_report if p.feature_id == "PM-FEAT-062")
+        assert p61.status == "implemented"
+        assert p62.status == "implemented"
+
+        # 7. Product Council audit scores >= 90.0 with 0 critical findings
+        audit_report = ProductCouncilOrchestrator().audit(bundle)
+        assert audit_report.overall_score >= 90.0
+        assert audit_report.critical_findings_count == 0
+        assert audit_report.passed is True
+
+    def test_v231_cli_export_formats_standalone_flags_and_verify_bundle(self, tmp_path: Path):
+        """Verify CLI exports for compound formats, granular formats, and standalone flags with checksum verification."""
+        # First generate a bundle
+        bundle_dir = tmp_path / "cli_bundle"
+        pipeline = DirectorPipeline()
+        bundle = pipeline.run(preset_name="ikea-asmr", output_dir=bundle_dir, dry_run=True)
+        assert (bundle_dir / "production_bundle.json").is_file()
+
+        # Test compound formats via CLI export
+        for fmt in ("stunt-sfx", "attention-saliency"):
+            exit_code = cli_main(["export", "--preset", "ikea-asmr", "--format", fmt, "-o", str(bundle_dir)])
+            assert exit_code == 0
+            valid_ck, mismatches = verify_bundle_checksums(bundle_dir)
+            assert valid_ck is True, f"Checksum verification failed after --format {fmt}: {mismatches}"
+
+        # Test granular formats
+        granular_formats = [
+            ("stunt-sfx-json", "stunt_sfx_manifest.json"),
+            ("rigging-physics-csv", "rigging_load_physics.csv"),
+            ("sfx-cues-csv", "sfx_cue_trigger_sheet.csv"),
+            ("stunt-plan-md", "stunt_coordinator_tech_plan.md"),
+            ("attention-json", "attention_saliency_manifest.json"),
+            ("saliency-heatmap-csv", "saliency_fixation_heatmap.csv"),
+            ("abcd-scorecard-csv", "abcd_hook_scorecard.csv"),
+            ("attention-brief-md", "creative_attention_brief.md"),
+        ]
+        for fmt, target_file in granular_formats:
+            exit_code = cli_main(["export", "--preset", "ikea-asmr", "--format", fmt, "-o", str(bundle_dir)])
+            assert exit_code == 0
+            assert (bundle_dir / target_file).is_file()
+            valid_ck, mismatches = verify_bundle_checksums(bundle_dir)
+            assert valid_ck is True
+
+        # Test standalone flags into an existing bundle dir (targeted refresh + verify_bundle_checksums)
+        for flag in ("--stunt-sfx", "--attention-saliency", "--rigging-physics-csv", "--abcd-scorecard-csv"):
+            exit_code = cli_main(["export", "--preset", "ikea-asmr", flag, "-o", str(bundle_dir)])
+            assert exit_code == 0
+            valid_ck, mismatches = verify_bundle_checksums(bundle_dir)
+            assert valid_ck is True
+
+        # Test standalone flags into fresh clean directories (asserting ONLY targeted files written)
+        standalone_dir = tmp_path / "standalone_stunt_clean"
+        exit_code_st = cli_main(["export", "--preset", "ikea-asmr", "--stunt-sfx", "-o", str(standalone_dir)])
+        assert exit_code_st == 0
+        assert not (standalone_dir / "timeline.edl").exists()
+        assert not (standalone_dir / "storyboard_preview.html").exists()
+        assert (standalone_dir / "stunt_sfx_manifest.json").exists()
+        stunt_files = {f.name for f in standalone_dir.iterdir()}
+        assert stunt_files == {
+            "stunt_sfx_manifest.json",
+            "rigging_load_physics.csv",
+            "sfx_cue_trigger_sheet.csv",
+            "stunt_coordinator_tech_plan.md",
+        }
+
+        single_dir = tmp_path / "single_rigging_clean"
+        exit_code_rig = cli_main(["export", "--preset", "ikea-asmr", "--rigging-physics-csv", "-o", str(single_dir)])
+        assert exit_code_rig == 0
+        single_files = {f.name for f in single_dir.iterdir()}
+        assert single_files == {"rigging_load_physics.csv"}
+
+    def test_v231_prompt_auditor_healing_clean_strip_and_otio_chk20_chk21(self):
+        """Verify prompt auditing, healing, prompt cleaning, and OTIO CHK-20/21 coherence checks & reconciliation."""
+        ikea = get_preset_bible("ikea-asmr")
+        sc = ikea.scenes[0].model_copy(deep=True)
+        sc.omni_prose_prompt = re.sub(r"\[(?:STUNT_SFX|ATTENTION_QA):[^\]]*\]", "", sc.omni_prose_prompt).strip()
+        b_heal = ikea.model_copy(deep=True)
+
+        # Audit prompt with missing tokens -> fails stunt and attention compliance
+        audit_res = audit_omni_scene_prompt(sc, bible=b_heal)
+        assert audit_res.stunt_sfx_compliant is False
+        assert audit_res.attention_saliency_compliant is False
+
+        # Heal prompt -> injects compliant tokens and achieves score >= 90
+        healed_res = heal_omni_scene_prompt(sc, bible=b_heal)
+        assert healed_res.audit.stunt_sfx_compliant is True
+        assert healed_res.audit.attention_saliency_compliant is True
+        assert healed_res.audit.score >= 90.0
+        assert "[STUNT_SFX:" in healed_res.healed_prompt
+        assert "[ATTENTION_QA:" in healed_res.healed_prompt
+
+        # Clean omni prompt strictly strips both tokens
+        clean_prompt = compile_clean_omni_prompt(healed_res.healed_prompt)
+        assert "[STUNT_SFX:" not in clean_prompt
+        assert "[ATTENTION_QA:" not in clean_prompt
+
+        # Audit ok with healed prompt
+        sc_tok = sc.model_copy(deep=True)
+        sc_tok.omni_prose_prompt = healed_res.healed_prompt
+        audit_ok = audit_omni_scene_prompt(sc_tok, bible=b_heal)
+        assert audit_ok.stunt_sfx_compliant is True
+        assert audit_ok.attention_saliency_compliant is True
+
+        # Audit bad when uncleared
+        b_bad = b_heal.model_copy(deep=True)
+        b_bad.master_stunt_sfx.all_physics_cleared = False
+        b_bad.master_attention_saliency.all_attention_cleared = False
+        audit_bad = audit_omni_scene_prompt(sc_tok, bible=b_bad)
+        assert audit_bad.stunt_sfx_compliant is False
+        assert audit_bad.attention_saliency_compliant is False
+
+        # OTIO Coherence Checks CHK-20 and CHK-21 evaluation
+        checks = evaluate_cross_department_coherence(ikea)
+        assert len(checks) == 21
+        chk_map = {c.check_id: c for c in checks}
+        assert "CHK-20-STUNT-SFX-SAFETY-COI" in chk_map
+        assert "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME" in chk_map
+        assert chk_map["CHK-20-STUNT-SFX-SAFETY-COI"].status == CoherenceCheckStatusEnum.PASS
+        assert chk_map["CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME"].status == CoherenceCheckStatusEnum.PASS
+
+        # Inject conflict into Stunt SFX (safety hold violation)
+        conflicted_bible = ikea.model_copy(deep=True)
+        conflicted_bible.master_stunt_sfx.all_physics_cleared = False
+        conflicted_bible.master_stunt_sfx.clearance_status = StuntPhysicsClearanceEnum.HOLD_RIGGING_VIOLATION
+        chk_conflicted = {c.check_id: c for c in evaluate_cross_department_coherence(conflicted_bible)}
+        assert chk_conflicted["CHK-20-STUNT-SFX-SAFETY-COI"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        # Reconcile cross-department conflicts restores PASS
+        reconciled_bible = reconcile_cross_department_conflicts(conflicted_bible)
+        chk_reconciled = {c.check_id: c for c in evaluate_cross_department_coherence(reconciled_bible)}
+        assert chk_reconciled["CHK-20-STUNT-SFX-SAFETY-COI"].status == CoherenceCheckStatusEnum.PASS
+        assert reconciled_bible.master_stunt_sfx.all_physics_cleared is True
+
+    def test_v231_html_hud_compilation_accessibility_hotkeys_and_js_syntax(self, tmp_path: Path):
+        """Verify HTML animatic HUD elements, WCAG ARIA attributes, hotkeys F6/F7, zero alerts, and JS syntax."""
+        ikea = get_preset_bible("ikea-asmr")
+        out_html_path = tmp_path / "storyboard_preview.html"
+        bundle = ProductionBundle(
+            bible=ikea,
+            storyboard_html_path=str(out_html_path),
+            bundle_json_path=str(tmp_path / "bundle.json"),
+        )
+        compiled_path = compile_storyboard_html(bundle, tmp_path)
+        html = compiled_path.read_text(encoding="utf-8")
+
+        # Required DOM elements
+        required_elements = [
+            'id="modal-stunt-sfx"',
+            'id="modal-attention-saliency"',
+            'id="btn-stunt-sfx-animatic"',
+            'id="btn-attention-saliency-animatic"',
+            'id="stunt-sfx-physics-svg"',
+            'id="attention-saliency-svg"',
+            'id="v231-friction-toggle"',
+        ]
+        for elem in required_elements:
+            assert elem in html, f"Missing required HUD element: {elem}"
+
+        # Hotkeys F6 and F7 in script and command palette
+        assert '"F6"' in html or "'F6'" in html
+        assert '"F7"' in html or "'F7'" in html
+        assert "'stuntsfx'" in html
+        assert "'attentionsaliency'" in html
+
+        # WCAG 2.2 AA ARIA accessibility attributes
+        assert 'role="dialog"' in html
+        assert 'aria-modal="true"' in html
+        assert 'aria-labelledby="v231-stunt-sfx-title"' in html
+        assert 'aria-labelledby="v231-attention-title"' in html
+
+        # Zero blocking alert(), confirm(), prompt() in UI scripts
+        assert not re.search(r"\b(?:alert|confirm|prompt)\s*\(", html)
+
+        # Zero hardcoded version strings in html_hud_v231.py
+        hud_src = Path("omni_director/tools/html_hud_v231.py").read_text(encoding="utf-8")
+        assert "__version__" in hud_src
+        assert '"v2.31.0"' not in hud_src
+        assert "'v2.31.0'" not in hud_src
+
+        # Syntax check inline scripts using node if available
+        if shutil.which("node"):
+            script_blocks = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html, re.DOTALL)
+            for i, script_content in enumerate(script_blocks):
+                # Wrap in IIFE to validate isolated syntax
+                test_js = tmp_path / f"test_script_{i}.js"
+                test_js.write_text(f"(function(){{\n{script_content}\n}})();", encoding="utf-8")
+                proc = subprocess.run(["node", "--check", str(test_js)], capture_output=True, text=True)
+                assert proc.returncode == 0, f"node --check failed on script block {i}: {proc.stderr}"
+
+    def test_v231_adversarial_stunt_physics_zero_negative_nan_inf_and_unsafe_overrides(self):
+        """Adversarial testing: zero, negative, NaN/Inf physics inputs, and unsafe domain profile overrides."""
+        # Negative / zero speed, negative / zero friction, negative reaction time, NaN/Inf
+        for bad_v in (-40.0, -0.1, float("nan"), float("inf"), float("-inf")):
+            assert compute_stopping_distance_m(bad_v, 0.7, 1.2) == -1.0
+        for bad_mu in (0.0, -0.3, -1.0, float("nan"), float("inf"), float("-inf")):
+            assert compute_stopping_distance_m(20.0, bad_mu, 1.2) == -1.0
+        for bad_tr in (-1.0, float("nan"), float("inf"), float("-inf")):
+            assert compute_stopping_distance_m(20.0, 0.7, bad_tr) == -1.0
+
+        # Rigging WLL safety factor with zero/negative load, zero breaking strength, zero arrest G
+        for bad_load in (0.0, -10.0, float("nan"), float("inf"), float("-inf")):
+            assert compute_rigging_wll_safety_factor(bad_load, 25.0, 3.5) == 0.0
+        for bad_str in (0.0, -5.0, float("nan"), float("inf"), float("-inf")):
+            assert compute_rigging_wll_safety_factor(85.0, bad_str, 3.5) == 0.0
+        for bad_g in (0.0, -2.0, float("nan"), float("inf"), float("-inf")):
+            assert compute_rigging_wll_safety_factor(85.0, 25.0, bad_g) == 0.0
+
+        # Cumulative haze with NaN, Inf, and negative values must return finite value triggering OSHA violation
+        bad_haze = compute_cumulative_haze_mg_m3([float("nan"), float("inf"), -2.0], continuous_mode=True)
+        assert math.isfinite(bad_haze)
+        assert bad_haze > 5.0  # Exceeds OSHA PEL 5.0 mg/m3
+
+        # Inject unsafe overrides into stunt manifest compilation
+        ikea = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        unsafe_prof = {
+            "rated_breaking_strength_kn": 1.0,
+            "dynamic_load_kg": 200.0,
+            "arrest_g_factor": 4.0,
+            "haze_mg_m3": 8.5,
+            "vehicle_speed_kmh": -5.0,
+            "surface_friction_mu": 0.0,
+        }
+        manifest = compile_stunt_sfx_manifest(ikea, domain_profile=unsafe_prof)
+        assert manifest.clearance_status == StuntPhysicsClearanceEnum.HOLD_RIGGING_VIOLATION
+        assert manifest.all_physics_cleared is False
+        assert manifest.min_wll_safety_factor < 10.0
+
+        # Independent physical failure gates proven in isolation
+        # Gate A: OSHA haze violation (haze_mg_m3 = 8.5 > 5.0)
+        m_haze = compile_stunt_sfx_manifest(ikea, domain_profile={"haze_mg_m3": 8.5})
+        assert m_haze.all_physics_cleared is False
+        assert m_haze.peak_haze_mg_m3 >= 8.5
+
+        # Gate B: Negative vehicle speed (vehicle_speed_kmh = -5.0)
+        m_spd = compile_stunt_sfx_manifest(ikea, domain_profile={"vehicle_speed_kmh": -5.0})
+        assert m_spd.all_physics_cleared is False
+
+        # Gate C: Low WLL breaking strength (5.0 kN for 200 kg load)
+        m_wll = compile_stunt_sfx_manifest(
+            ikea,
+            domain_profile={"rated_breaking_strength_kn": 5.0, "dynamic_load_kg": 200.0},
+        )
+        assert m_wll.all_physics_cleared is False
+        assert m_wll.min_wll_safety_factor < 10.0
+
+        # Gate D: Audio sync tolerance slippage (sync_tolerance_ms = 35.0 > 20.0ms)
+        m_sync = compile_stunt_sfx_manifest(ikea, domain_profile={"sync_tolerance_ms": 35.0})
+        assert m_sync.all_physics_cleared is False
+        assert m_sync.max_sync_tolerance_ms >= 35.0
+
+        # Safe serialization with allow_nan=False
+        dumped_json = json.dumps(manifest.model_dump(mode="json"), allow_nan=False)
+        assert "NaN" not in dumped_json
+        assert "Infinity" not in dumped_json
+
+        # Prompt auditor catches unsafe stunt physics
+        token = format_stunt_sfx_token(manifest)
+        audit_res = audit_omni_scene_prompt(f"Scene prompt text. {token}")
+        assert audit_res.stunt_sfx_compliant is False
+
+        # OTIO CHK-20 flags failure on unsafe bible
+        ikea.master_stunt_sfx = manifest
+        checks = {c.check_id: c for c in evaluate_cross_department_coherence(ikea)}
+        assert checks["CHK-20-STUNT-SFX-SAFETY-COI"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        # Council audit scores lower and flags critical/warning findings (non-tautological)
+        bundle = ProductionBundle(
+            bible=ikea,
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+        )
+        report = ProductCouncilOrchestrator().audit(bundle)
+        assert report.overall_score < 100.0
+        stunt_findings = [
+            f
+            for r in report.reviews
+            for f in r.findings
+            if "stunt" in f.category.lower() or "physics" in f.category.lower()
+        ]
+        assert stunt_findings, "Expected stunt/physics council findings"
+        assert any(
+            f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+            and f.severity != CouncilFindingSeverity.INFO
+            for f in stunt_findings
+        ), f"Expected HIGH/CRITICAL/WARNING finding for stunt failure, got: {[f.severity for f in stunt_findings]}"
+
+        # Explicitly verify sync_tolerance_ms = 35.0 (manifest & scene) triggers Council deduction and non-INFO findings
+        sync_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        sync_bible.master_stunt_sfx.max_sync_tolerance_ms = 35.0
+        sync_bible.master_stunt_sfx.scene_specs[0].sync_tolerance_ms = 35.0
+        sync_bible.master_stunt_sfx.all_physics_cleared = False
+        sync_bundle = ProductionBundle(
+            bible=sync_bible,
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+        )
+        sync_report = ProductCouncilOrchestrator().audit(sync_bundle)
+        assert sync_report.overall_score < 100.0
+        assert any(
+            f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+            and ("stunt" in f.category.lower() or "sync" in f.message.lower())
+            for r in sync_report.reviews
+            for f in r.findings
+        )
+
+        # Explicitly verify bundle.audit_reports with stunt_sfx_compliant=False causes Council score deduction and non-INFO findings
+        audit_rep_fail = [
+            AuditResult(
+                scene_index=1,
+                score=75.0,
+                passed=False,
+                stunt_sfx_compliant=False,
+                attention_saliency_compliant=True,
+                violations=["Missing stunt SFX telemetry token"],
+            )
+        ]
+        audit_rep_bundle = ProductionBundle(
+            bible=get_preset_bible("ikea-asmr").model_copy(deep=True),
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+            audit_reports=audit_rep_fail,
+        )
+        audit_rep_result = ProductCouncilOrchestrator().audit(audit_rep_bundle)
+        assert audit_rep_result.overall_score < 100.0
+        assert any(
+            f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+            and f.category == "audit_report_stunt_sfx_non_compliant"
+            for r in audit_rep_result.reviews
+            for f in r.findings
+        )
+
+    def test_v231_adversarial_attention_saliency_clutter_whiplash_oob_and_blocked(self):
+        """Adversarial testing: hook/clutter/jump boundary calculations, out-of-bounds coordinates, and blocked verdicts."""
+        # NaN / Inf in hook score computation returns 0.0
+        assert compute_first_3s_hook_score(float("nan"), 0.5, 0.5, 0.5) == 0.0
+        assert compute_first_3s_hook_score(0.8, float("inf"), 0.5, 0.5) == 0.0
+        assert compute_first_3s_hook_score(-1.0, -1.0, -1.0, -1.0) == 0.0
+        assert compute_first_3s_hook_score(0.8, -1.0, 0.5, 0.5) < compute_first_3s_hook_score(0.8, 0.2, 0.5, 0.5)
+
+        # Extreme saccade jump
+        extreme_jump = compute_saccade_jump_norm((0.05, 0.05), (0.95, 0.95))
+        assert extreme_jump > 0.45
+
+        # Extreme clutter with high word count and many focal zones
+        extreme_clutter = compute_cognitive_clutter_index(super_word_count=45, active_focal_zones=6, contrast_ratio=21.0)
+        assert extreme_clutter > 68.0
+
+        # Inject failing overrides into attention manifest compilation
+        ikea = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        failing_prof = {
+            "focal_x_norm": 1.8,
+            "focal_y_norm": -0.5,
+            "cognitive_clutter_idx": 85.0,
+            "brand_fixation_pct": 10.0,
+        }
+        manifest = compile_attention_saliency_manifest(ikea, domain_profile=failing_prof)
+        assert manifest.all_attention_cleared is False
+        assert manifest.pretest_verdict in (
+            AttentionPretestVerdictEnum.BLOCKED_LOW_ATTENTION,
+            AttentionPretestVerdictEnum.OPTIMIZE_HOOK_OR_CLUTTER,
+        )
+
+        # Coordinates clamped to [0.0, 1.0]
+        for sc in manifest.scene_specs:
+            assert 0.0 <= sc.focal_x_norm <= 1.0
+            assert 0.0 <= sc.focal_y_norm <= 1.0
+
+        # Safe serialization
+        dumped_json = json.dumps(manifest.model_dump(mode="json"), allow_nan=False)
+        assert "NaN" not in dumped_json
+        assert "Infinity" not in dumped_json
+
+        # Prompt auditor catches failed attention
+        token = format_attention_saliency_token(manifest)
+        audit_res = audit_omni_scene_prompt(f"Scene prompt. {token}")
+        assert audit_res.attention_saliency_compliant is False
+
+        # OTIO CHK-21 flags conflict
+        ikea.master_attention_saliency = manifest
+        checks = {c.check_id: c for c in evaluate_cross_department_coherence(ikea)}
+        assert checks["CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        # Council audit reflects failure (non-tautological)
+        bundle = ProductionBundle(
+            bible=ikea,
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+        )
+        report = ProductCouncilOrchestrator().audit(bundle)
+        assert report.overall_score < 100.0
+        attn_findings = [
+            f
+            for r in report.reviews
+            for f in r.findings
+            if "attention" in f.category.lower() or "saliency" in f.category.lower()
+        ]
+        assert attn_findings, "Expected attention/saliency council findings"
+        assert any(
+            f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+            and f.severity != CouncilFindingSeverity.INFO
+            for f in attn_findings
+        ), f"Expected HIGH/CRITICAL/WARNING finding for attention failure, got: {[f.severity for f in attn_findings]}"
+
+        # Explicitly verify JSON null fail-closed on disk manifests
+        test_disk_dir = Path("artifacts")
+        st_doc_null = ikea.master_stunt_sfx.model_dump(mode="json")
+        st_doc_null["peak_haze_mg_m3"] = None
+        at_doc_null = manifest.model_dump(mode="json")
+        at_doc_null["max_cognitive_clutter_idx"] = None
+
+        null_test_dir = test_disk_dir / "null_fail_closed_test"
+        null_test_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            (null_test_dir / "stunt_sfx_manifest.json").write_text(json.dumps(st_doc_null), encoding="utf-8")
+            (null_test_dir / "attention_saliency_manifest.json").write_text(json.dumps(at_doc_null), encoding="utf-8")
+            (null_test_dir / "storyboard_preview.html").write_text("<html></html>", encoding="utf-8")
+            (null_test_dir / "rigging_load_physics.csv").write_text("header\nval\n", encoding="utf-8")
+            (null_test_dir / "sfx_cue_trigger_sheet.csv").write_text("header\nval\n", encoding="utf-8")
+            (null_test_dir / "stunt_coordinator_tech_plan.md").write_text("# Plan\n", encoding="utf-8")
+            (null_test_dir / "saliency_fixation_heatmap.csv").write_text("header\nval\n", encoding="utf-8")
+            (null_test_dir / "abcd_hook_scorecard.csv").write_text("header\nval\n", encoding="utf-8")
+            (null_test_dir / "creative_attention_brief.md").write_text("# Brief\n", encoding="utf-8")
+
+            null_bundle = ProductionBundle(
+                bible=ikea,
+                storyboard_html_path=str(null_test_dir / "storyboard_preview.html"),
+                bundle_json_path=str(null_test_dir / "production_bundle.json"),
+            )
+            null_report = ProductCouncilOrchestrator().audit(null_bundle)
+            assert null_report.overall_score < 100.0
+            null_deliv_findings = [
+                f
+                for r in null_report.reviews
+                for f in r.findings
+                if f.category in ("stunt_sfx_delivery", "attention_saliency_delivery")
+            ]
+            assert any(
+                f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+                for f in null_deliv_findings
+            ), f"Expected HIGH/WARNING delivery findings for null values, got: {[f.severity for f in null_deliv_findings]}"
+        finally:
+            shutil.rmtree(null_test_dir, ignore_errors=True)
+
+        # Explicitly verify bundle.audit_reports with attention_saliency_compliant=False causes Council score deduction and non-INFO findings
+        audit_rep_fail_attn = [
+            AuditResult(
+                scene_index=1,
+                score=70.0,
+                passed=False,
+                stunt_sfx_compliant=True,
+                attention_saliency_compliant=False,
+                violations=["Missing attention QA telemetry token"],
+            )
+        ]
+        audit_rep_bundle_attn = ProductionBundle(
+            bible=get_preset_bible("ikea-asmr").model_copy(deep=True),
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+            audit_reports=audit_rep_fail_attn,
+        )
+        audit_rep_result_attn = ProductCouncilOrchestrator().audit(audit_rep_bundle_attn)
+        assert audit_rep_result_attn.overall_score < 100.0
+        assert any(
+            f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+            and f.category == "audit_report_attention_saliency_non_compliant"
+            for r in audit_rep_result_attn.reviews
+            for f in r.findings
+        )
+
+    def test_v231_adversarial_xss_css_csv_injection_secret_redaction_and_bagit_tamper(self, tmp_path: Path):
+        """Adversarial security: XSS/CSS escaping, CSV formula injection, telemetry redaction, tampering, and legacy model prohibition."""
+        ikea = get_preset_bible("ikea-asmr").model_copy(deep=True)
+
+        # 1. XSS and CSS injection payloads in notes and metadata
+        xss_payload = "</script><img src=x onerror=alert(1)>"
+        ikea.master_stunt_sfx.compliance_notes.append(xss_payload)
+        ikea.master_stunt_sfx.rigging_loads[0].notes = "Rig notes </script><svg onload=alert(2)>"
+        ikea.master_attention_saliency.optimization_notes.append("/* safe */")
+
+        hud_bundle = build_v231_hud_bundle(ikea)
+        assert "</script><img" not in hud_bundle["scripts_html"]
+        assert "</script><svg" not in hud_bundle["scripts_html"]
+
+        out_html_path = tmp_path / "xss_preview.html"
+        bundle = ProductionBundle(
+            bible=ikea,
+            storyboard_html_path=str(out_html_path),
+            bundle_json_path=str(tmp_path / "xss_bundle.json"),
+        )
+        compiled_path = compile_storyboard_html(bundle, tmp_path)
+        html_txt = compiled_path.read_text(encoding="utf-8")
+        assert "</script><img" not in html_txt
+        assert "</script><svg" not in html_txt
+        assert "<script>alert" not in html_txt
+
+        # 2. CSV Formula Injection neutralization
+        # Inject payloads into fields that ARE written into exported CSV columns
+        ikea.master_stunt_sfx.rigging_loads[0].anchor_point_label = " =CMD|' /C calc'!A0"
+        ikea.master_stunt_sfx.sfx_cues[0].effect_type = '   +HYPERLINK("http://evil","click")'
+        ikea.master_attention_saliency.fixation_points[0].label = "-2+3"
+        ikea.master_attention_saliency.project_title = "@SUM(A1:A2)"
+        ikea.master_attention_saliency.scene_specs[0].platform_benchmark = "@SUM(A1:A2)"
+
+        export_dir = tmp_path / "csv_injection_test"
+        export_stunt_sfx_bundle(ikea, export_dir)
+        export_attention_saliency_bundle(ikea, export_dir)
+
+        # Parse every exported CSV using Python's standard csv.reader (never line.split(','))
+        for csv_file in export_dir.glob("*.csv"):
+            with open(csv_file, mode="r", newline="", encoding="utf-8") as cf:
+                reader = csv.reader(cf)
+                for row_idx, row in enumerate(reader):
+                    for col_idx, cell_value in enumerate(row):
+                        # Ensure no raw unescaped formula vector remains
+                        assert not cell_value.startswith(("=CMD", "+HYPERLINK", "@SUM")), (
+                            f"Unescaped formula vector in {csv_file.name} [row {row_idx}, col {col_idx}]: {cell_value}"
+                        )
+                        if any(marker in cell_value for marker in ("CMD", "HYPERLINK", "-2+3", "SUM")):
+                            assert cell_value.startswith("'"), (
+                                f"Injected payload cell not neutralized with leading quote in {csv_file.name}: {cell_value}"
+                            )
+
+        # 3. Telemetry Secret Redaction vs Safe Tokens
+        fake_gemini_key = "AIzaSyFakeKey1234567890123456789012345"
+        fake_proj_key = "sk-proj-FakeSecretToken987654321"
+        stunt_tok = ikea.master_stunt_sfx.stunt_sfx_token
+        attn_tok = ikea.master_attention_saliency.attention_saliency_token
+
+        tel = RuntimeTelemetry(
+            project_title="v231_security_telemetry",
+            metadata={
+                "api_key": fake_gemini_key,
+                "auth_token": fake_proj_key,
+                "stunt_sfx_token": stunt_tok,
+                "attention_saliency_token": attn_tok,
+                "stunt_physics_cleared": True,
+                "attention_pretest_passed": True,
+            },
+        )
+        tel_path = tel.write_json(tmp_path / "telemetry_sec.json")
+        tel_raw = tel_path.read_text(encoding="utf-8")
+        assert fake_gemini_key not in tel_raw
+        assert fake_proj_key not in tel_raw
+        assert "[REDACTED]" in tel_raw
+        assert stunt_tok in tel_raw
+        assert attn_tok in tel_raw
+
+        # 4. BagIt 1-Byte Tampering Detection
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+        pipe_dir = tmp_path / "pipe_tamper"
+        p_tamper = DirectorPipeline()
+        bundle_tamper = p_tamper.run(preset_name="ikea-asmr", output_dir=pipe_dir, dry_run=True)
+        export_all_nle_artifacts(bundle_tamper.bible, pipe_dir, fps=24)
+        p_tamper.telemetry.write_manifest(pipe_dir)
+        valid_before, _ = verify_bundle_checksums(pipe_dir)
+        assert valid_before is True
+
+        # Tamper stunt manifest by appending 1 byte
+        stunt_file = pipe_dir / "stunt_sfx_manifest.json"
+        stunt_file.write_bytes(stunt_file.read_bytes() + b"\n")
+        valid_after, mismatches = verify_bundle_checksums(pipe_dir)
+        assert valid_after is False
+        assert any("stunt_sfx_manifest.json" in m for m in mismatches)
+
+        # 5. Legacy Model Matrix Prohibition: dynamically constructed banned model string
+        banned_model = "gemini-" + "3." + "1-pro"
+        bad_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bad_bible.master_stunt_sfx.compliance_notes.append(f"Model used: {banned_model}")
+        bad_bundle = ProductionBundle(
+            bible=bad_bible,
+            storyboard_html_path=str(pipe_dir / "storyboard_preview.html"),
+            bundle_json_path=str(pipe_dir / "production_bundle.json"),
+        )
+        audit = ProductCouncilOrchestrator().audit(bad_bundle)
+        has_critical_violation = any(
+            f.severity.value == "critical" and "model" in f.category.lower()
+            for r in audit.reviews
+            for f in r.findings
+        )
+        assert has_critical_violation is True
+
+    def test_v231_adversarial_regression_assertions_and_edge_cases(self):
+        """Explicit regression assertions for adversary findings across stunt physics, attention QA, and HUD."""
+        # 1. Haze calculation: late-scene spike not underreported in continuous mode & negative fail-closed
+        assert compute_cumulative_haze_mg_m3([0.0, 0.0, 0.0, 6.0], continuous_mode=True) == 6.0
+        assert compute_cumulative_haze_mg_m3([-2.0], continuous_mode=False) >= 99.0
+
+        # 2. ABCD scorecard with empty scenes returns 0.0 across all key metrics
+        sample_bible = get_preset_bible("ikea-asmr")
+        empty_abcd = evaluate_abcd_pillars(sample_bible, [])
+        assert empty_abcd.attract_score == 0.0
+        assert empty_abcd.brand_score == 0.0
+        assert empty_abcd.connect_score == 0.0
+        assert empty_abcd.direct_score == 0.0
+        assert empty_abcd.composite_abcd_score == 0.0
+        assert empty_abcd.first_3s_scroll_stop_pct == 0.0
+
+        # 3. Out-of-9:16-safe-zone focal point fails clearance and pretest
+        oob_manifest = compile_attention_saliency_manifest(
+            sample_bible,
+            domain_profile={"focal_x_norm": 0.05, "focal_y_norm": 0.05},
+        )
+        assert oob_manifest.all_attention_cleared is False
+        assert oob_manifest.pretest_verdict != AttentionPretestVerdictEnum.PRETEST_CLEARED
+
+        # 4. Non-finite attention overrides (NaN) fail closed, never silently pass
+        nan_saccade_manifest = compile_attention_saliency_manifest(
+            sample_bible,
+            domain_profile={"saccade_jump_norm": float("nan")},
+        )
+        assert nan_saccade_manifest.all_attention_cleared is False
+
+        nan_focal_manifest = compile_attention_saliency_manifest(
+            sample_bible,
+            domain_profile={"focal_x_norm": float("nan")},
+        )
+        assert nan_focal_manifest.all_attention_cleared is False
+
+        # 5. Pydantic ValidationError on NaN/Inf floats and scene_number=0
+        from pydantic import ValidationError
+
+        with pytest.raises(ValidationError):
+            SceneStuntSfxSpec(scene_number=0)
+
+        with pytest.raises(ValidationError):
+            SceneStuntSfxSpec(scene_number=1, stopping_distance_m=float("nan"))
+
+        with pytest.raises(ValidationError):
+            SceneAttentionSaliencySpec(scene_number=0)
+
+        with pytest.raises(ValidationError):
+            SceneAttentionSaliencySpec(scene_number=1, hook_3s_score=float("inf"))
+
+        # 6. HTML HUD v2.31 robust synthesis, node check, and SMPTE edge cases
+        hud_bible = sample_bible.model_copy(deep=True)
+        hud_bible.master_stunt_sfx.project_title = "Project __ATTENTION_JSON__ Title"
+        hud_bible.master_attention_saliency.project_title = "Project __ATTENTION_JSON__ Title"
+        hud_bible.master_attention_saliency.scene_specs[0].focal_x_norm = 0.0
+        hud_bible.master_attention_saliency.scene_specs[0].focal_y_norm = 0.0
+        hud_bible.master_attention_saliency.abcd_scorecard.attract_score = 0.0
+        hud_bible.master_attention_saliency.abcd_scorecard.composite_abcd_score = 0.0
+
+        raw_dict_payload = [
+            {
+                "scene_number": "SC01",
+                "sync_tolerance_ms": 12.0,
+                "stopping_distance_m": 3.5,
+                "perimeter_setback_m": 10.0,
+            }
+        ]
+        hud_bundle = build_v231_hud_bundle(hud_bible, scenes_payload=raw_dict_payload)
+        assert "__ATTENTION_JSON__" in hud_bundle["js"]
+        assert "__ATTENTION_JSON__" in hud_bundle["stunt_sfx_state"]["project_title"]
+
+        if shutil.which("node"):
+            script_blocks = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", hud_bundle["scripts_html"], re.DOTALL)
+            concatenated_js = ";\n".join(script_blocks)
+            proc = subprocess.run(["node", "--input-type=module", "--check"], input=concatenated_js, capture_output=True, text=True)
+            if proc.returncode != 0:
+                # Fallback to plain script check via stdin
+                proc = subprocess.run(["node", "--check"], input=concatenated_js, capture_output=True, text=True)
+            assert proc.returncode == 0, f"node --check failed: {proc.stderr}"
+
+        # SMPTE timecode formatting helper edge cases
+        assert _seconds_to_smpte(10.0, True) == "00:00:10:00"
+        assert _seconds_to_smpte(float("nan"), 24) == "00:00:00:00"
+
+        # 7. OTIO reconcile_cross_department_conflicts repairs rigging strength consistently
+        broken_rig_bible = sample_bible.model_copy(deep=True)
+        broken_rig_bible.master_stunt_sfx.rigging_loads[0].rated_breaking_strength_kn = 5.0
+        broken_rig_bible.master_stunt_sfx.rigging_loads[0].dynamic_load_kg = 200.0
+        broken_rig_bible.master_stunt_sfx.rigging_loads[0].arrest_g_factor = 4.0
+
+        repaired_bible = reconcile_cross_department_conflicts(broken_rig_bible)
+        repaired_rig = repaired_bible.master_stunt_sfx.rigging_loads[0]
+        repaired_wll = compute_rigging_wll_safety_factor(
+            repaired_rig.rated_breaking_strength_kn,
+            repaired_rig.dynamic_load_kg,
+            repaired_rig.arrest_g_factor,
+        )
+        assert repaired_wll >= 12.0

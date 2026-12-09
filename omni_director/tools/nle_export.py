@@ -13,8 +13,6 @@ from typing import Any, Dict, Optional, Tuple, Union
 from xml.sax.saxutils import escape as xml_escape
 
 from omni_director.schemas import MasterProductionBible, ScenePromptSpec
-from omni_director.tools.product_packshot_lookdev import export_product_packshot_bundle
-from omni_director.tools.production_finance_rebates import export_production_finance_bundle
 
 logger = logging.getLogger("omni_director.nle_export")
 
@@ -694,6 +692,10 @@ def export_all_nle_artifacts(
         ("omni_director.tools.casting_hmu_residuals", "export_casting_hmu_bundle", "Casting & HMU residuals bundle"),
         ("omni_director.tools.temporal_identity_qa", "export_temporal_identity_bundle", "Temporal identity QA bundle"),
         ("omni_director.tools.crew_payroll_comms", "export_crew_payroll_comms_bundle", "Crew payroll & comms bundle"),
+        ("omni_director.tools.product_packshot_lookdev", "export_product_packshot_bundle", "Product packshot look-dev bundle"),
+        ("omni_director.tools.production_finance_rebates", "export_production_finance_bundle", "Production finance & rebates bundle"),
+        ("omni_director.tools.stunt_sfx_choreography", "export_stunt_sfx_bundle", "Stunt & practical SFX bundle"),
+        ("omni_director.tools.attention_saliency_qa", "export_attention_saliency_bundle", "Creative attention & saliency bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)
@@ -702,26 +704,6 @@ def export_all_nle_artifacts(
             res.update({k: str(v) for k, v in _fn(bible, out_path, **_kwargs).items()})
         except Exception as exc:
             _record_skipped(_label, _mod_path, _fn_name, exc)
-
-    try:
-        res.update({k: str(v) for k, v in export_product_packshot_bundle(bible, out_path).items()})
-    except Exception as exc:
-        _record_skipped(
-            "Product packshot look-dev bundle",
-            "omni_director.tools.product_packshot_lookdev",
-            "export_product_packshot_bundle",
-            exc,
-        )
-
-    try:
-        res.update({k: str(v) for k, v in export_production_finance_bundle(bible, out_path).items()})
-    except Exception as exc:
-        _record_skipped(
-            "Production finance & rebates bundle",
-            "omni_director.tools.production_finance_rebates",
-            "export_production_finance_bundle",
-            exc,
-        )
 
     if include_archive_vault:
         try:

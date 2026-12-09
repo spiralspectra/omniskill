@@ -1,0 +1,171 @@
+{
+  "project_title": "The Kinetic Fabric: Grounded Innovation",
+  "commercial_domain": "kinetic_action",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "stunt_sfx_token": "[STUNT_SFX: RIG=wire_rigging_stunt | WLL=14.7x | STOP=0.0m | HAZE=0.90mg/m3 | SYNC=+/-10ms | physics_cleared]",
+  "rig_count": 4,
+  "min_wll_safety_factor": 14.73,
+  "max_stopping_distance_m": 0.0,
+  "peak_haze_mg_m3": 0.9,
+  "max_sync_tolerance_ms": 10.0,
+  "all_physics_cleared": true,
+  "requires_stunt_coi_rider": true,
+  "clearance_status": "physics_cleared",
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "discipline": "wire_rigging_stunt",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.72,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 6.0,
+      "wll_safety_factor": 14.73,
+      "haze_mg_m3": 0.9,
+      "sync_tolerance_ms": 10.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=wire_rigging_stunt | WLL=14.7x | STOP=0.0m | HAZE=0.90mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    },
+    {
+      "scene_number": 2,
+      "discipline": "wire_rigging_stunt",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.72,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 6.0,
+      "wll_safety_factor": 14.73,
+      "haze_mg_m3": 0.9,
+      "sync_tolerance_ms": 10.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=wire_rigging_stunt | WLL=14.7x | STOP=0.0m | HAZE=0.90mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    },
+    {
+      "scene_number": 3,
+      "discipline": "wire_rigging_stunt",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.72,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 6.0,
+      "wll_safety_factor": 14.73,
+      "haze_mg_m3": 0.9,
+      "sync_tolerance_ms": 10.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=wire_rigging_stunt | WLL=14.7x | STOP=0.0m | HAZE=0.90mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    },
+    {
+      "scene_number": 4,
+      "discipline": "wire_rigging_stunt",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.72,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 6.0,
+      "wll_safety_factor": 14.73,
+      "haze_mg_m3": 0.9,
+      "sync_tolerance_ms": 10.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=wire_rigging_stunt | WLL=14.7x | STOP=0.0m | HAZE=0.90mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    }
+  ],
+  "rigging_loads": [
+    {
+      "rig_id": "RIG-SC01-01",
+      "scene_number": 1,
+      "discipline": "wire_rigging_stunt",
+      "rated_breaking_strength_kn": 65.0,
+      "dynamic_load_kg": 180.0,
+      "arrest_g_factor": 2.5,
+      "wll_safety_factor": 14.73,
+      "wll_compliant": true,
+      "anchor_point_label": "ANSI-E1.6-FLY-RIG-D1 (Dual-Shackle Rated Bridle)",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    },
+    {
+      "rig_id": "RIG-SC02-01",
+      "scene_number": 2,
+      "discipline": "wire_rigging_stunt",
+      "rated_breaking_strength_kn": 65.0,
+      "dynamic_load_kg": 180.0,
+      "arrest_g_factor": 2.5,
+      "wll_safety_factor": 14.73,
+      "wll_compliant": true,
+      "anchor_point_label": "ANSI-E1.6-FLY-RIG-D1 (Dual-Shackle Rated Bridle)",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    },
+    {
+      "rig_id": "RIG-SC03-01",
+      "scene_number": 3,
+      "discipline": "wire_rigging_stunt",
+      "rated_breaking_strength_kn": 65.0,
+      "dynamic_load_kg": 180.0,
+      "arrest_g_factor": 2.5,
+      "wll_safety_factor": 14.73,
+      "wll_compliant": true,
+      "anchor_point_label": "ANSI-E1.6-FLY-RIG-D1 (Dual-Shackle Rated Bridle)",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    },
+    {
+      "rig_id": "RIG-SC04-01",
+      "scene_number": 4,
+      "discipline": "wire_rigging_stunt",
+      "rated_breaking_strength_kn": 65.0,
+      "dynamic_load_kg": 180.0,
+      "arrest_g_factor": 2.5,
+      "wll_safety_factor": 14.73,
+      "wll_compliant": true,
+      "anchor_point_label": "ANSI-E1.6-FLY-RIG-D1 (Dual-Shackle Rated Bridle)",
+      "notes": "Cleared wire_rigging_stunt: WLL=14.7x, stop=0.0m/setback=6.0m, haze=0.90mg/m3, sync=+/-10ms."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue_id": "SFX-SC01-01",
+      "scene_number": 1,
+      "effect_type": "ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance)",
+      "trigger_tc_smpte": "01:00:01:12",
+      "trigger_mode": "manual_deadman_switch",
+      "sync_tolerance_ms": 10.0,
+      "haze_mg_m3": 0.9,
+      "exclusion_radius_m": 6.0,
+      "notes": "Trigger via manual_deadman_switch @ 01:00:01:12 (tolerance +/-10ms)."
+    },
+    {
+      "cue_id": "SFX-SC02-01",
+      "scene_number": 2,
+      "effect_type": "ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance)",
+      "trigger_tc_smpte": "01:00:09:12",
+      "trigger_mode": "manual_deadman_switch",
+      "sync_tolerance_ms": 10.0,
+      "haze_mg_m3": 0.9,
+      "exclusion_radius_m": 6.0,
+      "notes": "Trigger via manual_deadman_switch @ 01:00:09:12 (tolerance +/-10ms)."
+    },
+    {
+      "cue_id": "SFX-SC03-01",
+      "scene_number": 3,
+      "effect_type": "ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance)",
+      "trigger_tc_smpte": "01:00:17:12",
+      "trigger_mode": "manual_deadman_switch",
+      "sync_tolerance_ms": 10.0,
+      "haze_mg_m3": 0.9,
+      "exclusion_radius_m": 6.0,
+      "notes": "Trigger via manual_deadman_switch @ 01:00:17:12 (tolerance +/-10ms)."
+    },
+    {
+      "cue_id": "SFX-SC04-01",
+      "scene_number": 4,
+      "effect_type": "ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance)",
+      "trigger_tc_smpte": "01:00:25:12",
+      "trigger_mode": "manual_deadman_switch",
+      "sync_tolerance_ms": 10.0,
+      "haze_mg_m3": 0.9,
+      "exclusion_radius_m": 6.0,
+      "notes": "Trigger via manual_deadman_switch @ 01:00:25:12 (tolerance +/-10ms)."
+    }
+  ],
+  "compliance_notes": [
+    "All 4 scene rigging & practical SFX physics specs cleared (min WLL=14.7x, peak haze=0.90mg/m3)."
+  ]
+}

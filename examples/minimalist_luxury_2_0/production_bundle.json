@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.30.0",
+    "version": "2.31.0",
     "project_title": "Minimalist Luxury Haute Couture Silk Vel",
     "logline": "Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -165,7 +165,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage with damp low-end reverb"
         },
-        "omni_prose_prompt": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 50mm Prime on Steadicam Ultra with gentle vertical float with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Rhythmic stiletto heel clicks on polished marble and Subtle perfume atomizer mist spray. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=118 bridge=l_cut jcut=0f lcut=20f beat_offset=-2f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"Minimalist Luxury Haute Couture \" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Haute Couture Runway Model:LOOK_A(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=weathered@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC01 | mode_b_6step | takes=2 | dur=5s | est=$2.65]. [GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T2 | seed=1644193087 | qa=98.1 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 79b62bd3-1b0 | SC01 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=11.9 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]. [ARCHIVE-VAULT: bag=bag-aa3efc42 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC01 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=8 | f=50.0mm | min_dist=1.89m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+1.96 | attn_eff=96.3 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Hollywood Black Magic 1/8 @ T1.8 | 3.11GB]. [FOLEY-ME: SC01 | 9 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12605W | kva=13.27 | imbal=2.7% | dmx_col=0 | co2e=5.82kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=COMP_CLEANUP | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$291,111 | var=-12.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=LUXF6958170H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-LUXF6958170H-680B44 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-67DEA847 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-9F530AC6 | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.06 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=68.5px | drift=1.37% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$175,840.10 | po=$112,109.17 | qual=$73,165.21 | tranche=award_pre_prod_50].",
+        "omni_prose_prompt": "Wide establishing tracking shot. Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with 50mm Prime on Steadicam Ultra with gentle vertical float with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Rhythmic stiletto heel clicks on polished marble and Subtle perfume atomizer mist spray. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=118 bridge=l_cut jcut=0f lcut=20f beat_offset=-2f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"Minimalist Luxury Haute Couture \" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Haute Couture Runway Model:LOOK_A(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=weathered@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC01 | mode_b_6step | takes=2 | dur=5s | est=$2.65]. [GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T2 | seed=1644193087 | qa=98.1 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 79b62bd3-1b0 | SC01 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=11.9 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]. [ARCHIVE-VAULT: bag=bag-257c2943 | SC01 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC01 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC01 | prims=8 | f=50.0mm | min_dist=1.89m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+1.96 | attn_eff=96.3 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Hollywood Black Magic 1/8 @ T1.8 | 3.11GB]. [FOLEY-ME: SC01 | 9 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=4.00s | alloc_hold=4.50s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12605W | kva=13.27 | imbal=2.7% | dmx_col=0 | co2e=5.82kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=COMP_CLEANUP | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$291,111 | var=-12.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=LUXF6958170H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-LUXF6958170H-680B44 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-67DEA847 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-9F530AC6 | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.06 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-LUX-01 | zone=front_ortho_label | label_px=68.5px | drift=1.37% | containment=100.0% | shader=brushed_titanium | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$175,840.10 | po=$112,109.17 | qual=$73,165.21 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]. [ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -1126,13 +1126,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1145,7 +1145,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1158,7 +1158,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1171,7 +1171,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1509,7 +1509,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-93087",
           "scene_index": 1,
@@ -1728,7 +1728,7 @@
           ],
           "dominant_hex": "#0C0C0A"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-aa3efc42 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-257c2943 | SC01 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]",
         "location_feasibility": {
           "scene_index": 1,
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
@@ -2461,6 +2461,36 @@
           "tranche_tag": "award_pre_prod_50",
           "finance_gate_note": "PO encumbered $112,109.17 vs direct $175,840.10; qualified rebate spend $73,165.21 under uk_avec_expenditure.",
           "production_finance_token": "[FINANCE_LEDGER: SC01 | direct=$175,840.10 | po=$112,109.17 | qual=$73,165.21 | tranche=award_pre_prod_50]"
+        },
+        "stunt_sfx_spec": {
+          "scene_number": 1,
+          "discipline": "atmospheric_wind_haze",
+          "vehicle_speed_kmh": 0.0,
+          "surface_friction_mu": 0.7,
+          "stopping_distance_m": 0.0,
+          "perimeter_setback_m": 5.0,
+          "wll_safety_factor": 25.1,
+          "haze_mg_m3": 1.0,
+          "sync_tolerance_ms": 12.0,
+          "clearance_status": "physics_cleared",
+          "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+          "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+        },
+        "attention_saliency_spec": {
+          "scene_number": 1,
+          "platform_benchmark": "meta_feed_4x5",
+          "hook_3s_score": 88.28,
+          "brand_fixation_pct": 31.0,
+          "cognitive_clutter_idx": 36.39,
+          "saccade_jump_norm": 0.0,
+          "focal_x_norm": 0.48,
+          "focal_y_norm": 0.44,
+          "primary_zone": "talent_gaze_face",
+          "audio_onset_sec": 0.25,
+          "super_word_count": 3,
+          "pretest_verdict": "pretest_cleared",
+          "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+          "notes": "Cleared meta_feed_4x5: hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00, focal=(0.48,0.44)."
         }
       },
       {
@@ -2509,7 +2539,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Reflective dynamic spatial acoustics with crisp decay"
         },
-        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining continuity with keyframe <image_3>. 50mm Prime on Steadicam Ultra with gentle vertical float maneuver at eye-level with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Rhythmic stiletto heel clicks on polished marble and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=118 bridge=l_cut jcut=0f lcut=20f beat_offset=-2f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"Minimalist Luxury Haute Couture \" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Haute Couture Runway Model:LOOK_A(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=in_hand_right@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC02 | mode_b_6step | takes=2 | dur=5s | est=$2.65]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Minimalist Luxury Haute Couture]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T2 | seed=1726417881 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 79b62bd3-1b0 | SC02 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [COLOR-SCOPES: SC02 | std=p3_d65 | avg_ire=12.4 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]. [ARCHIVE-VAULT: bag=bag-aa3efc42 | SC02 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC02 | window=16:00 - 18:00 | noise=43.3dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=8 | f=50.0mm | min_dist=1.89m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+4.16 | attn_eff=89.7 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Hollywood Black Magic 1/8 @ T1.8 | 3.11GB]. [FOLEY-ME: SC02 | 9 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12605W | kva=13.27 | imbal=2.7% | dmx_col=0 | co2e=5.82kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=COMP_CLEANUP | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$291,111 | var=-12.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=LUXF6958170H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-LUXF6958170H-680B44 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-67DEA847 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-9F530AC6 | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.06 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=72.5px | drift=1.53% | containment=100.0% | shader=translucent_amber | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$199,818.29 | po=$127,396.78 | qual=$83,142.29 | tranche=award_pre_prod_50].",
+        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Minimalist luxury haute couture silk velvet runway parfum fragrance luxury editorial atelier campaign inside brutalist travertine marble gallery with structured wool coats and geometric light shafts.. Maintaining continuity with keyframe <image_3>. 50mm Prime on Steadicam Ultra with gentle vertical float maneuver at eye-level with 5600K diffused commercial beauty illumination with reflective mirror bounce. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Rhythmic stiletto heel clicks on polished marble and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,fr-FR,it-IT,zh-CN,ar-SA,ko-KR sync=1.00x wps=2.20 supers=tight_wrap]. [SPOTTING_SYNC: bpm=118 bridge=l_cut jcut=0f lcut=20f beat_offset=-2f]. [S3D-RIG: 35.0mm IO | Conv: 3.31m | +Parallax: 2.00% | fmt=mv_hevc]. [AD-CUE: \"Minimalist Luxury Haute Couture \" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Haute Couture Runway Model:LOOK_A(runway_pressed)][PROP-STATE: PROP_CLUTCH_01=in_hand_right@travertine_pedestal | slots=3/3]. [RENDER-PROFILE: SC02 | mode_b_6step | takes=2 | dur=5s | est=$2.65]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Minimalist Luxury Haute Couture]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T2 | seed=1726417881 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Editorial Couture Restraint & Kinetic Silk Fluidity | hook=Architectural poise and fluid textile drama in continuous edi...]. [IMF-CPL: 79b62bd3-1b0 | SC02 | profile=ST_2067_21_App2E | cpls=9 | reuse=88.9% | DCP: 4K_SCOPE_4096x1716 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-6.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=8.0dB]. [COLOR-SCOPES: SC02 | std=p3_d65 | avg_ire=12.4 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]. [ARCHIVE-VAULT: bag=bag-257c2943 | SC02 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]. [LOCATION-SCOUT: env=exterior_urban | SC02 | window=16:00 - 18:00 | noise=43.3dBA | load=121.9kW | permit=standard_municipal_5day]. [USD-STAGE: SC02 | prims=8 | f=50.0mm | min_dist=1.89m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 50mm | k1=-0.0429 | overscan=6.4% | rs_skew=3.70px | rmse=0.27px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+4.16 | attn_eff=89.7 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Hollywood Black Magic 1/8 @ T1.8 | 3.11GB]. [FOLEY-ME: SC02 | 9 cues | -68.7dBFS bleed clean_isolated | M&E -24.0 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=31.3px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12605W | kva=13.27 | imbal=2.7% | dmx_col=0 | co2e=5.82kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=COMP_CLEANUP | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,500]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$291,111 | var=-12.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=LUXF6958170H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-LUXF6958170H-680B44 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-LUXU-67DEA847 | house=Panavision London / ARRI Rental | cost=$36,550/46,930 | coi=$1,180,000/1,500,000 | stalls=4 | wt=5645kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-LUXU-9F530AC6 | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=60m | dco_variants=12 | cost=$13,250.00/$17,290.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.06 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=11 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-LUX-02 | zone=front_ortho_label | label_px=72.5px | drift=1.53% | containment=100.0% | shader=translucent_amber | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$199,818.29 | po=$127,396.78 | qual=$83,142.29 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]. [ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -3466,13 +3496,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3485,7 +3515,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3498,7 +3528,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3511,7 +3541,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -3850,7 +3880,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Minimalist Luxury Haute Couture]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-17881",
           "scene_index": 2,
@@ -4069,7 +4099,7 @@
           ],
           "dominant_hex": "#0F0D0C"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-aa3efc42 | SC02 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-257c2943 | SC02 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]",
         "location_feasibility": {
           "scene_index": 2,
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
@@ -4801,6 +4831,36 @@
           "tranche_tag": "award_pre_prod_50",
           "finance_gate_note": "PO encumbered $127,396.78 vs direct $199,818.29; qualified rebate spend $83,142.29 under uk_avec_expenditure.",
           "production_finance_token": "[FINANCE_LEDGER: SC02 | direct=$199,818.29 | po=$127,396.78 | qual=$83,142.29 | tranche=award_pre_prod_50]"
+        },
+        "stunt_sfx_spec": {
+          "scene_number": 2,
+          "discipline": "atmospheric_wind_haze",
+          "vehicle_speed_kmh": 0.0,
+          "surface_friction_mu": 0.7,
+          "stopping_distance_m": 0.0,
+          "perimeter_setback_m": 5.0,
+          "wll_safety_factor": 25.1,
+          "haze_mg_m3": 1.0,
+          "sync_tolerance_ms": 12.0,
+          "clearance_status": "physics_cleared",
+          "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+          "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+        },
+        "attention_saliency_spec": {
+          "scene_number": 2,
+          "platform_benchmark": "meta_feed_4x5",
+          "hook_3s_score": 88.28,
+          "brand_fixation_pct": 31.0,
+          "cognitive_clutter_idx": 36.39,
+          "saccade_jump_norm": 0.0,
+          "focal_x_norm": 0.48,
+          "focal_y_norm": 0.44,
+          "primary_zone": "talent_gaze_face",
+          "audio_onset_sec": 0.25,
+          "super_word_count": 3,
+          "pretest_verdict": "pretest_cleared",
+          "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+          "notes": "Cleared meta_feed_4x5: hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00, focal=(0.48,0.44)."
         }
       }
     ],
@@ -5649,7 +5709,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-        "creation_date": "2026-12-08T15:17:47.491163+00:00",
+        "creation_date": "2026-12-09T11:13:12.502490+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5657,7 +5717,7 @@
             "xxhash64": "cfb1f3c6cd129749",
             "sha1": "ca83dcb953098dda70faf200c37fa05ab100989b",
             "md5": "b6d798f3dcf26ab6a6a53358998fb079",
-            "hash_timestamp": "2026-12-08T15:17:47.491152+00:00"
+            "hash_timestamp": "2026-12-09T11:13:12.502476+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5665,7 +5725,7 @@
             "xxhash64": "f8305b45be608fd8",
             "sha1": "207623a4e3c9ef8bf8207297221d0d19ad943a40",
             "md5": "980a4952b6a5da7152fca8b31a683344",
-            "hash_timestamp": "2026-12-08T15:17:47.491161+00:00"
+            "hash_timestamp": "2026-12-09T11:13:12.502487+00:00"
           }
         ]
       }
@@ -5721,7 +5781,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-        "creation_date": "2026-12-08T15:17:47.491163+00:00",
+        "creation_date": "2026-12-09T11:13:12.502490+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -5729,7 +5789,7 @@
             "xxhash64": "cfb1f3c6cd129749",
             "sha1": "ca83dcb953098dda70faf200c37fa05ab100989b",
             "md5": "b6d798f3dcf26ab6a6a53358998fb079",
-            "hash_timestamp": "2026-12-08T15:17:47.491152+00:00"
+            "hash_timestamp": "2026-12-09T11:13:12.502476+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -5737,7 +5797,7 @@
             "xxhash64": "f8305b45be608fd8",
             "sha1": "207623a4e3c9ef8bf8207297221d0d19ad943a40",
             "md5": "980a4952b6a5da7152fca8b31a683344",
-            "hash_timestamp": "2026-12-08T15:17:47.491161+00:00"
+            "hash_timestamp": "2026-12-09T11:13:12.502487+00:00"
           }
         ]
       }
@@ -10572,7 +10632,7 @@
     "master_c2pa_provenance": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.30.0",
+      "claim_generator": "OmniMovieDirector/2.31.0",
       "manifest_id": "urn:c2pa:omni-director:2026:24921a3dd6f4",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -10581,7 +10641,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10594,7 +10654,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10607,7 +10667,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10620,7 +10680,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10692,13 +10752,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10711,7 +10771,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10724,7 +10784,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10737,7 +10797,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10803,13 +10863,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10822,7 +10882,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10835,7 +10895,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10848,7 +10908,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10910,7 +10970,7 @@
     "c2pa_provenance": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.30.0",
+      "claim_generator": "OmniMovieDirector/2.31.0",
       "manifest_id": "urn:c2pa:omni-director:2026:24921a3dd6f4",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -10919,7 +10979,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10932,7 +10992,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10945,7 +11005,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -10958,7 +11018,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11030,13 +11090,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11049,7 +11109,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11062,7 +11122,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11075,7 +11135,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11141,13 +11201,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11160,7 +11220,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11173,7 +11233,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11186,7 +11246,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11248,7 +11308,7 @@
     "content_credentials": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.30.0",
+      "claim_generator": "OmniMovieDirector/2.31.0",
       "manifest_id": "urn:c2pa:omni-director:2026:24921a3dd6f4",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -11257,7 +11317,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11270,7 +11330,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11283,7 +11343,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11296,7 +11356,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11368,13 +11428,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11387,7 +11447,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11400,7 +11460,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11413,7 +11473,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11479,13 +11539,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11498,7 +11558,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11511,7 +11571,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11524,7 +11584,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11586,7 +11646,7 @@
     "provenance_manifest": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.30.0",
+      "claim_generator": "OmniMovieDirector/2.31.0",
       "manifest_id": "urn:c2pa:omni-director:2026:24921a3dd6f4",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -11595,7 +11655,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11608,7 +11668,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11621,7 +11681,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11634,7 +11694,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -11706,13 +11766,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Initiation",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11725,7 +11785,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11738,7 +11798,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11751,7 +11811,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11817,13 +11877,13 @@
           "scene_title": "Minimalist Luxury Haute Couture Silk Vel - Climax",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.30.0",
+          "claim_generator": "OmniMovieDirector/2.31.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11836,7 +11896,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11849,7 +11909,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -11862,7 +11922,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.30.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.31.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13776,7 +13836,7 @@
           "track_name": "V1_Picture_Master",
           "kind": "Video",
           "clip_count": 2,
-          "marker_count": 25,
+          "marker_count": 27,
           "total_frames_24fps": 240
         },
         {
@@ -14050,14 +14110,38 @@
           "expected_bound": "total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned",
           "auto_reconcilable": true,
           "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-20-STUNT-SFX-SAFETY-COI",
+          "pair": "stunt_sfx_vs_safety_coi",
+          "status": "pass",
+          "source_spec": "master_stunt_sfx / scene.stunt_sfx_spec (PM-FEAT-061)",
+          "target_spec": "master_safety_risk / master_insurance_wrap (STUNT_PYRO_ENDORSEMENT)",
+          "delta_summary": "Stunt rigging WLL (>=10.0x), stopping-distance setback, OSHA haze (<=5.0mg/m3) & COI stunt rider aligned",
+          "measured_value": "min_wll=25.1x, max_stop=0.0m, peak_haze=1.00mg/m3, cleared=True",
+          "expected_bound": "wll_safety_factor >= 10.0x & peak_haze_mg_m3 <= 5.0 & sync_tolerance_ms <= 20.0ms & stopping_distance_m <= setback/exclusion & stunt COI cleared",
+          "auto_reconcilable": true,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME",
+          "pair": "attention_saliency_vs_packshot_reframe",
+          "status": "pass",
+          "source_spec": "master_attention_saliency / scene.attention_saliency_spec (PM-FEAT-062)",
+          "target_spec": "master_product_packshot / master_reframe_manifest (9:16 safe zone)",
+          "delta_summary": "Creative attention 3s hook (>=72), brand fixation (>=22%), clutter (<=68), saccade (<=0.45) & 9:16 focal safe-zone aligned",
+          "measured_value": "hook=88.3, clutter=36.4, saccade=0.00, cleared=True",
+          "expected_bound": "hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= 0.45 & focal in 9:16 safe bounds",
+          "auto_reconcilable": true,
+          "remediation_action": ""
         }
       ],
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "3e992b13c38f95feb0d82158a96281d0d3fe0189bab4a10846d891fe9d1b6724",
+      "otio_sha256": "2a3f85dc5c6f9572dbff9dd48fa383db6dba6f9ea76f420a404e5e523c2b1f21",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-ddb70f5836",
@@ -15024,14 +15108,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=11.9 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-51e24478",
+      "bag_id": "bag-be4209b6",
       "bagit_version": "1.0",
-      "payload_oxum": "6119913.225",
+      "payload_oxum": "6305500.233",
       "retention_tier": "studio_lto_perpetual",
-      "total_artifacts": 225,
-      "verified_artifacts": 225,
+      "total_artifacts": 233,
+      "verified_artifacts": 233,
       "missing_artifacts": 0,
-      "total_payload_bytes": 6119913,
+      "total_payload_bytes": 6305500,
       "estimated_media_footprint_gb": 1.806,
       "rights_expiry_iso": "2099-12-31",
       "vault_summaries": [
@@ -15040,21 +15124,21 @@
           "folder_name": "01_Editorial_Timelines",
           "artifact_count": 47,
           "verified_count": 47,
-          "total_bytes": 119882
+          "total_bytes": 121490
         },
         {
           "department": "02_Camera_Optics_VP",
           "folder_name": "02_Camera_Optics_VP",
-          "artifact_count": 49,
-          "verified_count": 49,
-          "total_bytes": 159804
+          "artifact_count": 51,
+          "verified_count": 51,
+          "total_bytes": 160903
         },
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
-          "artifact_count": 42,
-          "verified_count": 42,
-          "total_bytes": 4187218
+          "artifact_count": 43,
+          "verified_count": 43,
+          "total_bytes": 4320489
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -15066,23 +15150,23 @@
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
-          "artifact_count": 52,
-          "verified_count": 52,
-          "total_bytes": 179032
+          "artifact_count": 54,
+          "verified_count": 54,
+          "total_bytes": 187054
         },
         {
           "department": "06_Mastering_IMF_Pitch",
           "folder_name": "06_Mastering_IMF_Pitch",
-          "artifact_count": 16,
-          "verified_count": 16,
-          "total_bytes": 1423635
+          "artifact_count": 19,
+          "verified_count": 19,
+          "total_bytes": 1465222
         }
       ],
       "entries": [
         {
           "filename": "ASSETMAP.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "e9471ad4bc6cff34665608545280661dac07c59c1fabece2be36b00d8f90fed0",
+          "sha256_digest": "d21072dd2dc3ad833abf35fd8249f9e4ffd523920b5f0b4f97b8e15cf188c287",
           "size_bytes": 8209,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15090,7 +15174,7 @@
         {
           "filename": "CPL_master.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "b2530b70b8b356bd84f8cc3e129930901b62773b4b4f1793127b6869a3a7d618",
+          "sha256_digest": "0fc64c02c2472b6bfc9c6d84953ddfd7cfd741c83372eaba2a33152079bbd5aa",
           "size_bytes": 3238,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -15098,10 +15182,18 @@
         {
           "filename": "PKL.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "6fbf1b2b3ddd977c9fdc6bf3d5adc5f6c8d771343c9f22669315efaa80e3b8cf",
+          "sha256_digest": "c40ddc3ffd252ea8da6374e1450790b639686702c6d68ba9ec2884283f170c10",
           "size_bytes": 6819,
           "present_on_disk": true,
           "mime_type": "application/xml"
+        },
+        {
+          "filename": "abcd_hook_scorecard.csv",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "3a89ac5a1cfbaca55546e25e9be5b8992415c5447bb71d675cbc6e4fde1f1f8f",
+          "size_bytes": 455,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
         },
         {
           "filename": "accessibility_ad_manifest.json",
@@ -15146,7 +15238,7 @@
         {
           "filename": "ai_disclosure_certificate.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "02ecc87331907aace6debe00b10e81afc665a71c76e9086aa78aceb0856604a7",
+          "sha256_digest": "9511c42a8d899b58a09b7c8f5003fcbce4993ad45ed15e788ed16197d17c680f",
           "size_bytes": 2566,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15194,10 +15286,18 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "4bb5ceeae5dfe9fd9ff53d210eba3d0c939a908a67c165bf85ffde7b6f8eccb8",
+          "sha256_digest": "6f49ee5ff1da25f150cc3619605781c8a84639f4890dfc205d90a004a7a7d861",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
+        },
+        {
+          "filename": "attention_saliency_manifest.json",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "79f4fd1974fa742ea43877212e75376f9861ef65c2ac7aee9b5b345aba4f8144",
+          "size_bytes": 3371,
+          "present_on_disk": true,
+          "mime_type": "application/json"
         },
         {
           "filename": "audio_aaf_turnover.json",
@@ -15226,7 +15326,7 @@
         {
           "filename": "bla_clearcast_compliance_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "2beada91cd897e8614d3959e243dacda0318e5097472d2c63235ff2003644370",
+          "sha256_digest": "67aeb64badb1f9e7ff5d4c26a1c4de2ca6f7fd3dfc69d36532b756fc985af9e8",
           "size_bytes": 834,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15250,7 +15350,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "a1ebff609dbc61fc07cbb92a563f147790730444b5b00c836a05b4a8d9fcd4f2",
+          "sha256_digest": "175f4450918e1e52b215e8d4f5b5c39bd0740c94117672398121da8b8d285036",
           "size_bytes": 3183,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15290,7 +15390,7 @@
         {
           "filename": "c2pa_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "9806057e027c22acb681713094ca91148783ef8bc22e286e10e81c540d8d1d00",
+          "sha256_digest": "ab0d5871b4cc244e796c21c31b81c76a6ff6b5bcba7652ff85dc3f2189362787",
           "size_bytes": 15736,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15370,16 +15470,16 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "90c6aa95d1859c7a944ea43b488e2298868745e62ef27a9adab83046add204d0",
-          "size_bytes": 13240,
+          "sha256_digest": "32f00a2f69e37657eadfce12e655de7de589ec4d553e0f27b96d691dca9ca82e",
+          "size_bytes": 14759,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "7f0ef2926eb6a434f01deeb584426e3c4309af78a13deffc68e43eed0dc2ae7f",
-          "size_bytes": 4685,
+          "sha256_digest": "96b74bbbbc580ea0a2ac7fb77ef2f7b6bc9aa431ec8cc4fab727f9f55af7e2c7",
+          "size_bytes": 5241,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -15418,24 +15518,32 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "1ee6d32e1ebe88b2d5c119acccee435bd15a7dcc08d913ef2afec07ea6a6730a",
-          "size_bytes": 236170,
+          "sha256_digest": "50e054ada88dbfd85f21f74b9963d606b9c46f5b9e4bbced2ca4076c00fc24e0",
+          "size_bytes": 248463,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "1ee6d32e1ebe88b2d5c119acccee435bd15a7dcc08d913ef2afec07ea6a6730a",
-          "size_bytes": 236170,
+          "sha256_digest": "50e054ada88dbfd85f21f74b9963d606b9c46f5b9e4bbced2ca4076c00fc24e0",
+          "size_bytes": 248463,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "7b752916c207f86b3614e542b80f4bf45b1d4d5b858e3ec54a9ddecfd59ea9bd",
-          "size_bytes": 117234,
+          "sha256_digest": "ad7cc3c9851bcae2d654d3ef98a9fba1502bf961a3fdf4ac1b6ce5a1be047324",
+          "size_bytes": 123410,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "creative_attention_brief.md",
+          "vault_department": "06_Mastering_IMF_Pitch",
+          "sha256_digest": "6b4155b3bf19a290a326e72d5fcf414294502908aeebc8d6b30de22067493c11",
+          "size_bytes": 1400,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -15498,7 +15606,7 @@
         {
           "filename": "dailies_c2c_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "8c2320e500947d8941173b3e9509adcaf095c28cd1274ad50adc08cbf81c1cee",
+          "sha256_digest": "cb898bc2d27cc46a48422114fe3f1bc59944f1bfe37db50a576d5ae95ef956f6",
           "size_bytes": 7465,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15650,7 +15758,7 @@
         {
           "filename": "editorial_conform_brief.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "282248287a790c1eb9e564c519fbc07d9c82effe5acf40035b96ea8e91b28d75",
+          "sha256_digest": "8a4065c9537b50a30f03ba26c0c8e76b4987a97d0ed2db423b45a886ccf24280",
           "size_bytes": 2639,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15658,7 +15766,7 @@
         {
           "filename": "editorial_conform_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "2aa7f31b859d3b2893c5462266d92ba9c2dc185121499ae2ad6bae056c10c6c4",
+          "sha256_digest": "b775f20b890aa1bdf4fb6ed75cb0303f1b833d6cd010b718a9699bda708e323b",
           "size_bytes": 6430,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15714,7 +15822,7 @@
         {
           "filename": "flight_waypoints.gpx",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "eacaac885a78681a418761b39e80829171ed4e8dd501dd3b8c8cd5b5fe79c147",
+          "sha256_digest": "93bc3ec00ab84c439a193c77ca2dfec724b4426d969bdfac927f3ec798f4fae4",
           "size_bytes": 1567,
           "present_on_disk": true,
           "mime_type": "application/gpx+xml"
@@ -15738,7 +15846,7 @@
         {
           "filename": "foley_me_manifest.json",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "252ef2372ce95470f4bffb4e91b62ff044a14d66786938741c242e86722efc55",
+          "sha256_digest": "51aa4ff083e3c7661c73553f355972fa72b8ee44256cd1f832f8f0798a51cdbb",
           "size_bytes": 11814,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15762,7 +15870,7 @@
         {
           "filename": "green_production_carbon_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "48c1ace434dd7cc6f40b3b729c45381a8b3cf8c7b4bc730967cb08ec17200d1c",
+          "sha256_digest": "c44700c7d6d35d8516941e08fd001b05c11a829dfba0c59a6d72a31762f7eeee",
           "size_bytes": 1006,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15770,7 +15878,7 @@
         {
           "filename": "guild_fringe_coi_checklist.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "54b781b3998f01c662a4df54e2548a80f8a9c0dc1235326f13694485e1f6a407",
+          "sha256_digest": "5bb7fa9880a6503c19e7e5fc5576e0dd17178b5dbed4a7393781d0e1d10c4e05",
           "size_bytes": 2732,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15818,7 +15926,7 @@
         {
           "filename": "insurance_wrap_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "54f228e4739e7699f7a65b0815e51f03ddbf10d76dbbf4fb98f86d6a39900955",
+          "sha256_digest": "fddb867967d1a20da47c7062b4b5920588dabba986c4eff962110fe9647a7555",
           "size_bytes": 4673,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -15890,7 +15998,7 @@
         {
           "filename": "me_international_qc_report.md",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "74a8efd07faee3f0fddb752e1740932398d6970e44ffe5865d998230a7772df4",
+          "sha256_digest": "e2c41b40c3d6d15fd91e08a74d817712606803f6f6d02c360f71f3d4108059dd",
           "size_bytes": 1597,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -15986,7 +16094,7 @@
         {
           "filename": "nuke_comp_script.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "3f6c9d1f9a9075b8c2966aaca5e6da57370ff47644f595693e5486c8a7e5e42c",
+          "sha256_digest": "7e644db93e64240bce0c6fb51b68e40972ca5752e53beff911175e54262665c4",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -15994,7 +16102,7 @@
         {
           "filename": "nuke_composite.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "3f6c9d1f9a9075b8c2966aaca5e6da57370ff47644f595693e5486c8a7e5e42c",
+          "sha256_digest": "7e644db93e64240bce0c6fb51b68e40972ca5752e53beff911175e54262665c4",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -16002,7 +16110,7 @@
         {
           "filename": "nuke_composite_template.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "3f6c9d1f9a9075b8c2966aaca5e6da57370ff47644f595693e5486c8a7e5e42c",
+          "sha256_digest": "7e644db93e64240bce0c6fb51b68e40972ca5752e53beff911175e54262665c4",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -16074,7 +16182,7 @@
         {
           "filename": "power_dmx_sustainability.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "c5eb527d518db4d7cfebeb498145c4108b62119d75edba8ca13b948b8ee36bb0",
+          "sha256_digest": "f19a4abe6f3b7759394915f637866dae33bc7a15b9e35a15e15196c1dd5f2e01",
           "size_bytes": 6041,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16122,8 +16230,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "d559615c8cf0d3819c3622a4a44a8c949d5c01430efee3d67e2ca4ebefd176dd",
-          "size_bytes": 923635,
+          "sha256_digest": "6a1f57ffade93b027508dc732aa1bf3c38aa22f1b3f1f07dc6b558b469d68f8a",
+          "size_bytes": 941527,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -16162,15 +16270,15 @@
         {
           "filename": "production_timeline.otio",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "3e992b13c38f95feb0d82158a96281d0d3fe0189bab4a10846d891fe9d1b6724",
-          "size_bytes": 42853,
+          "sha256_digest": "2a3f85dc5c6f9572dbff9dd48fa383db6dba6f9ea76f420a404e5e523c2b1f21",
+          "size_bytes": 44461,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "prompt_ab_benchmark.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "c2a4b9525f1d730c3704a09dbb6de73878a1c38d2e3e9847382abb67df31cb98",
+          "sha256_digest": "f3c347634abd0f355b996b52abfce0351f764c8eed37d72b5dfcc4bf1cabcf1f",
           "size_bytes": 12876,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16178,7 +16286,7 @@
         {
           "filename": "prompt_coherence_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "c0750b9247aeba52dcd2238349bc83b24611d104744fc9e6237ef8eeeebe6b60",
+          "sha256_digest": "b535053eb85cd59dcf82c2919b1c5b31d806bb472a7c68339b4f2d9e7b068120",
           "size_bytes": 2127,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16274,7 +16382,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "19615cd298e55d97a3f7181455e561e21d177973609ebeb1bd389280142b6f5a",
+          "sha256_digest": "60548dde6fa8481dc1fcf1a26ff309189f70a08ebc8b8359d8687972990a0507",
           "size_bytes": 2320,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16282,15 +16390,23 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "0a01ae5a1f45c50a70afb98ff3a5be2e398d766f4d880100d3440c684cb2093b",
+          "sha256_digest": "ffdb1cabacd36ef00eeffd29e932b65893112747f6be3c0dd53251459405f383",
           "size_bytes": 1590,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
+          "filename": "rigging_load_physics.csv",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "169569ff931c7708e5a1dea3c945b1dcebef03a98fbb5aa8064333eff1cdf7a4",
+          "size_bytes": 585,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
           "filename": "rights_claims_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "58e186cc6da8bc15742382a5a53692e83d9bf97e25c88753e57fd73ea24fd7f9",
+          "sha256_digest": "7903e984ba34a53603baf6167ea1564168a54855c5a1c097a1ee4a8268f063c3",
           "size_bytes": 3681,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16352,9 +16468,17 @@
           "mime_type": "text/csv"
         },
         {
+          "filename": "saliency_fixation_heatmap.csv",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "36d3c3aa8ca827e594044307a84c6d5f185d358410e38942805846c9de34d5f1",
+          "size_bytes": 417,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
           "filename": "script_supervisor_facing_pages.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "ecdfaf89abba38a4bfa6cac068cbe3e22ec9636c4cf5a09842a4c4ad03dbbeed",
+          "sha256_digest": "1129c19e2be3571d4c7c8d52819e41ebcdbce63986b54d5e67ca826642e59be5",
           "size_bytes": 3121,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16366,6 +16490,14 @@
           "size_bytes": 5478,
           "present_on_disk": true,
           "mime_type": "application/xml"
+        },
+        {
+          "filename": "sfx_cue_trigger_sheet.csv",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "e4bab18f4fe1d5ef0ec353d9eb16fc490e457f82b67caf899cfb4a82f1b3c5cf",
+          "size_bytes": 514,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
         },
         {
           "filename": "shot_list.csv",
@@ -16394,7 +16526,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "3385f31afb897f2aa22892efa599b9630433625a63e40c06b2c7ff9ba32e44e0",
+          "sha256_digest": "e6a66e1fe9b88e0c42f757fa6200cb8ff07b619b817e915a5526fdfda87ad423",
           "size_bytes": 2020,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16498,8 +16630,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "001baa4da4a391a0eadabead17a41d75d45e154e96993ffe3fa36b77acc28941",
-          "size_bytes": 2906915,
+          "sha256_digest": "5f493f0ccf13271f9de2a300dc79808a01582ab2d2553276819cf5c4d17931e0",
+          "size_bytes": 3027476,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -16556,6 +16688,22 @@
           "vault_department": "02_Camera_Optics_VP",
           "sha256_digest": "52aa970f5459db25d64693c4180acca0b896342654c089af6d4c2e46df945382",
           "size_bytes": 5840,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "stunt_coordinator_tech_plan.md",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "ecce6b9a62765beffca2835e36f6484d6c213354864362d33d466a94392dc38b",
+          "size_bytes": 2167,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "stunt_sfx_manifest.json",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "905462f2451f77a4539b7df6609eec90018eb9990da75aa5e042276cdb6ef372",
+          "size_bytes": 3780,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -16778,7 +16926,7 @@
         {
           "filename": "vast_4_2_ad_tag.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "13c7413efdddf11229b16f1b75110e0ff2227a7cf4fe30b6b625b48c2a98a418",
+          "sha256_digest": "09a34d5408f76e9bb15f7cde0d3a83c26a2964842c124b975064470a5e8f90e4",
           "size_bytes": 3105,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -16818,7 +16966,7 @@
         {
           "filename": "vfx_turnover_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "64f3ea04c057258204eae76a0e8fac944941ea981009e1676b776376530d6364",
+          "sha256_digest": "cf5c55c3477d70860ad116bb66a4c9d7a5dcdb26062c59723900791518d68a39",
           "size_bytes": 1495,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16826,7 +16974,7 @@
         {
           "filename": "vfx_turnover_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "23ec4867585ddfdc52a914433deb477ab6eff7abdcf7ff059c9f2f2003400ca4",
+          "sha256_digest": "3be66cca2f19b09e8b9ac343af10ad2bb2efd5d2d90c0cad4e57bed50d73d598",
           "size_bytes": 3035,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -16881,7 +17029,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-51e24478 | SC01 | tier=studio_lto_perpetual | assets=225 | oxum=6119913.225 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-be4209b6 | SC01 | tier=studio_lto_perpetual | assets=233 | oxum=6305500.233 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Luxury Fashion Sanctuary",
@@ -18058,7 +18206,7 @@
     },
     "master_prompt_ab": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "benchmark_version": "2.30.0",
+      "benchmark_version": "2.31.0",
       "total_variants_evaluated": 6,
       "mean_baseline_score": 94.75,
       "mean_winner_score": 97.81,
@@ -18236,7 +18384,7 @@
     },
     "master_script_supervisor": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_archetype": "luxury_fashion",
       "total_script_eighths": 2,
       "total_setups": 4,
@@ -18462,7 +18610,7 @@
     },
     "master_foley_me": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_archetype": "luxury_fashion",
       "total_foley_cues": 18,
       "me_compliant_scenes": 2,
@@ -18803,7 +18951,7 @@
     },
     "master_rights_claims": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_archetype": "luxury_fashion",
       "regulatory_body": "EU Green Claims / FTC / ARPP",
       "total_claims_count": 2,
@@ -18908,7 +19056,7 @@
     },
     "master_power_dmx": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_archetype": "luxury_fashion",
       "primary_power_source": "studio_grid_clean",
       "recommended_generator_kva": 19.6,
@@ -19100,7 +19248,7 @@
     },
     "master_vfx_turnover": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_key": "luxury_fashion",
       "default_handles_frames": 10,
       "shot_specs": [
@@ -19174,7 +19322,7 @@
     },
     "master_insurance_wrap": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_key": "luxury_fashion",
       "coi_policies": [
         {
@@ -19322,7 +19470,7 @@
       "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$291,111 | var=-12.1% | status=UNDER_BUDGET]"
     },
     "master_editorial_conform": {
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "domain_key": "luxury_fashion",
       "ad_id_root": "LUXF6958170H",
       "head_slate_tc": "00:59:50:00",
@@ -19474,7 +19622,7 @@
       ]
     },
     "master_brand_revision": {
-      "manifest_version": "2.30.0",
+      "manifest_version": "2.31.0",
       "revision_tag": "rev-01",
       "domain_key": "luxury_fashion",
       "brand_safety_score": 100.0,
@@ -19574,7 +19722,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "0aa98c17a881ff576dff3f11cfdffab013d9d13dc39fcee49192ee5d4a53bb2f"
+      "rollback_snapshot_sha256": "72c34f5d2b772029aa7e5ebdb55cc0d606839f412164e533aed18127a4a032d6"
     },
     "master_dco_matrix": {
       "project_title": "Minimalist Luxury Haute Couture Silk Vel",
@@ -21139,6 +21287,204 @@
           "production_finance_token": "[FINANCE_LEDGER: SC02 | direct=$199,818.29 | po=$127,396.78 | qual=$83,142.29 | tranche=award_pre_prod_50]"
         }
       ]
+    },
+    "master_stunt_sfx": {
+      "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+      "commercial_domain": "luxury_fashion",
+      "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "rig_count": 2,
+      "min_wll_safety_factor": 25.1,
+      "max_stopping_distance_m": 0.0,
+      "peak_haze_mg_m3": 1.0,
+      "max_sync_tolerance_ms": 12.0,
+      "all_physics_cleared": true,
+      "requires_stunt_coi_rider": false,
+      "clearance_status": "physics_cleared",
+      "scene_specs": [
+        {
+          "scene_number": 1,
+          "discipline": "atmospheric_wind_haze",
+          "vehicle_speed_kmh": 0.0,
+          "surface_friction_mu": 0.7,
+          "stopping_distance_m": 0.0,
+          "perimeter_setback_m": 5.0,
+          "wll_safety_factor": 25.1,
+          "haze_mg_m3": 1.0,
+          "sync_tolerance_ms": 12.0,
+          "clearance_status": "physics_cleared",
+          "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+          "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+        },
+        {
+          "scene_number": 2,
+          "discipline": "atmospheric_wind_haze",
+          "vehicle_speed_kmh": 0.0,
+          "surface_friction_mu": 0.7,
+          "stopping_distance_m": 0.0,
+          "perimeter_setback_m": 5.0,
+          "wll_safety_factor": 25.1,
+          "haze_mg_m3": 1.0,
+          "sync_tolerance_ms": 12.0,
+          "clearance_status": "physics_cleared",
+          "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+          "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+        }
+      ],
+      "rigging_loads": [
+        {
+          "rig_id": "RIG-SC01-01",
+          "scene_number": 1,
+          "discipline": "atmospheric_wind_haze",
+          "rated_breaking_strength_kn": 32.0,
+          "dynamic_load_kg": 65.0,
+          "arrest_g_factor": 2.0,
+          "wll_safety_factor": 25.1,
+          "wll_compliant": true,
+          "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+          "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+        },
+        {
+          "rig_id": "RIG-SC02-01",
+          "scene_number": 2,
+          "discipline": "atmospheric_wind_haze",
+          "rated_breaking_strength_kn": 32.0,
+          "dynamic_load_kg": 65.0,
+          "arrest_g_factor": 2.0,
+          "wll_safety_factor": 25.1,
+          "wll_compliant": true,
+          "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+          "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+        }
+      ],
+      "sfx_cues": [
+        {
+          "cue_id": "SFX-SC01-01",
+          "scene_number": 1,
+          "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+          "trigger_tc_smpte": "01:00:01:12",
+          "trigger_mode": "dmx_relay",
+          "sync_tolerance_ms": 12.0,
+          "haze_mg_m3": 1.0,
+          "exclusion_radius_m": 4.5,
+          "notes": "Trigger via dmx_relay @ 01:00:01:12 (tolerance +/-12ms)."
+        },
+        {
+          "cue_id": "SFX-SC02-01",
+          "scene_number": 2,
+          "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+          "trigger_tc_smpte": "01:00:06:12",
+          "trigger_mode": "dmx_relay",
+          "sync_tolerance_ms": 12.0,
+          "haze_mg_m3": 1.0,
+          "exclusion_radius_m": 4.5,
+          "notes": "Trigger via dmx_relay @ 01:00:06:12 (tolerance +/-12ms)."
+        }
+      ],
+      "compliance_notes": [
+        "All 2 scene rigging & practical SFX physics specs cleared (min WLL=25.1x, peak haze=1.00mg/m3)."
+      ]
+    },
+    "master_attention_saliency": {
+      "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+      "commercial_domain": "luxury_fashion",
+      "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+      "platform_benchmark": "meta_feed_4x5",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+      "hook_3s_score": 88.28,
+      "mean_brand_fixation_pct": 31.0,
+      "max_cognitive_clutter_idx": 36.39,
+      "max_saccade_jump_norm": 0.0,
+      "abcd_scorecard": {
+        "attract_score": 88.28,
+        "brand_score": 89.85,
+        "connect_score": 94.0,
+        "direct_score": 93.0,
+        "composite_abcd_score": 90.84,
+        "brand_entry_sec": 1.6,
+        "first_3s_scroll_stop_pct": 81.22
+      },
+      "pretest_verdict": "pretest_cleared",
+      "all_attention_cleared": true,
+      "scene_specs": [
+        {
+          "scene_number": 1,
+          "platform_benchmark": "meta_feed_4x5",
+          "hook_3s_score": 88.28,
+          "brand_fixation_pct": 31.0,
+          "cognitive_clutter_idx": 36.39,
+          "saccade_jump_norm": 0.0,
+          "focal_x_norm": 0.48,
+          "focal_y_norm": 0.44,
+          "primary_zone": "talent_gaze_face",
+          "audio_onset_sec": 0.25,
+          "super_word_count": 3,
+          "pretest_verdict": "pretest_cleared",
+          "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+          "notes": "Cleared meta_feed_4x5: hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00, focal=(0.48,0.44)."
+        },
+        {
+          "scene_number": 2,
+          "platform_benchmark": "meta_feed_4x5",
+          "hook_3s_score": 88.28,
+          "brand_fixation_pct": 31.0,
+          "cognitive_clutter_idx": 36.39,
+          "saccade_jump_norm": 0.0,
+          "focal_x_norm": 0.48,
+          "focal_y_norm": 0.44,
+          "primary_zone": "talent_gaze_face",
+          "audio_onset_sec": 0.25,
+          "super_word_count": 3,
+          "pretest_verdict": "pretest_cleared",
+          "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+          "notes": "Cleared meta_feed_4x5: hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00, focal=(0.48,0.44)."
+        }
+      ],
+      "fixation_points": [
+        {
+          "scene_number": 1,
+          "timecode_smpte": "01:00:01:00",
+          "x_norm": 0.48,
+          "y_norm": 0.44,
+          "fixation_weight_pct": 42.0,
+          "zone": "talent_gaze_face",
+          "in_9x16_safe_zone": true,
+          "label": "SC01 Primary talent_gaze_face"
+        },
+        {
+          "scene_number": 1,
+          "timecode_smpte": "01:00:03:00",
+          "x_norm": 0.54,
+          "y_norm": 0.52,
+          "fixation_weight_pct": 31.0,
+          "zone": "hero_sku_packshot",
+          "in_9x16_safe_zone": true,
+          "label": "SC01 Brand SKU Lock"
+        },
+        {
+          "scene_number": 2,
+          "timecode_smpte": "01:00:06:00",
+          "x_norm": 0.48,
+          "y_norm": 0.44,
+          "fixation_weight_pct": 42.0,
+          "zone": "talent_gaze_face",
+          "in_9x16_safe_zone": true,
+          "label": "SC02 Primary talent_gaze_face"
+        },
+        {
+          "scene_number": 2,
+          "timecode_smpte": "01:00:08:00",
+          "x_norm": 0.54,
+          "y_norm": 0.52,
+          "fixation_weight_pct": 31.0,
+          "zone": "hero_sku_packshot",
+          "in_9x16_safe_zone": true,
+          "label": "SC02 Brand SKU Lock"
+        }
+      ],
+      "optimization_notes": [
+        "All 2 scenes cleared meta_feed_4x5 pre-test (3s hook=88.3, mean brand fixation=31.0%, ABCD=90.8)."
+      ]
     }
   },
   "storyboard_html_path": "examples/minimalist_luxury_2_0/storyboard_preview.html",
@@ -21247,7 +21593,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC01 | cues=1 | max_wpm=150.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC01 | take=SC01_T2 | seed=1644193087 | qa=98.1 | status=qa_passed]",
@@ -21265,7 +21611,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=11.9 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-aa3efc42 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-257c2943 | SC01 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=exterior_urban | SC01 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]",
@@ -21326,6 +21672,12 @@
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC01 | direct=$175,840.10 | po=$112,109.17 | qual=$73,165.21 | tranche=award_pre_prod_50]",
+        "stunt_sfx_compliant": true,
+        "stunt_sfx_reward": 1.0,
+        "stunt_sfx_descriptor": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+        "attention_saliency_compliant": true,
+        "attention_saliency_reward": 1.0,
+        "attention_saliency_descriptor": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -21375,7 +21727,9 @@
       "temporal_identity_compliant": true,
       "crew_payroll_compliant": true,
       "packshot_lookdev_compliant": true,
-      "production_finance_compliant": true
+      "production_finance_compliant": true,
+      "stunt_sfx_compliant": true,
+      "attention_saliency_compliant": true
     },
     {
       "scene_index": 2,
@@ -21459,7 +21813,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Minimalist Luxury Haute Couture]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=3e992b13c38f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=2a3f85dc5c6f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC02 | take=SC02_T2 | seed=1726417881 | qa=98.2 | status=qa_passed]",
@@ -21477,7 +21831,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC02 | std=p3_d65 | avg_ire=12.4 | dE2000=1.21 | ev_delta=+0.05EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-aa3efc42 | SC02 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-257c2943 | SC02 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=exterior_urban | SC02 | window=16:00 - 18:00 | noise=43.3dBA | load=121.9kW | permit=standard_municipal_5day]",
@@ -21538,6 +21892,12 @@
         "production_finance_compliant": true,
         "production_finance_reward": 1.0,
         "production_finance_descriptor": "[FINANCE_LEDGER: SC02 | direct=$199,818.29 | po=$127,396.78 | qual=$83,142.29 | tranche=award_pre_prod_50]",
+        "stunt_sfx_compliant": true,
+        "stunt_sfx_reward": 1.0,
+        "stunt_sfx_descriptor": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+        "attention_saliency_compliant": true,
+        "attention_saliency_reward": 1.0,
+        "attention_saliency_descriptor": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
         "shutter_angle_compliant": true,
         "shutter_angle_descriptor": "180.0° shutter",
         "shutter_angle_reward": 5.0,
@@ -21586,14 +21946,16 @@
       "temporal_identity_compliant": true,
       "crew_payroll_compliant": true,
       "packshot_lookdev_compliant": true,
-      "production_finance_compliant": true
+      "production_finance_compliant": true,
+      "stunt_sfx_compliant": true,
+      "attention_saliency_compliant": true
     }
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "0e13f110-02d8-4954-80ba-52f2cd9a0725",
+    "session_id": "425c1988-5cd2-4c76-8f22-6cc9989acdc3",
     "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-    "timestamp": "2026-12-08T15:17:47.488329+00:00",
+    "timestamp": "2026-12-09T11:13:12.499509+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -21603,62 +21965,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-08T15:17:47.488349+00:00",
-        "end_time": "2026-12-08T15:17:47.488928+00:00",
-        "duration_ms": 0.58,
+        "start_time": "2026-12-09T11:13:12.499532+00:00",
+        "end_time": "2026-12-09T11:13:12.500170+00:00",
+        "duration_ms": 0.64,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-08T15:17:47.488961+00:00",
-        "end_time": "2026-12-08T15:17:47.530029+00:00",
-        "duration_ms": 41.07,
+        "start_time": "2026-12-09T11:13:12.500207+00:00",
+        "end_time": "2026-12-09T11:13:12.549578+00:00",
+        "duration_ms": 49.37,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-08T15:17:47.530292+00:00",
-        "end_time": "2026-12-08T15:17:47.532004+00:00",
-        "duration_ms": 1.71,
+        "start_time": "2026-12-09T11:13:12.549885+00:00",
+        "end_time": "2026-12-09T11:13:12.551695+00:00",
+        "duration_ms": 1.81,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-08T15:17:47.532033+00:00",
-        "end_time": "2026-12-08T15:17:47.532828+00:00",
-        "duration_ms": 0.79,
+        "start_time": "2026-12-09T11:13:12.551722+00:00",
+        "end_time": "2026-12-09T11:13:12.552575+00:00",
+        "duration_ms": 0.85,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-08T15:17:47.532840+00:00",
-        "end_time": "2026-12-08T15:17:47.555543+00:00",
-        "duration_ms": 22.7,
+        "start_time": "2026-12-09T11:13:12.552588+00:00",
+        "end_time": "2026-12-09T11:13:12.566822+00:00",
+        "duration_ms": 14.23,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-08T15:17:47.555573+00:00",
-        "end_time": "2026-12-08T15:17:47.555582+00:00",
+        "start_time": "2026-12-09T11:13:12.566850+00:00",
+        "end_time": "2026-12-09T11:13:12.566857+00:00",
         "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-08T15:17:47.555589+00:00",
-        "end_time": "2026-12-08T15:17:47.721099+00:00",
-        "duration_ms": 165.51,
+        "start_time": "2026-12-09T11:13:12.566864+00:00",
+        "end_time": "2026-12-09T11:13:12.643739+00:00",
+        "duration_ms": 76.87,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-08T15:17:48.058468+00:00",
-        "end_time": "2026-12-08T15:17:48.404996+00:00",
-        "duration_ms": 346.53,
+        "start_time": "2026-12-09T11:13:12.989120+00:00",
+        "end_time": "2026-12-09T11:13:13.341141+00:00",
+        "duration_ms": 352.02,
         "details": {}
       }
     ],
-    "total_duration_ms": 578.9,
+    "total_duration_ms": 495.8,
     "audit_summary": {
       "estimated_total_compute_usd": 5.293,
       "render_budget_ceiling_usd": 50.0,
@@ -21684,10 +22046,10 @@
       "mean_delta_e_2000": 1.21,
       "max_exposure_jump_stops": 0.05,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-aa3efc42 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]",
-      "archive_bag_id": "bag-aa3efc42",
-      "archive_verified_count": 226,
-      "archive_payload_bytes": 787878,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-257c2943 | SC01 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]",
+      "archive_bag_id": "bag-257c2943",
+      "archive_verified_count": 234,
+      "archive_payload_bytes": 817807,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=exterior_urban | SC01 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]",
       "location_peak_power_kw": 121.93,
@@ -21793,7 +22155,19 @@
       "finance_aicp_margin_pct": 36.24,
       "finance_milestone_trough_usd": 92026.82,
       "finance_tax_rebate_usd": 38358.41,
-      "finance_liquidity_ok": true
+      "finance_liquidity_ok": true,
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "stunt_rig_count": 2,
+      "stunt_min_wll_safety_factor": 25.1,
+      "stunt_max_stopping_dist_m": 0.0,
+      "stunt_haze_mg_m3": 1.0,
+      "stunt_physics_cleared": true,
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+      "attention_hook_3s_score": 88.28,
+      "attention_brand_fixation_pct": 31.0,
+      "attention_max_clutter_idx": 36.39,
+      "attention_abcd_score": 90.84,
+      "attention_pretest_passed": true
     },
     "metadata": {
       "estimated_total_compute_usd": 5.293,
@@ -21820,10 +22194,10 @@
       "mean_delta_e_2000": 1.21,
       "max_exposure_jump_stops": 0.05,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-aa3efc42 | SC01 | tier=studio_lto_perpetual | assets=226 | oxum=787878.226 | ready=true]",
-      "archive_bag_id": "bag-aa3efc42",
-      "archive_verified_count": 226,
-      "archive_payload_bytes": 787878,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-257c2943 | SC01 | tier=studio_lto_perpetual | assets=234 | oxum=817807.234 | ready=true]",
+      "archive_bag_id": "bag-257c2943",
+      "archive_verified_count": 234,
+      "archive_payload_bytes": 817807,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=exterior_urban | SC01 | window=16:00 - 18:00 | noise=42.5dBA | load=121.9kW | permit=standard_municipal_5day]",
       "location_peak_power_kw": 121.93,
@@ -21929,13 +22303,25 @@
       "finance_aicp_margin_pct": 36.24,
       "finance_milestone_trough_usd": 92026.82,
       "finance_tax_rebate_usd": 38358.41,
-      "finance_liquidity_ok": true
+      "finance_liquidity_ok": true,
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "stunt_rig_count": 2,
+      "stunt_min_wll_safety_factor": 25.1,
+      "stunt_max_stopping_dist_m": 0.0,
+      "stunt_haze_mg_m3": 1.0,
+      "stunt_physics_cleared": true,
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+      "attention_hook_3s_score": 88.28,
+      "attention_brand_fixation_pct": 31.0,
+      "attention_max_clutter_idx": 36.39,
+      "attention_abcd_score": 90.84,
+      "attention_pretest_passed": true
     },
     "artifact_checksums": {
-      "production_bundle.json": "d559615c8cf0d3819c3622a4a44a8c949d5c01430efee3d67e2ca4ebefd176dd",
-      "storyboard_preview.html": "001baa4da4a391a0eadabead17a41d75d45e154e96993ffe3fa36b77acc28941",
-      "council_report.json": "e9b7c7c82f667ab63379b20d96764fa1e1afa400162e51a8f9bd8660109f492c",
-      "council_report.md": "1c52c68dabc64f94528b90b8ce73f9b91954ba147dd2732c1cdf3da22f0aa1bb",
+      "production_bundle.json": "6a1f57ffade93b027508dc732aa1bf3c38aa22f1b3f1f07dc6b558b469d68f8a",
+      "storyboard_preview.html": "5f493f0ccf13271f9de2a300dc79808a01582ab2d2553276819cf5c4d17931e0",
+      "council_report.json": "1ee6d32e1ebe88b2d5c119acccee435bd15a7dcc08d913ef2afec07ea6a6730a",
+      "council_report.md": "7b752916c207f86b3614e542b80f4bf45b1d4d5b858e3ec54a9ddecfd59ea9bd",
       "timeline.edl": "538ff58cb0f0dac4117bcda21ed6618d006a8e32150b3d9afbd0e9f23145cd7f",
       "sequence.fcpxml": "74b9ed1e5a6dffb05a95f9a0e4006756adc43adc7ca104a2a23de610ea821db9",
       "shot_list.csv": "3d2cb0835a542a6a34520e631da55b1073278f3dfead2f6e29aa0f95c901a21a",
@@ -21973,9 +22359,9 @@
       "openexr_channel_manifest.json": "36447820fb2921d6b8ba5b8f817225f46987602c5dc0a779641a43c2b20505f9",
       "vfx_compositing_manifest.json": "36447820fb2921d6b8ba5b8f817225f46987602c5dc0a779641a43c2b20505f9",
       "cryptomatte_manifest.json": "b80750fd975f7d0a73816b2a54585c832eb551d89e1864ce210ad539aff0384c",
-      "nuke_composite.nk": "3f6c9d1f9a9075b8c2966aaca5e6da57370ff47644f595693e5486c8a7e5e42c",
-      "nuke_composite_template.nk": "3f6c9d1f9a9075b8c2966aaca5e6da57370ff47644f595693e5486c8a7e5e42c",
-      "nuke_comp_script.nk": "3f6c9d1f9a9075b8c2966aaca5e6da57370ff47644f595693e5486c8a7e5e42c",
+      "nuke_composite.nk": "7e644db93e64240bce0c6fb51b68e40972ca5752e53beff911175e54262665c4",
+      "nuke_composite_template.nk": "7e644db93e64240bce0c6fb51b68e40972ca5752e53beff911175e54262665c4",
+      "nuke_comp_script.nk": "7e644db93e64240bce0c6fb51b68e40972ca5752e53beff911175e54262665c4",
       "hdr10_metadata.json": "e98bc602ce8ee330f51966eab9c9aebb311d544a1ecbc61c8eabe828f008f9cf",
       "hlg_broadcast.xml": "10179bc12c65e1a84fdb527ffaf3cf395b13f89d0283b4ba5ee7b9187d0fb235",
       "resolve_hdr_rcm.xml": "78f6e7cebe11909a9f4ba05608f69441c987b0c72f96106bba2075f9117e6003",
@@ -21987,12 +22373,12 @@
       "film_emulation_spec.json": "dacf2f9453598ba9d505ce6ead0fbf426431828c7f23a79563d94e15bf888eda",
       "film_stock_shader.dctl": "5c1af26c9e396cac2a5cdbf95ffc95157ce1d4b3f22c89359945f25febd4c109",
       "film_stock.ale": "722e0ebc63bfb37fef32a7ee619318492f8d8f0bfefabcc614ac4f899529869e",
-      "slate_manifest.json": "3385f31afb897f2aa22892efa599b9630433625a63e40c06b2c7ff9ba32e44e0",
-      "asc_mhl_manifest.xml": "4bb5ceeae5dfe9fd9ff53d210eba3d0c939a908a67c165bf85ffde7b6f8eccb8",
+      "slate_manifest.json": "e6a66e1fe9b88e0c42f757fa6200cb8ff07b619b817e915a5526fdfda87ad423",
+      "asc_mhl_manifest.xml": "6f49ee5ff1da25f150cc3619605781c8a84639f4890dfc205d90a004a7a7d861",
       "clapper_slate_log.csv": "9dfbfb862ec8ead4cef7559abdf602c0885967e7eb2935f4ec5d4bd02c50ffe4",
       "sound_sync.ale": "e0bf8ddbf25666c70e6a7a09c099b4891d726f2ce0cb8f07eb20e2676665f713",
       "flight_path.kml": "7f24ba3ffc75fe85f2a2cea52196755858ae8da40f37c78808a9e87beacdedff",
-      "flight_waypoints.gpx": "eacaac885a78681a418761b39e80829171ed4e8dd501dd3b8c8cd5b5fe79c147",
+      "flight_waypoints.gpx": "93bc3ec00ab84c439a193c77ca2dfec724b4426d969bdfac927f3ec798f4fae4",
       "drone_flight_sheet.csv": "9d59f753d04dd2f75f9cb2b119cbdf225692f02e543053210b92fa72d38fedba",
       "drone_flight_sheet.md": "f29853c440d7d6fde53f4013c41bb6dd2eb1816826f78bbb5ad46abc7a6e9a9f",
       "drone_flight_manifest.json": "1cea390b28b42b5361e06f27838395c49fa42117ee36a8758918e946ee435f39",
@@ -22015,8 +22401,8 @@
       "review_notes_frameio.json": "1dc5894d73b48581c60542b06a2483b7c0b2d9683302af670b7cad582b3ebc13",
       "review_notes.csv": "67f2c9f680db71868c1a42a66e3beec1935176494d9e06239272a46ab9b86660",
       "client_signoff_report.md": "ca2d58a1addb43dbf0108236e7f2d0f699bdd5cdfec040559a2d84c0d1331038",
-      "c2pa_manifest.json": "9806057e027c22acb681713094ca91148783ef8bc22e286e10e81c540d8d1d00",
-      "ai_disclosure_certificate.md": "02ecc87331907aace6debe00b10e81afc665a71c76e9086aa78aceb0856604a7",
+      "c2pa_manifest.json": "ab0d5871b4cc244e796c21c31b81c76a6ff6b5bcba7652ff85dc3f2189362787",
+      "ai_disclosure_certificate.md": "9511c42a8d899b58a09b7c8f5003fcbce4993ad45ed15e788ed16197d17c680f",
       "likeness_consent_ledger.csv": "39b9c14d1e89fc628eea40c967c0112b3e8b97d9e7ef889c1f1833be692bf3ba",
       "safety_bulletin.md": "9b122f1db430e2b10fd7d43c382f6ffc3f91dead70e48e8648d86c67a06fe836",
       "safety_jsa_matrix.csv": "41bf602fd385e9c07dfb8bcddf099163a7c2a1e4e127d9446934451a2dc054a8",
@@ -22042,18 +22428,18 @@
       "motion_graphics_mogrt.json": "7d23b47fe45a2cd3b62809e726cd91991884500c1a066bb8f1b01c0fff8d074e",
       "broadcast_supers.ass": "5d8a0461732d8a9248aa8cbd85ddab0e57528fc6f685ffe442d89dff5aa9ae25",
       "brand_endcard_spec.md": "391e9b05d372272fd69760ea4c952d83f6145f5c497b6998eab3992df3526109",
-      "production_timeline.otio": "3e992b13c38f95feb0d82158a96281d0d3fe0189bab4a10846d891fe9d1b6724",
-      "coherence_matrix.json": "90c6aa95d1859c7a944ea43b488e2298868745e62ef27a9adab83046add204d0",
-      "coherence_readiness_report.md": "7f0ef2926eb6a434f01deeb584426e3c4309af78a13deffc68e43eed0dc2ae7f",
+      "production_timeline.otio": "2a3f85dc5c6f9572dbff9dd48fa383db6dba6f9ea76f420a404e5e523c2b1f21",
+      "coherence_matrix.json": "32f00a2f69e37657eadfce12e655de7de589ec4d553e0f27b96d691dca9ca82e",
+      "coherence_readiness_report.md": "96b74bbbbc580ea0a2ac7fb77ef2f7b6bc9aa431ec8cc4fab727f9f55af7e2c7",
       "render_job_manifest.json": "56e9b8324f4af4fd010869d12d86d759cad30bc5a2f2b9154c3ca77bce9493a3",
       "take_qa_scorecard.csv": "685227d8f40b62f2a2a892f796541a6835fb6ae1688251cde3bc4df4473afffe",
       "rough_cut_assembly.sh": "b0ab75f29aaced37bcf71a31cda17063053a503c79163c299e12590e52774e6c",
       "director_treatment_lookbook.html": "24e06783f447b125a0e6bdb91ff1fd7125c3ee86ee7b46abcffc0e5a8f1435e6",
       "director_treatment_brief.md": "7a2c59e3f69901286969961d0426621055d6a5bd6224a4544dff3a95746bd839",
       "pitch_treatment_manifest.json": "04892d2ffd3d095a50e72f88c5bab9df96c46509665c2ae97e95c3a7f1aa3744",
-      "ASSETMAP.xml": "e9471ad4bc6cff34665608545280661dac07c59c1fabece2be36b00d8f90fed0",
-      "PKL.xml": "6fbf1b2b3ddd977c9fdc6bf3d5adc5f6c8d771343c9f22669315efaa80e3b8cf",
-      "CPL_master.xml": "b2530b70b8b356bd84f8cc3e129930901b62773b4b4f1793127b6869a3a7d618",
+      "ASSETMAP.xml": "d21072dd2dc3ad833abf35fd8249f9e4ffd523920b5f0b4f97b8e15cf188c287",
+      "PKL.xml": "c40ddc3ffd252ea8da6374e1450790b639686702c6d68ba9ec2884283f170c10",
+      "CPL_master.xml": "0fc64c02c2472b6bfc9c6d84953ddfd7cfd741c83372eaba2a33152079bbd5aa",
       "imf_dcp_manifest.json": "7ab18460ed48c1a4ca804238b6f45536f5a9549ea1acc99e2eb3c56a3281ab14",
       "dcp_cpl_spec.md": "65e8ba508d3f66a97340a5d66f7c2fa1034dfd2a094540628e813d20d7f19079",
       "voice_casting_script.json": "64932a05f45bfee6cbea6d90c39ff94b75464f0e1e262aef09a50e9efe4f4791",
@@ -22062,11 +22448,11 @@
       "color_continuity_scopes.json": "1cff9d6f0fc2de4bfff6ab079e4966be8932dffb6a1f0c0d8e9b18b0ea3a43d9",
       "shot_match_cdl_deltas.csv": "8164b25124941dbc88b7cab01e5242cb8ce4b8d46ce1cadb43a30943f134b0aa",
       "finishing_scopes_qc.md": "366460de361093204bb341d8b1bf33cb2b1cc0f9ec01fcdd4c580040e4f5b73e",
-      "archive_vault_manifest.json": "e7cfd0e1c665ac9e6e9eb22e8fdde23d75681b4dc40f2e2e30d0a30f42eeff48",
+      "archive_vault_manifest.json": "6a1ab660fa3942a433fc48781212102715f9141874e073f6f4fffefa97b3e858",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "0852218137bd56d957dee8a60fa00d06d32ce801edd0fdb4e54d0c9e46887fb7",
-      "manifest-sha256.txt": "d6efd8488f657f378575bc3caa0bc6380947f98f11d3bce886888b8f9b2231df",
-      "agency_delivery_readme.md": "da702a6dda7d020827ad2879d70eadfd19dedb110ba3160d312d4f02e4c3c890",
+      "bag-info.txt": "08fb3a63b1b488778d3942e66da2820dcabe8bcc60f2ec1cfeb6bc118e4e8982",
+      "manifest-sha256.txt": "82fd072fc8da9d8b2070f0b5bb57c9b4317158fed2f997d3cbd37788fa7232f6",
+      "agency_delivery_readme.md": "62df2934e3f94247359460ac8b6f0f08152e2f2889ca8acc7b00bf0be901a5c4",
       "location_scout_manifest.json": "388c3be0d318de76cdfe89b6a428b45f2764097e809c181c330282ad80cbe198",
       "solar_shoot_windows.csv": "4d5f41ad47333f0d515c4b24271bfc707968a42790b476ca2c9778e5992eb444",
       "tech_scout_report.md": "604549233b40b9cbcdaeea834c9f90ea9c7b24678278f795f43b6f3e81127c03",
@@ -22077,41 +22463,41 @@
       "camera_track_solve.chan": "e0108d075ea97db9a96d7dfefe9ee66490e0c3020bc9e1a0d46055dbd7f57314",
       "lens_distortion_table.csv": "27ea60402afc29cb783b5369adf0107d45a1f0a853b0e9b473749b4c99f40806",
       "lens_grid_stmap_report.md": "7681ebacb708144432bb04f91edb27815a60fd40c0a88954b55f798c0e2cc071",
-      "prompt_ab_benchmark.json": "c2a4b9525f1d730c3704a09dbb6de73878a1c38d2e3e9847382abb67df31cb98",
+      "prompt_ab_benchmark.json": "f3c347634abd0f355b996b52abfce0351f764c8eed37d72b5dfcc4bf1cabcf1f",
       "prompt_variant_matrix.csv": "d5907ed256e7d23b5a132348497a4e1b7c66ba5a568c61402c2b68d5f3a8c113",
-      "prompt_coherence_report.md": "c0750b9247aeba52dcd2238349bc83b24611d104744fc9e6237ef8eeeebe6b60",
-      "dailies_c2c_manifest.json": "8c2320e500947d8941173b3e9509adcaf095c28cd1274ad50adc08cbf81c1cee",
+      "prompt_coherence_report.md": "b535053eb85cd59dcf82c2919b1c5b31d806bb472a7c68339b4f2d9e7b068120",
+      "dailies_c2c_manifest.json": "cb898bc2d27cc46a48422114fe3f1bc59944f1bfe37db50a576d5ae95ef956f6",
       "camera_sound_report.csv": "1852ab063e8f6229e68207a1d0542336d7afef8726268bf2b4137f7360b7c42b",
-      "script_supervisor_facing_pages.md": "ecdfaf89abba38a4bfa6cac068cbe3e22ec9636c4cf5a09842a4c4ad03dbbeed",
+      "script_supervisor_facing_pages.md": "1129c19e2be3571d4c7c8d52819e41ebcdbce63986b54d5e67ca826642e59be5",
       "daily_progress_report.md": "76ce296f3c96079ef681a70c139b51c8ddf092456cbdd4a1d8a5a3bb6f0f90c0",
-      "foley_me_manifest.json": "252ef2372ce95470f4bffb4e91b62ff044a14d66786938741c242e86722efc55",
+      "foley_me_manifest.json": "51aa4ff083e3c7661c73553f355972fa72b8ee44256cd1f832f8f0798a51cdbb",
       "foley_cue_sheet.csv": "da44c4c8e41a69ab2482314bd85e497fccd052be1c76b316cb6076409e9aac25",
       "daw_track_sheet.csv": "31b2bf5eb43d252b57d5916493f5399b10c33ba4aeb4c70a6e9c82209fa0bda0",
-      "me_international_qc_report.md": "74a8efd07faee3f0fddb752e1740932398d6970e44ffe5865d998230a7772df4",
-      "rights_claims_manifest.json": "58e186cc6da8bc15742382a5a53692e83d9bf97e25c88753e57fd73ea24fd7f9",
+      "me_international_qc_report.md": "e2c41b40c3d6d15fd91e08a74d817712606803f6f6d02c360f71f3d4108059dd",
+      "rights_claims_manifest.json": "7903e984ba34a53603baf6167ea1564168a54855c5a1c097a1ee4a8268f063c3",
       "legal_supers_clearance.csv": "b9c3bb7d03e7cb17bf377500f9138c490fa687e9f475e80facf4fb2c59b5a7de",
       "music_talent_licensing_schedule.csv": "ee2614a602cbd9ad433fe32e9a0f8f1c251457d00637269449e3c68a547867d8",
-      "bla_clearcast_compliance_report.md": "2beada91cd897e8614d3959e243dacda0318e5097472d2c63235ff2003644370",
-      "power_dmx_sustainability.json": "c5eb527d518db4d7cfebeb498145c4108b62119d75edba8ca13b948b8ee36bb0",
+      "bla_clearcast_compliance_report.md": "67aeb64badb1f9e7ff5d4c26a1c4de2ca6f7fd3dfc69d36532b756fc985af9e8",
+      "power_dmx_sustainability.json": "f19a4abe6f3b7759394915f637866dae33bc7a15b9e35a15e15196c1dd5f2e01",
       "dmx512_universe_patch.csv": "4c0ae1f73d6a2d63202e2eca12527cbd916532e9cce4dccb6e2ababd34f7d094",
       "power_load_phase_schedule.csv": "203705ed419d19444753613926e4e5345ddc0ee6020bac3a706d9a113e37d4b7",
-      "green_production_carbon_audit.md": "48c1ace434dd7cc6f40b3b729c45381a8b3cf8c7b4bc730967cb08ec17200d1c",
-      "vfx_turnover_manifest.json": "23ec4867585ddfdc52a914433deb477ab6eff7abdcf7ff059c9f2f2003400ca4",
+      "green_production_carbon_audit.md": "c44700c7d6d35d8516941e08fd001b05c11a829dfba0c59a6d72a31762f7eeee",
+      "vfx_turnover_manifest.json": "3be66cca2f19b09e8b9ac343af10ad2bb2efd5d2d90c0cad4e57bed50d73d598",
       "vfx_pull_list.ale": "e8a95e492d027e00c9c08643a59f1150b168771e5bedba4f9225c2a6682f8376",
       "vfx_shotgrid_bids.csv": "880419f1089b1d6c5ba7f9a1bd4c1d6b7af4da510dd79be0590b8c6a2bd49adc",
-      "vfx_turnover_brief.md": "64f3ea04c057258204eae76a0e8fac944941ea981009e1676b776376530d6364",
-      "insurance_wrap_manifest.json": "54f228e4739e7699f7a65b0815e51f03ddbf10d76dbbf4fb98f86d6a39900955",
+      "vfx_turnover_brief.md": "cf5c55c3477d70860ad116bb66a4c9d7a5dcdb26062c59723900791518d68a39",
+      "insurance_wrap_manifest.json": "fddb867967d1a20da47c7062b4b5920588dabba986c4eff962110fe9647a7555",
       "wrap_actuals_variance.csv": "d2d9b9bc7938faed79daea8e24760167aec700b30f7854af893d5d106e8c0772",
-      "guild_fringe_coi_checklist.md": "54b781b3998f01c662a4df54e2548a80f8a9c0dc1235326f13694485e1f6a407",
-      "editorial_conform_manifest.json": "2aa7f31b859d3b2893c5462266d92ba9c2dc185121499ae2ad6bae056c10c6c4",
-      "vast_4_2_ad_tag.xml": "13c7413efdddf11229b16f1b75110e0ff2227a7cf4fe30b6b625b48c2a98a418",
+      "guild_fringe_coi_checklist.md": "5bb7fa9880a6503c19e7e5fc5576e0dd17178b5dbed4a7393781d0e1d10c4e05",
+      "editorial_conform_manifest.json": "b775f20b890aa1bdf4fb6ed75cb0303f1b833d6cd010b718a9699bda708e323b",
+      "vast_4_2_ad_tag.xml": "09a34d5408f76e9bb15f7cde0d3a83c26a2964842c124b975064470a5e8f90e4",
       "conform_reconciliation_edl.edl": "12df2353ed42c2d03d7c436c725898561b5869e3fdf6729011a0674be23e5dcb",
       "channel_trafficking_matrix.csv": "6d0ecfad1dd39c2d6d742eac1f6f0cca000d035bd572251826b7365a0f0cc10c",
-      "editorial_conform_brief.md": "282248287a790c1eb9e564c519fbc07d9c82effe5acf40035b96ea8e91b28d75",
-      "brand_revision_manifest.json": "a1ebff609dbc61fc07cbb92a563f147790730444b5b00c836a05b4a8d9fcd4f2",
+      "editorial_conform_brief.md": "8a4065c9537b50a30f03ba26c0c8e76b4987a97d0ed2db423b45a886ccf24280",
+      "brand_revision_manifest.json": "175f4450918e1e52b215e8d4f5b5c39bd0740c94117672398121da8b8d285036",
       "brand_safety_scorecard.csv": "2e65262db8687edc2039007bac5bd2104165d7ca8e70e51215db1c8fd5988de9",
-      "revision_patch_audit.md": "19615cd298e55d97a3f7181455e561e21d177973609ebeb1bd389280142b6f5a",
-      "revision_patch_bundle.patch.json": "0a01ae5a1f45c50a70afb98ff3a5be2e398d766f4d880100d3440c684cb2093b",
+      "revision_patch_audit.md": "60548dde6fa8481dc1fcf1a26ff309189f70a08ebc8b8359d8687972990a0507",
+      "revision_patch_bundle.patch.json": "ffdb1cabacd36ef00eeffd29e932b65893112747f6be3c0dd53251459405f383",
       "dco_campaign_matrix.json": "494371f00e6490843b3f71a031c916404c7d55844f709353c88c05819881bb21",
       "dco_trafficking_feed.csv": "542d836467886a60ec5c79cf76932cae79e4c55ea020345a6d1f47b1d5d49f00",
       "dco_variant_assembly.fcpxml": "cbd6e4c9f0478deee4a2f030dbd4756aed9ce23d4955c8ff39495aaaea0853e0",
@@ -22145,7 +22531,15 @@
       "milestone_invoice_schedule.csv": "ef14c1c7bfe249250b8bc4a56786af078bc5183f5fb2f0747b64a324d6f888cf",
       "cashflow_ledger_qbo.iif": "3917935e3faf7503be418674ea91a36c52e156aef99e131157797a92b7917836",
       "tax_incentive_rebate_report.md": "f94931f04723ba568e542e1958c1f5005e2a61cdf264ceed772247a0c986e3b8",
-      "council_audit_report.json": "e9b7c7c82f667ab63379b20d96764fa1e1afa400162e51a8f9bd8660109f492c",
+      "stunt_sfx_manifest.json": "905462f2451f77a4539b7df6609eec90018eb9990da75aa5e042276cdb6ef372",
+      "rigging_load_physics.csv": "169569ff931c7708e5a1dea3c945b1dcebef03a98fbb5aa8064333eff1cdf7a4",
+      "sfx_cue_trigger_sheet.csv": "e4bab18f4fe1d5ef0ec353d9eb16fc490e457f82b67caf899cfb4a82f1b3c5cf",
+      "stunt_coordinator_tech_plan.md": "ecce6b9a62765beffca2835e36f6484d6c213354864362d33d466a94392dc38b",
+      "attention_saliency_manifest.json": "79f4fd1974fa742ea43877212e75376f9861ef65c2ac7aee9b5b345aba4f8144",
+      "saliency_fixation_heatmap.csv": "36d3c3aa8ca827e594044307a84c6d5f185d358410e38942805846c9de34d5f1",
+      "abcd_hook_scorecard.csv": "3a89ac5a1cfbaca55546e25e9be5b8992415c5447bb71d675cbc6e4fde1f1f8f",
+      "creative_attention_brief.md": "6b4155b3bf19a290a326e72d5fcf414294502908aeebc8d6b30de22067493c11",
+      "council_audit_report.json": "1ee6d32e1ebe88b2d5c119acccee435bd15a7dcc08d913ef2afec07ea6a6730a",
       "storyboards/anchor1_character_turnaround.svg": "755b580bc8708343824f964ce4d67d847b7e630be03c1968a9a1f273c6f252f6",
       "storyboards/anchor2_environment_master.svg": "794b41dd0b00f6074ba182b1324d2e6d54d0017ce01591676309d5092cfcd6a4",
       "storyboards/anchor3_scene_1_keyframe.svg": "f9b4ed8913c9d5c06020e0354652363a958ef9cb4caed1b32461c88e9fa3303f",
@@ -22165,9 +22559,9 @@
     }
   },
   "council_report": {
-    "version": "2.30.0",
+    "version": "2.31.0",
     "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-    "timestamp": "2026-12-08T15:17:48.396804+00:00",
+    "timestamp": "2026-12-09T11:13:13.334031+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -22918,6 +23312,36 @@
           },
           {
             "severity": "info",
+            "category": "stunt_sfx_delivery",
+            "message": "Stunt Rigging & Practical SFX Physics deliverables verified on disk: stunt_sfx_manifest.json, rigging_load_physics.csv, sfx_cue_trigger_sheet.csv, stunt_coordinator_tech_plan.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "stunt_sfx_artifacts": [
+                "stunt_sfx_manifest.json",
+                "rigging_load_physics.csv",
+                "sfx_cue_trigger_sheet.csv",
+                "stunt_coordinator_tech_plan.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "attention_saliency_delivery",
+            "message": "Creative Attention, Visual Saliency & ABCD deliverables verified on disk: attention_saliency_manifest.json, saliency_fixation_heatmap.csv, abcd_hook_scorecard.csv, creative_attention_brief.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "attention_saliency_artifacts": [
+                "attention_saliency_manifest.json",
+                "saliency_fixation_heatmap.csv",
+                "abcd_hook_scorecard.csv",
+                "creative_attention_brief.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
             "category": "continuity_blocking_schema",
             "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
             "remediation": null,
@@ -23046,13 +23470,13 @@
           {
             "severity": "info",
             "category": "otio_coherence_schema",
-            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=3e992b13c38f..., coherence_score=100.0, shoot_day_ready=True).",
+            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=2a3f85dc5c6f..., coherence_score=100.0, shoot_day_ready=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "schema_version": "OTIO_0.16_COMPAT",
               "track_count": 7,
-              "otio_sha256_prefix": "3e992b13c38f"
+              "otio_sha256_prefix": "2a3f85dc5c6f"
             }
           },
           {
@@ -23119,13 +23543,13 @@
           {
             "severity": "info",
             "category": "archive_vault_schema",
-            "message": "MasterArchiveVaultManifest verified (bag_id=bag-aa3efc42, oxum=787878.226, entries=226 across 6 departments).",
+            "message": "MasterArchiveVaultManifest verified (bag_id=bag-257c2943, oxum=817807.234, entries=234 across 6 departments).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
-              "bag_id": "bag-aa3efc42",
-              "payload_oxum": "787878.226",
-              "entries_count": 226
+              "bag_id": "bag-257c2943",
+              "payload_oxum": "817807.234",
+              "entries_count": 234
             }
           },
           {
@@ -23399,9 +23823,36 @@
               "net_effective_rebate_usd": 38358.41,
               "liquidity_positive": true
             }
+          },
+          {
+            "severity": "info",
+            "category": "stunt_sfx_schema",
+            "message": "MasterStuntSfxManifest verified (scenes=2, rigs=2, min_wll=25.1x, peak_haze=1.00mg/m3, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "rig_count": 2,
+              "min_wll_safety_factor": 25.1,
+              "peak_haze_mg_m3": 1.0,
+              "all_physics_cleared": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "attention_saliency_schema",
+            "message": "MasterAttentionSaliencyManifest verified (scenes=2, hook=88.3, brand_fix=31.0%, clutter=36.4, abcd=90.8, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "hook_3s_score": 88.28,
+              "mean_brand_fixation_pct": 31.0,
+              "max_cognitive_clutter_idx": 36.39,
+              "composite_abcd_score": 90.84,
+              "all_attention_cleared": true
+            }
           }
         ],
-        "summary": "FDE review completed with score 25.0/25.0. 89 findings."
+        "summary": "FDE review completed with score 25.0/25.0. 93 findings."
       },
       {
         "persona": "council-agent-engineer",
@@ -23417,6 +23868,16 @@
             "remediation": null,
             "suggested_fix": null,
             "details": null
+          },
+          {
+            "severity": "info",
+            "category": "stripboard_prompt_token_compliance",
+            "message": "1st AD script breakdown prompt tokens verified across 2/2 scene prompts.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "breakdown_scenes_count": 2
+            }
           },
           {
             "severity": "info",
@@ -23648,7 +24109,7 @@
           {
             "severity": "info",
             "category": "archive_vault_schema_compliance",
-            "message": "RFC 8493 Archive Vault contract verified (bag=bag-aa3efc42, oxum=787878.226, artifacts=226).",
+            "message": "RFC 8493 Archive Vault contract verified (bag=bag-257c2943, oxum=817807.234, artifacts=234).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -23863,6 +24324,38 @@
           },
           {
             "severity": "info",
+            "category": "stunt_sfx_schema_compliance",
+            "message": "Stunt Rigging & Practical SFX Physics contract verified (rigs=2, min_wll=25.1x, peak_haze=1.00mg/m3, max_sync=12.0ms, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "attention_saliency_schema_compliance",
+            "message": "Creative Attention & Visual Saliency contract verified (hook=88.3, brand_fix=31.0%, clutter=36.4, abcd=90.8, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk20_stunt_sfx_coherence",
+            "message": "OTIO CHK-20-STUNT-SFX-SAFETY-COI coherence check passed.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk21_attention_saliency_coherence",
+            "message": "OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check passed.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "audit_report_continuity_and_review_compliance",
             "message": "Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 2 scene(s).",
             "remediation": null,
@@ -24001,6 +24494,14 @@
             "severity": "info",
             "category": "audit_report_packshot_and_production_finance_compliance",
             "message": "Bundle audit_reports verified packshot_lookdev_compliant=True and production_finance_compliant=True across 2 scene(s).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "audit_report_stunt_sfx_and_attention_saliency_compliance",
+            "message": "Bundle audit_reports verified stunt_sfx_compliant=True and attention_saliency_compliant=True across 2 scene(s).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -24750,6 +25251,40 @@
           },
           {
             "severity": "info",
+            "category": "domain_stunt_sfx_calibration",
+            "message": "Stunt Rigging & Practical SFX Physics calibrated for 'luxury_fashion' (rigs=2, min_wll=25.1x, max_stop=0.0m, peak_haze=1.00mg/m3, max_sync=12.0ms, coi_rider=False).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "luxury_fashion",
+              "rig_count": 2,
+              "min_wll_safety_factor": 25.1,
+              "max_stopping_distance_m": 0.0,
+              "peak_haze_mg_m3": 1.0,
+              "max_sync_tolerance_ms": 12.0,
+              "requires_stunt_coi_rider": false,
+              "all_physics_cleared": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_attention_saliency_calibration",
+            "message": "Creative Attention & Visual Saliency calibrated for 'luxury_fashion' (platform=meta_feed_4x5, hook=88.3, brand_fix=31.0%, clutter=36.4, abcd=90.8).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "luxury_fashion",
+              "platform_benchmark": "meta_feed_4x5",
+              "hook_3s_score": 88.28,
+              "mean_brand_fixation_pct": 31.0,
+              "max_cognitive_clutter_idx": 36.39,
+              "max_saccade_jump_norm": 0.0,
+              "composite_abcd_score": 90.84,
+              "all_attention_cleared": true
+            }
+          },
+          {
+            "severity": "info",
             "category": "domain_cross_alignment",
             "message": "Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.",
             "remediation": null,
@@ -25202,6 +25737,22 @@
           },
           {
             "severity": "info",
+            "category": "animatic_stunt_sfx_hud",
+            "message": "Stunt Rigging, Practical SFX Physics & WLL HUD verified (#btn-stunt-sfx-animatic / #modal-stunt-sfx / #stunt-sfx-physics-svg / Command Palette 'stuntsfx' / [F6]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_attention_saliency_hud",
+            "message": "Creative Attention, Visual Saliency & ABCD Hook QA HUD verified (#btn-attention-saliency-animatic / #modal-attention-saliency / #attention-saliency-svg / Command Palette 'attentionsaliency' / [F7]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_cross_cutting_badges_palette",
             "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
             "remediation": null,
@@ -25243,7 +25794,7 @@
           {
             "severity": "info",
             "category": "animatic_hotkey_collision",
-            "message": "Zero duplicate JS keydown hotkey bindings verified across 90 key checks.",
+            "message": "Zero duplicate JS keydown hotkey bindings verified across 92 key checks.",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -25402,6 +25953,14 @@
           },
           {
             "severity": "info",
+            "category": "animatic_hotkeys_stunt_attention",
+            "message": "Stunt Rigging, Practical SFX Physics & WLL HUD [F6], Creative Attention, Visual Saliency & ABCD Hook QA HUD [F7] global keyboard hotkeys verified (v231).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_aicp_real_data",
             "message": "AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).",
             "remediation": null,
@@ -25516,6 +26075,22 @@
             "severity": "info",
             "category": "ux_production_finance_readiness",
             "message": "Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified (milestones=3, pos=7, trough=$92,027, liquidity_ok=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_stunt_sfx_readiness",
+            "message": "Stunt Rigging & Practical SFX Physics UX telemetry verified (rigs=2, cues=2, min_wll=25.1x, peak_haze=1.00mg/m3, max_sync=12.0ms).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_attention_saliency_readiness",
+            "message": "Creative Attention, Visual Saliency & ABCD UX telemetry verified (fixations=4, hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -26681,6 +27256,56 @@
           "omni_director/tools/archive_vault.py",
           "omni_director/tools/html_compiler.py",
           "omni_director/tools/html_hud_v230.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/tools/__init__.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P1",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-061",
+        "title": "Stunt Rigging, Practical SFX Physics & Precision Action Choreography Engine",
+        "problem_statement": "Stunt coordinators, special effects supervisors, and unit production managers for 'Minimalist Luxury Haute Couture Silk Vel' lack a deterministic stunt rigging and practical SFX physics engine that verifies vehicle stopping distances against perimeter setbacks, enforces ANSI E1.47/OSHA Working Load Limit (>= 10.0x WLL) safety factors on overhead/wire rigs, tracks Mode A/Mode B cumulative theatrical haze against the OSHA 5.0 mg/m3 PEL ceiling, and exports SMPTE-locked SFX cue sheets.",
+        "proposed_solution": "Implement StuntDisciplineEnum, PracticalSfxTriggerModeEnum, StuntPhysicsClearanceEnum, RiggingLoadSpec, PracticalSfxCueSpec, SceneStuntSfxSpec, and MasterStuntSfxManifest schemas (master_stunt_sfx / scene.stunt_sfx_spec); omni_director.tools.stunt_sfx_choreography (compute_stopping_distance_m, compute_rigging_wll_safety_factor, compute_cumulative_haze_mg_m3, format_stunt_sfx_token, compile_stunt_sfx_manifest, export_stunt_sfx_json, export_rigging_load_physics_csv, export_sfx_cue_trigger_csv, export_stunt_tech_plan_markdown, export_stunt_sfx_bundle); 6-domain calibration via get_domain_stunt_sfx_profile(); [STUNT_SFX: ...] telemetry token stripping; OTIO CHK-20-STUNT-SFX-SAFETY-COI coherence check; and the Stunt Rigging & Practical SFX Physics HUD (#modal-stunt-sfx, #btn-stunt-sfx-animatic, #stunt-sfx-physics-svg, hotkey 'F6').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/stunt_sfx_choreography.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v231.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/tools/__init__.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-062",
+        "title": "Pre-Flight Creative Attention, Visual Saliency & ABCD Hook-Retention QA Engine",
+        "problem_statement": "Brand strategists, media buyers, and creative directors for 'Minimalist Luxury Haute Couture Silk Vel' lack a deterministic pre-flight creative attention and visual saliency QA engine that scores first-3-second hook retention, locks brand/SKU gaze fixation share (>= 22%), caps visual cognitive clutter (<= 68.0), bounds Mode A/Mode B cut saccade jumps inside 9:16 social safe zones, and compiles YouTube ABCD (Attract, Brand, Connect, Direct) scorecards before shoot day.",
+        "proposed_solution": "Implement AttentionPlatformBenchmarkEnum, SaliencyFocusZoneEnum, AttentionPretestVerdictEnum, SaliencyFixationPointSpec, AbcdScorecardSpec, SceneAttentionSaliencySpec, and MasterAttentionSaliencyManifest schemas (master_attention_saliency / scene.attention_saliency_spec); omni_director.tools.attention_saliency_qa (compute_first_3s_hook_score, compute_saccade_jump_norm, compute_cognitive_clutter_index, evaluate_abcd_pillars, format_attention_saliency_token, compile_attention_saliency_manifest, export_attention_saliency_json, export_saliency_fixation_csv, export_abcd_hook_scorecard_csv, export_creative_attention_markdown, export_attention_saliency_bundle); 6-domain calibration via get_domain_attention_saliency_profile(); [ATTENTION_QA: ...] telemetry token stripping; OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check; and the Creative Attention & Visual Saliency QA HUD (#modal-attention-saliency, #btn-attention-saliency-animatic, #attention-saliency-svg, hotkey 'F7').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/attention_saliency_qa.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v231.py",
           "omni_director/agents/agent.py",
           "omni_director/agents/council.py",
           "omni_director/tools/nle_export.py",

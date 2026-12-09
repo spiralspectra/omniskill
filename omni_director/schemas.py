@@ -1,10 +1,11 @@
 import json
+import math
 from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.30.0"
+__version__ = "2.31.0"
 
 
 class RegimeType(str, Enum):
@@ -3355,6 +3356,8 @@ class CoherenceDomainPairEnum(str, Enum):
     CREW_PAYROLL_VS_AICP_SAFETY = "crew_payroll_vs_aicp_safety"
     PACKSHOT_VS_BRAND_USD_REFRAME = "packshot_vs_brand_usd_reframe"
     FINANCE_ENCUMBRANCE_VS_AICP_LOCATION = "finance_encumbrance_vs_aicp_location"
+    STUNT_SFX_VS_SAFETY_COI = "stunt_sfx_vs_safety_coi"
+    ATTENTION_SALIENCY_VS_PACKSHOT_REFRAME = "attention_saliency_vs_packshot_reframe"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -5633,6 +5636,269 @@ class MasterProductionFinanceManifest(BaseModel):
     scene_allocations: List[SceneFinanceAllocationSpec] = Field(default_factory=list)
 
 
+# ==============================================================================
+# PM-FEAT-061: Precision Stunt Choreography, Practical SFX Rigging Physics & OSHA/ANSI WLL Compliance
+# ==============================================================================
+
+
+class StuntDisciplineEnum(str, Enum):
+    """Primary physical stunt or practical SFX rigging discipline for a commercial scene (PM-FEAT-061)."""
+    PRECISION_DRIVING = "precision_driving"
+    WIRE_RIGGING_STUNT = "wire_rigging_stunt"
+    TABLETOP_FLUID_RIG = "tabletop_fluid_rig"
+    ATMOSPHERIC_WIND_HAZE = "atmospheric_wind_haze"
+    PNEUMATIC_ESD_BENCH = "pneumatic_esd_bench"
+    STRUCTURAL_WATER_WEATHER = "structural_water_weather"
+
+
+class PracticalSfxTriggerModeEnum(str, Enum):
+    """Synchronized firing/actuation protocol for on-set practical SFX cues (PM-FEAT-061)."""
+    DMX_RELAY = "dmx_relay"
+    SMPTE_TIMECODE_PULSE = "smpte_timecode_pulse"
+    PNEUMATIC_SOLENOID = "pneumatic_solenoid"
+    MANUAL_DEADMAN_SWITCH = "manual_deadman_switch"
+
+
+class StuntPhysicsClearanceEnum(str, Enum):
+    """Deterministic engineering physics clearance disposition for stunt & SFX rigging (PM-FEAT-061)."""
+    PHYSICS_CLEARED = "physics_cleared"
+    MARGINAL_REVIEW = "marginal_review"
+    HOLD_RIGGING_VIOLATION = "hold_rigging_violation"
+
+
+def _assert_finite_float(v: float) -> float:
+    if isinstance(v, bool) or not math.isfinite(float(v)):
+        raise ValueError("Float field must be finite (NaN/Inf prohibited)")
+    return float(v)
+
+
+class RiggingLoadSpec(BaseModel):
+    """Individual overhead/wire/rigging load spec with ANSI E1.47 / OSHA WLL safety factor (PM-FEAT-061)."""
+    rig_id: str
+    scene_number: int = Field(..., ge=1)
+    discipline: StuntDisciplineEnum
+    rated_breaking_strength_kn: float
+    dynamic_load_kg: float
+    arrest_g_factor: float = 2.0
+    wll_safety_factor: float
+    wll_compliant: bool
+    anchor_point_label: str
+    notes: str = ""
+
+    @field_validator("rated_breaking_strength_kn", "dynamic_load_kg", "arrest_g_factor", "wll_safety_factor")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+class PracticalSfxCueSpec(BaseModel):
+    """SMPTE-synchronized practical SFX cue (haze, wind, fluid, pneumatic, rain) with exclusion radius (PM-FEAT-061)."""
+    cue_id: str
+    scene_number: int = Field(..., ge=1)
+    effect_type: str
+    trigger_tc_smpte: str
+    trigger_mode: PracticalSfxTriggerModeEnum
+    sync_tolerance_ms: float
+    haze_mg_m3: float = 0.0
+    exclusion_radius_m: float = 3.0
+    notes: str = ""
+
+    @field_validator("sync_tolerance_ms", "haze_mg_m3", "exclusion_radius_m")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+class SceneStuntSfxSpec(BaseModel):
+    """Per-scene stunt physics, vehicle stopping distance, WLL safety factor & haze telemetry (PM-FEAT-061)."""
+    scene_number: int = Field(..., ge=1)
+    discipline: StuntDisciplineEnum
+    vehicle_speed_kmh: float = 0.0
+    surface_friction_mu: float = 0.7
+    stopping_distance_m: float = 0.0
+    perimeter_setback_m: float = 5.0
+    wll_safety_factor: float = 12.0
+    haze_mg_m3: float = 0.0
+    sync_tolerance_ms: float = 12.0
+    clearance_status: StuntPhysicsClearanceEnum
+    stunt_sfx_token: str = ""
+    notes: str = ""
+
+    @field_validator(
+        "vehicle_speed_kmh",
+        "surface_friction_mu",
+        "stopping_distance_m",
+        "perimeter_setback_m",
+        "wll_safety_factor",
+        "haze_mg_m3",
+        "sync_tolerance_ms",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+class MasterStuntSfxManifest(BaseModel):
+    """Master Stunt Rigging, Practical SFX Physics & WLL/OSHA Compliance Manifest (PM-FEAT-061)."""
+    project_title: str
+    commercial_domain: str
+    storytelling_mode: str
+    stunt_sfx_token: str
+    rig_count: int = Field(..., ge=0)
+    min_wll_safety_factor: float
+    max_stopping_distance_m: float
+    peak_haze_mg_m3: float
+    max_sync_tolerance_ms: float = 12.0
+    all_physics_cleared: bool
+    requires_stunt_coi_rider: bool
+    clearance_status: StuntPhysicsClearanceEnum
+    scene_specs: List[SceneStuntSfxSpec] = Field(default_factory=list)
+    rigging_loads: List[RiggingLoadSpec] = Field(default_factory=list)
+    sfx_cues: List[PracticalSfxCueSpec] = Field(default_factory=list)
+    compliance_notes: List[str] = Field(default_factory=list)
+
+    @field_validator(
+        "min_wll_safety_factor",
+        "max_stopping_distance_m",
+        "peak_haze_mg_m3",
+        "max_sync_tolerance_ms",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+# ==============================================================================
+# PM-FEAT-062: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Engine
+# ==============================================================================
+
+
+class AttentionPlatformBenchmarkEnum(str, Enum):
+    """Commercial media platform benchmark profile for attention & ABCD pre-testing (PM-FEAT-062)."""
+    YOUTUBE_ABCD = "youtube_abcd"
+    TIKTOK_REELS_9X16 = "tiktok_reels_9x16"
+    CTV_LIVING_ROOM = "ctv_living_room"
+    META_FEED_4X5 = "meta_feed_4x5"
+    CINEMA_PREROLL = "cinema_preroll"
+
+
+class SaliencyFocusZoneEnum(str, Enum):
+    """Semantic focal zone category for predicted viewer gaze fixation (PM-FEAT-062)."""
+    HERO_SKU_PACKSHOT = "hero_sku_packshot"
+    TALENT_GAZE_FACE = "talent_gaze_face"
+    KINETIC_ACTION_VECTOR = "kinetic_action_vector"
+    TYPOGRAPHY_CTA_SUPER = "typography_cta_super"
+    ARCHITECTURAL_VANISHING_POINT = "architectural_vanishing_point"
+
+
+class AttentionPretestVerdictEnum(str, Enum):
+    """Pre-test attention & hook-retention readiness verdict (PM-FEAT-062)."""
+    PRETEST_CLEARED = "pretest_cleared"
+    OPTIMIZE_HOOK_OR_CLUTTER = "optimize_hook_or_clutter"
+    BLOCKED_LOW_ATTENTION = "blocked_low_attention"
+
+
+class SaliencyFixationPointSpec(BaseModel):
+    """Normalized (x, y) gaze fixation hotspot anchored to scene timecode and 9:16 safe zone (PM-FEAT-062)."""
+    scene_number: int = Field(..., ge=1)
+    timecode_smpte: str
+    x_norm: float
+    y_norm: float
+    fixation_weight_pct: float
+    zone: SaliencyFocusZoneEnum
+    in_9x16_safe_zone: bool = True
+    label: str = ""
+
+    @field_validator("x_norm", "y_norm", "fixation_weight_pct")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+class AbcdScorecardSpec(BaseModel):
+    """YouTube/Commercial ABCD (Attract, Brand, Connect, Direct) creative effectiveness scorecard (PM-FEAT-062)."""
+    attract_score: float
+    brand_score: float
+    connect_score: float
+    direct_score: float
+    composite_abcd_score: float
+    brand_entry_sec: float
+    first_3s_scroll_stop_pct: float
+
+    @field_validator(
+        "attract_score",
+        "brand_score",
+        "connect_score",
+        "direct_score",
+        "composite_abcd_score",
+        "brand_entry_sec",
+        "first_3s_scroll_stop_pct",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+class SceneAttentionSaliencySpec(BaseModel):
+    """Per-scene 3-second hook retention, brand fixation, clutter index & saccade continuity spec (PM-FEAT-062)."""
+    scene_number: int = Field(..., ge=1)
+    platform_benchmark: AttentionPlatformBenchmarkEnum
+    hook_3s_score: float
+    brand_fixation_pct: float
+    cognitive_clutter_idx: float
+    saccade_jump_norm: float
+    focal_x_norm: float
+    focal_y_norm: float
+    primary_zone: SaliencyFocusZoneEnum
+    audio_onset_sec: float = 0.25
+    super_word_count: int = Field(default=3, ge=0)
+    pretest_verdict: AttentionPretestVerdictEnum
+    attention_saliency_token: str = ""
+    notes: str = ""
+
+    @field_validator(
+        "hook_3s_score",
+        "brand_fixation_pct",
+        "cognitive_clutter_idx",
+        "saccade_jump_norm",
+        "focal_x_norm",
+        "focal_y_norm",
+        "audio_onset_sec",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
+class MasterAttentionSaliencyManifest(BaseModel):
+    """Master Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Manifest (PM-FEAT-062)."""
+    project_title: str
+    commercial_domain: str
+    storytelling_mode: str
+    platform_benchmark: AttentionPlatformBenchmarkEnum
+    attention_saliency_token: str
+    hook_3s_score: float
+    mean_brand_fixation_pct: float
+    max_cognitive_clutter_idx: float
+    max_saccade_jump_norm: float
+    abcd_scorecard: AbcdScorecardSpec
+    pretest_verdict: AttentionPretestVerdictEnum
+    all_attention_cleared: bool
+    scene_specs: List[SceneAttentionSaliencySpec] = Field(default_factory=list)
+    fixation_points: List[SaliencyFixationPointSpec] = Field(default_factory=list)
+    optimization_notes: List[str] = Field(default_factory=list)
+
+    @field_validator(
+        "hook_3s_score",
+        "mean_brand_fixation_pct",
+        "max_cognitive_clutter_idx",
+        "max_saccade_jump_norm",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _assert_finite_float(v)
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -5920,6 +6186,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("finance_allocation_spec", "production_finance", "finance_allocation"),
         description="Scene direct cost, PO encumbrance & tax-incentive tranche allocation spec (PM-FEAT-060)"
+    )
+    stunt_sfx_spec: Optional[SceneStuntSfxSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("stunt_sfx_spec", "stunt_sfx"),
+        description="Scene precision stunt rigging physics, stopping distance, WLL & practical SFX spec (PM-FEAT-061)"
+    )
+    attention_saliency_spec: Optional[SceneAttentionSaliencySpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("attention_saliency_spec", "attention_saliency"),
+        description="Scene creative attention, visual saliency, clutter & ABCD hook-retention spec (PM-FEAT-062)"
     )
 
     @model_validator(mode="before")
@@ -6487,6 +6763,22 @@ class ScenePromptSpec(BaseModel):
     def production_finance(self, value: Optional[SceneFinanceAllocationSpec]) -> None:
         self.finance_allocation_spec = value
 
+    @property
+    def stunt_sfx(self) -> Optional[SceneStuntSfxSpec]:
+        return self.stunt_sfx_spec
+
+    @stunt_sfx.setter
+    def stunt_sfx(self, value: Optional[SceneStuntSfxSpec]) -> None:
+        self.stunt_sfx_spec = value
+
+    @property
+    def attention_saliency(self) -> Optional[SceneAttentionSaliencySpec]:
+        return self.attention_saliency_spec
+
+    @attention_saliency.setter
+    def attention_saliency(self, value: Optional[SceneAttentionSaliencySpec]) -> None:
+        self.attention_saliency_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -6577,6 +6869,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name in ("production_finance", "finance_allocation"):
             super().__setattr__("finance_allocation_spec", value)
+            return
+        if name == "stunt_sfx":
+            super().__setattr__("stunt_sfx_spec", value)
+            return
+        if name == "attention_saliency":
+            super().__setattr__("attention_saliency_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -7000,6 +7298,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_production_finance", "production_finance", "finance_manifest"),
         description="Master Commercial Cash-Flow Milestone Billing, PO Encumbrance & Tax-Incentive Rebate Manifest (PM-FEAT-060)"
     )
+    master_stunt_sfx: Optional[MasterStuntSfxManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_stunt_sfx", "stunt_sfx", "stunt_sfx_manifest"),
+        description="Master Stunt Rigging, Practical SFX Physics & WLL/OSHA Compliance Manifest (PM-FEAT-061)"
+    )
+    master_attention_saliency: Optional[MasterAttentionSaliencyManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_attention_saliency", "attention_saliency", "attention_saliency_manifest"),
+        description="Master Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Manifest (PM-FEAT-062)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -7243,6 +7551,10 @@ class MasterProductionBible(BaseModel):
             "packshot_manifest": "master_product_packshot",
             "production_finance": "master_production_finance",
             "finance_manifest": "master_production_finance",
+            "stunt_sfx": "master_stunt_sfx",
+            "stunt_sfx_manifest": "master_stunt_sfx",
+            "attention_saliency": "master_attention_saliency",
+            "attention_saliency_manifest": "master_attention_saliency",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -7726,6 +8038,38 @@ class MasterProductionBible(BaseModel):
     def finance_manifest(self, value: Optional[MasterProductionFinanceManifest]) -> None:
         super().__setattr__("master_production_finance", value)
 
+    @property
+    def stunt_sfx(self) -> Optional[MasterStuntSfxManifest]:
+        return self.master_stunt_sfx
+
+    @stunt_sfx.setter
+    def stunt_sfx(self, value: Optional[MasterStuntSfxManifest]) -> None:
+        super().__setattr__("master_stunt_sfx", value)
+
+    @property
+    def stunt_sfx_manifest(self) -> Optional[MasterStuntSfxManifest]:
+        return self.master_stunt_sfx
+
+    @stunt_sfx_manifest.setter
+    def stunt_sfx_manifest(self, value: Optional[MasterStuntSfxManifest]) -> None:
+        super().__setattr__("master_stunt_sfx", value)
+
+    @property
+    def attention_saliency(self) -> Optional[MasterAttentionSaliencyManifest]:
+        return self.master_attention_saliency
+
+    @attention_saliency.setter
+    def attention_saliency(self, value: Optional[MasterAttentionSaliencyManifest]) -> None:
+        super().__setattr__("master_attention_saliency", value)
+
+    @property
+    def attention_saliency_manifest(self) -> Optional[MasterAttentionSaliencyManifest]:
+        return self.master_attention_saliency
+
+    @attention_saliency_manifest.setter
+    def attention_saliency_manifest(self, value: Optional[MasterAttentionSaliencyManifest]) -> None:
+        super().__setattr__("master_attention_saliency", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -7793,6 +8137,8 @@ class AuditResult(BaseModel):
     crew_payroll_compliant: bool = True
     packshot_lookdev_compliant: bool = True
     production_finance_compliant: bool = True
+    stunt_sfx_compliant: bool = True
+    attention_saliency_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -8445,6 +8791,22 @@ __all__ = [
     "TaxIncentiveEstimateSpec",
     "SceneFinanceAllocationSpec",
     "MasterProductionFinanceManifest",
+    # PM-FEAT-061: Precision Stunt Choreography, Practical SFX Rigging Physics & OSHA/ANSI WLL Compliance
+    "StuntDisciplineEnum",
+    "PracticalSfxTriggerModeEnum",
+    "StuntPhysicsClearanceEnum",
+    "RiggingLoadSpec",
+    "PracticalSfxCueSpec",
+    "SceneStuntSfxSpec",
+    "MasterStuntSfxManifest",
+    # PM-FEAT-062: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Engine
+    "AttentionPlatformBenchmarkEnum",
+    "SaliencyFocusZoneEnum",
+    "AttentionPretestVerdictEnum",
+    "SaliencyFixationPointSpec",
+    "AbcdScorecardSpec",
+    "SceneAttentionSaliencySpec",
+    "MasterAttentionSaliencyManifest",
     "load_bible_from_json",
 ]
 

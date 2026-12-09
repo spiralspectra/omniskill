@@ -1,0 +1,171 @@
+{
+  "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
+  "commercial_domain": "luxury_fashion",
+  "storytelling_mode": "Mode B: Continuous Scene Extension Chain (Oner)",
+  "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=3.19mg/m3 | SYNC=+/-12ms | physics_cleared]",
+  "rig_count": 4,
+  "min_wll_safety_factor": 25.1,
+  "max_stopping_distance_m": 0.0,
+  "peak_haze_mg_m3": 3.187,
+  "max_sync_tolerance_ms": 12.0,
+  "all_physics_cleared": true,
+  "requires_stunt_coi_rider": false,
+  "clearance_status": "physics_cleared",
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "discipline": "atmospheric_wind_haze",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.7,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 5.0,
+      "wll_safety_factor": 25.1,
+      "haze_mg_m3": 1.0,
+      "sync_tolerance_ms": 12.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    },
+    {
+      "scene_number": 2,
+      "discipline": "atmospheric_wind_haze",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.7,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 5.0,
+      "wll_safety_factor": 25.1,
+      "haze_mg_m3": 1.0,
+      "sync_tolerance_ms": 12.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    },
+    {
+      "scene_number": 3,
+      "discipline": "atmospheric_wind_haze",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.7,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 5.0,
+      "wll_safety_factor": 25.1,
+      "haze_mg_m3": 1.0,
+      "sync_tolerance_ms": 12.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    },
+    {
+      "scene_number": 4,
+      "discipline": "atmospheric_wind_haze",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.7,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 5.0,
+      "wll_safety_factor": 25.1,
+      "haze_mg_m3": 1.0,
+      "sync_tolerance_ms": 12.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=atmospheric_wind_haze | WLL=25.1x | STOP=0.0m | HAZE=1.00mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    }
+  ],
+  "rigging_loads": [
+    {
+      "rig_id": "RIG-SC01-01",
+      "scene_number": 1,
+      "discipline": "atmospheric_wind_haze",
+      "rated_breaking_strength_kn": 32.0,
+      "dynamic_load_kg": 65.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 25.1,
+      "wll_compliant": true,
+      "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    },
+    {
+      "rig_id": "RIG-SC02-01",
+      "scene_number": 2,
+      "discipline": "atmospheric_wind_haze",
+      "rated_breaking_strength_kn": 32.0,
+      "dynamic_load_kg": 65.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 25.1,
+      "wll_compliant": true,
+      "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    },
+    {
+      "rig_id": "RIG-SC03-01",
+      "scene_number": 3,
+      "discipline": "atmospheric_wind_haze",
+      "rated_breaking_strength_kn": 32.0,
+      "dynamic_load_kg": 65.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 25.1,
+      "wll_compliant": true,
+      "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    },
+    {
+      "rig_id": "RIG-SC04-01",
+      "scene_number": 4,
+      "discipline": "atmospheric_wind_haze",
+      "rated_breaking_strength_kn": 32.0,
+      "dynamic_load_kg": 65.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 25.1,
+      "wll_compliant": true,
+      "anchor_point_label": "ATELIER-GRID-C2 (Rated Box-Truss & Water-Tank Slab Load)",
+      "notes": "Cleared atmospheric_wind_haze: WLL=25.1x, stop=0.0m/setback=5.0m, haze=1.00mg/m3, sync=+/-12ms."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue_id": "SFX-SC01-01",
+      "scene_number": 1,
+      "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+      "trigger_tc_smpte": "01:00:01:12",
+      "trigger_mode": "dmx_relay",
+      "sync_tolerance_ms": 12.0,
+      "haze_mg_m3": 1.0,
+      "exclusion_radius_m": 4.5,
+      "notes": "Trigger via dmx_relay @ 01:00:01:12 (tolerance +/-12ms)."
+    },
+    {
+      "cue_id": "SFX-SC02-01",
+      "scene_number": 2,
+      "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+      "trigger_tc_smpte": "01:00:11:12",
+      "trigger_mode": "dmx_relay",
+      "sync_tolerance_ms": 12.0,
+      "haze_mg_m3": 1.0,
+      "exclusion_radius_m": 4.5,
+      "notes": "Trigger via dmx_relay @ 01:00:11:12 (tolerance +/-12ms)."
+    },
+    {
+      "cue_id": "SFX-SC03-01",
+      "scene_number": 3,
+      "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+      "trigger_tc_smpte": "01:00:21:12",
+      "trigger_mode": "dmx_relay",
+      "sync_tolerance_ms": 12.0,
+      "haze_mg_m3": 1.0,
+      "exclusion_radius_m": 4.5,
+      "notes": "Trigger via dmx_relay @ 01:00:21:12 (tolerance +/-12ms)."
+    },
+    {
+      "cue_id": "SFX-SC04-01",
+      "scene_number": 4,
+      "effect_type": "Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",
+      "trigger_tc_smpte": "01:00:31:12",
+      "trigger_mode": "dmx_relay",
+      "sync_tolerance_ms": 12.0,
+      "haze_mg_m3": 1.0,
+      "exclusion_radius_m": 4.5,
+      "notes": "Trigger via dmx_relay @ 01:00:31:12 (tolerance +/-12ms)."
+    }
+  ],
+  "compliance_notes": [
+    "All 4 scene rigging & practical SFX physics specs cleared (min WLL=25.1x, peak haze=3.19mg/m3)."
+  ]
+}

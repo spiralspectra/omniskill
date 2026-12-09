@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — Advanced Quantum Computing Silicon Proce
 
-- **Manifest Version**: `2.30.0`
+- **Manifest Version**: `2.31.0`
 - **Domain Archetype**: `tech_hardware`
 - **Default Frame Handles**: `+10 / +10` frames
 - **Total VFX Shots / Mandays**: `2` shots / `2.30` mandays

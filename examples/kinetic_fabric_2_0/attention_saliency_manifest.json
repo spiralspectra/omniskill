@@ -1,0 +1,173 @@
+{
+  "project_title": "The Kinetic Fabric: Grounded Innovation",
+  "commercial_domain": "kinetic_action",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "platform_benchmark": "youtube_abcd",
+  "attention_saliency_token": "[ATTENTION_QA: HOOK=95.8 | FIX=29.5% | CLUTTER=36.3 | SACCADE=0.00 | ABCD=92.5 | pretest_cleared]",
+  "hook_3s_score": 95.8,
+  "mean_brand_fixation_pct": 29.5,
+  "max_cognitive_clutter_idx": 36.34,
+  "max_saccade_jump_norm": 0.0,
+  "abcd_scorecard": {
+    "attract_score": 95.8,
+    "brand_score": 87.83,
+    "connect_score": 94.0,
+    "direct_score": 93.0,
+    "composite_abcd_score": 92.49,
+    "brand_entry_sec": 1.5,
+    "first_3s_scroll_stop_pct": 88.14
+  },
+  "pretest_verdict": "pretest_cleared",
+  "all_attention_cleared": true,
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 95.8,
+      "brand_fixation_pct": 29.5,
+      "cognitive_clutter_idx": 36.34,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.46,
+      "primary_zone": "kinetic_action_vector",
+      "audio_onset_sec": 0.18,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=95.8 | FIX=29.5% | CLUTTER=36.3 | SACCADE=0.00 | ABCD=92.5 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=95.8, brand_fix=29.5%, clutter=36.3, saccade=0.00, focal=(0.50,0.46)."
+    },
+    {
+      "scene_number": 2,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 95.8,
+      "brand_fixation_pct": 29.5,
+      "cognitive_clutter_idx": 36.34,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.46,
+      "primary_zone": "kinetic_action_vector",
+      "audio_onset_sec": 0.18,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=95.8 | FIX=29.5% | CLUTTER=36.3 | SACCADE=0.00 | ABCD=92.5 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=95.8, brand_fix=29.5%, clutter=36.3, saccade=0.00, focal=(0.50,0.46)."
+    },
+    {
+      "scene_number": 3,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 95.8,
+      "brand_fixation_pct": 29.5,
+      "cognitive_clutter_idx": 36.34,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.46,
+      "primary_zone": "kinetic_action_vector",
+      "audio_onset_sec": 0.18,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=95.8 | FIX=29.5% | CLUTTER=36.3 | SACCADE=0.00 | ABCD=92.5 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=95.8, brand_fix=29.5%, clutter=36.3, saccade=0.00, focal=(0.50,0.46)."
+    },
+    {
+      "scene_number": 4,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 95.8,
+      "brand_fixation_pct": 29.5,
+      "cognitive_clutter_idx": 36.34,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.46,
+      "primary_zone": "kinetic_action_vector",
+      "audio_onset_sec": 0.18,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=95.8 | FIX=29.5% | CLUTTER=36.3 | SACCADE=0.00 | ABCD=92.5 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=95.8, brand_fix=29.5%, clutter=36.3, saccade=0.00, focal=(0.50,0.46)."
+    }
+  ],
+  "fixation_points": [
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:01:00",
+      "x_norm": 0.5,
+      "y_norm": 0.46,
+      "fixation_weight_pct": 42.0,
+      "zone": "kinetic_action_vector",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Primary kinetic_action_vector"
+    },
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:03:00",
+      "x_norm": 0.56,
+      "y_norm": 0.54,
+      "fixation_weight_pct": 29.5,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Brand SKU Lock"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:09:00",
+      "x_norm": 0.5,
+      "y_norm": 0.46,
+      "fixation_weight_pct": 42.0,
+      "zone": "kinetic_action_vector",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Primary kinetic_action_vector"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:11:00",
+      "x_norm": 0.56,
+      "y_norm": 0.54,
+      "fixation_weight_pct": 29.5,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Brand SKU Lock"
+    },
+    {
+      "scene_number": 3,
+      "timecode_smpte": "01:00:17:00",
+      "x_norm": 0.5,
+      "y_norm": 0.46,
+      "fixation_weight_pct": 42.0,
+      "zone": "kinetic_action_vector",
+      "in_9x16_safe_zone": true,
+      "label": "SC03 Primary kinetic_action_vector"
+    },
+    {
+      "scene_number": 3,
+      "timecode_smpte": "01:00:19:00",
+      "x_norm": 0.56,
+      "y_norm": 0.54,
+      "fixation_weight_pct": 29.5,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC03 Brand SKU Lock"
+    },
+    {
+      "scene_number": 4,
+      "timecode_smpte": "01:00:25:00",
+      "x_norm": 0.5,
+      "y_norm": 0.46,
+      "fixation_weight_pct": 42.0,
+      "zone": "kinetic_action_vector",
+      "in_9x16_safe_zone": true,
+      "label": "SC04 Primary kinetic_action_vector"
+    },
+    {
+      "scene_number": 4,
+      "timecode_smpte": "01:00:27:00",
+      "x_norm": 0.56,
+      "y_norm": 0.54,
+      "fixation_weight_pct": 29.5,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC04 Brand SKU Lock"
+    }
+  ],
+  "optimization_notes": [
+    "All 4 scenes cleared youtube_abcd pre-test (3s hook=95.8, mean brand fixation=29.5%, ABCD=92.5)."
+  ]
+}

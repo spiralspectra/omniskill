@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — Artisanal Japanese Culinary Ceremonial M
 
-- **Manifest Version**: `2.30.0`
+- **Manifest Version**: `2.31.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Regulatory Body**: `FDA / ASA / FTC`
 - **Total Legal Claims**: `2` (`2` readable >= 30.0px @ 1080p)

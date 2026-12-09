@@ -1,0 +1,97 @@
+{
+  "project_title": "Artisanal Japanese Culinary Ceremonial M",
+  "commercial_domain": "culinary_asmr",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "stunt_sfx_token": "[STUNT_SFX: RIG=tabletop_fluid_rig | WLL=32.0x | STOP=0.0m | HAZE=0.35mg/m3 | SYNC=+/-8ms | physics_cleared]",
+  "rig_count": 2,
+  "min_wll_safety_factor": 32.05,
+  "max_stopping_distance_m": 0.0,
+  "peak_haze_mg_m3": 0.35,
+  "max_sync_tolerance_ms": 8.0,
+  "all_physics_cleared": true,
+  "requires_stunt_coi_rider": false,
+  "clearance_status": "physics_cleared",
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "discipline": "tabletop_fluid_rig",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.7,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 4.0,
+      "wll_safety_factor": 32.05,
+      "haze_mg_m3": 0.35,
+      "sync_tolerance_ms": 8.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=tabletop_fluid_rig | WLL=32.0x | STOP=0.0m | HAZE=0.35mg/m3 | SYNC=+/-8ms | physics_cleared]",
+      "notes": "Cleared tabletop_fluid_rig: WLL=32.0x, stop=0.0m/setback=4.0m, haze=0.35mg/m3, sync=+/-8ms."
+    },
+    {
+      "scene_number": 2,
+      "discipline": "tabletop_fluid_rig",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.7,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 4.0,
+      "wll_safety_factor": 32.05,
+      "haze_mg_m3": 0.35,
+      "sync_tolerance_ms": 8.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=tabletop_fluid_rig | WLL=32.0x | STOP=0.0m | HAZE=0.35mg/m3 | SYNC=+/-8ms | physics_cleared]",
+      "notes": "Cleared tabletop_fluid_rig: WLL=32.0x, stop=0.0m/setback=4.0m, haze=0.35mg/m3, sync=+/-8ms."
+    }
+  ],
+  "rigging_loads": [
+    {
+      "rig_id": "RIG-SC01-01",
+      "scene_number": 1,
+      "discipline": "tabletop_fluid_rig",
+      "rated_breaking_strength_kn": 22.0,
+      "dynamic_load_kg": 35.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 32.05,
+      "wll_compliant": true,
+      "anchor_point_label": "TABLETOP-FLUID-RIG-B1 (Speed-Rail Overhead Grid)",
+      "notes": "Cleared tabletop_fluid_rig: WLL=32.0x, stop=0.0m/setback=4.0m, haze=0.35mg/m3, sync=+/-8ms."
+    },
+    {
+      "rig_id": "RIG-SC02-01",
+      "scene_number": 2,
+      "discipline": "tabletop_fluid_rig",
+      "rated_breaking_strength_kn": 22.0,
+      "dynamic_load_kg": 35.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 32.05,
+      "wll_compliant": true,
+      "anchor_point_label": "TABLETOP-FLUID-RIG-B1 (Speed-Rail Overhead Grid)",
+      "notes": "Cleared tabletop_fluid_rig: WLL=32.0x, stop=0.0m/setback=4.0m, haze=0.35mg/m3, sync=+/-8ms."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue_id": "SFX-SC01-01",
+      "scene_number": 1,
+      "effect_type": "Pneumatic precision drop/pour solenoid & high-speed shutter steam sync",
+      "trigger_tc_smpte": "01:00:01:12",
+      "trigger_mode": "pneumatic_solenoid",
+      "sync_tolerance_ms": 8.0,
+      "haze_mg_m3": 0.35,
+      "exclusion_radius_m": 3.5,
+      "notes": "Trigger via pneumatic_solenoid @ 01:00:01:12 (tolerance +/-8ms)."
+    },
+    {
+      "cue_id": "SFX-SC02-01",
+      "scene_number": 2,
+      "effect_type": "Pneumatic precision drop/pour solenoid & high-speed shutter steam sync",
+      "trigger_tc_smpte": "01:00:06:12",
+      "trigger_mode": "pneumatic_solenoid",
+      "sync_tolerance_ms": 8.0,
+      "haze_mg_m3": 0.35,
+      "exclusion_radius_m": 3.5,
+      "notes": "Trigger via pneumatic_solenoid @ 01:00:06:12 (tolerance +/-8ms)."
+    }
+  ],
+  "compliance_notes": [
+    "All 2 scene rigging & practical SFX physics specs cleared (min WLL=32.0x, peak haze=0.35mg/m3)."
+  ]
+}

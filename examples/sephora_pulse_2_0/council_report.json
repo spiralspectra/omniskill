@@ -1,7 +1,7 @@
 {
-  "version": "2.30.0",
+  "version": "2.31.0",
   "project_title": "SEPHORA: London Pulse (Midnight Velvet)",
-  "timestamp": "2026-12-08T15:17:41.993039+00:00",
+  "timestamp": "2026-12-09T11:13:06.526953+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -752,6 +752,36 @@
         },
         {
           "severity": "info",
+          "category": "stunt_sfx_delivery",
+          "message": "Stunt Rigging & Practical SFX Physics deliverables verified on disk: stunt_sfx_manifest.json, rigging_load_physics.csv, sfx_cue_trigger_sheet.csv, stunt_coordinator_tech_plan.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "stunt_sfx_artifacts": [
+              "stunt_sfx_manifest.json",
+              "rigging_load_physics.csv",
+              "sfx_cue_trigger_sheet.csv",
+              "stunt_coordinator_tech_plan.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "attention_saliency_delivery",
+          "message": "Creative Attention, Visual Saliency & ABCD deliverables verified on disk: attention_saliency_manifest.json, saliency_fixation_heatmap.csv, abcd_hook_scorecard.csv, creative_attention_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "attention_saliency_artifacts": [
+              "attention_saliency_manifest.json",
+              "saliency_fixation_heatmap.csv",
+              "abcd_hook_scorecard.csv",
+              "creative_attention_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -880,13 +910,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=fa937429ed39..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=675b6997e649..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "fa937429ed39"
+            "otio_sha256_prefix": "675b6997e649"
           }
         },
         {
@@ -953,13 +983,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-450f8f76, oxum=787878.226, entries=226 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-d9928f23, oxum=817807.234, entries=234 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-450f8f76",
-            "payload_oxum": "787878.226",
-            "entries_count": 226
+            "bag_id": "bag-d9928f23",
+            "payload_oxum": "817807.234",
+            "entries_count": 234
           }
         },
         {
@@ -1233,9 +1263,36 @@
             "net_effective_rebate_usd": 39123.41,
             "liquidity_positive": true
           }
+        },
+        {
+          "severity": "info",
+          "category": "stunt_sfx_schema",
+          "message": "MasterStuntSfxManifest verified (scenes=4, rigs=4, min_wll=25.1x, peak_haze=1.00mg/m3, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "rig_count": 4,
+            "min_wll_safety_factor": 25.1,
+            "peak_haze_mg_m3": 1.0,
+            "all_physics_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "attention_saliency_schema",
+          "message": "MasterAttentionSaliencyManifest verified (scenes=4, hook=88.3, brand_fix=31.0%, clutter=36.4, abcd=90.8, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "hook_3s_score": 88.28,
+            "mean_brand_fixation_pct": 31.0,
+            "max_cognitive_clutter_idx": 36.39,
+            "composite_abcd_score": 90.84,
+            "all_attention_cleared": true
+          }
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 89 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 93 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1502,7 +1559,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-450f8f76, oxum=787878.226, artifacts=226).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-d9928f23, oxum=817807.234, artifacts=234).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1717,6 +1774,38 @@
         },
         {
           "severity": "info",
+          "category": "stunt_sfx_schema_compliance",
+          "message": "Stunt Rigging & Practical SFX Physics contract verified (rigs=4, min_wll=25.1x, peak_haze=1.00mg/m3, max_sync=12.0ms, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "attention_saliency_schema_compliance",
+          "message": "Creative Attention & Visual Saliency contract verified (hook=88.3, brand_fix=31.0%, clutter=36.4, abcd=90.8, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk20_stunt_sfx_coherence",
+          "message": "OTIO CHK-20-STUNT-SFX-SAFETY-COI coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk21_attention_saliency_coherence",
+          "message": "OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "audit_report_continuity_and_review_compliance",
           "message": "Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 4 scene(s).",
           "remediation": null,
@@ -1855,6 +1944,14 @@
           "severity": "info",
           "category": "audit_report_packshot_and_production_finance_compliance",
           "message": "Bundle audit_reports verified packshot_lookdev_compliant=True and production_finance_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_stunt_sfx_and_attention_saliency_compliance",
+          "message": "Bundle audit_reports verified stunt_sfx_compliant=True and attention_saliency_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2603,6 +2700,40 @@
         },
         {
           "severity": "info",
+          "category": "domain_stunt_sfx_calibration",
+          "message": "Stunt Rigging & Practical SFX Physics calibrated for 'luxury_fashion' (rigs=4, min_wll=25.1x, max_stop=0.0m, peak_haze=1.00mg/m3, max_sync=12.0ms, coi_rider=False).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "rig_count": 4,
+            "min_wll_safety_factor": 25.1,
+            "max_stopping_distance_m": 0.0,
+            "peak_haze_mg_m3": 1.0,
+            "max_sync_tolerance_ms": 12.0,
+            "requires_stunt_coi_rider": false,
+            "all_physics_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_attention_saliency_calibration",
+          "message": "Creative Attention & Visual Saliency calibrated for 'luxury_fashion' (platform=meta_feed_4x5, hook=88.3, brand_fix=31.0%, clutter=36.4, abcd=90.8).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "platform_benchmark": "meta_feed_4x5",
+            "hook_3s_score": 88.28,
+            "mean_brand_fixation_pct": 31.0,
+            "max_cognitive_clutter_idx": 36.39,
+            "max_saccade_jump_norm": 0.0,
+            "composite_abcd_score": 90.84,
+            "all_attention_cleared": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.",
           "remediation": null,
@@ -3055,6 +3186,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_stunt_sfx_hud",
+          "message": "Stunt Rigging, Practical SFX Physics & WLL HUD verified (#btn-stunt-sfx-animatic / #modal-stunt-sfx / #stunt-sfx-physics-svg / Command Palette 'stuntsfx' / [F6]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_attention_saliency_hud",
+          "message": "Creative Attention, Visual Saliency & ABCD Hook QA HUD verified (#btn-attention-saliency-animatic / #modal-attention-saliency / #attention-saliency-svg / Command Palette 'attentionsaliency' / [F7]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_cross_cutting_badges_palette",
           "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
           "remediation": null,
@@ -3096,7 +3243,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 90 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 92 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3255,6 +3402,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_stunt_attention",
+          "message": "Stunt Rigging, Practical SFX Physics & WLL HUD [F6], Creative Attention, Visual Saliency & ABCD Hook QA HUD [F7] global keyboard hotkeys verified (v231).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).",
           "remediation": null,
@@ -3369,6 +3524,22 @@
           "severity": "info",
           "category": "ux_production_finance_readiness",
           "message": "Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified (milestones=3, pos=7, trough=$90,822, liquidity_ok=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_stunt_sfx_readiness",
+          "message": "Stunt Rigging & Practical SFX Physics UX telemetry verified (rigs=4, cues=4, min_wll=25.1x, peak_haze=1.00mg/m3, max_sync=12.0ms).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_attention_saliency_readiness",
+          "message": "Creative Attention, Visual Saliency & ABCD UX telemetry verified (fixations=8, hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4534,6 +4705,56 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v230.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P1",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-061",
+      "title": "Stunt Rigging, Practical SFX Physics & Precision Action Choreography Engine",
+      "problem_statement": "Stunt coordinators, special effects supervisors, and unit production managers for 'SEPHORA: London Pulse (Midnight Velvet)' lack a deterministic stunt rigging and practical SFX physics engine that verifies vehicle stopping distances against perimeter setbacks, enforces ANSI E1.47/OSHA Working Load Limit (>= 10.0x WLL) safety factors on overhead/wire rigs, tracks Mode A/Mode B cumulative theatrical haze against the OSHA 5.0 mg/m3 PEL ceiling, and exports SMPTE-locked SFX cue sheets.",
+      "proposed_solution": "Implement StuntDisciplineEnum, PracticalSfxTriggerModeEnum, StuntPhysicsClearanceEnum, RiggingLoadSpec, PracticalSfxCueSpec, SceneStuntSfxSpec, and MasterStuntSfxManifest schemas (master_stunt_sfx / scene.stunt_sfx_spec); omni_director.tools.stunt_sfx_choreography (compute_stopping_distance_m, compute_rigging_wll_safety_factor, compute_cumulative_haze_mg_m3, format_stunt_sfx_token, compile_stunt_sfx_manifest, export_stunt_sfx_json, export_rigging_load_physics_csv, export_sfx_cue_trigger_csv, export_stunt_tech_plan_markdown, export_stunt_sfx_bundle); 6-domain calibration via get_domain_stunt_sfx_profile(); [STUNT_SFX: ...] telemetry token stripping; OTIO CHK-20-STUNT-SFX-SAFETY-COI coherence check; and the Stunt Rigging & Practical SFX Physics HUD (#modal-stunt-sfx, #btn-stunt-sfx-animatic, #stunt-sfx-physics-svg, hotkey 'F6').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/stunt_sfx_choreography.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v231.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-062",
+      "title": "Pre-Flight Creative Attention, Visual Saliency & ABCD Hook-Retention QA Engine",
+      "problem_statement": "Brand strategists, media buyers, and creative directors for 'SEPHORA: London Pulse (Midnight Velvet)' lack a deterministic pre-flight creative attention and visual saliency QA engine that scores first-3-second hook retention, locks brand/SKU gaze fixation share (>= 22%), caps visual cognitive clutter (<= 68.0), bounds Mode A/Mode B cut saccade jumps inside 9:16 social safe zones, and compiles YouTube ABCD (Attract, Brand, Connect, Direct) scorecards before shoot day.",
+      "proposed_solution": "Implement AttentionPlatformBenchmarkEnum, SaliencyFocusZoneEnum, AttentionPretestVerdictEnum, SaliencyFixationPointSpec, AbcdScorecardSpec, SceneAttentionSaliencySpec, and MasterAttentionSaliencyManifest schemas (master_attention_saliency / scene.attention_saliency_spec); omni_director.tools.attention_saliency_qa (compute_first_3s_hook_score, compute_saccade_jump_norm, compute_cognitive_clutter_index, evaluate_abcd_pillars, format_attention_saliency_token, compile_attention_saliency_manifest, export_attention_saliency_json, export_saliency_fixation_csv, export_abcd_hook_scorecard_csv, export_creative_attention_markdown, export_attention_saliency_bundle); 6-domain calibration via get_domain_attention_saliency_profile(); [ATTENTION_QA: ...] telemetry token stripping; OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check; and the Creative Attention & Visual Saliency QA HUD (#modal-attention-saliency, #btn-attention-saliency-animatic, #attention-saliency-svg, hotkey 'F7').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/attention_saliency_qa.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v231.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

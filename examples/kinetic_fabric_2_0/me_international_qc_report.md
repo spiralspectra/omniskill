@@ -1,6 +1,6 @@
 # Foley Cue Sheet & International M&E Stem QC Report — The Kinetic Fabric: Grounded Innovation
 
-- **Manifest Version**: `2.30.0`
+- **Manifest Version**: `2.31.0`
 - **Domain Archetype**: `kinetic_action`
 - **DAW Session Format**: `Pro Tools .ptx / BWF WAV 48kHz 24-bit`
 - **International M&E Gate (`<= -60.0 dBFS`)**: `PASSED`

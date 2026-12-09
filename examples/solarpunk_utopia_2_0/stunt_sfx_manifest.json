@@ -1,0 +1,97 @@
+{
+  "project_title": "Solarpunk Architectural Sanctuary Featur",
+  "commercial_domain": "architectural_sanctuary",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "stunt_sfx_token": "[STUNT_SFX: RIG=structural_water_weather | WLL=22.2x | STOP=0.0m | HAZE=0.60mg/m3 | SYNC=+/-12ms | physics_cleared]",
+  "rig_count": 2,
+  "min_wll_safety_factor": 22.25,
+  "max_stopping_distance_m": 0.0,
+  "peak_haze_mg_m3": 0.6,
+  "max_sync_tolerance_ms": 12.0,
+  "all_physics_cleared": true,
+  "requires_stunt_coi_rider": false,
+  "clearance_status": "physics_cleared",
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "discipline": "structural_water_weather",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.68,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 6.0,
+      "wll_safety_factor": 22.25,
+      "haze_mg_m3": 0.6,
+      "sync_tolerance_ms": 12.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=structural_water_weather | WLL=22.2x | STOP=0.0m | HAZE=0.60mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "notes": "Cleared structural_water_weather: WLL=22.2x, stop=0.0m/setback=6.0m, haze=0.60mg/m3, sync=+/-12ms."
+    },
+    {
+      "scene_number": 2,
+      "discipline": "structural_water_weather",
+      "vehicle_speed_kmh": 0.0,
+      "surface_friction_mu": 0.68,
+      "stopping_distance_m": 0.0,
+      "perimeter_setback_m": 6.0,
+      "wll_safety_factor": 22.25,
+      "haze_mg_m3": 0.6,
+      "sync_tolerance_ms": 12.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=structural_water_weather | WLL=22.2x | STOP=0.0m | HAZE=0.60mg/m3 | SYNC=+/-12ms | physics_cleared]",
+      "notes": "Cleared structural_water_weather: WLL=22.2x, stop=0.0m/setback=6.0m, haze=0.60mg/m3, sync=+/-12ms."
+    }
+  ],
+  "rigging_loads": [
+    {
+      "rig_id": "RIG-SC01-01",
+      "scene_number": 1,
+      "discipline": "structural_water_weather",
+      "rated_breaking_strength_kn": 48.0,
+      "dynamic_load_kg": 110.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 22.25,
+      "wll_compliant": true,
+      "anchor_point_label": "RAIN-TOWER-F1 (Ballasted Truss Span <= 300 kg/m2)",
+      "notes": "Cleared structural_water_weather: WLL=22.2x, stop=0.0m/setback=6.0m, haze=0.60mg/m3, sync=+/-12ms."
+    },
+    {
+      "rig_id": "RIG-SC02-01",
+      "scene_number": 2,
+      "discipline": "structural_water_weather",
+      "rated_breaking_strength_kn": 48.0,
+      "dynamic_load_kg": 110.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 22.25,
+      "wll_compliant": true,
+      "anchor_point_label": "RAIN-TOWER-F1 (Ballasted Truss Span <= 300 kg/m2)",
+      "notes": "Cleared structural_water_weather: WLL=22.2x, stop=0.0m/setback=6.0m, haze=0.60mg/m3, sync=+/-12ms."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue_id": "SFX-SC01-01",
+      "scene_number": 1,
+      "effect_type": "Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",
+      "trigger_tc_smpte": "01:00:01:12",
+      "trigger_mode": "dmx_relay",
+      "sync_tolerance_ms": 12.0,
+      "haze_mg_m3": 0.6,
+      "exclusion_radius_m": 6.0,
+      "notes": "Trigger via dmx_relay @ 01:00:01:12 (tolerance +/-12ms)."
+    },
+    {
+      "cue_id": "SFX-SC02-01",
+      "scene_number": 2,
+      "effect_type": "Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",
+      "trigger_tc_smpte": "01:00:06:12",
+      "trigger_mode": "dmx_relay",
+      "sync_tolerance_ms": 12.0,
+      "haze_mg_m3": 0.6,
+      "exclusion_radius_m": 6.0,
+      "notes": "Trigger via dmx_relay @ 01:00:06:12 (tolerance +/-12ms)."
+    }
+  ],
+  "compliance_notes": [
+    "All 2 scene rigging & practical SFX physics specs cleared (min WLL=22.2x, peak haze=0.60mg/m3)."
+  ]
+}

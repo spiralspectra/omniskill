@@ -1,0 +1,101 @@
+{
+  "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+  "commercial_domain": "automotive_robotics",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "platform_benchmark": "youtube_abcd",
+  "attention_saliency_token": "[ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]",
+  "hook_3s_score": 93.9,
+  "mean_brand_fixation_pct": 32.5,
+  "max_cognitive_clutter_idx": 36.7,
+  "max_saccade_jump_norm": 0.0,
+  "abcd_scorecard": {
+    "attract_score": 93.9,
+    "brand_score": 91.88,
+    "connect_score": 94.0,
+    "direct_score": 93.0,
+    "composite_abcd_score": 93.13,
+    "brand_entry_sec": 1.4,
+    "first_3s_scroll_stop_pct": 86.39
+  },
+  "pretest_verdict": "pretest_cleared",
+  "all_attention_cleared": true,
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 93.9,
+      "brand_fixation_pct": 32.5,
+      "cognitive_clutter_idx": 36.7,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.48,
+      "primary_zone": "kinetic_action_vector",
+      "audio_onset_sec": 0.2,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=93.9, brand_fix=32.5%, clutter=36.7, saccade=0.00, focal=(0.50,0.48)."
+    },
+    {
+      "scene_number": 2,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 93.9,
+      "brand_fixation_pct": 32.5,
+      "cognitive_clutter_idx": 36.7,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.48,
+      "primary_zone": "kinetic_action_vector",
+      "audio_onset_sec": 0.2,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=93.9, brand_fix=32.5%, clutter=36.7, saccade=0.00, focal=(0.50,0.48)."
+    }
+  ],
+  "fixation_points": [
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:01:00",
+      "x_norm": 0.5,
+      "y_norm": 0.48,
+      "fixation_weight_pct": 42.0,
+      "zone": "kinetic_action_vector",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Primary kinetic_action_vector"
+    },
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:03:00",
+      "x_norm": 0.56,
+      "y_norm": 0.56,
+      "fixation_weight_pct": 32.5,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Brand SKU Lock"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:06:00",
+      "x_norm": 0.5,
+      "y_norm": 0.48,
+      "fixation_weight_pct": 42.0,
+      "zone": "kinetic_action_vector",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Primary kinetic_action_vector"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:08:00",
+      "x_norm": 0.56,
+      "y_norm": 0.56,
+      "fixation_weight_pct": 32.5,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Brand SKU Lock"
+    }
+  ],
+  "optimization_notes": [
+    "All 2 scenes cleared youtube_abcd pre-test (3s hook=93.9, mean brand fixation=32.5%, ABCD=93.1)."
+  ]
+}

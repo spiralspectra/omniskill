@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `bd427a7276cdc92a75dd50e8dff6443cb9850402bf98e28d174e583c541e23fe`
+- **OTIO SHA-256**: `118a7a26d434360e1089d9e1ffc5f133c706c22766ad29eca08343519312d96b`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 25 | 240 |
+| `V1_Picture_Master` | Video | 2 | 27 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 2 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 19-Pair Cross-Department Coherence Matrix
+## 21-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 6.0mm / 0.0T | <= 10.0mm / <= 1.5T | None |
@@ -41,3 +41,5 @@
 | `CHK-17-CREW-PAYROLL-AICP-SAFETY` | `crew_payroll_vs_aicp_safety` | `PASS` | union_ok=True, turnaround_ok=True, emerg_ok=True, payroll=$35,535 vs SecB=$46,930 | union_signatory_parity_ok=True & all_turnaround_ok=True & emergency_channel_aligned=True & total_crew_payroll_usd <= aicp_section_b_cap_usd | None |
 | `CHK-18-PACKSHOT-SCALE-LIGHTING` | `packshot_vs_brand_usd_reframe` | `PASS` | min_px=51.3px, max_drift=0.61%, min_containment=100.0%, ocr_ok=True | projected_label_height_px >= 18.0 & scale_drift_pct <= 5.0% & reframe_containment_pct >= 95.0% & <image_2>/Delta-E aligned | None |
 | `CHK-19-FINANCE-ENCUMBRANCE-TAX` | `finance_encumbrance_vs_aicp_location` | `PASS` | po=$121,664.76/$203,145.74, trough=$52,906.97, liquidity_ok=True, jur=ca_on_opstc | total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned | None |
+| `CHK-20-STUNT-SFX-SAFETY-COI` | `stunt_sfx_vs_safety_coi` | `PASS` | min_wll=22.2x, max_stop=0.0m, peak_haze=0.60mg/m3, cleared=True | wll_safety_factor >= 10.0x & peak_haze_mg_m3 <= 5.0 & sync_tolerance_ms <= 20.0ms & stopping_distance_m <= setback/exclusion & stunt COI cleared | None |
+| `CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME` | `attention_saliency_vs_packshot_reframe` | `PASS` | hook=85.8, clutter=35.0, saccade=0.00, cleared=True | hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= 0.45 & focal in 9:16 safe bounds | None |

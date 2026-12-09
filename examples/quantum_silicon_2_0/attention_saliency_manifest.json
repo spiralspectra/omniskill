@@ -1,0 +1,101 @@
+{
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "commercial_domain": "tech_hardware",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "platform_benchmark": "youtube_abcd",
+  "attention_saliency_token": "[ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]",
+  "hook_3s_score": 91.34,
+  "mean_brand_fixation_pct": 38.0,
+  "max_cognitive_clutter_idx": 35.86,
+  "max_saccade_jump_norm": 0.0,
+  "abcd_scorecard": {
+    "attract_score": 91.34,
+    "brand_score": 99.3,
+    "connect_score": 94.0,
+    "direct_score": 93.0,
+    "composite_abcd_score": 94.59,
+    "brand_entry_sec": 1.1,
+    "first_3s_scroll_stop_pct": 84.03
+  },
+  "pretest_verdict": "pretest_cleared",
+  "all_attention_cleared": true,
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 91.34,
+      "brand_fixation_pct": 38.0,
+      "cognitive_clutter_idx": 35.86,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.48,
+      "primary_zone": "hero_sku_packshot",
+      "audio_onset_sec": 0.2,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=91.3, brand_fix=38.0%, clutter=35.9, saccade=0.00, focal=(0.50,0.48)."
+    },
+    {
+      "scene_number": 2,
+      "platform_benchmark": "youtube_abcd",
+      "hook_3s_score": 91.34,
+      "brand_fixation_pct": 38.0,
+      "cognitive_clutter_idx": 35.86,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.5,
+      "focal_y_norm": 0.48,
+      "primary_zone": "hero_sku_packshot",
+      "audio_onset_sec": 0.2,
+      "super_word_count": 4,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]",
+      "notes": "Cleared youtube_abcd: hook=91.3, brand_fix=38.0%, clutter=35.9, saccade=0.00, focal=(0.50,0.48)."
+    }
+  ],
+  "fixation_points": [
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:01:00",
+      "x_norm": 0.5,
+      "y_norm": 0.48,
+      "fixation_weight_pct": 42.0,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Primary hero_sku_packshot"
+    },
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:03:00",
+      "x_norm": 0.56,
+      "y_norm": 0.56,
+      "fixation_weight_pct": 38.0,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Brand SKU Lock"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:06:00",
+      "x_norm": 0.5,
+      "y_norm": 0.48,
+      "fixation_weight_pct": 42.0,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Primary hero_sku_packshot"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:08:00",
+      "x_norm": 0.56,
+      "y_norm": 0.56,
+      "fixation_weight_pct": 38.0,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Brand SKU Lock"
+    }
+  ],
+  "optimization_notes": [
+    "All 2 scenes cleared youtube_abcd pre-test (3s hook=91.3, mean brand fixation=38.0%, ABCD=94.6)."
+  ]
+}

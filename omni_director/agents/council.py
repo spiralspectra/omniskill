@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 import tempfile
 import xml.etree.ElementTree as ET
@@ -63,8 +64,11 @@ from omni_director.presets import (
     get_domain_crew_payroll_comms_profile,
     get_domain_product_packshot_profile,
     get_domain_production_finance_profile,
+    get_domain_stunt_sfx_profile,
+    get_domain_attention_saliency_profile,
 )
 from omni_director.schemas import (
+    AttentionPretestVerdictEnum,
     BrandSafetySeverityEnum,
     ConformCheckStatusEnum,
     LabelLegibilityStatusEnum,
@@ -85,6 +89,7 @@ from omni_director.schemas import (
     SENIOR_PM_PERSONA_PROMPT,
     SolarWindowSuitabilityEnum,
     SpatialClearanceStatusEnum,
+    StuntPhysicsClearanceEnum,
     TemporalQaVerdictEnum,
     WrapVarianceStatusEnum,
     load_bible_from_json,
@@ -101,6 +106,21 @@ from omni_director.tools.prompt_auditor import (
 )
 
 logger = logging.getLogger("omni_director.council")
+
+
+def _v231_float_or_fail(val: Any, fail_default: float) -> float:
+    """Fail-closed float coercion for v2.31 physics/attention QA checks.
+
+    Returns ``fail_default`` whenever ``val`` is ``None``, a ``bool``,
+    non-parseable, or non-finite (NaN/Inf), while preserving legitimate ``0.0``.
+    """
+    if val is None or isinstance(val, bool):
+        return fail_default
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return fail_default
+    return num if math.isfinite(num) else fail_default
 
 try:
     from google.adk.agents import BaseAgent
@@ -123,7 +143,7 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.27.0.
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.31.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -202,6 +222,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v230", "animatic_hotkeys_packshot_finance", (
         ("F2", r"""e\.key\s*===\s*(?:'F2'|"F2")""", "Product Packshot Scale, OCR & PBR LookDev HUD"),
         ("F4", r"""e\.key\s*===\s*(?:'F4'|"F4")""", "Production Finance, 50/25/25 Cashflow & Tax Rebate HUD"),
+    )),
+    ("v231", "animatic_hotkeys_stunt_attention", (
+        ("F6", r"""e\.key\s*===\s*(?:'F6'|"F6")""", "Stunt Rigging, Practical SFX Physics & WLL HUD"),
+        ("F7", r"""e\.key\s*===\s*(?:'F7'|"F7")""", "Creative Attention, Visual Saliency & ABCD Hook QA HUD"),
     )),
 )
 
@@ -2072,6 +2096,91 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v230.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P1",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-061",
+                title="Stunt Rigging, Practical SFX Physics & Precision Action Choreography Engine",
+                problem_statement=(
+                    f"Stunt coordinators, special effects supervisors, and unit production managers{project_ctx} lack "
+                    "a deterministic stunt rigging and practical SFX physics engine that verifies vehicle stopping "
+                    "distances against perimeter setbacks, enforces ANSI E1.47/OSHA Working Load Limit (>= 10.0x WLL) "
+                    "safety factors on overhead/wire rigs, tracks Mode A/Mode B cumulative theatrical haze against the "
+                    "OSHA 5.0 mg/m3 PEL ceiling, and exports SMPTE-locked SFX cue sheets."
+                ),
+                proposed_solution=(
+                    "Implement StuntDisciplineEnum, PracticalSfxTriggerModeEnum, StuntPhysicsClearanceEnum, "
+                    "RiggingLoadSpec, PracticalSfxCueSpec, SceneStuntSfxSpec, and MasterStuntSfxManifest schemas "
+                    "(master_stunt_sfx / scene.stunt_sfx_spec); omni_director.tools.stunt_sfx_choreography "
+                    "(compute_stopping_distance_m, compute_rigging_wll_safety_factor, compute_cumulative_haze_mg_m3, "
+                    "format_stunt_sfx_token, compile_stunt_sfx_manifest, export_stunt_sfx_json, "
+                    "export_rigging_load_physics_csv, export_sfx_cue_trigger_csv, export_stunt_tech_plan_markdown, "
+                    "export_stunt_sfx_bundle); 6-domain calibration via get_domain_stunt_sfx_profile(); "
+                    "[STUNT_SFX: ...] telemetry token stripping; OTIO CHK-20-STUNT-SFX-SAFETY-COI coherence check; "
+                    "and the Stunt Rigging & Practical SFX Physics HUD (#modal-stunt-sfx, #btn-stunt-sfx-animatic, "
+                    "#stunt-sfx-physics-svg, hotkey 'F6')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/stunt_sfx_choreography.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v231.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-062",
+                title="Pre-Flight Creative Attention, Visual Saliency & ABCD Hook-Retention QA Engine",
+                problem_statement=(
+                    f"Brand strategists, media buyers, and creative directors{project_ctx} lack a deterministic "
+                    "pre-flight creative attention and visual saliency QA engine that scores first-3-second hook "
+                    "retention, locks brand/SKU gaze fixation share (>= 22%), caps visual cognitive clutter (<= 68.0), "
+                    "bounds Mode A/Mode B cut saccade jumps inside 9:16 social safe zones, and compiles YouTube ABCD "
+                    "(Attract, Brand, Connect, Direct) scorecards before shoot day."
+                ),
+                proposed_solution=(
+                    "Implement AttentionPlatformBenchmarkEnum, SaliencyFocusZoneEnum, AttentionPretestVerdictEnum, "
+                    "SaliencyFixationPointSpec, AbcdScorecardSpec, SceneAttentionSaliencySpec, and "
+                    "MasterAttentionSaliencyManifest schemas (master_attention_saliency / scene.attention_saliency_spec); "
+                    "omni_director.tools.attention_saliency_qa (compute_first_3s_hook_score, compute_saccade_jump_norm, "
+                    "compute_cognitive_clutter_index, evaluate_abcd_pillars, format_attention_saliency_token, "
+                    "compile_attention_saliency_manifest, export_attention_saliency_json, export_saliency_fixation_csv, "
+                    "export_abcd_hook_scorecard_csv, export_creative_attention_markdown, export_attention_saliency_bundle); "
+                    "6-domain calibration via get_domain_attention_saliency_profile(); [ATTENTION_QA: ...] telemetry token "
+                    "stripping; OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check; and the Creative "
+                    "Attention & Visual Saliency QA HUD (#modal-attention-saliency, #btn-attention-saliency-animatic, "
+                    "#attention-saliency-svg, hotkey 'F7')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/attention_saliency_qa.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v231.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -5375,6 +5484,231 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Stunt Rigging & Practical SFX Physics deliverables (PM-FEAT-061)
+            stunt_candidates = [
+                "stunt_sfx_manifest.json",
+                "rigging_load_physics.csv",
+                "sfx_cue_trigger_sheet.csv",
+                "stunt_coordinator_tech_plan.md",
+            ]
+            stunt_items = [name for name in stunt_candidates if (eval_dir / name).is_file()]
+            if stunt_items:
+                missing_stunt = [name for name in stunt_candidates if name not in stunt_items]
+                stunt_invalid_reasons: List[str] = []
+                if (eval_dir / "stunt_sfx_manifest.json").is_file():
+                    try:
+                        st_doc = json.loads((eval_dir / "stunt_sfx_manifest.json").read_text(encoding="utf-8"))
+                        st_scs = st_doc.get("scene_specs") if isinstance(st_doc, dict) else None
+                        st_rigs = st_doc.get("rigging_loads") if isinstance(st_doc, dict) else None
+                        st_cues = st_doc.get("sfx_cues") if isinstance(st_doc, dict) else None
+                        st_clr = st_doc.get("all_physics_cleared") if isinstance(st_doc, dict) else None
+                        st_wll = _v231_float_or_fail(st_doc.get("min_wll_safety_factor"), 0.0) if isinstance(st_doc, dict) else 0.0
+                        st_haze = _v231_float_or_fail(st_doc.get("peak_haze_mg_m3"), 99.0) if isinstance(st_doc, dict) else 99.0
+                        st_sync = _v231_float_or_fail(st_doc.get("max_sync_tolerance_ms"), 999.0) if isinstance(st_doc, dict) else 999.0
+                        st_bad_scene_sync = [
+                            sp.get("scene_number", "?")
+                            for sp in (st_scs if isinstance(st_scs, list) else [])
+                            if not isinstance(sp, dict) or _v231_float_or_fail(sp.get("sync_tolerance_ms"), 999.0) > 20.0
+                        ]
+                        st_bad_cue_sync = [
+                            cu.get("cue_id", "CUE")
+                            for cu in (st_cues if isinstance(st_cues, list) else [])
+                            if not isinstance(cu, dict) or _v231_float_or_fail(cu.get("sync_tolerance_ms"), 999.0) > 20.0
+                        ]
+                        if (
+                            not isinstance(st_doc, dict)
+                            or not isinstance(st_scs, list)
+                            or not st_scs
+                            or not isinstance(st_rigs, list)
+                            or not st_rigs
+                            or not isinstance(st_cues, list)
+                            or not st_cues
+                            or st_clr is not True
+                            or st_wll < 10.0
+                            or st_haze > 5.0
+                            or st_sync > 20.0
+                            or bool(st_bad_scene_sync)
+                            or bool(st_bad_cue_sync)
+                        ):
+                            stunt_invalid_reasons.append(
+                                "stunt_sfx_manifest.json failed scene_specs/rigging_loads/sfx_cues non-empty or WLL>=10.0x / OSHA haze<=5.0mg/m3 / sync_tolerance<=20.0ms gate."
+                            )
+                    except Exception as exc:
+                        stunt_invalid_reasons.append(f"Invalid JSON in stunt_sfx_manifest.json: {exc}")
+                for csv_name in ("rigging_load_physics.csv", "sfx_cue_trigger_sheet.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                stunt_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            stunt_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "stunt_coordinator_tech_plan.md").is_file() and not (
+                    eval_dir / "stunt_coordinator_tech_plan.md"
+                ).read_text(encoding="utf-8").strip():
+                    stunt_invalid_reasons.append("stunt_coordinator_tech_plan.md is empty.")
+                if stunt_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="stunt_sfx_delivery",
+                        message=" ".join(stunt_invalid_reasons),
+                        suggested_fix="Regenerate Stunt Rigging & Practical SFX deliverables via export_stunt_sfx_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_stunt and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="stunt_sfx_delivery",
+                        message=(
+                            f"Partial Stunt & Practical SFX deliverables on disk ({', '.join(stunt_items)}); "
+                            f"missing: {', '.join(missing_stunt)}."
+                        ),
+                        suggested_fix="Run export_stunt_sfx_bundle() or export_all_nle_artifacts() to export all PM-FEAT-061 artifacts.",
+                        details={"stunt_sfx_artifacts": stunt_items, "missing_artifacts": missing_stunt},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="stunt_sfx_delivery",
+                        message=f"Stunt Rigging & Practical SFX Physics deliverables verified on disk: {', '.join(stunt_items)}.",
+                        details={"stunt_sfx_artifacts": stunt_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_stunt = any(
+                        tok in _nle_src
+                        for tok in ("export_stunt_sfx_bundle", "stunt_sfx_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_stunt = False
+                if _nle_has_stunt:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="stunt_sfx_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-061 Stunt Rigging & Practical SFX deliverables "
+                            "(stunt_sfx_manifest.json, rigging_load_physics.csv, sfx_cue_trigger_sheet.csv, stunt_coordinator_tech_plan.md)."
+                        ),
+                        suggested_fix="Run export_stunt_sfx_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": stunt_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Creative Attention, Visual Saliency & ABCD Hook-Retention deliverables (PM-FEAT-062)
+            attn_candidates = [
+                "attention_saliency_manifest.json",
+                "saliency_fixation_heatmap.csv",
+                "abcd_hook_scorecard.csv",
+                "creative_attention_brief.md",
+            ]
+            attn_items = [name for name in attn_candidates if (eval_dir / name).is_file()]
+            if attn_items:
+                missing_attn = [name for name in attn_candidates if name not in attn_items]
+                attn_invalid_reasons: List[str] = []
+                if (eval_dir / "attention_saliency_manifest.json").is_file():
+                    try:
+                        at_doc = json.loads((eval_dir / "attention_saliency_manifest.json").read_text(encoding="utf-8"))
+                        at_scs = at_doc.get("scene_specs") if isinstance(at_doc, dict) else None
+                        at_pts = at_doc.get("fixation_points") if isinstance(at_doc, dict) else None
+                        at_clr = at_doc.get("all_attention_cleared") if isinstance(at_doc, dict) else None
+                        at_hook = _v231_float_or_fail(at_doc.get("hook_3s_score"), 0.0) if isinstance(at_doc, dict) else 0.0
+                        at_fix = _v231_float_or_fail(at_doc.get("mean_brand_fixation_pct"), 0.0) if isinstance(at_doc, dict) else 0.0
+                        at_clut = _v231_float_or_fail(at_doc.get("max_cognitive_clutter_idx"), 100.0) if isinstance(at_doc, dict) else 100.0
+                        at_sac = _v231_float_or_fail(at_doc.get("max_saccade_jump_norm"), 9.0) if isinstance(at_doc, dict) else 9.0
+                        at_mode_b = str(at_doc.get("storytelling_mode", "") or "") == StorytellingMode.MODE_B_CONTINUOUS_CHAIN.value if isinstance(at_doc, dict) else False
+                        at_sac_cap = 0.25 if at_mode_b else 0.45
+                        if (
+                            not isinstance(at_doc, dict)
+                            or not isinstance(at_scs, list)
+                            or not at_scs
+                            or not isinstance(at_pts, list)
+                            or not at_pts
+                            or at_clr is not True
+                            or at_hook < 72.0
+                            or at_fix < 22.0
+                            or at_clut > 68.0
+                            or at_sac > at_sac_cap + 1e-6
+                        ):
+                            attn_invalid_reasons.append(
+                                "attention_saliency_manifest.json failed scene_specs/fixation_points non-empty or hook>=72 / fixation>=22% / clutter<=68 / saccade gate."
+                            )
+                    except Exception as exc:
+                        attn_invalid_reasons.append(f"Invalid JSON in attention_saliency_manifest.json: {exc}")
+                for csv_name in ("saliency_fixation_heatmap.csv", "abcd_hook_scorecard.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        try:
+                            csv_lines = [
+                                ln.strip()
+                                for ln in (eval_dir / csv_name).read_text(encoding="utf-8").splitlines()
+                                if ln.strip()
+                            ]
+                            if len(csv_lines) < 2:
+                                attn_invalid_reasons.append(f"{csv_name} missing data rows.")
+                        except Exception as exc:
+                            attn_invalid_reasons.append(f"Failed reading {csv_name}: {exc}")
+                if (eval_dir / "creative_attention_brief.md").is_file() and not (
+                    eval_dir / "creative_attention_brief.md"
+                ).read_text(encoding="utf-8").strip():
+                    attn_invalid_reasons.append("creative_attention_brief.md is empty.")
+                if attn_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="attention_saliency_delivery",
+                        message=" ".join(attn_invalid_reasons),
+                        suggested_fix="Regenerate Creative Attention & Visual Saliency deliverables via export_attention_saliency_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_attn and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="attention_saliency_delivery",
+                        message=(
+                            f"Partial Creative Attention & Saliency deliverables on disk ({', '.join(attn_items)}); "
+                            f"missing: {', '.join(missing_attn)}."
+                        ),
+                        suggested_fix="Run export_attention_saliency_bundle() or export_all_nle_artifacts() to export all PM-FEAT-062 artifacts.",
+                        details={"attention_saliency_artifacts": attn_items, "missing_artifacts": missing_attn},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="attention_saliency_delivery",
+                        message=f"Creative Attention, Visual Saliency & ABCD deliverables verified on disk: {', '.join(attn_items)}.",
+                        details={"attention_saliency_artifacts": attn_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_attn = any(
+                        tok in _nle_src
+                        for tok in ("export_attention_saliency_bundle", "attention_saliency_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_attn = False
+                if _nle_has_attn:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="attention_saliency_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-062 Creative Attention & Saliency deliverables "
+                            "(attention_saliency_manifest.json, saliency_fixation_heatmap.csv, abcd_hook_scorecard.csv, creative_attention_brief.md)."
+                        ),
+                        suggested_fix="Run export_attention_saliency_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": attn_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -6775,6 +7109,171 @@ class ProductCouncilOrchestrator(BaseAgent):
                         category="v230_telemetry_safe_keys",
                         message=f"v2.30 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v230)}.",
                         suggested_fix="Add PM-FEAT-059/060 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
+                    ))
+                    score -= 1.5
+            except Exception:
+                pass
+
+        stunt_spec = getattr(bible, "master_stunt_sfx", None)
+        if stunt_spec is not None:
+            st_scs = list(getattr(stunt_spec, "scene_specs", None) or [])
+            st_rigs = list(getattr(stunt_spec, "rigging_loads", None) or [])
+            st_cues = list(getattr(stunt_spec, "sfx_cues", None) or [])
+            st_clr = bool(getattr(stunt_spec, "all_physics_cleared", False))
+            st_wll = float(getattr(stunt_spec, "min_wll_safety_factor", 0.0) or 0.0)
+            st_haze = float(getattr(stunt_spec, "peak_haze_mg_m3", 99.0) or 0.0)
+            st_status = str(getattr(getattr(stunt_spec, "clearance_status", None), "value", getattr(stunt_spec, "clearance_status", "")) or "").lower()
+            st_notes_blob = " ".join(
+                [str(n) for n in list(getattr(stunt_spec, "compliance_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in st_scs]
+                + [str(getattr(rg, "notes", "") or "") for rg in st_rigs]
+                + [str(getattr(cu, "notes", "") or "") for cu in st_cues]
+            )
+            st_legacy_hits = [
+                pat.search(st_notes_blob).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(st_notes_blob)
+            ]
+            if st_legacy_hits:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy model reference '{st_legacy_hits[0]}' detected in master_stunt_sfx notes.",
+                    suggested_fix="Purge all deprecated legacy model strings from stunt/SFX engineering notes per 2026 Model Matrix Law.",
+                ))
+                score -= 4.0
+            if (
+                not st_scs
+                or not st_rigs
+                or not st_cues
+                or not st_clr
+                or st_wll < 10.0
+                or st_haze > 5.0
+                or st_status == StuntPhysicsClearanceEnum.HOLD_RIGGING_VIOLATION.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="stunt_sfx_schema",
+                    message=(
+                        f"MasterStuntSfxManifest invalid (scenes={len(st_scs)}, rigs={len(st_rigs)}, "
+                        f"cues={len(st_cues)}, cleared={st_clr}, min_wll={st_wll:.2f}x, "
+                        f"peak_haze={st_haze:.2f}mg/m3, status={st_status})."
+                    ),
+                    suggested_fix="Hydrate master_stunt_sfx via compile_stunt_sfx_manifest() with WLL >= 10.0x, OSHA haze <= 5.0 mg/m3, and all_physics_cleared=True.",
+                ))
+                score -= 2.0
+            elif not st_legacy_hits:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="stunt_sfx_schema",
+                    message=(
+                        f"MasterStuntSfxManifest verified (scenes={len(st_scs)}, rigs={len(st_rigs)}, "
+                        f"min_wll={st_wll:.1f}x, peak_haze={st_haze:.2f}mg/m3, cleared={st_clr})."
+                    ),
+                    details={
+                        "rig_count": len(st_rigs),
+                        "min_wll_safety_factor": st_wll,
+                        "peak_haze_mg_m3": st_haze,
+                        "all_physics_cleared": st_clr,
+                    },
+                ))
+
+        attn_spec = getattr(bible, "master_attention_saliency", None)
+        if attn_spec is not None:
+            at_scs = list(getattr(attn_spec, "scene_specs", None) or [])
+            at_pts = list(getattr(attn_spec, "fixation_points", None) or [])
+            at_clr = bool(getattr(attn_spec, "all_attention_cleared", False))
+            at_hook = float(getattr(attn_spec, "hook_3s_score", 0.0) or 0.0)
+            at_fix = float(getattr(attn_spec, "mean_brand_fixation_pct", 0.0) or 0.0)
+            at_clut = float(getattr(attn_spec, "max_cognitive_clutter_idx", 100.0) or 0.0)
+            at_verdict = str(getattr(getattr(attn_spec, "pretest_verdict", None), "value", getattr(attn_spec, "pretest_verdict", "")) or "").lower()
+            at_notes_blob = " ".join(
+                [str(n) for n in list(getattr(attn_spec, "optimization_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in at_scs]
+                + [str(getattr(fp, "label", "") or "") for fp in at_pts]
+            )
+            at_legacy_hits = [
+                pat.search(at_notes_blob).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(at_notes_blob)
+            ]
+            if at_legacy_hits:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy model reference '{at_legacy_hits[0]}' detected in master_attention_saliency notes.",
+                    suggested_fix="Purge all deprecated legacy model strings from creative attention QA notes per 2026 Model Matrix Law.",
+                ))
+                score -= 4.0
+            if (
+                not at_scs
+                or not at_pts
+                or not at_clr
+                or at_hook < 72.0
+                or at_fix < 22.0
+                or at_clut > 68.0
+                or at_verdict != AttentionPretestVerdictEnum.PRETEST_CLEARED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="attention_saliency_schema",
+                    message=(
+                        f"MasterAttentionSaliencyManifest invalid (scenes={len(at_scs)}, fixations={len(at_pts)}, "
+                        f"cleared={at_clr}, hook={at_hook:.1f}, brand_fix={at_fix:.1f}%, "
+                        f"clutter={at_clut:.1f}, verdict={at_verdict})."
+                    ),
+                    suggested_fix="Hydrate master_attention_saliency via compile_attention_saliency_manifest() with hook >= 72.0, brand fixation >= 22.0%, clutter <= 68.0, and all_attention_cleared=True.",
+                ))
+                score -= 2.0
+            elif not at_legacy_hits:
+                at_abcd = float(getattr(getattr(attn_spec, "abcd_scorecard", None), "composite_abcd_score", 0.0) or 0.0)
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="attention_saliency_schema",
+                    message=(
+                        f"MasterAttentionSaliencyManifest verified (scenes={len(at_scs)}, hook={at_hook:.1f}, "
+                        f"brand_fix={at_fix:.1f}%, clutter={at_clut:.1f}, abcd={at_abcd:.1f}, cleared={at_clr})."
+                    ),
+                    details={
+                        "hook_3s_score": at_hook,
+                        "mean_brand_fixation_pct": at_fix,
+                        "max_cognitive_clutter_idx": at_clut,
+                        "composite_abcd_score": at_abcd,
+                        "all_attention_cleared": at_clr,
+                    },
+                ))
+
+        if eval_dir and (eval_dir / "telemetry.json").is_file() and (stunt_spec is not None or attn_spec is not None):
+            try:
+                _tel_doc = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
+                _tel_meta = _tel_doc.get("metadata") if isinstance(_tel_doc, dict) else {}
+                _tel_audit = _tel_doc.get("audit_summary") if isinstance(_tel_doc, dict) else {}
+                _redacted_v231: List[str] = []
+                for _tel_k in (
+                    "stunt_sfx_token",
+                    "stunt_rig_count",
+                    "stunt_min_wll_factor",
+                    "stunt_max_stopping_m",
+                    "stunt_peak_haze_mg_m3",
+                    "stunt_physics_cleared",
+                    "attention_saliency_token",
+                    "attention_hook_3s_score",
+                    "attention_brand_fixation_pct",
+                    "attention_clutter_idx",
+                    "attention_max_saccade",
+                    "attention_abcd_score",
+                    "attention_pretest_cleared",
+                ):
+                    if isinstance(_tel_meta, dict) and _tel_k in _tel_meta and _tel_meta[_tel_k] == "[REDACTED]":
+                        _redacted_v231.append(f"metadata.{_tel_k}")
+                    if isinstance(_tel_audit, dict) and _tel_k in _tel_audit and _tel_audit[_tel_k] == "[REDACTED]":
+                        _redacted_v231.append(f"audit_summary.{_tel_k}")
+                if _redacted_v231:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="v231_telemetry_safe_keys",
+                        message=f"v2.31 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v231)}.",
+                        suggested_fix="Add PM-FEAT-061/062 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -9220,6 +9719,262 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="OTIO CHK-19-FINANCE-ENCUMBRANCE-TAX coherence check passed.",
                         ))
 
+        # Verify v2.31.0 [STUNT_SFX: ...] and [ATTENTION_QA: ...] token stripping, schema contracts & OTIO CHK-20/CHK-21
+        v231_strip_failed: List[int] = []
+        v231_tokens = (
+            "[STUNT_SFX:",
+            "[STUNT-SFX:",
+            "[ATTENTION_QA:",
+            "[ATTENTION-QA:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v231_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v231_tokens):
+                    v231_strip_failed.append(sc.scene_index)
+        synthetic_v231_probe = compile_clean_omni_prompt(
+            "Camera tracks smoothly. [STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared] "
+            "[ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=92.0 | pretest_cleared]"
+        )
+        if "[STUNT_SFX:" in synthetic_v231_probe or "[ATTENTION_QA:" in synthetic_v231_probe:
+            if 0 not in v231_strip_failed:
+                v231_strip_failed.append(0)
+        if v231_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="stunt_attention_prompt_strip_failed",
+                message=(
+                    f"Scene(s) {v231_strip_failed} failed to cleanly strip "
+                    "[STUNT_SFX:]/[ATTENTION_QA:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.31 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        stunt_spec_ae = getattr(bible, "master_stunt_sfx", None)
+        if stunt_spec_ae is not None:
+            st_clr_ae = bool(getattr(stunt_spec_ae, "all_physics_cleared", False))
+            st_wll_ae = _v231_float_or_fail(getattr(stunt_spec_ae, "min_wll_safety_factor", None), 0.0)
+            st_haze_ae = _v231_float_or_fail(getattr(stunt_spec_ae, "peak_haze_mg_m3", None), 99.0)
+            st_sync_ae = _v231_float_or_fail(getattr(stunt_spec_ae, "max_sync_tolerance_ms", None), 999.0)
+            st_scs_ae = list(getattr(stunt_spec_ae, "scene_specs", None) or [])
+            st_rigs_ae = list(getattr(stunt_spec_ae, "rigging_loads", None) or [])
+            st_cues_ae = list(getattr(stunt_spec_ae, "sfx_cues", None) or [])
+            st_status_ae = str(getattr(getattr(stunt_spec_ae, "clearance_status", None), "value", getattr(stunt_spec_ae, "clearance_status", "")) or "").lower()
+            st_hold_scenes_ae = [
+                getattr(sp, "scene_number", "?")
+                for sp in st_scs_ae
+                if str(getattr(getattr(sp, "clearance_status", None), "value", getattr(sp, "clearance_status", "")) or "").lower()
+                == StuntPhysicsClearanceEnum.HOLD_RIGGING_VIOLATION.value
+                or _v231_float_or_fail(getattr(sp, "stopping_distance_m", None), 9999.0)
+                > _v231_float_or_fail(getattr(sp, "perimeter_setback_m", None), 0.0) + 1e-6
+            ]
+            st_bad_sync_scenes_ae = [
+                getattr(sp, "scene_number", "?")
+                for sp in st_scs_ae
+                if _v231_float_or_fail(getattr(sp, "sync_tolerance_ms", None), 999.0) > 20.0
+            ]
+            st_bad_sync_cues_ae = [
+                getattr(cu, "cue_id", "CUE")
+                for cu in st_cues_ae
+                if _v231_float_or_fail(getattr(cu, "sync_tolerance_ms", None), 999.0) > 20.0
+            ]
+            st_bad_rigs_ae = [
+                getattr(rg, "rig_id", "RIG")
+                for rg in st_rigs_ae
+                if not bool(getattr(rg, "wll_compliant", True))
+                or _v231_float_or_fail(getattr(rg, "wll_safety_factor", None), 0.0) < 10.0
+            ]
+            st_notes_ae = " ".join(
+                [str(n) for n in list(getattr(stunt_spec_ae, "compliance_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in st_scs_ae]
+                + [str(getattr(rg, "notes", "") or "") + " " + str(getattr(rg, "anchor_point_label", "") or "") for rg in st_rigs_ae]
+                + [str(getattr(cu, "notes", "") or "") + " " + str(getattr(cu, "effect_type", "") or "") for cu in st_cues_ae]
+            )
+            st_legacy_ae = [
+                pat.search(st_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(st_notes_ae)
+            ]
+            if st_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_stunt_sfx",
+                    message=f"Legacy deprecated model string '{st_legacy_ae[0]}' detected in master_stunt_sfx notes/specs.",
+                    suggested_fix="Purge all legacy model strings from stunt rigging and practical SFX notes per 2026 Model Matrix Law.",
+                ))
+            if (
+                not st_clr_ae
+                or st_wll_ae < 10.0
+                or st_haze_ae > 5.0
+                or st_sync_ae > 20.0
+                or not st_scs_ae
+                or not st_rigs_ae
+                or not st_cues_ae
+                or st_status_ae != StuntPhysicsClearanceEnum.PHYSICS_CLEARED.value
+                or st_hold_scenes_ae
+                or st_bad_sync_scenes_ae
+                or st_bad_sync_cues_ae
+                or st_bad_rigs_ae
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="stunt_sfx_compliance_failed",
+                    message=(
+                        f"MasterStuntSfxManifest failed rigging WLL/stopping/OSHA-haze/sync-tolerance invariants "
+                        f"(cleared={st_clr_ae}, min_wll={st_wll_ae:.2f}x, peak_haze={st_haze_ae:.2f}mg/m3, "
+                        f"max_sync={st_sync_ae:.1f}ms, status={st_status_ae}, hold_scenes={st_hold_scenes_ae}, "
+                        f"bad_sync_scenes={st_bad_sync_scenes_ae}, bad_sync_cues={st_bad_sync_cues_ae}, bad_rigs={st_bad_rigs_ae})."
+                    ),
+                    suggested_fix="Ensure WLL >= 10.0x, stopping distance <= perimeter setback, OSHA haze <= 5.0 mg/m3, sync_tolerance <= 20.0ms, and all_physics_cleared=True.",
+                ))
+                penalty_points += 2.0
+            elif not v231_strip_failed and not st_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="stunt_sfx_schema_compliance",
+                    message=(
+                        f"Stunt Rigging & Practical SFX Physics contract verified "
+                        f"(rigs={len(st_rigs_ae)}, min_wll={st_wll_ae:.1f}x, peak_haze={st_haze_ae:.2f}mg/m3, max_sync={st_sync_ae:.1f}ms, cleared={st_clr_ae})."
+                    ),
+                ))
+
+        attn_spec_ae = getattr(bible, "master_attention_saliency", None)
+        if attn_spec_ae is not None:
+            at_clr_ae = bool(getattr(attn_spec_ae, "all_attention_cleared", False))
+            at_hook_ae = _v231_float_or_fail(getattr(attn_spec_ae, "hook_3s_score", None), 0.0)
+            at_fix_ae = _v231_float_or_fail(getattr(attn_spec_ae, "mean_brand_fixation_pct", None), 0.0)
+            at_clut_ae = _v231_float_or_fail(getattr(attn_spec_ae, "max_cognitive_clutter_idx", None), 100.0)
+            at_sac_ae = _v231_float_or_fail(getattr(attn_spec_ae, "max_saccade_jump_norm", None), 9.0)
+            is_mode_b_ae = getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+            sac_cap_ae = 0.25 if is_mode_b_ae else 0.45
+            at_scs_ae = list(getattr(attn_spec_ae, "scene_specs", None) or [])
+            at_pts_ae = list(getattr(attn_spec_ae, "fixation_points", None) or [])
+            at_verdict_ae = str(getattr(getattr(attn_spec_ae, "pretest_verdict", None), "value", getattr(attn_spec_ae, "pretest_verdict", "")) or "").lower()
+            at_blocked_ae = [
+                getattr(sp, "scene_number", "?")
+                for sp in at_scs_ae
+                if str(getattr(getattr(sp, "pretest_verdict", None), "value", getattr(sp, "pretest_verdict", "")) or "").lower()
+                == AttentionPretestVerdictEnum.BLOCKED_LOW_ATTENTION.value
+            ]
+            at_notes_ae = " ".join(
+                [str(n) for n in list(getattr(attn_spec_ae, "optimization_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in at_scs_ae]
+                + [str(getattr(fp, "label", "") or "") for fp in at_pts_ae]
+            )
+            at_legacy_ae = [
+                pat.search(at_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(at_notes_ae)
+            ]
+            if at_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_attention_saliency",
+                    message=f"Legacy deprecated model string '{at_legacy_ae[0]}' detected in master_attention_saliency notes/labels.",
+                    suggested_fix="Purge all legacy model strings from creative attention and saliency QA notes per 2026 Model Matrix Law.",
+                ))
+            if (
+                not at_clr_ae
+                or at_hook_ae < 72.0
+                or at_fix_ae < 22.0
+                or at_clut_ae > 68.0
+                or at_sac_ae > sac_cap_ae + 1e-6
+                or not at_scs_ae
+                or not at_pts_ae
+                or at_verdict_ae != AttentionPretestVerdictEnum.PRETEST_CLEARED.value
+                or at_blocked_ae
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="attention_saliency_compliance_failed",
+                    message=(
+                        f"MasterAttentionSaliencyManifest failed hook/fixation/clutter/saccade invariants "
+                        f"(cleared={at_clr_ae}, hook={at_hook_ae:.1f}, brand_fix={at_fix_ae:.1f}%, "
+                        f"clutter={at_clut_ae:.1f}, saccade={at_sac_ae:.2f} vs cap {sac_cap_ae:.2f}, "
+                        f"verdict={at_verdict_ae}, blocked_scenes={at_blocked_ae})."
+                    ),
+                    suggested_fix="Ensure hook >= 72.0, brand fixation >= 22.0%, cognitive clutter <= 68.0, saccade within mode cap, and all_attention_cleared=True.",
+                ))
+                penalty_points += 2.0
+            elif not v231_strip_failed and not at_legacy_ae:
+                at_abcd_ae = float(getattr(getattr(attn_spec_ae, "abcd_scorecard", None), "composite_abcd_score", 0.0) or 0.0)
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="attention_saliency_schema_compliance",
+                    message=(
+                        f"Creative Attention & Visual Saliency contract verified "
+                        f"(hook={at_hook_ae:.1f}, brand_fix={at_fix_ae:.1f}%, clutter={at_clut_ae:.1f}, abcd={at_abcd_ae:.1f}, cleared={at_clr_ae})."
+                    ),
+                ))
+
+        if stunt_spec_ae is not None or attn_spec_ae is not None:
+            otio_spec_ae_231 = getattr(bible, "master_otio_coherence", None)
+            otio_checks_ae_231 = (
+                list(getattr(otio_spec_ae_231, "coherence_checks", None) or [])
+                if otio_spec_ae_231 is not None
+                else []
+            )
+            if not otio_checks_ae_231:
+                try:
+                    from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+                    otio_checks_ae_231 = list(evaluate_cross_department_coherence(bible) or [])
+                except Exception:
+                    otio_checks_ae_231 = []
+
+            if stunt_spec_ae is not None:
+                chk20_hits = [
+                    c for c in otio_checks_ae_231
+                    if getattr(c, "check_id", "") == "CHK-20-STUNT-SFX-SAFETY-COI"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "stunt_sfx_vs_safety_coi"
+                ]
+                if chk20_hits:
+                    chk20_bad = [
+                        c for c in chk20_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk20_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk20_stunt_sfx_conflict",
+                            message=f"OTIO CHK-20-STUNT-SFX-SAFETY-COI conflict: {getattr(chk20_bad[0], 'delta_summary', 'Stunt rigging WLL / stopping setback / OSHA haze / COI rider conflict')}.",
+                            suggested_fix="Align stunt rigging WLL >= 10.0x, stopping-distance exclusion setback, OSHA haze <= 5.0 mg/m3, and STUNT_PYRO_ENDORSEMENT COI.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk20_stunt_sfx_coherence",
+                            message="OTIO CHK-20-STUNT-SFX-SAFETY-COI coherence check passed.",
+                        ))
+
+            if attn_spec_ae is not None:
+                chk21_hits = [
+                    c for c in otio_checks_ae_231
+                    if getattr(c, "check_id", "") == "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "attention_saliency_vs_packshot_reframe"
+                ]
+                if chk21_hits:
+                    chk21_bad = [
+                        c for c in chk21_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk21_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk21_attention_saliency_conflict",
+                            message=f"OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME conflict: {getattr(chk21_bad[0], 'delta_summary', 'Creative attention hook / clutter / saccade / 9:16 safe-zone conflict')}.",
+                            suggested_fix="Align 3s hook >= 72.0, brand fixation >= 22.0%, clutter <= 68.0, mode saccade cap, and 9:16 focal safe-zone.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk21_attention_saliency_coherence",
+                            message="OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check passed.",
+                        ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -9895,6 +10650,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_packshot_and_production_finance_compliance",
                     message=f"Bundle audit_reports verified packshot_lookdev_compliant=True and production_finance_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_stunt_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "stunt_sfx_compliant",
+                        (getattr(rep, "details", None) or {}).get("stunt_sfx_compliant", True),
+                    )
+                )
+            ]
+            non_attn_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "attention_saliency_compliant",
+                        (getattr(rep, "details", None) or {}).get("attention_saliency_compliant", True),
+                    )
+                )
+            ]
+            if non_stunt_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_stunt_sfx_non_compliant",
+                    message=f"Bundle audit_reports flagged stunt_sfx_compliant=False on scene(s): {non_stunt_scenes}.",
+                    suggested_fix="Attach [STUNT_SFX:] telemetry token and resolve rigging WLL / stopping / OSHA-haze / sync-tolerance holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_attn_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_attention_saliency_non_compliant",
+                    message=f"Bundle audit_reports flagged attention_saliency_compliant=False on scene(s): {non_attn_scenes}.",
+                    suggested_fix="Attach [ATTENTION_QA:] telemetry token and resolve 3s hook / brand fixation / cognitive clutter / saccade holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_stunt_scenes and not non_attn_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_stunt_sfx_and_attention_saliency_compliance",
+                    message=f"Bundle audit_reports verified stunt_sfx_compliant=True and attention_saliency_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -12229,6 +13028,169 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Stunt Rigging & Practical SFX Physics Domain Calibration (PM-FEAT-061)
+        stunt_st = getattr(bible, "master_stunt_sfx", None)
+        if stunt_st is not None:
+            expected_stunt = get_domain_stunt_sfx_profile(bible)
+            st_clr_st = bool(getattr(stunt_st, "all_physics_cleared", False))
+            st_wll_st = _v231_float_or_fail(getattr(stunt_st, "min_wll_safety_factor", None), 0.0)
+            st_haze_st = _v231_float_or_fail(getattr(stunt_st, "peak_haze_mg_m3", None), 99.0)
+            st_stop_st = _v231_float_or_fail(getattr(stunt_st, "max_stopping_distance_m", None), 0.0)
+            st_sync_st = _v231_float_or_fail(getattr(stunt_st, "max_sync_tolerance_ms", None), 999.0)
+            st_coi_st = bool(getattr(stunt_st, "requires_stunt_coi_rider", False))
+            st_expected_coi = bool(expected_stunt.get("requires_stunt_coi_rider", False))
+            st_scs_st = list(getattr(stunt_st, "scene_specs", None) or [])
+            st_rigs_st = list(getattr(stunt_st, "rigging_loads", None) or [])
+            st_cues_st = list(getattr(stunt_st, "sfx_cues", None) or [])
+            st_bad_sync_scenes_st = [
+                getattr(sp, "scene_number", "?")
+                for sp in st_scs_st
+                if _v231_float_or_fail(getattr(sp, "sync_tolerance_ms", None), 999.0) > 20.0
+            ]
+            st_bad_sync_cues_st = [
+                getattr(cu, "cue_id", "CUE")
+                for cu in st_cues_st
+                if _v231_float_or_fail(getattr(cu, "sync_tolerance_ms", None), 999.0) > 20.0
+            ]
+            st_notes_st = " ".join(
+                [str(n) for n in list(getattr(stunt_st, "compliance_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in st_scs_st]
+                + [str(getattr(rg, "notes", "") or "") for rg in st_rigs_st]
+                + [str(getattr(cu, "notes", "") or "") for cu in st_cues_st]
+            )
+            st_legacy_st = [
+                pat.search(st_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(st_notes_st)
+            ]
+            if st_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{st_legacy_st[0]}' detected in master_stunt_sfx notes for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings from stunt/SFX notes per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if (
+                not st_scs_st
+                or not st_rigs_st
+                or not st_cues_st
+                or not st_clr_st
+                or st_wll_st < 10.0
+                or st_haze_st > 5.0
+                or st_sync_st > 20.0
+                or bool(st_bad_sync_scenes_st)
+                or bool(st_bad_sync_cues_st)
+                or (st_expected_coi and not st_coi_st)
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_stunt_sfx_calibration",
+                    message=(
+                        f"MasterStuntSfxManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={st_clr_st}, min_wll={st_wll_st:.2f}x, peak_haze={st_haze_st:.2f}mg/m3, "
+                        f"max_sync={st_sync_st:.1f}ms, bad_sync_scenes={st_bad_sync_scenes_st}, "
+                        f"bad_sync_cues={st_bad_sync_cues_st}, coi_rider={st_coi_st} vs expected={st_expected_coi}, rigs={len(st_rigs_st)})."
+                    ),
+                    suggested_fix="Calibrate master_stunt_sfx via get_domain_stunt_sfx_profile() with WLL >= 10.0x, OSHA haze <= 5.0 mg/m3, sync_tolerance <= 20.0ms, and all_physics_cleared=True.",
+                ))
+                score -= 1.5
+            elif not st_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_stunt_sfx_calibration",
+                    message=(
+                        f"Stunt Rigging & Practical SFX Physics calibrated for '{detected_domain}' "
+                        f"(rigs={len(st_rigs_st)}, min_wll={st_wll_st:.1f}x, max_stop={st_stop_st:.1f}m, "
+                        f"peak_haze={st_haze_st:.2f}mg/m3, max_sync={st_sync_st:.1f}ms, coi_rider={st_coi_st})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "rig_count": len(st_rigs_st),
+                        "min_wll_safety_factor": st_wll_st,
+                        "max_stopping_distance_m": st_stop_st,
+                        "peak_haze_mg_m3": st_haze_st,
+                        "max_sync_tolerance_ms": st_sync_st,
+                        "requires_stunt_coi_rider": st_coi_st,
+                        "all_physics_cleared": st_clr_st,
+                    },
+                ))
+
+        # Verify Creative Attention, Visual Saliency & ABCD Hook-Retention Calibration (PM-FEAT-062)
+        attn_st = getattr(bible, "master_attention_saliency", None)
+        if attn_st is not None:
+            expected_attn = get_domain_attention_saliency_profile(bible)
+            at_clr_st = bool(getattr(attn_st, "all_attention_cleared", False))
+            at_hook_st = _v231_float_or_fail(getattr(attn_st, "hook_3s_score", None), 0.0)
+            at_fix_st = _v231_float_or_fail(getattr(attn_st, "mean_brand_fixation_pct", None), 0.0)
+            at_clut_st = _v231_float_or_fail(getattr(attn_st, "max_cognitive_clutter_idx", None), 100.0)
+            at_sac_st = _v231_float_or_fail(getattr(attn_st, "max_saccade_jump_norm", None), 9.0)
+            is_mode_b_st = getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+            sac_cap_st = 0.25 if is_mode_b_st else 0.45
+            at_scs_st = list(getattr(attn_st, "scene_specs", None) or [])
+            at_pts_st = list(getattr(attn_st, "fixation_points", None) or [])
+            at_notes_st = " ".join(
+                [str(n) for n in list(getattr(attn_st, "optimization_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in at_scs_st]
+                + [str(getattr(fp, "label", "") or "") for fp in at_pts_st]
+            )
+            at_legacy_st = [
+                pat.search(at_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(at_notes_st)
+            ]
+            if at_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{at_legacy_st[0]}' detected in master_attention_saliency notes for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings from creative attention notes per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if (
+                not at_scs_st
+                or not at_pts_st
+                or not at_clr_st
+                or at_hook_st < 72.0
+                or at_fix_st < 22.0
+                or at_clut_st > 68.0
+                or at_sac_st > sac_cap_st + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_attention_saliency_calibration",
+                    message=(
+                        f"MasterAttentionSaliencyManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={at_clr_st}, hook={at_hook_st:.1f}, brand_fix={at_fix_st:.1f}%, "
+                        f"clutter={at_clut_st:.1f}, saccade={at_sac_st:.2f} vs cap {sac_cap_st:.2f})."
+                    ),
+                    suggested_fix="Calibrate master_attention_saliency via get_domain_attention_saliency_profile() with hook >= 72.0, brand fixation >= 22.0%, clutter <= 68.0, and all_attention_cleared=True.",
+                ))
+                score -= 1.5
+            elif not at_legacy_st:
+                at_plat_st = str(getattr(getattr(attn_st, "platform_benchmark", None), "value", getattr(attn_st, "platform_benchmark", "")) or "")
+                at_abcd_st = float(getattr(getattr(attn_st, "abcd_scorecard", None), "composite_abcd_score", 0.0) or 0.0)
+                _ = expected_attn
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_attention_saliency_calibration",
+                    message=(
+                        f"Creative Attention & Visual Saliency calibrated for '{detected_domain}' "
+                        f"(platform={at_plat_st}, hook={at_hook_st:.1f}, brand_fix={at_fix_st:.1f}%, "
+                        f"clutter={at_clut_st:.1f}, abcd={at_abcd_st:.1f})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "platform_benchmark": at_plat_st,
+                        "hook_3s_score": at_hook_st,
+                        "mean_brand_fixation_pct": at_fix_st,
+                        "max_cognitive_clutter_idx": at_clut_st,
+                        "max_saccade_jump_norm": at_sac_st,
+                        "composite_abcd_score": at_abcd_st,
+                        "all_attention_cleared": at_clr_st,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -13533,6 +14495,54 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Production Finance, 50/25/25 Cashflow & Tax-Rebate HUD verified (#btn-production-finance-animatic / #modal-production-finance / #finance-cashflow-rebate-svg / Command Palette 'productionfinance' / [F4]).",
                             ))
 
+                    # PM-FEAT-061 Stunt Rigging, Practical SFX Physics & WLL HUD [F6] check
+                    if 'id="btn-stunt-sfx-animatic"' in html_content or any(m in html_content for m in ("modal-stunt-sfx", "stunt-sfx-physics-svg")):
+                        has_stunt_hud = (
+                            'id="modal-stunt-sfx"' in html_content
+                            and 'id="btn-stunt-sfx-animatic"' in html_content
+                            and 'id="stunt-sfx-physics-svg"' in html_content
+                            and "id: 'stuntsfx'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F6'|"F6")""", html_content))
+                        )
+                        if not has_stunt_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_stunt_sfx_hud",
+                                message="Compiled storyboard HTML lacks complete Stunt Rigging & Practical SFX Physics HUD controls (#modal-stunt-sfx, #btn-stunt-sfx-animatic, #stunt-sfx-physics-svg, Command Palette 'stuntsfx', 'F6' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-stunt-sfx, #btn-stunt-sfx-animatic [F6], #stunt-sfx-physics-svg, and Command Palette 'stuntsfx'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_stunt_sfx_hud",
+                                message="Stunt Rigging, Practical SFX Physics & WLL HUD verified (#btn-stunt-sfx-animatic / #modal-stunt-sfx / #stunt-sfx-physics-svg / Command Palette 'stuntsfx' / [F6]).",
+                            ))
+
+                    # PM-FEAT-062 Creative Attention, Visual Saliency & ABCD Hook QA HUD [F7] check
+                    if 'id="btn-attention-saliency-animatic"' in html_content or any(m in html_content for m in ("modal-attention-saliency", "attention-saliency-svg")):
+                        has_attn_hud = (
+                            'id="modal-attention-saliency"' in html_content
+                            and 'id="btn-attention-saliency-animatic"' in html_content
+                            and 'id="attention-saliency-svg"' in html_content
+                            and "id: 'attentionsaliency'" in html_content
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F7'|"F7")""", html_content))
+                        )
+                        if not has_attn_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_attention_saliency_hud",
+                                message="Compiled storyboard HTML lacks complete Creative Attention & Visual Saliency QA HUD controls (#modal-attention-saliency, #btn-attention-saliency-animatic, #attention-saliency-svg, Command Palette 'attentionsaliency', 'F7' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-attention-saliency, #btn-attention-saliency-animatic [F7], #attention-saliency-svg, and Command Palette 'attentionsaliency'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_attention_saliency_hud",
+                                message="Creative Attention, Visual Saliency & ABCD Hook QA HUD verified (#btn-attention-saliency-animatic / #modal-attention-saliency / #attention-saliency-svg / Command Palette 'attentionsaliency' / [F7]).",
+                            ))
+
                     # Cross-cutting departmental status badge & [?] Palette discoverability check (when full v2.28+ animatic markers exist)
                     if 'id="dept-group-camera"' in html_content and (
                         'id="btn-equipment-rental-animatic"' in html_content
@@ -13761,6 +14771,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-crew-payroll-comms", ("_closeRegisteredHudModals", "v229CrewPayrollOpen", "toggleV229CrewPayrollHUD", "modal-crew-payroll-comms")),
                             ("modal-product-packshot", ("_closeRegisteredHudModals", "v230PackshotLookdevOpen", "toggleV230PackshotLookdevHUD", "modal-product-packshot")),
                             ("modal-production-finance", ("_closeRegisteredHudModals", "v230ProductionFinanceOpen", "toggleV230ProductionFinanceHUD", "modal-production-finance")),
+                            ("modal-stunt-sfx", ("_closeRegisteredHudModals", "v231StuntSfxOpen", "toggleV231StuntSfxHUD", "modal-stunt-sfx")),
+                            ("modal-attention-saliency", ("_closeRegisteredHudModals", "v231AttentionSaliencyOpen", "toggleV231AttentionSaliencyHUD", "modal-attention-saliency")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -14171,6 +15183,95 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Production Finance, 50/25/25 Cashflow & Tax-Rebate UX telemetry verified "
                         f"(milestones={len(fin_ms_ux)}, pos={len(fin_pos_ux)}, trough=${fin_trough_ux:,.0f}, liquidity_ok={fin_liq_ux})."
+                    ),
+                ))
+
+        # Verify PM-FEAT-061 (Stunt Rigging & Practical SFX Physics) & PM-FEAT-062 (Creative Attention & Visual Saliency) UX telemetry
+        stunt_ux = getattr(bible, "master_stunt_sfx", None)
+        if stunt_ux is not None:
+            st_clr_ux = bool(getattr(stunt_ux, "all_physics_cleared", False))
+            st_wll_ux = _v231_float_or_fail(getattr(stunt_ux, "min_wll_safety_factor", None), 0.0)
+            st_haze_ux = _v231_float_or_fail(getattr(stunt_ux, "peak_haze_mg_m3", None), 99.0)
+            st_sync_ux = _v231_float_or_fail(getattr(stunt_ux, "max_sync_tolerance_ms", None), 999.0)
+            st_scs_ux = list(getattr(stunt_ux, "scene_specs", None) or [])
+            st_rigs_ux = list(getattr(stunt_ux, "rigging_loads", None) or [])
+            st_cues_ux = list(getattr(stunt_ux, "sfx_cues", None) or [])
+            st_bad_sync_scenes_ux = [
+                getattr(sp, "scene_number", "?")
+                for sp in st_scs_ux
+                if _v231_float_or_fail(getattr(sp, "sync_tolerance_ms", None), 999.0) > 20.0
+            ]
+            st_bad_sync_cues_ux = [
+                getattr(cu, "cue_id", "CUE")
+                for cu in st_cues_ux
+                if _v231_float_or_fail(getattr(cu, "sync_tolerance_ms", None), 999.0) > 20.0
+            ]
+            if (
+                not st_clr_ux
+                or st_wll_ux < 10.0
+                or st_haze_ux > 5.0
+                or st_sync_ux > 20.0
+                or bool(st_bad_sync_scenes_ux)
+                or bool(st_bad_sync_cues_ux)
+                or not st_rigs_ux
+                or not st_cues_ux
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_stunt_sfx_readiness",
+                    message=(
+                        f"Stunt Rigging & Practical SFX UX telemetry flagged issue (cleared={st_clr_ux}, "
+                        f"min_wll={st_wll_ux:.2f}x, peak_haze={st_haze_ux:.2f}mg/m3, max_sync={st_sync_ux:.1f}ms, "
+                        f"bad_sync_scenes={st_bad_sync_scenes_ux}, bad_sync_cues={st_bad_sync_cues_ux}, rigs={len(st_rigs_ux)}, cues={len(st_cues_ux)})."
+                    ),
+                    suggested_fix="Ensure all_physics_cleared=True, min_wll_safety_factor >= 10.0x, peak_haze_mg_m3 <= 5.0, sync_tolerance_ms <= 20.0, and populated rigs/cues.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_stunt_sfx_readiness",
+                    message=(
+                        f"Stunt Rigging & Practical SFX Physics UX telemetry verified "
+                        f"(rigs={len(st_rigs_ux)}, cues={len(st_cues_ux)}, min_wll={st_wll_ux:.1f}x, peak_haze={st_haze_ux:.2f}mg/m3, max_sync={st_sync_ux:.1f}ms)."
+                    ),
+                ))
+
+        attn_ux = getattr(bible, "master_attention_saliency", None)
+        if attn_ux is not None:
+            at_clr_ux = bool(getattr(attn_ux, "all_attention_cleared", False))
+            at_hook_ux = _v231_float_or_fail(getattr(attn_ux, "hook_3s_score", None), 0.0)
+            at_fix_ux = _v231_float_or_fail(getattr(attn_ux, "mean_brand_fixation_pct", None), 0.0)
+            at_clut_ux = _v231_float_or_fail(getattr(attn_ux, "max_cognitive_clutter_idx", None), 100.0)
+            at_sac_ux = _v231_float_or_fail(getattr(attn_ux, "max_saccade_jump_norm", None), 9.0)
+            at_sac_cap_ux = 0.25 if getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN else 0.45
+            at_pts_ux = list(getattr(attn_ux, "fixation_points", None) or [])
+            if (
+                not at_clr_ux
+                or at_hook_ux < 72.0
+                or at_fix_ux < 22.0
+                or at_clut_ux > 68.0
+                or at_sac_ux > at_sac_cap_ux + 1e-6
+                or not at_pts_ux
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_attention_saliency_readiness",
+                    message=(
+                        f"Creative Attention & Visual Saliency UX telemetry flagged issue (cleared={at_clr_ux}, "
+                        f"hook={at_hook_ux:.1f}, brand_fix={at_fix_ux:.1f}%, clutter={at_clut_ux:.1f}, "
+                        f"saccade={at_sac_ux:.2f} vs cap {at_sac_cap_ux:.2f}, fixations={len(at_pts_ux)})."
+                    ),
+                    suggested_fix="Ensure all_attention_cleared=True, hook_3s_score >= 72.0, mean_brand_fixation_pct >= 22.0%, max_cognitive_clutter_idx <= 68.0, saccade within cap, and populated fixation hotspots.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_attention_saliency_readiness",
+                    message=(
+                        f"Creative Attention, Visual Saliency & ABCD UX telemetry verified "
+                        f"(fixations={len(at_pts_ux)}, hook={at_hook_ux:.1f}, brand_fix={at_fix_ux:.1f}%, clutter={at_clut_ux:.1f}, saccade={at_sac_ux:.2f})."
                     ),
                 ))
 

@@ -1,0 +1,5 @@
+cue_id,scene_number,effect_type,trigger_tc_smpte,trigger_mode,sync_tolerance_ms,haze_mg_m3,exclusion_radius_m,notes
+SFX-SC01-01,1,"Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",01:00:01:12,dmx_relay,12.00,0.600,6.00,Trigger via dmx_relay @ 01:00:01:12 (tolerance +/-12ms).
+SFX-SC02-01,2,"Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",01:00:09:12,dmx_relay,12.00,0.600,6.00,Trigger via dmx_relay @ 01:00:09:12 (tolerance +/-12ms).
+SFX-SC03-01,3,"Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",01:00:17:12,dmx_relay,12.00,0.600,6.00,Trigger via dmx_relay @ 01:00:17:12 (tolerance +/-12ms).
+SFX-SC04-01,4,"Practical rain-tower (45 L/min, slab <= 300 kg/m2) & solar bounce gust cutoff <= 28 km/h",01:00:25:12,dmx_relay,12.00,0.600,6.00,Trigger via dmx_relay @ 01:00:25:12 (tolerance +/-12ms).

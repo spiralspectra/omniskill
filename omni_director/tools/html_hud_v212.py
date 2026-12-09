@@ -146,6 +146,9 @@ def _build_departmental_toolbar_html(
                 """            <button type="button" class="btn-dit-lut" id="btn-location-scout" onclick="toggleLocationScoutHUD()" aria-label="Location Scout and Solar Planner [@]" aria-expanded="false" aria-controls="locationScoutModal" title="Location Scout &amp; Solar Planner [@]">
               📍 Location Scout [@]
             </button>""",
+                """            <button type="button" class="btn-dit-lut" id="btn-stunt-sfx-animatic" onclick="toggleV231StuntSfxHUD()" aria-label="Stunt Rigging and Practical SFX Physics HUD [F6]" aria-expanded="false" aria-controls="modal-stunt-sfx" title="Stunt Rigging &amp; Practical SFX Physics (F6)">
+              🦺 Stunt &amp; SFX [F6]
+            </button>""",
             ],
         ),
         (
@@ -187,6 +190,9 @@ def _build_departmental_toolbar_html(
                 """            <button type="button" class="btn-dit-lut" id="v222PromptABBtn" onclick="toggleV222PromptABHUD()" aria-label="Prompt A/B/C Matrix, CRAFT Attention Budget and Contradiction Resolver HUD [%]" aria-expanded="false" aria-controls="v222PromptABModal" title="Prompt A/B/C &amp; Contradictions [%]">
               ⚖️ Prompt A/B [%]
             </button>""",
+                """            <button type="button" class="btn-dit-lut" id="btn-attention-saliency-animatic" onclick="toggleV231AttentionSaliencyHUD()" aria-label="Creative Attention, Visual Saliency and ABCD Hook HUD [F7]" aria-expanded="false" aria-controls="modal-attention-saliency" title="Creative Attention, Saliency &amp; ABCD Hook (F7)">
+              🎯 Attention QA [F7]
+            </button>""",
             ],
         ),
     ]
@@ -227,7 +233,7 @@ def _build_departmental_toolbar_html(
         </button>
       </div>
       <span class="hud-hotkeys" aria-label="Keyboard shortcuts guide">
-        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [?] Palette · [#] Matchmove · [%] Prompt A/B · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
+        ⌨ [Space] Play · [O] Loop · [/] HUD Palette · [?] Palette · [F6] Stunt &amp; SFX · [F7] Attention QA · [#] Matchmove · [%] Prompt A/B · [@] Location Scout · [~] OpenUSD Stage · [`] Render Jobs · [-] Treatment · [{{] Voice &amp; Duck · [}}] IMF / DCP · [+] Color Scopes · [:] Archive Vault · [\\] Art &amp; Wardrobe · [;] Compute &amp; Takes · [=] Motion GFX · ['] OTIO Coherence · [K] MoCo · [G] Gaffer · [F] DoF · [W] Blocking · [L] 3D LUT · [S] Spatial · [J] Spotting · [X] VFX · [H] HDR · [B] Stripboard · [E] Film · [T] Slate · [D] Drone · [A] AICP · [Z] Safety · [R] Reframe · [Q] QC · [N] Review · [Y] C2PA · [I] i18n/ADR · [M] Mixer · [C] Captions · [V] Viewfinder · [P] VP Stage · [U] Guides · []] S3D · [[] AD · [←/→] Seek 1s · [,/.] Frame · [Home/0] Rewind · [1-9] Scene
       </span>
     </div>"""
 

@@ -213,6 +213,20 @@ SAFE_KEYS = {
     "finance_milestone_trough_usd",
     "finance_tax_rebate_usd",
     "finance_liquidity_ok",
+    # PM-FEAT-061: Precision Stunt Choreography, Practical SFX Rigging Physics & OSHA/ANSI WLL Compliance
+    "stunt_sfx_token",
+    "stunt_rig_count",
+    "stunt_min_wll_safety_factor",
+    "stunt_max_stopping_dist_m",
+    "stunt_haze_mg_m3",
+    "stunt_physics_cleared",
+    # PM-FEAT-062: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Engine
+    "attention_saliency_token",
+    "attention_hook_3s_score",
+    "attention_brand_fixation_pct",
+    "attention_max_clutter_idx",
+    "attention_abcd_score",
+    "attention_pretest_passed",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -549,6 +563,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "milestone_invoice_schedule.csv",
     "cashflow_ledger_qbo.iif",
     "tax_incentive_rebate_report.md",
+    # PM-FEAT-061: Precision Stunt Choreography, Practical SFX Rigging Physics & OSHA/ANSI WLL Compliance
+    "stunt_sfx_manifest.json",
+    "rigging_load_physics.csv",
+    "sfx_cue_trigger_sheet.csv",
+    "stunt_coordinator_tech_plan.md",
+    # PM-FEAT-062: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Engine
+    "attention_saliency_manifest.json",
+    "saliency_fixation_heatmap.csv",
+    "abcd_hook_scorecard.csv",
+    "creative_attention_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

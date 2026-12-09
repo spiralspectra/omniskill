@@ -1,0 +1,3 @@
+cue_id,scene_number,effect_type,trigger_tc_smpte,trigger_mode,sync_tolerance_ms,haze_mg_m3,exclusion_radius_m,notes
+SFX-SC01-01,1,Pneumatic precision drop/pour solenoid & high-speed shutter steam sync,01:00:01:12,pneumatic_solenoid,8.00,0.350,3.50,Trigger via pneumatic_solenoid @ 01:00:01:12 (tolerance +/-8ms).
+SFX-SC02-01,2,Pneumatic precision drop/pour solenoid & high-speed shutter steam sync,01:00:06:12,pneumatic_solenoid,8.00,0.350,3.50,Trigger via pneumatic_solenoid @ 01:00:06:12 (tolerance +/-8ms).

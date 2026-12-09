@@ -1,0 +1,5 @@
+cue_id,scene_number,effect_type,trigger_tc_smpte,trigger_mode,sync_tolerance_ms,haze_mg_m3,exclusion_radius_m,notes
+SFX-SC01-01,1,ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance),01:00:01:12,manual_deadman_switch,10.00,0.900,6.00,Trigger via manual_deadman_switch @ 01:00:01:12 (tolerance +/-10ms).
+SFX-SC02-01,2,ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance),01:00:09:12,manual_deadman_switch,10.00,0.900,6.00,Trigger via manual_deadman_switch @ 01:00:09:12 (tolerance +/-10ms).
+SFX-SC03-01,3,ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance),01:00:17:12,manual_deadman_switch,10.00,0.900,6.00,Trigger via manual_deadman_switch @ 01:00:17:12 (tolerance +/-10ms).
+SFX-SC04-01,4,ANSI E1.6 performer wire descender (2.5G arrest) & cold-spark pyro (>=4.5m clearance),01:00:25:12,manual_deadman_switch,10.00,0.900,6.00,Trigger via manual_deadman_switch @ 01:00:25:12 (tolerance +/-10ms).

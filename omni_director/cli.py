@@ -427,7 +427,7 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll), product packshot SKU scale, OCR legibility & PBR look-dev (packshot-lookdev), and production finance PO encumbrance, 50/25/25 cashflow & tax-incentive rebates (production-finance)")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll), product packshot SKU scale, OCR legibility & PBR look-dev (packshot-lookdev), production finance PO encumbrance, 50/25/25 cashflow & tax-incentive rebates (production-finance), stunt rigging physics & practical SFX trigger cues (stunt-sfx), and creative attention saliency & ABCD hook-retention QA (attention-saliency)")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
@@ -436,7 +436,7 @@ def handle_export(args_list: List[str]) -> int:
         "--format",
         "-f",
         type=str,
-        default="all",
+        default=None,
         choices=[
             "all", "edl", "fcpxml", "csv", "md", "srt", "vtt", "cdl", "stems", "lens", "vp", "moco",
             "lighting", "dof", "lut", "spatial", "vfx", "hdr", "stripboard", "film", "slate", "drone",
@@ -469,8 +469,10 @@ def handle_export(args_list: List[str]) -> int:
             "crew-payroll", "crew-json", "deal-memos-csv", "walkie-plan-csv", "crew-summary-md",
             "packshot-lookdev", "packshot-json", "sku-scale-csv", "pbr-mtl", "packshot-md",
             "production-finance", "finance-json", "po-ledger-csv", "milestone-billing-csv", "cashflow-iif", "tax-rebate-md",
+            "stunt-sfx", "stunt-sfx-json", "rigging-physics-csv", "sfx-cues-csv", "stunt-plan-md",
+            "attention-saliency", "attention-json", "saliency-heatmap-csv", "abcd-scorecard-csv", "attention-brief-md",
         ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -701,6 +703,18 @@ def handle_export(args_list: List[str]) -> int:
     finance_group.add_argument("--milestone-billing-csv", action="store_true", help="Export 50/25/25 Milestone Invoice & Cashflow Schedule CSV (milestone_invoice_schedule.csv)")
     finance_group.add_argument("--cashflow-iif", action="store_true", help="Export QuickBooks-compatible IIF double-entry cashflow ledger (cashflow_ledger_qbo.iif)")
     finance_group.add_argument("--tax-rebate-md", action="store_true", help="Export Cash-Flow, PO Encumbrance & Tax-Incentive Rebate report Markdown (tax_incentive_rebate_report.md)")
+    stunt_group = parser.add_argument_group("Export Subsystem: Precision Stunt Choreography, Practical SFX Rigging Physics & OSHA/ANSI WLL Compliance (PM-FEAT-061)")
+    stunt_group.add_argument("--stunt-sfx", action="store_true", help="Export full Stunt & Practical SFX Physics bundle (stunt_sfx_manifest.json, rigging_load_physics.csv, sfx_cue_trigger_sheet.csv, stunt_coordinator_tech_plan.md)")
+    stunt_group.add_argument("--stunt-sfx-json", action="store_true", help="Export Stunt & Practical SFX manifest JSON (stunt_sfx_manifest.json)")
+    stunt_group.add_argument("--rigging-physics-csv", action="store_true", help="Export ANSI E1.47 / OSHA Rigging Load & WLL Safety Factor CSV (rigging_load_physics.csv)")
+    stunt_group.add_argument("--sfx-cues-csv", action="store_true", help="Export SMPTE-locked Practical SFX Cue Trigger Sheet CSV (sfx_cue_trigger_sheet.csv)")
+    stunt_group.add_argument("--stunt-plan-md", action="store_true", help="Export Stunt Coordinator & Practical SFX Engineering Tech Plan Markdown (stunt_coordinator_tech_plan.md)")
+    attention_group = parser.add_argument_group("Export Subsystem: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing (PM-FEAT-062)")
+    attention_group.add_argument("--attention-saliency", action="store_true", help="Export full Creative Attention & Visual Saliency QA bundle (attention_saliency_manifest.json, saliency_fixation_heatmap.csv, abcd_hook_scorecard.csv, creative_attention_brief.md)")
+    attention_group.add_argument("--attention-json", action="store_true", help="Export Creative Attention & Saliency QA manifest JSON (attention_saliency_manifest.json)")
+    attention_group.add_argument("--saliency-heatmap-csv", action="store_true", help="Export Visual Saliency Fixation Heatmap & 9:16 Safe-Zone CSV (saliency_fixation_heatmap.csv)")
+    attention_group.add_argument("--abcd-scorecard-csv", action="store_true", help="Export Per-Scene Hook Retention & ABCD Creative Scorecard CSV (abcd_hook_scorecard.csv)")
+    attention_group.add_argument("--attention-brief-md", action="store_true", help="Export Creative Attention, Saliency & ABCD Pre-Test Executive Brief Markdown (creative_attention_brief.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, choices=[24, 25, 30, 48, 60], help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -756,7 +770,28 @@ def handle_export(args_list: List[str]) -> int:
             return 1
 
     exported_files: Dict[str, str] = {}
-    fmt = args.format.lower()
+    _non_standalone_export_dests = {
+        "help",
+        "preset",
+        "bible_file",
+        "baseline_bible",
+        "apply_patch",
+        "format",
+        "locales",
+        "output_dir",
+        "fps",
+        "refresh_telemetry",
+        "json",
+    }
+    has_standalone_export_flag = any(
+        bool(getattr(args, act.dest, False))
+        for act in parser._actions
+        if act.dest not in _non_standalone_export_dests
+    )
+    if args.format is None:
+        fmt = "standalone" if has_standalone_export_flag else "all"
+    else:
+        fmt = args.format.lower()
 
     def _write_motion_graphics_artifact(kind: str) -> None:
         from omni_director.tools.motion_graphics import (
@@ -1562,6 +1597,38 @@ def handle_export(args_list: List[str]) -> int:
                 "tax-rebate-md": ("export_tax_incentive_rebate_markdown", "tax_incentive_rebate_report.md", "tax_incentive_rebate_report_md"),
             },
         },
+        "stunt-sfx": {
+            "module": "omni_director.tools.stunt_sfx_choreography",
+            "label": "Stunt Rigging & Practical SFX Physics",
+            "bundle_fn": "export_stunt_sfx_bundle",
+            "manifest_attr": "master_stunt_sfx",
+            "compilers": (
+                "compile_stunt_sfx_manifest",
+                "synthesize_stunt_sfx_manifest",
+            ),
+            "artifacts": {
+                "stunt-sfx-json": ("export_stunt_sfx_json", "stunt_sfx_manifest.json", "stunt_sfx_manifest_json"),
+                "rigging-physics-csv": ("export_rigging_load_physics_csv", "rigging_load_physics.csv", "rigging_load_physics_csv"),
+                "sfx-cues-csv": ("export_sfx_cue_trigger_csv", "sfx_cue_trigger_sheet.csv", "sfx_cue_trigger_sheet_csv"),
+                "stunt-plan-md": ("export_stunt_tech_plan_markdown", "stunt_coordinator_tech_plan.md", "stunt_coordinator_tech_plan_md"),
+            },
+        },
+        "attention-saliency": {
+            "module": "omni_director.tools.attention_saliency_qa",
+            "label": "Creative Attention & Visual Saliency QA",
+            "bundle_fn": "export_attention_saliency_bundle",
+            "manifest_attr": "master_attention_saliency",
+            "compilers": (
+                "compile_attention_saliency_manifest",
+                "synthesize_attention_saliency_manifest",
+            ),
+            "artifacts": {
+                "attention-json": ("export_attention_saliency_json", "attention_saliency_manifest.json", "attention_saliency_manifest_json"),
+                "saliency-heatmap-csv": ("export_saliency_fixation_csv", "saliency_fixation_heatmap.csv", "saliency_fixation_heatmap_csv"),
+                "abcd-scorecard-csv": ("export_abcd_hook_scorecard_csv", "abcd_hook_scorecard.csv", "abcd_hook_scorecard_csv"),
+                "attention-brief-md": ("export_creative_attention_markdown", "creative_attention_brief.md", "creative_attention_brief_md"),
+            },
+        },
     }
 
     def _export_optional_subsystem_bundle_guarded(subsystem_key: str) -> bool:
@@ -1607,12 +1674,20 @@ def handle_export(args_list: List[str]) -> int:
         sig_params = inspect.signature(fn).parameters
         if any(p_name in sig_params for p_name in ("output_dir", "out_dir", "output_path", "file_path", "out_path")):
             target = out_dir if ("output_dir" in sig_params or "out_dir" in sig_params) else (out_dir / filename)
+            param_names = list(sig_params.keys())
             call_kwargs: Dict[str, Any] = {}
             if "fps" in sig_params:
                 call_kwargs["fps"] = int(args.fps)
-            if "manifest" in sig_params and manifest is not None:
-                call_kwargs["manifest"] = manifest
-            res_p = fn(bible, target, **call_kwargs) if "bible" in sig_params else fn(target, **call_kwargs)
+            if "bible" in sig_params:
+                if "manifest" in sig_params and manifest is not None:
+                    call_kwargs["manifest"] = manifest
+                res_p = fn(bible, target, **call_kwargs)
+            elif param_names and param_names[0] == "manifest":
+                res_p = fn(manifest if manifest is not None else bible, target, **call_kwargs)
+            else:
+                if "manifest" in sig_params and manifest is not None:
+                    call_kwargs["manifest"] = manifest
+                res_p = fn(target, **call_kwargs)
             exported_files[export_key] = str(Path(res_p if isinstance(res_p, (str, Path)) else target).resolve())
             return True
 
@@ -2544,6 +2619,8 @@ def handle_export(args_list: List[str]) -> int:
         ("crew-payroll", args.crew_payroll),
         ("packshot-lookdev", args.packshot_lookdev),
         ("production-finance", args.production_finance),
+        ("stunt-sfx", args.stunt_sfx),
+        ("attention-saliency", args.attention_saliency),
     ):
         if _sub_bundle_flag and fmt not in ("all", _sub_key):
             if not _export_optional_subsystem_bundle_guarded(_sub_key):

@@ -323,6 +323,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "milestone_invoice_schedule.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "cashflow_ledger_qbo.iif": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "tax_incentive_rebate_report.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-061: Precision Stunt Choreography, Practical SFX Rigging Physics & OSHA/ANSI WLL Compliance
+    "stunt_sfx_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "rigging_load_physics.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "sfx_cue_trigger_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "stunt_coordinator_tech_plan.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-062: Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Engine
+    "attention_saliency_manifest.json": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "saliency_fixation_heatmap.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "abcd_hook_scorecard.csv": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    "creative_attention_brief.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -365,6 +375,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "dailies_c2c_manifest", "camera_sound_report",
             "power_dmx_sustainability", "dmx512_universe_patch", "power_load_phase_schedule",
             "equipment_rental_", "camera_ge_", "truck_pack_", "sku_dimensional_",
+            "rigging_load_", "sfx_cue_",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -401,6 +412,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "crew_payroll_", "crew_deal_memos_", "crew_wrap_",
             "production_finance_", "po_encumbrance_", "milestone_invoice_", "invoice",
             "cashflow_ledger_", "tax_incentive_",
+            "stunt_sfx_", "stunt_coordinator_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -413,6 +425,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "archive_vault", "bag-info", "manifest-sha256", "agency_delivery",
             "council_report",
             "vast_", "channel_trafficking_", "dco_",
+            "attention_saliency_", "abcd_hook_", "creative_attention_",
         )
     ):
         return VaultDepartmentEnum.MASTERING_IMF_PITCH
@@ -428,6 +441,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "vfx_pull_", "vfx_shotgrid_", "vfx_turnover_",
             "temporal_identity_", "anchor_lineage_",
             "product_packshot_", "pbr_shader_", "packshot_qc_",
+            "saliency_fixation_",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR

@@ -1,0 +1,3 @@
+cue_id,scene_number,effect_type,trigger_tc_smpte,trigger_mode,sync_tolerance_ms,haze_mg_m3,exclusion_radius_m,notes
+SFX-SC01-01,1,"Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",01:00:01:12,dmx_relay,12.00,1.000,4.50,Trigger via dmx_relay @ 01:00:01:12 (tolerance +/-12ms).
+SFX-SC02-01,2,"Laminar 6.5 m/s silk wind turbine, optical water-tank slab load & fine MDG glycol haze",01:00:06:12,dmx_relay,12.00,1.000,4.50,Trigger via dmx_relay @ 01:00:06:12 (tolerance +/-12ms).

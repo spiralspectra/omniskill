@@ -180,6 +180,7 @@ from omni_director.tools.html_compiler import compile_storyboard_html
 from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
 from omni_director.tools.omni_video import GeminiOmniVideoEngine
 from omni_director.tools.prompt_auditor import (
+    _format_attention_saliency_token_safe,
     _format_audio_turnover_token_safe,
     _format_brand_guard_token_safe,
     _format_casting_hmu_token_safe,
@@ -197,6 +198,7 @@ from omni_director.tools.prompt_auditor import (
     _format_prompt_ab_token_safe,
     _format_rights_claims_token_safe,
     _format_script_supervisor_token_safe,
+    _format_stunt_sfx_token_safe,
     _format_temporal_identity_token_safe,
     _format_usd_stage_token_safe,
     _format_vfx_turnover_token_safe,
@@ -565,6 +567,8 @@ def synthesize_custom_bible(
         "master_crew_payroll_comms",
         "master_product_packshot",
         "master_production_finance",
+        "master_stunt_sfx",
+        "master_attention_saliency",
         "master_otio_coherence",
     ):
         setattr(bible, _m_attr, None)
@@ -594,6 +598,8 @@ def synthesize_custom_bible(
             "crew_comms_spec",
             "packshot_lock_spec",
             "finance_allocation_spec",
+            "stunt_sfx_spec",
+            "attention_saliency_spec",
             "otio_sync_token",
         ):
             setattr(sc, _sc_attr, None)
@@ -1641,6 +1647,84 @@ def _backfill_production_specs(
         _fin_missing_pre and getattr(bible, "master_production_finance", None) is not None
     )
 
+    # PM-FEAT-061 & PM-FEAT-062: Precision Stunt Choreography / Practical SFX & Creative Attention / Visual Saliency QA
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    _stunt_missing_pre = getattr(bible, "master_stunt_sfx", None) is None
+    _attn_missing_pre = getattr(bible, "master_attention_saliency", None) is None
+    stunt_prof_fn = getattr(_presets_mod, "get_domain_stunt_sfx_profile", None)
+    attn_prof_fn = getattr(_presets_mod, "get_domain_attention_saliency_profile", None)
+    hydrate_stunt_attn_fn = getattr(_presets_mod, "hydrate_stunt_sfx_and_attention_specs", None)
+    stunt_profile = stunt_prof_fn(arch) if callable(stunt_prof_fn) else None
+    attn_profile = attn_prof_fn(arch) if callable(attn_prof_fn) else None
+    if callable(hydrate_stunt_attn_fn):
+        try:
+            hydrate_stunt_attn_fn(
+                bible,
+                force=False,
+                stunt_sfx_profile=stunt_profile,
+                attention_saliency_profile=attn_profile,
+            )
+        except TypeError:
+            hydrate_stunt_attn_fn(bible)
+
+    if not getattr(bible, "master_stunt_sfx", None):
+        try:
+            from omni_director.tools import stunt_sfx_choreography as _stunt_mod  # type: ignore
+
+            syn_stunt_fn = getattr(_stunt_mod, "compile_stunt_sfx_manifest", None) or getattr(
+                _stunt_mod, "synthesize_stunt_sfx_manifest", None
+            )
+            if callable(syn_stunt_fn):
+                try:
+                    bible.master_stunt_sfx = syn_stunt_fn(bible, domain_profile=stunt_profile)
+                except TypeError:
+                    bible.master_stunt_sfx = syn_stunt_fn(bible)
+        except Exception:
+            pass
+    master_stunt = getattr(bible, "master_stunt_sfx", None)
+    if master_stunt is not None:
+        stunt_specs = list(getattr(master_stunt, "scene_specs", None) or [])
+        stunt_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in stunt_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "stunt_sfx_spec", None):
+                matched_stunt = stunt_by_sc.get(sc_num)
+                if matched_stunt is None and len(stunt_specs) >= idx:
+                    matched_stunt = stunt_specs[idx - 1]
+                if matched_stunt is not None:
+                    sc.stunt_sfx_spec = matched_stunt.model_copy(deep=True)
+
+    if not getattr(bible, "master_attention_saliency", None):
+        try:
+            from omni_director.tools import attention_saliency_qa as _attn_mod  # type: ignore
+
+            syn_attn_fn = getattr(_attn_mod, "compile_attention_saliency_manifest", None) or getattr(
+                _attn_mod, "synthesize_attention_saliency_manifest", None
+            )
+            if callable(syn_attn_fn):
+                try:
+                    bible.master_attention_saliency = syn_attn_fn(bible, domain_profile=attn_profile)
+                except TypeError:
+                    bible.master_attention_saliency = syn_attn_fn(bible)
+        except Exception:
+            pass
+    master_attn = getattr(bible, "master_attention_saliency", None)
+    if master_attn is not None:
+        attn_specs = list(getattr(master_attn, "scene_specs", None) or [])
+        attn_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in attn_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "attention_saliency_spec", None):
+                matched_attn = attn_by_sc.get(sc_num)
+                if matched_attn is None and len(attn_specs) >= idx:
+                    matched_attn = attn_specs[idx - 1]
+                if matched_attn is not None:
+                    sc.attention_saliency_spec = matched_attn.model_copy(deep=True)
+
+    _stunt_or_attn_hydrated = (_stunt_missing_pre and getattr(bible, "master_stunt_sfx", None) is not None) or (
+        _attn_missing_pre and getattr(bible, "master_attention_saliency", None) is not None
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -1672,7 +1756,7 @@ def _backfill_production_specs(
 
     pre_otio_wrap_snap = _wrap_input_snapshot(bible)
     otio_ran = False
-    if not getattr(bible, "master_otio_coherence", None) or _pk_or_fin_hydrated:
+    if not getattr(bible, "master_otio_coherence", None) or _pk_or_fin_hydrated or _stunt_or_attn_hydrated:
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
@@ -1709,6 +1793,8 @@ def _backfill_production_specs(
                     "master_crew_payroll_comms",
                     "master_product_packshot",
                     "master_production_finance",
+                    "master_stunt_sfx",
+                    "master_attention_saliency",
                 ):
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
@@ -1738,6 +1824,8 @@ def _backfill_production_specs(
                         "crew_comms_spec",
                         "packshot_lock_spec",
                         "finance_allocation_spec",
+                        "stunt_sfx_spec",
+                        "attention_saliency_spec",
                         "otio_sync_token",
                     ):
                         _sc_val = getattr(_src_sc, _sc_attr, None)
@@ -2567,6 +2655,38 @@ class ScenePromptAgent(BaseAgent):
                 fin_token = _format_production_finance_token_safe(scene, bible)
                 if fin_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {fin_token}."
+
+            # Ensure PM-FEAT-061 [STUNT_SFX: ...] token is attached
+            master_stunt = getattr(bible, "master_stunt_sfx", None)
+            stunt_spec = getattr(scene, "stunt_sfx_spec", None)
+            if stunt_spec is None and master_stunt is not None:
+                for sc_stunt in (getattr(master_stunt, "scene_specs", None) or []):
+                    if int(getattr(sc_stunt, "scene_number", 0) or 0) == int(scene.scene_index):
+                        stunt_spec = sc_stunt.model_copy(deep=True)
+                        scene.stunt_sfx_spec = stunt_spec
+                        break
+            if (master_stunt is not None or stunt_spec is not None) and not re.search(
+                r"\[STUNT[-_ ]SFX(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                stunt_token = _format_stunt_sfx_token_safe(scene, bible)
+                if stunt_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {stunt_token}."
+
+            # Ensure PM-FEAT-062 [ATTENTION_QA: ...] token is attached
+            master_attn = getattr(bible, "master_attention_saliency", None)
+            attn_spec = getattr(scene, "attention_saliency_spec", None)
+            if attn_spec is None and master_attn is not None:
+                for sc_attn in (getattr(master_attn, "scene_specs", None) or []):
+                    if int(getattr(sc_attn, "scene_number", 0) or 0) == int(scene.scene_index):
+                        attn_spec = sc_attn.model_copy(deep=True)
+                        scene.attention_saliency_spec = attn_spec
+                        break
+            if (master_attn is not None or attn_spec is not None) and not re.search(
+                r"\[ATTENTION[-_ ]QA(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                attn_token = _format_attention_saliency_token_safe(scene, bible)
+                if attn_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {attn_token}."
         return context
 
 
@@ -2926,6 +3046,26 @@ class PromptAuditorAgent(BaseAgent):
                 )
             )
             fin_compliance_fail = not getattr(result, "production_finance_compliant", True)
+            stunt_spec = getattr(scene, "stunt_sfx_spec", None)
+            needs_stunt_token = bool(
+                (stunt_spec is not None or getattr(bible, "master_stunt_sfx", None) is not None)
+                and not re.search(
+                    r"\[STUNT[-_ ]SFX(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            stunt_compliance_fail = not getattr(result, "stunt_sfx_compliant", True)
+            attn_spec = getattr(scene, "attention_saliency_spec", None)
+            needs_attn_token = bool(
+                (attn_spec is not None or getattr(bible, "master_attention_saliency", None) is not None)
+                and not re.search(
+                    r"\[ATTENTION[-_ ]QA(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            attn_compliance_fail = not getattr(result, "attention_saliency_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -3002,6 +3142,10 @@ class PromptAuditorAgent(BaseAgent):
                 or pk_compliance_fail
                 or needs_fin_token
                 or fin_compliance_fail
+                or needs_stunt_token
+                or stunt_compliance_fail
+                or needs_attn_token
+                or attn_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -4144,6 +4288,85 @@ class DirectorPipeline:
             else True
         )
 
+        # PM-FEAT-061 & PM-FEAT-062 telemetry metrics
+        stunt_manifest = getattr(bible, "master_stunt_sfx", None)
+        stunt_sfx_token = (
+            str(getattr(stunt_manifest, "stunt_sfx_token", "") or "").strip()
+            if stunt_manifest is not None
+            else ""
+        )
+        if not stunt_sfx_token and stunt_manifest is not None:
+            stunt_sfx_token = _format_stunt_sfx_token_safe(
+                (getattr(stunt_manifest, "scene_specs", None) or [None])[0],
+                bible,
+            )
+        stunt_rig_count = (
+            int(
+                getattr(stunt_manifest, "rig_count", 0)
+                or len(getattr(stunt_manifest, "rigging_loads", None) or [])
+            )
+            if stunt_manifest is not None
+            else 0
+        )
+        stunt_min_wll_safety_factor = (
+            round(float(getattr(stunt_manifest, "min_wll_safety_factor", 0.0) or 0.0), 2)
+            if stunt_manifest is not None
+            else 0.0
+        )
+        stunt_max_stopping_dist_m = (
+            round(float(getattr(stunt_manifest, "max_stopping_distance_m", 0.0) or 0.0), 2)
+            if stunt_manifest is not None
+            else 0.0
+        )
+        stunt_haze_mg_m3 = (
+            round(float(getattr(stunt_manifest, "peak_haze_mg_m3", 0.0) or 0.0), 3)
+            if stunt_manifest is not None
+            else 0.0
+        )
+        stunt_physics_cleared = (
+            bool(getattr(stunt_manifest, "all_physics_cleared", True))
+            if stunt_manifest is not None
+            else True
+        )
+
+        attn_manifest = getattr(bible, "master_attention_saliency", None)
+        attention_saliency_token = (
+            str(getattr(attn_manifest, "attention_saliency_token", "") or "").strip()
+            if attn_manifest is not None
+            else ""
+        )
+        if not attention_saliency_token and attn_manifest is not None:
+            attention_saliency_token = _format_attention_saliency_token_safe(
+                (getattr(attn_manifest, "scene_specs", None) or [None])[0],
+                bible,
+            )
+        attention_hook_3s_score = (
+            round(float(getattr(attn_manifest, "hook_3s_score", 0.0) or 0.0), 2)
+            if attn_manifest is not None
+            else 0.0
+        )
+        attention_brand_fixation_pct = (
+            round(float(getattr(attn_manifest, "mean_brand_fixation_pct", 0.0) or 0.0), 2)
+            if attn_manifest is not None
+            else 0.0
+        )
+        attention_max_clutter_idx = (
+            round(float(getattr(attn_manifest, "max_cognitive_clutter_idx", 0.0) or 0.0), 2)
+            if attn_manifest is not None
+            else 0.0
+        )
+        attn_abcd_spec = getattr(attn_manifest, "abcd_scorecard", None) if attn_manifest is not None else None
+        attention_abcd_score = (
+            round(float(getattr(attn_abcd_spec, "composite_abcd_score", 0.0) or 0.0), 2)
+            if attn_abcd_spec is not None
+            else 0.0
+        )
+        attention_pretest_passed = (
+            bool(getattr(attn_manifest, "all_attention_cleared", True))
+            if attn_manifest is not None
+            else True
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4279,6 +4502,18 @@ class DirectorPipeline:
             "finance_milestone_trough_usd": finance_milestone_trough_usd,
             "finance_tax_rebate_usd": finance_tax_rebate_usd,
             "finance_liquidity_ok": finance_liquidity_ok,
+            "stunt_sfx_token": stunt_sfx_token,
+            "stunt_rig_count": stunt_rig_count,
+            "stunt_min_wll_safety_factor": stunt_min_wll_safety_factor,
+            "stunt_max_stopping_dist_m": stunt_max_stopping_dist_m,
+            "stunt_haze_mg_m3": stunt_haze_mg_m3,
+            "stunt_physics_cleared": stunt_physics_cleared,
+            "attention_saliency_token": attention_saliency_token,
+            "attention_hook_3s_score": attention_hook_3s_score,
+            "attention_brand_fixation_pct": attention_brand_fixation_pct,
+            "attention_max_clutter_idx": attention_max_clutter_idx,
+            "attention_abcd_score": attention_abcd_score,
+            "attention_pretest_passed": attention_pretest_passed,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

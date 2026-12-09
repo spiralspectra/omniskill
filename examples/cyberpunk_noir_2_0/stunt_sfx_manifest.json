@@ -1,0 +1,97 @@
+{
+  "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+  "commercial_domain": "automotive_robotics",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "stunt_sfx_token": "[STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]",
+  "rig_count": 2,
+  "min_wll_safety_factor": 15.14,
+  "max_stopping_distance_m": 44.089,
+  "peak_haze_mg_m3": 0.8,
+  "max_sync_tolerance_ms": 10.0,
+  "all_physics_cleared": true,
+  "requires_stunt_coi_rider": true,
+  "clearance_status": "physics_cleared",
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "discipline": "precision_driving",
+      "vehicle_speed_kmh": 65.0,
+      "surface_friction_mu": 0.42,
+      "stopping_distance_m": 44.089,
+      "perimeter_setback_m": 68.0,
+      "wll_safety_factor": 15.14,
+      "haze_mg_m3": 0.8,
+      "sync_tolerance_ms": 10.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "notes": "Cleared precision_driving: WLL=15.1x, stop=44.1m/setback=68.0m, haze=0.80mg/m3, sync=+/-10ms."
+    },
+    {
+      "scene_number": 2,
+      "discipline": "precision_driving",
+      "vehicle_speed_kmh": 65.0,
+      "surface_friction_mu": 0.42,
+      "stopping_distance_m": 44.089,
+      "perimeter_setback_m": 68.0,
+      "wll_safety_factor": 15.14,
+      "haze_mg_m3": 0.8,
+      "sync_tolerance_ms": 10.0,
+      "clearance_status": "physics_cleared",
+      "stunt_sfx_token": "[STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "notes": "Cleared precision_driving: WLL=15.1x, stop=44.1m/setback=68.0m, haze=0.80mg/m3, sync=+/-10ms."
+    }
+  ],
+  "rigging_loads": [
+    {
+      "rig_id": "RIG-SC01-01",
+      "scene_number": 1,
+      "discipline": "precision_driving",
+      "rated_breaking_strength_kn": 95.0,
+      "dynamic_load_kg": 320.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 15.14,
+      "wll_compliant": true,
+      "anchor_point_label": "RUSSIAN-ARM-GANTRY-A1 (Certified Steel Boom Mount)",
+      "notes": "Cleared precision_driving: WLL=15.1x, stop=44.1m/setback=68.0m, haze=0.80mg/m3, sync=+/-10ms."
+    },
+    {
+      "rig_id": "RIG-SC02-01",
+      "scene_number": 2,
+      "discipline": "precision_driving",
+      "rated_breaking_strength_kn": 95.0,
+      "dynamic_load_kg": 320.0,
+      "arrest_g_factor": 2.0,
+      "wll_safety_factor": 15.14,
+      "wll_compliant": true,
+      "anchor_point_label": "RUSSIAN-ARM-GANTRY-A1 (Certified Steel Boom Mount)",
+      "notes": "Cleared precision_driving: WLL=15.1x, stop=44.1m/setback=68.0m, haze=0.80mg/m3, sync=+/-10ms."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue_id": "SFX-SC01-01",
+      "scene_number": 1,
+      "effect_type": "Russian-arm pursuit wetdown tire spray & hydraulic camera-car sync",
+      "trigger_tc_smpte": "01:00:01:12",
+      "trigger_mode": "smpte_timecode_pulse",
+      "sync_tolerance_ms": 10.0,
+      "haze_mg_m3": 0.8,
+      "exclusion_radius_m": 68.0,
+      "notes": "Trigger via smpte_timecode_pulse @ 01:00:01:12 (tolerance +/-10ms)."
+    },
+    {
+      "cue_id": "SFX-SC02-01",
+      "scene_number": 2,
+      "effect_type": "Russian-arm pursuit wetdown tire spray & hydraulic camera-car sync",
+      "trigger_tc_smpte": "01:00:06:12",
+      "trigger_mode": "smpte_timecode_pulse",
+      "sync_tolerance_ms": 10.0,
+      "haze_mg_m3": 0.8,
+      "exclusion_radius_m": 68.0,
+      "notes": "Trigger via smpte_timecode_pulse @ 01:00:06:12 (tolerance +/-10ms)."
+    }
+  ],
+  "compliance_notes": [
+    "All 2 scene rigging & practical SFX physics specs cleared (min WLL=15.1x, peak haze=0.80mg/m3)."
+  ]
+}

@@ -1,10 +1,10 @@
 # Brand Safety Guardrails & Client Revision Patch Audit — `rev-01`
 
-- **Manifest Version**: `2.30.0`
+- **Manifest Version**: `2.31.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `9b6ad356f6de81930a2b7d4c542b8c5a5e36e38e36d23c744d9096453bbe1372`
+- **Rollback Snapshot SHA-256**: `2b999d8e4b2db982d3d10fa2acf7c2dfc23314f612ddd21e51d83afb774083b2`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

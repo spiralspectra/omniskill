@@ -1,0 +1,101 @@
+{
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "commercial_domain": "luxury_fashion",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "platform_benchmark": "meta_feed_4x5",
+  "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+  "hook_3s_score": 88.28,
+  "mean_brand_fixation_pct": 31.0,
+  "max_cognitive_clutter_idx": 36.39,
+  "max_saccade_jump_norm": 0.0,
+  "abcd_scorecard": {
+    "attract_score": 88.28,
+    "brand_score": 89.85,
+    "connect_score": 94.0,
+    "direct_score": 93.0,
+    "composite_abcd_score": 90.84,
+    "brand_entry_sec": 1.6,
+    "first_3s_scroll_stop_pct": 81.22
+  },
+  "pretest_verdict": "pretest_cleared",
+  "all_attention_cleared": true,
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "platform_benchmark": "meta_feed_4x5",
+      "hook_3s_score": 88.28,
+      "brand_fixation_pct": 31.0,
+      "cognitive_clutter_idx": 36.39,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.48,
+      "focal_y_norm": 0.44,
+      "primary_zone": "talent_gaze_face",
+      "audio_onset_sec": 0.25,
+      "super_word_count": 3,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+      "notes": "Cleared meta_feed_4x5: hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00, focal=(0.48,0.44)."
+    },
+    {
+      "scene_number": 2,
+      "platform_benchmark": "meta_feed_4x5",
+      "hook_3s_score": 88.28,
+      "brand_fixation_pct": 31.0,
+      "cognitive_clutter_idx": 36.39,
+      "saccade_jump_norm": 0.0,
+      "focal_x_norm": 0.48,
+      "focal_y_norm": 0.44,
+      "primary_zone": "talent_gaze_face",
+      "audio_onset_sec": 0.25,
+      "super_word_count": 3,
+      "pretest_verdict": "pretest_cleared",
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=88.3 | FIX=31.0% | CLUTTER=36.4 | SACCADE=0.00 | ABCD=90.8 | pretest_cleared]",
+      "notes": "Cleared meta_feed_4x5: hook=88.3, brand_fix=31.0%, clutter=36.4, saccade=0.00, focal=(0.48,0.44)."
+    }
+  ],
+  "fixation_points": [
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:01:00",
+      "x_norm": 0.48,
+      "y_norm": 0.44,
+      "fixation_weight_pct": 42.0,
+      "zone": "talent_gaze_face",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Primary talent_gaze_face"
+    },
+    {
+      "scene_number": 1,
+      "timecode_smpte": "01:00:03:00",
+      "x_norm": 0.54,
+      "y_norm": 0.52,
+      "fixation_weight_pct": 31.0,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC01 Brand SKU Lock"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:06:00",
+      "x_norm": 0.48,
+      "y_norm": 0.44,
+      "fixation_weight_pct": 42.0,
+      "zone": "talent_gaze_face",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Primary talent_gaze_face"
+    },
+    {
+      "scene_number": 2,
+      "timecode_smpte": "01:00:08:00",
+      "x_norm": 0.54,
+      "y_norm": 0.52,
+      "fixation_weight_pct": 31.0,
+      "zone": "hero_sku_packshot",
+      "in_9x16_safe_zone": true,
+      "label": "SC02 Brand SKU Lock"
+    }
+  ],
+  "optimization_notes": [
+    "All 2 scenes cleared meta_feed_4x5 pre-test (3s hook=88.3, mean brand fixation=31.0%, ABCD=90.8)."
+  ]
+}

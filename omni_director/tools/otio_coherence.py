@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 19 production contract pairs without external runtime dependencies:
+coherence gate evaluating 21 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -21,12 +21,15 @@ coherence gate evaluating 19 production contract pairs without external runtime 
 17. Crew Payroll & Union Signatory vs AICP Section B & Safety Comms (`crew_payroll_vs_aicp_safety`)
 18. Hero Product Packshot Lock vs Brand Guardrails, OpenUSD Scale & Social Reframe (`packshot_vs_brand_usd_reframe`)
 19. Commercial Finance Encumbrance & Tax Rebate vs AICP Bid & Location (`finance_encumbrance_vs_aicp_location`)
+20. Stunt Rigging & Practical SFX Physics vs Safety JSA & Insurance COI (`stunt_sfx_vs_safety_coi`)
+21. Creative Attention & Visual Saliency vs Packshot Lock & 9:16 Reframe (`attention_saliency_vs_packshot_reframe`)
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -34,11 +37,13 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.config import FORBIDDEN_LEGACY_PATTERNS
 from omni_director.presets import classify_brief_domain
 from omni_director.schemas import (
+    AttentionPretestVerdictEnum,
     BrandRuleCategoryEnum,
     BrandSafetySeverityEnum,
     ClearanceApprovalStatusEnum,
     CoherenceCheckStatusEnum,
     CoherenceDomainPairEnum,
+    CoiPolicyRequirement,
     ConformCheckStatusEnum,
     CrossDeptCoherenceCheck,
     DcoCellStatusEnum,
@@ -54,6 +59,7 @@ from omni_director.schemas import (
     RevisionPatchTargetEnum,
     ScenePromptSpec,
     StorytellingMode,
+    StuntPhysicsClearanceEnum,
     TaxIncentiveJurisdictionEnum,
     TemporalQaVerdictEnum,
     TrafficDestinationEnum,
@@ -307,7 +313,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 19 cross-department coherence pairs (`CHK-01` through `CHK-19`) and returns structured check findings."""
+    """Evaluates all 21 cross-department coherence pairs (`CHK-01` through `CHK-21`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -1760,6 +1766,244 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 20. STUNT_SFX_VS_SAFETY_COI (CHK-20-STUNT-SFX-SAFETY-COI)
+    stunt = (
+        getattr(bible, "master_stunt_sfx", None)
+        or getattr(bible, "stunt_sfx", None)
+        or getattr(bible, "stunt_sfx_manifest", None)
+    )
+    stunt_issues: List[str] = []
+    stunt_scene_entries: List[Tuple[int, Any]] = []
+    seen_stunt_ids: set = set()
+    if stunt is not None:
+        for ss_item in list(getattr(stunt, "scene_specs", None) or []):
+            stunt_scene_entries.append((int(getattr(ss_item, "scene_number", 0) or 0), ss_item))
+            seen_stunt_ids.add(id(ss_item))
+    for idx_st, sc_st in enumerate(scenes, start=1):
+        sc_st_spec = getattr(sc_st, "stunt_sfx_spec", None)
+        if sc_st_spec is not None and id(sc_st_spec) not in seen_stunt_ids:
+            stunt_scene_entries.append((int(getattr(sc_st, "scene_index", idx_st) or idx_st), sc_st_spec))
+            seen_stunt_ids.add(id(sc_st_spec))
+
+    if stunt is not None or stunt_scene_entries:
+        if stunt is not None:
+            if not bool(getattr(stunt, "all_physics_cleared", True)):
+                stunt_issues.append("all_physics_cleared=False")
+            m_wll = float(getattr(stunt, "min_wll_safety_factor", 10.0) or 0.0)
+            if m_wll < 10.0:
+                stunt_issues.append(f"min_wll_safety_factor={m_wll:.2f}x < 10.0x")
+            m_haze = float(getattr(stunt, "peak_haze_mg_m3", 0.0) or 0.0)
+            if m_haze > 5.0:
+                stunt_issues.append(f"peak_haze_mg_m3={m_haze:.2f} > 5.0mg/m3 OSHA PEL")
+            m_sync = float(getattr(stunt, "max_sync_tolerance_ms", 12.0) or 0.0)
+            if m_sync > 20.0:
+                stunt_issues.append(f"max_sync_tolerance_ms={m_sync:.1f}ms > 20.0ms")
+            for cue_st in list(getattr(stunt, "sfx_cues", None) or []):
+                c_sync = float(getattr(cue_st, "sync_tolerance_ms", 12.0) or 0.0)
+                if c_sync > 20.0:
+                    stunt_issues.append(
+                        f"Cue {getattr(cue_st, 'cue_id', '?')} sync_tolerance_ms={c_sync:.1f}ms > 20.0ms"
+                    )
+            m_clr = str(getattr(getattr(stunt, "clearance_status", None), "value", getattr(stunt, "clearance_status", ""))).lower()
+            if m_clr != StuntPhysicsClearanceEnum.PHYSICS_CLEARED.value:
+                stunt_issues.append(f"clearance_status={m_clr}")
+
+        safety_by_idx = {
+            int(getattr(sc_sf, "scene_index", i_sf) or i_sf): getattr(sc_sf, "safety_risk", None)
+            for i_sf, sc_sf in enumerate(scenes, start=1)
+        }
+        min_wll_seen = 999.0
+        max_haze_seen = 0.0
+        max_stop_seen = 0.0
+        for sc_num_st, ss_item in stunt_scene_entries:
+            wll_v = float(getattr(ss_item, "wll_safety_factor", 10.0) or 0.0)
+            haze_v = float(getattr(ss_item, "haze_mg_m3", 0.0) or 0.0)
+            stop_v = float(getattr(ss_item, "stopping_distance_m", 0.0) or 0.0)
+            setback_v = float(getattr(ss_item, "perimeter_setback_m", 5.0) or 0.0)
+            sync_v = float(getattr(ss_item, "sync_tolerance_ms", 12.0) or 0.0)
+            min_wll_seen = min(min_wll_seen, wll_v)
+            max_haze_seen = max(max_haze_seen, haze_v)
+            max_stop_seen = max(max_stop_seen, stop_v)
+            if wll_v < 10.0:
+                stunt_issues.append(f"SC{sc_num_st:02d} WLL={wll_v:.2f}x < 10.0x")
+            if haze_v > 5.0:
+                stunt_issues.append(f"SC{sc_num_st:02d} haze={haze_v:.2f}mg/m3 > 5.0mg/m3")
+            if stop_v > setback_v + 1e-6:
+                stunt_issues.append(f"SC{sc_num_st:02d} stopping={stop_v:.2f}m > setback={setback_v:.2f}m")
+            if sync_v > 20.0:
+                stunt_issues.append(f"SC{sc_num_st:02d} sync_tolerance_ms={sync_v:.1f}ms > 20.0ms")
+            sf_obj = safety_by_idx.get(sc_num_st)
+            if sf_obj is not None and stop_v > 0.0:
+                sf_excl = float(getattr(sf_obj, "max_exclusion_zone_m", 0.0) or 0.0)
+                if sf_excl > 0.0 and stop_v > sf_excl + 1e-6:
+                    stunt_issues.append(
+                        f"SC{sc_num_st:02d} stopping={stop_v:.2f}m > safety_risk exclusion={sf_excl:.2f}m"
+                    )
+
+        # Cross-check Stunt COI Rider endorsement in master_insurance_wrap
+        iw_ref = getattr(bible, "master_insurance_wrap", None) or getattr(bible, "insurance_wrap", None)
+        if stunt is not None and bool(getattr(stunt, "requires_stunt_coi_rider", False)) and iw_ref is not None:
+            has_cleared_stunt_coi = any(
+                getattr(p, "policy_type", None) == InsuranceCoverageTypeEnum.STUNT_PYRO_ENDORSEMENT
+                and bool(getattr(p, "endorsement_cleared", False))
+                for p in list(getattr(iw_ref, "coi_policies", None) or [])
+            )
+            if not has_cleared_stunt_coi:
+                stunt_issues.append(
+                    "requires_stunt_coi_rider=True but STUNT_PYRO_ENDORSEMENT missing or uncleared in master_insurance_wrap"
+                )
+
+        if min_wll_seen > 900.0 and stunt is not None:
+            min_wll_seen = float(getattr(stunt, "min_wll_safety_factor", 10.0) or 0.0)
+            max_haze_seen = float(getattr(stunt, "peak_haze_mg_m3", 0.0) or 0.0)
+            max_stop_seen = float(getattr(stunt, "max_stopping_distance_m", 0.0) or 0.0)
+        stunt_measured = (
+            f"min_wll={min_wll_seen:.1f}x, max_stop={max_stop_seen:.1f}m, "
+            f"peak_haze={max(max_haze_seen, float(getattr(stunt, 'peak_haze_mg_m3', 0.0) or 0.0) if stunt else 0.0):.2f}mg/m3, "
+            f"cleared={bool(getattr(stunt, 'all_physics_cleared', True)) if stunt else True}"
+        )
+    else:
+        stunt_measured = "N/A"
+
+    stunt_conflict = bool(stunt_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-20-STUNT-SFX-SAFETY-COI",
+            pair=CoherenceDomainPairEnum.STUNT_SFX_VS_SAFETY_COI,
+            status=CoherenceCheckStatusEnum.CONFLICT if stunt_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_stunt_sfx / scene.stunt_sfx_spec (PM-FEAT-061)",
+            target_spec="master_safety_risk / master_insurance_wrap (STUNT_PYRO_ENDORSEMENT)",
+            delta_summary=(
+                "; ".join(stunt_issues)
+                if stunt_issues
+                else (
+                    "Stunt rigging WLL (>=10.0x), stopping-distance setback, OSHA haze (<=5.0mg/m3) & COI stunt rider aligned"
+                    if (stunt is not None or stunt_scene_entries)
+                    else "master_stunt_sfx omitted (no stunt/SFX physics conflict)"
+                )
+            ),
+            measured_value=stunt_measured,
+            expected_bound="wll_safety_factor >= 10.0x & peak_haze_mg_m3 <= 5.0 & sync_tolerance_ms <= 20.0ms & stopping_distance_m <= setback/exclusion & stunt COI cleared",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Expand perimeter setback & safety exclusion zone beyond stopping distance, clamp WLL >= 12.0x and haze <= 1.2mg/m3, clear STUNT_PYRO_ENDORSEMENT COI rider, and refresh tokens."
+                if stunt_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 21. ATTENTION_SALIENCY_VS_PACKSHOT_REFRAME (CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME)
+    attn = (
+        getattr(bible, "master_attention_saliency", None)
+        or getattr(bible, "attention_saliency", None)
+        or getattr(bible, "attention_saliency_manifest", None)
+    )
+    attn_issues: List[str] = []
+    attn_scene_entries: List[Tuple[int, Any]] = []
+    seen_attn_ids: set = set()
+    if attn is not None:
+        for atn_item in list(getattr(attn, "scene_specs", None) or []):
+            attn_scene_entries.append((int(getattr(atn_item, "scene_number", 0) or 0), atn_item))
+            seen_attn_ids.add(id(atn_item))
+    for idx_atn, sc_atn in enumerate(scenes, start=1):
+        sc_atn_spec = getattr(sc_atn, "attention_saliency_spec", None)
+        if sc_atn_spec is not None and id(sc_atn_spec) not in seen_attn_ids:
+            attn_scene_entries.append((int(getattr(sc_atn, "scene_index", idx_atn) or idx_atn), sc_atn_spec))
+            seen_attn_ids.add(id(sc_atn_spec))
+
+    is_mode_b_attn = getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+    saccade_bound = 0.25 if is_mode_b_attn else 0.45
+
+    if attn is not None or attn_scene_entries:
+        if attn is not None:
+            if not bool(getattr(attn, "all_attention_cleared", True)):
+                attn_issues.append("all_attention_cleared=False")
+            m_hook = float(getattr(attn, "hook_3s_score", 72.0) or 0.0)
+            if m_hook < 72.0:
+                attn_issues.append(f"hook_3s_score={m_hook:.1f} < 72.0")
+            m_fix = float(getattr(attn, "mean_brand_fixation_pct", 22.0) or 0.0)
+            if m_fix < 22.0:
+                attn_issues.append(f"mean_brand_fixation_pct={m_fix:.1f}% < 22.0%")
+            m_clut = float(getattr(attn, "max_cognitive_clutter_idx", 0.0) or 0.0)
+            if m_clut > 68.0:
+                attn_issues.append(f"max_cognitive_clutter_idx={m_clut:.1f} > 68.0")
+            m_sac = float(getattr(attn, "max_saccade_jump_norm", 0.0) or 0.0)
+            if m_sac > saccade_bound + 1e-6:
+                attn_issues.append(f"max_saccade_jump_norm={m_sac:.2f} > {saccade_bound:.2f}")
+            m_verd = str(getattr(getattr(attn, "pretest_verdict", None), "value", getattr(attn, "pretest_verdict", ""))).lower()
+            if m_verd != AttentionPretestVerdictEnum.PRETEST_CLEARED.value:
+                attn_issues.append(f"pretest_verdict={m_verd}")
+
+        min_hook_seen = 100.0
+        max_clut_seen = 0.0
+        max_sac_seen = 0.0
+        for sc_num_a, atn_item in attn_scene_entries:
+            hk_v = float(getattr(atn_item, "hook_3s_score", 72.0) or 0.0)
+            fx_v = float(getattr(atn_item, "brand_fixation_pct", 22.0) or 0.0)
+            cl_v = float(getattr(atn_item, "cognitive_clutter_idx", 0.0) or 0.0)
+            sc_v = float(getattr(atn_item, "saccade_jump_norm", 0.0) or 0.0)
+            raw_fx_a = getattr(atn_item, "focal_x_norm", None)
+            raw_fy_a = getattr(atn_item, "focal_y_norm", None)
+            f_x = float(raw_fx_a) if raw_fx_a is not None else 0.50
+            f_y = float(raw_fy_a) if raw_fy_a is not None else 0.46
+            min_hook_seen = min(min_hook_seen, hk_v)
+            max_clut_seen = max(max_clut_seen, cl_v)
+            max_sac_seen = max(max_sac_seen, sc_v)
+            if hk_v < 72.0:
+                attn_issues.append(f"SC{sc_num_a:02d} hook_3s_score={hk_v:.1f} < 72.0")
+            if fx_v < 22.0:
+                attn_issues.append(f"SC{sc_num_a:02d} brand_fixation_pct={fx_v:.1f}% < 22.0%")
+            if cl_v > 68.0:
+                attn_issues.append(f"SC{sc_num_a:02d} cognitive_clutter_idx={cl_v:.1f} > 68.0")
+            if sc_v > saccade_bound + 1e-6:
+                attn_issues.append(f"SC{sc_num_a:02d} saccade_jump_norm={sc_v:.2f} > {saccade_bound:.2f}")
+            if not (0.28 <= f_x <= 0.72) or not (0.14 <= f_y <= 0.76):
+                attn_issues.append(
+                    f"SC{sc_num_a:02d} focal ({f_x:.2f}, {f_y:.2f}) outside 9:16 safe zone [0.28..0.72, 0.14..0.76]"
+                )
+
+        # Cross-check alignment with master_product_packshot OCR lock
+        if packshot is not None and not bool(getattr(packshot, "ocr_legibility_passed", True)):
+            attn_issues.append("master_product_packshot ocr_legibility_passed=False degrades brand fixation QA")
+
+        attn_measured = (
+            f"hook={min_hook_seen if attn_scene_entries else float(getattr(attn, 'hook_3s_score', 0.0) or 0.0):.1f}, "
+            f"clutter={max_clut_seen if attn_scene_entries else float(getattr(attn, 'max_cognitive_clutter_idx', 0.0) or 0.0):.1f}, "
+            f"saccade={max_sac_seen if attn_scene_entries else float(getattr(attn, 'max_saccade_jump_norm', 0.0) or 0.0):.2f}, "
+            f"cleared={bool(getattr(attn, 'all_attention_cleared', True)) if attn else True}"
+        )
+    else:
+        attn_measured = "N/A"
+
+    attn_conflict = bool(attn_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME",
+            pair=CoherenceDomainPairEnum.ATTENTION_SALIENCY_VS_PACKSHOT_REFRAME,
+            status=CoherenceCheckStatusEnum.CONFLICT if attn_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_attention_saliency / scene.attention_saliency_spec (PM-FEAT-062)",
+            target_spec="master_product_packshot / master_reframe_manifest (9:16 safe zone)",
+            delta_summary=(
+                "; ".join(attn_issues)
+                if attn_issues
+                else (
+                    f"Creative attention 3s hook (>=72), brand fixation (>=22%), clutter (<=68), saccade (<={saccade_bound:.2f}) & 9:16 focal safe-zone aligned"
+                    if (attn is not None or attn_scene_entries)
+                    else "master_attention_saliency omitted (no attention/saliency conflict)"
+                )
+            ),
+            measured_value=attn_measured,
+            expected_bound=f"hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= {saccade_bound:.2f} & focal in 9:16 safe bounds",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Clamp cognitive_clutter_idx <= 52.0, raise hook >= 78.0 & brand fixation >= 28.0%, nudge focal_x_norm into [0.28, 0.72] and focal_y_norm into [0.14, 0.76], smooth saccade jumps, and refresh tokens."
+                if attn_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -2489,6 +2733,297 @@ def reconcile_cross_department_conflicts(
                 if callable(_fmt_fin_tok):
                     sc_alloc_dst.production_finance_token = _fmt_fin_tok(sc_alloc_dst)
 
+    # 4j. Align PM-FEAT-061 MasterStuntSfxManifest & SceneStuntSfxSpec with safety_risk & insurance COI
+    stunt_manifest = (
+        getattr(reconciled, "master_stunt_sfx", None)
+        or getattr(reconciled, "stunt_sfx", None)
+        or getattr(reconciled, "stunt_sfx_manifest", None)
+    )
+    try:
+        from omni_director.tools.stunt_sfx_choreography import (
+            GRAVITY_M_S2 as _STUNT_GRAVITY_M_S2,
+            compute_cumulative_haze_mg_m3 as _calc_cum_haze,
+            compute_rigging_wll_safety_factor as _calc_rig_wll,
+            format_stunt_sfx_token as _fmt_stunt_tok,
+        )
+    except Exception:
+        _STUNT_GRAVITY_M_S2 = 9.80665
+        _calc_cum_haze = None
+        _calc_rig_wll = None
+        _fmt_stunt_tok = None
+
+    def _reconcile_stunt_scene(ss_obj: Any, sc_dst: Optional[Any] = None) -> Any:
+        if float(getattr(ss_obj, "wll_safety_factor", 12.0) or 0.0) < 10.0:
+            ss_obj.wll_safety_factor = 12.0
+        if float(getattr(ss_obj, "haze_mg_m3", 0.0) or 0.0) > 1.2:
+            ss_obj.haze_mg_m3 = 1.1
+        stop_v = max(0.0, float(getattr(ss_obj, "stopping_distance_m", 0.0) or 0.0))
+        req_setback = round(max(5.0, stop_v * 1.25 + 2.0), 2) if stop_v > 0.0 else max(
+            4.0, float(getattr(ss_obj, "perimeter_setback_m", 5.0) or 5.0)
+        )
+        if float(getattr(ss_obj, "perimeter_setback_m", 0.0) or 0.0) < req_setback:
+            ss_obj.perimeter_setback_m = req_setback
+        if sc_dst is not None:
+            sf_sc = getattr(sc_dst, "safety_risk", None)
+            if sf_sc is not None and stop_v > float(getattr(sf_sc, "max_exclusion_zone_m", 0.0) or 0.0):
+                sf_sc.max_exclusion_zone_m = round(max(req_setback, stop_v + 2.0), 2)
+        if float(getattr(ss_obj, "sync_tolerance_ms", 12.0) or 0.0) > 20.0:
+            ss_obj.sync_tolerance_ms = 12.0
+        ss_obj.clearance_status = StuntPhysicsClearanceEnum.PHYSICS_CLEARED
+        ss_obj.stunt_sfx_token = ""
+        if callable(_fmt_stunt_tok):
+            ss_obj.stunt_sfx_token = _fmt_stunt_tok(ss_obj)
+        return ss_obj
+
+    if stunt_manifest is not None:
+        is_mb_stunt = getattr(reconciled, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        sc_by_idx_st = {
+            int(getattr(sc_r, "scene_index", i_r) or i_r): sc_r
+            for i_r, sc_r in enumerate(scenes_rec, start=1)
+        }
+        stunt_by_num: Dict[int, Any] = {}
+        for ss_r in list(getattr(stunt_manifest, "scene_specs", None) or []):
+            sc_num_r = int(getattr(ss_r, "scene_number", 1) or 1)
+            _reconcile_stunt_scene(ss_r, sc_dst=sc_by_idx_st.get(sc_num_r))
+            stunt_by_num[sc_num_r] = ss_r
+        for rig_r in list(getattr(stunt_manifest, "rigging_loads", None) or []):
+            cur_wll_r = (
+                _calc_rig_wll(
+                    getattr(rig_r, "rated_breaking_strength_kn", 0.0),
+                    getattr(rig_r, "dynamic_load_kg", 0.0),
+                    getattr(rig_r, "arrest_g_factor", 2.0),
+                )
+                if callable(_calc_rig_wll)
+                else float(getattr(rig_r, "wll_safety_factor", 12.0) or 0.0)
+            )
+            if float(getattr(rig_r, "wll_safety_factor", 12.0) or 0.0) < 10.0 or cur_wll_r < 10.0:
+                target_sf_r = max(12.0, float(getattr(rig_r, "wll_safety_factor", 12.0) or 12.0))
+                load_kg_r = float(getattr(rig_r, "dynamic_load_kg", 85.0) or 0.0)
+                if load_kg_r <= 0.0:
+                    load_kg_r = 85.0
+                    rig_r.dynamic_load_kg = load_kg_r
+                arrest_g_r = float(getattr(rig_r, "arrest_g_factor", 2.0) or 0.0)
+                if arrest_g_r <= 0.0:
+                    arrest_g_r = 2.0
+                    rig_r.arrest_g_factor = arrest_g_r
+                req_rbs_kn = math.ceil(((target_sf_r * load_kg_r * _STUNT_GRAVITY_M_S2 * arrest_g_r) / 1000.0) * 100.0) / 100.0
+                if float(getattr(rig_r, "rated_breaking_strength_kn", 0.0) or 0.0) < req_rbs_kn:
+                    rig_r.rated_breaking_strength_kn = round(req_rbs_kn, 2)
+                recalc_wll_r = (
+                    _calc_rig_wll(rig_r.rated_breaking_strength_kn, rig_r.dynamic_load_kg, rig_r.arrest_g_factor)
+                    if callable(_calc_rig_wll)
+                    else target_sf_r
+                )
+                rig_r.wll_safety_factor = round(max(target_sf_r, recalc_wll_r), 2)
+            rig_r.wll_compliant = True
+        for cue_r in list(getattr(stunt_manifest, "sfx_cues", None) or []):
+            if float(getattr(cue_r, "haze_mg_m3", 0.0) or 0.0) > 1.2:
+                cue_r.haze_mg_m3 = 1.1
+            if float(getattr(cue_r, "sync_tolerance_ms", 12.0) or 0.0) > 20.0:
+                cue_r.sync_tolerance_ms = 12.0
+        haze_list_r = [float(s.haze_mg_m3) for s in stunt_manifest.scene_specs]
+        peak_h_r = (
+            _calc_cum_haze(haze_list_r, continuous_mode=is_mb_stunt)
+            if callable(_calc_cum_haze)
+            else max(haze_list_r, default=0.0)
+        )
+        if peak_h_r > 4.0 and stunt_manifest.scene_specs:
+            scale_haze = 3.8 / max(0.1, peak_h_r)
+            for ss_r in stunt_manifest.scene_specs:
+                ss_r.haze_mg_m3 = round(float(ss_r.haze_mg_m3) * scale_haze, 3)
+                ss_r.stunt_sfx_token = ""
+                if callable(_fmt_stunt_tok):
+                    ss_r.stunt_sfx_token = _fmt_stunt_tok(ss_r)
+            haze_list_r = [float(s.haze_mg_m3) for s in stunt_manifest.scene_specs]
+            peak_h_r = (
+                _calc_cum_haze(haze_list_r, continuous_mode=is_mb_stunt)
+                if callable(_calc_cum_haze)
+                else max(haze_list_r, default=0.0)
+            )
+        stunt_manifest.min_wll_safety_factor = round(
+            min((float(s.wll_safety_factor) for s in stunt_manifest.scene_specs), default=12.0), 2
+        )
+        stunt_manifest.max_stopping_distance_m = round(
+            max((float(s.stopping_distance_m) for s in stunt_manifest.scene_specs), default=0.0), 3
+        )
+        stunt_manifest.peak_haze_mg_m3 = round(peak_h_r, 3)
+        stunt_manifest.max_sync_tolerance_ms = round(
+            min(20.0, max((float(s.sync_tolerance_ms) for s in stunt_manifest.scene_specs), default=12.0)), 2
+        )
+        stunt_manifest.clearance_status = StuntPhysicsClearanceEnum.PHYSICS_CLEARED
+        stunt_manifest.all_physics_cleared = True
+        stunt_manifest.stunt_sfx_token = ""
+        if callable(_fmt_stunt_tok):
+            stunt_manifest.stunt_sfx_token = _fmt_stunt_tok(stunt_manifest)
+        reconciled.master_stunt_sfx = stunt_manifest
+
+        for idx_sc_st, sc_dst in enumerate(scenes_rec, start=1):
+            sc_st_existing = getattr(sc_dst, "stunt_sfx_spec", None)
+            if sc_st_existing is not None:
+                sc_num_r = int(getattr(sc_dst, "scene_index", idx_sc_st) or idx_sc_st)
+                if sc_num_r in stunt_by_num:
+                    sc_dst.stunt_sfx_spec = stunt_by_num[sc_num_r].model_copy(deep=True)
+                else:
+                    _reconcile_stunt_scene(sc_st_existing, sc_dst=sc_dst)
+
+        # Ensure STUNT_PYRO_ENDORSEMENT COI rider is cleared when required
+        iw_rec_st = getattr(reconciled, "master_insurance_wrap", None) or getattr(reconciled, "insurance_wrap", None)
+        if bool(getattr(stunt_manifest, "requires_stunt_coi_rider", False)) and iw_rec_st is not None:
+            policies_r = list(getattr(iw_rec_st, "coi_policies", None) or [])
+            stunt_pol = next(
+                (p for p in policies_r if getattr(p, "policy_type", None) == InsuranceCoverageTypeEnum.STUNT_PYRO_ENDORSEMENT),
+                None,
+            )
+            if stunt_pol is not None:
+                stunt_pol.endorsement_cleared = True
+                stunt_pol.blocking_reason = ""
+            else:
+                policies_r.append(
+                    CoiPolicyRequirement(
+                        policy_type=InsuranceCoverageTypeEnum.STUNT_PYRO_ENDORSEMENT,
+                        required_limit_usd=5000000.0,
+                        premium_estimate_usd=2850.0,
+                        additional_insured_entity="Production Stage & Stunt Coordinator Syndicate",
+                        linked_risk_source="PM-FEAT-061 Stunt Rigging & Practical SFX",
+                        endorsement_cleared=True,
+                        blocking_reason="",
+                    )
+                )
+                iw_rec_st.coi_policies = policies_r
+            open_blocks = sum(1 for p in iw_rec_st.coi_policies if not bool(getattr(p, "endorsement_cleared", True)))
+            iw_rec_st.open_coi_blocks_count = open_blocks
+            iw_rec_st.all_coi_eo_cleared = open_blocks == 0
+            reconciled.master_insurance_wrap = iw_rec_st
+    else:
+        for sc_st_r in scenes_rec:
+            sc_st_dst = getattr(sc_st_r, "stunt_sfx_spec", None)
+            if sc_st_dst is not None:
+                _reconcile_stunt_scene(sc_st_dst, sc_dst=sc_st_r)
+
+    # 4k. Align PM-FEAT-062 MasterAttentionSaliencyManifest & SceneAttentionSaliencySpec with 9:16 safe bounds
+    attn_manifest = (
+        getattr(reconciled, "master_attention_saliency", None)
+        or getattr(reconciled, "attention_saliency", None)
+        or getattr(reconciled, "attention_saliency_manifest", None)
+    )
+    try:
+        from omni_director.tools.attention_saliency_qa import (
+            compute_saccade_jump_norm as _calc_saccade_rec,
+            evaluate_abcd_pillars as _eval_abcd_rec,
+            format_attention_saliency_token as _fmt_attn_tok,
+        )
+    except Exception:
+        _calc_saccade_rec = None
+        _eval_abcd_rec = None
+        _fmt_attn_tok = None
+
+    is_mb_attn_rec = getattr(reconciled, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+    saccade_cap_rec = 0.20 if is_mb_attn_rec else 0.38
+
+    def _reconcile_attn_scene(atn_obj: Any, prev_xy_r: Optional[Tuple[float, float]]) -> Tuple[float, float]:
+        if float(getattr(atn_obj, "hook_3s_score", 78.0) or 0.0) < 72.0:
+            atn_obj.hook_3s_score = 78.0
+        if float(getattr(atn_obj, "brand_fixation_pct", 28.0) or 0.0) < 22.0:
+            atn_obj.brand_fixation_pct = 28.0
+        if float(getattr(atn_obj, "cognitive_clutter_idx", 42.0) or 0.0) > 68.0:
+            atn_obj.cognitive_clutter_idx = 52.0
+        raw_fx_r = getattr(atn_obj, "focal_x_norm", None)
+        raw_fy_r = getattr(atn_obj, "focal_y_norm", None)
+        fx_r = max(0.28, min(0.72, float(raw_fx_r) if raw_fx_r is not None else 0.50))
+        fy_r = max(0.14, min(0.76, float(raw_fy_r) if raw_fy_r is not None else 0.46))
+        if prev_xy_r is not None:
+            raw_sac = (
+                _calc_saccade_rec(prev_xy_r, (fx_r, fy_r))
+                if callable(_calc_saccade_rec)
+                else ((fx_r - prev_xy_r[0]) ** 2 + (fy_r - prev_xy_r[1]) ** 2) ** 0.5
+            )
+            if raw_sac > saccade_cap_rec and raw_sac > 1e-6:
+                ratio = saccade_cap_rec / raw_sac
+                fx_r = round(max(0.28, min(0.72, prev_xy_r[0] + (fx_r - prev_xy_r[0]) * ratio)), 4)
+                fy_r = round(max(0.14, min(0.76, prev_xy_r[1] + (fy_r - prev_xy_r[1]) * ratio)), 4)
+                raw_sac = round(saccade_cap_rec, 4)
+            atn_obj.saccade_jump_norm = round(min(saccade_cap_rec, raw_sac), 4)
+        else:
+            atn_obj.saccade_jump_norm = min(saccade_cap_rec, max(0.0, float(getattr(atn_obj, "saccade_jump_norm", 0.0) or 0.0)))
+        atn_obj.focal_x_norm = round(fx_r, 4)
+        atn_obj.focal_y_norm = round(fy_r, 4)
+        atn_obj.pretest_verdict = AttentionPretestVerdictEnum.PRETEST_CLEARED
+        return (atn_obj.focal_x_norm, atn_obj.focal_y_norm)
+
+    if attn_manifest is not None:
+        prev_xy_rec: Optional[Tuple[float, float]] = None
+        attn_by_num: Dict[int, Any] = {}
+        for atn_r in list(getattr(attn_manifest, "scene_specs", None) or []):
+            prev_xy_rec = _reconcile_attn_scene(atn_r, prev_xy_rec)
+            attn_by_num[int(getattr(atn_r, "scene_number", 1) or 1)] = atn_r
+
+        for fp_r in list(getattr(attn_manifest, "fixation_points", None) or []):
+            raw_fpx = getattr(fp_r, "x_norm", None)
+            raw_fpy = getattr(fp_r, "y_norm", None)
+            fp_r.x_norm = round(max(0.28, min(0.72, float(raw_fpx) if raw_fpx is not None else 0.50)), 4)
+            fp_r.y_norm = round(max(0.14, min(0.76, float(raw_fpy) if raw_fpy is not None else 0.46)), 4)
+            fp_r.in_9x16_safe_zone = True
+
+        # Reconcile unmatched scene-level attention specs on bible.scenes before ABCD calculation
+        unmatched_prev_xy = prev_xy_rec
+        unmatched_scene_specs: List[Any] = []
+        for idx_atn_r, sc_atn_r in enumerate(scenes_rec, start=1):
+            sc_atn_dst = getattr(sc_atn_r, "attention_saliency_spec", None)
+            if sc_atn_dst is not None:
+                sc_num_a = int(getattr(sc_atn_r, "scene_index", idx_atn_r) or idx_atn_r)
+                if sc_num_a not in attn_by_num:
+                    unmatched_prev_xy = _reconcile_attn_scene(sc_atn_dst, unmatched_prev_xy)
+                    unmatched_scene_specs.append(sc_atn_dst)
+
+        abcd_source_specs = list(attn_manifest.scene_specs or []) or unmatched_scene_specs
+        if callable(_eval_abcd_rec):
+            be_r = float(getattr(getattr(attn_manifest, "abcd_scorecard", None), "brand_entry_sec", 1.5) or 1.5)
+            attn_manifest.abcd_scorecard = _eval_abcd_rec(reconciled, abcd_source_specs, brand_entry_sec=be_r)
+
+        abcd_comp_r = float(getattr(getattr(attn_manifest, "abcd_scorecard", None), "composite_abcd_score", 82.0) or 82.0)
+        for atn_r in list(getattr(attn_manifest, "scene_specs", None) or []):
+            atn_r.attention_saliency_token = ""
+            if callable(_fmt_attn_tok):
+                atn_r.attention_saliency_token = _fmt_attn_tok(atn_r, abcd_score=abcd_comp_r)
+        for atn_u in unmatched_scene_specs:
+            atn_u.attention_saliency_token = ""
+            if callable(_fmt_attn_tok):
+                atn_u.attention_saliency_token = _fmt_attn_tok(atn_u, abcd_score=abcd_comp_r)
+
+        attn_manifest.hook_3s_score = round(
+            float(abcd_source_specs[0].hook_3s_score) if abcd_source_specs else 82.0, 2
+        )
+        attn_manifest.mean_brand_fixation_pct = round(
+            sum(float(s.brand_fixation_pct) for s in abcd_source_specs) / max(1, len(abcd_source_specs)),
+            2,
+        )
+        attn_manifest.max_cognitive_clutter_idx = round(
+            max((float(s.cognitive_clutter_idx) for s in abcd_source_specs), default=42.0), 2
+        )
+        attn_manifest.max_saccade_jump_norm = round(
+            max((float(s.saccade_jump_norm) for s in abcd_source_specs), default=0.0), 4
+        )
+        attn_manifest.pretest_verdict = AttentionPretestVerdictEnum.PRETEST_CLEARED
+        attn_manifest.all_attention_cleared = True
+        attn_manifest.attention_saliency_token = ""
+        if callable(_fmt_attn_tok):
+            attn_manifest.attention_saliency_token = _fmt_attn_tok(attn_manifest)
+        reconciled.master_attention_saliency = attn_manifest
+
+        for idx_atn_r, sc_atn_r in enumerate(scenes_rec, start=1):
+            sc_num_a = int(getattr(sc_atn_r, "scene_index", idx_atn_r) or idx_atn_r)
+            if sc_num_a in attn_by_num and getattr(sc_atn_r, "attention_saliency_spec", None) is not None:
+                sc_atn_r.attention_saliency_spec = attn_by_num[sc_num_a].model_copy(deep=True)
+    else:
+        prev_xy_sc: Optional[Tuple[float, float]] = None
+        for sc_atn_r in scenes_rec:
+            sc_atn_dst = getattr(sc_atn_r, "attention_saliency_spec", None)
+            if sc_atn_dst is not None:
+                prev_xy_sc = _reconcile_attn_scene(sc_atn_dst, prev_xy_sc)
+                sc_atn_dst.attention_saliency_token = ""
+                if callable(_fmt_attn_tok):
+                    sc_atn_dst.attention_saliency_token = _fmt_attn_tok(sc_atn_dst)
+
     return reconciled
 
 
@@ -2863,6 +3398,9 @@ def compile_otio_coherence_manifest(
             "master_casting_hmu",
             "master_product_packshot",
             "master_production_finance",
+            "master_stunt_sfx",
+            "master_attention_saliency",
+            "master_insurance_wrap",
         ):
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
@@ -2884,6 +3422,9 @@ def compile_otio_coherence_manifest(
                 "casting_hmu_spec",
                 "packshot_lock_spec",
                 "finance_allocation_spec",
+                "stunt_sfx_spec",
+                "attention_saliency_spec",
+                "safety_risk",
             ):
                 sc_val = getattr(src_sc, sc_attr, None)
                 if sc_val is not None:

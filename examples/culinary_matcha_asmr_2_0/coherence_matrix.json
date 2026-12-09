@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 25,
+      "marker_count": 27,
       "total_frames_24fps": 240
     },
     {
@@ -283,12 +283,36 @@
       "expected_bound": "total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-20-STUNT-SFX-SAFETY-COI",
+      "pair": "stunt_sfx_vs_safety_coi",
+      "status": "pass",
+      "source_spec": "master_stunt_sfx / scene.stunt_sfx_spec (PM-FEAT-061)",
+      "target_spec": "master_safety_risk / master_insurance_wrap (STUNT_PYRO_ENDORSEMENT)",
+      "delta_summary": "Stunt rigging WLL (>=10.0x), stopping-distance setback, OSHA haze (<=5.0mg/m3) & COI stunt rider aligned",
+      "measured_value": "min_wll=32.0x, max_stop=0.0m, peak_haze=0.35mg/m3, cleared=True",
+      "expected_bound": "wll_safety_factor >= 10.0x & peak_haze_mg_m3 <= 5.0 & sync_tolerance_ms <= 20.0ms & stopping_distance_m <= setback/exclusion & stunt COI cleared",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME",
+      "pair": "attention_saliency_vs_packshot_reframe",
+      "status": "pass",
+      "source_spec": "master_attention_saliency / scene.attention_saliency_spec (PM-FEAT-062)",
+      "target_spec": "master_product_packshot / master_reframe_manifest (9:16 safe zone)",
+      "delta_summary": "Creative attention 3s hook (>=72), brand fixation (>=22%), clutter (<=68), saccade (<=0.45) & 9:16 focal safe-zone aligned",
+      "measured_value": "hook=89.9, clutter=35.9, saccade=0.00, cleared=True",
+      "expected_bound": "hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= 0.45 & focal in 9:16 safe bounds",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "d3ec8128da9b236b4c3bba613b829a9133893ba32f51ec498dd7974d33496963",
+  "otio_sha256": "f1722cef3427a12a581119acfa947d639b7108ae5bc76c15e5f5e6738451e435",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=d3ec8128da9b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=f1722cef3427][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }
