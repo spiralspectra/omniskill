@@ -1,7 +1,7 @@
 {
-  "version": "2.31.0",
+  "version": "2.32.0",
   "project_title": "IKEA: The Living Room Unfolds",
-  "timestamp": "2026-12-09T11:13:05.262870+00:00",
+  "timestamp": "2026-12-10T11:31:40.680665+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -782,6 +782,36 @@
         },
         {
           "severity": "info",
+          "category": "storyboard_layers_delivery",
+          "message": "Nano Banana Multi-Layer Storyboard deliverables verified on disk: storyboard_layer_stack.json, layer_matte_inventory.csv, storyboard_layered_plate.svg, layer_split_comp_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "storyboard_layers_artifacts": [
+              "storyboard_layer_stack.json",
+              "layer_matte_inventory.csv",
+              "storyboard_layered_plate.svg",
+              "layer_split_comp_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "post_schedule_cpm_delivery",
+          "message": "Post-Production CPM Finishing Schedule deliverables verified on disk: post_schedule_manifest.json, post_critical_path_gantt.csv, finishing_suite_bookings.ics, post_production_calendar.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "post_schedule_cpm_artifacts": [
+              "post_schedule_manifest.json",
+              "post_critical_path_gantt.csv",
+              "finishing_suite_bookings.ics",
+              "post_production_calendar.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -909,13 +939,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=cae0e80e1e46..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=db1c24abe826..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "cae0e80e1e46"
+            "otio_sha256_prefix": "db1c24abe826"
           }
         },
         {
@@ -982,13 +1012,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-e0f3e13e, oxum=817807.234, entries=234 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-9cbde58f, oxum=844526.242, entries=242 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-e0f3e13e",
-            "payload_oxum": "817807.234",
-            "entries_count": 234
+            "bag_id": "bag-9cbde58f",
+            "payload_oxum": "844526.242",
+            "entries_count": 242
           }
         },
         {
@@ -1289,9 +1319,25 @@
             "composite_abcd_score": 89.09,
             "all_attention_cleared": true
           }
+        },
+        {
+          "severity": "info",
+          "category": "storyboard_layers_schema",
+          "message": "MasterStoryboardLayersManifest verified (model=gemini-3-pro-image, planes=20, alpha=94.6, halo=0.76%, parallax=2.48%/s, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "post_schedule_cpm_schema",
+          "message": "MasterPostScheduleCpmManifest verified (tasks=12, crit=9, makespan=68.0h/144.0h, buffer=+76.0h, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 93 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 97 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1557,7 +1603,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-e0f3e13e, oxum=817807.234, artifacts=234).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-9cbde58f, oxum=844526.242, artifacts=242).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1804,6 +1850,38 @@
         },
         {
           "severity": "info",
+          "category": "storyboard_layers_schema_compliance",
+          "message": "Nano Banana Multi-Layer Storyboard contract verified (model=gemini-3-pro-image, planes=20, alpha=94.6, halo=0.76%, parallax=2.48%/s, z_mono=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "post_schedule_cpm_schema_compliance",
+          "message": "Post-Production CPM Finishing Schedule contract verified (tasks=12, crit=9, makespan=68.0h/144.0h, buffer=+76.0h).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk22_storyboard_layers_coherence",
+          "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk23_post_schedule_cpm_coherence",
+          "message": "OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "audit_report_spotting_advisory",
           "message": "Scene(s) [3, 4] within half-beat BPM tolerance (beat_alignment_score >= 70%).",
           "remediation": null,
@@ -1950,6 +2028,14 @@
           "severity": "info",
           "category": "audit_report_stunt_sfx_and_attention_saliency_compliance",
           "message": "Bundle audit_reports verified stunt_sfx_compliant=True and attention_saliency_compliant=True across 4 scene(s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "audit_report_storyboard_layers_and_post_schedule_compliance",
+          "message": "Bundle audit_reports verified storyboard_layers_compliant=True and post_schedule_compliant=True across 4 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2406,13 +2492,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-08).",
+          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-09).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "architectural_sanctuary",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-08"
+            "rights_expiry_iso": "2028-12-09"
           }
         },
         {
@@ -2727,6 +2813,38 @@
             "max_saccade_jump_norm": 0.0,
             "composite_abcd_score": 89.09,
             "all_attention_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_storyboard_layers_calibration",
+          "message": "Multi-Layer Storyboard Decomposition calibrated for 'architectural_sanctuary' (model=gemini-3-pro-image, planes=20, alpha=94.6, halo=0.76%, parallax=2.48%/s <= 14.0%/s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "image_model_ref": "gemini-3-pro-image",
+            "total_layers_count": 20,
+            "min_alpha_integrity_score": 94.64,
+            "max_halo_bleed_pct": 0.76,
+            "max_parallax_shift_pct": 2.476,
+            "all_layers_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_post_schedule_calibration",
+          "message": "Post-Production CPM Finishing Schedule calibrated for 'architectural_sanctuary' (makespan=68.0h/144.0h, buffer=+76.0h, crit_tasks=9, suite_cost=$10,025).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "total_makespan_hours": 68.0,
+            "target_window_hours": 144.0,
+            "air_date_buffer_hours": 76.0,
+            "critical_path_count": 9,
+            "total_suite_cost_usd": 10025.0,
+            "all_milestones_cleared": true
           }
         },
         {
@@ -3199,6 +3317,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_storyboard_layers_hud",
+          "message": "Nano Banana Multi-Layer Storyboard & Parallax HUD verified (#btn-storyboard-layers-animatic / #modal-storyboard-layers / #storyboard-layers-parallax-svg / Command Palette 'storyboardlayers' / [F3]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_post_schedule_cpm_hud",
+          "message": "Post-Production CPM Finishing Schedule HUD verified (#btn-post-schedule-cpm-animatic / #modal-post-schedule-cpm / #post-schedule-cpm-svg / Command Palette 'postschedulecpm' / [F10]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_cross_cutting_badges_palette",
           "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
           "remediation": null,
@@ -3240,7 +3374,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 92 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 94 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3407,6 +3541,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_layers_post_cpm",
+          "message": "Nano Banana Multi-Layer Storyboard & Parallax HUD [F3], Post-Production CPM Finishing Schedule HUD [F10] global keyboard hotkeys verified (v232).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).",
           "remediation": null,
@@ -3537,6 +3679,22 @@
           "severity": "info",
           "category": "ux_attention_saliency_readiness",
           "message": "Creative Attention, Visual Saliency & ABCD UX telemetry verified (fixations=8, hook=85.8, brand_fix=28.5%, clutter=35.0, saccade=0.00).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_storyboard_layers_readiness",
+          "message": "Multi-Layer Storyboard & Parallax UX telemetry verified (planes=20, alpha=94.6, halo=0.76%, parallax=2.48%/s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_post_schedule_cpm_readiness",
+          "message": "Post-Production CPM Finishing Schedule UX telemetry verified (tasks=12, crit=9, makespan=68.0h/144.0h, buffer=+76.0h).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4761,6 +4919,56 @@
         "omni_director/__init__.py"
       ],
       "priority": "P1",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-063",
+      "title": "Nano Banana Multi-Layer Storyboard Decomposition, Alpha-Cutout Matte Masks & Editable-SVG Parallax Engine",
+      "problem_statement": "VFX supervisors, storyboard artists, and motion-design teams for 'IKEA: The Living Room Unfolds' lack a deterministic multi-layer storyboard decomposition engine that separates keyframes into 5 monotonic Z-depth planes under gemini-3-pro-image, verifies alpha-cutout edge integrity (>= 85.0) and halo bleed (<= 2.5%), bounds Mode A (<= 14.0%/s) and Mode B (<= 7.5%/s, Z-handoff <= 0.35m) parallax displacement, locks hero/SKU cutouts inside 9:16 safe bounds within the <= 3 <image_1..3> anchor ceiling, and exports layered editable SVG plates.",
+      "proposed_solution": "Implement StoryboardLayerRoleEnum, AlphaMatteModeEnum, LayerSplitClearanceEnum, StoryboardLayerPlaneSpec, SceneStoryboardLayerSplitSpec, and MasterStoryboardLayersManifest schemas (master_storyboard_layers / scene.storyboard_layers_spec); omni_director.tools.storyboard_layer_split (compute_alpha_edge_integrity, compute_parallax_displacement_pct, validate_z_plane_monotonicity, format_storyboard_layers_token, compile_storyboard_layers_manifest, export_storyboard_layer_stack_json, export_layer_matte_inventory_csv, export_layered_storyboard_svg, export_layer_split_comp_brief_md, export_storyboard_layers_bundle); 6-domain calibration via get_domain_storyboard_layers_profile(); [STORYBOARD_LAYERS: ...] telemetry token stripping; OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check; and the Multi-Layer Storyboard & Parallax HUD (#modal-storyboard-layers, #btn-storyboard-layers-animatic, #storyboard-layers-parallax-svg, Command Palette 'storyboardlayers', hotkey 'F3').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/storyboard_layer_split.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v232.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-064",
+      "title": "Post-Production Critical-Path Scheduler (CPM), Finishing Suite Booking & Broadcast Air-Date Countdown Engine",
+      "problem_statement": "Executive producers, post-production supervisors, and agency trafficking teams for 'IKEA: The Living Room Unfolds' lack an exact Critical Path Method (CPM) post-production scheduling engine that solves the 12-milestone finishing DAG (Ingest through Clearcast Legal and Master Trafficking), models Mode A parallel domain concurrency vs Mode B serialized VFX with +25% color/stabilization buffer, guarantees a >= 24h air-date safety cushion within the AICP post-production budget ceiling, and exports RFC 5545 iCalendar (.ics) finishing suite bookings and Gantt schedules.",
+      "proposed_solution": "Implement PostMilestoneStageEnum, PostSuiteTypeEnum, PostScheduleStatusEnum, PostTaskNodeSpec, ScenePostFinishingSpec, and MasterPostScheduleCpmManifest schemas (master_post_schedule_cpm / scene.post_finishing_spec); omni_director.tools.post_schedule_cpm (solve_cpm_dag, compute_suite_rush_surcharge_usd, format_post_schedule_token, compile_post_schedule_manifest, export_post_schedule_json, export_post_critical_path_csv, export_finishing_suite_bookings_ics, export_post_production_calendar_md, export_post_schedule_bundle); 6-domain calibration via get_domain_post_schedule_profile(); [POST_CPM: ...] telemetry token stripping; OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check; and the Post-Production CPM Finishing Schedule HUD (#modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic, #post-schedule-cpm-svg, Command Palette 'postschedulecpm', hotkey 'F10').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/post_schedule_cpm.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v232.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
       "status": "implemented"
     }
   ]

@@ -1,4 +1,4 @@
-# Omni Movie Director v2.31.0 (`omni-movie-director`)
+# Omni Movie Director v2.32.0 (`omni-movie-director`)
 
 > **Autonomous ADK 2.0 Multi-Agent Cinematic Production Suite for Gemini Omni 1.1**  
 > *Target Repository*: [https://github.com/spiralspectra/omniskill](https://github.com/spiralspectra/omniskill)  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Executive Overview & v2.31.0 Evolution
+## 1. Executive Overview & v2.32.0 Evolution
 
-**Omni Movie Director v2.31.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 62 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry, VFX turnover, insurance/wrap, editorial conform & VAST 4.2 trafficking, brand-safety revision patch, DCO campaign matrix, Pro Tools AAF audio turnover, G&E equipment rental & truck-pack logistics, casting/HMU & SAG-AFTRA residual ledger, temporal identity lock & drift QA, below-the-line crew payroll & walkie/IFB comms, hero product packshot geometry lock & PBR look-dev, commercial cash-flow 50/25/25 billing & tax-incentive rebate, stunt rigging & practical SFX physics, and pre-flight creative attention & visual saliency deliverables (`PM-FEAT-001` through `PM-FEAT-062`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
+**Omni Movie Director v2.32.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 62 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry, VFX turnover, insurance/wrap, editorial conform & VAST 4.2 trafficking, brand-safety revision patch, DCO campaign matrix, Pro Tools AAF audio turnover, G&E equipment rental & truck-pack logistics, casting/HMU & SAG-AFTRA residual ledger, temporal identity lock & drift QA, below-the-line crew payroll & walkie/IFB comms, hero product packshot geometry lock & PBR look-dev, commercial cash-flow 50/25/25 billing & tax-incentive rebate, stunt rigging & practical SFX physics, and pre-flight creative attention & visual saliency deliverables (`PM-FEAT-001` through `PM-FEAT-062`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
 
-### Key Architectural Pillars in v2.31.0
+### Key Architectural Pillars in v2.32.0
 - **Single Source of Truth (`MasterProductionBible`)**: Sealed once by the Lead Creative Director (`CreativeDirectorAgent`) and enforced immutably across every downstream agent and exporter.
 - **Autonomous Product Council (`ProductCouncilOrchestrator`)**: Senior Product Manager (`ProductManagerAgent`) plus a four-persona governance board (`council-fde`, `council-agent-engineer`, `council-strategist`, `council-ux-designer`) scoring production bundles against a 100-point rubric (`>= 88.0` pass threshold, `>= 90.0` showcase standard).
 - **FDE Preflight Doctor (`run_doctor`)**: Deep diagnostic validation verifying Python `>=3.11`, package dependencies, strict 2026 Model Matrix compliance, and output directory permissions prior to pipeline execution.
@@ -316,8 +316,8 @@ python3 scripts/run_daily_council.py
 ```
 omniskill/
 ├── AGENTS.md                       # Constitutional law & 2026 Model Matrix invariants
-├── CHANGELOG.md                    # Release history through v2.31.0
-├── README.md                       # v2.31.0 documentation
+├── CHANGELOG.md                    # Release history through v2.32.0
+├── README.md                       # v2.32.0 documentation
 ├── pyproject.toml                  # Package configuration & dependencies
 ├── .env.example                    # Environment credentials template
 ├── omni_director/                  # Core ADK 2.0 Package

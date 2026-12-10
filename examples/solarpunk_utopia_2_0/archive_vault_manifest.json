@@ -1,21 +1,21 @@
 {
-  "bag_id": "bag-d165206d",
+  "bag_id": "bag-7a774727",
   "bagit_version": "1.0",
-  "payload_oxum": "6202743.231",
+  "payload_oxum": "6433798.239",
   "retention_tier": "campaign_2_year",
-  "total_artifacts": 231,
-  "verified_artifacts": 231,
+  "total_artifacts": 239,
+  "verified_artifacts": 239,
   "missing_artifacts": 0,
-  "total_payload_bytes": 6202743,
+  "total_payload_bytes": 6433798,
   "estimated_media_footprint_gb": 1.806,
-  "rights_expiry_iso": "2028-12-08",
+  "rights_expiry_iso": "2028-12-09",
   "vault_summaries": [
     {
       "department": "01_Editorial_Timelines",
       "folder_name": "01_Editorial_Timelines",
-      "artifact_count": 45,
-      "verified_count": 45,
-      "total_bytes": 114845
+      "artifact_count": 48,
+      "verified_count": 48,
+      "total_bytes": 135164
     },
     {
       "department": "02_Camera_Optics_VP",
@@ -27,9 +27,9 @@
     {
       "department": "03_Color_VFX_HDR",
       "folder_name": "03_Color_VFX_HDR",
-      "artifact_count": 43,
-      "verified_count": 43,
-      "total_bytes": 4269982
+      "artifact_count": 47,
+      "verified_count": 47,
+      "total_bytes": 4417872
     },
     {
       "department": "04_Audio_Voice_Music",
@@ -43,21 +43,21 @@
       "folder_name": "05_Legal_Safety_QC",
       "artifact_count": 54,
       "verified_count": 54,
-      "total_bytes": 181381
+      "total_bytes": 183452
     },
     {
       "department": "06_Mastering_IMF_Pitch",
       "folder_name": "06_Mastering_IMF_Pitch",
-      "artifact_count": 19,
-      "verified_count": 19,
-      "total_bytes": 1433023
+      "artifact_count": 20,
+      "verified_count": 20,
+      "total_bytes": 1493798
     }
   ],
   "entries": [
     {
       "filename": "ASSETMAP.xml",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "447f1a10133ef72891b251b182834259de70012abd8027cacda386c589727070",
+      "sha256_digest": "a10c1ccbcad5d2ad0290160ce94666db35f48d041da53b7921bf3fd45b59e017",
       "size_bytes": 7217,
       "present_on_disk": true,
       "mime_type": "application/xml"
@@ -65,7 +65,7 @@
     {
       "filename": "CPL_master.xml",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "992ff78368b563f5ee6ae8c45ccd0eb1869170f7bf12c030742788fdad141745",
+      "sha256_digest": "a8523260e326b72477d24b860adc382093360474f10e7f8227147d66f6532187",
       "size_bytes": 3238,
       "present_on_disk": true,
       "mime_type": "application/xml"
@@ -73,7 +73,7 @@
     {
       "filename": "PKL.xml",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "ad9344ec60d11133851288acf3180d881605f307dae2f28112c3b95ce1457058",
+      "sha256_digest": "06ce02b633565914963c9f96943c0fa94915217ca45dee8a772712eb2d2fc2df",
       "size_bytes": 5895,
       "present_on_disk": true,
       "mime_type": "application/xml"
@@ -129,7 +129,7 @@
     {
       "filename": "ai_disclosure_certificate.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "456ff5a978a3819edf1d0354b5706390c410c727a8bd1c589cf9c717da0f47ff",
+      "sha256_digest": "d4fa9766c729dbf40ff309394f2346ac2b09e71927e491b90602ad515f22b402",
       "size_bytes": 2541,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -177,7 +177,7 @@
     {
       "filename": "asc_mhl_manifest.xml",
       "vault_department": "02_Camera_Optics_VP",
-      "sha256_digest": "f600452b3a1210da6ab548281a657e0b6bba4ecfc4560d09e1d4d8ecaad75092",
+      "sha256_digest": "8e2cb963a386281a5a1356342d7c58fa341124ad5d4e3a3b80b10966c615d59a",
       "size_bytes": 804,
       "present_on_disk": true,
       "mime_type": "application/xml"
@@ -217,7 +217,7 @@
     {
       "filename": "bla_clearcast_compliance_report.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "b9d8b52b71bfc50732f70261802f9ea96533d09722d48baf28f7c152078b1c48",
+      "sha256_digest": "f65901aaef7ffa937e8413b9a452ebd423e54639f944f85e8f150bd91fc26d35",
       "size_bytes": 834,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -241,7 +241,7 @@
     {
       "filename": "brand_revision_manifest.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "cda40fcfda00d61765934b6c7fcbc78bc23d6d74932e2f030577802d8f95dd24",
+      "sha256_digest": "c2b934ef2a362c704cfbefc4d006c268c5a29b15f9dd9ba46104ad10358898a8",
       "size_bytes": 3194,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -281,7 +281,7 @@
     {
       "filename": "c2pa_manifest.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "0e996215ba80a3185e83713dc19e09f508da0ebaf7e88bffd5ab138ab1e9a27d",
+      "sha256_digest": "3e72cc88245723436fca48e8bc9a3664fd432ade300ccf8e85d7cdef5beab53a",
       "size_bytes": 15624,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -361,16 +361,16 @@
     {
       "filename": "coherence_matrix.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "bafbc40c16c60c6c2434017e0d243e3ef0a5ce9bd79062781f6056411176fe64",
-      "size_bytes": 14756,
+      "sha256_digest": "2f79357ce4232d06a971f226ed2e291ff91cf8eef6800e835998e11ed1802953",
+      "size_bytes": 16283,
       "present_on_disk": true,
       "mime_type": "application/json"
     },
     {
       "filename": "coherence_readiness_report.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "98e121e40fcc9bbb9ca797e6a8d9e4d4a5f5569240d13090e812a5af35128205",
-      "size_bytes": 5238,
+      "sha256_digest": "b984e5734a2b6af5ee76b8613d3363b9f56bbc2eec7e47ef2a8eb7096e62322f",
+      "size_bytes": 5782,
       "present_on_disk": true,
       "mime_type": "text/markdown"
     },
@@ -409,24 +409,24 @@
     {
       "filename": "council_audit_report.json",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "d5ec2a652d7c016cdbf3c3f803226b4b408453986ae5621077af45ecb6202817",
-      "size_bytes": 249368,
+      "sha256_digest": "ed91b1a901ffb2e83daf425f36785835ed7e7ea1000a086d07d582c1924bc1b2",
+      "size_bytes": 261202,
       "present_on_disk": true,
       "mime_type": "application/json"
     },
     {
       "filename": "council_report.json",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "d5ec2a652d7c016cdbf3c3f803226b4b408453986ae5621077af45ecb6202817",
-      "size_bytes": 249368,
+      "sha256_digest": "ed91b1a901ffb2e83daf425f36785835ed7e7ea1000a086d07d582c1924bc1b2",
+      "size_bytes": 261202,
       "present_on_disk": true,
       "mime_type": "application/json"
     },
     {
       "filename": "council_report.md",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "8078dbfdc02ea94909456a57185a47a775f6bbbeae3a76d39989460df06c6056",
-      "size_bytes": 123905,
+      "sha256_digest": "e660c62a4b8cbec3bd1bfdb7ba5882a8c848ae4922d4bfbb5fec84daf0800f6c",
+      "size_bytes": 130097,
       "present_on_disk": true,
       "mime_type": "text/markdown"
     },
@@ -497,7 +497,7 @@
     {
       "filename": "dailies_c2c_manifest.json",
       "vault_department": "02_Camera_Optics_VP",
-      "sha256_digest": "babe8bbb0d5dbd2189f7f2910b02ea3c246a9623580d55d83208657b05d51e2e",
+      "sha256_digest": "cccdcf20c3b63370a08e8babbe894057a4fe429941afbe33f4f79cb0643eb772",
       "size_bytes": 7285,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -649,7 +649,7 @@
     {
       "filename": "editorial_conform_brief.md",
       "vault_department": "01_Editorial_Timelines",
-      "sha256_digest": "649700c86957e584564f9b8231683b3923315e8ce69401e6238e63d41b78853b",
+      "sha256_digest": "dc4e2f5418b5414a40a97dc33ee60c512b05bbfaeecf969d52a307bd274ae1e3",
       "size_bytes": 2505,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -657,7 +657,7 @@
     {
       "filename": "editorial_conform_manifest.json",
       "vault_department": "01_Editorial_Timelines",
-      "sha256_digest": "665862e5a7752c2ff01ecb8a215a07cdeb865ebdf9d91832a7de90c95959e2b1",
+      "sha256_digest": "225d5fac648ee6dd78479f03eeb12bfdd8833d1d43c372549db14a720484868f",
       "size_bytes": 5673,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -703,6 +703,14 @@
       "mime_type": "text/markdown"
     },
     {
+      "filename": "finishing_suite_bookings.ics",
+      "vault_department": "01_Editorial_Timelines",
+      "sha256_digest": "1eff2e48ca90b4baa9e3f0b134dab1e84fe5603066d32603fbc59a99ebfbfd48",
+      "size_bytes": 6109,
+      "present_on_disk": true,
+      "mime_type": "text/calendar"
+    },
+    {
       "filename": "flight_path.kml",
       "vault_department": "02_Camera_Optics_VP",
       "sha256_digest": "a2f8ac7f2eac7b5f42d4285a7d80dbd1ea92b62bdc8d20417e2f3c2795eb69f3",
@@ -713,7 +721,7 @@
     {
       "filename": "flight_waypoints.gpx",
       "vault_department": "02_Camera_Optics_VP",
-      "sha256_digest": "34dc1957e6969b850c63d512149b2c58cc102801b4f642941be3df2a3babf914",
+      "sha256_digest": "94598daea6e4650b19e61f06db57f104ca948b70659dff6166e0df024c821742",
       "size_bytes": 1567,
       "present_on_disk": true,
       "mime_type": "application/gpx+xml"
@@ -737,7 +745,7 @@
     {
       "filename": "foley_me_manifest.json",
       "vault_department": "04_Audio_Voice_Music",
-      "sha256_digest": "a8d746b71b83b8764f3133fc4f15411bc9b0dde444acb2bf9f30c39ae65bcf95",
+      "sha256_digest": "8ae5f71ee34fd000d2f2d38eb5b7d8b02ec11a6bf1177839c262a151c51970ae",
       "size_bytes": 6680,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -761,7 +769,7 @@
     {
       "filename": "green_production_carbon_audit.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "9e8fcf5de1673078f5a1e42be3968782edb7b5289f6fd05b9eaca17373609e3d",
+      "sha256_digest": "b8e78ca8cedbd2cd05da0e6d92d1c78478068732bc37f58d80c8bd11586714ce",
       "size_bytes": 1017,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -769,7 +777,7 @@
     {
       "filename": "guild_fringe_coi_checklist.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "743537ebb2aaa9dfcb12029ac2cef1714ead06ff708f4e574675ee112671fbac",
+      "sha256_digest": "bccd0311b26a93bda96356c0b65d9fdeab5ee714f28d41a9570722084de27621",
       "size_bytes": 2657,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -817,10 +825,26 @@
     {
       "filename": "insurance_wrap_manifest.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "bfb7f765508d5176f3b451d6f855f7abdb5de03bbaafce54cb9e51f40c834f5b",
+      "sha256_digest": "db3c9471556f8f902530f065793face4bdba7dfbb7672b4c1bfd8f53d0e8c27f",
       "size_bytes": 4411,
       "present_on_disk": true,
       "mime_type": "application/json"
+    },
+    {
+      "filename": "layer_matte_inventory.csv",
+      "vault_department": "03_Color_VFX_HDR",
+      "sha256_digest": "d36755b5ad2a0cd3a733a7b5c35c90c6522a9809729a15e48fe5ca65031a57a0",
+      "size_bytes": 2628,
+      "present_on_disk": true,
+      "mime_type": "text/csv"
+    },
+    {
+      "filename": "layer_split_comp_brief.md",
+      "vault_department": "03_Color_VFX_HDR",
+      "sha256_digest": "c5101f96340fae176b0c209ecd2de58685898b8c04778f19aec86fab80ef2677",
+      "size_bytes": 1279,
+      "present_on_disk": true,
+      "mime_type": "text/markdown"
     },
     {
       "filename": "legal_supers_clearance.csv",
@@ -889,7 +913,7 @@
     {
       "filename": "me_international_qc_report.md",
       "vault_department": "04_Audio_Voice_Music",
-      "sha256_digest": "a41270526ed039a851565656c1102e283165c96b68a553c08f78c8d1a6d38960",
+      "sha256_digest": "dca3e576282ec6deafdf790c2ebee84029f03eb2476f4d82de0caa33e1e78129",
       "size_bytes": 1605,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -985,7 +1009,7 @@
     {
       "filename": "nuke_comp_script.nk",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "24c0700c9badbc93278753aa73194a388e8f03badfb62456f58d621bc05bfc16",
+      "sha256_digest": "ae5c4bfa5b177cc59ae6a4b70827cd7f4f00cc740cab548a481c27d533e311e3",
       "size_bytes": 3401,
       "present_on_disk": true,
       "mime_type": "text/plain"
@@ -993,7 +1017,7 @@
     {
       "filename": "nuke_composite.nk",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "24c0700c9badbc93278753aa73194a388e8f03badfb62456f58d621bc05bfc16",
+      "sha256_digest": "ae5c4bfa5b177cc59ae6a4b70827cd7f4f00cc740cab548a481c27d533e311e3",
       "size_bytes": 3401,
       "present_on_disk": true,
       "mime_type": "text/plain"
@@ -1001,7 +1025,7 @@
     {
       "filename": "nuke_composite_template.nk",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "24c0700c9badbc93278753aa73194a388e8f03badfb62456f58d621bc05bfc16",
+      "sha256_digest": "ae5c4bfa5b177cc59ae6a4b70827cd7f4f00cc740cab548a481c27d533e311e3",
       "size_bytes": 3401,
       "present_on_disk": true,
       "mime_type": "text/plain"
@@ -1071,9 +1095,33 @@
       "mime_type": "text/csv"
     },
     {
+      "filename": "post_critical_path_gantt.csv",
+      "vault_department": "01_Editorial_Timelines",
+      "sha256_digest": "ac3c5957c1306e3b39e47647842363f45322a31dcde5dda9f9236c33d321aa74",
+      "size_bytes": 2797,
+      "present_on_disk": true,
+      "mime_type": "text/csv"
+    },
+    {
+      "filename": "post_production_calendar.md",
+      "vault_department": "06_Mastering_IMF_Pitch",
+      "sha256_digest": "b58d078e649d186d39fa75758878c5b3451b2f68fcaf8a179a163cf458f1b5c6",
+      "size_bytes": 2603,
+      "present_on_disk": true,
+      "mime_type": "text/markdown"
+    },
+    {
+      "filename": "post_schedule_manifest.json",
+      "vault_department": "01_Editorial_Timelines",
+      "sha256_digest": "093dcba39f7f5b2e0c7c79245e92231f85345210d2c8f09a6445e065cf9a3049",
+      "size_bytes": 9825,
+      "present_on_disk": true,
+      "mime_type": "application/json"
+    },
+    {
       "filename": "power_dmx_sustainability.json",
       "vault_department": "02_Camera_Optics_VP",
-      "sha256_digest": "30081976b84896f5e4bf8aa8fa7e657e5b8400352b2850a6afe7fbef072736b2",
+      "sha256_digest": "5990802798a7f4f94c2237f7ebce97ded57135fd92a91134b1e895d43882adf5",
       "size_bytes": 6052,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -1121,8 +1169,8 @@
     {
       "filename": "production_bundle.json",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "c546d1a947b40c2c33d215200aba5c00847d4134910320ff490d17e4e75a5d5b",
-      "size_bytes": 913025,
+      "sha256_digest": "375ebc2af575def6057f7996f91675216033647f48f037e7b6b32d0e5e640fa6",
+      "size_bytes": 953171,
       "present_on_disk": true,
       "mime_type": "application/json"
     },
@@ -1161,15 +1209,15 @@
     {
       "filename": "production_timeline.otio",
       "vault_department": "01_Editorial_Timelines",
-      "sha256_digest": "118a7a26d434360e1089d9e1ffc5f133c706c22766ad29eca08343519312d96b",
-      "size_bytes": 44458,
+      "sha256_digest": "ff0f7d865c0ca02d16c5eb8ab9dd38c21897eb1c98f685fb4a189b2b0c4f94c8",
+      "size_bytes": 46046,
       "present_on_disk": true,
       "mime_type": "application/json"
     },
     {
       "filename": "prompt_ab_benchmark.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "0abd564c0a83d2b6450fe2e304f920568bdbded71c70164177fd9b3b2e47f372",
+      "sha256_digest": "ff0302bfe708d178d0457c6810428edbd4af151f887d467c5d1a04df811801cc",
       "size_bytes": 11335,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -1177,7 +1225,7 @@
     {
       "filename": "prompt_coherence_report.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "da5856956b5de6c95d875ddf31bfa7a47620a0f2ad76883de2c1a5cdc892663b",
+      "sha256_digest": "276ed8d61e67a3a0c1aa667b96b6b6f2dc515f947d43f44b92b10a0f7b5a5e27",
       "size_bytes": 1613,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -1273,7 +1321,7 @@
     {
       "filename": "revision_patch_audit.md",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "bd55be793b2a43bb222f3c50c746d6ed49536e86ddef5b589f540443e24ef041",
+      "sha256_digest": "be2cc39ef2421a507e672460cbc90249e4a3c21f6e7b02b6c380c5b71ca3426b",
       "size_bytes": 2352,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -1281,7 +1329,7 @@
     {
       "filename": "revision_patch_bundle.patch.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "cbfc70483b18ab12def6375f359597b3b32e3888f655b7ad348c2b8e9e880ef4",
+      "sha256_digest": "c6c46cbe84594df1427c7d9998a6daaf306745f48ff6a62dc7af499bc6f2c529",
       "size_bytes": 1622,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -1297,7 +1345,7 @@
     {
       "filename": "rights_claims_manifest.json",
       "vault_department": "05_Legal_Safety_QC",
-      "sha256_digest": "0c7b76478481752f3d93a4719bd92fe75095dae4e0b2e010ba8a7d721578d8fa",
+      "sha256_digest": "70f3c3ee215b5b9c99cae8ea06ebdf03cc66a557800916b876c6ce684a9ee373",
       "size_bytes": 3640,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -1369,7 +1417,7 @@
     {
       "filename": "script_supervisor_facing_pages.md",
       "vault_department": "01_Editorial_Timelines",
-      "sha256_digest": "5130836e06dceffc4cb938c4d049d92fcc0b918fbd3fb1f3b15da63e37d86890",
+      "sha256_digest": "a93de8b09107665799a1989a5183977461a080d73b11e247cc34583cb8046dbc",
       "size_bytes": 2960,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -1417,7 +1465,7 @@
     {
       "filename": "slate_manifest.json",
       "vault_department": "02_Camera_Optics_VP",
-      "sha256_digest": "e56d594ae4c6206337f3bbc5c886997fbd364d0745f002034230f6816a51b7bc",
+      "sha256_digest": "7d06634d7bb02aa468ab0890036375cc54fa3b85b38fa8b4539283c181f60976",
       "size_bytes": 2016,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -1519,10 +1567,26 @@
       "mime_type": "text/csv"
     },
     {
+      "filename": "storyboard_layer_stack.json",
+      "vault_department": "03_Color_VFX_HDR",
+      "sha256_digest": "2e5726b8b8ae311f69418cd83cb4af7dbd794309cf49732e0aa1a9fe866c2c37",
+      "size_bytes": 9473,
+      "present_on_disk": true,
+      "mime_type": "application/json"
+    },
+    {
+      "filename": "storyboard_layered_plate.svg",
+      "vault_department": "03_Color_VFX_HDR",
+      "sha256_digest": "2601f49358f4c56b97d3a3a0d3c4c9e573c68319bb35b743d0c56aa98b99d843",
+      "size_bytes": 3681,
+      "present_on_disk": true,
+      "mime_type": "image/svg+xml"
+    },
+    {
       "filename": "storyboard_preview.html",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "dffe5b677ebef5c6cbd24efb13252a3859d7cd538e8b957ed2b8092d9194295d",
-      "size_bytes": 2975966,
+      "sha256_digest": "a4f68d866f59ff8068908379d94915b57b001061f288a07f4a361a9cee4f5e6e",
+      "size_bytes": 3094961,
       "present_on_disk": true,
       "mime_type": "text/html"
     },
@@ -1801,7 +1865,7 @@
     {
       "filename": "vast_4_2_ad_tag.xml",
       "vault_department": "06_Mastering_IMF_Pitch",
-      "sha256_digest": "416355e79099dded2a02b2c0a439363a7c313bfc8fd1c8d49946265c9b49b4bd",
+      "sha256_digest": "886e741713577b356f63e3f34952d98a9f6c115b97904ff5bb5f4d9ae8a4ec34",
       "size_bytes": 2845,
       "present_on_disk": true,
       "mime_type": "application/xml"
@@ -1841,7 +1905,7 @@
     {
       "filename": "vfx_turnover_brief.md",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "51f5fe2bfa57fc09d19973525ac257ef3e2af06319e052183fca6731dbbc4ac8",
+      "sha256_digest": "6a63f2ce197185e45d7030e51091d5586d535b5211332759dc03484739f18d4f",
       "size_bytes": 1494,
       "present_on_disk": true,
       "mime_type": "text/markdown"
@@ -1849,7 +1913,7 @@
     {
       "filename": "vfx_turnover_manifest.json",
       "vault_department": "03_Color_VFX_HDR",
-      "sha256_digest": "ae6965d8f536663c98f0e2c565768c21440c4d2449374b36a14eaf2be5682f65",
+      "sha256_digest": "0ce0f0f5df1793f1735d11c5bdf5bc04b086d18db8f0bec2371951cdd1d6bd59",
       "size_bytes": 3059,
       "present_on_disk": true,
       "mime_type": "application/json"
@@ -1904,5 +1968,5 @@
     }
   ],
   "archive_ready": true,
-  "archive_token": "[ARCHIVE-VAULT: bag=bag-d165206d | SC01 | tier=campaign_2_year | assets=231 | oxum=6202743.231 | ready=true]"
+  "archive_token": "[ARCHIVE-VAULT: bag=bag-7a774727 | SC01 | tier=campaign_2_year | assets=239 | oxum=6433798.239 | ready=true]"
 }

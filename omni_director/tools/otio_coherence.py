@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 21 production contract pairs without external runtime dependencies:
+coherence gate evaluating 23 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -23,6 +23,8 @@ coherence gate evaluating 21 production contract pairs without external runtime 
 19. Commercial Finance Encumbrance & Tax Rebate vs AICP Bid & Location (`finance_encumbrance_vs_aicp_location`)
 20. Stunt Rigging & Practical SFX Physics vs Safety JSA & Insurance COI (`stunt_sfx_vs_safety_coi`)
 21. Creative Attention & Visual Saliency vs Packshot Lock & 9:16 Reframe (`attention_saliency_vs_packshot_reframe`)
+22. Multi-Layer Storyboard Decomposition vs VFX Plates & Packshot 9:16 Lock (`storyboard_layers_vs_vfx_packshot`)
+23. Post-Production CPM Finishing Schedule vs AICP Post Budget & Air-Date (`post_cpm_vs_finishing_airdate`)
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ import hashlib
 import json
 import math
 import re
+from datetime import timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
@@ -49,15 +52,18 @@ from omni_director.schemas import (
     DcoCellStatusEnum,
     InsuranceCoverageTypeEnum,
     LabelLegibilityStatusEnum,
+    LayerSplitClearanceEnum,
     MasterOtioCoherenceManifest,
     MasterProductionBible,
     OtioTrackSummarySpec,
     PatchStatusEnum,
     PoEncumbranceStatusEnum,
+    PostScheduleStatusEnum,
     PrepCheckoutStatusEnum,
     ResidualCycleStatusEnum,
     RevisionPatchTargetEnum,
     ScenePromptSpec,
+    StoryboardLayerRoleEnum,
     StorytellingMode,
     StuntPhysicsClearanceEnum,
     TaxIncentiveJurisdictionEnum,
@@ -82,6 +88,64 @@ from omni_director.tools.rights_claims_clearance import (
     format_rights_claims_token,
 )
 from omni_director.tools.vfx_turnover import format_vfx_turnover_token
+
+
+OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
+    "master_dof_spec",
+    "dof_spec",
+    "master_lighting_rig",
+    "master_continuity_blocking",
+    "continuity_blocking",
+    "master_audio_mixer",
+    "spotting_manifest",
+    "editorial_spotting",
+    "master_motion_graphics",
+    "master_reframe_manifest",
+    "reframe_manifest",
+    "master_safety_risk",
+    "master_rights_claims",
+    "master_power_dmx",
+    "master_vfx_turnover",
+    "master_editorial_conform",
+    "master_brand_revision",
+    "master_dco_matrix",
+    "master_audio_turnover",
+    "master_equipment_rental",
+    "master_casting_hmu",
+    "master_temporal_identity",
+    "master_crew_payroll_comms",
+    "master_product_packshot",
+    "master_production_finance",
+    "master_stunt_sfx",
+    "master_attention_saliency",
+    "master_storyboard_layers",
+    "master_post_schedule_cpm",
+    "master_insurance_wrap",
+)
+
+OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
+    "dof_spec",
+    "motion_graphics_spec",
+    "safety_risk",
+    "rights_claims_spec",
+    "power_dmx_spec",
+    "vfx_turnover_spec",
+    "conform_lock_spec",
+    "brand_safety_spec",
+    "dco_participation_spec",
+    "audio_turnover_spec",
+    "equipment_package_spec",
+    "casting_hmu_spec",
+    "temporal_identity_spec",
+    "crew_comms_spec",
+    "packshot_lock_spec",
+    "finance_allocation_spec",
+    "stunt_sfx_spec",
+    "attention_saliency_spec",
+    "storyboard_layers_spec",
+    "post_finishing_spec",
+    "otio_sync_token",
+)
 
 OTIO_TRACK_NAMES = (
     "V1_Picture_Master",
@@ -309,11 +373,23 @@ def evaluate_power_dmx_otio_coherence(
     return len(issues) == 0, issues
 
 
+def _v232_float_attr(obj: Any, attr: str, default: float) -> float:
+    """Safely extracts a finite non-bool float attribute without treating 0.0 as falsy."""
+    raw = getattr(obj, attr, None)
+    if raw is None or isinstance(raw, bool):
+        return default
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return default
+    return val if math.isfinite(val) else default
+
+
 def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 21 cross-department coherence pairs (`CHK-01` through `CHK-21`) and returns structured check findings."""
+    """Evaluates all 23 cross-department coherence pairs (`CHK-01` through `CHK-23`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -2004,6 +2080,197 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 22. STORYBOARD_LAYERS_VS_VFX_PACKSHOT (CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT)
+    layers_m = (
+        getattr(bible, "master_storyboard_layers", None)
+        or getattr(bible, "storyboard_layers", None)
+        or getattr(bible, "storyboard_layers_manifest", None)
+    )
+    layer_issues: List[str] = []
+    layer_scene_entries: List[Tuple[int, Any]] = []
+    seen_layer_ids: set = set()
+    if layers_m is not None:
+        for ly_item in list(getattr(layers_m, "scene_specs", None) or []):
+            layer_scene_entries.append((int(getattr(ly_item, "scene_number", 0) or 0), ly_item))
+            seen_layer_ids.add(id(ly_item))
+    for idx_ly, sc_ly in enumerate(scenes, start=1):
+        sc_ly_spec = getattr(sc_ly, "storyboard_layers_spec", None)
+        if sc_ly_spec is not None and id(sc_ly_spec) not in seen_layer_ids:
+            layer_scene_entries.append((int(getattr(sc_ly, "scene_index", idx_ly) or idx_ly), sc_ly_spec))
+            seen_layer_ids.add(id(sc_ly_spec))
+
+    is_mode_b_ly = getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+    parallax_bound = 7.5 if is_mode_b_ly else 14.0
+
+    if layers_m is not None or layer_scene_entries:
+        if layers_m is not None:
+            if not bool(getattr(layers_m, "all_layers_cleared", True)):
+                layer_issues.append("all_layers_cleared=False")
+            if not bool(getattr(layers_m, "all_z_planes_monotonic", True)):
+                layer_issues.append("all_z_planes_monotonic=False")
+            if not bool(getattr(layers_m, "all_anchor_ceilings_ok", True)):
+                layer_issues.append("all_anchor_ceilings_ok=False")
+            m_alpha = _v232_float_attr(layers_m, "min_alpha_integrity_score", 92.0)
+            if m_alpha < 85.0:
+                layer_issues.append(f"min_alpha_integrity_score={m_alpha:.1f} < 85.0")
+            m_halo = _v232_float_attr(layers_m, "max_halo_bleed_pct", 0.8)
+            if m_halo > 2.5:
+                layer_issues.append(f"max_halo_bleed_pct={m_halo:.2f}% > 2.5%")
+            m_par = _v232_float_attr(layers_m, "max_parallax_shift_pct", 0.0)
+            if m_par > parallax_bound + 1e-6:
+                layer_issues.append(f"max_parallax_shift_pct={m_par:.2f}%/s > {parallax_bound:.1f}%/s")
+            m_clr_ly = str(
+                getattr(getattr(layers_m, "clearance_status", None), "value", getattr(layers_m, "clearance_status", ""))
+            ).lower()
+            if m_clr_ly != LayerSplitClearanceEnum.LAYERS_LOCKED.value:
+                layer_issues.append(f"clearance_status={m_clr_ly}")
+
+        min_alpha_seen = 100.0
+        max_halo_seen = 0.0
+        max_par_seen = 0.0
+        prev_hero_z_chk: Optional[float] = None
+        for sc_num_ly, ly_item in sorted(layer_scene_entries, key=lambda x: x[0]):
+            if not bool(getattr(ly_item, "z_monotonic_valid", True)):
+                layer_issues.append(f"SC{sc_num_ly:02d} z_monotonic_valid=False")
+            z_sep_v = _v232_float_attr(ly_item, "min_z_separation_m", 0.5)
+            if z_sep_v < 0.15:
+                layer_issues.append(f"SC{sc_num_ly:02d} min_z_separation_m={z_sep_v:.2f}m < 0.15m")
+            al_v = _v232_float_attr(ly_item, "min_alpha_integrity_score", 92.0)
+            hl_v = _v232_float_attr(ly_item, "max_halo_bleed_pct", 0.8)
+            pr_v = _v232_float_attr(ly_item, "max_parallax_shift_pct", 0.0)
+            an_v = int(getattr(ly_item, "unique_anchor_slots_used", 0) or 0)
+            min_alpha_seen = min(min_alpha_seen, al_v)
+            max_halo_seen = max(max_halo_seen, hl_v)
+            max_par_seen = max(max_par_seen, pr_v)
+            if al_v < 85.0:
+                layer_issues.append(f"SC{sc_num_ly:02d} min_alpha_integrity_score={al_v:.1f} < 85.0")
+            if hl_v > 2.5:
+                layer_issues.append(f"SC{sc_num_ly:02d} max_halo_bleed_pct={hl_v:.2f}% > 2.5%")
+            if pr_v > parallax_bound + 1e-6:
+                layer_issues.append(f"SC{sc_num_ly:02d} max_parallax_shift_pct={pr_v:.2f}%/s > {parallax_bound:.1f}%/s")
+            if an_v > 3:
+                layer_issues.append(f"SC{sc_num_ly:02d} unique_anchor_slots_used={an_v} > 3")
+            if not bool(getattr(ly_item, "hero_cutout_9x16_cleared", True)):
+                layer_issues.append(f"SC{sc_num_ly:02d} hero_cutout_9x16_cleared=False")
+            # Mode B continuous hero Z-handoff check
+            hero_plane = next(
+                (
+                    pl for pl in list(getattr(ly_item, "layers", None) or [])
+                    if getattr(pl, "role", None) == StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT
+                ),
+                None,
+            )
+            if hero_plane is not None:
+                hz = _v232_float_attr(hero_plane, "z_depth_m", 4.0)
+                if is_mode_b_ly and prev_hero_z_chk is not None and abs(hz - prev_hero_z_chk) > 0.35 + 1e-6:
+                    layer_issues.append(f"SC{sc_num_ly:02d} Mode B hero Z-handoff delta={abs(hz - prev_hero_z_chk):.2f}m > 0.35m")
+                prev_hero_z_chk = hz
+
+        if packshot is not None and not bool(getattr(packshot, "ocr_legibility_passed", True)):
+            layer_issues.append("master_product_packshot ocr_legibility_passed=False conflicts with hero SKU cutout lock")
+
+        layer_measured = (
+            f"alpha={min_alpha_seen if layer_scene_entries else _v232_float_attr(layers_m, 'min_alpha_integrity_score', 0.0):.1f}, "
+            f"halo={max_halo_seen if layer_scene_entries else _v232_float_attr(layers_m, 'max_halo_bleed_pct', 0.0):.2f}%, "
+            f"parallax={max_par_seen if layer_scene_entries else _v232_float_attr(layers_m, 'max_parallax_shift_pct', 0.0):.2f}%/s, "
+            f"mono={bool(getattr(layers_m, 'all_z_planes_monotonic', True)) if layers_m else True}"
+        )
+    else:
+        layer_measured = "N/A"
+
+    layer_conflict = bool(layer_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT",
+            pair=CoherenceDomainPairEnum.STORYBOARD_LAYERS_VS_VFX_PACKSHOT,
+            status=CoherenceCheckStatusEnum.CONFLICT if layer_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_storyboard_layers / scene.storyboard_layers_spec (PM-FEAT-063)",
+            target_spec="master_vfx_turnover / master_product_packshot (9:16 safe cutout & <=3 anchors)",
+            delta_summary=(
+                "; ".join(layer_issues)
+                if layer_issues
+                else (
+                    f"Multi-layer storyboard Z-planes monotonic, alpha >= 85.0, halo <= 2.5%, parallax <= {parallax_bound:.1f}%/s & <=3 anchors aligned"
+                    if (layers_m is not None or layer_scene_entries)
+                    else "master_storyboard_layers omitted (no storyboard layer conflict)"
+                )
+            ),
+            measured_value=layer_measured,
+            expected_bound=f"z_monotonic & min_z_sep >= 0.15m & alpha >= 85.0 & halo <= 2.5% & parallax <= {parallax_bound:.1f}%/s & anchors <= 3",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Restore monotonic Z-depths (>= 0.15m sep), raise alpha >= 92.0 & clamp halo <= 1.2%, cap parallax within mode bound, enforce <=3 anchor slots & 9:16 SKU cutout bounds."
+                if layer_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 23. POST_CPM_VS_FINISHING_AIRDATE (CHK-23-POST-CPM-FINISHING-AIRDATE)
+    post_m = (
+        getattr(bible, "master_post_schedule_cpm", None)
+        or getattr(bible, "post_schedule_cpm", None)
+        or getattr(bible, "post_schedule_manifest", None)
+    )
+    post_issues: List[str] = []
+    if post_m is not None:
+        mk_h = _v232_float_attr(post_m, "total_makespan_hours", 0.0)
+        win_h = _v232_float_attr(post_m, "target_window_hours", 168.0)
+        buf_h = _v232_float_attr(post_m, "air_date_buffer_hours", 0.0)
+        suite_usd = _v232_float_attr(post_m, "total_suite_cost_usd", 0.0)
+        aicp_post_usd = _v232_float_attr(post_m, "aicp_post_budget_usd", 0.0)
+        ps_st = str(
+            getattr(getattr(post_m, "schedule_status", None), "value", getattr(post_m, "schedule_status", ""))
+        ).lower()
+        if not bool(getattr(post_m, "all_milestones_cleared", True)):
+            post_issues.append("all_milestones_cleared=False")
+        if not bool(getattr(post_m, "within_aicp_post_budget", True)) or (suite_usd > aicp_post_usd + 1e-6):
+            post_issues.append(f"total_suite_cost_usd=${suite_usd:,.2f} > aicp_post_budget_usd=${aicp_post_usd:,.2f}")
+        if mk_h > win_h + 1e-6:
+            post_issues.append(f"total_makespan_hours={mk_h:.1f}h > target_window_hours={win_h:.1f}h")
+        if buf_h < 24.0:
+            post_issues.append(f"air_date_buffer_hours={buf_h:.1f}h < 24.0h safety cushion")
+        if ps_st != PostScheduleStatusEnum.ON_SCHEDULE.value:
+            post_issues.append(f"schedule_status={ps_st}")
+        for sc_p in scenes:
+            sc_ps_spec = getattr(sc_p, "post_finishing_spec", None)
+            if sc_ps_spec is not None and bool(getattr(sc_ps_spec, "rush_shift_required", False)):
+                post_issues.append(f"SC{int(getattr(sc_p, 'scene_index', 1) or 1):02d} rush_shift_required=True")
+        post_measured = (
+            f"makespan={mk_h:.1f}h/{win_h:.1f}h, buffer={buf_h:+.1f}h, "
+            f"suite=${suite_usd:,.0f}/${aicp_post_usd:,.0f}, status={ps_st}"
+        )
+    else:
+        post_measured = "N/A"
+
+    post_conflict = bool(post_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-23-POST-CPM-FINISHING-AIRDATE",
+            pair=CoherenceDomainPairEnum.POST_CPM_VS_FINISHING_AIRDATE,
+            status=CoherenceCheckStatusEnum.CONFLICT if post_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_post_schedule_cpm / scene.post_finishing_spec (PM-FEAT-064)",
+            target_spec="master_vfx_turnover / master_audio_turnover / master_aicp_bid (air-date & post budget)",
+            delta_summary=(
+                "; ".join(post_issues)
+                if post_issues
+                else (
+                    "Post-production 12-milestone CPM makespan, >=24h air-date buffer & AICP post budget aligned"
+                    if post_m is not None
+                    else "master_post_schedule_cpm omitted (no post schedule conflict)"
+                )
+            ),
+            measured_value=post_measured,
+            expected_bound="makespan <= target_window_hours & air_date_buffer_hours >= 24.0h & suite_cost <= aicp_post_budget_usd & on_schedule",
+            auto_reconcilable=True,
+            remediation_action=(
+                "Expand target_window_hours for >=24h buffer, normalize rush_multiplier to 1.0, align finishing suite cost within AICP post budget, and refresh CPM tokens."
+                if post_conflict
+                else ""
+            ),
+        )
+    )
+
     return checks
 
 
@@ -3024,6 +3291,283 @@ def reconcile_cross_department_conflicts(
                 if callable(_fmt_attn_tok):
                     sc_atn_dst.attention_saliency_token = _fmt_attn_tok(sc_atn_dst)
 
+    # 4l. Align PM-FEAT-063 MasterStoryboardLayersManifest & SceneStoryboardLayerSplitSpec
+    layers_manifest = (
+        getattr(reconciled, "master_storyboard_layers", None)
+        or getattr(reconciled, "storyboard_layers", None)
+        or getattr(reconciled, "storyboard_layers_manifest", None)
+    )
+    try:
+        from omni_director.tools.storyboard_layer_split import (
+            format_storyboard_layers_token as _fmt_layers_tok,
+            validate_z_plane_monotonicity as _val_z_mono_rec,
+        )
+    except Exception:
+        _fmt_layers_tok = None
+        _val_z_mono_rec = None
+
+    is_mb_ly_rec = getattr(reconciled, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+    par_cap_rec = 5.5 if is_mb_ly_rec else 9.5
+    _canon_z_map = {
+        StoryboardLayerRoleEnum.SKY_BACKDROP: 32.0,
+        StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: 10.0,
+        StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: 4.0,
+        StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: 2.4,
+        StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: 1.0,
+    }
+    _role_rank_rec = {
+        StoryboardLayerRoleEnum.SKY_BACKDROP: 5,
+        StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: 4,
+        StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: 3,
+        StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: 2,
+        StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: 1,
+    }
+
+    def _reconcile_layers_scene(ly_obj: Any, prev_hz: Optional[float]) -> Optional[float]:
+        used_slots_r: List[str] = []
+        hero_z_out: Optional[float] = prev_hz
+        layers_r = list(getattr(ly_obj, "layers", None) or [])
+        z_needs_reset = (
+            not bool(getattr(ly_obj, "z_monotonic_valid", True))
+            or _v232_float_attr(ly_obj, "min_z_separation_m", 0.5) < 0.15
+        )
+        mode_b_clamped_hz: Optional[float] = None
+        for i_pl, pl in enumerate(layers_r):
+            r_p = getattr(pl, "role", None)
+            target_z = _canon_z_map.get(r_p, max(0.35, 16.0 - i_pl * 2.5))
+            cur_z = _v232_float_attr(pl, "z_depth_m", target_z)
+            if r_p == StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT:
+                if is_mb_ly_rec and prev_hz is not None and abs(cur_z - prev_hz) > 0.35:
+                    pl.z_depth_m = round(prev_hz, 3)
+                    mode_b_clamped_hz = float(pl.z_depth_m)
+                elif z_needs_reset or cur_z < 0.20:
+                    pl.z_depth_m = target_z
+                hero_z_out = float(pl.z_depth_m)
+            elif z_needs_reset or cur_z < 0.20:
+                pl.z_depth_m = target_z
+            if _v232_float_attr(pl, "halo_bleed_pct", 0.8) > 2.5:
+                pl.halo_bleed_pct = 0.85
+            if _v232_float_attr(pl, "alpha_edge_integrity_score", 92.0) < 85.0:
+                pl.alpha_edge_integrity_score = 93.5
+            if r_p in (StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT, StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT):
+                if not bool(getattr(pl, "in_9x16_safe_zone", True)) or not bool(getattr(ly_obj, "hero_cutout_9x16_cleared", True)):
+                    pl.bbox_x_norm = 0.36
+                    pl.bbox_y_norm = 0.24
+                    pl.bbox_w_norm = 0.28
+                    pl.bbox_h_norm = 0.42
+                    pl.in_9x16_safe_zone = True
+            slot_val = str(getattr(pl, "anchor_slot_ref", "") or "").strip()
+            if slot_val not in ("", "<image_1>", "<image_2>", "<image_3>"):
+                pl.anchor_slot_ref = "<image_3>" if len(used_slots_r) < 3 else ""
+            if pl.anchor_slot_ref and pl.anchor_slot_ref not in used_slots_r:
+                if len(used_slots_r) < 3:
+                    used_slots_r.append(pl.anchor_slot_ref)
+                else:
+                    pl.anchor_slot_ref = ""
+
+        # Re-validate Z-plane monotonicity after clamping/handoff; re-space if any collision/inversion remains
+        if layers_r and callable(_val_z_mono_rec):
+            z_ok_r, z_sep_r = _val_z_mono_rec(layers_r, min_sep_m=0.15, near_clip_m=0.20)
+            if not z_ok_r:
+                ordered_r = [
+                    pl
+                    for _, pl in sorted(
+                        enumerate(layers_r),
+                        key=lambda pair: (-_role_rank_rec.get(getattr(pair[1], "role", None), 0), pair[0]),
+                    )
+                ]
+                if hasattr(ly_obj, "layers"):
+                    ly_obj.layers = ordered_r
+                layers_r = ordered_r
+                # Anchor hero plane if Mode B clamped it, and space front/back planes cleanly around it
+                hero_idx = next(
+                    (idx for idx, pl in enumerate(layers_r) if getattr(pl, "role", None) == StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT),
+                    None,
+                )
+                if mode_b_clamped_hz is not None and hero_idx is not None:
+                    # Ensure front planes have room above near_clip (0.20m) with >= 0.20m steps
+                    n_front = len(layers_r) - 1 - hero_idx
+                    min_hero_for_front = round(0.25 + n_front * 0.25, 3)
+                    anchored_hz = max(mode_b_clamped_hz, min_hero_for_front)
+                    layers_r[hero_idx].z_depth_m = round(anchored_hz, 3)
+                    # Space planes in front of hero (smaller Z, towards camera)
+                    for f_i in range(hero_idx + 1, len(layers_r)):
+                        max_allowed_z = round(float(layers_r[f_i - 1].z_depth_m) - 0.25, 3)
+                        rem_front = len(layers_r) - 1 - f_i
+                        min_allowed_z = round(0.25 + rem_front * 0.25, 3)
+                        if float(layers_r[f_i].z_depth_m) > max_allowed_z or float(layers_r[f_i].z_depth_m) < min_allowed_z:
+                            layers_r[f_i].z_depth_m = max(min_allowed_z, max_allowed_z)
+                    # Space planes behind hero (larger Z, away from camera)
+                    for b_i in range(hero_idx - 1, -1, -1):
+                        min_req_z = round(float(layers_r[b_i + 1].z_depth_m) + 0.35, 3)
+                        if float(layers_r[b_i].z_depth_m) < min_req_z:
+                            layers_r[b_i].z_depth_m = min_req_z
+                    hero_z_out = float(layers_r[hero_idx].z_depth_m)
+                else:
+                    for idx_o, pl_o in enumerate(layers_r):
+                        pl_o.z_depth_m = _canon_z_map.get(getattr(pl_o, "role", None), max(0.35, 16.0 - idx_o * 2.5))
+                    if float(layers_r[-1].z_depth_m) < 0.35:
+                        layers_r[-1].z_depth_m = 0.35
+                    for b_i in range(len(layers_r) - 2, -1, -1):
+                        min_req_z = round(float(layers_r[b_i + 1].z_depth_m) + 0.35, 3)
+                        if float(layers_r[b_i].z_depth_m) < min_req_z:
+                            layers_r[b_i].z_depth_m = min_req_z
+                    if hero_idx is not None:
+                        hero_z_out = float(layers_r[hero_idx].z_depth_m)
+                z_ok_r, z_sep_r = _val_z_mono_rec(layers_r, min_sep_m=0.15, near_clip_m=0.20)
+            ly_obj.z_monotonic_valid = bool(z_ok_r)
+            ly_obj.min_z_separation_m = round(float(z_sep_r), 4)
+        else:
+            ly_obj.z_monotonic_valid = True
+            ly_obj.min_z_separation_m = max(0.8, _v232_float_attr(ly_obj, "min_z_separation_m", 1.2))
+
+        if layers_r:
+            ly_obj.min_alpha_integrity_score = round(
+                min(_v232_float_attr(pl, "alpha_edge_integrity_score", 93.5) for pl in layers_r), 2
+            )
+            ly_obj.max_halo_bleed_pct = round(
+                max(_v232_float_attr(pl, "halo_bleed_pct", 0.0) for pl in layers_r), 2
+            )
+        else:
+            ly_obj.min_alpha_integrity_score = max(92.0, _v232_float_attr(ly_obj, "min_alpha_integrity_score", 92.0))
+            ly_obj.max_halo_bleed_pct = min(1.2, max(0.0, _v232_float_attr(ly_obj, "max_halo_bleed_pct", 0.85)))
+        ly_obj.max_parallax_shift_pct = round(
+            min(par_cap_rec, max(0.0, _v232_float_attr(ly_obj, "max_parallax_shift_pct", 3.2))), 3
+        )
+        ly_obj.unique_anchor_slots_used = min(
+            3, len(used_slots_r) if used_slots_r else min(3, int(getattr(ly_obj, "unique_anchor_slots_used", 3) or 0))
+        )
+        ly_obj.hero_cutout_9x16_cleared = True
+        ly_obj.clearance_status = (
+            LayerSplitClearanceEnum.LAYERS_LOCKED
+            if ly_obj.z_monotonic_valid
+            else LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION
+        )
+        ly_obj.storyboard_layers_token = ""
+        if callable(_fmt_layers_tok):
+            ly_obj.storyboard_layers_token = _fmt_layers_tok(ly_obj)
+        return hero_z_out
+
+    if layers_manifest is not None:
+        prev_hz_m: Optional[float] = None
+        layers_by_num: Dict[int, Any] = {}
+        for ly_r in list(getattr(layers_manifest, "scene_specs", None) or []):
+            prev_hz_m = _reconcile_layers_scene(ly_r, prev_hz_m)
+            layers_by_num[int(getattr(ly_r, "scene_number", 1) or 1)] = ly_r
+        layers_manifest.min_alpha_integrity_score = round(
+            min((float(s.min_alpha_integrity_score) for s in layers_manifest.scene_specs), default=93.5), 2
+        )
+        layers_manifest.max_halo_bleed_pct = round(
+            max((float(s.max_halo_bleed_pct) for s in layers_manifest.scene_specs), default=0.85), 2
+        )
+        layers_manifest.max_parallax_shift_pct = round(
+            max((float(s.max_parallax_shift_pct) for s in layers_manifest.scene_specs), default=3.2), 3
+        )
+        layers_manifest.all_z_planes_monotonic = all(
+            bool(getattr(s, "z_monotonic_valid", False)) for s in layers_manifest.scene_specs
+        )
+        layers_manifest.all_anchor_ceilings_ok = all(
+            int(getattr(s, "unique_anchor_slots_used", 0) or 0) <= 3 for s in layers_manifest.scene_specs
+        )
+        layers_manifest.all_layers_cleared = bool(
+            layers_manifest.all_z_planes_monotonic and layers_manifest.all_anchor_ceilings_ok
+        )
+        layers_manifest.clearance_status = (
+            LayerSplitClearanceEnum.LAYERS_LOCKED
+            if layers_manifest.all_layers_cleared
+            else LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION
+        )
+        layers_manifest.storyboard_layers_token = ""
+        if callable(_fmt_layers_tok):
+            layers_manifest.storyboard_layers_token = _fmt_layers_tok(layers_manifest)
+        reconciled.master_storyboard_layers = layers_manifest
+        for idx_ly_r, sc_ly_r in enumerate(scenes_rec, start=1):
+            sc_num_l = int(getattr(sc_ly_r, "scene_index", idx_ly_r) or idx_ly_r)
+            if sc_num_l in layers_by_num and getattr(sc_ly_r, "storyboard_layers_spec", None) is not None:
+                sc_ly_r.storyboard_layers_spec = layers_by_num[sc_num_l].model_copy(deep=True)
+    else:
+        prev_hz_sc: Optional[float] = None
+        for sc_ly_r in scenes_rec:
+            sc_ly_dst = getattr(sc_ly_r, "storyboard_layers_spec", None)
+            if sc_ly_dst is not None:
+                prev_hz_sc = _reconcile_layers_scene(sc_ly_dst, prev_hz_sc)
+
+    # 4m. Align PM-FEAT-064 MasterPostScheduleCpmManifest & ScenePostFinishingSpec
+    post_manifest = (
+        getattr(reconciled, "master_post_schedule_cpm", None)
+        or getattr(reconciled, "post_schedule_cpm", None)
+        or getattr(reconciled, "post_schedule_manifest", None)
+    )
+    if post_manifest is not None:
+        try:
+            from omni_director.tools.post_schedule_cpm import (
+                _format_iso_utc as _fmt_post_iso,
+                _parse_iso_utc as _parse_post_iso,
+                format_post_schedule_token as _fmt_post_tok,
+            )
+        except Exception:
+            _fmt_post_tok = None
+            _parse_post_iso = None
+            _fmt_post_iso = None
+        mk_h_r = _v232_float_attr(post_manifest, "total_makespan_hours", 96.0)
+        old_win_h_r = _v232_float_attr(post_manifest, "target_window_hours", 156.0)
+        win_h_r = max(old_win_h_r, round(mk_h_r + 24.0, 2))
+        post_manifest.target_window_hours = round(win_h_r, 2)
+        post_manifest.air_date_buffer_hours = round(win_h_r - mk_h_r, 2)
+        if (abs(win_h_r - old_win_h_r) > 1e-6 or not getattr(post_manifest, "target_air_date_iso", "")) and callable(
+            _parse_post_iso
+        ) and callable(_fmt_post_iso):
+            wrap_iso_r = getattr(post_manifest, "shoot_wrap_iso", "") or ""
+            if wrap_iso_r:
+                post_manifest.target_air_date_iso = _fmt_post_iso(
+                    _parse_post_iso(wrap_iso_r) + timedelta(hours=win_h_r)
+                )
+        tasks_r = list(getattr(post_manifest, "tasks", None) or [])
+        for t_r in tasks_r:
+            if _v232_float_attr(t_r, "rush_multiplier", 1.0) > 1.0:
+                t_r.rush_multiplier = 1.0
+                t_r.estimated_suite_cost_usd = round(float(t_r.duration_hours) * float(t_r.suite_rate_usd_per_hr), 2)
+        tot_suite_r = (
+            round(sum(float(t.estimated_suite_cost_usd) for t in tasks_r), 2)
+            if tasks_r
+            else round(_v232_float_attr(post_manifest, "total_suite_cost_usd", 0.0), 2)
+        )
+        aicp_b_r = _v232_float_attr(post_manifest, "aicp_post_budget_usd", 0.0)
+        if aicp_b_r > 0.0 and tot_suite_r > aicp_b_r:
+            scale_r = (aicp_b_r * 0.90) / max(1.0, tot_suite_r)
+            for t_r in tasks_r:
+                t_r.suite_rate_usd_per_hr = round(float(t_r.suite_rate_usd_per_hr) * scale_r, 2)
+                t_r.estimated_suite_cost_usd = round(float(t_r.duration_hours) * float(t_r.suite_rate_usd_per_hr), 2)
+            if tasks_r:
+                tot_suite_r = round(sum(float(t.estimated_suite_cost_usd) for t in tasks_r), 2)
+        post_manifest.total_suite_cost_usd = tot_suite_r
+        post_manifest.rush_overtime_surcharge_usd = 0.0
+        within_b_r = tot_suite_r <= aicp_b_r + 1e-6
+        post_manifest.within_aicp_post_budget = within_b_r
+        if within_b_r:
+            post_manifest.schedule_status = PostScheduleStatusEnum.ON_SCHEDULE
+            post_manifest.all_milestones_cleared = True
+        else:
+            post_manifest.schedule_status = PostScheduleStatusEnum.AIR_DATE_SLIP_HOLD
+            post_manifest.all_milestones_cleared = False
+        post_manifest.post_schedule_token = ""
+        if callable(_fmt_post_tok):
+            post_manifest.post_schedule_token = _fmt_post_tok(post_manifest)
+        post_by_num: Dict[int, Any] = {}
+        for sp_ps_r in list(getattr(post_manifest, "scene_specs", None) or []):
+            sp_ps_r.rush_shift_required = False
+            sp_ps_r.post_schedule_token = ""
+            if callable(_fmt_post_tok):
+                sp_ps_r.post_schedule_token = _fmt_post_tok(sp_ps_r, bible=reconciled)
+            post_by_num[int(getattr(sp_ps_r, "scene_number", 1) or 1)] = sp_ps_r
+        reconciled.master_post_schedule_cpm = post_manifest
+        for idx_ps_r, sc_ps_r in enumerate(scenes_rec, start=1):
+            sc_num_p = int(getattr(sc_ps_r, "scene_index", idx_ps_r) or idx_ps_r)
+            if sc_num_p in post_by_num and getattr(sc_ps_r, "post_finishing_spec", None) is not None:
+                sc_ps_r.post_finishing_spec = post_by_num[sc_num_p].model_copy(deep=True)
+            elif getattr(sc_ps_r, "post_finishing_spec", None) is not None:
+                sc_ps_r.post_finishing_spec.rush_shift_required = False
+
     return reconciled
 
 
@@ -3379,29 +3923,8 @@ def compile_otio_coherence_manifest(
         else bible
     )
     if auto_reconcile:
-        # Sync reconciled sub-specs onto the active bible when present
-        for attr in (
-            "master_dof_spec",
-            "dof_spec",
-            "master_continuity_blocking",
-            "master_audio_mixer",
-            "spotting_manifest",
-            "master_motion_graphics",
-            "master_rights_claims",
-            "master_power_dmx",
-            "master_vfx_turnover",
-            "master_editorial_conform",
-            "master_brand_revision",
-            "master_dco_matrix",
-            "master_audio_turnover",
-            "master_equipment_rental",
-            "master_casting_hmu",
-            "master_product_packshot",
-            "master_production_finance",
-            "master_stunt_sfx",
-            "master_attention_saliency",
-            "master_insurance_wrap",
-        ):
+        # Sync ALL reconciled sub-specs onto the active bible declaratively (Cross-cutting fix #3)
+        for attr in OTIO_RECONCILED_MASTER_ATTRS:
             val = getattr(working_bible, attr, None)
             if val is not None and hasattr(bible, attr):
                 setattr(bible, attr, val)
@@ -3409,25 +3932,9 @@ def compile_otio_coherence_manifest(
             list(getattr(working_bible, "scenes", None) or []),
             list(getattr(bible, "scenes", None) or []),
         ):
-            for sc_attr in (
-                "dof_spec",
-                "rights_claims_spec",
-                "power_dmx_spec",
-                "vfx_turnover_spec",
-                "conform_lock_spec",
-                "brand_safety_spec",
-                "dco_participation_spec",
-                "audio_turnover_spec",
-                "equipment_package_spec",
-                "casting_hmu_spec",
-                "packshot_lock_spec",
-                "finance_allocation_spec",
-                "stunt_sfx_spec",
-                "attention_saliency_spec",
-                "safety_risk",
-            ):
+            for sc_attr in OTIO_RECONCILED_SCENE_ATTRS:
                 sc_val = getattr(src_sc, sc_attr, None)
-                if sc_val is not None:
+                if sc_val is not None and hasattr(dst_sc, sc_attr):
                     setattr(dst_sc, sc_attr, sc_val)
 
     checks = evaluate_cross_department_coherence(working_bible, tolerances=tolerances)

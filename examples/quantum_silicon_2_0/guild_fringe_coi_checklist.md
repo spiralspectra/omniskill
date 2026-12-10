@@ -1,6 +1,6 @@
 # Production Insurance COI, Guild Fringe & Wrap Variance Report — Advanced Quantum Computing Silicon Proce
 
-- **Manifest Version**: `2.31.0`
+- **Manifest Version**: `2.32.0`
 - **Domain Archetype**: `tech_hardware`
 - **All COI / E&O Endorsements Cleared**: `True` (`0` open block(s))
 - **Total Guild Fringes**: `$40,277.20`

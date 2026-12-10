@@ -1944,7 +1944,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1956,7 +1956,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2855,7 +2855,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5357,7 +5357,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5399,7 +5399,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5836,7 +5836,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6449,7 +6449,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7129,7 +7129,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7715,7 +7715,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7837,7 +7837,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8461,7 +8461,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8814,7 +8814,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9006,7 +9006,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9492,7 +9492,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9886,14 +9886,14 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -9930,7 +9930,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10321,14 +10321,14 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10367,7 +10367,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10883,14 +10883,14 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10932,7 +10932,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert hasattr(presets_mod, "get_domain_matchmove_profile")
         expected_043 = (
             "LensDistortionModelEnum",
@@ -11260,13 +11260,13 @@ class TestV222VfxMatchmoveAndPromptAB:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -11311,7 +11311,7 @@ class TestV223ScriptSupervisorAndFoleyMe:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert hasattr(presets_mod, "get_domain_script_supervisor_profile")
         assert hasattr(presets_mod, "hydrate_script_supervisor_and_foley_me_specs")
         expected_045 = (
@@ -11838,13 +11838,13 @@ class TestV223ScriptSupervisorAndFoleyMe:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -12143,7 +12143,7 @@ class TestV224RightsClaimsAndPowerDmx:
         from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS, SECRET_PATTERN
         from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP, classify_artifact_department
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
 
         # 1. P1/P2 Exact BagIt Vault parity & telemetry SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12245,14 +12245,14 @@ class TestV224RightsClaimsAndPowerDmx:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.24.0/v2.26.0
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -12684,7 +12684,7 @@ class TestV225VfxTurnoverAndInsuranceWrap:
         from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
         from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
 
         # 1. EXACT_ARTIFACT_DEPARTMENT_MAP vs KNOWN_PRODUCTION_ARTIFACTS 100% parity, .ale extension, & SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12830,13 +12830,13 @@ class TestV225VfxTurnoverAndInsuranceWrap:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -13385,15 +13385,15 @@ class TestV226EditorialConformAndBrandRevision:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.26.0
-        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         doc = run_doctor()
-        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0")
+        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -14570,7 +14570,7 @@ class TestV229Suite:
         otio_ok = compile_otio_coherence_manifest(seph40)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 21
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 23
 
         b_bad = seph40.model_copy(deep=True)
         b_bad.master_temporal_identity.temporal_qa_passed = False
@@ -15030,7 +15030,7 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         otio_ok = compile_otio_coherence_manifest(ikea)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 21
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 23
         chk18_ok = [c for c in otio_ok.coherence_checks if c.pair == CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME]
         assert chk18_ok and chk18_ok[0].status == CoherenceCheckStatusEnum.PASS
 
@@ -16826,7 +16826,7 @@ class TestV231StuntSfxAndAttentionSaliencyFeatures:
 
         # OTIO Coherence Checks CHK-20 and CHK-21 evaluation
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == 21
+        assert len(checks) == 23
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-20-STUNT-SFX-SAFETY-COI" in chk_map
         assert "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME" in chk_map
@@ -17394,3 +17394,1416 @@ class TestV231StuntSfxAndAttentionSaliencyFeatures:
             repaired_rig.arrest_g_factor,
         )
         assert repaired_wll >= 12.0
+
+
+# ==============================================================================
+# v2.32.0: Multi-Layer Storyboard Decomposition (PM-FEAT-063), Post-Production
+# CPM Finishing Schedule (PM-FEAT-064) & Cross-Cutting Hardening Tests
+# ==============================================================================
+
+import logging
+import typing
+import xml.etree.ElementTree as ET
+from unittest.mock import MagicMock, patch
+
+from omni_director.presets import (
+    get_domain_post_schedule_profile,
+    get_domain_storyboard_layers_profile,
+)
+from omni_director.schemas import (
+    AlphaMatteModeEnum,
+    LayerSplitClearanceEnum,
+    MasterPostScheduleCpmManifest,
+    MasterStoryboardLayersManifest,
+    PostMilestoneStageEnum,
+    PostScheduleStatusEnum,
+    PostSuiteTypeEnum,
+    PostTaskNodeSpec,
+    ScenePostFinishingSpec,
+    SceneStoryboardLayerSplitSpec,
+    StoryboardLayerPlaneSpec,
+    StoryboardLayerRoleEnum,
+)
+from omni_director.tools.archive_vault import _guess_mime_type
+from omni_director.tools.html_hud_v212 import compile_v212_hud_bundle
+from omni_director.tools.html_hud_v232 import (
+    build_v232_hud_bundle,
+    compile_v232_hud_bundle,
+    synthesize_v232_post_schedule_cpm_state,
+    synthesize_v232_storyboard_layers_state,
+)
+from omni_director.tools.nano_banana import NanoBananaStoryboardEngine
+from omni_director.tools.otio_coherence import (
+    OTIO_RECONCILED_MASTER_ATTRS,
+    OTIO_RECONCILED_SCENE_ATTRS,
+    compile_otio_coherence_manifest,
+)
+from omni_director.tools.post_schedule_cpm import (
+    MIN_SAFE_BUFFER_HOURS,
+    compile_post_schedule_manifest,
+    compute_suite_rush_surcharge_usd,
+    export_finishing_suite_bookings_ics,
+    export_post_critical_path_csv,
+    export_post_production_calendar_md,
+    export_post_schedule_bundle,
+    export_post_schedule_json,
+    format_post_schedule_token,
+    solve_cpm_dag,
+)
+from omni_director.tools.storyboard_layer_split import (
+    DEFAULT_IMAGE_MODEL_REF,
+    INVALID_PARALLAX_SENTINEL,
+    MAX_MODE_B_Z_HANDOFF_DELTA_M,
+    MAX_PARALLAX_MODE_A_PCT,
+    MAX_PARALLAX_MODE_B_PCT,
+    compile_storyboard_layers_manifest,
+    compute_alpha_edge_integrity,
+    compute_parallax_displacement_pct,
+    export_layer_matte_inventory_csv,
+    export_layer_split_comp_brief_md,
+    export_layered_storyboard_svg,
+    export_storyboard_layer_stack_json,
+    export_storyboard_layers_bundle,
+    format_storyboard_layers_token,
+    validate_z_plane_monotonicity,
+)
+
+
+class TestV232StoryboardLayersAndPostCpmFeatures:
+    """Comprehensive integration & adversarial test suite for v2.32.0 (PM-FEAT-063, PM-FEAT-064 & Hardening)."""
+
+    # ------------------------------------------------------------------
+    # Integration Test 1: 6 Domain Archetypes x Mode A & Mode B Hydration
+    # ------------------------------------------------------------------
+    def test_v232_six_domain_archetypes_mode_ab_hydration_layers_and_post_cpm(self, tmp_path: Path):
+        """Verify PM-FEAT-063 & PM-FEAT-064 hydration across all 6 archetypes x Mode A & Mode B."""
+        expected_domains = (
+            "automotive_robotics",
+            "culinary_asmr",
+            "luxury_fashion",
+            "kinetic_action",
+            "tech_hardware",
+            "architectural_sanctuary",
+        )
+        for dom in expected_domains:
+            assert dom in DOMAIN_ARCHETYPES
+            layer_prof = get_domain_storyboard_layers_profile(dom)
+            post_prof = get_domain_post_schedule_profile(dom)
+            assert layer_prof is not None
+            assert post_prof is not None
+
+            bible_a = create_bible(
+                dom,
+                storytelling_mode=StorytellingMode.MODE_A_PARALLEL_CUT,
+                project_title=f"v232_mode_a_{dom}",
+            )
+            bible_b = create_bible(
+                dom,
+                storytelling_mode=StorytellingMode.MODE_B_CONTINUOUS_CHAIN,
+                project_title=f"v232_mode_b_{dom}",
+            )
+
+            for mode_code, bible in (("A", bible_a), ("B", bible_b)):
+                # --- PM-FEAT-063: Multi-Layer Storyboard Decomposition ---
+                lm = bible.master_storyboard_layers
+                assert isinstance(lm, MasterStoryboardLayersManifest)
+                assert lm.clearance_status == LayerSplitClearanceEnum.LAYERS_LOCKED
+                assert lm.all_layers_cleared is True
+                assert lm.all_z_planes_monotonic is True
+                assert lm.all_anchor_ceilings_ok is True
+                assert lm.image_model_ref == "gemini-3-pro-image"
+                assert lm.total_layers_count == len(lm.scene_specs) * 5
+                assert lm.storyboard_layers_token.startswith("[STORYBOARD_LAYERS:")
+                assert "layers_locked" in lm.storyboard_layers_token
+
+                if mode_code == "A":
+                    assert lm.max_parallax_shift_pct <= MAX_PARALLAX_MODE_A_PCT
+                else:
+                    assert lm.max_parallax_shift_pct <= MAX_PARALLAX_MODE_B_PCT
+
+                prev_hero_z = None
+                for sc_spec in lm.scene_specs:
+                    assert sc_spec.image_model_ref == "gemini-3-pro-image"
+                    assert sc_spec.unique_anchor_slots_used <= 3
+                    assert sc_spec.z_monotonic_valid is True
+                    mono_ok, min_sep = validate_z_plane_monotonicity(sc_spec.layers)
+                    assert mono_ok is True
+                    assert min_sep >= 0.15
+                    hero_plane = next(
+                        (p for p in sc_spec.layers if p.role == StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT),
+                        None,
+                    )
+                    assert hero_plane is not None
+                    if mode_code == "B" and prev_hero_z is not None:
+                        assert abs(hero_plane.z_depth_m - prev_hero_z) <= MAX_MODE_B_Z_HANDOFF_DELTA_M + 1e-6
+                    prev_hero_z = hero_plane.z_depth_m
+
+                # --- PM-FEAT-064: Post-Production Critical-Path CPM Schedule ---
+                pm = bible.master_post_schedule_cpm
+                assert isinstance(pm, MasterPostScheduleCpmManifest)
+                assert pm.schedule_status == PostScheduleStatusEnum.ON_SCHEDULE
+                assert pm.all_milestones_cleared is True
+                assert len(pm.tasks) == 12
+                assert len(pm.critical_path_task_ids) > 0
+                assert pm.critical_path_count == len(pm.critical_path_task_ids)
+                assert pm.air_date_buffer_hours >= MIN_SAFE_BUFFER_HOURS
+                assert pm.within_aicp_post_budget is True
+                assert pm.post_schedule_token.startswith("[POST_CPM:")
+                assert "on_schedule" in pm.post_schedule_token
+
+                task_map = {t.task_id: t for t in pm.tasks}
+                for cid in pm.critical_path_task_ids:
+                    assert cid in task_map
+                    assert task_map[cid].is_critical is True
+                    assert task_map[cid].slack_hours == 0.0
+
+            # Mode B vs Mode A comparison: serialized VFX concurrency + 25% HDR color buffer
+            tasks_a = {t.task_id: t for t in bible_a.master_post_schedule_cpm.tasks}
+            tasks_b = {t.task_id: t for t in bible_b.master_post_schedule_cpm.tasks}
+            assert tasks_b["T07_COLOR"].duration_hours == pytest.approx(
+                round(tasks_a["T07_COLOR"].duration_hours * 1.25, 2), abs=0.05
+            )
+            assert tasks_b["T06_VFX"].duration_hours >= tasks_a["T06_VFX"].duration_hours
+
+        # Verify multi-concurrency domain (automotive_robotics) strictly serializes VFX in Mode B
+        auto_a = create_bible("automotive_robotics", storytelling_mode=StorytellingMode.MODE_A_PARALLEL_CUT, project_title="auto_a")
+        auto_b = create_bible("automotive_robotics", storytelling_mode=StorytellingMode.MODE_B_CONTINUOUS_CHAIN, project_title="auto_b")
+        vfx_a = next(t.duration_hours for t in auto_a.master_post_schedule_cpm.tasks if t.task_id == "T06_VFX")
+        vfx_b = next(t.duration_hours for t in auto_b.master_post_schedule_cpm.tasks if t.task_id == "T06_VFX")
+        assert vfx_b > vfx_a
+
+    # ------------------------------------------------------------------
+    # Integration Test 2: Full Pipeline, NLE Export, BagIt, XML, ICS, Telemetry, Doctor & Council
+    # ------------------------------------------------------------------
+    def test_v232_full_pipeline_nle_bagit_xml_ics_telemetry_doctor_and_council(self, tmp_path: Path):
+        """End-to-end DirectorPipeline + NLE export + BagIt routing + XML/ICS + telemetry + doctor + council."""
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        out_dir = tmp_path / "v232_full_pipeline"
+        pipeline = DirectorPipeline()
+        bundle = pipeline.run(preset_name="ikea-asmr", output_dir=out_dir, dry_run=True)
+        export_all_nle_artifacts(bundle.bible, out_dir, fps=24, telemetry=pipeline.telemetry)
+        pipeline.telemetry.write_json(out_dir / "telemetry.json")
+        pipeline.telemetry.write_manifest(out_dir)
+
+        # 1. Verify all 8 new v2.32.0 artifacts exist on disk and are non-empty
+        v232_artifacts = [
+            "storyboard_layer_stack.json",
+            "layer_matte_inventory.csv",
+            "storyboard_layered_plate.svg",
+            "layer_split_comp_brief.md",
+            "post_schedule_manifest.json",
+            "post_critical_path_gantt.csv",
+            "finishing_suite_bookings.ics",
+            "post_production_calendar.md",
+        ]
+        for fname in v232_artifacts:
+            fpath = out_dir / fname
+            assert fpath.is_file(), f"Missing v2.32 artifact: {fname}"
+            assert fpath.stat().st_size > 0, f"Empty v2.32 artifact: {fname}"
+
+        # 2. Verify SHA-256 bundle checksums
+        valid_ck, mismatches = verify_bundle_checksums(out_dir)
+        assert valid_ck is True, f"Bundle checksum mismatches: {mismatches}"
+        assert mismatches == []
+
+        # 3. Verify RFC 8493 BagIt department routing & .ics MIME type
+        expected_dept_map = {
+            "storyboard_layer_stack.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+            "layer_matte_inventory.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+            "storyboard_layered_plate.svg": VaultDepartmentEnum.COLOR_VFX_HDR,
+            "layer_split_comp_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+            "post_schedule_manifest.json": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+            "post_critical_path_gantt.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+            "finishing_suite_bookings.ics": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+            "post_production_calendar.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+        }
+        for fname, expected_dept in expected_dept_map.items():
+            assert EXACT_ARTIFACT_DEPARTMENT_MAP[fname] == expected_dept
+            assert classify_artifact_department(fname) == expected_dept
+        assert _guess_mime_type("finishing_suite_bookings.ics") == "text/calendar"
+
+        # 4. XML parsing of storyboard_layered_plate.svg
+        svg_text = (out_dir / "storyboard_layered_plate.svg").read_text(encoding="utf-8")
+        svg_root = ET.fromstring(svg_text)
+        assert svg_root.tag.endswith("svg")
+        svg_groups = [el for el in svg_root.iter() if el.tag.endswith("g") and el.attrib.get("id")]
+        assert len(svg_groups) >= 5
+
+        # 5. RFC 5545 validation of finishing_suite_bookings.ics
+        ics_bytes = (out_dir / "finishing_suite_bookings.ics").read_bytes()
+        assert b"\r\n" in ics_bytes
+        ics_text = ics_bytes.decode("utf-8")
+        ics_lines = ics_text.split("\r\n")
+        assert ics_lines[0] == "BEGIN:VCALENDAR"
+        assert "VERSION:2.0" in ics_lines
+        assert "END:VCALENDAR" in ics_lines
+        assert ics_lines.count("BEGIN:VEVENT") == 12
+        assert ics_lines.count("END:VEVENT") == 12
+
+        # 6. Telemetry zero-leak SAFE_KEYS (214), KNOWN_PRODUCTION_ARTIFACTS (242), EXACT_ARTIFACT_DEPARTMENT_MAP (242)
+        assert len(SAFE_KEYS) == 214
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 242
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 242
+
+        tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
+        meta = tel_data.get("metadata", {})
+        v232_safe_keys = (
+            "storyboard_layers_token",
+            "storyboard_layers_count",
+            "storyboard_min_alpha_integrity",
+            "storyboard_max_parallax_pct",
+            "storyboard_z_order_valid",
+            "storyboard_layers_cleared",
+            "post_schedule_token",
+            "post_makespan_hours",
+            "post_critical_path_tasks",
+            "post_air_date_buffer_hours",
+            "post_rush_overtime_usd",
+            "post_schedule_cleared",
+        )
+        for sk in v232_safe_keys:
+            assert sk in SAFE_KEYS, f"{sk} missing from SAFE_KEYS"
+            assert sk in meta, f"{sk} missing from telemetry.json metadata"
+            assert meta[sk] is not None
+            assert "[REDACTED]" not in str(meta[sk])
+        assert meta.get("nle_export_exported_count", 0) > 0
+        assert meta.get("nle_export_skipped_count") == 0
+
+        # 7. Doctor PASS including artifact_telemetry_parity (with CLI spec check) & version_metadata_parity (16 sources)
+        doc_report = run_doctor()
+        assert doc_report.passed is True
+        parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
+        assert parity_chk is not None
+        assert parity_chk.status == CheckStatus.PASS
+        assert parity_chk.details.get("known_artifacts") == 242
+        assert parity_chk.details.get("exact_vault_entries") == 242
+        assert parity_chk.details.get("safe_keys_count") == 214
+        assert int(parity_chk.details.get("cli_spec_artifacts_count", 0)) > 0
+
+        ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
+        assert ver_chk is not None
+        assert ver_chk.status == CheckStatus.PASS
+        assert len(ver_chk.details) >= 16
+        assert "html_hud_v232_runtime" in ver_chk.details
+
+        # 8. ProductManagerAgent (64 proposals including PM-FEAT-063 & PM-FEAT-064)
+        pm_proposals = ProductManagerAgent().inspect_product()
+        assert len(pm_proposals) == 64
+        pm_by_id = {p.feature_id: p for p in pm_proposals}
+        assert "PM-FEAT-063" in pm_by_id and pm_by_id["PM-FEAT-063"].status == "implemented"
+        assert "PM-FEAT-064" in pm_by_id and pm_by_id["PM-FEAT-064"].status == "implemented"
+
+        # 9. ProductCouncilOrchestrator audit >= 90.0 with 0 critical findings
+        audit_report = ProductCouncilOrchestrator().audit(bundle)
+        assert audit_report.overall_score >= 90.0
+        assert audit_report.critical_findings_count == 0
+        assert audit_report.passed is True
+
+    # ------------------------------------------------------------------
+    # Integration Test 3: CLI Standalone Flags, --format all & --export-nle
+    # ------------------------------------------------------------------
+    def test_v232_cli_export_standalone_flags_format_all_and_export_nle(self, tmp_path: Path):
+        """Verify CLI standalone flags without --format, --format all, and omni --export-nle telemetry."""
+        standalone_cases = [
+            (
+                "--storyboard-layers",
+                {
+                    "storyboard_layer_stack.json",
+                    "layer_matte_inventory.csv",
+                    "storyboard_layered_plate.svg",
+                    "layer_split_comp_brief.md",
+                },
+            ),
+            ("--layer-stack-json", {"storyboard_layer_stack.json"}),
+            ("--layer-matte-csv", {"layer_matte_inventory.csv"}),
+            ("--layered-plate-svg", {"storyboard_layered_plate.svg"}),
+            ("--layer-brief-md", {"layer_split_comp_brief.md"}),
+            (
+                "--post-schedule",
+                {
+                    "post_schedule_manifest.json",
+                    "post_critical_path_gantt.csv",
+                    "finishing_suite_bookings.ics",
+                    "post_production_calendar.md",
+                },
+            ),
+            ("--post-cpm-json", {"post_schedule_manifest.json"}),
+            ("--post-gantt-csv", {"post_critical_path_gantt.csv"}),
+            ("--suite-bookings-ics", {"finishing_suite_bookings.ics"}),
+            ("--post-calendar-md", {"post_production_calendar.md"}),
+        ]
+
+        for idx, (flag, expected_files) in enumerate(standalone_cases):
+            clean_dir = tmp_path / f"standalone_{idx}_{flag.lstrip('-')}"
+            exit_code = cli_main(["export", "--preset", "ikea-asmr", flag, "-o", str(clean_dir)])
+            assert exit_code == 0, f"CLI export failed for standalone flag {flag}"
+            actual_files = {p.name for p in clean_dir.iterdir() if p.is_file()}
+            assert actual_files == expected_files, (
+                f"Standalone flag {flag} wrote unexpected files: {actual_files} != {expected_files}"
+            )
+
+        # --format all writes full artifact suite including all 8 v2.32 artifacts
+        all_dir = tmp_path / "cli_format_all"
+        exit_all = cli_main(["export", "--preset", "ikea-asmr", "--format", "all", "-o", str(all_dir)])
+        assert exit_all == 0
+        for fname in (
+            "storyboard_layer_stack.json",
+            "layer_matte_inventory.csv",
+            "storyboard_layered_plate.svg",
+            "layer_split_comp_brief.md",
+            "post_schedule_manifest.json",
+            "post_critical_path_gantt.csv",
+            "finishing_suite_bookings.ics",
+            "post_production_calendar.md",
+        ):
+            assert (all_dir / fname).is_file(), f"--format all missing {fname}"
+
+        # Top-level omni --export-nle populates nle_export_exported_count > 0 & nle_export_skipped_count == 0
+        nle_dir = tmp_path / "cli_export_nle"
+        exit_nle = cli_main(["--preset", "ikea-asmr", "--dry-run", "--export-nle", "-o", str(nle_dir)])
+        assert exit_nle == 0
+        tel_path = nle_dir / "telemetry.json"
+        assert tel_path.is_file()
+        tel_meta = json.loads(tel_path.read_text(encoding="utf-8")).get("metadata", {})
+        assert int(tel_meta.get("nle_export_exported_count", 0)) > 0
+        assert int(tel_meta.get("nle_export_skipped_count", -1)) == 0
+
+    # ------------------------------------------------------------------
+    # Integration Test 4: HTML/JS HUD Compilation, Hotkeys, Fallback & Type Hints
+    # ------------------------------------------------------------------
+    def test_v232_html_hud_compilation_hotkeys_js_syntax_none_fallback_and_type_hints(self, tmp_path: Path):
+        """Verify v2.32 HUD DOM/hotkeys/JS syntax, None-manifest fallback, and compile_v212_hud_bundle type hints."""
+        ikea = get_preset_bible("ikea-asmr")
+        bundle = ProductionBundle(
+            bible=ikea,
+            storyboard_html_path=str(tmp_path / "storyboard_preview.html"),
+            bundle_json_path=str(tmp_path / "production_bundle.json"),
+        )
+        compiled_path = compile_storyboard_html(bundle, tmp_path)
+        html_txt = compiled_path.read_text(encoding="utf-8")
+
+        required_markers = [
+            'id="modal-storyboard-layers"',
+            'id="btn-storyboard-layers-animatic"',
+            'id="storyboard-layers-parallax-svg"',
+            "'storyboardlayers'",
+            'id="modal-post-schedule-cpm"',
+            'id="btn-post-schedule-cpm-animatic"',
+            'id="post-schedule-cpm-svg"',
+            "'postschedulecpm'",
+            "initV231HUDs",
+            "initV232HUDs",
+            "isAnySecondaryHudOpen",
+        ]
+        for marker in required_markers:
+            assert marker in html_txt, f"Missing required v2.32 HTML/JS marker: {marker}"
+
+        assert '"F3"' in html_txt or "'F3'" in html_txt
+        assert '"F10"' in html_txt or "'F10'" in html_txt
+        assert 'aria-labelledby="modal-storyboard-layers-title"' in html_txt
+        assert 'aria-labelledby="modal-post-schedule-cpm-title"' in html_txt
+
+        # Zero blocking alert(), confirm(), prompt()
+        assert not re.search(r"\b(?:alert|confirm|prompt)\s*\(", html_txt)
+
+        # node --check 0 JS syntax errors
+        if shutil.which("node"):
+            script_blocks = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html_txt, re.DOTALL)
+            assert script_blocks, "Expected inline script blocks in compiled storyboard HTML"
+            for i, script_content in enumerate(script_blocks):
+                test_js = tmp_path / f"v232_script_{i}.js"
+                test_js.write_text(f"(function(){{\n{script_content}\n}})();", encoding="utf-8")
+                proc = subprocess.run(["node", "--check", str(test_js)], capture_output=True, text=True)
+                assert proc.returncode == 0, f"node --check failed on script block {i}: {proc.stderr}"
+
+        # None-manifest graceful fallback
+        none_bible = ikea.model_copy(deep=True)
+        none_bible.master_storyboard_layers = None
+        none_bible.master_post_schedule_cpm = None
+        for sc in none_bible.scenes:
+            sc.storyboard_layers_spec = None
+            sc.post_finishing_spec = None
+
+        fallback_bundle = compile_v232_hud_bundle(none_bible)
+        assert fallback_bundle["storyboard_layers_state"]["total_layers_count"] > 0
+        assert len(fallback_bundle["post_schedule_cpm_state"]["tasks"]) == 12
+        fallback_dir = tmp_path / "none_fallback"
+        fallback_dir.mkdir(parents=True, exist_ok=True)
+        fb_prod = ProductionBundle(
+            bible=none_bible,
+            storyboard_html_path=str(fallback_dir / "storyboard_preview.html"),
+            bundle_json_path=str(fallback_dir / "production_bundle.json"),
+        )
+        fb_html_path = compile_storyboard_html(fb_prod, fallback_dir)
+        assert 'id="modal-storyboard-layers"' in fb_html_path.read_text(encoding="utf-8")
+        assert 'id="modal-post-schedule-cpm"' in fb_html_path.read_text(encoding="utf-8")
+
+        # Cross-cutting fix: typing.get_type_hints(compile_v212_hud_bundle) resolves cleanly
+        hints = typing.get_type_hints(compile_v212_hud_bundle)
+        assert "bible" in hints and "return" in hints
+
+    # ------------------------------------------------------------------
+    # Integration Test 5: OTIO CHK-22, CHK-23 & auto_reconcile In-Place Sync
+    # ------------------------------------------------------------------
+    def test_v232_otio_chk22_chk23_and_auto_reconcile_in_place_sync(self):
+        """Verify OTIO CHK-22/CHK-23 pass and compile_otio_coherence_manifest(auto_reconcile=True) syncs bible in place."""
+        ikea = get_preset_bible("ikea-asmr")
+        checks = evaluate_cross_department_coherence(ikea)
+        assert len(checks) == 23
+        chk_map = {c.check_id: c for c in checks}
+        assert "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT" in chk_map
+        assert "CHK-23-POST-CPM-FINISHING-AIRDATE" in chk_map
+        assert chk_map["CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT"].status == CoherenceCheckStatusEnum.PASS
+        assert chk_map["CHK-23-POST-CPM-FINISHING-AIRDATE"].status == CoherenceCheckStatusEnum.PASS
+
+        # Declarative sync tuple includes all 5 audited master/scene attributes (cross-cutting fix #3)
+        for required_master_attr in (
+            "master_temporal_identity",
+            "master_crew_payroll_comms",
+            "master_safety_risk",
+            "master_storyboard_layers",
+            "master_post_schedule_cpm",
+        ):
+            assert required_master_attr in OTIO_RECONCILED_MASTER_ATTRS
+        for required_scene_attr in (
+            "temporal_identity_spec",
+            "crew_comms_spec",
+            "safety_risk",
+            "storyboard_layers_spec",
+            "post_finishing_spec",
+        ):
+            assert required_scene_attr in OTIO_RECONCILED_SCENE_ATTRS
+
+        # Inject conflicts and verify compile_otio_coherence_manifest(auto_reconcile=True) syncs in place onto caller's bible
+        mut_bible = ikea.model_copy(deep=True)
+        before_ids = {
+            "master_temporal_identity": id(mut_bible.master_temporal_identity),
+            "master_crew_payroll_comms": id(mut_bible.master_crew_payroll_comms),
+            "master_safety_risk": id(mut_bible.master_safety_risk),
+            "master_storyboard_layers": id(mut_bible.master_storyboard_layers),
+            "master_post_schedule_cpm": id(mut_bible.master_post_schedule_cpm),
+        }
+        mut_bible.master_storyboard_layers.all_layers_cleared = False
+        mut_bible.master_storyboard_layers.clearance_status = LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION
+        mut_bible.master_post_schedule_cpm.all_milestones_cleared = False
+        mut_bible.master_post_schedule_cpm.schedule_status = PostScheduleStatusEnum.AIR_DATE_SLIP_HOLD
+        mut_bible.master_post_schedule_cpm.air_date_buffer_hours = -14.0
+
+        manifest = compile_otio_coherence_manifest(mut_bible, auto_reconcile=True)
+        reconciled_map = {c.check_id: c for c in manifest.coherence_checks}
+        assert reconciled_map["CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT"].status == CoherenceCheckStatusEnum.PASS
+        assert reconciled_map["CHK-23-POST-CPM-FINISHING-AIRDATE"].status == CoherenceCheckStatusEnum.PASS
+
+        # Verify caller's bible was updated in-place across all 5 attributes
+        for attr_name, old_id in before_ids.items():
+            assert id(getattr(mut_bible, attr_name)) != old_id, (
+                f"compile_otio_coherence_manifest(auto_reconcile=True) did not sync {attr_name} back onto caller bible"
+            )
+        assert mut_bible.master_storyboard_layers.all_layers_cleared is True
+        assert mut_bible.master_storyboard_layers.clearance_status == LayerSplitClearanceEnum.LAYERS_LOCKED
+        assert mut_bible.master_post_schedule_cpm.all_milestones_cleared is True
+        assert mut_bible.master_post_schedule_cpm.schedule_status == PostScheduleStatusEnum.ON_SCHEDULE
+        assert mut_bible.master_post_schedule_cpm.air_date_buffer_hours >= MIN_SAFE_BUFFER_HOURS
+
+    # ------------------------------------------------------------------
+    # Adversarial Test 1: Pydantic Boundaries, Denominator Guards & Model/Anchor Ceiling
+    # ------------------------------------------------------------------
+    def test_v232_adversarial_pydantic_boundaries_denominators_and_model_ceiling(self):
+        """Adversarial validation: zero/negative/NaN/Inf/bool rejections, denominator guards & anchor/model ceiling."""
+        base_plane_kwargs = dict(
+            layer_id="SC01-L01-HERO",
+            scene_number=1,
+            role=StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT,
+            z_depth_m=3.0,
+            parallax_factor=1.0,
+            alpha_mode=AlphaMatteModeEnum.STRAIGHT_UNPREMULTIPLIED,
+            svg_group_id="layer-sc01-01-hero",
+        )
+
+        # StoryboardLayerPlaneSpec boundary & non-finite rejections
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "scene_number": 0})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "z_depth_m": 0.05})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "z_depth_m": -1.0})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "z_depth_m": float("nan")})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "parallax_factor": float("inf")})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "halo_bleed_pct": -0.5})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "alpha_edge_integrity_score": 105.0})
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "editable_vector_nodes": 0})
+
+        # Anchor reference ceiling bypass probe: reject <image_4> and unique_anchor_slots_used=4
+        with pytest.raises(ValidationError):
+            StoryboardLayerPlaneSpec(**{**base_plane_kwargs, "anchor_slot_ref": "<image_4>"})
+        with pytest.raises(ValidationError):
+            SceneStoryboardLayerSplitSpec(scene_number=1, scene_title="Test", unique_anchor_slots_used=4)
+
+        # Model Matrix bypass probes: reject unapproved/empty image_model_ref
+        for bad_model in ("gemini-nano-banana-3", "gpt-4o", "", "   "):
+            with pytest.raises(ValidationError):
+                SceneStoryboardLayerSplitSpec(
+                    scene_number=1,
+                    scene_title="Bad Model Test",
+                    image_model_ref=bad_model,
+                )
+            with pytest.raises(ValidationError):
+                MasterStoryboardLayersManifest(
+                    project_title="Bad Model Manifest",
+                    image_model_ref=bad_model,
+                )
+
+        # SceneStoryboardLayerSplitSpec boundary & NaN/Inf rejections
+        with pytest.raises(ValidationError):
+            SceneStoryboardLayerSplitSpec(scene_number=0, scene_title="Zero Scene")
+        with pytest.raises(ValidationError):
+            SceneStoryboardLayerSplitSpec(
+                scene_number=1,
+                scene_title="NaN Parallax",
+                max_parallax_shift_pct=float("nan"),
+            )
+
+        # PostTaskNodeSpec & MasterPostScheduleCpmManifest boundary & NaN/Inf rejections
+        base_task_kwargs = dict(
+            task_id="T01",
+            stage=PostMilestoneStageEnum.INGEST_DAILIES,
+            title="Ingest",
+            suite_type=PostSuiteTypeEnum.OFFLINE_EDIT_BAY,
+            owner_role="AE",
+            duration_hours=4.0,
+        )
+        for bad_dur in (0.0, -4.0, float("nan"), float("inf"), float("-inf")):
+            with pytest.raises(ValidationError):
+                PostTaskNodeSpec(**{**base_task_kwargs, "duration_hours": bad_dur})
+        with pytest.raises(ValidationError):
+            PostTaskNodeSpec(**{**base_task_kwargs, "rush_multiplier": 0.5})
+        with pytest.raises(ValidationError):
+            PostTaskNodeSpec(**{**base_task_kwargs, "slack_hours": -1.0})
+
+        for bad_win in (0.0, -24.0, float("nan"), float("inf")):
+            with pytest.raises(ValidationError):
+                MasterPostScheduleCpmManifest(
+                    project_title="Bad Window",
+                    shoot_wrap_iso="2026-06-01T18:00:00Z",
+                    target_air_date_iso="2026-06-08T18:00:00Z",
+                    target_window_hours=bad_win,
+                )
+        with pytest.raises(ValidationError):
+            MasterPostScheduleCpmManifest(
+                project_title="NaN Buffer",
+                shoot_wrap_iso="2026-06-01T18:00:00Z",
+                target_air_date_iso="2026-06-08T18:00:00Z",
+                target_window_hours=120.0,
+                air_date_buffer_hours=float("nan"),
+            )
+
+        # Zero / negative / NaN / Inf / bool denominator guards on compute_parallax_displacement_pct
+        for bad_val in (0.0, -2.0, float("nan"), float("inf"), float("-inf"), True, False):
+            assert compute_parallax_displacement_pct(0.5, 35.0, 36.0, bad_val, 8.0) == INVALID_PARALLAX_SENTINEL
+            assert compute_parallax_displacement_pct(0.5, 35.0, bad_val, 4.0, 8.0) == INVALID_PARALLAX_SENTINEL
+            assert compute_parallax_displacement_pct(0.5, 35.0, 36.0, 4.0, bad_val) == INVALID_PARALLAX_SENTINEL
+            assert compute_parallax_displacement_pct(0.5, bad_val, 36.0, 4.0, 8.0) == INVALID_PARALLAX_SENTINEL
+        assert compute_parallax_displacement_pct(-0.5, 35.0, 36.0, 4.0, 8.0) == INVALID_PARALLAX_SENTINEL
+        assert compute_parallax_displacement_pct(True, 35.0, 36.0, 4.0, 8.0) == INVALID_PARALLAX_SENTINEL
+
+        # Zero / negative / NaN / Inf / bool guards on compute_alpha_edge_integrity
+        for bad_val in (-1.0, float("nan"), float("inf"), float("-inf"), True, False):
+            assert compute_alpha_edge_integrity(bad_val, 1.0, 6.0) == 0.0
+            assert compute_alpha_edge_integrity(0.5, bad_val, 6.0) == 0.0
+            assert compute_alpha_edge_integrity(0.5, 1.0, bad_val) == 0.0
+        assert compute_alpha_edge_integrity(0.5, 1.0, 0.0) == 0.0
+
+    # ------------------------------------------------------------------
+    # Adversarial Test 2: Cyclic CPM DAG, Self-Loops, Dangling Predecessors & Bad Durations
+    # ------------------------------------------------------------------
+    def test_v232_adversarial_cpm_dag_cycles_self_loops_dangling_and_bad_durations(self):
+        """Adversarial CPM solver tests: cycles, self-loops, dangling predecessors, duplicates & invalid durations."""
+        # 2-node cycle A -> B -> A
+        with pytest.raises(ValueError, match="(?i)cyclic"):
+            solve_cpm_dag([
+                {"task_id": "A", "duration_hours": 4.0, "predecessor_ids": ["B"]},
+                {"task_id": "B", "duration_hours": 6.0, "predecessor_ids": ["A"]},
+            ])
+
+        # 3-node cycle A -> B -> C -> A
+        with pytest.raises(ValueError, match="(?i)cyclic"):
+            solve_cpm_dag([
+                {"task_id": "A", "duration_hours": 2.0, "predecessor_ids": ["C"]},
+                {"task_id": "B", "duration_hours": 3.0, "predecessor_ids": ["A"]},
+                {"task_id": "C", "duration_hours": 4.0, "predecessor_ids": ["B"]},
+            ])
+
+        # Self-loop A -> A
+        with pytest.raises(ValueError, match="(?i)cyclic"):
+            solve_cpm_dag([
+                {"task_id": "A", "duration_hours": 5.0, "predecessor_ids": ["A"]},
+            ])
+
+        # Dangling predecessor ID
+        with pytest.raises(ValueError, match="(?i)unknown predecessor"):
+            solve_cpm_dag([
+                {"task_id": "T01", "duration_hours": 4.0, "predecessor_ids": ["MISSING_NODE"]},
+            ])
+
+        # Duplicate task ID
+        with pytest.raises(ValueError, match="(?i)duplicate"):
+            solve_cpm_dag([
+                {"task_id": "DUP", "duration_hours": 4.0, "predecessor_ids": []},
+                {"task_id": "DUP", "duration_hours": 5.0, "predecessor_ids": []},
+            ])
+
+        # Zero / negative / NaN / Inf / bool duration
+        for bad_dur in (0.0, -3.5, float("nan"), float("inf"), True):
+            with pytest.raises(ValueError, match="(?i)duration"):
+                solve_cpm_dag([
+                    {"task_id": "T_BAD", "duration_hours": bad_dur, "predecessor_ids": []},
+                ])
+
+        # Invalid target_window_hours
+        for bad_tw in (0.0, -10.0, float("nan"), float("inf")):
+            with pytest.raises(ValueError, match="(?i)target_window_hours"):
+                solve_cpm_dag(
+                    [{"task_id": "T01", "duration_hours": 4.0, "predecessor_ids": []}],
+                    target_window_hours=bad_tw,
+                )
+
+    # ------------------------------------------------------------------
+    # Adversarial Test 3: Z-Plane Inversion, Halo Violation, Air-Date Slip, OTIO & Council Penalties
+    # ------------------------------------------------------------------
+    def test_v232_adversarial_z_inversion_halo_air_date_slip_otio_and_council_penalties(self):
+        """Adversarial failure paths: Z-inversion, 9.5% halo, negative air-date buffer -> HOLD, OTIO CONFLICT, Council penalty."""
+        ikea = get_preset_bible("ikea-asmr").model_copy(deep=True)
+
+        # 1. Z-plane inversion (swap sky_backdrop closer than foreground) + excessive halo (9.5%)
+        bad_layers = compile_storyboard_layers_manifest(
+            ikea,
+            domain_profile={
+                "base_halo_pct": 9.5,
+                "z_planes": {
+                    StoryboardLayerRoleEnum.SKY_BACKDROP: (0.8, 0.15),
+                    StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (4.5, 0.50),
+                    StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (2.2, 1.00),
+                    StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (1.35, 1.20),
+                    StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (12.0, 1.45),
+                },
+            },
+        )
+        assert bad_layers.clearance_status == LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION
+        assert bad_layers.all_layers_cleared is False
+        assert bad_layers.all_z_planes_monotonic is False
+        assert bad_layers.max_halo_bleed_pct >= 9.0
+
+        # 2. Negative air-date buffer (tight 40h window vs ~70h makespan)
+        bad_post = compile_post_schedule_manifest(
+            ikea,
+            domain_profile={"target_window_hours": 40.0},
+        )
+        assert bad_post.schedule_status == PostScheduleStatusEnum.AIR_DATE_SLIP_HOLD
+        assert bad_post.all_milestones_cleared is False
+        assert bad_post.air_date_buffer_hours < 0.0
+
+        # 3. OTIO CHK-22 & CHK-23 detect CONFLICT
+        ikea.master_storyboard_layers = bad_layers
+        ikea.master_post_schedule_cpm = bad_post
+        chk_before = {c.check_id: c for c in evaluate_cross_department_coherence(ikea)}
+        assert chk_before["CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT"].status == CoherenceCheckStatusEnum.CONFLICT
+        assert chk_before["CHK-23-POST-CPM-FINISHING-AIRDATE"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        # 4. ProductCouncilOrchestrator penalizes violations with non-INFO findings
+        bad_bundle = ProductionBundle(
+            bible=ikea,
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+        )
+        bad_report = ProductCouncilOrchestrator().audit(bad_bundle)
+        assert bad_report.overall_score < 100.0
+        v232_findings = [
+            f
+            for r in bad_report.reviews
+            for f in r.findings
+            if any(
+                kw in f.category.lower() or kw in f.message.lower()
+                for kw in ("layer", "parallax", "halo", "post_schedule", "post_cpm", "air-date", "air_date", "cpm")
+            )
+            and f.severity in (CouncilFindingSeverity.HIGH, CouncilFindingSeverity.CRITICAL, CouncilFindingSeverity.WARNING)
+        ]
+        assert v232_findings, "Expected HIGH/CRITICAL/WARNING Council findings for layer/post-CPM violations"
+
+        # 5. AuditResult non-compliance flags for v2.32 trigger Council score deduction
+        fail_audits = [
+            AuditResult(
+                scene_index=1,
+                score=72.0,
+                passed=False,
+                storyboard_layers_compliant=False,
+                post_schedule_compliant=False,
+                violations=["Missing [STORYBOARD_LAYERS:] and [POST_CPM:] tokens"],
+            )
+        ]
+        audit_fail_bundle = ProductionBundle(
+            bible=get_preset_bible("ikea-asmr").model_copy(deep=True),
+            storyboard_html_path="artifacts/storyboard_preview.html",
+            bundle_json_path="artifacts/production_bundle.json",
+            audit_reports=fail_audits,
+        )
+        audit_fail_report = ProductCouncilOrchestrator().audit(audit_fail_bundle)
+        assert audit_fail_report.overall_score < 100.0
+
+        # 6. reconcile_cross_department_conflicts heals both CHK-22 & CHK-23 back to PASS
+        healed_bible = reconcile_cross_department_conflicts(ikea)
+        chk_after = {c.check_id: c for c in evaluate_cross_department_coherence(healed_bible)}
+        assert chk_after["CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT"].status == CoherenceCheckStatusEnum.PASS
+        assert chk_after["CHK-23-POST-CPM-FINISHING-AIRDATE"].status == CoherenceCheckStatusEnum.PASS
+        assert healed_bible.master_storyboard_layers.clearance_status == LayerSplitClearanceEnum.LAYERS_LOCKED
+        assert healed_bible.master_post_schedule_cpm.schedule_status == PostScheduleStatusEnum.ON_SCHEDULE
+
+    # ------------------------------------------------------------------
+    # Adversarial Test 4: Security, SVG XSS, Secret Redaction, CSV/ICS/Script Injection & Prompt Stripping
+    # ------------------------------------------------------------------
+    def test_v232_adversarial_security_svg_xss_redaction_csv_ics_script_and_prompt_strip(
+        self, tmp_path: Path, caplog: pytest.LogCaptureFixture
+    ):
+        """Adversarial security probes: SVG hex sanitization, secret redaction, CSV/ICS/script injection & prompt stripping."""
+        ikea = get_preset_bible("ikea-asmr").model_copy(deep=True)
+
+        # 1. Malicious color_palette in NanoBananaStoryboardEngine (all 3 renderers) & storyboard_layer_split SVG
+        malicious_palette = [
+            '#fff" onload="alert(1)',
+            "javascript:alert(1)",
+            'red"><script>alert(2)</script>',
+        ]
+        ikea.color_palette = malicious_palette
+
+        engine = NanoBananaStoryboardEngine()
+        char_spec = ikea.characters[0] if ikea.characters else CharacterTurnaroundSpec(
+            name="Hero",
+            silhouette="Hero silhouette",
+            wardrobe_polarity="Dark charcoal",
+            movement_signature="Smooth glide",
+        )
+        svg_char = engine.render_character_turnaround_svg(char_spec, ikea)
+        svg_env = engine.render_environment_plate_svg(ikea.environment, ikea)
+        svg_kf = engine.render_scene_keyframe_svg(ikea.scenes[0], ikea)
+
+        layered_svg_path = export_layered_storyboard_svg(
+            ikea, ikea.master_storyboard_layers, tmp_path / "xss_layered_plate.svg"
+        )
+        svg_layered = layered_svg_path.read_text(encoding="utf-8")
+
+        for label, svg_doc in (
+            ("character_turnaround", svg_char),
+            ("environment_plate", svg_env),
+            ("scene_keyframe", svg_kf),
+            ("layered_plate", svg_layered),
+        ):
+            assert "onload=" not in svg_doc.lower(), f"XSS onload leaked in {label} SVG"
+            assert "javascript:" not in svg_doc.lower(), f"javascript: URI leaked in {label} SVG"
+            assert "<script" not in svg_doc.lower(), f"<script tag leaked in {label} SVG"
+            parsed = ET.fromstring(svg_doc)
+            assert parsed.tag.endswith("svg"), f"Malformed XML in {label} SVG"
+
+        # 2. Live Nano Banana fallback exception secret redaction
+        fake_secret = "AIzaSyFakeTestSecret1234567890"
+        live_cfg = DirectorConfig(dry_run=False, api_key=fake_secret)
+        live_engine = NanoBananaStoryboardEngine(config=live_cfg)
+        mock_genai = MagicMock()
+        mock_genai.Client.side_effect = RuntimeError(f"Upstream auth failure using key={fake_secret}")
+
+        with caplog.at_level(logging.WARNING, logger="omni_director.tools.nano_banana"):
+            with patch.dict("sys.modules", {"google": MagicMock(genai=mock_genai), "google.genai": mock_genai}):
+                fallback_svg = live_engine._generate_live_or_svg(
+                    prompt="Test live render fallback",
+                    svg_fallback="<svg xmlns='http://www.w3.org/2000/svg'/>",
+                    out_prefix=tmp_path / "live_fallback_plate",
+                )
+        assert fallback_svg.suffix == ".svg" and fallback_svg.is_file()
+        combined_logs = "\n".join(rec.getMessage() for rec in caplog.records)
+        assert "[REDACTED]" in combined_logs
+        assert fake_secret not in combined_logs
+
+        # 3. Leading-whitespace CSV formula injection in layer_matte_inventory.csv & post_critical_path_gantt.csv
+        csv_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        csv_bible.master_storyboard_layers.scene_specs[0].layers[0].layer_id = "  =CMD|' /C calc'!A0"
+        csv_bible.master_storyboard_layers.scene_specs[0].layers[1].svg_group_id = "\t+SUM(1,2)"
+        csv_bible.master_storyboard_layers.scene_specs[0].layers[2].blend_mode = " -1+2"
+        csv_bible.master_storyboard_layers.scene_specs[0].notes = " @HYPERLINK()"
+
+        csv_bible.master_post_schedule_cpm.tasks[0].title = "  =CMD|' /C calc'!A0"
+        csv_bible.master_post_schedule_cpm.tasks[1].owner_role = "\t+SUM(1,2)"
+        csv_bible.master_post_schedule_cpm.tasks[2].linked_subsystem = " -1+2"
+        csv_bible.master_post_schedule_cpm.tasks[3].title = " @HYPERLINK()"
+
+        layer_csv_path = export_layer_matte_inventory_csv(csv_bible, tmp_path / "layer_matte_inventory.csv")
+        post_csv_path = export_post_critical_path_csv(csv_bible, tmp_path / "post_critical_path_gantt.csv")
+
+        for csv_path in (layer_csv_path, post_csv_path):
+            with csv_path.open("r", newline="", encoding="utf-8") as fh:
+                rows = list(csv.reader(fh))
+            found_markers = 0
+            for row in rows[1:]:
+                for cell in row:
+                    stripped = cell.lstrip(" \t\r")
+                    assert not stripped.startswith(("=CMD", "+SUM", "@HYPERLINK")), (
+                        f"Unescaped formula injection in {csv_path.name}: {cell!r}"
+                    )
+                    if any(tok in cell for tok in ("CMD", "SUM(1,2)", "-1+2", "HYPERLINK")):
+                        found_markers += 1
+                        assert cell.startswith("'"), (
+                            f"Formula payload not neutralized with leading quote in {csv_path.name}: {cell!r}"
+                        )
+            assert found_markers >= 3, f"Expected injected payloads in {csv_path.name}, found {found_markers}"
+
+        # 4. RFC 5545 .ics CRLF injection in project_title -> exact 12 VEVENTs, no forged BEGIN:VEVENT line
+        ics_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        ics_bible.project_title = "Spot\r\nBEGIN:VEVENT\r\nSUMMARY:FORGED"
+        ics_bible.master_post_schedule_cpm.project_title = "Spot\r\nBEGIN:VEVENT\r\nSUMMARY:FORGED"
+        ics_path = export_finishing_suite_bookings_ics(ics_bible, tmp_path / "forged_test.ics")
+        ics_raw = ics_path.read_bytes().decode("utf-8")
+        ics_lines = ics_raw.split("\r\n")
+        assert ics_lines.count("BEGIN:VEVENT") == 12
+        assert ics_lines.count("END:VEVENT") == 12
+        assert "SUMMARY:FORGED" not in ics_lines
+
+        # 5. Script-tag breakout & template placeholder tokens in bible title
+        script_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        hostile_title = "</script><script>alert(1)</script> __V232_STORYBOARD_LAYERS_JSON__ __LAYERS_JSON__ __POST_CPM_JSON__"
+        script_bible.project_title = hostile_title
+        script_bible.master_storyboard_layers.project_title = hostile_title
+        script_bible.master_post_schedule_cpm.project_title = hostile_title
+
+        script_dir = tmp_path / "script_breakout"
+        script_dir.mkdir(parents=True, exist_ok=True)
+        sb_prod = ProductionBundle(
+            bible=script_bible,
+            storyboard_html_path=str(script_dir / "storyboard_preview.html"),
+            bundle_json_path=str(script_dir / "production_bundle.json"),
+        )
+        sb_html_path = compile_storyboard_html(sb_prod, script_dir)
+        sb_html = sb_html_path.read_text(encoding="utf-8")
+        assert "</script><script>alert(1)</script>" not in sb_html
+        assert "__V232_STORYBOARD_LAYERS_JSON__" in sb_html
+        assert "__LAYERS_JSON__" in sb_html
+        assert "__POST_CPM_JSON__" in sb_html
+
+        if shutil.which("node"):
+            sb_scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", sb_html, re.DOTALL)
+            for idx, sc_code in enumerate(sb_scripts):
+                js_file = script_dir / f"breakout_check_{idx}.js"
+                js_file.write_text(f"(function(){{\n{sc_code}\n}})();", encoding="utf-8")
+                proc = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
+                assert proc.returncode == 0, f"node --check failed under hostile title on block {idx}: {proc.stderr}"
+
+        # 6. compile_clean_omni_prompt() 100% stripping of [STORYBOARD_LAYERS: ...] and [POST_CPM: ...] + heal_omni_scene_prompt()
+        prompt_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        sc0 = prompt_bible.scenes[0].model_copy(deep=True)
+        sc0.omni_prose_prompt = re.sub(
+            r"\[(?:STORYBOARD_LAYERS|POST_CPM):[^\]]*\]",
+            "",
+            sc0.omni_prose_prompt,
+        ).strip()
+
+        audit_missing = audit_omni_scene_prompt(sc0, bible=prompt_bible)
+        assert audit_missing.storyboard_layers_compliant is False
+        assert audit_missing.post_schedule_compliant is False
+
+        healed = heal_omni_scene_prompt(sc0, bible=prompt_bible)
+        assert healed.audit.storyboard_layers_compliant is True
+        assert healed.audit.post_schedule_compliant is True
+        assert healed.audit.score >= 90.0
+        assert "[STORYBOARD_LAYERS:" in healed.healed_prompt
+        assert "[POST_CPM:" in healed.healed_prompt
+
+        cleaned = compile_clean_omni_prompt(healed.healed_prompt)
+        assert "[STORYBOARD_LAYERS:" not in cleaned
+        assert "[POST_CPM:" not in cleaned
+
+    # ------------------------------------------------------------------
+    # Adversarial Test 5: Post-Review Hardening Regression Matrix (v2.32.0)
+    # ------------------------------------------------------------------
+    def test_v232_adversarial_post_review_hardening_regression(
+        self, tmp_path: Path, caplog: pytest.LogCaptureFixture
+    ):
+        """Regression suite locking in every post-adversary hardening fix for PM-FEAT-063 & PM-FEAT-064."""
+        from datetime import datetime
+        import omni_director.presets as _presets_mod
+        import omni_director.schemas as _schemas_mod
+        from omni_director.agents.agent import _backfill_production_specs
+        from omni_director.schemas import NanoBananaReference
+        from omni_director.tools.html_hud_v232 import (
+            _ROLE_DEFAULT_ALPHA_MODE,
+            build_v232_hud_js,
+            synthesize_v232_storyboard_layers_state,
+        )
+        from omni_director.tools.storyboard_layer_split import _extract_anchor_slots
+
+        # 1. Pydantic SceneStoryboardLayerSplitSpec & MasterStoryboardLayersManifest reject
+        #    unapproved Gemini image model variants
+        for forbidden_model in ("gemini-3.8-flash-image", "gemini-3-pro-image-unofficial"):
+            with pytest.raises(ValidationError):
+                SceneStoryboardLayerSplitSpec(
+                    scene_number=1,
+                    scene_title="Adversary Model Gate",
+                    image_model_ref=forbidden_model,
+                )
+            with pytest.raises(ValidationError):
+                MasterStoryboardLayersManifest(
+                    project_title="Adversary Model Manifest Gate",
+                    image_model_ref=forbidden_model,
+                )
+
+        # 2. All 12 new PM-FEAT-063 & PM-FEAT-064 schemas/enums exist in omni_director.schemas.__all__
+        expected_v232_schema_exports = (
+            "StoryboardLayerRoleEnum",
+            "AlphaMatteModeEnum",
+            "LayerSplitClearanceEnum",
+            "StoryboardLayerPlaneSpec",
+            "SceneStoryboardLayerSplitSpec",
+            "MasterStoryboardLayersManifest",
+            "PostSuiteTypeEnum",
+            "PostMilestoneStageEnum",
+            "PostScheduleStatusEnum",
+            "PostTaskNodeSpec",
+            "ScenePostFinishingSpec",
+            "MasterPostScheduleCpmManifest",
+        )
+        assert len(expected_v232_schema_exports) == 12
+        for sym in expected_v232_schema_exports:
+            assert sym in _schemas_mod.__all__, f"{sym} missing from omni_director.schemas.__all__"
+            assert hasattr(_schemas_mod, sym), f"{sym} not defined on omni_director.schemas"
+
+        # 3. _extract_anchor_slots honors 1-asset and 2-asset bible.nano_banana_assets via asset_id
+        #    and never fabricates <image_3>
+        one_asset_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        one_asset_bible.nano_banana_assets = [
+            NanoBananaReference(
+                asset_id="<image_1>",
+                job_description="Primary studio environment cleanplate",
+                exclusion_clause="Do not alter lens geometry",
+                generation_prompt="Clean minimalist studio kitchen environment",
+            )
+        ]
+        slots_1 = _extract_anchor_slots(one_asset_bible)
+        assert slots_1 == ("<image_1>", "", "")
+        assert "<image_3>" not in slots_1
+        manifest_1 = compile_storyboard_layers_manifest(one_asset_bible)
+        assert all(sp.unique_anchor_slots_used == 1 for sp in manifest_1.scene_specs)
+        assert all(
+            ly.anchor_slot_ref != "<image_3>"
+            for sp in manifest_1.scene_specs
+            for ly in sp.layers
+        )
+
+        two_asset_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        two_asset_bible.nano_banana_assets = [
+            NanoBananaReference(
+                asset_id="<image_1>",
+                job_description="Primary studio environment cleanplate",
+                exclusion_clause="Do not alter lighting",
+                generation_prompt="Clean minimalist studio kitchen environment",
+            ),
+            NanoBananaReference(
+                asset_id="<image_2>",
+                job_description="Hero talent turnaround anchor",
+                exclusion_clause="Do not alter wardrobe",
+                generation_prompt="Hero chef character turnaround sheet",
+            ),
+        ]
+        slots_2 = _extract_anchor_slots(two_asset_bible)
+        assert slots_2 == ("<image_1>", "<image_2>", "")
+        assert "<image_3>" not in slots_2
+        manifest_2 = compile_storyboard_layers_manifest(two_asset_bible)
+        assert all(sp.unique_anchor_slots_used == 2 for sp in manifest_2.scene_specs)
+        assert all(
+            ly.anchor_slot_ref != "<image_3>"
+            for sp in manifest_2.scene_specs
+            for ly in sp.layers
+        )
+
+        # 4. validate_z_plane_monotonicity rejects 0.1496m separation (< 0.15m)
+        tight_layers = [
+            StoryboardLayerPlaneSpec(
+                layer_id="SC01-L02-ENV",
+                scene_number=1,
+                role=StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE,
+                z_depth_m=3.1496,
+                parallax_factor=0.5,
+                alpha_mode=AlphaMatteModeEnum.LUMA_KEY_CLEANPLATE,
+                svg_group_id="sc01-env",
+            ),
+            StoryboardLayerPlaneSpec(
+                layer_id="SC01-L03-HERO",
+                scene_number=1,
+                role=StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT,
+                z_depth_m=3.0,
+                parallax_factor=1.0,
+                alpha_mode=AlphaMatteModeEnum.STRAIGHT_UNPREMULTIPLIED,
+                svg_group_id="sc01-hero",
+            ),
+        ]
+        tight_ok, tight_sep = validate_z_plane_monotonicity(tight_layers)
+        assert tight_ok is False
+        assert tight_sep == pytest.approx(0.1496, abs=1e-4)
+
+        # 5. solve_cpm_dag: 0.005h slack branch is non-critical, disconnected components deterministic,
+        #    and EF - ES == duration preserved
+        near_crit_dag = [
+            {"task_id": "START", "duration_hours": 1.0, "predecessor_ids": []},
+            {"task_id": "CRIT_BRANCH", "duration_hours": 10.0, "predecessor_ids": ["START"]},
+            {"task_id": "SLACK_0005", "duration_hours": 9.995, "predecessor_ids": ["START"]},
+            {"task_id": "END", "duration_hours": 2.0, "predecessor_ids": ["CRIT_BRANCH", "SLACK_0005"]},
+        ]
+        solved_nc, makespan_nc, crit_nc = solve_cpm_dag(near_crit_dag)
+        assert makespan_nc == pytest.approx(13.0, abs=1e-4)
+        assert crit_nc == ["START", "CRIT_BRANCH", "END"]
+        nc_map = {t["task_id"]: t for t in solved_nc}
+        assert nc_map["SLACK_0005"]["is_critical"] is False
+        assert nc_map["SLACK_0005"]["slack_hours"] == pytest.approx(0.005, abs=1e-4)
+        assert nc_map["CRIT_BRANCH"]["is_critical"] is True
+        assert nc_map["CRIT_BRANCH"]["slack_hours"] == 0.0
+        for node in solved_nc:
+            assert (node["early_finish_h"] - node["early_start_h"]) == pytest.approx(
+                node["duration_hours"], abs=1e-4
+            )
+
+        disconnected_dag = [
+            {"task_id": "A1", "duration_hours": 4.25, "predecessor_ids": []},
+            {"task_id": "A2", "duration_hours": 5.75, "predecessor_ids": ["A1"]},
+            {"task_id": "B1", "duration_hours": 3.125, "predecessor_ids": []},
+            {"task_id": "B2", "duration_hours": 1.875, "predecessor_ids": ["B1"]},
+        ]
+        run1 = solve_cpm_dag(disconnected_dag)
+        run2 = solve_cpm_dag(disconnected_dag)
+        assert run1 == run2
+        solved_dc, makespan_dc, crit_dc = run1
+        assert makespan_dc == pytest.approx(10.0, abs=1e-4)
+        assert crit_dc == ["A1", "A2"]
+        dc_map = {t["task_id"]: t for t in solved_dc}
+        assert dc_map["B1"]["is_critical"] is False
+        assert dc_map["B2"]["is_critical"] is False
+        assert dc_map["B1"]["slack_hours"] == pytest.approx(5.0, abs=1e-4)
+        assert dc_map["B2"]["slack_hours"] == pytest.approx(5.0, abs=1e-4)
+        for node in solved_dc:
+            assert (node["early_finish_h"] - node["early_start_h"]) == pytest.approx(
+                node["duration_hours"], abs=1e-4
+            )
+
+        # 6. compile_post_schedule_manifest with underfunded master_aicp_bid (2500.0) triggers HOLD
+        #    AND Mode B VFX duration >= Mode A VFX duration when domain_concurrency == 1
+        underfunded_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        assert underfunded_bible.master_aicp_bid is not None
+        underfunded_bible.master_aicp_bid.top_sheet.post_production_costs_usd = 2500.0
+        underfunded_bible.master_aicp_bid.top_sheet.section_totals["J"] = 1000.0
+        underfunded_bible.master_aicp_bid.top_sheet.section_totals["K"] = 1000.0
+        underfunded_bible.master_aicp_bid.top_sheet.section_totals["L"] = 500.0
+
+        underfunded_post = compile_post_schedule_manifest(underfunded_bible)
+        assert underfunded_post.aicp_post_budget_usd == pytest.approx(2500.0, abs=0.01)
+        assert underfunded_post.total_suite_cost_usd > 2500.0
+        assert underfunded_post.within_aicp_post_budget is False
+        assert underfunded_post.all_milestones_cleared is False
+        assert underfunded_post.schedule_status == PostScheduleStatusEnum.AIR_DATE_SLIP_HOLD
+
+        bible_c1_a = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bible_c1_a.storytelling_mode = StorytellingMode.MODE_A_PARALLEL_CUT
+        bible_c1_b = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bible_c1_b.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        post_c1_a = compile_post_schedule_manifest(bible_c1_a, domain_profile={"domain_concurrency": 1})
+        post_c1_b = compile_post_schedule_manifest(bible_c1_b, domain_profile={"domain_concurrency": 1})
+        vfx_c1_a = next(t.duration_hours for t in post_c1_a.tasks if t.task_id == "T06_VFX")
+        vfx_c1_b = next(t.duration_hours for t in post_c1_b.tasks if t.task_id == "T06_VFX")
+        assert vfx_c1_b >= vfx_c1_a
+
+        # 7. heal_omni_scene_prompt injects [STORYBOARD_LAYERS: ...] and [POST_CPM: ...]
+        #    even when passed a pre-computed passing AuditResult(passed=True, score=100.0, warnings=[])
+        prompt_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        sc_heal = prompt_bible.scenes[0].model_copy(deep=True)
+        sc_heal.omni_prose_prompt = re.sub(
+            r"\[(?:STORYBOARD_LAYERS|POST_CPM):[^\]]*\]",
+            "",
+            sc_heal.omni_prose_prompt,
+        ).strip()
+        assert "[STORYBOARD_LAYERS:" not in sc_heal.omni_prose_prompt
+        assert "[POST_CPM:" not in sc_heal.omni_prose_prompt
+
+        precomputed_pass = AuditResult(
+            scene_index=sc_heal.scene_index,
+            passed=True,
+            score=100.0,
+            warnings=[],
+        )
+        healed_pre = heal_omni_scene_prompt(sc_heal, audit_result=precomputed_pass, bible=prompt_bible)
+        assert "[STORYBOARD_LAYERS:" in healed_pre.healed_prompt
+        assert "[POST_CPM:" in healed_pre.healed_prompt
+
+        # 8. export_finishing_suite_bookings_ics: <= 75 UTF-8 octets/line, strips '@' from UID local-part,
+        #    and guarantees DTEND > DTSTART for tiny positive durations (0.0001h)
+        ics_manifest = get_preset_bible("ikea-asmr").master_post_schedule_cpm.model_copy(deep=True)
+        ics_manifest.project_title = (
+            "Client@Agency@2026 — Ultra-Long UTF-8 🚀🔥 Café Post Finishing Suite Booking "
+            "With Deliberately Long Multi-Byte Characters To Exercise RFC 5545 Folding"
+        )
+        ics_manifest.tasks[0].duration_hours = 0.0001
+        ics_manifest.tasks[0].early_start_h = 0.0
+        ics_manifest.tasks[0].early_finish_h = 0.0001
+        ics_manifest.tasks[0].title = "Tiny Duration Café 🚀 " + ("X" * 90)
+
+        ics_hardened_path = export_finishing_suite_bookings_ics(ics_manifest, tmp_path / "ics_hardening.ics")
+        ics_raw = ics_hardened_path.read_bytes().decode("utf-8")
+        assert ics_raw.endswith("\r\n")
+        physical_lines = ics_raw[:-2].split("\r\n")
+        for idx_ln, phys_ln in enumerate(physical_lines):
+            octet_len = len(phys_ln.encode("utf-8"))
+            assert octet_len <= 75, f"ICS line {idx_ln} exceeds 75 UTF-8 octets ({octet_len}): {phys_ln!r}"
+
+        unfolded_lines = re.sub(r"\r\n[ \t]", "", ics_raw).strip().split("\r\n")
+        uid_lines = [ln[4:] for ln in unfolded_lines if ln.startswith("UID:")]
+        dtstart_lines = [ln[8:] for ln in unfolded_lines if ln.startswith("DTSTART:")]
+        dtend_lines = [ln[6:] for ln in unfolded_lines if ln.startswith("DTEND:")]
+        assert len(uid_lines) == len(ics_manifest.tasks)
+        assert len(dtstart_lines) == len(ics_manifest.tasks)
+        assert len(dtend_lines) == len(ics_manifest.tasks)
+
+        for uid_val in uid_lines:
+            assert uid_val.count("@") == 1, f"Expected single '@' in UID, got: {uid_val!r}"
+            local_part, domain_part = uid_val.split("@", 1)
+            assert local_part != "" and "@" not in local_part
+            assert domain_part == "omnidirector.local"
+        for ds_str, de_str in zip(dtstart_lines, dtend_lines):
+            dt_s = datetime.strptime(ds_str, "%Y%m%dT%H%M%SZ")
+            dt_e = datetime.strptime(de_str, "%Y%m%dT%H%M%SZ")
+            assert dt_e > dt_s, f"Expected DTEND > DTSTART, got {ds_str} -> {de_str}"
+
+        # 9. html_hud_v232 fallback alpha_mode validity, !e.shiftKey on F3/F10, and Node JS probe
+        valid_alpha_values = {m.value for m in AlphaMatteModeEnum}
+        for role_k, alpha_v in _ROLE_DEFAULT_ALPHA_MODE.items():
+            assert alpha_v in valid_alpha_values, f"Invalid default alpha_mode for {role_k}: {alpha_v!r}"
+
+        fallback_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        fallback_bible.master_storyboard_layers = None
+        with patch(
+            "omni_director.tools.html_hud_v232.compile_storyboard_layers_manifest",
+            side_effect=RuntimeError("forced compile failure for fallback path"),
+        ):
+            fb_layers_state = synthesize_v232_storyboard_layers_state(fallback_bible)
+        assert fb_layers_state["scene_specs"]
+        for sc_sp in fb_layers_state["scene_specs"]:
+            for ly in sc_sp["layers"]:
+                assert ly["alpha_mode"] in valid_alpha_values, (
+                    f"Fallback alpha_mode {ly['alpha_mode']!r} not in AlphaMatteModeEnum"
+                )
+
+        # Compiled HTML must guard F3 and F10 hotkeys with !e.shiftKey
+        html_dir = tmp_path / "v232_hotkey_check"
+        html_dir.mkdir(parents=True, exist_ok=True)
+        html_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        html_prod = ProductionBundle(
+            bible=html_bible,
+            storyboard_html_path=str(html_dir / "storyboard_preview.html"),
+            bundle_json_path=str(html_dir / "production_bundle.json"),
+        )
+        compiled_html = compile_storyboard_html(html_prod, html_dir).read_text(encoding="utf-8")
+        assert re.search(r"e\.key\s*===\s*['\"]F3['\"][^;\n]*!e\.shiftKey", compiled_html), (
+            "Expected !e.shiftKey guard on F3 handler in compiled HTML"
+        )
+        assert re.search(r"e\.key\s*===\s*['\"]F10['\"][^;\n]*!e\.shiftKey", compiled_html), (
+            "Expected !e.shiftKey guard on F10 handler in compiled HTML"
+        )
+
+        # Node runtime probe: _v232CsvCell("\t123") / ("\r123") and JS .ics export hardening
+        if shutil.which("node"):
+            probe_post_state = {
+                "project_title": "Epoch@Probe@Test 🚀",
+                "manifest_version": "2.32.0",
+                "domain_archetype": "culinary_asmr",
+                "storytelling_mode": "mode_a",
+                "shoot_wrap_iso": "1970-01-01T00:00:00Z",
+                "target_air_date_iso": "1970-01-08T00:00:00Z",
+                "target_window_hours": 168.0,
+                "total_makespan_hours": 10.0,
+                "air_date_buffer_hours": 158.0,
+                "min_safe_buffer_hours": 12.0,
+                "critical_path_task_ids": ["T01@BAD"],
+                "critical_path_count": 1,
+                "total_suite_cost_usd": 1000.0,
+                "rush_overtime_surcharge_usd": 0.0,
+                "aicp_post_budget_usd": 25000.0,
+                "within_aicp_post_budget": True,
+                "schedule_status": "on_schedule",
+                "all_milestones_cleared": True,
+                "post_schedule_token": "",
+                "compliance_notes": [],
+                "tasks": [
+                    {
+                        "task_id": "@@@",
+                        "stage": "ingest_dailies",
+                        "title": "Epoch Zero & Empty Sanitized UID Probe 🚀 Café " + ("Z" * 80),
+                        "suite_type": "offline_edit_bay",
+                        "owner_role": "Lead AE",
+                        "duration_hours": 0.0001,
+                        "predecessor_ids": [],
+                        "early_start_h": 0.0,
+                        "early_finish_h": 0.0001,
+                        "late_start_h": 0.0,
+                        "late_finish_h": 0.0001,
+                        "slack_hours": 0.0,
+                        "is_critical": True,
+                        "suite_rate_usd_per_hr": 100.0,
+                        "rush_multiplier": 1.0,
+                        "estimated_suite_cost_usd": 0.01,
+                        "linked_subsystem": "master_otio_coherence",
+                    },
+                    {
+                        "task_id": "T01@BAD@ID",
+                        "stage": "vfx_comp_turnaround",
+                        "title": "Multi-byte Folding Verification 🔥 " + ("M" * 95),
+                        "suite_type": "vfx_farm_comp",
+                        "owner_role": "VFX Sup",
+                        "duration_hours": 4.0,
+                        "predecessor_ids": [],
+                        "early_start_h": 1.0,
+                        "early_finish_h": 5.0,
+                        "late_start_h": 1.0,
+                        "late_finish_h": 5.0,
+                        "slack_hours": 0.0,
+                        "is_critical": True,
+                        "suite_rate_usd_per_hr": 200.0,
+                        "rush_multiplier": 1.0,
+                        "estimated_suite_cost_usd": 800.0,
+                        "linked_subsystem": "master_vfx_turnover",
+                    },
+                ],
+                "scene_specs": [],
+            }
+            hud_js = build_v232_hud_js(fb_layers_state, probe_post_state)
+            probe_js = tmp_path / "v232_node_probe.js"
+            probe_js.write_text(
+                "\n".join([
+                    "const captured = [];",
+                    "global.window = global;",
+                    "global.document = {",
+                    "  body: { appendChild() {} },",
+                    "  documentElement: {},",
+                    "  activeElement: null,",
+                    "  getElementById() { return null; },",
+                    "  createElement() { return { click() {}, remove() {}, set href(v){}, set download(v){} }; },",
+                    "  addEventListener() {},",
+                    "};",
+                    "global.Blob = class { constructor(parts, opts) { this.parts = parts; this.opts = opts; } };",
+                    "global.URL = { createObjectURL(blob) { captured.push(blob.parts.join('')); return 'blob:probe'; }, revokeObjectURL() {} };",
+                    "global.setTimeout = () => 0;",
+                    "global.clearTimeout = () => {};",
+                    hud_js,
+                    "const csvTab = _v232CsvCell('\\t123');",
+                    "const csvCr = _v232CsvCell('\\r123');",
+                    "window.downloadV232SuiteBookingsIcs();",
+                    "process.stdout.write(JSON.stringify({ csvTab, csvCr, ics: captured[0] || '' }));",
+                ]),
+                encoding="utf-8",
+            )
+            node_proc = subprocess.run(
+                ["node", str(probe_js)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            assert node_proc.returncode == 0, f"Node probe failed: {node_proc.stderr}"
+            probe_out = json.loads(node_proc.stdout)
+            assert probe_out["csvTab"] == '"\'\t123"', f"Unexpected _v232CsvCell('\\t123'): {probe_out['csvTab']!r}"
+            assert probe_out["csvCr"] == '"\'\r123"', f"Unexpected _v232CsvCell('\\r123'): {probe_out['csvCr']!r}"
+
+            js_ics = probe_out["ics"]
+            assert js_ics.endswith("\r\n")
+            js_phys_lines = js_ics[:-2].split("\r\n")
+            for idx_ln, ln in enumerate(js_phys_lines):
+                octets = len(ln.encode("utf-8"))
+                assert octets <= 75, f"JS ICS line {idx_ln} exceeds 75 UTF-8 octets ({octets}): {ln!r}"
+
+            js_unfolded = re.sub(r"\r\n[ \t]", "", js_ics).strip().split("\r\n")
+            js_dtstamps = [ln[8:] for ln in js_unfolded if ln.startswith("DTSTAMP:")]
+            js_dtstarts = [ln[8:] for ln in js_unfolded if ln.startswith("DTSTART:")]
+            js_dtends = [ln[6:] for ln in js_unfolded if ln.startswith("DTEND:")]
+            js_uids = [ln[4:] for ln in js_unfolded if ln.startswith("UID:")]
+            assert len(js_dtstamps) == 2
+            assert all(ts == "19700101T000000Z" for ts in js_dtstamps), (
+                f"Expected epoch 0 DTSTAMP preservation, got {js_dtstamps!r}"
+            )
+            assert js_dtstarts[0] == "19700101T000000Z", (
+                f"Expected epoch 0 DTSTART preservation, got {js_dtstarts[0]!r}"
+            )
+            assert js_dtends[0] > js_dtstarts[0]
+            assert len(js_uids) == 2
+            for uid_val in js_uids:
+                assert uid_val.count("@") == 1, f"JS UID must contain exactly one '@': {uid_val!r}"
+                local_p, dom_p = uid_val.split("@", 1)
+                assert local_p != "" and "@" not in local_p
+                assert dom_p == "omnidirector.local"
+
+        # 10. NanoBananaStoryboardEngine._generate_live_or_svg redacts custom opaque api_key
+        #     even when omni_director.telemetry import fails
+        opaque_key = "opaque-adversary-token-777"
+        opaque_cfg = DirectorConfig(dry_run=False, api_key=opaque_key)
+        opaque_engine = NanoBananaStoryboardEngine(config=opaque_cfg)
+        mock_genai_opaque = MagicMock()
+        mock_genai_opaque.Client.side_effect = RuntimeError(
+            f"Upstream proxy denied request with credential {opaque_key}"
+        )
+
+        caplog.clear()
+        with caplog.at_level(logging.WARNING, logger="omni_director.tools.nano_banana"):
+            with patch.dict(
+                "sys.modules",
+                {
+                    "google": MagicMock(genai=mock_genai_opaque),
+                    "google.genai": mock_genai_opaque,
+                    "omni_director.telemetry": None,
+                },
+            ):
+                opaque_svg = opaque_engine._generate_live_or_svg(
+                    prompt="Opaque key redaction regression probe",
+                    svg_fallback="<svg xmlns='http://www.w3.org/2000/svg'/>",
+                    out_prefix=tmp_path / "opaque_fallback_plate",
+                )
+        assert opaque_svg.suffix == ".svg" and opaque_svg.is_file()
+        opaque_logs = "\n".join(rec.getMessage() for rec in caplog.records)
+        assert "[REDACTED]" in opaque_logs
+        assert opaque_key not in opaque_logs
+
+        # 11. DirectorPipeline._backfill_production_specs rehydrates empty master_storyboard_layers.scene_specs
+        #     and master_post_schedule_cpm.tasks via hydrate_storyboard_layers_and_post_cpm_specs
+        empty_specs_bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        empty_specs_bible.master_storyboard_layers = MasterStoryboardLayersManifest(
+            project_title=empty_specs_bible.project_title,
+            scene_specs=[],
+        )
+        empty_specs_bible.master_post_schedule_cpm = MasterPostScheduleCpmManifest(
+            project_title=empty_specs_bible.project_title,
+            shoot_wrap_iso="2026-06-01T18:00:00Z",
+            target_air_date_iso="2026-06-08T18:00:00Z",
+            target_window_hours=168.0,
+            tasks=[],
+            scene_specs=[],
+        )
+        for sc_empty in empty_specs_bible.scenes:
+            sc_empty.storyboard_layers_spec = None
+            sc_empty.post_finishing_spec = None
+
+        with patch.object(
+            _presets_mod,
+            "hydrate_storyboard_layers_and_post_cpm_specs",
+            wraps=_presets_mod.hydrate_storyboard_layers_and_post_cpm_specs,
+        ) as spy_hydrate:
+            _backfill_production_specs(empty_specs_bible, "culinary_asmr")
+            assert spy_hydrate.call_count >= 1
+
+        assert len(empty_specs_bible.master_storyboard_layers.scene_specs) == len(empty_specs_bible.scenes)
+        assert len(empty_specs_bible.master_post_schedule_cpm.tasks) == 12
+        assert len(empty_specs_bible.master_post_schedule_cpm.scene_specs) == len(empty_specs_bible.scenes)
+        for sc_rehydrated in empty_specs_bible.scenes:
+            assert sc_rehydrated.storyboard_layers_spec is not None
+            assert sc_rehydrated.post_finishing_spec is not None

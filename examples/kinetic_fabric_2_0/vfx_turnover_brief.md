@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — The Kinetic Fabric: Grounded Innovation
 
-- **Manifest Version**: `2.31.0`
+- **Manifest Version**: `2.32.0`
 - **Domain Archetype**: `kinetic_action`
 - **Default Frame Handles**: `+12 / +12` frames
 - **Total VFX Shots / Mandays**: `4` shots / `5.40` mandays

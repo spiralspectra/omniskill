@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-image-model="gemini-3-pro-image" data-project-title="Solarpunk Architectural Sanctuary Featur">
+  <defs>
+    <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#78716C" />
+    </linearGradient>
+  </defs>
+  <g id="layer-sc01-01-sky_backdrop" data-layer-id="SC01-L01-SKY_BACKDROP" data-layer-role="sky_backdrop" data-z-depth-m="50.000" data-parallax-factor="0.100" data-alpha-mode="opaque_plate" data-anchor-slot="">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#sky-grad)" />
+    <text x="14.0" y="26.0" fill="#F8FAFC" font-family="monospace" font-size="14">SC01-L01-SKY_BACKDROP | Z=50.00m | P=0.10x | alpha=99.0</text>
+  </g>
+  <g id="layer-sc01-02-environment_cleanplate" data-layer-id="SC01-L02-ENVIRONMENT_CLEANPLATE" data-layer-role="environment_cleanplate" data-z-depth-m="15.000" data-parallax-factor="0.420" data-alpha-mode="luma_key_cleanplate" data-anchor-slot="&lt;image_1&gt;">
+    <rect x="0.0" y="108.0" width="1280.0" height="612.0" fill="#78716C" fill-opacity="0.72" />
+    <line x1="0" y1="446.4" x2="1280" y2="446.4" stroke="#E5E7EB" stroke-opacity="0.35" stroke-width="2" />
+    <text x="14.0" y="138.0" fill="#F8FAFC" font-family="monospace" font-size="14">SC01-L02-ENVIRONMENT_CLEANPLATE | Z=15.00m | P=0.42x | alpha=95.4</text>
+  </g>
+  <g id="layer-sc01-03-hero_subject_cutout" data-layer-id="SC01-L03-HERO_SUBJECT_CUTOUT" data-layer-role="hero_subject_cutout" data-z-depth-m="4.600" data-parallax-factor="1.000" data-alpha-mode="straight_unpremultiplied" data-anchor-slot="&lt;image_2&gt;">
+    <rect x="448.0" y="158.4" width="384.0" height="331.2" rx="18" fill="#D6D3D1" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" />
+    <text x="462.0" y="192.4" fill="#F8FAFC" font-family="monospace" font-size="14">SC01-L03-HERO_SUBJECT_CUTOUT | Z=4.60m | P=1.00x | alpha=94.8</text>
+  </g>
+  <g id="layer-sc01-04-hero_sku_prop_cutout" data-layer-id="SC01-L04-HERO_SKU_PROP_CUTOUT" data-layer-role="hero_sku_prop_cutout" data-z-depth-m="2.700" data-parallax-factor="1.220" data-alpha-mode="premultiplied_linear" data-anchor-slot="&lt;image_3&gt;">
+    <rect x="499.2" y="230.4" width="281.6" height="230.4" rx="12" fill="#E7E5E4" fill-opacity="0.88" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="513.2" y="268.4" fill="#F8FAFC" font-family="monospace" font-size="14">SC01-L04-HERO_SKU_PROP_CUTOUT | Z=2.70m | P=1.22x | alpha=95.2</text>
+  </g>
+  <g id="layer-sc01-05-atmosphere_gfx_foreground" data-layer-id="SC01-L05-ATMOSPHERE_GFX_FOREGROUND" data-layer-role="atmosphere_gfx_foreground" data-z-depth-m="1.150" data-parallax-factor="1.500" data-alpha-mode="premultiplied_linear" data-anchor-slot="">
+    <rect x="64.0" y="36.0" width="1152.0" height="648.0" fill="#E5E7EB" fill-opacity="0.10" stroke="#E5E7EB" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="78.0" y="78.0" fill="#F8FAFC" font-family="monospace" font-size="14">SC01-L05-ATMOSPHERE_GFX_FOREGROUND | Z=1.15m | P=1.50x | alpha=94.6</text>
+  </g>
+  <g id="layer-safe-zone-9x16" data-layer-role="safe_zone_guide" data-z-depth-m="0.000" data-parallax-factor="0.000" data-alpha-mode="opaque_plate">
+    <rect x="358.4" y="100.8" width="563.2" height="446.4" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="8 6" />
+    <text x="366.4" y="92.8" fill="#22D3EE" font-family="monospace" font-size="13">Solarpunk Architectural Sanctuary Featur — 9:16 SAFE ZONE</text>
+  </g>
+</svg>

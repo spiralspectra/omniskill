@@ -1,0 +1,164 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OmniMovieDirector//PostScheduleCPM//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Kinetic Fabric: Grounded Innovation Post Finishing Schedul
+ e
+BEGIN:VEVENT
+UID:T01_INGEST-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260601T180000Z
+DTEND:20260601T220000Z
+SUMMARY:[CRITICAL] T01_INGEST: Dailies Ingest\, ASC-MHL Checksum & Proxy Sy
+ nc (offline_edit_bay)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: inges
+ t_dailies | Owner: Assistant Editor / DIT | Duration: 4.0h | Slack: 0.0h |
+  Suite Cost: $420.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T02_OFFLINE-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260601T220000Z
+DTEND:20260602T080000Z
+SUMMARY:[CRITICAL] T02_OFFLINE: Offline Editorial Assembly & Rhythm Pass (o
+ ffline_edit_bay)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: offli
+ ne_assembly | Owner: Lead Commercial Editor | Duration: 10.0h | Slack: 0.0
+ h | Suite Cost: $1050.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T03_DIR_CUT-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260602T080000Z
+DTEND:20260602T160000Z
+SUMMARY:[CRITICAL] T03_DIR_CUT: Director's Cut Refinement & Storyboard Beat
+  Lock (offline_edit_bay)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: direc
+ tor_cut | Owner: Director / Editor | Duration: 8.0h | Slack: 0.0h | Suite 
+ Cost: $840.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T04_CLIENT_CUT-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260602T160000Z
+DTEND:20260603T000000Z
+SUMMARY:[CRITICAL] T04_CLIENT_CUT: Agency & Brand Client Review Cut Consoli
+ dation (offline_edit_bay)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: agenc
+ y_client_cut | Owner: Executive Producer / Agency Producer | Duration: 8.0
+ h | Slack: 0.0h | Suite Cost: $840.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T05_PIC_LOCK-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T000000Z
+DTEND:20260603T040000Z
+SUMMARY:[CRITICAL] T05_PIC_LOCK: Picture Lock Turnover (EDL/FCPXML/AAF/VFX 
+ Pulls) (offline_edit_bay)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: pictu
+ re_lock | Owner: Post Producer | Duration: 4.0h | Slack: 0.0h | Suite Cost
+ : $420.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T06_VFX-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260603T144800Z
+SUMMARY:T06_VFX: VFX Compositing\, Cleanplates & Final Shot Delivery (vfx_f
+ arm_comp)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: vfx_f
+ inal_delivery | Owner: VFX Supervisor | Duration: 10.8h | Slack: 9.2h | Su
+ ite Cost: $1782.00
+LOCATION:vfx_farm_comp
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T07_COLOR-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260603T160000Z
+SUMMARY:T07_COLOR: ACES / HDR10 & Rec.709 Master Color Grade (color_hdr_sui
+ te)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: color
+ _hdr_grade | Owner: Senior Finishing Colorist | Duration: 12.0h | Slack: 8
+ .0h | Suite Cost: $2580.00
+LOCATION:color_hdr_suite
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T08_AUDIO-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260604T000000Z
+SUMMARY:[CRITICAL] T08_AUDIO: Dolby Atmos / EBU R128 Sound Mix & M&E Stems 
+ (atmos_mix_stage)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: sound
+ _mix_mne | Owner: Re-Recording Mixer | Duration: 20.0h | Slack: 0.0h | Sui
+ te Cost: $3800.00
+LOCATION:atmos_mix_stage
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T09_GFX_DCO-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260603T173600Z
+SUMMARY:T09_GFX_DCO: Motion Graphics Supers\, Endcards & DCO Cutdowns (vfx_
+ farm_comp)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: graph
+ ics_dco_versioning | Owner: Motion Graphics Lead | Duration: 13.6h | Slack
+ : 6.4h | Suite Cost: $2244.00
+LOCATION:vfx_farm_comp
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T10_ONLINE_QC-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260604T000000Z
+DTEND:20260604T060000Z
+SUMMARY:[CRITICAL] T10_ONLINE_QC: Online Flame Conform\, Harding PSE & Broa
+ dcast QC (online_conform_qc)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: onlin
+ e_conform_qc | Owner: Online Finishing Artist | Duration: 6.0h | Slack: 0.
+ 0h | Suite Cost: $1020.00
+LOCATION:online_conform_qc
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T11_CLEARCAST-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260604T060000Z
+DTEND:20260604T140000Z
+SUMMARY:[CRITICAL] T11_CLEARCAST: Clearcast / Network Legal & Claims Approv
+ al Gate (legal_clearcast_gate)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: clear
+ cast_legal_approval | Owner: Business Affairs / Legal Counsel | Duration: 
+ 8.0h | Slack: 0.0h | Suite Cost: $680.00
+LOCATION:legal_clearcast_gate
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T12_TRAFFICKING-The-Kinetic-Fabric-Grou@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260604T140000Z
+DTEND:20260604T180000Z
+SUMMARY:[CRITICAL] T12_TRAFFICKING: Ad-ID Slate\, IMF/ProRes Mastering & Br
+ oadcaster Trafficking (trafficking_mastering)
+DESCRIPTION:Project: The Kinetic Fabric: Grounded Innovation | Stage: maste
+ r_trafficking_airdate | Owner: Delivery & Trafficking Coordinator | Durati
+ on: 4.0h | Slack: 0.0h | Suite Cost: $460.00
+LOCATION:trafficking_mastering
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

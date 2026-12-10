@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `2a3f85dc5c6f9572dbff9dd48fa383db6dba6f9ea76f420a404e5e523c2b1f21`
+- **OTIO SHA-256**: `fed573eb619f152cc0d281937b13e2c5d626edf8e90908549cab33a3193a0258`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 27 | 240 |
+| `V1_Picture_Master` | Video | 2 | 29 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 2 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 21-Pair Cross-Department Coherence Matrix
+## 23-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 0.0T | <= 12.0mm / <= 1.5T | None |
@@ -43,3 +43,5 @@
 | `CHK-19-FINANCE-ENCUMBRANCE-TAX` | `finance_encumbrance_vs_aicp_location` | `PASS` | po=$239,505.95/$375,658.39, trough=$92,026.82, liquidity_ok=True, jur=uk_avec_expenditure | total_po_committed_usd <= aicp_grand_total_usd & min_cash_trough_usd >= 0.0 & liquidity_positive=True & jurisdiction aligned | None |
 | `CHK-20-STUNT-SFX-SAFETY-COI` | `stunt_sfx_vs_safety_coi` | `PASS` | min_wll=25.1x, max_stop=0.0m, peak_haze=1.00mg/m3, cleared=True | wll_safety_factor >= 10.0x & peak_haze_mg_m3 <= 5.0 & sync_tolerance_ms <= 20.0ms & stopping_distance_m <= setback/exclusion & stunt COI cleared | None |
 | `CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME` | `attention_saliency_vs_packshot_reframe` | `PASS` | hook=88.3, clutter=36.4, saccade=0.00, cleared=True | hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= 0.45 & focal in 9:16 safe bounds | None |
+| `CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT` | `storyboard_layers_vs_vfx_packshot` | `PASS` | alpha=94.9, halo=0.73%, parallax=5.80%/s, mono=True | z_monotonic & min_z_sep >= 0.15m & alpha >= 85.0 & halo <= 2.5% & parallax <= 14.0%/s & anchors <= 3 | None |
+| `CHK-23-POST-CPM-FINISHING-AIRDATE` | `post_cpm_vs_finishing_airdate` | `PASS` | makespan=66.0h/156.0h, buffer=+90.0h, suite=$12,341/$24,700, status=on_schedule | makespan <= target_window_hours & air_date_buffer_hours >= 24.0h & suite_cost <= aicp_post_budget_usd & on_schedule | None |

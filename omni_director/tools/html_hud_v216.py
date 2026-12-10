@@ -1240,7 +1240,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'packshotlookdev', name: 'Product Packshot Scale, OCR & PBR LookDev', dept: 'Color', key: 'F2', fn: 'toggleV230PackshotLookdevHUD' },
       { id: 'productionfinance', name: 'Production Finance, 50/25/25 Cashflow & Tax Rebate', dept: 'Prep', key: 'F4', fn: 'toggleV230ProductionFinanceHUD' },
       { id: 'stuntsfx', name: 'Stunt Rigging & Practical SFX Physics HUD', dept: 'Prep', key: 'F6', fn: 'toggleV231StuntSfxHUD' },
-      { id: 'attentionsaliency', name: 'Creative Attention, Visual Saliency & ABCD Hook HUD', dept: 'Delivery', key: 'F7', fn: 'toggleV231AttentionSaliencyHUD' }
+      { id: 'attentionsaliency', name: 'Creative Attention, Visual Saliency & ABCD Hook HUD', dept: 'Delivery', key: 'F7', fn: 'toggleV231AttentionSaliencyHUD' },
+      { id: 'storyboardlayers', name: 'Nano Banana Layer-Split & 2.5D Parallax Studio', dept: 'Color', key: 'F3', fn: 'toggleV232StoryboardLayersHUD' },
+      { id: 'postschedulecpm', name: 'Post-Production Critical-Path CPM & Suite Calendar', dept: 'Delivery', key: 'F10', fn: 'toggleV232PostScheduleCpmHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

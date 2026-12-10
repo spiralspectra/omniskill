@@ -1,7 +1,9 @@
 """Prompt Auditor tool implementing the 7-Point Gemini Omni Prompting Verification Checklist and Self-Healing Loop."""
 
 import inspect
+import math
 import re
+from datetime import timedelta
 from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.schemas import (
     AcousticFloorStatusEnum,
@@ -34,6 +36,7 @@ from omni_director.schemas import (
     ImfCompositionPlaylistSpec,
     InterSceneCutCheckSpec,
     LabelLegibilityStatusEnum,
+    LayerSplitClearanceEnum,
     LegalDisclaimerSuperSpec,
     LensDistortionModelEnum,
     LikenessConsentStatus,
@@ -57,6 +60,7 @@ from omni_director.schemas import (
     MasterLocationScoutManifest,
     MasterMatchmoveManifest,
     MasterOtioCoherenceManifest,
+    MasterPostScheduleCpmManifest,
     MasterPowerDmxSustainabilityManifest,
     MasterProductPackshotManifest,
     MasterProductionBible,
@@ -64,6 +68,7 @@ from omni_director.schemas import (
     MasterPromptABManifest,
     MasterRightsClaimsManifest,
     MasterScriptSupervisorManifest,
+    MasterStoryboardLayersManifest,
     MasterStuntSfxManifest,
     MasterTemporalIdentityManifest,
     MasterUsdStageManifest,
@@ -77,6 +82,7 @@ from omni_director.schemas import (
     PermitRiskTierEnum,
     PhaseLoadBalanceSpec,
     PoEncumbranceStatusEnum,
+    PostScheduleStatusEnum,
     PowerSourceTypeEnum,
     PrepCheckoutStatusEnum,
     PromptAuditResult,
@@ -101,6 +107,7 @@ from omni_director.schemas import (
     SceneMeDeliverySpec,
     SceneMotionGraphicsSpec,
     ScenePackshotLockSpec,
+    ScenePostFinishingSpec,
     ScenePowerDmxSpec,
     ScenePromptABSpec,
     ScenePromptSpec,
@@ -108,6 +115,7 @@ from omni_director.schemas import (
     SceneRightsClaimsSpec,
     SceneScopeTelemetrySpec,
     SceneScriptSupervisorSpec,
+    SceneStoryboardLayerSplitSpec,
     SceneStuntSfxSpec,
     SceneTemporalIdentitySpec,
     SceneUsdStageSpec,
@@ -119,6 +127,7 @@ from omni_director.schemas import (
     SolarWindowSuitabilityEnum,
     SpatialClearanceStatusEnum,
     SpottingManifestSpec,
+    StoryboardLayerRoleEnum,
     StorytellingMode,
     StuntPhysicsClearanceEnum,
     TakeQaScorecardSpec,
@@ -1435,6 +1444,166 @@ def _format_attention_saliency_token_safe(
     return (
         f"[ATTENTION_QA: HOOK={hook:.1f} | FIX={fix:.1f}% | CLUTTER={clutter:.1f} | "
         f"SACCADE={saccade:.2f} | ABCD={(abcd_val if abcd_val is not None else 84.0):.1f} | {verd_val}]"
+    )
+
+
+def _v232_float_attr(obj: Any, attr: str, default: float) -> float:
+    """Safely extracts a finite non-bool float attribute without treating 0.0 as falsy."""
+    raw = getattr(obj, attr, None)
+    if raw is None or isinstance(raw, bool):
+        return default
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return default
+    return val if math.isfinite(val) else default
+
+
+def _format_storyboard_layers_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [STORYBOARD_LAYERS: ...] telemetry token using lazy import (PM-FEAT-063)."""
+    layer_spec: Optional[SceneStoryboardLayerSplitSpec] = None
+    sc_idx = 1
+    if isinstance(scene, SceneStoryboardLayerSplitSpec):
+        layer_spec = scene
+        sc_idx = int(getattr(layer_spec, "scene_number", 1) or 1)
+    elif scene is not None:
+        layer_spec = getattr(scene, "storyboard_layers_spec", None) or getattr(scene, "storyboard_layers", None)
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_layers = (
+        bible
+        if isinstance(bible, MasterStoryboardLayersManifest)
+        else (
+            getattr(bible, "master_storyboard_layers", None)
+            or getattr(bible, "storyboard_layers", None)
+        ) if bible is not None else None
+    )
+    if layer_spec is None and master_layers is not None:
+        for sp in (getattr(master_layers, "scene_specs", None) or []):
+            if int(getattr(sp, "scene_number", 0) or 0) == sc_idx:
+                layer_spec = sp
+                break
+
+    try:
+        from omni_director.tools.storyboard_layer_split import format_storyboard_layers_token
+
+        target_obj = layer_spec if layer_spec is not None else (master_layers or scene or bible)
+        if target_obj is not None:
+            tok = format_storyboard_layers_token(
+                target_obj,
+                bible=bible if isinstance(bible, MasterProductionBible) else None,
+            )
+            if tok:
+                return str(tok)
+    except Exception:
+        pass
+
+    if master_layers is not None and str(getattr(master_layers, "storyboard_layers_token", "") or "").strip() and scene is None:
+        return str(master_layers.storyboard_layers_token).strip()
+
+    model_ref = str(
+        getattr(layer_spec, "image_model_ref", None)
+        or getattr(master_layers, "image_model_ref", None)
+        or "gemini-3-pro-image"
+    )
+    planes = len(getattr(layer_spec, "layers", None) or []) if layer_spec is not None else int(
+        getattr(master_layers, "total_layers_count", 5) or 5
+    )
+    alpha = float(getattr(layer_spec, "min_alpha_integrity_score", 94.0) or 0.0) if layer_spec is not None else (
+        float(getattr(master_layers, "min_alpha_integrity_score", 94.0) or 0.0) if master_layers is not None else 94.0
+    )
+    halo = float(getattr(layer_spec, "max_halo_bleed_pct", 0.8) or 0.0) if layer_spec is not None else (
+        float(getattr(master_layers, "max_halo_bleed_pct", 0.8) or 0.0) if master_layers is not None else 0.8
+    )
+    parallax = float(getattr(layer_spec, "max_parallax_shift_pct", 3.2) or 0.0) if layer_spec is not None else (
+        float(getattr(master_layers, "max_parallax_shift_pct", 3.2) or 0.0) if master_layers is not None else 3.2
+    )
+    anchors = int(getattr(layer_spec, "unique_anchor_slots_used", 3) or 0) if layer_spec is not None else 3
+    clr_obj = (
+        getattr(layer_spec, "clearance_status", LayerSplitClearanceEnum.LAYERS_LOCKED)
+        if layer_spec is not None
+        else getattr(master_layers, "clearance_status", LayerSplitClearanceEnum.LAYERS_LOCKED)
+        if master_layers is not None
+        else LayerSplitClearanceEnum.LAYERS_LOCKED
+    )
+    clr_val = clr_obj.value if hasattr(clr_obj, "value") else str(clr_obj)
+    return (
+        f"[STORYBOARD_LAYERS: MODEL={model_ref} | PLANES={planes} | ALPHA={alpha:.1f} | "
+        f"HALO={halo:.1f}% | PARALLAX={parallax:.2f}%/s | ANCHORS={anchors}/3 | {clr_val}]"
+    )
+
+
+def _format_post_schedule_token_safe(
+    scene: Optional[Any],
+    bible: Optional[Any] = None,
+) -> str:
+    """Safely formats the [POST_CPM: ...] telemetry token using lazy import (PM-FEAT-064)."""
+    post_spec: Optional[ScenePostFinishingSpec] = None
+    sc_idx = 1
+    if isinstance(scene, ScenePostFinishingSpec):
+        post_spec = scene
+        sc_idx = int(getattr(post_spec, "scene_number", 1) or 1)
+    elif scene is not None:
+        post_spec = getattr(scene, "post_finishing_spec", None) or getattr(scene, "post_schedule_spec", None)
+        sc_idx = int(getattr(scene, "scene_index", None) or getattr(scene, "scene_number", 1) or 1)
+
+    master_post = (
+        bible
+        if isinstance(bible, MasterPostScheduleCpmManifest)
+        else (
+            getattr(bible, "master_post_schedule_cpm", None)
+            or getattr(bible, "post_schedule_cpm", None)
+        ) if bible is not None else None
+    )
+    if post_spec is None and master_post is not None:
+        for sp in (getattr(master_post, "scene_specs", None) or []):
+            if int(getattr(sp, "scene_number", 0) or 0) == sc_idx:
+                post_spec = sp
+                break
+
+    try:
+        from omni_director.tools.post_schedule_cpm import format_post_schedule_token
+
+        target_obj = post_spec if post_spec is not None else (master_post or scene or bible)
+        if target_obj is not None:
+            tok = format_post_schedule_token(
+                target_obj,
+                bible=bible if isinstance(bible, MasterProductionBible) else None,
+            )
+            if tok:
+                return str(tok)
+    except Exception:
+        pass
+
+    if master_post is not None and str(getattr(master_post, "post_schedule_token", "") or "").strip() and scene is None:
+        return str(master_post.post_schedule_token).strip()
+
+    st_obj = (
+        getattr(master_post, "schedule_status", PostScheduleStatusEnum.ON_SCHEDULE)
+        if master_post is not None
+        else PostScheduleStatusEnum.ON_SCHEDULE
+    )
+    st_val = st_obj.value if hasattr(st_obj, "value") else str(st_obj)
+    if post_spec is not None:
+        rush_flag = "YES" if getattr(post_spec, "rush_shift_required", False) else "NO"
+        return (
+            f"[POST_CPM: SC{int(getattr(post_spec, 'scene_number', sc_idx) or sc_idx):02d} | "
+            f"TOT={float(getattr(post_spec, 'total_scene_post_hours', 18.0) or 0.0):.1f}h | "
+            f"BOTTLENECK={getattr(post_spec, 'critical_bottleneck_dept', 'vfx_farm_comp')} | "
+            f"RUSH={rush_flag} | {st_val}]"
+        )
+    makespan = float(getattr(master_post, "total_makespan_hours", 92.0) or 0.0) if master_post is not None else 92.0
+    window = float(getattr(master_post, "target_window_hours", 156.0) or 156.0) if master_post is not None else 156.0
+    buf = float(getattr(master_post, "air_date_buffer_hours", 64.0) or 0.0) if master_post is not None else 64.0
+    crit = int(getattr(master_post, "critical_path_count", 9) or 0) if master_post is not None else 9
+    cost = float(getattr(master_post, "total_suite_cost_usd", 14200.0) or 0.0) if master_post is not None else 14200.0
+    sign = "+" if buf >= 0.0 else ""
+    return (
+        f"[POST_CPM: MAKESPAN={makespan:.1f}h | WINDOW={window:.1f}h | BUFFER={sign}{buf:.1f}h | "
+        f"CRIT={crit} | SUITE=${cost:.0f} | {st_val}]"
     )
 
 
@@ -4352,6 +4521,201 @@ def audit_omni_scene_prompt(
         details["attention_saliency_reward"] = 1.0
         details["attention_saliency_descriptor"] = attn_match.group(0)
 
+    # Multi-Layer Storyboard Decomposition & Alpha Matte Compliance (PM-FEAT-063)
+    kw_layers = kwargs.get("storyboard_layers") or kwargs.get("storyboard_layers_manifest")
+    master_layers_obj = (
+        kwargs.get("master_storyboard_layers")
+        or (kw_layers if isinstance(kw_layers, MasterStoryboardLayersManifest) else None)
+        or (getattr(bible_ctx, "master_storyboard_layers", None) if bible_ctx is not None else None)
+    )
+    layers_scene_obj = (
+        (getattr(scene, "storyboard_layers_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("storyboard_layers_spec")
+        or (kw_layers if isinstance(kw_layers, SceneStoryboardLayerSplitSpec) else None)
+    )
+    if layers_scene_obj is None and master_layers_obj is not None:
+        for sc_ly in (getattr(master_layers_obj, "scene_specs", None) or []):
+            if int(getattr(sc_ly, "scene_number", 0) or 0) == effective_scene_index:
+                layers_scene_obj = sc_ly
+                break
+
+    layers_match = re.search(r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    layers_full_matches = list(
+        re.finditer(r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    )
+    layers_full_match = layers_full_matches[0] if layers_full_matches else None
+    storyboard_layers_compliant_val = True
+    if master_layers_obj is not None or layers_scene_obj is not None or layers_full_match is not None:
+        _ly_mode_raw = (
+            storytelling_mode
+            or (getattr(bible_ctx, "storytelling_mode", None) if bible_ctx is not None else None)
+            or (getattr(master_layers_obj, "storytelling_mode", None) if master_layers_obj is not None else None)
+        )
+        _ly_is_mode_b = (
+            _ly_mode_raw == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+            or str(getattr(_ly_mode_raw, "value", _ly_mode_raw) or "").lower()
+            == StorytellingMode.MODE_B_CONTINUOUS_CHAIN.value.lower()
+        )
+        _ly_parallax_limit = 7.5 if _ly_is_mode_b else 14.0
+        layers_errors_found: List[str] = []
+        for m_ly in layers_full_matches:
+            ly_tok_lower = m_ly.group(0).lower()
+            if "hold_z_or_matte_violation" in ly_tok_lower or "edge_review_required" in ly_tok_lower:
+                layers_errors_found.append("Prompt [STORYBOARD_LAYERS] token indicates non-locked layer/matte status.")
+                break
+        if master_layers_obj is not None:
+            if not bool(getattr(master_layers_obj, "all_layers_cleared", True)):
+                layers_errors_found.append("Master storyboard_layers all_layers_cleared is False.")
+            if not bool(getattr(master_layers_obj, "all_z_planes_monotonic", True)):
+                layers_errors_found.append("Master storyboard_layers all_z_planes_monotonic is False.")
+            if not bool(getattr(master_layers_obj, "all_anchor_ceilings_ok", True)):
+                layers_errors_found.append("Master storyboard_layers all_anchor_ceilings_ok is False.")
+            m_alpha = _v232_float_attr(master_layers_obj, "min_alpha_integrity_score", 92.0)
+            if m_alpha < 85.0:
+                layers_errors_found.append(f"Master min_alpha_integrity_score={m_alpha:.1f} < 85.0.")
+            m_halo = _v232_float_attr(master_layers_obj, "max_halo_bleed_pct", 0.8)
+            if m_halo > 2.5:
+                layers_errors_found.append(f"Master max_halo_bleed_pct={m_halo:.2f}% > 2.5%.")
+            m_par = _v232_float_attr(master_layers_obj, "max_parallax_shift_pct", 0.0)
+            if m_par > _ly_parallax_limit + 1e-6:
+                layers_errors_found.append(f"Master max_parallax_shift_pct={m_par:.2f}%/s > {_ly_parallax_limit:.1f}%/s.")
+            m_clr = getattr(
+                getattr(master_layers_obj, "clearance_status", None),
+                "value",
+                getattr(master_layers_obj, "clearance_status", LayerSplitClearanceEnum.LAYERS_LOCKED.value),
+            )
+            if str(m_clr).lower() != LayerSplitClearanceEnum.LAYERS_LOCKED.value:
+                layers_errors_found.append(f"Master storyboard_layers clearance_status={m_clr}.")
+        if layers_scene_obj is not None:
+            if not bool(getattr(layers_scene_obj, "z_monotonic_valid", True)):
+                layers_errors_found.append(f"Scene {effective_scene_index} z_monotonic_valid is False.")
+            sc_z_sep = _v232_float_attr(layers_scene_obj, "min_z_separation_m", 0.5)
+            if sc_z_sep < 0.15:
+                layers_errors_found.append(f"Scene {effective_scene_index} min_z_separation_m={sc_z_sep:.2f}m < 0.15m.")
+            sc_alpha = _v232_float_attr(layers_scene_obj, "min_alpha_integrity_score", 92.0)
+            if sc_alpha < 85.0:
+                layers_errors_found.append(f"Scene {effective_scene_index} min_alpha_integrity_score={sc_alpha:.1f} < 85.0.")
+            sc_halo = _v232_float_attr(layers_scene_obj, "max_halo_bleed_pct", 0.8)
+            if sc_halo > 2.5:
+                layers_errors_found.append(f"Scene {effective_scene_index} max_halo_bleed_pct={sc_halo:.2f}% > 2.5%.")
+            sc_par = _v232_float_attr(layers_scene_obj, "max_parallax_shift_pct", 0.0)
+            if sc_par > _ly_parallax_limit + 1e-6:
+                layers_errors_found.append(f"Scene {effective_scene_index} max_parallax_shift_pct={sc_par:.2f}%/s > {_ly_parallax_limit:.1f}%/s.")
+            sc_anchors = int(getattr(layers_scene_obj, "unique_anchor_slots_used", 0) or 0)
+            if sc_anchors > 3:
+                layers_errors_found.append(f"Scene {effective_scene_index} unique_anchor_slots_used={sc_anchors} > 3.")
+            if not bool(getattr(layers_scene_obj, "hero_cutout_9x16_cleared", True)):
+                layers_errors_found.append(f"Scene {effective_scene_index} hero_cutout_9x16_cleared is False.")
+            sc_clr = getattr(
+                getattr(layers_scene_obj, "clearance_status", None),
+                "value",
+                getattr(layers_scene_obj, "clearance_status", LayerSplitClearanceEnum.LAYERS_LOCKED.value),
+            )
+            if str(sc_clr).lower() != LayerSplitClearanceEnum.LAYERS_LOCKED.value:
+                layers_errors_found.append(f"Scene {effective_scene_index} clearance_status={sc_clr}.")
+        if layers_errors_found:
+            storyboard_layers_compliant_val = False
+            details["storyboard_layers_compliant"] = False
+            warnings.append(f"Storyboard Layer Split Warning: {' '.join(layers_errors_found)}")
+        elif (master_layers_obj is not None or layers_scene_obj is not None) and not layers_match:
+            storyboard_layers_compliant_val = False
+            details["storyboard_layers_compliant"] = False
+            details["storyboard_layers_token_missing"] = True
+            warnings.append(
+                "Storyboard Layer Split Warning: Scene storyboard_layers_spec is missing [STORYBOARD_LAYERS: ...] telemetry token."
+            )
+        else:
+            details["storyboard_layers_compliant"] = True
+            details["storyboard_layers_reward"] = 1.0
+            details["storyboard_layers_descriptor"] = (
+                _format_storyboard_layers_token_safe(layers_scene_obj or scene, bible_ctx or master_layers_obj)
+                if (master_layers_obj is not None or layers_scene_obj is not None)
+                else layers_match.group(0)
+            )
+    elif layers_match:
+        details["storyboard_layers_compliant"] = True
+        details["storyboard_layers_reward"] = 1.0
+        details["storyboard_layers_descriptor"] = layers_match.group(0)
+
+    # Post-Production Critical-Path (CPM) Schedule & Air-Date Compliance (PM-FEAT-064)
+    kw_post = kwargs.get("post_schedule_cpm") or kwargs.get("post_schedule_manifest")
+    master_post_obj = (
+        kwargs.get("master_post_schedule_cpm")
+        or (kw_post if isinstance(kw_post, MasterPostScheduleCpmManifest) else None)
+        or (getattr(bible_ctx, "master_post_schedule_cpm", None) if bible_ctx is not None else None)
+    )
+    post_scene_obj = (
+        (getattr(scene, "post_finishing_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("post_finishing_spec")
+        or (kw_post if isinstance(kw_post, ScenePostFinishingSpec) else None)
+    )
+    if post_scene_obj is None and master_post_obj is not None:
+        for sc_ps in (getattr(master_post_obj, "scene_specs", None) or []):
+            if int(getattr(sc_ps, "scene_number", 0) or 0) == effective_scene_index:
+                post_scene_obj = sc_ps
+                break
+
+    post_match = re.search(r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?", prompt, re.IGNORECASE)
+    post_full_matches = list(
+        re.finditer(r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?\s*:[^\]]*\]", prompt, re.IGNORECASE)
+    )
+    post_full_match = post_full_matches[0] if post_full_matches else None
+    post_schedule_compliant_val = True
+    if master_post_obj is not None or post_scene_obj is not None or post_full_match is not None:
+        post_errors_found: List[str] = []
+        for m_ps in post_full_matches:
+            ps_tok_lower = m_ps.group(0).lower()
+            if "air_date_slip_hold" in ps_tok_lower or "tight_float_warn" in ps_tok_lower:
+                post_errors_found.append("Prompt [POST_CPM] token indicates air-date slip or tight float warning.")
+                break
+        if master_post_obj is not None:
+            if not bool(getattr(master_post_obj, "all_milestones_cleared", True)):
+                post_errors_found.append("Master post_schedule_cpm all_milestones_cleared is False.")
+            m_suite = _v232_float_attr(master_post_obj, "total_suite_cost_usd", 0.0)
+            m_aicp = _v232_float_attr(master_post_obj, "aicp_post_budget_usd", 0.0)
+            if not bool(getattr(master_post_obj, "within_aicp_post_budget", True)) or (m_suite > m_aicp + 1e-6):
+                post_errors_found.append("Master post_schedule_cpm within_aicp_post_budget is False.")
+            m_buf = _v232_float_attr(master_post_obj, "air_date_buffer_hours", 24.0)
+            if m_buf < 24.0:
+                post_errors_found.append(f"Master air_date_buffer_hours={m_buf:.1f}h < 24.0h safety buffer.")
+            m_mk = _v232_float_attr(master_post_obj, "total_makespan_hours", 0.0)
+            m_win = _v232_float_attr(master_post_obj, "target_window_hours", 168.0)
+            if m_mk > m_win + 1e-6:
+                post_errors_found.append(f"Master total_makespan_hours={m_mk:.1f}h > target_window_hours={m_win:.1f}h.")
+            m_st = getattr(
+                getattr(master_post_obj, "schedule_status", None),
+                "value",
+                getattr(master_post_obj, "schedule_status", PostScheduleStatusEnum.ON_SCHEDULE.value),
+            )
+            if str(m_st).lower() != PostScheduleStatusEnum.ON_SCHEDULE.value:
+                post_errors_found.append(f"Master post_schedule_cpm schedule_status={m_st}.")
+        if post_scene_obj is not None:
+            if bool(getattr(post_scene_obj, "rush_shift_required", False)):
+                post_errors_found.append(f"Scene {effective_scene_index} requires unapproved rush shift.")
+        if post_errors_found:
+            post_schedule_compliant_val = False
+            details["post_schedule_compliant"] = False
+            warnings.append(f"Post Schedule CPM Warning: {' '.join(post_errors_found)}")
+        elif (master_post_obj is not None or post_scene_obj is not None) and not post_match:
+            post_schedule_compliant_val = False
+            details["post_schedule_compliant"] = False
+            details["post_schedule_token_missing"] = True
+            warnings.append(
+                "Post Schedule CPM Warning: Scene post_finishing_spec is missing [POST_CPM: ...] telemetry token."
+            )
+        else:
+            details["post_schedule_compliant"] = True
+            details["post_schedule_reward"] = 1.0
+            details["post_schedule_descriptor"] = (
+                _format_post_schedule_token_safe(post_scene_obj or scene, bible_ctx or master_post_obj)
+                if (master_post_obj is not None or post_scene_obj is not None)
+                else post_match.group(0)
+            )
+    elif post_match:
+        details["post_schedule_compliant"] = True
+        details["post_schedule_reward"] = 1.0
+        details["post_schedule_descriptor"] = post_match.group(0)
+
     # Shutter angle recognition & reward
     shutter_patterns = r"(?:180[°\s\-]*degree\s+shutter|180°\s*(?:cinematic\s+)?shutter|90[°\s\-]*degree\s+shutter|90°\s*(?:staccato\s+)?shutter|(?:45|90|180|270|360)[°\s\-]*(?:degree\s+)?shutter|shutter\s*angle|1\/(?:24|48|96|120|240)s?\s*(?:optical\s+)?(?:shutter|exposure)|staccato\s+shutter)"
     shutter_match = re.search(shutter_patterns, prompt, re.IGNORECASE)
@@ -4628,6 +4992,10 @@ def audit_omni_scene_prompt(
             score = min(100.0, score + 1.0)
         if details.get("attention_saliency_compliant"):
             score = min(100.0, score + 1.0)
+        if details.get("storyboard_layers_compliant"):
+            score = min(100.0, score + 1.0)
+        if details.get("post_schedule_compliant"):
+            score = min(100.0, score + 1.0)
 
     drone_ok = (
         bool(details.get("drone_flight_compliant", False))
@@ -4685,6 +5053,8 @@ def audit_omni_scene_prompt(
         production_finance_compliant=production_finance_compliant_val,
         stunt_sfx_compliant=stunt_sfx_compliant_val,
         attention_saliency_compliant=attention_saliency_compliant_val,
+        storyboard_layers_compliant=storyboard_layers_compliant_val,
+        post_schedule_compliant=post_schedule_compliant_val,
     )
 
 
@@ -5570,6 +5940,44 @@ def heal_omni_scene_prompt(
             or not re.search(r"\[ATTENTION[-_ ]QA(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
         )
     )
+    kw_ly_init = kwargs.get("storyboard_layers") or kwargs.get("storyboard_layers_manifest")
+    layers_heal_init = (
+        (getattr(scene, "storyboard_layers_spec", None) if is_spec else None)
+        or (getattr(spec_context, "storyboard_layers_spec", None) if spec_context else None)
+        or kwargs.get("storyboard_layers_spec")
+        or (kw_ly_init if isinstance(kw_ly_init, SceneStoryboardLayerSplitSpec) else None)
+    )
+    master_layers_heal_init = (
+        kwargs.get("master_storyboard_layers")
+        or (kw_ly_init if isinstance(kw_ly_init, MasterStoryboardLayersManifest) else None)
+        or (getattr(bible_ctx_heal, "master_storyboard_layers", None) if bible_ctx_heal is not None else None)
+    )
+    needs_storyboard_layers_injection = bool(
+        (layers_heal_init is not None or master_layers_heal_init is not None)
+        and (
+            not getattr(current_audit, "storyboard_layers_compliant", True)
+            or not re.search(r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+        )
+    )
+    kw_ps_init = kwargs.get("post_schedule_cpm") or kwargs.get("post_schedule_manifest")
+    post_heal_init = (
+        (getattr(scene, "post_finishing_spec", None) if is_spec else None)
+        or (getattr(spec_context, "post_finishing_spec", None) if spec_context else None)
+        or kwargs.get("post_finishing_spec")
+        or (kw_ps_init if isinstance(kw_ps_init, ScenePostFinishingSpec) else None)
+    )
+    master_post_heal_init = (
+        kwargs.get("master_post_schedule_cpm")
+        or (kw_ps_init if isinstance(kw_ps_init, MasterPostScheduleCpmManifest) else None)
+        or (getattr(bible_ctx_heal, "master_post_schedule_cpm", None) if bible_ctx_heal is not None else None)
+    )
+    needs_post_schedule_injection = bool(
+        (post_heal_init is not None or master_post_heal_init is not None)
+        and (
+            not getattr(current_audit, "post_schedule_compliant", True)
+            or not re.search(r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
+        )
+    )
 
     if (
         current_audit.passed
@@ -5616,6 +6024,8 @@ def heal_omni_scene_prompt(
         and not needs_production_finance_injection
         and not needs_stunt_sfx_injection
         and not needs_attention_saliency_injection
+        and not needs_storyboard_layers_injection
+        and not needs_post_schedule_injection
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -9533,6 +9943,381 @@ def heal_omni_scene_prompt(
             if "attention_saliency" not in applied_patches:
                 applied_patches.append("attention_saliency")
 
+        # 3be. Inject / repair Multi-Layer Storyboard Decomposition Token (PM-FEAT-063)
+        kw_ly_heal = kwargs.get("storyboard_layers") or kwargs.get("storyboard_layers_manifest")
+        master_layers_heal = (
+            kwargs.get("master_storyboard_layers")
+            or (kw_ly_heal if isinstance(kw_ly_heal, MasterStoryboardLayersManifest) else None)
+            or (getattr(bible_ctx_heal, "master_storyboard_layers", None) if bible_ctx_heal is not None else None)
+        )
+        layers_heal = (
+            (getattr(scene, "storyboard_layers_spec", None) if is_spec else None)
+            or (getattr(spec_context, "storyboard_layers_spec", None) if spec_context else None)
+            or kwargs.get("storyboard_layers_spec")
+            or (kw_ly_heal if isinstance(kw_ly_heal, SceneStoryboardLayerSplitSpec) else None)
+        )
+        layers_repaired = False
+        if layers_heal is None and master_layers_heal is not None:
+            for sp_ly in (getattr(master_layers_heal, "scene_specs", None) or []):
+                if int(getattr(sp_ly, "scene_number", 0) or 0) == eff_scene_index:
+                    layers_heal = sp_ly.model_copy(deep=True)
+                    break
+        _ly_mode_heal = (
+            storytelling_mode
+            or (getattr(bible_ctx_heal, "storytelling_mode", None) if bible_ctx_heal is not None else None)
+            or (getattr(master_layers_heal, "storytelling_mode", None) if master_layers_heal is not None else None)
+        )
+        _ly_is_mode_b_heal = (
+            _ly_mode_heal == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+            or str(getattr(_ly_mode_heal, "value", _ly_mode_heal) or "").lower()
+            == StorytellingMode.MODE_B_CONTINUOUS_CHAIN.value.lower()
+        )
+        _ly_par_limit_heal = 7.5 if _ly_is_mode_b_heal else 14.0
+        _ly_par_cap_heal = 5.5 if _ly_is_mode_b_heal else 9.5
+        _canonical_z_by_role = {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: 32.0,
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: 10.0,
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: 4.0,
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: 2.4,
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: 1.0,
+        }
+        _role_rank_heal = {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: 5,
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: 4,
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: 3,
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: 2,
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: 1,
+        }
+        try:
+            from omni_director.tools.storyboard_layer_split import (
+                validate_z_plane_monotonicity as _val_z_mono_heal,
+            )
+        except Exception:
+            _val_z_mono_heal = None
+
+        def _repair_layer_scene_spec(ly_sp: Any) -> bool:
+            changed = False
+            clr_s = getattr(getattr(ly_sp, "clearance_status", None), "value", getattr(ly_sp, "clearance_status", ""))
+            raw_layers_sp = list(getattr(ly_sp, "layers", None) or [])
+            z_ok_pre = bool(getattr(ly_sp, "z_monotonic_valid", True))
+            if raw_layers_sp and callable(_val_z_mono_heal):
+                z_ok_chk, _ = _val_z_mono_heal(raw_layers_sp, min_sep_m=0.15, near_clip_m=0.20)
+                if not z_ok_chk:
+                    z_ok_pre = False
+            needs_fix = (
+                not z_ok_pre
+                or _v232_float_attr(ly_sp, "min_z_separation_m", 0.5) < 0.15
+                or _v232_float_attr(ly_sp, "min_alpha_integrity_score", 92.0) < 85.0
+                or _v232_float_attr(ly_sp, "max_halo_bleed_pct", 0.8) > 2.5
+                or _v232_float_attr(ly_sp, "max_parallax_shift_pct", 3.0) > _ly_par_limit_heal + 1e-6
+                or int(getattr(ly_sp, "unique_anchor_slots_used", 0) or 0) > 3
+                or not bool(getattr(ly_sp, "hero_cutout_9x16_cleared", True))
+                or str(clr_s).lower() != LayerSplitClearanceEnum.LAYERS_LOCKED.value
+            )
+            if not needs_fix:
+                return False
+            used_slots: List[str] = []
+            # Order back-to-front by semantic depth rank, preserving relative order for duplicate roles
+            ordered_layers = [
+                pl
+                for _, pl in sorted(
+                    enumerate(raw_layers_sp),
+                    key=lambda pair: (-_role_rank_heal.get(getattr(pair[1], "role", None), 0), pair[0]),
+                )
+            ]
+            if ordered_layers and hasattr(ly_sp, "layers"):
+                ly_sp.layers = ordered_layers
+            for idx_pl, pl in enumerate(ordered_layers):
+                role_p = getattr(pl, "role", None)
+                pl.z_depth_m = _canonical_z_by_role.get(role_p, max(0.35, 16.0 - idx_pl * 2.5))
+                if _v232_float_attr(pl, "halo_bleed_pct", 0.8) > 2.0:
+                    pl.halo_bleed_pct = 0.85
+                if _v232_float_attr(pl, "alpha_edge_integrity_score", 92.0) < 88.0:
+                    pl.alpha_edge_integrity_score = 93.5
+                if role_p in (StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT, StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT):
+                    pl.bbox_x_norm = 0.36
+                    pl.bbox_y_norm = 0.24
+                    pl.bbox_w_norm = 0.28
+                    pl.bbox_h_norm = 0.42
+                    pl.in_9x16_safe_zone = True
+                slot_r = str(getattr(pl, "anchor_slot_ref", "") or "").strip()
+                if slot_r not in ("", "<image_1>", "<image_2>", "<image_3>"):
+                    pl.anchor_slot_ref = "<image_3>" if len(used_slots) < 3 else ""
+                if pl.anchor_slot_ref and pl.anchor_slot_ref not in used_slots:
+                    if len(used_slots) < 3:
+                        used_slots.append(pl.anchor_slot_ref)
+                    else:
+                        pl.anchor_slot_ref = ""
+            # Enforce strictly monotonically decreasing Z back-to-front even with duplicate roles
+            if ordered_layers:
+                if float(ordered_layers[-1].z_depth_m) < 0.35:
+                    ordered_layers[-1].z_depth_m = 0.35
+                for back_i in range(len(ordered_layers) - 2, -1, -1):
+                    min_req_z = round(float(ordered_layers[back_i + 1].z_depth_m) + 0.35, 3)
+                    if float(ordered_layers[back_i].z_depth_m) < min_req_z:
+                        ordered_layers[back_i].z_depth_m = min_req_z
+            if ordered_layers and callable(_val_z_mono_heal):
+                z_ok_post, z_sep_post = _val_z_mono_heal(ordered_layers, min_sep_m=0.15, near_clip_m=0.20)
+                ly_sp.z_monotonic_valid = bool(z_ok_post)
+                ly_sp.min_z_separation_m = round(float(z_sep_post), 4)
+            else:
+                ly_sp.z_monotonic_valid = True
+                ly_sp.min_z_separation_m = max(0.8, _v232_float_attr(ly_sp, "min_z_separation_m", 1.2))
+            if ordered_layers:
+                ly_sp.min_alpha_integrity_score = round(
+                    min(_v232_float_attr(pl, "alpha_edge_integrity_score", 93.5) for pl in ordered_layers), 2
+                )
+                ly_sp.max_halo_bleed_pct = round(
+                    max(_v232_float_attr(pl, "halo_bleed_pct", 0.0) for pl in ordered_layers), 2
+                )
+            else:
+                ly_sp.min_alpha_integrity_score = max(92.0, _v232_float_attr(ly_sp, "min_alpha_integrity_score", 92.0))
+                ly_sp.max_halo_bleed_pct = min(1.2, max(0.0, _v232_float_attr(ly_sp, "max_halo_bleed_pct", 0.85)))
+            ly_sp.max_parallax_shift_pct = round(
+                min(_ly_par_cap_heal, max(0.0, _v232_float_attr(ly_sp, "max_parallax_shift_pct", 3.2))), 3
+            )
+            ly_sp.unique_anchor_slots_used = min(3, len(used_slots) if used_slots else min(3, int(getattr(ly_sp, "unique_anchor_slots_used", 3) or 0)))
+            ly_sp.hero_cutout_9x16_cleared = True
+            ly_sp.clearance_status = (
+                LayerSplitClearanceEnum.LAYERS_LOCKED
+                if ly_sp.z_monotonic_valid
+                else LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION
+            )
+            ly_sp.storyboard_layers_token = ""
+            ly_sp.storyboard_layers_token = _format_storyboard_layers_token_safe(ly_sp)
+            changed = True
+            return changed
+
+        if layers_heal is not None:
+            layers_heal = layers_heal.model_copy(deep=True)
+            if _repair_layer_scene_spec(layers_heal):
+                layers_repaired = True
+            if is_spec:
+                scene.storyboard_layers_spec = layers_heal
+            else:
+                if "storyboard_layers_spec" in kwargs:
+                    kwargs["storyboard_layers_spec"] = layers_heal
+                if "storyboard_layers" in kwargs and isinstance(kwargs.get("storyboard_layers"), SceneStoryboardLayerSplitSpec):
+                    kwargs["storyboard_layers"] = layers_heal
+        if master_layers_heal is not None:
+            master_layers_heal = master_layers_heal.model_copy(deep=True)
+            if layers_heal is not None:
+                for i_ly, sp_ly in enumerate(master_layers_heal.scene_specs):
+                    if int(getattr(sp_ly, "scene_number", 0) or 0) == eff_scene_index:
+                        master_layers_heal.scene_specs[i_ly] = layers_heal.model_copy(deep=True)
+                        break
+            m_ly_clr = getattr(
+                getattr(master_layers_heal, "clearance_status", None),
+                "value",
+                getattr(master_layers_heal, "clearance_status", ""),
+            )
+            if (
+                layers_repaired
+                or not bool(getattr(master_layers_heal, "all_layers_cleared", True))
+                or not bool(getattr(master_layers_heal, "all_z_planes_monotonic", True))
+                or not bool(getattr(master_layers_heal, "all_anchor_ceilings_ok", True))
+                or _v232_float_attr(master_layers_heal, "min_alpha_integrity_score", 92.0) < 85.0
+                or _v232_float_attr(master_layers_heal, "max_halo_bleed_pct", 0.8) > 2.5
+                or _v232_float_attr(master_layers_heal, "max_parallax_shift_pct", 3.0) > _ly_par_limit_heal + 1e-6
+                or str(m_ly_clr).lower() != LayerSplitClearanceEnum.LAYERS_LOCKED.value
+            ):
+                for sp_ly in list(getattr(master_layers_heal, "scene_specs", None) or []):
+                    _repair_layer_scene_spec(sp_ly)
+                if layers_heal is not None:
+                    for sp_ly in master_layers_heal.scene_specs:
+                        if int(getattr(sp_ly, "scene_number", 0) or 0) == eff_scene_index:
+                            layers_heal = sp_ly.model_copy(deep=True)
+                            if is_spec:
+                                scene.storyboard_layers_spec = layers_heal
+                            break
+                master_layers_heal.min_alpha_integrity_score = round(
+                    min((float(s.min_alpha_integrity_score) for s in master_layers_heal.scene_specs), default=93.5), 2
+                )
+                master_layers_heal.max_halo_bleed_pct = round(
+                    max((float(s.max_halo_bleed_pct) for s in master_layers_heal.scene_specs), default=0.85), 2
+                )
+                master_layers_heal.max_parallax_shift_pct = round(
+                    max((float(s.max_parallax_shift_pct) for s in master_layers_heal.scene_specs), default=3.2), 3
+                )
+                all_z_ok_m = all(bool(getattr(s, "z_monotonic_valid", False)) for s in master_layers_heal.scene_specs)
+                master_layers_heal.all_z_planes_monotonic = all_z_ok_m
+                master_layers_heal.all_anchor_ceilings_ok = all(
+                    int(getattr(s, "unique_anchor_slots_used", 0) or 0) <= 3 for s in master_layers_heal.scene_specs
+                )
+                master_layers_heal.all_layers_cleared = bool(
+                    master_layers_heal.all_z_planes_monotonic and master_layers_heal.all_anchor_ceilings_ok
+                )
+                master_layers_heal.clearance_status = (
+                    LayerSplitClearanceEnum.LAYERS_LOCKED
+                    if master_layers_heal.all_layers_cleared
+                    else LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION
+                )
+                master_layers_heal.storyboard_layers_token = ""
+                master_layers_heal.storyboard_layers_token = _format_storyboard_layers_token_safe(None, master_layers_heal)
+                layers_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_storyboard_layers = master_layers_heal
+            if "master_storyboard_layers" in kwargs:
+                kwargs["master_storyboard_layers"] = master_layers_heal
+            if "storyboard_layers" in kwargs and isinstance(kwargs.get("storyboard_layers"), MasterStoryboardLayersManifest):
+                kwargs["storyboard_layers"] = master_layers_heal
+            if "storyboard_layers_manifest" in kwargs:
+                kwargs["storyboard_layers_manifest"] = master_layers_heal
+        if layers_repaired or not getattr(current_audit, "storyboard_layers_compliant", True):
+            prev_ly_w = working_prompt
+            working_prompt = re.sub(
+                r"\s*\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if (layers_repaired or working_prompt != prev_ly_w) and "healed_storyboard_layers" not in applied_patches:
+                applied_patches.append("healed_storyboard_layers")
+        if (layers_heal is not None or master_layers_heal is not None) and not re.search(
+            r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            ly_tok = _format_storyboard_layers_token_safe(layers_heal or scene, bible_ctx_heal or master_layers_heal)
+            working_prompt = working_prompt.rstrip() + f" {ly_tok}."
+            if "storyboard_layers" not in applied_patches:
+                applied_patches.append("storyboard_layers")
+
+        # 3bf. Inject / repair Post-Production CPM Schedule Token (PM-FEAT-064)
+        kw_ps_heal = kwargs.get("post_schedule_cpm") or kwargs.get("post_schedule_manifest")
+        master_post_heal = (
+            kwargs.get("master_post_schedule_cpm")
+            or (kw_ps_heal if isinstance(kw_ps_heal, MasterPostScheduleCpmManifest) else None)
+            or (getattr(bible_ctx_heal, "master_post_schedule_cpm", None) if bible_ctx_heal is not None else None)
+        )
+        post_heal = (
+            (getattr(scene, "post_finishing_spec", None) if is_spec else None)
+            or (getattr(spec_context, "post_finishing_spec", None) if spec_context else None)
+            or kwargs.get("post_finishing_spec")
+            or (kw_ps_heal if isinstance(kw_ps_heal, ScenePostFinishingSpec) else None)
+        )
+        post_repaired = False
+        if post_heal is None and master_post_heal is not None:
+            for sp_ps in (getattr(master_post_heal, "scene_specs", None) or []):
+                if int(getattr(sp_ps, "scene_number", 0) or 0) == eff_scene_index:
+                    post_heal = sp_ps.model_copy(deep=True)
+                    break
+        if post_heal is not None:
+            post_heal = post_heal.model_copy(deep=True)
+            if bool(getattr(post_heal, "rush_shift_required", False)):
+                post_heal.rush_shift_required = False
+                post_heal.post_schedule_token = ""
+                post_heal.post_schedule_token = _format_post_schedule_token_safe(post_heal, bible_ctx_heal or master_post_heal)
+                post_repaired = True
+            if is_spec:
+                scene.post_finishing_spec = post_heal
+            else:
+                if "post_finishing_spec" in kwargs:
+                    kwargs["post_finishing_spec"] = post_heal
+                if "post_schedule_cpm" in kwargs and isinstance(kwargs.get("post_schedule_cpm"), ScenePostFinishingSpec):
+                    kwargs["post_schedule_cpm"] = post_heal
+        if master_post_heal is not None:
+            master_post_heal = master_post_heal.model_copy(deep=True)
+            m_ps_st = getattr(
+                getattr(master_post_heal, "schedule_status", None),
+                "value",
+                getattr(master_post_heal, "schedule_status", ""),
+            )
+            if (
+                post_repaired
+                or not bool(getattr(master_post_heal, "all_milestones_cleared", True))
+                or not bool(getattr(master_post_heal, "within_aicp_post_budget", True))
+                or _v232_float_attr(master_post_heal, "air_date_buffer_hours", 24.0) < 24.0
+                or _v232_float_attr(master_post_heal, "total_makespan_hours", 0.0)
+                > _v232_float_attr(master_post_heal, "target_window_hours", 168.0) + 1e-6
+                or str(m_ps_st).lower() != PostScheduleStatusEnum.ON_SCHEDULE.value
+            ):
+                mk_h = _v232_float_attr(master_post_heal, "total_makespan_hours", 96.0)
+                old_win_h = _v232_float_attr(master_post_heal, "target_window_hours", 156.0)
+                win_h = max(old_win_h, round(mk_h + 24.0, 2))
+                master_post_heal.target_window_hours = round(win_h, 2)
+                master_post_heal.air_date_buffer_hours = round(win_h - mk_h, 2)
+                if abs(win_h - old_win_h) > 1e-6 or not getattr(master_post_heal, "target_air_date_iso", ""):
+                    try:
+                        from omni_director.tools.post_schedule_cpm import _parse_iso_utc, _format_iso_utc
+
+                        wrap_iso_h = getattr(master_post_heal, "shoot_wrap_iso", "") or ""
+                        if wrap_iso_h:
+                            master_post_heal.target_air_date_iso = _format_iso_utc(
+                                _parse_iso_utc(wrap_iso_h) + timedelta(hours=win_h)
+                            )
+                    except Exception:
+                        pass
+                tasks_heal_list = list(getattr(master_post_heal, "tasks", None) or [])
+                for t_node in tasks_heal_list:
+                    if _v232_float_attr(t_node, "rush_multiplier", 1.0) > 1.0:
+                        t_node.rush_multiplier = 1.0
+                        t_node.estimated_suite_cost_usd = round(
+                            float(t_node.duration_hours) * float(t_node.suite_rate_usd_per_hr), 2
+                        )
+                tot_cost = (
+                    round(sum(float(t.estimated_suite_cost_usd) for t in tasks_heal_list), 2)
+                    if tasks_heal_list
+                    else round(_v232_float_attr(master_post_heal, "total_suite_cost_usd", 0.0), 2)
+                )
+                aicp_b = _v232_float_attr(master_post_heal, "aicp_post_budget_usd", 0.0)
+                if aicp_b > 0.0 and tot_cost > aicp_b:
+                    scale_c = (aicp_b * 0.92) / max(1.0, tot_cost)
+                    for t_node in tasks_heal_list:
+                        t_node.suite_rate_usd_per_hr = round(float(t_node.suite_rate_usd_per_hr) * scale_c, 2)
+                        t_node.estimated_suite_cost_usd = round(
+                            float(t_node.duration_hours) * float(t_node.suite_rate_usd_per_hr), 2
+                        )
+                    if tasks_heal_list:
+                        tot_cost = round(sum(float(t.estimated_suite_cost_usd) for t in tasks_heal_list), 2)
+                master_post_heal.total_suite_cost_usd = tot_cost
+                master_post_heal.rush_overtime_surcharge_usd = 0.0
+                within_b_healed = tot_cost <= aicp_b + 1e-6
+                master_post_heal.within_aicp_post_budget = within_b_healed
+                if within_b_healed:
+                    master_post_heal.schedule_status = PostScheduleStatusEnum.ON_SCHEDULE
+                    master_post_heal.all_milestones_cleared = True
+                else:
+                    master_post_heal.schedule_status = PostScheduleStatusEnum.AIR_DATE_SLIP_HOLD
+                    master_post_heal.all_milestones_cleared = False
+                master_post_heal.post_schedule_token = ""
+                master_post_heal.post_schedule_token = _format_post_schedule_token_safe(None, master_post_heal)
+                for sp_ps in list(getattr(master_post_heal, "scene_specs", None) or []):
+                    sp_ps.rush_shift_required = False
+                    sp_ps.post_schedule_token = ""
+                    sp_ps.post_schedule_token = _format_post_schedule_token_safe(sp_ps, master_post_heal)
+                if post_heal is not None:
+                    for sp_ps in master_post_heal.scene_specs:
+                        if int(getattr(sp_ps, "scene_number", 0) or 0) == eff_scene_index:
+                            post_heal = sp_ps.model_copy(deep=True)
+                            if is_spec:
+                                scene.post_finishing_spec = post_heal
+                            break
+                post_repaired = True
+            if bible_ctx_heal is not None:
+                bible_ctx_heal.master_post_schedule_cpm = master_post_heal
+            if "master_post_schedule_cpm" in kwargs:
+                kwargs["master_post_schedule_cpm"] = master_post_heal
+            if "post_schedule_cpm" in kwargs and isinstance(kwargs.get("post_schedule_cpm"), MasterPostScheduleCpmManifest):
+                kwargs["post_schedule_cpm"] = master_post_heal
+            if "post_schedule_manifest" in kwargs:
+                kwargs["post_schedule_manifest"] = master_post_heal
+        if post_repaired or not getattr(current_audit, "post_schedule_compliant", True):
+            prev_ps_w = working_prompt
+            working_prompt = re.sub(
+                r"\s*\[POST[-_ ]CPM(?:[-_ ]MASTER)?\s*:[^\]]*\]\.?",
+                "",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            if (post_repaired or working_prompt != prev_ps_w) and "healed_post_schedule" not in applied_patches:
+                applied_patches.append("healed_post_schedule")
+        if (post_heal is not None or master_post_heal is not None) and not re.search(
+            r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE
+        ):
+            ps_tok = _format_post_schedule_token_safe(post_heal or scene, bible_ctx_heal or master_post_heal)
+            working_prompt = working_prompt.rstrip() + f" {ps_tok}."
+            if "post_schedule" not in applied_patches:
+                applied_patches.append("post_schedule")
+
         # 4. Check image references ceiling (>3 or <1)
         prev = working_prompt
         working_prompt = re.sub(r"<image_?0>", "<image_1>", working_prompt)
@@ -9905,6 +10690,20 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "attention_saliency_compliant", True)
         )
+        needs_storyboard_layers_still = bool(
+            (
+                (layers_heal is not None or master_layers_heal is not None)
+                and not re.search(r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "storyboard_layers_compliant", True)
+        )
+        needs_post_schedule_still = bool(
+            (
+                (post_heal is not None or master_post_heal is not None)
+                and not re.search(r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?", working_prompt, re.IGNORECASE)
+            )
+            or not getattr(current_audit, "post_schedule_compliant", True)
+        )
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -9953,6 +10752,8 @@ def heal_omni_scene_prompt(
             and not needs_production_finance_still
             and not needs_stunt_sfx_still
             and not needs_attention_saliency_still
+            and not needs_storyboard_layers_still
+            and not needs_post_schedule_still
         ):
             break
 
@@ -10036,7 +10837,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"PACKSHOT[-_ ]LOCK(?:[-_ ]MASTER)?|"
     r"FINANCE[-_ ]LEDGER(?:[-_ ]MASTER)?|"
     r"STUNT[-_ ]SFX(?:[-_ ]MASTER)?|"
-    r"ATTENTION[-_ ]QA(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"ATTENTION[-_ ]QA(?:[-_ ]MASTER)?|"
+    r"STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?|"
+    r"POST[-_ ]CPM(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

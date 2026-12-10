@@ -1,8 +1,10 @@
-# Golden Production Bibles & Prompt Suites (2026 Edition)
+# Golden Production Bibles & Prompt Suites (2026 Edition — `v2.32.0`)
 
-This reference contains the complete, battle-tested production bibles, prompt suites, sonic blueprints, and extension chains for two benchmark commercial productions:
+This reference contains the complete, battle-tested production bibles, prompt suites, sonic blueprints, extension chains, and canonical showcase matrices for commercial and narrative productions:
 1. **IKEA ASMR 2.0: "The Living Room Unfolds"** (Mode A Parallel Multi-Scene Cut)
 2. **SEPHORA London Pulse 2.0: "Midnight Velvet"** (Mode A Parallel Montage & Mode B 40-Second Continuous Extension Chain)
+3. **The 10 Canonical Showcase Bundles Matrix (`v2.32.0`)** (Audited daily by `scripts/run_daily_council.py`)
+4. **Nano Banana (`gemini-3-pro-image`) Layer-Splitting & Layered Editable SVG for Multi-Market DCO (`PM-FEAT-063`)**
 
 ---
 
@@ -11,6 +13,7 @@ This reference contains the complete, battle-tested production bibles, prompt su
 ### 1.1 Production Dossier
 - **Client**: IKEA Commercial Sizzle
 - **Regime**: `Regime 2: High-Kinetic & Precision Commercial`
+- **Domain Archetype**: `architectural_sanctuary` / `culinary_asmr`
 - **Storytelling Mode**: `Mode A: Parallel Multi-Scene Cut (Montage)`
 - **Aspect Ratio**: `16:9 Cinema Widescreen`
 - **Total Runtime**: 32 Seconds (4 Scenes $\times$ 8 Seconds)
@@ -152,6 +155,7 @@ This reference contains the complete, battle-tested production bibles, prompt su
 ### 2.1 Production Dossier
 - **Client**: SEPHORA Flagship Launch
 - **Regime**: `Regime 2: High-Kinetic & Precision Commercial`
+- **Domain Archetype**: `luxury_fashion`
 - **Exhibition Canvas**: `9:16 Vertical Reel` (Mobile, Storefront Totems)
 - **Runtime**: 32 Seconds (Mode A Montage) / 40 Seconds (Mode B Continuous Oner)
 - **Logline**: A high-octane fashion collision through rainy midnight Soho, where two avant-garde models strut from London street grit into a gleaming SEPHORA flagship, culminating in a hero product lock.
@@ -178,28 +182,60 @@ A tracking 9:16 vertical Steadicam shot moves backward at a rapid walking pace 2
 The vertical 9:16 camera executes a rapid, stabilized punch-in push of 60 centimeters directly toward the iconic black-and-white striped SEPHORA bag held firmly in Maya's gloved hand at chest height. Filmed at real-time 1.0x speed, the bag from <image_3> swings into the exact center of the vertical frame: its braided black rope handles are taut, its folded paper gussets are crisp and unwrinkled, and the embossed black SEPHORA typography is rendered in tack-sharp macro clarity. In the background, the glowing store portal and the wet London night street dissolve into beautiful out-of-focus bokeh circles. At exactly second 30, all motion abruptly halts into a pristine, high-resolution editorial freeze-frame on the bag, holding dead-still for the final two seconds with zero text distortion and zero geometric warping. Synchronized audio reaches its climax as the UK Garage track hits a massive final snare and bass drop, instantly cutting to absolute dead silence punctuated only by a single, crisp, mechanical 'SNAP' sound effect as the frame freezes, with a faint, luxurious reverb tail decaying into the silence.
 ```
 
----
-
-## 3. Mode B: Continuous 40-Second Extension Chain (SEPHORA Oner)
+### 2.3 Mode B: Continuous 40-Second Extension Chain (SEPHORA Oner)
 
 Mode B utilizes Gemini Omni's native `previous_interaction_id` chaining to deliver an unbroken 40-second continuous oner without cuts:
 
-### Turn 0: Base Clip (00:00 - 00:10) — The Soho Approach
+#### Turn 0: Base Clip (00:00 - 00:10) — The Soho Approach
 ```text
 A 10-second continuous 9:16 vertical tracking shot glides backward at natural 1.0x real-time speed ahead of Model Maya, who struts down a rain-slicked Soho cobblestone avenue at midnight. Maya wears a high-gloss scarlet-red patent trench coat with metallic stiletto boots, her eyes adorned with vivid holographic emerald eyeshadow matching <image_1>. Neon signage from vintage clubs reflects across the wet asphalt as an iconic red London bus streaks past in the background. Maya approaches the glowing glass facade of a SEPHORA flagship, her heels clicking crisply against the stones. The camera holds a steady 2-meter distance at chest height with subtle Steadicam breathing. One continuous unbroken shot, no jump cuts, no time-ramping. Synchronized diegetic audio features rhythmic stiletto clicks, wet tire hisses, city rain mist, and a skipping 138 BPM UK Garage drum rhythm, ending as Maya extends her hand to push open the store entrance.
 ```
 
-### Turn 1: Extension Turn 1 (+10s, 00:10 - 00:20) — The Store Transition
+#### Turn 1: Extension Turn 1 (+10s, 00:10 - 00:20) — The Store Transition
 ```text
 The camera continues backward in one unbroken continuous shot through the opening glass doors as Maya struts inside without missing a beat, maintaining identical scarlet patent trench styling and physical pacing from the preceding interaction. The lighting shifts dynamically from wet moody London night into brilliant 5600K diffused beauty lighting bouncing off black-lacquered mirrored aisles. Model Kaelen, wearing a tailored charcoal blazer with chalk-white striped cuffs matching <image_2>, steps smoothly into frame alongside her. Kaelen flicks open a gold lipstick case with a crisp mechanical snap, smiling as Maya whispers: "London, wake up." The 138 BPM music drops into a heavy Moog bassline as both models strut in side-by-side synchronization down the central cosmetics corridor. One continuous shot, no jump cuts, no morphing. Synchronized audio seamlessly blends the pneumatic door whoosh, magnetic lipstick snap, and driving bassline.
 ```
 
-### Turn 2: Extension Turn 2 (+10s, 00:20 - 00:30) — The Product Flourish
+#### Turn 2: Extension Turn 2 (+10s, 00:20 - 00:30) — The Product Flourish
 ```text
 The camera continues its unbroken vertical tracking movement, arcing 45 degrees to frame Maya from a low-angle three-quarter perspective as she reaches a central vanity display. In one fluid motion without stopping her stride, she picks up the iconic black-and-white striped SEPHORA shopping bag by its braided black rope handles. The bag swings forward in a controlled arc, its sharp paper folds and clean monochrome stripes catching the overhead beauty lights with pristine geometric rigidity. Kaelen pivots smoothly in the background, examining a shimmering powder compact. The bassline builds with intense white-noise risers and syncopated snare rolls. One continuous shot, no jump cuts.
 ```
 
-### Turn 3: Extension Turn 3 (+10s, 00:30 - 00:40) — The Climactic Hero Lock
+#### Turn 3: Extension Turn 3 (+10s, 00:30 - 00:40) — The Climactic Hero Lock
 ```text
 The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag, locking the embossed brand logo dead-center in the vertical frame. Maya holds the bag firmly at chest height as she reaches the outdoor threshold once more, glancing over her shoulder directly into the lens. At second 38, all motion snaps into an immaculate high-fashion freeze-frame on the crisp bag, with Maya's scarlet trench and the glowing store interior blurring into lush bokeh behind. Synchronized audio hits a climactic percussion impact and cuts instantly to dead silence, leaving only a single crisp 'SNAP' and a faint decaying sub-bass hum. One continuous shot, no jump cuts.
 ```
+
+---
+
+## 3. The 10 Canonical Showcase Bundles Matrix (`v2.32.0`)
+
+All 10 canonical showcase bundles are audited daily by `scripts/run_daily_council.py` to verify that every commercial archetype, storytelling mode, aspect ratio, and NLE department meets the $\ge 90.0/100$ council quality gate:
+
+| # | Bundle Identifier | Directory Path | Preset / Archetype | Canvas | Mode | Commercial Profile & Benchmark |
+|---|---|---|---|---|---|---|
+| 1 | `ikea_asmr_2_0` | `examples/ikea_asmr_2_0` | `ikea-asmr`<br>(`architectural_sanctuary`) | 16:9 | Mode A (32s) | Flat-pack self-assembly, rigid Scandinavian furniture geometry, hyper-tactile ASMR foley. |
+| 2 | `sephora_pulse_2_0` | `examples/sephora_pulse_2_0` | `sephora-pulse`<br>(`luxury_fashion`) | 9:16 | Mode A (32s) | Neon Soho night, Steadicam runway strut, cosmetic product interaction, 138 BPM UK Garage. |
+| 3 | `sephora_extension_40s_2_0` | `examples/sephora_extension_40s_2_0` | `sephora-extension-40s`<br>(`luxury_fashion`) | 9:16 | Mode B (40s) | Unbroken 4-turn continuous oner via Gemini Omni chaining; seamless store infiltration and bag lock. |
+| 4 | `kinetic_fabric_2_0` | `examples/kinetic_fabric_2_0` | `kinetic-fabric`<br>(`kinetic_action`) | 16:9 | Mode A (32s) | Aerodynamic textile physics, high-speed athlete movement, wind tunnel particles, tactile fabric tension. |
+| 5 | `sephora_london_pulse_2_0` | `examples/sephora_london_pulse_2_0` | `sephora-london-pulse`<br>(`luxury_fashion`) | 9:16 | Mode A (32s) | Flagship retail storefront vertical totem sizzle with dual-subject high-contrast wardrobe polarity. |
+| 6 | `cyberpunk_noir_2_0` | `examples/cyberpunk_noir_2_0` | `automotive-robotics`<br>(`automotive_robotics`) | 16:9 | Mode A (32s) | Wet-down neon metropolis, autonomous pursuit vehicle, high-g drift kinematics, engine sub-bass. |
+| 7 | `solarpunk_utopia_2_0` | `examples/solarpunk_utopia_2_0` | `architectural-sanctuary`<br>(`architectural_sanctuary`) | 16:9 | Mode A (32s) | Biophilic solar high-rise, diffuse greenhouse morning light, organic timber curves, ambient natural score. |
+| 8 | `minimalist_luxury_2_0` | `examples/minimalist_luxury_2_0` | `luxury-fashion`<br>(`luxury_fashion`) | 9:16 | Mode A (32s) | Paris haute couture salon, monochrome architectural symmetry, silk drape fluidics, macro jewelry optics. |
+| 9 | `culinary_matcha_asmr_2_0` | `examples/culinary_matcha_asmr_2_0` | `culinary-asmr`<br>(`culinary_asmr`) | 16:9 | Mode A (32s) | Kyoto chado ceremony, bamboo whisk froth ASMR, ceramic micro-texture, velvet green liquid viscosity. |
+| 10 | `quantum_silicon_2_0` | `examples/quantum_silicon_2_0` | `tech-hardware`<br>(`tech_hardware`) | 16:9 | Mode A (32s) | Cryogenic sub-Kelvin processor chamber, gold-plated coaxial wiring, laser alignment, microscopic wafer scale. |
+
+---
+
+## 4. Nano Banana (`gemini-3-pro-image`) Layer-Splitting & Layered Editable SVG for Multi-Market DCO (`PM-FEAT-063`)
+
+In commercial advertising across Sephora and IKEA, regional delivery requires generating dozens of localized variants across currencies, legal disclaimers, price points, and copy while preserving identical brand aesthetics and packshot fidelity.
+
+Powered by the strictly approved **`gemini-3-pro-image`** runtime model (`PM-FEAT-063`), Nano Banana's **Layer Splitting** and **Layered Editable SVG** pipeline transforms Dynamic Creative Optimization (DCO):
+
+1. **Zero-Re-Render Copy & Pricing Swaps**:
+   - For **SEPHORA Packshots**: Nano Banana (`gemini-3-pro-image`) decomposes the approved Hero Packshot into discrete layers: *Background Store Bokeh*, *Hero Lipstick Tube*, *Graphic Shadow / Reflection*, and *Live Text Overlay*.
+   - Localizing from the UK (£32, "London, wake up") to France (38€, "Paris, réveille-toi") or Japan (¥5,200, "東京、目覚めて") modifies only the live `<text>` elements in the layered SVG without re-rendering pixels. The physical lipstick tube, gold metallic finish, and cast reflections remain pixel-identical, eliminating generative hallucination or product drift across markets.
+2. **Clean Background Plates via Occluded-Pixel Inpainting**:
+   - For **IKEA Flat-Pack DCO**: When generating localized room cutdowns or packshot variations, Nano Banana (`gemini-3-pro-image`) extracts the flat-pack box onto an alpha-transparent cutout layer and automatically inpaints the floorboards and baseboards occluded beneath it.
+   - This creates an immaculate zero-character environment plate (`<image_2>`) that shares the exact volumetric lighting and Kelvin temperature of the hero keyframe, resolving lighting flicker across regional social cuts.

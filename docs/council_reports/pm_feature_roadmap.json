@@ -1,6 +1,6 @@
 {
-  "version": "2.31.0",
-  "timestamp": "2026-12-09T11:13:04.184728+00:00",
+  "version": "2.32.0",
+  "timestamp": "2026-12-10T11:31:39.512679+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1217,6 +1217,56 @@
         "omni_director/__init__.py"
       ],
       "priority": "P1",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-063",
+      "title": "Nano Banana Multi-Layer Storyboard Decomposition, Alpha-Cutout Matte Masks & Editable-SVG Parallax Engine",
+      "problem_statement": "VFX supervisors, storyboard artists, and motion-design teams lack a deterministic multi-layer storyboard decomposition engine that separates keyframes into 5 monotonic Z-depth planes under gemini-3-pro-image, verifies alpha-cutout edge integrity (>= 85.0) and halo bleed (<= 2.5%), bounds Mode A (<= 14.0%/s) and Mode B (<= 7.5%/s, Z-handoff <= 0.35m) parallax displacement, locks hero/SKU cutouts inside 9:16 safe bounds within the <= 3 <image_1..3> anchor ceiling, and exports layered editable SVG plates.",
+      "proposed_solution": "Implement StoryboardLayerRoleEnum, AlphaMatteModeEnum, LayerSplitClearanceEnum, StoryboardLayerPlaneSpec, SceneStoryboardLayerSplitSpec, and MasterStoryboardLayersManifest schemas (master_storyboard_layers / scene.storyboard_layers_spec); omni_director.tools.storyboard_layer_split (compute_alpha_edge_integrity, compute_parallax_displacement_pct, validate_z_plane_monotonicity, format_storyboard_layers_token, compile_storyboard_layers_manifest, export_storyboard_layer_stack_json, export_layer_matte_inventory_csv, export_layered_storyboard_svg, export_layer_split_comp_brief_md, export_storyboard_layers_bundle); 6-domain calibration via get_domain_storyboard_layers_profile(); [STORYBOARD_LAYERS: ...] telemetry token stripping; OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check; and the Multi-Layer Storyboard & Parallax HUD (#modal-storyboard-layers, #btn-storyboard-layers-animatic, #storyboard-layers-parallax-svg, Command Palette 'storyboardlayers', hotkey 'F3').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/storyboard_layer_split.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v232.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-064",
+      "title": "Post-Production Critical-Path Scheduler (CPM), Finishing Suite Booking & Broadcast Air-Date Countdown Engine",
+      "problem_statement": "Executive producers, post-production supervisors, and agency trafficking teams lack an exact Critical Path Method (CPM) post-production scheduling engine that solves the 12-milestone finishing DAG (Ingest through Clearcast Legal and Master Trafficking), models Mode A parallel domain concurrency vs Mode B serialized VFX with +25% color/stabilization buffer, guarantees a >= 24h air-date safety cushion within the AICP post-production budget ceiling, and exports RFC 5545 iCalendar (.ics) finishing suite bookings and Gantt schedules.",
+      "proposed_solution": "Implement PostMilestoneStageEnum, PostSuiteTypeEnum, PostScheduleStatusEnum, PostTaskNodeSpec, ScenePostFinishingSpec, and MasterPostScheduleCpmManifest schemas (master_post_schedule_cpm / scene.post_finishing_spec); omni_director.tools.post_schedule_cpm (solve_cpm_dag, compute_suite_rush_surcharge_usd, format_post_schedule_token, compile_post_schedule_manifest, export_post_schedule_json, export_post_critical_path_csv, export_finishing_suite_bookings_ics, export_post_production_calendar_md, export_post_schedule_bundle); 6-domain calibration via get_domain_post_schedule_profile(); [POST_CPM: ...] telemetry token stripping; OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check; and the Post-Production CPM Finishing Schedule HUD (#modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic, #post-schedule-cpm-svg, Command Palette 'postschedulecpm', hotkey 'F10').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/post_schedule_cpm.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v232.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
       "status": "implemented"
     }
   ]

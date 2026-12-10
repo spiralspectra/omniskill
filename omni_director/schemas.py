@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.31.0"
+__version__ = "2.32.0"
 
 
 class RegimeType(str, Enum):
@@ -3358,6 +3358,8 @@ class CoherenceDomainPairEnum(str, Enum):
     FINANCE_ENCUMBRANCE_VS_AICP_LOCATION = "finance_encumbrance_vs_aicp_location"
     STUNT_SFX_VS_SAFETY_COI = "stunt_sfx_vs_safety_coi"
     ATTENTION_SALIENCY_VS_PACKSHOT_REFRAME = "attention_saliency_vs_packshot_reframe"
+    STORYBOARD_LAYERS_VS_VFX_PACKSHOT = "storyboard_layers_vs_vfx_packshot"
+    POST_CPM_VS_FINISHING_AIRDATE = "post_cpm_vs_finishing_airdate"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -5899,6 +5901,312 @@ class MasterAttentionSaliencyManifest(BaseModel):
         return _assert_finite_float(v)
 
 
+# ==============================================================================
+# PM-FEAT-063: Multi-Layer Storyboard Decomposition, Alpha Matte Integrity & Z-Plane Parallax Engine
+# ==============================================================================
+
+
+_ALLOWED_ANCHOR_SLOT_REFS = frozenset({"", "<image_1>", "<image_2>", "<image_3>"})
+_APPROVED_2026_IMAGE_MODEL_IDS = frozenset({"gemini-3-pro-image"})
+
+
+def _validate_finite_float(v: float) -> float:
+    return _assert_finite_float(v)
+
+
+def _validate_2026_image_model_ref(v: str) -> str:
+    if not isinstance(v, str) or not v.strip():
+        raise ValueError("image_model_ref must be a non-empty approved 2026 image model identifier ('gemini-3-pro-image').")
+    cleaned = v.strip()
+    from omni_director.config import validate_model_identifier
+
+    validate_model_identifier(cleaned, "image_model_ref")
+    if cleaned not in _APPROVED_2026_IMAGE_MODEL_IDS:
+        raise ValueError(
+            f"Unapproved image_model_ref '{cleaned}'. Must match strict 2026 Image Model Matrix "
+            f"({sorted(_APPROVED_2026_IMAGE_MODEL_IDS)}); required 'gemini-3-pro-image'."
+        )
+    return cleaned
+
+
+def _validate_anchor_slot_ref(v: str) -> str:
+    cleaned = str(v or "").strip()
+    if cleaned not in _ALLOWED_ANCHOR_SLOT_REFS:
+        raise ValueError(
+            f"Invalid anchor_slot_ref '{cleaned}'. Must be '' or one of '<image_1>', '<image_2>', '<image_3>'."
+        )
+    return cleaned
+
+
+class StoryboardLayerRoleEnum(str, Enum):
+    """Semantic compositing depth-plane role in a multi-layer storyboard stack (PM-FEAT-063)."""
+    SKY_BACKDROP = "sky_backdrop"
+    ENVIRONMENT_CLEANPLATE = "environment_cleanplate"
+    HERO_SUBJECT_CUTOUT = "hero_subject_cutout"
+    HERO_SKU_PROP_CUTOUT = "hero_sku_prop_cutout"
+    ATMOSPHERE_GFX_FOREGROUND = "atmosphere_gfx_foreground"
+
+
+class AlphaMatteModeEnum(str, Enum):
+    """Alpha channel compositing & cleanplate extraction mode for storyboard cutouts (PM-FEAT-063)."""
+    STRAIGHT_UNPREMULTIPLIED = "straight_unpremultiplied"
+    PREMULTIPLIED_LINEAR = "premultiplied_linear"
+    LUMA_KEY_CLEANPLATE = "luma_key_cleanplate"
+    OPAQUE_PLATE = "opaque_plate"
+
+
+class LayerSplitClearanceEnum(str, Enum):
+    """Deterministic clearance disposition for multi-layer storyboard Z-planes & mattes (PM-FEAT-063)."""
+    LAYERS_LOCKED = "layers_locked"
+    EDGE_REVIEW_REQUIRED = "edge_review_required"
+    HOLD_Z_OR_MATTE_VIOLATION = "hold_z_or_matte_violation"
+
+
+class StoryboardLayerPlaneSpec(BaseModel):
+    """Individual Z-depth plane with alpha edge integrity, parallax factor & SVG vector group metadata (PM-FEAT-063)."""
+    layer_id: str
+    scene_number: int = Field(..., ge=1)
+    role: StoryboardLayerRoleEnum
+    z_depth_m: float = Field(..., gt=0.1)
+    parallax_factor: float = Field(..., ge=0.05, le=2.0)
+    alpha_mode: AlphaMatteModeEnum
+    edge_feather_px: float = Field(default=1.0, ge=0.0)
+    halo_bleed_pct: float = Field(default=0.8, ge=0.0, le=100.0)
+    alpha_edge_integrity_score: float = Field(default=92.0, ge=0.0, le=100.0)
+    bbox_x_norm: float = Field(default=0.0, ge=0.0, le=1.0)
+    bbox_y_norm: float = Field(default=0.0, ge=0.0, le=1.0)
+    bbox_w_norm: float = Field(default=1.0, ge=0.0, le=1.0)
+    bbox_h_norm: float = Field(default=1.0, ge=0.0, le=1.0)
+    in_9x16_safe_zone: bool = True
+    anchor_slot_ref: str = ""
+    svg_group_id: str
+    blend_mode: str = "normal"
+    editable_vector_nodes: int = Field(default=12, ge=1)
+
+    @field_validator(
+        "z_depth_m",
+        "parallax_factor",
+        "edge_feather_px",
+        "halo_bleed_pct",
+        "alpha_edge_integrity_score",
+        "bbox_x_norm",
+        "bbox_y_norm",
+        "bbox_w_norm",
+        "bbox_h_norm",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+    @field_validator("anchor_slot_ref")
+    @classmethod
+    def _validate_anchor_slot(cls, v: str) -> str:
+        return _validate_anchor_slot_ref(v)
+
+
+class SceneStoryboardLayerSplitSpec(BaseModel):
+    """Per-scene decomposed multi-layer storyboard plate specification & Z-plane QA (PM-FEAT-063)."""
+    scene_number: int = Field(..., ge=1)
+    scene_title: str
+    image_model_ref: str = "gemini-3-pro-image"
+    layers: List[StoryboardLayerPlaneSpec] = Field(default_factory=list)
+    z_monotonic_valid: bool = True
+    min_z_separation_m: float = Field(default=0.5, ge=0.0)
+    min_alpha_integrity_score: float = Field(default=92.0, ge=0.0, le=100.0)
+    max_halo_bleed_pct: float = Field(default=1.0, ge=0.0, le=100.0)
+    max_parallax_shift_pct: float = Field(default=4.5, ge=0.0)
+    unique_anchor_slots_used: int = Field(default=0, ge=0, le=3)
+    hero_cutout_9x16_cleared: bool = True
+    clearance_status: LayerSplitClearanceEnum = LayerSplitClearanceEnum.LAYERS_LOCKED
+    storyboard_layers_token: str = ""
+    notes: str = ""
+
+    @field_validator("image_model_ref")
+    @classmethod
+    def _validate_image_model(cls, v: str) -> str:
+        return _validate_2026_image_model_ref(v)
+
+    @field_validator(
+        "min_z_separation_m",
+        "min_alpha_integrity_score",
+        "max_halo_bleed_pct",
+        "max_parallax_shift_pct",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+
+class MasterStoryboardLayersManifest(BaseModel):
+    """Master Multi-Layer Storyboard Decomposition, Alpha Matte & Z-Plane Parallax Manifest (PM-FEAT-063)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_archetype: str = "general"
+    storytelling_mode: str = "mode_a"
+    image_model_ref: str = "gemini-3-pro-image"
+    total_layers_count: int = Field(default=0, ge=0)
+    min_alpha_integrity_score: float = Field(default=92.0, ge=0.0, le=100.0)
+    max_halo_bleed_pct: float = Field(default=1.0, ge=0.0, le=100.0)
+    max_parallax_shift_pct: float = Field(default=4.5, ge=0.0)
+    all_z_planes_monotonic: bool = True
+    all_anchor_ceilings_ok: bool = True
+    all_layers_cleared: bool = True
+    clearance_status: LayerSplitClearanceEnum = LayerSplitClearanceEnum.LAYERS_LOCKED
+    scene_specs: List[SceneStoryboardLayerSplitSpec] = Field(default_factory=list)
+    storyboard_layers_token: str = ""
+    compliance_notes: List[str] = Field(default_factory=list)
+
+    @field_validator("image_model_ref")
+    @classmethod
+    def _validate_image_model(cls, v: str) -> str:
+        return _validate_2026_image_model_ref(v)
+
+    @field_validator(
+        "min_alpha_integrity_score",
+        "max_halo_bleed_pct",
+        "max_parallax_shift_pct",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+
+# ==============================================================================
+# PM-FEAT-064: Post-Production Critical-Path (CPM) Finishing Schedule, Suite Bookings & Air-Date Engine
+# ==============================================================================
+
+
+class PostSuiteTypeEnum(str, Enum):
+    """Post-production finishing suite & approval bay classification (PM-FEAT-064)."""
+    OFFLINE_EDIT_BAY = "offline_edit_bay"
+    VFX_FARM_COMP = "vfx_farm_comp"
+    COLOR_HDR_SUITE = "color_hdr_suite"
+    ATMOS_MIX_STAGE = "atmos_mix_stage"
+    ONLINE_CONFORM_QC = "online_conform_qc"
+    LEGAL_CLEARCAST_GATE = "legal_clearcast_gate"
+    TRAFFICKING_MASTERING = "trafficking_mastering"
+
+
+class PostMilestoneStageEnum(str, Enum):
+    """Canonical commercial post-production milestone DAG stage (PM-FEAT-064)."""
+    INGEST_DAILIES = "ingest_dailies"
+    OFFLINE_ASSEMBLY = "offline_assembly"
+    DIRECTOR_CUT = "director_cut"
+    AGENCY_CLIENT_CUT = "agency_client_cut"
+    PICTURE_LOCK = "picture_lock"
+    VFX_FINAL_DELIVERY = "vfx_final_delivery"
+    COLOR_HDR_GRADE = "color_hdr_grade"
+    SOUND_MIX_MNE = "sound_mix_mne"
+    GRAPHICS_DCO_VERSIONING = "graphics_dco_versioning"
+    ONLINE_CONFORM_QC = "online_conform_qc"
+    CLEARCAST_LEGAL_APPROVAL = "clearcast_legal_approval"
+    MASTER_TRAFFICKING_AIRDATE = "master_trafficking_airdate"
+
+
+class PostScheduleStatusEnum(str, Enum):
+    """Post-production air-date buffer & CPM schedule clearance status (PM-FEAT-064)."""
+    ON_SCHEDULE = "on_schedule"
+    TIGHT_FLOAT_WARN = "tight_float_warn"
+    AIR_DATE_SLIP_HOLD = "air_date_slip_hold"
+
+
+class PostTaskNodeSpec(BaseModel):
+    """Single task node in the post-production CPM finishing dependency DAG (PM-FEAT-064)."""
+    task_id: str
+    stage: PostMilestoneStageEnum
+    title: str
+    suite_type: PostSuiteTypeEnum
+    owner_role: str
+    duration_hours: float = Field(..., gt=0.0)
+    predecessor_ids: List[str] = Field(default_factory=list)
+    early_start_h: float = Field(default=0.0, ge=0.0)
+    early_finish_h: float = Field(default=0.0, ge=0.0)
+    late_start_h: float = 0.0
+    late_finish_h: float = 0.0
+    slack_hours: float = Field(default=0.0, ge=0.0)
+    is_critical: bool = False
+    suite_rate_usd_per_hr: float = Field(default=0.0, ge=0.0)
+    rush_multiplier: float = Field(default=1.0, ge=1.0)
+    estimated_suite_cost_usd: float = Field(default=0.0, ge=0.0)
+    linked_subsystem: str = ""
+
+    @field_validator(
+        "duration_hours",
+        "early_start_h",
+        "early_finish_h",
+        "late_start_h",
+        "late_finish_h",
+        "slack_hours",
+        "suite_rate_usd_per_hr",
+        "rush_multiplier",
+        "estimated_suite_cost_usd",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+
+class ScenePostFinishingSpec(BaseModel):
+    """Per-scene post-production finishing workload across VFX, color, audio & DCO graphics (PM-FEAT-064)."""
+    scene_number: int = Field(..., ge=1)
+    vfx_finishing_hours: float = Field(default=0.0, ge=0.0)
+    color_grade_hours: float = Field(default=0.0, ge=0.0)
+    audio_mix_hours: float = Field(default=0.0, ge=0.0)
+    graphics_dco_hours: float = Field(default=0.0, ge=0.0)
+    total_scene_post_hours: float = Field(default=0.0, ge=0.0)
+    critical_bottleneck_dept: str = "vfx_farm_comp"
+    rush_shift_required: bool = False
+    post_schedule_token: str = ""
+
+    @field_validator(
+        "vfx_finishing_hours",
+        "color_grade_hours",
+        "audio_mix_hours",
+        "graphics_dco_hours",
+        "total_scene_post_hours",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+
+class MasterPostScheduleCpmManifest(BaseModel):
+    """Master Post-Production CPM Finishing Schedule, Suite Bookings & Air-Date Manifest (PM-FEAT-064)."""
+    project_title: str
+    manifest_version: str = Field(default_factory=lambda: __version__)
+    domain_archetype: str = "general"
+    storytelling_mode: str = "mode_a"
+    shoot_wrap_iso: str
+    target_air_date_iso: str
+    target_window_hours: float = Field(..., gt=0.0)
+    total_makespan_hours: float = Field(default=0.0, ge=0.0)
+    air_date_buffer_hours: float = 0.0
+    critical_path_task_ids: List[str] = Field(default_factory=list)
+    critical_path_count: int = Field(default=0, ge=0)
+    total_suite_cost_usd: float = Field(default=0.0, ge=0.0)
+    rush_overtime_surcharge_usd: float = Field(default=0.0, ge=0.0)
+    aicp_post_budget_usd: float = Field(default=0.0, ge=0.0)
+    within_aicp_post_budget: bool = True
+    schedule_status: PostScheduleStatusEnum = PostScheduleStatusEnum.ON_SCHEDULE
+    all_milestones_cleared: bool = True
+    tasks: List[PostTaskNodeSpec] = Field(default_factory=list)
+    scene_specs: List[ScenePostFinishingSpec] = Field(default_factory=list)
+    post_schedule_token: str = ""
+    compliance_notes: List[str] = Field(default_factory=list)
+
+    @field_validator(
+        "target_window_hours",
+        "total_makespan_hours",
+        "air_date_buffer_hours",
+        "total_suite_cost_usd",
+        "rush_overtime_surcharge_usd",
+        "aicp_post_budget_usd",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -6196,6 +6504,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("attention_saliency_spec", "attention_saliency"),
         description="Scene creative attention, visual saliency, clutter & ABCD hook-retention spec (PM-FEAT-062)"
+    )
+    storyboard_layers_spec: Optional[SceneStoryboardLayerSplitSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("storyboard_layers_spec", "storyboard_layers", "layer_split_spec"),
+        description="Scene multi-layer storyboard decomposition, alpha matte & Z-plane parallax spec (PM-FEAT-063)"
+    )
+    post_finishing_spec: Optional[ScenePostFinishingSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("post_finishing_spec", "post_schedule_spec", "post_cpm_spec"),
+        description="Scene post-production finishing hours, bottleneck department & CPM schedule spec (PM-FEAT-064)"
     )
 
     @model_validator(mode="before")
@@ -6779,6 +7097,38 @@ class ScenePromptSpec(BaseModel):
     def attention_saliency(self, value: Optional[SceneAttentionSaliencySpec]) -> None:
         self.attention_saliency_spec = value
 
+    @property
+    def storyboard_layers(self) -> Optional[SceneStoryboardLayerSplitSpec]:
+        return self.storyboard_layers_spec
+
+    @storyboard_layers.setter
+    def storyboard_layers(self, value: Optional[SceneStoryboardLayerSplitSpec]) -> None:
+        self.storyboard_layers_spec = value
+
+    @property
+    def layer_split_spec(self) -> Optional[SceneStoryboardLayerSplitSpec]:
+        return self.storyboard_layers_spec
+
+    @layer_split_spec.setter
+    def layer_split_spec(self, value: Optional[SceneStoryboardLayerSplitSpec]) -> None:
+        self.storyboard_layers_spec = value
+
+    @property
+    def post_schedule_spec(self) -> Optional[ScenePostFinishingSpec]:
+        return self.post_finishing_spec
+
+    @post_schedule_spec.setter
+    def post_schedule_spec(self, value: Optional[ScenePostFinishingSpec]) -> None:
+        self.post_finishing_spec = value
+
+    @property
+    def post_cpm_spec(self) -> Optional[ScenePostFinishingSpec]:
+        return self.post_finishing_spec
+
+    @post_cpm_spec.setter
+    def post_cpm_spec(self, value: Optional[ScenePostFinishingSpec]) -> None:
+        self.post_finishing_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -6875,6 +7225,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "attention_saliency":
             super().__setattr__("attention_saliency_spec", value)
+            return
+        if name in ("storyboard_layers", "layer_split_spec"):
+            super().__setattr__("storyboard_layers_spec", value)
+            return
+        if name in ("post_schedule_spec", "post_cpm_spec"):
+            super().__setattr__("post_finishing_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -7308,6 +7664,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_attention_saliency", "attention_saliency", "attention_saliency_manifest"),
         description="Master Creative Attention, Visual Saliency & ABCD Hook-Retention Pre-Testing Manifest (PM-FEAT-062)"
     )
+    master_storyboard_layers: Optional[MasterStoryboardLayersManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_storyboard_layers", "storyboard_layers", "storyboard_layers_manifest"),
+        description="Master Multi-Layer Storyboard Decomposition, Alpha Matte & Z-Plane Parallax Manifest (PM-FEAT-063)"
+    )
+    master_post_schedule_cpm: Optional[MasterPostScheduleCpmManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_post_schedule_cpm", "post_schedule_cpm", "post_schedule_manifest"),
+        description="Master Post-Production Critical-Path (CPM) Finishing Schedule & Suite Bookings Manifest (PM-FEAT-064)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -7555,6 +7921,10 @@ class MasterProductionBible(BaseModel):
             "stunt_sfx_manifest": "master_stunt_sfx",
             "attention_saliency": "master_attention_saliency",
             "attention_saliency_manifest": "master_attention_saliency",
+            "storyboard_layers": "master_storyboard_layers",
+            "storyboard_layers_manifest": "master_storyboard_layers",
+            "post_schedule_cpm": "master_post_schedule_cpm",
+            "post_schedule_manifest": "master_post_schedule_cpm",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -8070,6 +8440,38 @@ class MasterProductionBible(BaseModel):
     def attention_saliency_manifest(self, value: Optional[MasterAttentionSaliencyManifest]) -> None:
         super().__setattr__("master_attention_saliency", value)
 
+    @property
+    def storyboard_layers(self) -> Optional[MasterStoryboardLayersManifest]:
+        return self.master_storyboard_layers
+
+    @storyboard_layers.setter
+    def storyboard_layers(self, value: Optional[MasterStoryboardLayersManifest]) -> None:
+        super().__setattr__("master_storyboard_layers", value)
+
+    @property
+    def storyboard_layers_manifest(self) -> Optional[MasterStoryboardLayersManifest]:
+        return self.master_storyboard_layers
+
+    @storyboard_layers_manifest.setter
+    def storyboard_layers_manifest(self, value: Optional[MasterStoryboardLayersManifest]) -> None:
+        super().__setattr__("master_storyboard_layers", value)
+
+    @property
+    def post_schedule_cpm(self) -> Optional[MasterPostScheduleCpmManifest]:
+        return self.master_post_schedule_cpm
+
+    @post_schedule_cpm.setter
+    def post_schedule_cpm(self, value: Optional[MasterPostScheduleCpmManifest]) -> None:
+        super().__setattr__("master_post_schedule_cpm", value)
+
+    @property
+    def post_schedule_manifest(self) -> Optional[MasterPostScheduleCpmManifest]:
+        return self.master_post_schedule_cpm
+
+    @post_schedule_manifest.setter
+    def post_schedule_manifest(self, value: Optional[MasterPostScheduleCpmManifest]) -> None:
+        super().__setattr__("master_post_schedule_cpm", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -8139,6 +8541,8 @@ class AuditResult(BaseModel):
     production_finance_compliant: bool = True
     stunt_sfx_compliant: bool = True
     attention_saliency_compliant: bool = True
+    storyboard_layers_compliant: bool = True
+    post_schedule_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -8807,6 +9211,20 @@ __all__ = [
     "AbcdScorecardSpec",
     "SceneAttentionSaliencySpec",
     "MasterAttentionSaliencyManifest",
+    # PM-FEAT-063: Multi-Layer Storyboard Decomposition, Alpha Matte QA & 2.5D Parallax Rigging
+    "StoryboardLayerRoleEnum",
+    "AlphaMatteModeEnum",
+    "LayerSplitClearanceEnum",
+    "StoryboardLayerPlaneSpec",
+    "SceneStoryboardLayerSplitSpec",
+    "MasterStoryboardLayersManifest",
+    # PM-FEAT-064: Post-Production Critical-Path (CPM) Finishing Schedule, Suite Bookings & Air-Date Engine
+    "PostSuiteTypeEnum",
+    "PostMilestoneStageEnum",
+    "PostScheduleStatusEnum",
+    "PostTaskNodeSpec",
+    "ScenePostFinishingSpec",
+    "MasterPostScheduleCpmManifest",
     "load_bible_from_json",
 ]
 

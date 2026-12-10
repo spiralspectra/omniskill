@@ -1,7 +1,9 @@
 """Nano Banana Storyboard Engine generating 3-Tier Visual Continuity Plates."""
 
 import html
+import logging
 import os
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 from omni_director.config import DirectorConfig
@@ -13,6 +15,26 @@ from omni_director.schemas import (
     NanoBananaReference,
     SceneKeyframeSpec,
 )
+
+logger = logging.getLogger(__name__)
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+_FALLBACK_SECRET_PATTERN = re.compile(
+    r"AIza[0-9A-Za-z\-_]+"
+    r"|(?<![A-Za-z0-9_\-])sk-[0-9A-Za-z\-_]{6,}"
+    r"|ya29\.[0-9A-Za-z\-_]+"
+    r"|ghp_[0-9A-Za-z]+"
+    r"|github_pat_[0-9A-Za-z_]+"
+    r"|\bBearer\s+[A-Za-z0-9._\-+/=]{8,}"
+    r"|\bBasic\s+[A-Za-z0-9+/=]{8,}"
+)
+
+
+def _sanitize_hex_color(color: Any, fallback: str = "#1e293b") -> str:
+    """Enforces strict CSS hex color format (^#[0-9a-fA-F]{3,8}$) for SVG emission."""
+    candidate = str(color or "").strip()
+    if _HEX_COLOR_RE.fullmatch(candidate):
+        return candidate
+    return fallback
 
 
 class NanoBananaStoryboardEngine:
@@ -43,8 +65,24 @@ class NanoBananaStoryboardEngine:
                             png_path = out_prefix.with_suffix(".png")
                             png_path.write_bytes(inline.data)
                             return png_path
-            except Exception:
-                pass
+            except Exception as exc:
+                safe_exc = str(exc)
+                raw_api_key = self.config.api_key
+                if isinstance(raw_api_key, str) and raw_api_key:
+                    safe_exc = safe_exc.replace(raw_api_key, "[REDACTED]")
+                    stripped_key = raw_api_key.strip()
+                    if stripped_key and stripped_key != raw_api_key:
+                        safe_exc = safe_exc.replace(stripped_key, "[REDACTED]")
+                try:
+                    from omni_director.telemetry import SECRET_PATTERN
+                    safe_exc = SECRET_PATTERN.sub("[REDACTED]", safe_exc)
+                except Exception:
+                    safe_exc = _FALLBACK_SECRET_PATTERN.sub("[REDACTED]", safe_exc)
+                logger.warning(
+                    "Nano Banana live image render fell back to SVG plate (%s): %s",
+                    type(exc).__name__,
+                    safe_exc,
+                )
 
         svg_path = out_prefix.with_suffix(".svg")
         svg_path.write_text(svg_fallback, encoding="utf-8")
@@ -154,7 +192,9 @@ class NanoBananaStoryboardEngine:
     ) -> str:
         """Renders a crisp 3-panel orthographic character turnaround SVG scaled to viewBox."""
         palette = bible.color_palette or ["#1A1A24", "#FF4B4B", "#00F0FF", "#F0F0F5"]
-        c1, c2, c3 = palette[0], palette[1 % len(palette)], palette[2 % len(palette)]
+        c1 = _sanitize_hex_color(palette[0])
+        c2 = _sanitize_hex_color(palette[1 % len(palette)])
+        c3 = _sanitize_hex_color(palette[2 % len(palette)])
         view_w, view_h = self._aspect_dimensions(bible.aspect_ratio)
 
         # Dynamic layout geometry
@@ -203,7 +243,7 @@ class NanoBananaStoryboardEngine:
     ANCHOR 1: CHARACTER TURNAROUND SHEET (DNA LOCK)
   </text>
   <text x="{view_w - pad - 25}" y="82" font-family="'JetBrains Mono', monospace" font-size="14" fill="#8E92A8" text-anchor="end">
-    MODEL: {self.config.image_model} | 5600K DIFFUSE STUDIO | POLARITY LOCK
+    MODEL: {html.escape(str(self.config.image_model))} | 5600K DIFFUSE STUDIO | POLARITY LOCK
   </text>
 
   <!-- 3-Panel Turnaround Frames -->
@@ -250,7 +290,8 @@ class NanoBananaStoryboardEngine:
     ) -> str:
         """Renders Anchor 2: Master Architectural Environment Plate SVG scaled to viewBox."""
         palette = bible.color_palette or ["#0D1117", "#58A6FF", "#3FB950", "#D29922"]
-        c1, c2 = palette[0], palette[1 % len(palette)]
+        c1 = _sanitize_hex_color(palette[0])
+        c2 = _sanitize_hex_color(palette[1 % len(palette)])
         view_w, view_h = self._aspect_dimensions(bible.aspect_ratio)
 
         pad = 40
@@ -335,7 +376,9 @@ class NanoBananaStoryboardEngine:
     ) -> str:
         """Renders Anchor 3: Scene Keyframe / Boundary Plate SVG scaled to viewBox."""
         palette = bible.color_palette or ["#0F172A", "#38BDF8", "#F43F5E", "#E2E8F0"]
-        c1, c2, c3 = palette[0], palette[1 % len(palette)], palette[2 % len(palette)]
+        c1 = _sanitize_hex_color(palette[0])
+        c2 = _sanitize_hex_color(palette[1 % len(palette)])
+        c3 = _sanitize_hex_color(palette[2 % len(palette)])
         view_w, view_h = self._aspect_dimensions(bible.aspect_ratio)
 
         pad = 40

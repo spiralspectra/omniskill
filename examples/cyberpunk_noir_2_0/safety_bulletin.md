@@ -18,8 +18,8 @@
 ## Per-Scene Exclusion Zones & Specialist Clearances
 | Scene | Title | Risk Tier | Peak Score | Exclusion Zone | Stunt / Pyro / LSO | Status |
 |---|---|---|---|---|---|---|
-| 1 | Cyberpunk Neon-Lit High-Speed Electric M - Initiation | `HIGH` | `12/25` | `21.0m` | `Stunt` | `MITIGATED` |
-| 2 | Cyberpunk Neon-Lit High-Speed Electric M - Climax | `HIGH` | `12/25` | `21.0m` | `Stunt` | `MITIGATED` |
+| 1 | Cyberpunk Neon-Lit High-Speed Electric M - Initiation | `HIGH` | `12/25` | `57.1m` | `Stunt` | `MITIGATED` |
+| 2 | Cyberpunk Neon-Lit High-Speed Electric M - Climax | `HIGH` | `12/25` | `57.1m` | `Stunt` | `MITIGATED` |
 
 ## Detailed Hazard Control & CSATF Bulletin Matrix
 | Hazard ID | Scene | Category | Rating | Residual | Zone (m) | Supervisor | CSATF Ref |

@@ -7,7 +7,7 @@ description: Foundational prompt engineering guide for Gemini Omni 1.1 Flash and
 
 This handbook provides the authoritative prompt engineering standards for **Google DeepMind's Gemini Omni 1.1** (`gemini-omni-1.1-flash-preview`). It establishes deterministic prompt formulations for photorealistic video and synchronized diegetic audio generation, incorporating the **Seedance 2.5 Kinetic Physics Engine** to eliminate floatiness, object morphing, and visual drift.
 
-*(Historical Context Note: Earlier 3.1 generation models provided foundational text-to-video baselines, but active production in 2026 mandates `gemini-omni-1.1-flash-preview` for video/audio synthesis, `gemini-4-argon` for creative direction, and `gemini-3.8-flash` for high-throughput prompt generation.)*
+*(Architecture Note: Active production in 2026 strictly mandates `gemini-omni-1.1-flash-preview` for video/audio synthesis, `gemini-4-argon` for creative direction, `gemini-3.8-flash` for high-throughput prompt generation, and `gemini-3-pro-image` for runtime pre-vis per `AGENTS.md`, with Nano Banana (`gemini-3-pro-image`) layered pre-vis workflows (`PM-FEAT-063`) documented in `skills/omni-movie-director/references/nano-banana-storyboard-system.md`.)*
 
 ---
 
@@ -351,3 +351,13 @@ Before emitting any prompt to Gemini Omni 1.1, audit against this checklist:
 - [ ] **5. Serialized 3-Beat Pacing**: Are action beats serialized into at most 3 sequential cause-and-effect steps across the 8-10s window?
 - [ ] **6. CRAFT Camera Specification**: Are Composition, Route, Action Anchor, Focus, and Tone/Rig clearly defined without unmotivated wandering?
 - [ ] **7. Multimodal Audio Coupling**: Does the prompt specify native synchronized foley, room acoustics, dialogue, and score progression?
+
+---
+
+## 8. Programmatic Audit Plane, Telemetry Token Stripping & Nano Banana Anchor Handoff (`v2.32.0`)
+
+In the Omni Movie Director `v2.32.0` automated pipeline (`omni_director/tools/prompt_auditor.py`), scene prompts travel through two distinct representations:
+
+1. **Audit-Plane Annotated Prompt**: Carries machine-verifiable bracketed telemetry tokens such as `[STORYBOARD_LAYERS: ...]`, `[POST_CPM: ...]`, `[STUNT_SFX: ...]`, `[ATTENTION_QA: ...]`, `[PACKSHOT_LOCK: ...]`, `[BRAND_GUARD: ...]`, and `[RIGHTS_CLAIMS: ...]`. `audit_omni_scene_prompt()` scores every scene on a 100-point rubric (`>= 90/100` gate), checking 5-plane Z-depth alpha matte integrity (`alpha >= 85.0`, `halo <= 2.5%`), CPM air-date buffer (`>= 24h`), WLL `>= 10.0x`, OSHA haze `<= 5.0 mg/m³`, sync `<= 20.0ms`, First-3s Hook `>= 72.0`, clutter `<= 68.0`, Mode A (`<= 0.45`) / Mode B (`<= 0.25`) saccade smoothness, and 9:16 safe-zone focal placement; `heal_omni_scene_prompt()` repairs non-compliant prompts deterministically.
+2. **Inference-Plane Clean Prose (`compile_clean_omni_prompt()`)**: Before any prompt reaches `gemini-omni-1.1-flash-preview`, `compile_clean_omni_prompt()` strips **100%** of bracketed audit tags so the video model never attempts to render machine telemetry text on screen.
+3. **Nano Banana (`gemini-3-pro-image`) Clean-Anchor Handoff (`PM-FEAT-063`)**: While upstream look-dev in Nano Banana (`gemini-3-pro-image`) supports up to **14 reference images**, **automated layer splitting with occluded-pixel inpainting**, **native alpha cutouts**, and **exact HEX/named-font control**, every Gemini Omni 1.1 video call MUST still receive **at most 3 distilled anchors** (`<image_1>` alpha/turnaround subject, `<image_2>` layer-split clean environment plate, `<image_3>` $t=0.0s$ keyframe). Extracting `<image_2>` via Nano Banana layer splitting guarantees matched lighting between `<image_1>` and `<image_2>`, eliminating reference bleed in `reference_to_video`.

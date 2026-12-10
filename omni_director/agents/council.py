@@ -66,13 +66,17 @@ from omni_director.presets import (
     get_domain_production_finance_profile,
     get_domain_stunt_sfx_profile,
     get_domain_attention_saliency_profile,
+    get_domain_storyboard_layers_profile,
+    get_domain_post_schedule_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
     BrandSafetySeverityEnum,
     ConformCheckStatusEnum,
     LabelLegibilityStatusEnum,
+    LayerSplitClearanceEnum,
     PoEncumbranceStatusEnum,
+    PostScheduleStatusEnum,
     StorytellingMode,
     CouncilFinding,
     CouncilFindingSeverity,
@@ -143,7 +147,7 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.31.0.
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.32.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -226,6 +230,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v231", "animatic_hotkeys_stunt_attention", (
         ("F6", r"""e\.key\s*===\s*(?:'F6'|"F6")""", "Stunt Rigging, Practical SFX Physics & WLL HUD"),
         ("F7", r"""e\.key\s*===\s*(?:'F7'|"F7")""", "Creative Attention, Visual Saliency & ABCD Hook QA HUD"),
+    )),
+    ("v232", "animatic_hotkeys_layers_post_cpm", (
+        ("F3", r"""e\.key\s*===\s*(?:'F3'|"F3")""", "Nano Banana Multi-Layer Storyboard & Parallax HUD"),
+        ("F10", r"""e\.key\s*===\s*(?:'F10'|"F10")""", "Post-Production CPM Finishing Schedule HUD"),
     )),
 )
 
@@ -2192,7 +2200,95 @@ class ProductManagerAgent(BaseAgent):
                 priority="P1",
                 status="implemented",
             ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-063",
+                title="Nano Banana Multi-Layer Storyboard Decomposition, Alpha-Cutout Matte Masks & Editable-SVG Parallax Engine",
+                problem_statement=(
+                    f"VFX supervisors, storyboard artists, and motion-design teams{project_ctx} lack a deterministic "
+                    "multi-layer storyboard decomposition engine that separates keyframes into 5 monotonic Z-depth planes "
+                    "under gemini-3-pro-image, verifies alpha-cutout edge integrity (>= 85.0) and halo bleed (<= 2.5%), "
+                    "bounds Mode A (<= 14.0%/s) and Mode B (<= 7.5%/s, Z-handoff <= 0.35m) parallax displacement, "
+                    "locks hero/SKU cutouts inside 9:16 safe bounds within the <= 3 <image_1..3> anchor ceiling, "
+                    "and exports layered editable SVG plates."
+                ),
+                proposed_solution=(
+                    "Implement StoryboardLayerRoleEnum, AlphaMatteModeEnum, LayerSplitClearanceEnum, "
+                    "StoryboardLayerPlaneSpec, SceneStoryboardLayerSplitSpec, and MasterStoryboardLayersManifest schemas "
+                    "(master_storyboard_layers / scene.storyboard_layers_spec); omni_director.tools.storyboard_layer_split "
+                    "(compute_alpha_edge_integrity, compute_parallax_displacement_pct, validate_z_plane_monotonicity, "
+                    "format_storyboard_layers_token, compile_storyboard_layers_manifest, export_storyboard_layer_stack_json, "
+                    "export_layer_matte_inventory_csv, export_layered_storyboard_svg, export_layer_split_comp_brief_md, "
+                    "export_storyboard_layers_bundle); 6-domain calibration via get_domain_storyboard_layers_profile(); "
+                    "[STORYBOARD_LAYERS: ...] telemetry token stripping; OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT "
+                    "coherence check; and the Multi-Layer Storyboard & Parallax HUD (#modal-storyboard-layers, "
+                    "#btn-storyboard-layers-animatic, #storyboard-layers-parallax-svg, Command Palette 'storyboardlayers', hotkey 'F3')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/storyboard_layer_split.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v232.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-064",
+                title="Post-Production Critical-Path Scheduler (CPM), Finishing Suite Booking & Broadcast Air-Date Countdown Engine",
+                problem_statement=(
+                    f"Executive producers, post-production supervisors, and agency trafficking teams{project_ctx} lack "
+                    "an exact Critical Path Method (CPM) post-production scheduling engine that solves the 12-milestone "
+                    "finishing DAG (Ingest through Clearcast Legal and Master Trafficking), models Mode A parallel "
+                    "domain concurrency vs Mode B serialized VFX with +25% color/stabilization buffer, guarantees a "
+                    ">= 24h air-date safety cushion within the AICP post-production budget ceiling, and exports RFC 5545 "
+                    "iCalendar (.ics) finishing suite bookings and Gantt schedules."
+                ),
+                proposed_solution=(
+                    "Implement PostMilestoneStageEnum, PostSuiteTypeEnum, PostScheduleStatusEnum, PostTaskNodeSpec, "
+                    "ScenePostFinishingSpec, and MasterPostScheduleCpmManifest schemas (master_post_schedule_cpm / "
+                    "scene.post_finishing_spec); omni_director.tools.post_schedule_cpm (solve_cpm_dag, "
+                    "compute_suite_rush_surcharge_usd, format_post_schedule_token, compile_post_schedule_manifest, "
+                    "export_post_schedule_json, export_post_critical_path_csv, export_finishing_suite_bookings_ics, "
+                    "export_post_production_calendar_md, export_post_schedule_bundle); 6-domain calibration via "
+                    "get_domain_post_schedule_profile(); [POST_CPM: ...] telemetry token stripping; OTIO "
+                    "CHK-23-POST-CPM-FINISHING-AIRDATE coherence check; and the Post-Production CPM Finishing Schedule HUD "
+                    "(#modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic, #post-schedule-cpm-svg, Command Palette "
+                    "'postschedulecpm', hotkey 'F10')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/post_schedule_cpm.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v232.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
         ]
+
+    recommend_features = inspect_product
 
     def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """ADK 2.0 Agent invocation hook."""
@@ -5709,6 +5805,236 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Nano Banana Multi-Layer Storyboard Decomposition deliverables (PM-FEAT-063)
+            layers_candidates = [
+                "storyboard_layer_stack.json",
+                "layer_matte_inventory.csv",
+                "storyboard_layered_plate.svg",
+                "layer_split_comp_brief.md",
+            ]
+            layers_items = [name for name in layers_candidates if (eval_dir / name).is_file()]
+            if layers_items:
+                missing_layers = [name for name in layers_candidates if name not in layers_items]
+                layers_invalid_reasons: List[str] = []
+                if (eval_dir / "storyboard_layer_stack.json").is_file():
+                    try:
+                        ly_doc = json.loads((eval_dir / "storyboard_layer_stack.json").read_text(encoding="utf-8"))
+                        ly_scs = ly_doc.get("scene_specs") if isinstance(ly_doc, dict) else None
+                        ly_model = str(ly_doc.get("image_model_ref", "") or "").strip() if isinstance(ly_doc, dict) else ""
+                        ly_mono = ly_doc.get("all_z_planes_monotonic") if isinstance(ly_doc, dict) else None
+                        ly_anc = ly_doc.get("all_anchor_ceilings_ok") if isinstance(ly_doc, dict) else None
+                        ly_clr = ly_doc.get("all_layers_cleared") if isinstance(ly_doc, dict) else None
+                        ly_alpha = _v231_float_or_fail(ly_doc.get("min_alpha_integrity_score"), 0.0) if isinstance(ly_doc, dict) else 0.0
+                        ly_halo = _v231_float_or_fail(ly_doc.get("max_halo_bleed_pct"), 100.0) if isinstance(ly_doc, dict) else 100.0
+                        ly_par = _v231_float_or_fail(ly_doc.get("max_parallax_shift_pct"), 100.0) if isinstance(ly_doc, dict) else 100.0
+                        ly_mode_b = str(ly_doc.get("storytelling_mode", "") or "") == StorytellingMode.MODE_B_CONTINUOUS_CHAIN.value if isinstance(ly_doc, dict) else False
+                        ly_par_cap = 7.5 if ly_mode_b else 14.0
+                        if (
+                            not isinstance(ly_doc, dict)
+                            or not isinstance(ly_scs, list)
+                            or not ly_scs
+                            or ly_model != "gemini-3-pro-image"
+                            or ly_mono is not True
+                            or ly_anc is not True
+                            or ly_clr is not True
+                            or ly_alpha < 85.0
+                            or ly_halo > 2.5
+                            or ly_par > ly_par_cap + 1e-6
+                        ):
+                            layers_invalid_reasons.append(
+                                "storyboard_layer_stack.json failed gemini-3-pro-image / Z-monotonicity / <=3 anchors / alpha>=85 / halo<=2.5% / parallax gate."
+                            )
+                    except Exception as exc:
+                        layers_invalid_reasons.append(f"Invalid JSON in storyboard_layer_stack.json: {exc}")
+                if (eval_dir / "layer_matte_inventory.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "layer_matte_inventory.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            layers_invalid_reasons.append("layer_matte_inventory.csv missing data rows.")
+                    except Exception as exc:
+                        layers_invalid_reasons.append(f"Failed reading layer_matte_inventory.csv: {exc}")
+                if (eval_dir / "storyboard_layered_plate.svg").is_file():
+                    try:
+                        svg_text = (eval_dir / "storyboard_layered_plate.svg").read_text(encoding="utf-8")
+                        ET.fromstring(svg_text)
+                        if "<g " not in svg_text or "gemini-3-pro-image" not in svg_text:
+                            layers_invalid_reasons.append("storyboard_layered_plate.svg missing semantic <g> layers or gemini-3-pro-image metadata.")
+                    except Exception as exc:
+                        layers_invalid_reasons.append(f"Invalid XML in storyboard_layered_plate.svg: {exc}")
+                if (eval_dir / "layer_split_comp_brief.md").is_file() and not (
+                    eval_dir / "layer_split_comp_brief.md"
+                ).read_text(encoding="utf-8").strip():
+                    layers_invalid_reasons.append("layer_split_comp_brief.md is empty.")
+                if layers_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="storyboard_layers_delivery",
+                        message=" ".join(layers_invalid_reasons),
+                        suggested_fix="Regenerate Multi-Layer Storyboard deliverables via export_storyboard_layers_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_layers and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="storyboard_layers_delivery",
+                        message=(
+                            f"Partial Multi-Layer Storyboard deliverables on disk ({', '.join(layers_items)}); "
+                            f"missing: {', '.join(missing_layers)}."
+                        ),
+                        suggested_fix="Run export_storyboard_layers_bundle() or export_all_nle_artifacts() to export all PM-FEAT-063 artifacts.",
+                        details={"storyboard_layers_artifacts": layers_items, "missing_artifacts": missing_layers},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="storyboard_layers_delivery",
+                        message=f"Nano Banana Multi-Layer Storyboard deliverables verified on disk: {', '.join(layers_items)}.",
+                        details={"storyboard_layers_artifacts": layers_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_layers = any(
+                        tok in _nle_src
+                        for tok in ("export_storyboard_layers_bundle", "storyboard_layer_stack.json")
+                    )
+                except Exception:
+                    _nle_has_layers = False
+                if _nle_has_layers:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="storyboard_layers_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-063 Multi-Layer Storyboard deliverables "
+                            "(storyboard_layer_stack.json, layer_matte_inventory.csv, storyboard_layered_plate.svg, layer_split_comp_brief.md)."
+                        ),
+                        suggested_fix="Run export_storyboard_layers_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": layers_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Post-Production Critical-Path (CPM) Schedule deliverables (PM-FEAT-064)
+            post_cpm_candidates = [
+                "post_schedule_manifest.json",
+                "post_critical_path_gantt.csv",
+                "finishing_suite_bookings.ics",
+                "post_production_calendar.md",
+            ]
+            post_cpm_items = [name for name in post_cpm_candidates if (eval_dir / name).is_file()]
+            if post_cpm_items:
+                missing_post_cpm = [name for name in post_cpm_candidates if name not in post_cpm_items]
+                post_cpm_invalid_reasons: List[str] = []
+                if (eval_dir / "post_schedule_manifest.json").is_file():
+                    try:
+                        ps_doc = json.loads((eval_dir / "post_schedule_manifest.json").read_text(encoding="utf-8"))
+                        ps_tasks = ps_doc.get("tasks") if isinstance(ps_doc, dict) else None
+                        ps_crit = ps_doc.get("critical_path_task_ids") if isinstance(ps_doc, dict) else None
+                        ps_scs = ps_doc.get("scene_specs") if isinstance(ps_doc, dict) else None
+                        ps_clr = ps_doc.get("all_milestones_cleared") if isinstance(ps_doc, dict) else None
+                        ps_bud = ps_doc.get("within_aicp_post_budget") if isinstance(ps_doc, dict) else None
+                        ps_mk = _v231_float_or_fail(ps_doc.get("total_makespan_hours"), 9999.0) if isinstance(ps_doc, dict) else 9999.0
+                        ps_win = _v231_float_or_fail(ps_doc.get("target_window_hours"), 0.0) if isinstance(ps_doc, dict) else 0.0
+                        ps_buf = _v231_float_or_fail(ps_doc.get("air_date_buffer_hours"), -999.0) if isinstance(ps_doc, dict) else -999.0
+                        ps_stat = str(ps_doc.get("schedule_status", "") or "").lower() if isinstance(ps_doc, dict) else ""
+                        if (
+                            not isinstance(ps_doc, dict)
+                            or not isinstance(ps_tasks, list)
+                            or len(ps_tasks) < 12
+                            or not isinstance(ps_crit, list)
+                            or not ps_crit
+                            or not isinstance(ps_scs, list)
+                            or not ps_scs
+                            or ps_clr is not True
+                            or ps_bud is not True
+                            or ps_mk > ps_win + 1e-6
+                            or ps_buf < 24.0
+                            or ps_stat != PostScheduleStatusEnum.ON_SCHEDULE.value
+                        ):
+                            post_cpm_invalid_reasons.append(
+                                "post_schedule_manifest.json failed 12-milestone CPM DAG / critical path / >=24h air-date buffer / AICP post budget gate."
+                            )
+                    except Exception as exc:
+                        post_cpm_invalid_reasons.append(f"Invalid JSON in post_schedule_manifest.json: {exc}")
+                if (eval_dir / "post_critical_path_gantt.csv").is_file():
+                    try:
+                        csv_lines = [
+                            ln.strip()
+                            for ln in (eval_dir / "post_critical_path_gantt.csv").read_text(encoding="utf-8").splitlines()
+                            if ln.strip()
+                        ]
+                        if len(csv_lines) < 2:
+                            post_cpm_invalid_reasons.append("post_critical_path_gantt.csv missing data rows.")
+                    except Exception as exc:
+                        post_cpm_invalid_reasons.append(f"Failed reading post_critical_path_gantt.csv: {exc}")
+                if (eval_dir / "finishing_suite_bookings.ics").is_file():
+                    try:
+                        ics_txt = (eval_dir / "finishing_suite_bookings.ics").read_text(encoding="utf-8")
+                        if "BEGIN:VCALENDAR" not in ics_txt or "BEGIN:VEVENT" not in ics_txt or "END:VCALENDAR" not in ics_txt:
+                            post_cpm_invalid_reasons.append("finishing_suite_bookings.ics missing RFC 5545 VCALENDAR/VEVENT blocks.")
+                    except Exception as exc:
+                        post_cpm_invalid_reasons.append(f"Failed reading finishing_suite_bookings.ics: {exc}")
+                if (eval_dir / "post_production_calendar.md").is_file() and not (
+                    eval_dir / "post_production_calendar.md"
+                ).read_text(encoding="utf-8").strip():
+                    post_cpm_invalid_reasons.append("post_production_calendar.md is empty.")
+                if post_cpm_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="post_schedule_cpm_delivery",
+                        message=" ".join(post_cpm_invalid_reasons),
+                        suggested_fix="Regenerate Post-Production CPM deliverables via export_post_schedule_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_post_cpm and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="post_schedule_cpm_delivery",
+                        message=(
+                            f"Partial Post-Production CPM deliverables on disk ({', '.join(post_cpm_items)}); "
+                            f"missing: {', '.join(missing_post_cpm)}."
+                        ),
+                        suggested_fix="Run export_post_schedule_bundle() or export_all_nle_artifacts() to export all PM-FEAT-064 artifacts.",
+                        details={"post_schedule_cpm_artifacts": post_cpm_items, "missing_artifacts": missing_post_cpm},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="post_schedule_cpm_delivery",
+                        message=f"Post-Production CPM Finishing Schedule deliverables verified on disk: {', '.join(post_cpm_items)}.",
+                        details={"post_schedule_cpm_artifacts": post_cpm_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_post_cpm = any(
+                        tok in _nle_src
+                        for tok in ("export_post_schedule_bundle", "post_schedule_manifest.json")
+                    )
+                except Exception:
+                    _nle_has_post_cpm = False
+                if _nle_has_post_cpm:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="post_schedule_cpm_delivery",
+                        message=(
+                            "NLE exports present on disk without PM-FEAT-064 Post-Production CPM deliverables "
+                            "(post_schedule_manifest.json, post_critical_path_gantt.csv, finishing_suite_bookings.ics, post_production_calendar.md)."
+                        ),
+                        suggested_fix="Run export_post_schedule_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": post_cpm_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -7274,6 +7600,164 @@ class ProductCouncilOrchestrator(BaseAgent):
                         category="v231_telemetry_safe_keys",
                         message=f"v2.31 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v231)}.",
                         suggested_fix="Add PM-FEAT-061/062 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
+                    ))
+                    score -= 1.5
+            except Exception:
+                pass
+
+        layers_spec_fde = getattr(bible, "master_storyboard_layers", None)
+        if layers_spec_fde is not None:
+            ly_scs_f = list(getattr(layers_spec_fde, "scene_specs", None) or [])
+            ly_model_f = str(getattr(layers_spec_fde, "image_model_ref", "") or "").strip()
+            ly_mono_f = bool(getattr(layers_spec_fde, "all_z_planes_monotonic", False))
+            ly_anc_f = bool(getattr(layers_spec_fde, "all_anchor_ceilings_ok", False))
+            ly_clr_f = bool(getattr(layers_spec_fde, "all_layers_cleared", False))
+            ly_alpha_f = _v231_float_or_fail(getattr(layers_spec_fde, "min_alpha_integrity_score", None), 0.0)
+            ly_halo_f = _v231_float_or_fail(getattr(layers_spec_fde, "max_halo_bleed_pct", None), 100.0)
+            ly_par_f = _v231_float_or_fail(getattr(layers_spec_fde, "max_parallax_shift_pct", None), 100.0)
+            ly_cap_f = 7.5 if getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN else 14.0
+            ly_stat_f = str(getattr(getattr(layers_spec_fde, "clearance_status", None), "value", getattr(layers_spec_fde, "clearance_status", "")) or "").lower()
+            ly_blob_f = " ".join(
+                [ly_model_f]
+                + [str(n) for n in list(getattr(layers_spec_fde, "compliance_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in ly_scs_f]
+            )
+            ly_legacy_f = [
+                pat.search(ly_blob_f).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(ly_blob_f)
+            ]
+            if ly_legacy_f or ly_model_f != "gemini-3-pro-image":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=(
+                        f"MasterStoryboardLayersManifest violates 2026 Image Model Matrix "
+                        f"(image_model_ref='{ly_model_f}', legacy_hits={ly_legacy_f})."
+                    ),
+                    suggested_fix="Enforce image_model_ref='gemini-3-pro-image' and purge legacy model strings.",
+                ))
+                score -= 4.0
+            if (
+                not ly_scs_f
+                or not ly_mono_f
+                or not ly_anc_f
+                or not ly_clr_f
+                or ly_alpha_f < 85.0
+                or ly_halo_f > 2.5
+                or ly_par_f > ly_cap_f + 1e-6
+                or ly_stat_f != LayerSplitClearanceEnum.LAYERS_LOCKED.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="storyboard_layers_schema",
+                    message=(
+                        f"MasterStoryboardLayersManifest invalid (scenes={len(ly_scs_f)}, z_mono={ly_mono_f}, "
+                        f"anchors_ok={ly_anc_f}, alpha={ly_alpha_f:.1f}, halo={ly_halo_f:.2f}%, "
+                        f"parallax={ly_par_f:.2f}%/s vs {ly_cap_f:.1f}%/s, status={ly_stat_f})."
+                    ),
+                    suggested_fix="Hydrate master_storyboard_layers via compile_storyboard_layers_manifest() with gemini-3-pro-image and layers_locked.",
+                ))
+                score -= 2.0
+            elif not ly_legacy_f and ly_model_f == "gemini-3-pro-image":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="storyboard_layers_schema",
+                    message=(
+                        f"MasterStoryboardLayersManifest verified (model={ly_model_f}, planes={int(getattr(layers_spec_fde, 'total_layers_count', 0) or 0)}, "
+                        f"alpha={ly_alpha_f:.1f}, halo={ly_halo_f:.2f}%, parallax={ly_par_f:.2f}%/s, cleared={ly_clr_f})."
+                    ),
+                ))
+
+        post_spec_fde = getattr(bible, "master_post_schedule_cpm", None)
+        if post_spec_fde is not None:
+            ps_tasks_f = list(getattr(post_spec_fde, "tasks", None) or [])
+            ps_crit_f = list(getattr(post_spec_fde, "critical_path_task_ids", None) or [])
+            ps_scs_f = list(getattr(post_spec_fde, "scene_specs", None) or [])
+            ps_clr_f = bool(getattr(post_spec_fde, "all_milestones_cleared", False))
+            ps_bud_f = bool(getattr(post_spec_fde, "within_aicp_post_budget", False))
+            ps_mk_f = _v231_float_or_fail(getattr(post_spec_fde, "total_makespan_hours", None), 9999.0)
+            ps_win_f = _v231_float_or_fail(getattr(post_spec_fde, "target_window_hours", None), 0.0)
+            ps_buf_f = _v231_float_or_fail(getattr(post_spec_fde, "air_date_buffer_hours", None), -999.0)
+            ps_stat_f = str(getattr(getattr(post_spec_fde, "schedule_status", None), "value", getattr(post_spec_fde, "schedule_status", "")) or "").lower()
+            ps_blob_f = " ".join(
+                [str(n) for n in list(getattr(post_spec_fde, "compliance_notes", None) or [])]
+                + [str(getattr(t, "title", "") or "") for t in ps_tasks_f]
+            )
+            ps_legacy_f = [
+                pat.search(ps_blob_f).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(ps_blob_f)
+            ]
+            if ps_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy model reference '{ps_legacy_f[0]}' detected in master_post_schedule_cpm notes.",
+                    suggested_fix="Purge deprecated legacy model strings from post-production schedule notes.",
+                ))
+                score -= 4.0
+            if (
+                len(ps_tasks_f) < 12
+                or not ps_crit_f
+                or not ps_scs_f
+                or not ps_clr_f
+                or not ps_bud_f
+                or ps_mk_f > ps_win_f + 1e-6
+                or ps_buf_f < 24.0
+                or ps_stat_f != PostScheduleStatusEnum.ON_SCHEDULE.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="post_schedule_cpm_schema",
+                    message=(
+                        f"MasterPostScheduleCpmManifest invalid (tasks={len(ps_tasks_f)}, crit={len(ps_crit_f)}, "
+                        f"makespan={ps_mk_f:.1f}h/{ps_win_f:.1f}h, buffer={ps_buf_f:+.1f}h, "
+                        f"within_budget={ps_bud_f}, status={ps_stat_f})."
+                    ),
+                    suggested_fix="Hydrate master_post_schedule_cpm via compile_post_schedule_manifest() with >=24h buffer and within AICP post budget.",
+                ))
+                score -= 2.0
+            elif not ps_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="post_schedule_cpm_schema",
+                    message=(
+                        f"MasterPostScheduleCpmManifest verified (tasks={len(ps_tasks_f)}, crit={len(ps_crit_f)}, "
+                        f"makespan={ps_mk_f:.1f}h/{ps_win_f:.1f}h, buffer={ps_buf_f:+.1f}h, cleared={ps_clr_f})."
+                    ),
+                ))
+
+        if eval_dir and (eval_dir / "telemetry.json").is_file() and (layers_spec_fde is not None or post_spec_fde is not None):
+            try:
+                _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
+                _tel_meta_232 = _tel_doc_232.get("metadata") if isinstance(_tel_doc_232, dict) else {}
+                _tel_audit_232 = _tel_doc_232.get("audit_summary") if isinstance(_tel_doc_232, dict) else {}
+                _redacted_v232: List[str] = []
+                for _tel_k in (
+                    "storyboard_layers_token",
+                    "storyboard_layers_count",
+                    "storyboard_min_alpha_integrity",
+                    "storyboard_max_parallax_pct",
+                    "storyboard_z_order_valid",
+                    "storyboard_layers_cleared",
+                    "post_schedule_token",
+                    "post_makespan_hours",
+                    "post_critical_path_tasks",
+                    "post_air_date_buffer_hours",
+                    "post_rush_overtime_usd",
+                    "post_schedule_cleared",
+                ):
+                    if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
+                        _redacted_v232.append(f"metadata.{_tel_k}")
+                    if isinstance(_tel_audit_232, dict) and _tel_k in _tel_audit_232 and _tel_audit_232[_tel_k] == "[REDACTED]":
+                        _redacted_v232.append(f"audit_summary.{_tel_k}")
+                if _redacted_v232:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="v232_telemetry_safe_keys",
+                        message=f"v2.32 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
+                        suggested_fix="Add PM-FEAT-063/064 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -9975,6 +10459,243 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check passed.",
                         ))
 
+        # Verify v2.32.0 [STORYBOARD_LAYERS: ...] and [POST_CPM: ...] token stripping, schema contracts & OTIO CHK-22/CHK-23
+        v232_strip_failed: List[int] = []
+        v232_tokens = (
+            "[STORYBOARD_LAYERS:",
+            "[STORYBOARD-LAYERS:",
+            "[POST_CPM:",
+            "[POST-CPM:",
+        )
+        for sc in bible.scenes:
+            prompt = getattr(sc, "omni_prose_prompt", "")
+            if prompt and any(tok in prompt for tok in v232_tokens):
+                clean_prompt = compile_clean_omni_prompt(prompt)
+                if any(tok in clean_prompt for tok in v232_tokens):
+                    v232_strip_failed.append(sc.scene_index)
+        synthetic_v232_probe = compile_clean_omni_prompt(
+            "Camera glides laterally across depth planes. "
+            "[STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=94.8 | HALO=0.7% | PARALLAX=3.20%/s | ANCHORS=3/3 | layers_locked] "
+            "[POST_CPM: MAKESPAN=68.0h | WINDOW=156.0h | BUFFER=+88.0h | CRIT=9 | SUITE=$13670 | on_schedule]"
+        )
+        if "[STORYBOARD_LAYERS:" in synthetic_v232_probe or "[POST_CPM:" in synthetic_v232_probe:
+            if 0 not in v232_strip_failed:
+                v232_strip_failed.append(0)
+        if v232_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="storyboard_layers_post_cpm_strip_failed",
+                message=(
+                    f"Scene(s) {v232_strip_failed} failed to cleanly strip "
+                    "[STORYBOARD_LAYERS:]/[POST_CPM:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.32 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        layers_spec_ae = getattr(bible, "master_storyboard_layers", None)
+        if layers_spec_ae is not None:
+            ly_model_ae = str(getattr(layers_spec_ae, "image_model_ref", "") or "").strip()
+            ly_mono_ae = bool(getattr(layers_spec_ae, "all_z_planes_monotonic", False))
+            ly_anc_ae = bool(getattr(layers_spec_ae, "all_anchor_ceilings_ok", False))
+            ly_clr_ae = bool(getattr(layers_spec_ae, "all_layers_cleared", False))
+            ly_alpha_ae = _v231_float_or_fail(getattr(layers_spec_ae, "min_alpha_integrity_score", None), 0.0)
+            ly_halo_ae = _v231_float_or_fail(getattr(layers_spec_ae, "max_halo_bleed_pct", None), 100.0)
+            ly_par_ae = _v231_float_or_fail(getattr(layers_spec_ae, "max_parallax_shift_pct", None), 100.0)
+            ly_cap_ae = 7.5 if getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN else 14.0
+            ly_scs_ae = list(getattr(layers_spec_ae, "scene_specs", None) or [])
+            ly_stat_ae = str(getattr(getattr(layers_spec_ae, "clearance_status", None), "value", getattr(layers_spec_ae, "clearance_status", "")) or "").lower()
+            ly_bad_scenes_ae = [
+                getattr(sp, "scene_number", "?")
+                for sp in ly_scs_ae
+                if not bool(getattr(sp, "z_monotonic_valid", False))
+                or int(getattr(sp, "unique_anchor_slots_used", 99) or 0) > 3
+                or _v231_float_or_fail(getattr(sp, "min_z_separation_m", None), 0.0) < 0.15 - 1e-6
+                or str(getattr(getattr(sp, "clearance_status", None), "value", getattr(sp, "clearance_status", "")) or "").lower()
+                == LayerSplitClearanceEnum.HOLD_Z_OR_MATTE_VIOLATION.value
+            ]
+            ly_notes_ae = " ".join(
+                [ly_model_ae]
+                + [str(n) for n in list(getattr(layers_spec_ae, "compliance_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in ly_scs_ae]
+            )
+            ly_legacy_ae = [
+                pat.search(ly_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(ly_notes_ae)
+            ]
+            if ly_legacy_ae or ly_model_ae != "gemini-3-pro-image":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_storyboard_layers",
+                    message=f"MasterStoryboardLayersManifest image_model_ref='{ly_model_ae}' / legacy={ly_legacy_ae} violates 2026 Model Matrix Law.",
+                    suggested_fix="Use strictly approved image_model_ref='gemini-3-pro-image' and purge legacy strings.",
+                ))
+            if (
+                not ly_scs_ae
+                or not ly_mono_ae
+                or not ly_anc_ae
+                or not ly_clr_ae
+                or ly_alpha_ae < 85.0
+                or ly_halo_ae > 2.5
+                or ly_par_ae > ly_cap_ae + 1e-6
+                or ly_stat_ae != LayerSplitClearanceEnum.LAYERS_LOCKED.value
+                or bool(ly_bad_scenes_ae)
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="storyboard_layers_compliance_failed",
+                    message=(
+                        f"MasterStoryboardLayersManifest failed Z-monotonicity/alpha/halo/parallax/anchor invariants "
+                        f"(model={ly_model_ae}, z_mono={ly_mono_ae}, anchors_ok={ly_anc_ae}, alpha={ly_alpha_ae:.1f}, "
+                        f"halo={ly_halo_ae:.2f}%, parallax={ly_par_ae:.2f}%/s vs {ly_cap_ae:.1f}%/s, status={ly_stat_ae}, bad_scenes={ly_bad_scenes_ae})."
+                    ),
+                    suggested_fix="Ensure monotonic Z-planes (>=0.15m sep), <=3 <image_1..3> anchors, alpha >=85, halo <=2.5%, parallax within mode cap, and gemini-3-pro-image.",
+                ))
+                penalty_points += 2.0
+            elif not v232_strip_failed and not ly_legacy_ae and ly_model_ae == "gemini-3-pro-image":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="storyboard_layers_schema_compliance",
+                    message=(
+                        f"Nano Banana Multi-Layer Storyboard contract verified "
+                        f"(model={ly_model_ae}, planes={int(getattr(layers_spec_ae, 'total_layers_count', 0) or 0)}, "
+                        f"alpha={ly_alpha_ae:.1f}, halo={ly_halo_ae:.2f}%, parallax={ly_par_ae:.2f}%/s, z_mono={ly_mono_ae})."
+                    ),
+                ))
+
+        post_spec_ae = getattr(bible, "master_post_schedule_cpm", None)
+        if post_spec_ae is not None:
+            ps_tasks_ae = list(getattr(post_spec_ae, "tasks", None) or [])
+            ps_crit_ae = list(getattr(post_spec_ae, "critical_path_task_ids", None) or [])
+            ps_scs_ae = list(getattr(post_spec_ae, "scene_specs", None) or [])
+            ps_clr_ae = bool(getattr(post_spec_ae, "all_milestones_cleared", False))
+            ps_bud_ae = bool(getattr(post_spec_ae, "within_aicp_post_budget", False))
+            ps_mk_ae = _v231_float_or_fail(getattr(post_spec_ae, "total_makespan_hours", None), 9999.0)
+            ps_win_ae = _v231_float_or_fail(getattr(post_spec_ae, "target_window_hours", None), 0.0)
+            ps_buf_ae = _v231_float_or_fail(getattr(post_spec_ae, "air_date_buffer_hours", None), -999.0)
+            ps_stat_ae = str(getattr(getattr(post_spec_ae, "schedule_status", None), "value", getattr(post_spec_ae, "schedule_status", "")) or "").lower()
+            ps_bad_crit_slack = [
+                getattr(t, "task_id", "?")
+                for t in ps_tasks_ae
+                if bool(getattr(t, "is_critical", False))
+                and _v231_float_or_fail(getattr(t, "slack_hours", None), 99.0) > 0.01
+            ]
+            ps_notes_ae = " ".join(
+                [str(n) for n in list(getattr(post_spec_ae, "compliance_notes", None) or [])]
+                + [str(getattr(t, "title", "") or "") for t in ps_tasks_ae]
+            )
+            ps_legacy_ae = [
+                pat.search(ps_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(ps_notes_ae)
+            ]
+            if ps_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_post_schedule_cpm",
+                    message=f"Legacy deprecated model string '{ps_legacy_ae[0]}' detected in master_post_schedule_cpm notes.",
+                    suggested_fix="Purge all legacy model strings from post-production schedule notes per 2026 Model Matrix Law.",
+                ))
+            if (
+                len(ps_tasks_ae) < 12
+                or not ps_crit_ae
+                or not ps_scs_ae
+                or not ps_clr_ae
+                or not ps_bud_ae
+                or ps_mk_ae <= 0.0
+                or ps_mk_ae > ps_win_ae + 1e-6
+                or ps_buf_ae < 24.0
+                or ps_stat_ae != PostScheduleStatusEnum.ON_SCHEDULE.value
+                or bool(ps_bad_crit_slack)
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="post_schedule_cpm_compliance_failed",
+                    message=(
+                        f"MasterPostScheduleCpmManifest failed CPM DAG/critical-path/buffer/budget invariants "
+                        f"(tasks={len(ps_tasks_ae)}, crit={len(ps_crit_ae)}, makespan={ps_mk_ae:.1f}h/{ps_win_ae:.1f}h, "
+                        f"buffer={ps_buf_ae:+.1f}h, within_budget={ps_bud_ae}, status={ps_stat_ae}, bad_crit_slack={ps_bad_crit_slack})."
+                    ),
+                    suggested_fix="Ensure 12-milestone acyclic CPM schedule with 0-slack critical path, >=24h air-date buffer, and suite cost within AICP post budget.",
+                ))
+                penalty_points += 2.0
+            elif not v232_strip_failed and not ps_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="post_schedule_cpm_schema_compliance",
+                    message=(
+                        f"Post-Production CPM Finishing Schedule contract verified "
+                        f"(tasks={len(ps_tasks_ae)}, crit={len(ps_crit_ae)}, makespan={ps_mk_ae:.1f}h/{ps_win_ae:.1f}h, buffer={ps_buf_ae:+.1f}h)."
+                    ),
+                ))
+
+        if layers_spec_ae is not None or post_spec_ae is not None:
+            otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
+            otio_checks_ae_232 = (
+                list(getattr(otio_spec_ae_232, "coherence_checks", None) or [])
+                if otio_spec_ae_232 is not None
+                else []
+            )
+            if not otio_checks_ae_232:
+                try:
+                    from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+                    otio_checks_ae_232 = list(evaluate_cross_department_coherence(bible) or [])
+                except Exception:
+                    otio_checks_ae_232 = []
+
+            if layers_spec_ae is not None:
+                chk22_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "storyboard_layers_vs_vfx_packshot"
+                ]
+                if chk22_hits:
+                    chk22_bad = [
+                        c for c in chk22_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk22_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk22_storyboard_layers_conflict",
+                            message=f"OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT conflict: {getattr(chk22_bad[0], 'delta_summary', 'Storyboard layer Z-order / alpha / parallax / 9:16 cutout conflict')}.",
+                            suggested_fix="Align monotonic Z-depths (>=0.15m), alpha >=85, halo <=2.5%, mode parallax bound, <=3 anchor slots & 9:16 SKU cutout bounds.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk22_storyboard_layers_coherence",
+                            message="OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
+                        ))
+
+            if post_spec_ae is not None:
+                chk23_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-23-POST-CPM-FINISHING-AIRDATE"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "post_cpm_vs_finishing_airdate"
+                ]
+                if chk23_hits:
+                    chk23_bad = [
+                        c for c in chk23_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk23_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk23_post_schedule_cpm_conflict",
+                            message=f"OTIO CHK-23-POST-CPM-FINISHING-AIRDATE conflict: {getattr(chk23_bad[0], 'delta_summary', 'Post-production CPM makespan / air-date buffer / AICP budget conflict')}.",
+                            suggested_fix="Align 12-milestone post makespan within target window, preserve >=24h air-date buffer, and stay within AICP post budget.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk23_post_schedule_cpm_coherence",
+                            message="OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.",
+                        ))
+
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
             non_cont_scenes = [
@@ -10694,6 +11415,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_stunt_sfx_and_attention_saliency_compliance",
                     message=f"Bundle audit_reports verified stunt_sfx_compliant=True and attention_saliency_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                ))
+            non_layers_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "storyboard_layers_compliant",
+                        (getattr(rep, "details", None) or {}).get("storyboard_layers_compliant", True),
+                    )
+                )
+            ]
+            non_post_cpm_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "post_schedule_compliant",
+                        (getattr(rep, "details", None) or {}).get("post_schedule_compliant", True),
+                    )
+                )
+            ]
+            if non_layers_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_storyboard_layers_non_compliant",
+                    message=f"Bundle audit_reports flagged storyboard_layers_compliant=False on scene(s): {non_layers_scenes}.",
+                    suggested_fix="Attach [STORYBOARD_LAYERS:] telemetry token and resolve Z-plane monotonicity / alpha / halo / parallax / anchor holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if non_post_cpm_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_post_schedule_non_compliant",
+                    message=f"Bundle audit_reports flagged post_schedule_compliant=False on scene(s): {non_post_cpm_scenes}.",
+                    suggested_fix="Attach [POST_CPM:] telemetry token and resolve air-date buffer / rush shift / AICP budget holds on flagged scenes.",
+                ))
+                penalty_points += 2.0
+            if not non_layers_scenes and not non_post_cpm_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="audit_report_storyboard_layers_and_post_schedule_compliance",
+                    message=f"Bundle audit_reports verified storyboard_layers_compliant=True and post_schedule_compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -13191,6 +13956,156 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Nano Banana Multi-Layer Storyboard Decomposition Domain Calibration (PM-FEAT-063)
+        layers_st = getattr(bible, "master_storyboard_layers", None)
+        if layers_st is not None:
+            expected_layers = get_domain_storyboard_layers_profile(bible)
+            ly_model_st = str(getattr(layers_st, "image_model_ref", "") or "").strip()
+            ly_mono_st = bool(getattr(layers_st, "all_z_planes_monotonic", False))
+            ly_anc_st = bool(getattr(layers_st, "all_anchor_ceilings_ok", False))
+            ly_clr_st = bool(getattr(layers_st, "all_layers_cleared", False))
+            ly_alpha_st = _v231_float_or_fail(getattr(layers_st, "min_alpha_integrity_score", None), 0.0)
+            ly_halo_st = _v231_float_or_fail(getattr(layers_st, "max_halo_bleed_pct", None), 100.0)
+            ly_par_st = _v231_float_or_fail(getattr(layers_st, "max_parallax_shift_pct", None), 100.0)
+            is_mode_b_ly = getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+            ly_cap_st = float(
+                expected_layers.get("max_parallax_target_mode_b", 7.5)
+                if is_mode_b_ly
+                else expected_layers.get("max_parallax_target_mode_a", 14.0)
+            )
+            ly_scs_st = list(getattr(layers_st, "scene_specs", None) or [])
+            ly_notes_st = " ".join(
+                [ly_model_st]
+                + [str(n) for n in list(getattr(layers_st, "compliance_notes", None) or [])]
+                + [str(getattr(sp, "notes", "") or "") for sp in ly_scs_st]
+            )
+            ly_legacy_st = [
+                pat.search(ly_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(ly_notes_st)
+            ]
+            if ly_legacy_st or ly_model_st != "gemini-3-pro-image":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=(
+                        f"MasterStoryboardLayersManifest violates 2026 Model Matrix for '{detected_domain}' "
+                        f"(image_model_ref='{ly_model_st}', legacy={ly_legacy_st})."
+                    ),
+                    suggested_fix="Calibrate master_storyboard_layers exclusively with image_model_ref='gemini-3-pro-image'.",
+                ))
+                score -= 3.0
+            if (
+                not ly_scs_st
+                or not ly_mono_st
+                or not ly_anc_st
+                or not ly_clr_st
+                or ly_alpha_st < 85.0
+                or ly_halo_st > 2.5
+                or ly_par_st > ly_cap_st + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_storyboard_layers_calibration",
+                    message=(
+                        f"MasterStoryboardLayersManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={ly_clr_st}, z_mono={ly_mono_st}, anchors_ok={ly_anc_st}, alpha={ly_alpha_st:.1f}, "
+                        f"halo={ly_halo_st:.2f}%, parallax={ly_par_st:.2f}%/s vs mode cap {ly_cap_st:.1f}%/s)."
+                    ),
+                    suggested_fix="Calibrate master_storyboard_layers via get_domain_storyboard_layers_profile() with monotonic Z-planes and mode-compliant parallax.",
+                ))
+                score -= 1.5
+            elif not ly_legacy_st and ly_model_st == "gemini-3-pro-image":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_storyboard_layers_calibration",
+                    message=(
+                        f"Multi-Layer Storyboard Decomposition calibrated for '{detected_domain}' "
+                        f"(model={ly_model_st}, planes={int(getattr(layers_st, 'total_layers_count', 0) or 0)}, "
+                        f"alpha={ly_alpha_st:.1f}, halo={ly_halo_st:.2f}%, parallax={ly_par_st:.2f}%/s <= {ly_cap_st:.1f}%/s)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "image_model_ref": ly_model_st,
+                        "total_layers_count": int(getattr(layers_st, "total_layers_count", 0) or 0),
+                        "min_alpha_integrity_score": ly_alpha_st,
+                        "max_halo_bleed_pct": ly_halo_st,
+                        "max_parallax_shift_pct": ly_par_st,
+                        "all_layers_cleared": ly_clr_st,
+                    },
+                ))
+
+        # Verify Post-Production Critical-Path (CPM) Finishing Schedule Domain Calibration (PM-FEAT-064)
+        post_st = getattr(bible, "master_post_schedule_cpm", None)
+        if post_st is not None:
+            expected_post = get_domain_post_schedule_profile(bible)
+            ps_tasks_st = list(getattr(post_st, "tasks", None) or [])
+            ps_crit_st = list(getattr(post_st, "critical_path_task_ids", None) or [])
+            ps_clr_st = bool(getattr(post_st, "all_milestones_cleared", False))
+            ps_bud_st = bool(getattr(post_st, "within_aicp_post_budget", False))
+            ps_mk_st = _v231_float_or_fail(getattr(post_st, "total_makespan_hours", None), 9999.0)
+            ps_win_st = _v231_float_or_fail(getattr(post_st, "target_window_hours", None), 0.0)
+            ps_buf_st = _v231_float_or_fail(getattr(post_st, "air_date_buffer_hours", None), -999.0)
+            ps_cost_st = _v231_float_or_fail(getattr(post_st, "total_suite_cost_usd", None), 0.0)
+            ps_stat_st = str(getattr(getattr(post_st, "schedule_status", None), "value", getattr(post_st, "schedule_status", "")) or "").lower()
+            ps_notes_st = " ".join(
+                [str(n) for n in list(getattr(post_st, "compliance_notes", None) or [])]
+                + [str(getattr(t, "title", "") or "") for t in ps_tasks_st]
+            )
+            ps_legacy_st = [
+                pat.search(ps_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(ps_notes_st)
+            ]
+            if ps_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{ps_legacy_st[0]}' detected in master_post_schedule_cpm notes for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings from post-production schedule notes per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            min_buf_target = float(expected_post.get("min_safe_buffer_hours", 24.0))
+            if (
+                len(ps_tasks_st) < 12
+                or not ps_crit_st
+                or not ps_clr_st
+                or not ps_bud_st
+                or ps_mk_st > ps_win_st + 1e-6
+                or ps_buf_st < min_buf_target
+                or ps_stat_st != PostScheduleStatusEnum.ON_SCHEDULE.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_post_schedule_calibration",
+                    message=(
+                        f"MasterPostScheduleCpmManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={ps_clr_st}, makespan={ps_mk_st:.1f}h/{ps_win_st:.1f}h, "
+                        f"buffer={ps_buf_st:+.1f}h vs min +{min_buf_target:.0f}h, within_budget={ps_bud_st}, status={ps_stat_st})."
+                    ),
+                    suggested_fix="Calibrate master_post_schedule_cpm via get_domain_post_schedule_profile() with >=24h air-date cushion and AICP post budget compliance.",
+                ))
+                score -= 1.5
+            elif not ps_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_post_schedule_calibration",
+                    message=(
+                        f"Post-Production CPM Finishing Schedule calibrated for '{detected_domain}' "
+                        f"(makespan={ps_mk_st:.1f}h/{ps_win_st:.1f}h, buffer={ps_buf_st:+.1f}h, "
+                        f"crit_tasks={len(ps_crit_st)}, suite_cost=${ps_cost_st:,.0f})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "total_makespan_hours": ps_mk_st,
+                        "target_window_hours": ps_win_st,
+                        "air_date_buffer_hours": ps_buf_st,
+                        "critical_path_count": len(ps_crit_st),
+                        "total_suite_cost_usd": ps_cost_st,
+                        "all_milestones_cleared": ps_clr_st,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -14543,6 +15458,54 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Creative Attention, Visual Saliency & ABCD Hook QA HUD verified (#btn-attention-saliency-animatic / #modal-attention-saliency / #attention-saliency-svg / Command Palette 'attentionsaliency' / [F7]).",
                             ))
 
+                    # PM-FEAT-063 Nano Banana Multi-Layer Storyboard & Parallax HUD [F3] check
+                    if 'id="btn-storyboard-layers-animatic"' in html_content or any(m in html_content for m in ("modal-storyboard-layers", "storyboard-layers-parallax-svg")):
+                        has_layers_hud = (
+                            'id="modal-storyboard-layers"' in html_content
+                            and 'id="btn-storyboard-layers-animatic"' in html_content
+                            and 'id="storyboard-layers-parallax-svg"' in html_content
+                            and ("id: 'storyboardlayers'" in html_content or "'storyboardlayers'" in html_content or '"storyboardlayers"' in html_content)
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F3'|"F3")""", html_content))
+                        )
+                        if not has_layers_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_storyboard_layers_hud",
+                                message="Compiled storyboard HTML lacks complete Nano Banana Multi-Layer Storyboard HUD controls (#modal-storyboard-layers, #btn-storyboard-layers-animatic, #storyboard-layers-parallax-svg, Command Palette 'storyboardlayers', 'F3' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-storyboard-layers, #btn-storyboard-layers-animatic [F3], #storyboard-layers-parallax-svg, and Command Palette 'storyboardlayers'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_storyboard_layers_hud",
+                                message="Nano Banana Multi-Layer Storyboard & Parallax HUD verified (#btn-storyboard-layers-animatic / #modal-storyboard-layers / #storyboard-layers-parallax-svg / Command Palette 'storyboardlayers' / [F3]).",
+                            ))
+
+                    # PM-FEAT-064 Post-Production CPM Finishing Schedule HUD [F10] check
+                    if 'id="btn-post-schedule-cpm-animatic"' in html_content or any(m in html_content for m in ("modal-post-schedule-cpm", "post-schedule-cpm-svg")):
+                        has_post_cpm_hud = (
+                            'id="modal-post-schedule-cpm"' in html_content
+                            and 'id="btn-post-schedule-cpm-animatic"' in html_content
+                            and 'id="post-schedule-cpm-svg"' in html_content
+                            and ("id: 'postschedulecpm'" in html_content or "'postschedulecpm'" in html_content or '"postschedulecpm"' in html_content)
+                            and bool(re.search(r"""e\.key\s*===\s*(?:'F10'|"F10")""", html_content))
+                        )
+                        if not has_post_cpm_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_post_schedule_cpm_hud",
+                                message="Compiled storyboard HTML lacks complete Post-Production CPM Finishing Schedule HUD controls (#modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic, #post-schedule-cpm-svg, Command Palette 'postschedulecpm', 'F10' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic [F10], #post-schedule-cpm-svg, and Command Palette 'postschedulecpm'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_post_schedule_cpm_hud",
+                                message="Post-Production CPM Finishing Schedule HUD verified (#btn-post-schedule-cpm-animatic / #modal-post-schedule-cpm / #post-schedule-cpm-svg / Command Palette 'postschedulecpm' / [F10]).",
+                            ))
+
                     # Cross-cutting departmental status badge & [?] Palette discoverability check (when full v2.28+ animatic markers exist)
                     if 'id="dept-group-camera"' in html_content and (
                         'id="btn-equipment-rental-animatic"' in html_content
@@ -14773,6 +15736,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-production-finance", ("_closeRegisteredHudModals", "v230ProductionFinanceOpen", "toggleV230ProductionFinanceHUD", "modal-production-finance")),
                             ("modal-stunt-sfx", ("_closeRegisteredHudModals", "v231StuntSfxOpen", "toggleV231StuntSfxHUD", "modal-stunt-sfx")),
                             ("modal-attention-saliency", ("_closeRegisteredHudModals", "v231AttentionSaliencyOpen", "toggleV231AttentionSaliencyHUD", "modal-attention-saliency")),
+                            ("modal-storyboard-layers", ("_closeRegisteredHudModals", "v232StoryboardLayersOpen", "toggleV232StoryboardLayersHUD", "modal-storyboard-layers")),
+                            ("modal-post-schedule-cpm", ("_closeRegisteredHudModals", "v232PostScheduleCpmOpen", "toggleV232PostScheduleCpmHUD", "modal-post-schedule-cpm")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -15272,6 +16237,87 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Creative Attention, Visual Saliency & ABCD UX telemetry verified "
                         f"(fixations={len(at_pts_ux)}, hook={at_hook_ux:.1f}, brand_fix={at_fix_ux:.1f}%, clutter={at_clut_ux:.1f}, saccade={at_sac_ux:.2f})."
+                    ),
+                ))
+
+        # Verify PM-FEAT-063 (Multi-Layer Storyboard Decomposition) & PM-FEAT-064 (Post-Production CPM Schedule) UX telemetry
+        layers_ux = getattr(bible, "master_storyboard_layers", None)
+        if layers_ux is not None:
+            ly_clr_ux = bool(getattr(layers_ux, "all_layers_cleared", False))
+            ly_mono_ux = bool(getattr(layers_ux, "all_z_planes_monotonic", False))
+            ly_anc_ux = bool(getattr(layers_ux, "all_anchor_ceilings_ok", False))
+            ly_alpha_ux = _v231_float_or_fail(getattr(layers_ux, "min_alpha_integrity_score", None), 0.0)
+            ly_halo_ux = _v231_float_or_fail(getattr(layers_ux, "max_halo_bleed_pct", None), 100.0)
+            ly_par_ux = _v231_float_or_fail(getattr(layers_ux, "max_parallax_shift_pct", None), 100.0)
+            ly_cap_ux = 7.5 if getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN else 14.0
+            ly_scs_ux = list(getattr(layers_ux, "scene_specs", None) or [])
+            if (
+                not ly_clr_ux
+                or not ly_mono_ux
+                or not ly_anc_ux
+                or ly_alpha_ux < 85.0
+                or ly_halo_ux > 2.5
+                or ly_par_ux > ly_cap_ux + 1e-6
+                or not ly_scs_ux
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_storyboard_layers_readiness",
+                    message=(
+                        f"Multi-Layer Storyboard & Parallax UX telemetry flagged issue (cleared={ly_clr_ux}, "
+                        f"z_mono={ly_mono_ux}, anchors_ok={ly_anc_ux}, alpha={ly_alpha_ux:.1f}, "
+                        f"halo={ly_halo_ux:.2f}%, parallax={ly_par_ux:.2f}%/s vs cap {ly_cap_ux:.1f}%/s, scenes={len(ly_scs_ux)})."
+                    ),
+                    suggested_fix="Ensure all_layers_cleared=True, monotonic Z-planes, <=3 anchors, alpha >=85.0, halo <=2.5%, and parallax within mode cap.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_storyboard_layers_readiness",
+                    message=(
+                        f"Multi-Layer Storyboard & Parallax UX telemetry verified "
+                        f"(planes={int(getattr(layers_ux, 'total_layers_count', 0) or 0)}, alpha={ly_alpha_ux:.1f}, halo={ly_halo_ux:.2f}%, parallax={ly_par_ux:.2f}%/s)."
+                    ),
+                ))
+
+        post_ux = getattr(bible, "master_post_schedule_cpm", None)
+        if post_ux is not None:
+            ps_clr_ux = bool(getattr(post_ux, "all_milestones_cleared", False))
+            ps_bud_ux = bool(getattr(post_ux, "within_aicp_post_budget", False))
+            ps_mk_ux = _v231_float_or_fail(getattr(post_ux, "total_makespan_hours", None), 9999.0)
+            ps_win_ux = _v231_float_or_fail(getattr(post_ux, "target_window_hours", None), 0.0)
+            ps_buf_ux = _v231_float_or_fail(getattr(post_ux, "air_date_buffer_hours", None), -999.0)
+            ps_tasks_ux = list(getattr(post_ux, "tasks", None) or [])
+            ps_crit_ux = list(getattr(post_ux, "critical_path_task_ids", None) or [])
+            ps_stat_ux = str(getattr(getattr(post_ux, "schedule_status", None), "value", getattr(post_ux, "schedule_status", "")) or "").lower()
+            if (
+                not ps_clr_ux
+                or not ps_bud_ux
+                or len(ps_tasks_ux) < 12
+                or not ps_crit_ux
+                or ps_mk_ux > ps_win_ux + 1e-6
+                or ps_buf_ux < 24.0
+                or ps_stat_ux != PostScheduleStatusEnum.ON_SCHEDULE.value
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_post_schedule_cpm_readiness",
+                    message=(
+                        f"Post-Production CPM Finishing Schedule UX telemetry flagged issue (cleared={ps_clr_ux}, "
+                        f"tasks={len(ps_tasks_ux)}, crit={len(ps_crit_ux)}, makespan={ps_mk_ux:.1f}h/{ps_win_ux:.1f}h, "
+                        f"buffer={ps_buf_ux:+.1f}h, within_budget={ps_bud_ux}, status={ps_stat_ux})."
+                    ),
+                    suggested_fix="Ensure 12-milestone CPM schedule is on_schedule with >=24h air-date buffer and within AICP post budget.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_post_schedule_cpm_readiness",
+                    message=(
+                        f"Post-Production CPM Finishing Schedule UX telemetry verified "
+                        f"(tasks={len(ps_tasks_ux)}, crit={len(ps_crit_ux)}, makespan={ps_mk_ux:.1f}h/{ps_win_ux:.1f}h, buffer={ps_buf_ux:+.1f}h)."
                     ),
                 ))
 

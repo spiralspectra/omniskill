@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.31.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.32.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -269,6 +269,25 @@ def _inject_v231_toolbar_launchers(toolbar_html: str, v231_bundle: Dict[str, Any
         btn_id="btn-attention-saliency-animatic",
         button_html=str(v231_bundle.get("btn_attention_saliency", "")),
         hotkey_label="[F7] Attention QA",
+    )
+    return updated
+
+
+def _inject_v232_toolbar_launchers(toolbar_html: str, v232_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures Layer-Split [F3] (Color/VFX) and Post CPM [F10] (Delivery) launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="color",
+        btn_id="btn-storyboard-layers-animatic",
+        button_html=str(v232_bundle.get("btn_storyboard_layers", "")),
+        hotkey_label="[F3] Layer-Split",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="delivery",
+        btn_id="btn-post-schedule-cpm-animatic",
+        button_html=str(v232_bundle.get("btn_post_schedule_cpm", "")),
+        hotkey_label="[F10] Post CPM",
     )
     return updated
 
@@ -1556,6 +1575,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v229 import build_v229_hud_bundle
     from omni_director.tools.html_hud_v230 import build_v230_hud_bundle
     from omni_director.tools.html_hud_v231 import build_v231_hud_bundle
+    from omni_director.tools.html_hud_v232 import compile_v232_hud_bundle
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1697,6 +1717,16 @@ def compile_storyboard_html(
     v231_css = v231_bundle.get("css", "")
     v231_modals_html = v231_bundle.get("modals_html", v231_bundle.get("html", ""))
     v231_js = v231_bundle.get("scripts_html", v231_bundle.get("js", ""))
+
+    v232_bundle = (
+        compile_v232_hud_bundle(bible, scenes_payload=scenes_payload)
+        if callable(compile_v232_hud_bundle)
+        else {"css": "", "html": "", "js": "", "modals_html": "", "scripts_html": "", "btn_storyboard_layers": "", "btn_post_schedule_cpm": ""}
+    )
+    v212_toolbar_html = _inject_v232_toolbar_launchers(v212_toolbar_html, v232_bundle)
+    v232_css = v232_bundle.get("css", "")
+    v232_modals_html = v232_bundle.get("modals_html", v232_bundle.get("html", ""))
+    v232_js = v232_bundle.get("scripts_html", v232_bundle.get("js", ""))
     
 
     # Serialize bible for client-side export
@@ -5289,6 +5319,7 @@ def compile_storyboard_html(
     {v229_css}
     {v230_css}
     {v231_css}
+    {v232_css}
   </style>
 </head>
 <body>
@@ -6905,6 +6936,7 @@ def compile_storyboard_html(
 {v229_modals_html}
 {v230_modals_html}
 {v231_modals_html}
+{v232_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9560,6 +9592,7 @@ def compile_storyboard_html(
     {v229_js}
     {v230_js}
     {v231_js}
+    {v232_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       if (!Array.isArray(window.__omniHudModals)) return false;
@@ -9625,8 +9658,10 @@ def compile_storyboard_html(
       const productionFinanceOpen = (typeof v230ProductionFinanceOpen !== 'undefined') && v230ProductionFinanceOpen;
       const stuntSfxOpen = (typeof v231StuntSfxOpen !== 'undefined') && v231StuntSfxOpen;
       const attentionSaliencyOpen = (typeof v231AttentionSaliencyOpen !== 'undefined') && v231AttentionSaliencyOpen;
+      const storyboardLayersOpen = (typeof v232StoryboardLayersOpen !== 'undefined') && v232StoryboardLayersOpen;
+      const postScheduleCpmOpen = (typeof v232PostScheduleCpmOpen !== 'undefined') && v232PostScheduleCpmOpen;
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9683,17 +9718,68 @@ def compile_storyboard_html(
       if (exceptKey !== 'productionfinance' && productionFinanceOpen && typeof toggleV230ProductionFinanceHUD === 'function') toggleV230ProductionFinanceHUD(false);
       if (exceptKey !== 'stuntsfx' && stuntSfxOpen && typeof toggleV231StuntSfxHUD === 'function') toggleV231StuntSfxHUD(false);
       if (exceptKey !== 'attentionsaliency' && attentionSaliencyOpen && typeof toggleV231AttentionSaliencyHUD === 'function') toggleV231AttentionSaliencyHUD(false);
+      if (exceptKey !== 'storyboardlayers' && storyboardLayersOpen && typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD(false);
+      if (exceptKey !== 'postschedulecpm' && postScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD(false);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
 
-    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, ?, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, !, _, (, ), ", |, <, >, F2, F4, F6, F7, F8, F9, Escape)
+    function isAnySecondaryHudOpen() {{
+      const regOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
+      return Boolean(
+        regOpen
+        || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen
+        || isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen
+        || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen
+        || (typeof isLocalizationHUDOpen !== 'undefined' && isLocalizationHUDOpen)
+        || (typeof isSpottingHUDOpen !== 'undefined' && isSpottingHUDOpen)
+        || (typeof isS3dHUDOpen !== 'undefined' && isS3dHUDOpen)
+        || (typeof isAccessibilityAdHUDOpen !== 'undefined' && isAccessibilityAdHUDOpen)
+        || (typeof isHudCommandPaletteOpen !== 'undefined' && isHudCommandPaletteOpen)
+        || (typeof isArtWardrobeHUDOpen !== 'undefined' && isArtWardrobeHUDOpen)
+        || (typeof isRenderEconomicsHUDOpen !== 'undefined' && isRenderEconomicsHUDOpen)
+        || (typeof isMotionGfxHUDOpen !== 'undefined' && isMotionGfxHUDOpen)
+        || (typeof isOtioCoherenceHUDOpen !== 'undefined' && isOtioCoherenceHUDOpen)
+        || (typeof isRenderJobsHUDOpen !== 'undefined' && isRenderJobsHUDOpen)
+        || (typeof isPitchTreatmentHUDOpen !== 'undefined' && isPitchTreatmentHUDOpen)
+        || (typeof isImfDcpHUDOpen !== 'undefined' && isImfDcpHUDOpen)
+        || (typeof isVoiceDuckingHUDOpen !== 'undefined' && isVoiceDuckingHUDOpen)
+        || (typeof isColorScopesHUDOpen !== 'undefined' && isColorScopesHUDOpen)
+        || (typeof isArchiveVaultHUDOpen !== 'undefined' && isArchiveVaultHUDOpen)
+        || (typeof isLocationScoutHUDOpen !== 'undefined' && isLocationScoutHUDOpen)
+        || (typeof isUsdStageHUDOpen !== 'undefined' && isUsdStageHUDOpen)
+        || (typeof v222MatchmoveOpen !== 'undefined' && v222MatchmoveOpen)
+        || (typeof v222PromptABOpen !== 'undefined' && v222PromptABOpen)
+        || (typeof v223ScriptSupervisorOpen !== 'undefined' && v223ScriptSupervisorOpen)
+        || (typeof v223FoleyMeOpen !== 'undefined' && v223FoleyMeOpen)
+        || (typeof v224RightsClaimsOpen !== 'undefined' && v224RightsClaimsOpen)
+        || (typeof v224PowerDmxOpen !== 'undefined' && v224PowerDmxOpen)
+        || (typeof v225VfxTurnoverOpen !== 'undefined' && v225VfxTurnoverOpen)
+        || (typeof v225InsuranceWrapOpen !== 'undefined' && v225InsuranceWrapOpen)
+        || (typeof v226EditorialConformOpen !== 'undefined' && v226EditorialConformOpen)
+        || (typeof v226BrandRevisionOpen !== 'undefined' && v226BrandRevisionOpen)
+        || (typeof v227DcoMatrixOpen !== 'undefined' && v227DcoMatrixOpen)
+        || (typeof v227AudioTurnoverOpen !== 'undefined' && v227AudioTurnoverOpen)
+        || (typeof v228EquipmentRentalOpen !== 'undefined' && v228EquipmentRentalOpen)
+        || (typeof v228CastingHmuOpen !== 'undefined' && v228CastingHmuOpen)
+        || (typeof v229TemporalIdentityOpen !== 'undefined' && v229TemporalIdentityOpen)
+        || (typeof v229CrewPayrollOpen !== 'undefined' && v229CrewPayrollOpen)
+        || (typeof v230PackshotLookdevOpen !== 'undefined' && v230PackshotLookdevOpen)
+        || (typeof v230ProductionFinanceOpen !== 'undefined' && v230ProductionFinanceOpen)
+        || (typeof v231StuntSfxOpen !== 'undefined' && v231StuntSfxOpen)
+        || (typeof v231AttentionSaliencyOpen !== 'undefined' && v231AttentionSaliencyOpen)
+        || (typeof v232StoryboardLayersOpen !== 'undefined' && v232StoryboardLayersOpen)
+        || (typeof v232PostScheduleCpmOpen !== 'undefined' && v232PostScheduleCpmOpen)
+      );
+    }}
+    window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
+
+    // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, ?, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, !, _, (, ), ", |, <, >, F2, F3, F4, F6, F7, F8, F9, F10, Escape)
     window.addEventListener('keydown', (e) => {{
       if (e.key === 'Tab' && typeof _handleModalTabFocusTrap === 'function' && _handleModalTabFocusTrap(e)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') {{
-        const regOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-        const anyModal = closeSecondaryOpenHUDs() || regOpen || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen || (typeof isLocalizationHUDOpen !== "undefined" && isLocalizationHUDOpen) || (typeof isSpottingHUDOpen !== "undefined" && isSpottingHUDOpen) || (typeof isS3dHUDOpen !== "undefined" && isS3dHUDOpen) || (typeof isAccessibilityAdHUDOpen !== "undefined" && isAccessibilityAdHUDOpen) || (typeof isHudCommandPaletteOpen !== "undefined" && isHudCommandPaletteOpen) || (typeof isArtWardrobeHUDOpen !== "undefined" && isArtWardrobeHUDOpen) || (typeof isRenderEconomicsHUDOpen !== "undefined" && isRenderEconomicsHUDOpen) || (typeof isMotionGfxHUDOpen !== "undefined" && isMotionGfxHUDOpen) || (typeof isOtioCoherenceHUDOpen !== "undefined" && isOtioCoherenceHUDOpen) || (typeof isRenderJobsHUDOpen !== "undefined" && isRenderJobsHUDOpen) || (typeof isPitchTreatmentHUDOpen !== "undefined" && isPitchTreatmentHUDOpen) || (typeof isImfDcpHUDOpen !== "undefined" && isImfDcpHUDOpen) || (typeof isVoiceDuckingHUDOpen !== "undefined" && isVoiceDuckingHUDOpen) || (typeof isColorScopesHUDOpen !== "undefined" && isColorScopesHUDOpen) || (typeof isArchiveVaultHUDOpen !== "undefined" && isArchiveVaultHUDOpen) || (typeof isLocationScoutHUDOpen !== "undefined" && isLocationScoutHUDOpen) || (typeof isUsdStageHUDOpen !== "undefined" && isUsdStageHUDOpen) || (typeof v222MatchmoveOpen !== "undefined" && v222MatchmoveOpen) || (typeof v222PromptABOpen !== "undefined" && v222PromptABOpen) || (typeof v223ScriptSupervisorOpen !== "undefined" && v223ScriptSupervisorOpen) || (typeof v223FoleyMeOpen !== "undefined" && v223FoleyMeOpen) || (typeof v224RightsClaimsOpen !== "undefined" && v224RightsClaimsOpen) || (typeof v224PowerDmxOpen !== "undefined" && v224PowerDmxOpen) || (typeof v225VfxTurnoverOpen !== "undefined" && v225VfxTurnoverOpen) || (typeof v225InsuranceWrapOpen !== "undefined" && v225InsuranceWrapOpen) || (typeof v226EditorialConformOpen !== "undefined" && v226EditorialConformOpen) || (typeof v226BrandRevisionOpen !== "undefined" && v226BrandRevisionOpen) || (typeof v227DcoMatrixOpen !== "undefined" && v227DcoMatrixOpen) || (typeof v227AudioTurnoverOpen !== "undefined" && v227AudioTurnoverOpen) || (typeof v228EquipmentRentalOpen !== "undefined" && v228EquipmentRentalOpen) || (typeof v228CastingHmuOpen !== "undefined" && v228CastingHmuOpen) || (typeof v229TemporalIdentityOpen !== "undefined" && v229TemporalIdentityOpen) || (typeof v229CrewPayrollOpen !== "undefined" && v229CrewPayrollOpen) || (typeof v230PackshotLookdevOpen !== "undefined" && v230PackshotLookdevOpen) || (typeof v230ProductionFinanceOpen !== "undefined" && v230ProductionFinanceOpen) || (typeof v231StuntSfxOpen !== "undefined" && v231StuntSfxOpen) || (typeof v231AttentionSaliencyOpen !== "undefined" && v231AttentionSaliencyOpen);
+        const anyModal = isAnySecondaryHudOpen() || closeSecondaryOpenHUDs();
         if (isReframeHUDOpen) toggleReframeHUD();
         if (isQcHUDOpen) toggleQcHUD();
         if (isBlockingHUDOpen) toggleBlockingHUD();
@@ -9737,6 +9823,9 @@ def compile_storyboard_html(
         if (typeof v230ProductionFinanceOpen !== "undefined" && v230ProductionFinanceOpen && typeof toggleV230ProductionFinanceHUD === "function") toggleV230ProductionFinanceHUD(false);
         if (typeof v231StuntSfxOpen !== "undefined" && v231StuntSfxOpen && typeof toggleV231StuntSfxHUD === "function") toggleV231StuntSfxHUD(false);
         if (typeof v231AttentionSaliencyOpen !== "undefined" && v231AttentionSaliencyOpen && typeof toggleV231AttentionSaliencyHUD === "function") toggleV231AttentionSaliencyHUD(false);
+        if (typeof v232StoryboardLayersOpen !== "undefined" && v232StoryboardLayersOpen && typeof toggleV232StoryboardLayersHUD === "function") toggleV232StoryboardLayersHUD(false);
+        if (typeof v232PostScheduleCpmOpen !== "undefined" && v232PostScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === "function") toggleV232PostScheduleCpmHUD(false);
+        closeSecondaryOpenHUDs();
         _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
@@ -9750,6 +9839,10 @@ def compile_storyboard_html(
       if (e.key === 'F2') {{
         e.preventDefault();
         if (typeof toggleV230PackshotLookdevHUD === 'function') toggleV230PackshotLookdevHUD();
+        return;
+      }} else if (e.key === 'F3' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {{
+        e.preventDefault();
+        if (typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD();
         return;
       }} else if (e.key === 'F4') {{
         e.preventDefault();
@@ -9771,29 +9864,17 @@ def compile_storyboard_html(
         e.preventDefault();
         if (typeof toggleV229CrewPayrollHUD === 'function') toggleV229CrewPayrollHUD();
         return;
+      }} else if (e.key === 'F10' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {{
+        e.preventDefault();
+        if (typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD();
+        return;
       }}
       const _activeModalOpen = Boolean(
         document.querySelector('[role="dialog"][aria-hidden="false"], [role="dialog"].open, [role="dialog"].active, .cinema-modal.open, .cinema-modal.active, .hud-modal.open, .modal-backdrop.active')
         || Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]')).some((el) => (window.getComputedStyle ? (window.getComputedStyle(el).display !== 'none' && window.getComputedStyle(el).visibility !== 'hidden') : (Boolean(el.style && el.style.display) && el.style.display !== 'none')))
         || (typeof _getOpenModalDialog === 'function' && _getOpenModalDialog())
         || (activeEl && typeof activeEl.closest === 'function' && activeEl.closest('[role="dialog"][aria-modal="true"]'))
-        || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen()))))
-        || isReframeHUDOpen || isQcHUDOpen || isBlockingHUDOpen || isReviewHUDOpen || isC2paHUDOpen || isSafetyHUDOpen
-        || isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen
-        || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen
-        || (typeof isLocalizationHUDOpen !== 'undefined' && isLocalizationHUDOpen)
-        || (typeof isSpottingHUDOpen !== 'undefined' && isSpottingHUDOpen)
-        || (typeof isS3dHUDOpen !== 'undefined' && isS3dHUDOpen)
-        || (typeof isAccessibilityAdHUDOpen !== 'undefined' && isAccessibilityAdHUDOpen)
-        || (typeof isHudCommandPaletteOpen !== 'undefined' && isHudCommandPaletteOpen)
-        || (typeof isArtWardrobeHUDOpen !== 'undefined' && isArtWardrobeHUDOpen)
-        || (typeof isRenderEconomicsHUDOpen !== 'undefined' && isRenderEconomicsHUDOpen)
-        || (typeof v229TemporalIdentityOpen !== 'undefined' && v229TemporalIdentityOpen)
-        || (typeof v229CrewPayrollOpen !== 'undefined' && v229CrewPayrollOpen)
-        || (typeof v230PackshotLookdevOpen !== 'undefined' && v230PackshotLookdevOpen)
-        || (typeof v230ProductionFinanceOpen !== 'undefined' && v230ProductionFinanceOpen)
-        || (typeof v231StuntSfxOpen !== 'undefined' && v231StuntSfxOpen)
-        || (typeof v231AttentionSaliencyOpen !== 'undefined' && v231AttentionSaliencyOpen)
+        || isAnySecondaryHudOpen()
       );
       if (_activeModalOpen) return;
       if (e.key === '/') {{
@@ -9894,6 +9975,8 @@ def compile_storyboard_html(
       if (typeof initV228HUDs === 'function') initV228HUDs();
       if (typeof initV229HUDs === 'function') initV229HUDs();
       if (typeof initV230HUDs === 'function') initV230HUDs();
+      if (typeof initV231HUDs === 'function') initV231HUDs();
+      if (typeof initV232HUDs === 'function') initV232HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

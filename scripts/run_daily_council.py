@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.31.0).
+"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.32.0).
 
 Executes the automated daily product management, feature verification, quality assurance, and release routine:
 1. Preflight environment & 2026 Model Matrix health diagnostics (run_doctor).
@@ -136,7 +136,7 @@ CANONICAL_SHOWCASES = [
 
 def bump_project_version(bump_type: str) -> str:
     """Bumps semantic version across pyproject.toml, omni_director/__init__.py, doctor.py, schemas.py, html_compiler.py, and CHANGELOG.md using targeted regexes."""
-    current = getattr(omni_director, "__version__", "2.31.0")
+    current = getattr(omni_director, "__version__", "2.32.0")
     parts = [int(x) for x in current.split(".")[:3]]
     while len(parts) < 3:
         parts.append(0)
@@ -183,6 +183,9 @@ def bump_project_version(bump_type: str) -> str:
             (re.compile(rf'(Release history through v){escaped_cur}\b'), rf"\g<1>{new_ver}"),
             (re.compile(rf'(#\s*v){escaped_cur}(\s+documentation)'), rf"\g<1>{new_ver}\g<2>"),
         ],
+        REPO_ROOT / "skills" / "omni-product-council" / "SKILL.md": [
+            (re.compile(rf"(`v){escaped_cur}(`)"), rf"\g<1>{new_ver}\g<2>"),
+        ],
         REPO_ROOT / "scripts" / "run_daily_council.py": [
             (re.compile(rf'(Omni Movie Director \(v){escaped_cur}(\))'), rf"\g<1>{new_ver}\g<2>"),
             (re.compile(rf'(getattr\(omni_director,\s*"__version__",\s*"){escaped_cur}("\))'), rf"\g<1>{new_ver}\g<2>"),
@@ -227,7 +230,7 @@ def run_daily_council(
         active_version = bump_project_version(bump_version)
         print(f"🔖 Bumped project version to v{active_version}")
     else:
-        active_version = getattr(omni_director, "__version__", "2.31.0")
+        active_version = getattr(omni_director, "__version__", "2.32.0")
 
     start_time = datetime.datetime.now(datetime.timezone.utc)
     print("=" * 70)
@@ -272,9 +275,18 @@ def run_daily_council(
                 run_council=False,
             )
 
+            # Initialize telemetry before NLE export so exported/skipped counts are captured in telemetry.json
+            telemetry_obj = getattr(pipeline, "telemetry", None)
+            if telemetry_obj is None:
+                from omni_director.telemetry import RuntimeTelemetry
+                telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
+
             # Export PM-mandated NLE, Post-Production, Continuity & Client Review Artifacts into each showcase bundle
             exported_artifacts: Dict[str, str] = {
-                k: str(v) for k, v in export_all_nle_artifacts(bundle.bible, out_path, fps=24).items()
+                k: str(v)
+                for k, v in export_all_nle_artifacts(
+                    bundle.bible, out_path, fps=24, telemetry=telemetry_obj
+                ).items()
             }
             srt_file = out_path / "subtitles.srt"
             vtt_file = out_path / "subtitles.vtt"
@@ -284,10 +296,6 @@ def run_daily_council(
             exported_artifacts["vtt"] = str(vtt_file)
 
             # Refresh telemetry manifest before council audit so all newly exported artifacts are SHA-256 verified
-            telemetry_obj = getattr(pipeline, "telemetry", None)
-            if telemetry_obj is None:
-                from omni_director.telemetry import RuntimeTelemetry
-                telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
             telemetry_obj.write_manifest(out_path)
             bundle.telemetry = telemetry_obj.to_dict()
 

@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 27,
+      "marker_count": 29,
       "total_frames_24fps": 240
     },
     {
@@ -307,12 +307,36 @@
       "expected_bound": "hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= 0.45 & focal in 9:16 safe bounds",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT",
+      "pair": "storyboard_layers_vs_vfx_packshot",
+      "status": "pass",
+      "source_spec": "master_storyboard_layers / scene.storyboard_layers_spec (PM-FEAT-063)",
+      "target_spec": "master_vfx_turnover / master_product_packshot (9:16 safe cutout & <=3 anchors)",
+      "delta_summary": "Multi-layer storyboard Z-planes monotonic, alpha >= 85.0, halo <= 2.5%, parallax <= 14.0%/s & <=3 anchors aligned",
+      "measured_value": "alpha=95.2, halo=0.68%, parallax=4.53%/s, mono=True",
+      "expected_bound": "z_monotonic & min_z_sep >= 0.15m & alpha >= 85.0 & halo <= 2.5% & parallax <= 14.0%/s & anchors <= 3",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-23-POST-CPM-FINISHING-AIRDATE",
+      "pair": "post_cpm_vs_finishing_airdate",
+      "status": "pass",
+      "source_spec": "master_post_schedule_cpm / scene.post_finishing_spec (PM-FEAT-064)",
+      "target_spec": "master_vfx_turnover / master_audio_turnover / master_aicp_bid (air-date & post budget)",
+      "delta_summary": "Post-production 12-milestone CPM makespan, >=24h air-date buffer & AICP post budget aligned",
+      "measured_value": "makespan=67.0h/144.0h, buffer=+77.0h, suite=$8,467/$14,820, status=on_schedule",
+      "expected_bound": "makespan <= target_window_hours & air_date_buffer_hours >= 24.0h & suite_cost <= aicp_post_budget_usd & on_schedule",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "f1722cef3427a12a581119acfa947d639b7108ae5bc76c15e5f5e6738451e435",
+  "otio_sha256": "b4b77834f5604c4afb342fdfeec3eed9fb36f3c071aa62384e6e41a4747e7a77",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=f1722cef3427][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=b4b77834f560][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

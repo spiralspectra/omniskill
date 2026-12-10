@@ -12,7 +12,7 @@ import json
 import math
 import re
 from html import escape as html_escape
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from omni_director.schemas import MasterProductionBible, ProductionBundle
 from omni_director.tools.continuity_blocking import (
@@ -2211,3 +2211,6 @@ def build_v212_hud_bundle(
         "modals_html": v212_modals_html,
         "js": v212_js,
     }
+
+
+compile_v212_hud_bundle = build_v212_hud_bundle

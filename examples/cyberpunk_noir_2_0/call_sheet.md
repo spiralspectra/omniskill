@@ -32,7 +32,7 @@
 
 ## 5. On-Set Safety & Emergency Bulletin Summary
 - **Overall Risk Level**: `HIGH` (Signoff: `MITIGATED`, Peak Score: `12/25`)
-- **Max Exclusion Zone**: `21.0m`
+- **Max Exclusion Zone**: `57.1m`
 - **Standby Medic**: `YES (Certified Set Paramedic / EMT-P)`
 - **Fire Safety Officer**: `STANDARD / EXTINGUISHER STAGED`
 - **Emergency Radio Channel**: `CH-09 SAFETY`

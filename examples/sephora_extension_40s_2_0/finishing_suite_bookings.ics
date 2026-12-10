@@ -1,0 +1,164 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OmniMovieDirector//PostScheduleCPM//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SEPHORA: London Pulse (Continuous 40s Oner) Post Finishing Sch
+ edule
+BEGIN:VEVENT
+UID:T01_INGEST-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260601T180000Z
+DTEND:20260601T220000Z
+SUMMARY:[CRITICAL] T01_INGEST: Dailies Ingest\, ASC-MHL Checksum & Proxy Sy
+ nc (offline_edit_bay)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: i
+ ngest_dailies | Owner: Assistant Editor / DIT | Duration: 4.0h | Slack: 0.
+ 0h | Suite Cost: $360.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T02_OFFLINE-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260601T220000Z
+DTEND:20260602T080000Z
+SUMMARY:[CRITICAL] T02_OFFLINE: Offline Editorial Assembly & Rhythm Pass (o
+ ffline_edit_bay)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: o
+ ffline_assembly | Owner: Lead Commercial Editor | Duration: 10.0h | Slack:
+  0.0h | Suite Cost: $900.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T03_DIR_CUT-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260602T080000Z
+DTEND:20260602T160000Z
+SUMMARY:[CRITICAL] T03_DIR_CUT: Director's Cut Refinement & Storyboard Beat
+  Lock (offline_edit_bay)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: d
+ irector_cut | Owner: Director / Editor | Duration: 8.0h | Slack: 0.0h | Su
+ ite Cost: $720.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T04_CLIENT_CUT-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260602T160000Z
+DTEND:20260603T000000Z
+SUMMARY:[CRITICAL] T04_CLIENT_CUT: Agency & Brand Client Review Cut Consoli
+ dation (offline_edit_bay)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: a
+ gency_client_cut | Owner: Executive Producer / Agency Producer | Duration:
+  8.0h | Slack: 0.0h | Suite Cost: $720.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T05_PIC_LOCK-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T000000Z
+DTEND:20260603T040000Z
+SUMMARY:[CRITICAL] T05_PIC_LOCK: Picture Lock Turnover (EDL/FCPXML/AAF/VFX 
+ Pulls) (offline_edit_bay)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: p
+ icture_lock | Owner: Post Producer | Duration: 4.0h | Slack: 0.0h | Suite 
+ Cost: $360.00
+LOCATION:offline_edit_bay
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T06_VFX-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260604T130712Z
+SUMMARY:[CRITICAL] T06_VFX: VFX Compositing\, Cleanplates & Final Shot Deli
+ very (vfx_farm_comp)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: v
+ fx_final_delivery | Owner: VFX Supervisor | Duration: 33.1h | Slack: 0.0h 
+ | Suite Cost: $4471.20
+LOCATION:vfx_farm_comp
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T07_COLOR-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260603T213000Z
+SUMMARY:T07_COLOR: ACES / HDR10 & Rec.709 Master Color Grade (color_hdr_sui
+ te)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: c
+ olor_hdr_grade | Owner: Senior Finishing Colorist | Duration: 17.5h | Slac
+ k: 15.6h | Suite Cost: $3412.50
+LOCATION:color_hdr_suite
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T08_AUDIO-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260603T200000Z
+SUMMARY:T08_AUDIO: Dolby Atmos / EBU R128 Sound Mix & M&E Stems (atmos_mix_
+ stage)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: s
+ ound_mix_mne | Owner: Re-Recording Mixer | Duration: 16.0h | Slack: 17.1h 
+ | Suite Cost: $2480.00
+LOCATION:atmos_mix_stage
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T09_GFX_DCO-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260603T040000Z
+DTEND:20260603T153600Z
+SUMMARY:T09_GFX_DCO: Motion Graphics Supers\, Endcards & DCO Cutdowns (vfx_
+ farm_comp)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: g
+ raphics_dco_versioning | Owner: Motion Graphics Lead | Duration: 11.6h | S
+ lack: 21.5h | Suite Cost: $1566.00
+LOCATION:vfx_farm_comp
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T10_ONLINE_QC-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260604T130712Z
+DTEND:20260604T190712Z
+SUMMARY:[CRITICAL] T10_ONLINE_QC: Online Flame Conform\, Harding PSE & Broa
+ dcast QC (online_conform_qc)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: o
+ nline_conform_qc | Owner: Online Finishing Artist | Duration: 6.0h | Slack
+ : 0.0h | Suite Cost: $870.00
+LOCATION:online_conform_qc
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T11_CLEARCAST-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260604T190712Z
+DTEND:20260605T030712Z
+SUMMARY:[CRITICAL] T11_CLEARCAST: Clearcast / Network Legal & Claims Approv
+ al Gate (legal_clearcast_gate)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: c
+ learcast_legal_approval | Owner: Business Affairs / Legal Counsel | Durati
+ on: 8.0h | Slack: 0.0h | Suite Cost: $600.00
+LOCATION:legal_clearcast_gate
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:T12_TRAFFICKING-SEPHORA-London-Pulse-C@omnidirector.local
+DTSTAMP:20260601T180000Z
+DTSTART:20260605T030712Z
+DTEND:20260605T070712Z
+SUMMARY:[CRITICAL] T12_TRAFFICKING: Ad-ID Slate\, IMF/ProRes Mastering & Br
+ oadcaster Trafficking (trafficking_mastering)
+DESCRIPTION:Project: SEPHORA: London Pulse (Continuous 40s Oner) | Stage: m
+ aster_trafficking_airdate | Owner: Delivery & Trafficking Coordinator | Du
+ ration: 4.0h | Slack: 0.0h | Suite Cost: $420.00
+LOCATION:trafficking_mastering
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

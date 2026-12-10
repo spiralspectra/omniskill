@@ -333,6 +333,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "saliency_fixation_heatmap.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
     "abcd_hook_scorecard.csv": VaultDepartmentEnum.MASTERING_IMF_PITCH,
     "creative_attention_brief.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-063: Multi-Layer Storyboard Decomposition, Alpha Matte Integrity & Z-Plane Parallax Engine
+    "storyboard_layer_stack.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "layer_matte_inventory.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "storyboard_layered_plate.svg": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "layer_split_comp_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-064: Post-Production Critical-Path (CPM) Finishing Schedule, Suite Bookings & Air-Date Engine
+    "post_schedule_manifest.json": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "post_critical_path_gantt.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "finishing_suite_bookings.ics": VaultDepartmentEnum.EDITORIAL_TIMELINES,
+    "post_production_calendar.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -357,6 +367,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "spotting", "localization", "adr_cue", "subtitles", "rough_cut",
             "script_supervisor_facing_pages", "daily_progress_report",
             "editorial_conform_", "conform_", "picture_lock_", "talent_call_", "walkie_ifb_",
+            "post_schedule_", "post_critical_path_", "finishing_suite_", ".ics",
         )
     ) and "gaffer" not in name:
         return VaultDepartmentEnum.EDITORIAL_TIMELINES
@@ -426,6 +437,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "council_report",
             "vast_", "channel_trafficking_", "dco_",
             "attention_saliency_", "abcd_hook_", "creative_attention_",
+            "post_production_calendar",
         )
     ):
         return VaultDepartmentEnum.MASTERING_IMF_PITCH
@@ -442,6 +454,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "temporal_identity_", "anchor_lineage_",
             "product_packshot_", "pbr_shader_", "packshot_qc_",
             "saliency_fixation_",
+            "storyboard_layer", "layer_matte_", "layer_split_",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR
@@ -484,6 +497,7 @@ def _guess_mime_type(filename: Union[str, Path]) -> str:
         ".gpx": "application/gpx+xml",
         ".mtl": "text/plain",
         ".iif": "text/tab-separated-values",
+        ".ics": "text/calendar",
     }
     if ext in custom:
         return custom[ext]

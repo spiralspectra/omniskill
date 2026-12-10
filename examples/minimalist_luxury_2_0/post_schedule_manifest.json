@@ -1,0 +1,312 @@
+{
+  "project_title": "Minimalist Luxury Haute Couture Silk Vel",
+  "manifest_version": "2.32.0",
+  "domain_archetype": "luxury_fashion",
+  "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
+  "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+  "target_air_date_iso": "2026-06-08T06:00:00Z",
+  "target_window_hours": 156.0,
+  "total_makespan_hours": 66.0,
+  "air_date_buffer_hours": 90.0,
+  "critical_path_task_ids": [
+    "T01_INGEST",
+    "T02_OFFLINE",
+    "T03_DIR_CUT",
+    "T04_CLIENT_CUT",
+    "T05_PIC_LOCK",
+    "T07_COLOR",
+    "T10_ONLINE_QC",
+    "T11_CLEARCAST",
+    "T12_TRAFFICKING"
+  ],
+  "critical_path_count": 9,
+  "total_suite_cost_usd": 12341.0,
+  "rush_overtime_surcharge_usd": 0.0,
+  "aicp_post_budget_usd": 24700.0,
+  "within_aicp_post_budget": true,
+  "schedule_status": "on_schedule",
+  "all_milestones_cleared": true,
+  "tasks": [
+    {
+      "task_id": "T01_INGEST",
+      "stage": "ingest_dailies",
+      "title": "Dailies Ingest, ASC-MHL Checksum & Proxy Sync",
+      "suite_type": "offline_edit_bay",
+      "owner_role": "Assistant Editor / DIT",
+      "duration_hours": 4.0,
+      "predecessor_ids": [],
+      "early_start_h": 0.0,
+      "early_finish_h": 4.0,
+      "late_start_h": 0.0,
+      "late_finish_h": 4.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 90.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 360.0,
+      "linked_subsystem": "master_script_supervisor"
+    },
+    {
+      "task_id": "T02_OFFLINE",
+      "stage": "offline_assembly",
+      "title": "Offline Editorial Assembly & Rhythm Pass",
+      "suite_type": "offline_edit_bay",
+      "owner_role": "Lead Commercial Editor",
+      "duration_hours": 10.0,
+      "predecessor_ids": [
+        "T01_INGEST"
+      ],
+      "early_start_h": 4.0,
+      "early_finish_h": 14.0,
+      "late_start_h": 4.0,
+      "late_finish_h": 14.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 90.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 900.0,
+      "linked_subsystem": "master_otio_coherence"
+    },
+    {
+      "task_id": "T03_DIR_CUT",
+      "stage": "director_cut",
+      "title": "Director's Cut Refinement & Storyboard Beat Lock",
+      "suite_type": "offline_edit_bay",
+      "owner_role": "Director / Editor",
+      "duration_hours": 8.0,
+      "predecessor_ids": [
+        "T02_OFFLINE"
+      ],
+      "early_start_h": 14.0,
+      "early_finish_h": 22.0,
+      "late_start_h": 14.0,
+      "late_finish_h": 22.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 90.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 720.0,
+      "linked_subsystem": "master_storyboard_layers"
+    },
+    {
+      "task_id": "T04_CLIENT_CUT",
+      "stage": "agency_client_cut",
+      "title": "Agency & Brand Client Review Cut Consolidation",
+      "suite_type": "offline_edit_bay",
+      "owner_role": "Executive Producer / Agency Producer",
+      "duration_hours": 8.0,
+      "predecessor_ids": [
+        "T03_DIR_CUT"
+      ],
+      "early_start_h": 22.0,
+      "early_finish_h": 30.0,
+      "late_start_h": 22.0,
+      "late_finish_h": 30.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 90.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 720.0,
+      "linked_subsystem": "master_client_review"
+    },
+    {
+      "task_id": "T05_PIC_LOCK",
+      "stage": "picture_lock",
+      "title": "Picture Lock Turnover (EDL/FCPXML/AAF/VFX Pulls)",
+      "suite_type": "offline_edit_bay",
+      "owner_role": "Post Producer",
+      "duration_hours": 4.0,
+      "predecessor_ids": [
+        "T04_CLIENT_CUT"
+      ],
+      "early_start_h": 30.0,
+      "early_finish_h": 34.0,
+      "late_start_h": 30.0,
+      "late_finish_h": 34.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 90.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 360.0,
+      "linked_subsystem": "master_editorial_conform"
+    },
+    {
+      "task_id": "T06_VFX",
+      "stage": "vfx_final_delivery",
+      "title": "VFX Compositing, Cleanplates & Final Shot Delivery",
+      "suite_type": "vfx_farm_comp",
+      "owner_role": "VFX Supervisor",
+      "duration_hours": 8.0,
+      "predecessor_ids": [
+        "T05_PIC_LOCK"
+      ],
+      "early_start_h": 34.0,
+      "early_finish_h": 42.0,
+      "late_start_h": 40.0,
+      "late_finish_h": 48.0,
+      "slack_hours": 6.0,
+      "is_critical": false,
+      "suite_rate_usd_per_hr": 135.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 1080.0,
+      "linked_subsystem": "master_vfx_turnover"
+    },
+    {
+      "task_id": "T07_COLOR",
+      "stage": "color_hdr_grade",
+      "title": "ACES / HDR10 & Rec.709 Master Color Grade",
+      "suite_type": "color_hdr_suite",
+      "owner_role": "Senior Finishing Colorist",
+      "duration_hours": 14.0,
+      "predecessor_ids": [
+        "T05_PIC_LOCK"
+      ],
+      "early_start_h": 34.0,
+      "early_finish_h": 48.0,
+      "late_start_h": 34.0,
+      "late_finish_h": 48.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 195.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 2730.0,
+      "linked_subsystem": "master_color_scopes"
+    },
+    {
+      "task_id": "T08_AUDIO",
+      "stage": "sound_mix_mne",
+      "title": "Dolby Atmos / EBU R128 Sound Mix & M&E Stems",
+      "suite_type": "atmos_mix_stage",
+      "owner_role": "Re-Recording Mixer",
+      "duration_hours": 13.0,
+      "predecessor_ids": [
+        "T05_PIC_LOCK"
+      ],
+      "early_start_h": 34.0,
+      "early_finish_h": 47.0,
+      "late_start_h": 35.0,
+      "late_finish_h": 48.0,
+      "slack_hours": 1.0,
+      "is_critical": false,
+      "suite_rate_usd_per_hr": 155.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 2015.0,
+      "linked_subsystem": "master_audio_turnover"
+    },
+    {
+      "task_id": "T09_GFX_DCO",
+      "stage": "graphics_dco_versioning",
+      "title": "Motion Graphics Supers, Endcards & DCO Cutdowns",
+      "suite_type": "vfx_farm_comp",
+      "owner_role": "Motion Graphics Lead",
+      "duration_hours": 11.6,
+      "predecessor_ids": [
+        "T05_PIC_LOCK"
+      ],
+      "early_start_h": 34.0,
+      "early_finish_h": 45.6,
+      "late_start_h": 36.4,
+      "late_finish_h": 48.0,
+      "slack_hours": 2.4,
+      "is_critical": false,
+      "suite_rate_usd_per_hr": 135.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 1566.0,
+      "linked_subsystem": "master_dco_matrix"
+    },
+    {
+      "task_id": "T10_ONLINE_QC",
+      "stage": "online_conform_qc",
+      "title": "Online Flame Conform, Harding PSE & Broadcast QC",
+      "suite_type": "online_conform_qc",
+      "owner_role": "Online Finishing Artist",
+      "duration_hours": 6.0,
+      "predecessor_ids": [
+        "T06_VFX",
+        "T07_COLOR",
+        "T08_AUDIO",
+        "T09_GFX_DCO"
+      ],
+      "early_start_h": 48.0,
+      "early_finish_h": 54.0,
+      "late_start_h": 48.0,
+      "late_finish_h": 54.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 145.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 870.0,
+      "linked_subsystem": "master_broadcast_qc"
+    },
+    {
+      "task_id": "T11_CLEARCAST",
+      "stage": "clearcast_legal_approval",
+      "title": "Clearcast / Network Legal & Claims Approval Gate",
+      "suite_type": "legal_clearcast_gate",
+      "owner_role": "Business Affairs / Legal Counsel",
+      "duration_hours": 8.0,
+      "predecessor_ids": [
+        "T10_ONLINE_QC"
+      ],
+      "early_start_h": 54.0,
+      "early_finish_h": 62.0,
+      "late_start_h": 54.0,
+      "late_finish_h": 62.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 75.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 600.0,
+      "linked_subsystem": "master_rights_claims"
+    },
+    {
+      "task_id": "T12_TRAFFICKING",
+      "stage": "master_trafficking_airdate",
+      "title": "Ad-ID Slate, IMF/ProRes Mastering & Broadcaster Trafficking",
+      "suite_type": "trafficking_mastering",
+      "owner_role": "Delivery & Trafficking Coordinator",
+      "duration_hours": 4.0,
+      "predecessor_ids": [
+        "T11_CLEARCAST"
+      ],
+      "early_start_h": 62.0,
+      "early_finish_h": 66.0,
+      "late_start_h": 62.0,
+      "late_finish_h": 66.0,
+      "slack_hours": 0.0,
+      "is_critical": true,
+      "suite_rate_usd_per_hr": 105.0,
+      "rush_multiplier": 1.0,
+      "estimated_suite_cost_usd": 420.0,
+      "linked_subsystem": "master_imf_dcp"
+    }
+  ],
+  "scene_specs": [
+    {
+      "scene_number": 1,
+      "vfx_finishing_hours": 4.0,
+      "color_grade_hours": 7.0,
+      "audio_mix_hours": 6.5,
+      "graphics_dco_hours": 5.8,
+      "total_scene_post_hours": 23.3,
+      "critical_bottleneck_dept": "color_hdr_suite",
+      "rush_shift_required": false,
+      "post_schedule_token": "[POST_CPM: SC01 | TOT=23.3h | BOTTLENECK=color_hdr_suite | RUSH=NO | on_schedule]"
+    },
+    {
+      "scene_number": 2,
+      "vfx_finishing_hours": 4.0,
+      "color_grade_hours": 7.0,
+      "audio_mix_hours": 6.5,
+      "graphics_dco_hours": 5.8,
+      "total_scene_post_hours": 23.3,
+      "critical_bottleneck_dept": "color_hdr_suite",
+      "rush_shift_required": false,
+      "post_schedule_token": "[POST_CPM: SC02 | TOT=23.3h | BOTTLENECK=color_hdr_suite | RUSH=NO | on_schedule]"
+    }
+  ],
+  "post_schedule_token": "[POST_CPM: MAKESPAN=66.0h | WINDOW=156.0h | BUFFER=+90.0h | CRIT=9 | SUITE=$12341 | on_schedule]",
+  "compliance_notes": [
+    "All 12 post-production milestones cleared on schedule (makespan=66.0h, buffer=+90.0h, suite cost=$12,341.00 <= AICP $24,700.00)."
+  ]
+}

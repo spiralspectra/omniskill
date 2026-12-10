@@ -3,9 +3,9 @@ name: omni-product-council
 description: Convene the Senior Product Manager and autonomous 4-persona Product Council (FDE, Agent Systems Engineer, Agent Strategist, UX/UI Designer) to recommend and implement daily product features, audit production bundles, verify 2026 Model Matrix compliance, and cut daily version releases for Omni Movie Director.
 ---
 
-# Omni Product Council & Senior Product Manager Skill (`omni-product-council`)
+# Omni Product Council & Senior Product Manager Skill (`omni-product-council` — `v2.32.0`)
 
-The **Omni Product Council** is an autonomous multi-agent product and governance board established to drive daily feature innovation and maintain production excellence across all facets of the Omni Movie Director cinematic production suite.
+The **Omni Product Council** is an autonomous multi-agent product and governance board established to drive daily feature innovation and maintain production excellence across all facets of the Omni Movie Director cinematic production suite (**64 shipped PM capabilities**, **23 OTIO cross-department coherence checks**, **242 RFC 8493 BagIt-sealed artifacts**, **214 zero-leak telemetry `SAFE_KEYS`**, and **61 Command Palette commands** as of `v2.32.0`).
 
 Every daily cycle begins by consulting the **Senior Product Manager (`council-product-manager`)**, followed by the four specialist engineering/design personas who implement the recommended features, add end-to-end **integration tests** and **adversarial tests** (validated by a fresh-eyes `adversary` review pass), audit all 10 showcase bundles, expand the pytest verification suite, and cut a version release pushed to `origin main`.
 
@@ -29,24 +29,24 @@ Before the 4 scoring council personas evaluate the repository, the Council ALWAY
 The Council convenes four specialized personas, each evaluating up to 25 points for a total composite score of 100 points:
 
 ### 1. Forward Deployed Engineer (`council-fde`, 25 Points)
-- **Runtime Health & Doctor (10 pts)**: Validates Python version ($\ge 3.11$), required packages, write access, and environment integrity via `omni doctor`.
-- **Model Matrix Compliance (5 pts)**: Guarantees strict 2026 Model Matrix adherence (`gemini-4-argon`, `gemini-3.8-flash`, `gemini-3-pro-image`, `gemini-omni-1.1-flash-preview`). Rejects any legacy unapproved model strings.
-- **Zero-Leak Telemetry & Bible Ingestion (10 pts)**: Ensures execution telemetry is written to `telemetry.json` with zero API key leaks, and validates arbitrary Bible JSON ingestion via `--bible-file`.
+- **Runtime Health & Doctor (10 pts)**: Validates Python version ($\ge 3.11$), required packages, write access, `artifact_telemetry_parity` (`242` artifacts / `214` safe keys), and `version_metadata_parity` via `omni doctor`.
+- **Model Matrix Compliance (5 pts)**: Guarantees strict 2026 Model Matrix adherence (`gemini-4-argon`, `gemini-3.8-flash`, `gemini-3-pro-image`, `gemini-omni-1.1-flash-preview`). Rejects any unapproved legacy model strings across code, prompts, and manifests.
+- **Zero-Leak Telemetry, BagIt & Bible Ingestion (10 pts)**: Ensures execution telemetry is written to `telemetry.json` with zero API key leaks, validates fail-closed JSON `null` handling, RFC 8493 BagIt SHA-256 verification (`omni verify-bundle`), standalone CLI exports without `--format`, and arbitrary Bible JSON ingestion via `--bible-file`.
 
 ### 2. Agent Systems Engineer (`council-agent-engineer`, 25 Points)
-- **Pydantic Contract Invariants (10 pts)**: Verifies `MasterProductionBible` schema validity, 3-reference ceiling, and wardrobe polarity locks.
-- **7-Point Prompt Standards & Healing (10 pts)**: Enforces clean prose without markdown/HTML headers, max 3 action beats per 10s window, CRAFT camera completeness, and self-healing loop convergence.
-- **Zero-Video-Before-Storyboard (5 pts)**: Ensures dry-run simulation mode generates SVG plates without premature API video credit consumption.
+- **Pydantic Contract Invariants (10 pts)**: Verifies `MasterProductionBible` schema validity (finite floats, positive indices), 3-reference video ceiling, wardrobe polarity locks, stunt/SFX physics (`WLL >= 10.0x`, OSHA haze `<= 5.0 mg/m³`, sync `<= 20.0ms`), attention/saliency invariants (9:16 safe-zone lock, ABCD scorecard), Nano Banana Multi-Layer Storyboard Decomposition (`PM-FEAT-063`: monotonic 5-plane Z-depth, `alpha >= 85.0`, `halo <= 2.5%`, `<= 3` `<image_1..3>` anchors), and Post-Production CPM Finishing Schedule (`PM-FEAT-064`: 12-milestone acyclic DAG, 0-slack critical path, `>= 24h` air-date buffer, AICP post budget ceiling).
+- **7-Point Prompt Standards, OTIO Coherence & Healing (10 pts)**: Enforces clean prose without markdown/HTML headers, 100% stripping of `[STORYBOARD_LAYERS:]` / `[POST_CPM:]` / `[STUNT_SFX:]` / `[ATTENTION_QA:]` / `[PACKSHOT_LOCK:]` telemetry tokens before inference, max 3 action beats per 10s window, CRAFT camera completeness, `CHK-01`..`CHK-23` cross-department OTIO coherence + auto-reconciliation, and `bundle.audit_reports` compliance (`storyboard_layers_compliant`, `post_schedule_compliant`).
+- **Zero-Video-Before-Storyboard (5 pts)**: Ensures dry-run simulation mode generates SVG/storyboard plates without premature API video credit consumption; enforces strictly approved `gemini-3-pro-image` across the shipped Nano Banana Multi-Layer Storyboard Decomposition, Alpha-Cutout Matte Masks & Editable-SVG Parallax Engine (`PM-FEAT-063`).
 
 ### 3. Agent Strategist (`council-strategist`, 25 Points)
-- **Commercial Domain Alignment (10 pts)**: Validates brief classification across the 6 commercial archetypes (`automotive_robotics`, `culinary_asmr`, `luxury_fashion`, `kinetic_action`, `tech_hardware`, `architectural_sanctuary`) with deterministic tie-breaking.
-- **Storytelling Mode Integrity (10 pts)**: Validates narrative arc in Mode A (parallel montage cuts) or Mode B (continuous unbroken +10s extensions up to 40s).
-- **Sonic Architecture (5 pts)**: Verifies dynamic BGM blueprints (BPM, key signature, stems) and tactile diegetic audio specs.
+- **Commercial Domain Alignment (10 pts)**: Validates brief classification and domain calibration across all 6 commercial archetypes (`automotive_robotics`, `culinary_asmr`, `luxury_fashion`, `kinetic_action`, `tech_hardware`, `architectural_sanctuary`) including Packshot PBR Look-Dev (`PM-FEAT-059`), 50/25/25 Production Finance & Tax Rebates (`PM-FEAT-060`), Stunt/SFX Physics (`PM-FEAT-061`), Creative Attention/ABCD Saliency (`PM-FEAT-062`), Multi-Layer Storyboard Decomposition (`PM-FEAT-063`), and Post-Production Critical-Path Finishing Schedule (`PM-FEAT-064`).
+- **Storytelling Mode Integrity (10 pts)**: Validates narrative arc in Mode A (parallel montage cuts, saccade `<= 0.45`, parallax `<= 14.0%/s`, parallel VFX concurrency) or Mode B (continuous unbroken `+10s` extensions up to 40s, cumulative haze `<= 5.0 mg/m³`, saccade `<= 0.25`, parallax `<= 7.5%/s`, Z-handoff `<= 0.35m`, serialized VFX with `+25%` color/stabilization buffer).
+- **Sonic & Provenance Architecture (5 pts)**: Verifies dynamic BGM blueprints (BPM, key signature, stems), tactile diegetic audio specs, and C2PA / SynthID provenance readiness.
 
 ### 4. UX/UI Storyboard Designer (`council-ux-designer`, 25 Points)
-- **Cinema Animatic & SMPTE Scrubber (10 pts)**: Checks `#btn-play-animatic`, `#smpte-timecode` (24fps), and draggable `.scrubber-track` scaled to total runtime.
-- **Dynamic Beat Timeline & Audit Drawer (5 pts)**: Validates dynamic beat rows matching `len(scene.action_beats)` with color-coded audio cues (`[Dialogue]`, `[SFX]`, `[Ambience]`, `[Music]`), and per-scene expandable `.audit-drawer`.
-- **Accessibility & Non-Blocking Feedback (10 pts)**: Verifies WCAG 2.2 AA compliance (`role="tablist"`, `aria-live="polite"`, `:focus-visible`), keyboard shortcuts (`Space`, `1-3`, `T`, `E`), one-click `#btn-export-bible` JSON export, and zero blocking dialog calls (using `.cinema-toast`).
+- **Cinema Animatic & SMPTE Scrubber (10 pts)**: Checks `#btn-play-animatic`, `#smpte-timecode` (24fps), draggable `.scrubber-track`, and live playhead-synced specialist HUDs including `[F3]` `#modal-storyboard-layers` (`#storyboard-layers-parallax-svg`), `[F6]` `#modal-stunt-sfx` (`#stunt-sfx-physics-svg`), `[F7]` `#modal-attention-saliency` (`#attention-saliency-svg`), and `[F10]` `#modal-post-schedule-cpm` (`#post-schedule-cpm-svg`).
+- **Dynamic Beat Timeline, Command Palette & Audit Drawer (5 pts)**: Validates dynamic beat rows matching `len(scene.action_beats)` with color-coded audio cues (`[Dialogue]`, `[SFX]`, `[Ambience]`, `[Music]`), 61-command Command Palette registration (`'storyboardlayers'`, `'postschedulecpm'`, `'stuntsfx'`, `'attentionsaliency'`, etc.), and per-scene expandable `.audit-drawer`.
+- **Accessibility, XSS Safety & Non-Blocking Feedback (10 pts)**: Verifies WCAG 2.2 AA compliance (`role="dialog"`, `aria-modal="true"`, `aria-live="polite"`, `:focus-visible`, focus restoration), non-colliding hotkeys (`F1`–`F10`, `Space`, `1-3`, `T`, `E`), one-click `#btn-export-bible` JSON export, single-pass XSS-safe script injection, leading-whitespace CSV formula neutralization, RFC 5545 `.ics` CRLF injection hardening, and zero blocking dialog calls (`.cinema-toast` only).
 
 ---
 
@@ -93,7 +93,7 @@ for persona_res in report.reviews:
 
 ### Step 4: Validate Quality Gates (Including Integration & Adversarial Testing)
 Verify that all quality gates are satisfied:
-1. `report.overall_score >= 88.0` (Target $\ge 90.0$ for showcase bundles)
+1. `report.overall_score >= 88.0` (Target $\ge 90.0$ for showcase bundles; `--council-strict` exits with status `2` on failure)
 2. `report.critical_findings_count == 0`
 3. All scene prompt audit scores $\ge 90 / 100$
 4. Output HTML contains `#btn-play-animatic`, `#smpte-timecode`, `.scrubber-track`, `.audit-drawer`, and zero blocking dialog calls.

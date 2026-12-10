@@ -1,155 +1,165 @@
-# Nano Banana Storyboard Pre-Visualization System & Cinema UI Specification
+# Nano Banana Layered Storyboard Pre-Visualization System (`v2.32.0`)
 
-This reference contains the prompt engineering templates, optical directives, Inclusion/Exclusion matrix, and Dark-Room Cinema HTML Animatic specification for the **Nano Banana Pro (`gemini-3-pro-image`) Pre-Visualization Engine**.
-
----
-
-## 1. The Pre-Visualization Imperative
-
-In generative video production, the primary cause of character mutation, wardrobe drift, and lighting inconsistency is generating video directly from raw text without visual anchors.
-
-**The Omniskill Rule of Pre-Visualization**:
-> **A complete visual storyboard MUST be rendered deterministically using Nano Banana (`gemini-3-pro-image`) BEFORE generating Gemini Omni video prompts and triggering live video renders.**
-
-By rendering visual anchors first:
-1. Character identity, hair, and wardrobe are frozen into an immutable pixel manifold.
-2. Architecture, materials, and Kelvin color grading are established as ground truth.
-3. Gemini Omni ingests concrete reference images (`<image_1>`, `<image_2>`, `<image_3>`) via `reference_to_video`, reducing character mutation to zero.
+This reference defines the pre-visualization architecture, **Nano Banana (`gemini-3-pro-image`)** multi-layer decomposition creative workflows (`PM-FEAT-063`), Two-Tier Reference Funnel (`<= 14` look-dev refs $\to$ `<= 3` video anchors), prompt templates, and Dark-Room Cinema HTML5 Animatic specification.
 
 ---
 
-## 2. Gemini Omni Reference Ceiling & Inclusion/Exclusion Matrix
+## 1. The Pre-Visualization Imperative & Constitutional Model Law
 
-Gemini Omni 1.1 enforces an architectural ceiling of **up to 3 image references (`<image>`) + 1 video reference (`<video>`) + 1 audio track (`<audio>`)**. The 3-Anchor system maps 1:1 to this ceiling:
+In generative cinema, generating video directly from text without visual anchors causes character mutation, wardrobe drift, and lighting pop.
 
-| Tag Identifier | Production Anchor | Aspect Ratio | Sole Responsibility ("One Job") |
+**The Omni Rule of Pre-Visualization (Zero-Video-Before-Storyboard)**:
+> **A complete visual storyboard MUST be rendered deterministically BEFORE generating final Gemini Omni video prompts and triggering live video renders.**
+
+- **Constitutional Runtime Baseline (`AGENTS.md` Enforced)**: `IMAGE_MODEL = "gemini-3-pro-image"` (**Nano Banana Pro**) is strictly enforced by `AGENTS.md` Section 2 and `omni_director/doctor.py` (`model_matrix_compliance`) across all runtime pre-vis and shipped multi-layer storyboard decomposition workflows (`PM-FEAT-063`).
+- **Multi-Layer Pre-Vis & Decomposition Engine (`PM-FEAT-063`, `v2.32.0`)**: Powered by `gemini-3-pro-image`, the Nano Banana Storyboard Layer Decomposition Engine introduces deterministic 5-plane Z-depth separation, occluded-pixel inpainting for clean environment plates, native alpha-transparent matte cutouts (`alpha >= 85.0`, `halo <= 2.5%`), layered editable SVG outputs, exact HEX recoloring, named-font restyling, 4K/8K upscaling, and built-in SynthID + C2PA Content Credentials.
+
+---
+
+## 2. The Two-Tier Reference Funnel (14-Ref Look-Dev $\to$ 3-Anchor Video)
+
+Early workflows mistakenly applied Gemini Omni 1.1's 3-image ceiling to the upstream concept-art stage. Modern commercial direction decouples **Look-Dev Context** from **Video Execution Context**:
+
+### Tier 1 — High-Fan-In Look-Dev Studio (`<= 14` References: Nano Banana / `gemini-3-pro-image`)
+Feed up to **14 reference images** into a single multi-turn look-dev session (up to 6 high-fidelity objects + 5 character consistency refs + 3 style boards, plus multi-turn product, typography, and layer-isolated consistency):
+- Multi-angle hero SKU CADs / packshot photos + brand pantone/HEX moodboards.
+- Casting headshots + wardrobe swatch refs + location architecture refs.
+- **Nano Banana Layered Decomposition Operations (`PM-FEAT-063`)**:
+  1. **Automated Layer Splitting + Occluded-Pixel Inpainting**: Generate and approve *one* master Hero Keyframe, then decompose it into discrete **Background**, **Subject/Object**, **Graphic**, and **Text** layers while automatically filling in occluded pixels behind the removed subject.
+  2. **Native Alpha-Transparent Cutouts**: Export isolated RGBA PNG cutouts of protagonists and hero SKUs with crisp hair/edge alpha — zero green-screen spill.
+  3. **Layered SVG with Live Editable Text & Scene-Aware Lighting**: Generate structured SVGs whose headlines, legal disclaimers, prices, and curved bottle labels remain live editable `<text>` paired with physically matched cast shadows and glass reflections. Change copy across 12 DCO markets (`PM-FEAT-053`) or fix label OCR legibility (`PM-FEAT-059`) programmatically **without re-rendering pixels**.
+  4. **Exact HEX-Code Recoloring & Named-Font Restyling**: Enforce brand guardrails (`PM-FEAT-051`, CIELAB ΔE) with literal `#RRGGBB` directives and explicit brand typeface names instead of approximate color adjectives.
+  5. **Native 1K/2K/4K Generation + Built-In 4K/8K Upscaling**: Produce ICVFX LED Volume wall plates, theatrical IMF/DCP hero stills, and lossless 9:16 social punch-ins.
+  6. **Native SynthID + C2PA Content Credentials**: Preserve cryptographic provenance from Frame 1 of pre-vis into `master_ai_licensing` (`PM-FEAT-058`) and RFC 8493 BagIt archival (`archive_vault.py`).
+
+### Tier 2 — Strict 3-Anchor Video Distillation (Gemini Omni 1.1 Ceiling)
+Gemini Omni 1.1 enforces a hard architectural ceiling of **at most 3 image references (`<image_1>`, `<image_2>`, `<image_3>`) + 1 `<video>` + 1 `<audio>`**. Distill Tier 1 outputs into 3 pristine, conflict-free anchors:
+
+| Tag Identifier | Production Anchor | Nano Banana 3 Advantage | Sole Responsibility ("One Job") |
 | :--- | :--- | :--- | :--- |
-| `<image_1>` | **Anchor 1: Character Turnaround** | `16:9` or `1:1` | **Subject Identity & Wardrobe**: Locks facial features, ethnic identity, eye color, hairstyle, and wardrobe silhouette. |
-| `<image_2>` | **Anchor 2: Master Environment Plate** | `16:9` or `9:16` | **Architecture & Volumetric Lighting**: Locks room geometry, materials, key/fill lighting, color grading, and atmospheric tone. |
-| `<image_3>` | **Anchor 3: Scene Keyframe / Boundary** | Master Aspect | **Composition & Spatial Blocking**: Locks camera framing, actor starting posture, spatial depth, and props at $t=0.0s$. |
+| `<image_1>` | **Anchor 1: Subject / SKU Turnaround** | Native **Alpha Cutout** or 3-panel orthographic sheet with **Exact HEX** wardrobe/SKU lock | **Subject Identity & Wardrobe / SKU CAD**: Locks facial structure, hair, wardrobe polarity, or rigid product geometry. |
+| `<image_2>` | **Anchor 2: Master Environment Plate** | **Layer-Split Clean Plate** extracted from approved hero keyframe with occluded pixels inpainted — *identical lighting!* | **Architecture & Volumetric Lighting**: Locks zero-character spatial geometry, Kelvin temperature, and bounce light. |
+| `<image_3>` | **Anchor 3: Scene First Frame ($t=0.0s$)** | **4K/8K Upscaled Keyframe** with 9:16 safe-zone focal lock (`x ∈ [0.28, 0.72]`, `y ∈ [0.14, 0.76]`) | **Composition & Spatial Blocking**: Locks opening camera framing, actor starting posture, and hero saliency anchor. |
+
+> **Creative Director Insight**: Extracting `<image_2>` via Nano Banana 3 **Layer Splitting** from an approved Hero Keyframe eliminates the #1 historical cause of AI video flicker — mismatched lighting/color science between an 18% gray studio turnaround (`<image_1>`) and a separately rolled location plate (`<image_2>`).
 
 ### 2.1 The Inclusion / Exclusion Contract Clause
-
-To prevent visual bleed (e.g., character wardrobe absorbing wall textures from `<image_2>`), every video prompt embeds this contract clause:
+Embed this boundary contract in every Gemini Omni 1.1 prompt to prevent cross-reference bleed:
 
 ```text
-[INCLUSION / EXCLUSION CONTRACT CLAUSE]
-"Using the provided reference assets:
-- From <image_1>, inherit solely the character's facial features, bone structure, skin tone, hair texture, and wardrobe styling for [CHARACTER_NAME], without copying the neutral studio backdrop.
+Using the provided reference assets:
+- From <image_1>, inherit solely the character's facial features, bone structure, skin tone, hair texture, and wardrobe styling for [CHARACTER_NAME] (or rigid CAD geometry and surface finish of [HERO_SKU]), without copying any neutral studio or transparent cutout backdrop.
 - From <image_2>, inherit solely the architectural layout, material surfaces, color temperature, and volumetric lighting scheme of [ENVIRONMENT_NAME], without introducing any additional subjects.
 - From <image_3>, inherit the exact starting camera perspective, subject placement, and initial physical posture at second 0.0.
-No visual bleed between references is permitted: the character styling from <image_1> must not alter the background geometry of <image_2>, and the lighting of <image_2> must not bleach or distort the wardrobe colors of <image_1>."
+No visual bleed between references is permitted: styling from <image_1> must not alter the background geometry of <image_2>, and lighting from <image_2> must not bleach or distort the exact brand colors of <image_1>.
 ```
 
 ---
 
-## 3. Nano Banana 3-Anchor Prompt Templates
+## 3. Nano Banana 3 & Nano Banana Pro Prompt Templates
 
-### 3.1 Anchor 1: Character Turnaround Sheet (`CHAR_TURNAROUND`)
-
+### 3.1 Nano Banana 3: Hero Keyframe Designed for Layer Splitting & Exact HEX Lock
 ```text
-A professional cinematic character design turnaround sheet on a clean neutral 18% gray photography studio backdrop, showing three distinct angles of the exact same character side-by-side in one cohesive composite frame:
+Generate a 4K photorealistic commercial hero keyframe designed for clean layer decomposition (background plate, isolated hero subject/SKU, and live typography layer):
+Scene Context: [SLUGLINE, E.G., INT. SUNLIT NORDIC LOFT KITCHEN - MORNING].
+Hero Subject / Product: [SUBJECT_OR_SKU] matching uploaded reference images [1..N], locked strictly to exact brand color HEX [#1B365D] matte ceramic finish and brushed brass accents [#C5A059].
+Spatial & Saliency Lock: Place primary focal centroid inside the 9:16 social safe zone (x=0.50, y=0.44) with clean depth separation from the background plane so occluded background pixels reconstruct cleanly upon layer split.
+Typography & Label Overlay: Render curved product label copy "[BRAND_COPY]" in named font [Helvetica Neue Bold] at crisp 1080p-legible scale (>= 18px equivalent) with scene-aware cylindrical wrap shadows and specular reflections.
+Lighting & Optics: Raking 4200K morning key light, 6500K cool skylight fill, shot on Arri Alexa Mini LF 50mm Prime at T2.8, natural film grain, zero floating props, 16:9 widescreen master.
+Output Mode: Preserve discrete background, subject, and editable SVG text layers with native C2PA Content Credentials and SynthID provenance.
+```
+
+### 3.2 Nano Banana 3: Layer-Split Clean Plate & Alpha Cutout Follow-Up Turn
+```text
+From the approved hero keyframe above, perform two non-destructive layer-split exports while keeping lighting, lens perspective, and Kelvin color science 100% identical:
+1. Clean Environment Master Plate (<image_2>): Remove [CHARACTER_NAME / HERO_SKU] and all foreground text layers completely, mathematically inpainting all occluded floor, wall, and shadow geometry so zero silhouettes or ghost artifacts remain.
+2. Isolated Hero Alpha Cutout (<image_1>): Export [CHARACTER_NAME / HERO_SKU] on a native transparent alpha background (RGBA PNG) preserving fine hair/edge fidelity, exact brand HEX [#1B365D], and micro-surface reflections.
+```
+
+### 3.3 Nano Banana 3: Layered Editable SVG Packshot for DCO Localization (`PM-FEAT-053` / `PM-FEAT-059`)
+```text
+Export the approved commercial packshot as a structured layered SVG with live editable <text> elements:
+- Layer 1 (Background): Studio slate sweep with soft gradient vignette.
+- Layer 2 (Hero SKU Raster/Vector): Rigid matte-black ceramic bottle with transparent glass reflections and physical specular highlights.
+- Layer 3 (Live Editable Text & Curved Label): Brand wordmark "[BRAND_NAME]" in [Futura Medium], localized campaign headline "[LOCALIZED_HEADLINE]" in [Inter SemiBold], and legal disclaimer in 14pt clean sans-serif — preserving realistic cylindrical label curvature and soft drop shadows so downstream DCO automation can swap copy across markets without re-rendering Layer 1 or Layer 2.
+```
+
+### 3.4 Classic 3-Anchor Templates (`gemini-3-pro-image` Runtime Compatible)
+
+#### Anchor 1: Character Turnaround Sheet (`CHAR_TURNAROUND`)
+```text
+A professional cinematic character design turnaround sheet on a clean neutral 18% gray photography studio backdrop (#7F7F7F), showing three distinct angles of the exact same character side-by-side in one cohesive composite frame:
 1. Left Panel: Full-body front view standing in a neutral, relaxed stance.
 2. Center Panel: Medium three-quarter angle view showcasing posture and clothing silhouette.
 3. Right Panel: Close-up profile portrait focusing on facial features, bone structure, and hair texture.
-
-Subject: [CHARACTER_NAME], a [EXACT AGE]-year-old [ETHNICITY/DEMOGRAPHIC] [GENDER/ROLE].
-Facial Invariants: [DETAILED BONE STRUCTURE, E.G., high sharp cheekbones, square jawline, almond-shaped amber-brown eyes, straight nasal bridge, natural skin texture with visible pores and light freckles].
-Hair: [EXACT HAIRSTYLE, E.G., cropped raven-black textured buzz-cut with a crisp fade along the temples, natural matte finish].
-Wardrobe DNA: [EXACT CLOTHING PIECES, E.G., a tailored heavyweight matte cobalt-blue chore jacket in raw Japanese denim, unbuttoned over a crisp off-white crewneck cotton t-shirt, paired with charcoal-gray relaxed-fit twill trousers and scuffed black leather lace-up service boots].
-Lighting: Soft diffuse 5600K daylight-balanced balanced studio lighting with zero dramatic shadows, zero colored gels, and 1:1 key-to-fill ratio for maximum reference clarity.
-Optics & Medium: Shot on Arri Alexa 65 with 50mm Prime lens at f/5.6, razor-sharp focus from head to toe, 4K digital concept art quality, perfectly consistent face and outfit across all three views.
+Subject: [CHARACTER_NAME], [AGE]-year-old [DEMOGRAPHIC/ROLE].
+Facial Invariants: [DETAILED BONE STRUCTURE, EYES, SKIN TEXTURE].
+Hair: [EXACT HAIRSTYLE].
+Wardrobe DNA: [EXACT HIGH-CONTRAST CLOTHING WITH EXACT HEX CODES].
+Lighting: Soft diffuse 5600K daylight-balanced studio lighting, 1:1 key-to-fill ratio, zero colored gels.
+Optics: Arri Alexa 65, 50mm Prime at f/5.6, razor-sharp focus, consistent identity across all three panels.
 ```
 
-### 3.2 Anchor 1 (Alternate): Product / Prop Turnaround Sheet
-
+#### Anchor 1 (Alternate): Hero Product / Prop Turnaround Sheet (`SKU_TURNAROUND`)
 ```text
-A commercial industrial design hero turnaround sheet on a seamless matte-dark studio backdrop, displaying three distinct orthographic views of the exact same hero product in a single composite frame:
-1. Left Panel: Direct front elevation view showing primary face and controls.
-2. Center Panel: Dynamic three-quarter perspective hero angle on a solid slate pedestal.
-3. Right Panel: Macro detail view focusing on surface materials, knurling, and engraved branding.
-
-Product: [PRODUCT_NAME], a [PRODUCT DESCRIPTION, E.G., precision matte-black ceramic chronograph wristwatch].
-Material Invariants: [SURFACE DETAILS, E.G., micro-bead-blasted zirconia ceramic casing, domed scratch-resistant sapphire crystal with anti-reflective purple hue, brushed rose-gold indices, and a textured vulcanized fluoroelastomer strap].
-Lighting: Clean commercial studio strip softbox lighting creating a single continuous crisp reflection across the bevel, with a warm 3200K rim light along the right silhouette.
-Optics: Hasselblad H6D-100c with 120mm Macro lens at f/8, mechanical geometric rigidity, razor-sharp focus across all surfaces.
+A commercial industrial design hero turnaround sheet on a seamless matte-dark studio backdrop (or native transparent alpha canvas in Nano Banana 3), displaying three orthographic views of the exact same hero product:
+1. Left Panel: Direct front elevation showing primary face, label typography, and controls.
+2. Center Panel: Dynamic three-quarter hero angle on a solid slate pedestal.
+3. Right Panel: Macro detail view focusing on surface roughness, knurling, and engraved branding.
+Product: [PRODUCT_NAME] with material invariants [MATERIALS + EXACT HEX CODES].
+Optics: Hasselblad H6D-100c with 120mm Macro at f/8, mechanical geometric rigidity, zero label spelling distortion.
 ```
 
-### 3.3 Anchor 2: Master Environment & Lighting Plate (`ENV_MASTER_PLATE`)
-
+#### Anchor 2: Master Environment & Lighting Plate (`ENV_MASTER_PLATE`)
 ```text
-An ultra-wide establishing master architectural interior plate of [ENVIRONMENT_NAME, E.G., a sun-drenched minimalist Nordic loft kitchen], completely empty with zero people, zero animals, and zero character clutter.
-Spatial Geometry: [LAYOUT & MATERIALS, E.G., expansive open-concept living space featuring a central waterfall-edge fluted white marble island, light bleached herringbone white oak parquet flooring, raw textured lime-washed plaster walls in soft alabaster, and black steel-framed double-height crittall windows along the entire back wall overlooking a foggy pine forest].
-Props & Set Dressing: [FURNITURE & PROPS, E.G., minimalist matte-black architectural barstools tucked under the island, a single ceramic vase holding dry sculptural branches, brushed brass sink fixtures with subtle water droplet reflections].
-Lighting & Atmosphere: Morning natural sunlight raking in from the back-left windows at a warm 4200K angle, casting long sharp geometric window-frame shadows across the floorboards and illuminating subtle airborne dust particles; fill light is cool 6500K skylight bouncing off the plaster walls; soft ambient falloff in the corners.
-Color Grading: Muted Scandinavian palette with natural warm wood tones, clean architectural whites, deep iron shadows, and crisp window highlights.
-Optics: Cinematic wide-angle capture on Panavision Millennium DXL2 with Primo 70 24mm lens at f/4.0, zero barrel distortion, straight architectural verticals, deep depth of field, photorealistic 8K production still.
+An ultra-wide establishing master architectural interior plate of [ENVIRONMENT_NAME], completely empty with zero people, zero animals, and zero character clutter.
+Spatial Geometry: [LAYOUT, DEPTH PLANES & SURFACE MATERIALS].
+Lighting & Atmosphere: [KEY LIGHT ANGLE, KELVIN TEMPERATURE, FILL BOUNCE, AIRBORNE PARTICLES].
+Optics: Panavision Millennium DXL2 with Primo 70 24mm at f/4.0, straight architectural verticals, zero barrel distortion, 4K/8K production plate.
 ```
 
-### 3.4 Anchor 3: Scene First Frame Keyframe (`SCENE_KEYFRAME`)
-
-```text
-A cinematic narrative keyframe capturing the exact opening frame (timecode 00:00:00) of a scene:
-Scene Context: [SLUGLINE, E.G., INT. SUNLIT NORDIC KITCHEN - MORNING].
-Subject: [CHARACTER_NAME] from the character turnaround bible, maintaining identical facial features, buzz-cut hairstyle, and wearing the identical [WARDROBE, E.G., cobalt-blue raw denim chore jacket over white crewneck t-shirt].
-Environment: Set inside the empty Nordic kitchen master plate, featuring the identical [KEY ROOM FEATURES, E.G., fluted white marble island, bleached herringbone oak floors, and large crittall windows with raking morning sunlight].
-Composition & Framing: [CRAFT SPECIFICATION, E.G., An eye-level medium shot framed from the waist up, positioning the character slightly in the left third of the frame facing towards the right].
-Action & Gesture at Frame 0: The character stands poised at the marble island with their right hand gently hovering 2 centimeters above a steaming matte-black ceramic coffee cup, eyes cast downward in contemplative focus, shoulders relaxed.
-Lighting: Morning sunlight from the crittall windows casts a warm 4200K rim-light along the left shoulder and denim collar, with soft diffuse ambient fill illuminating the facial profile and a gentle steam curl rising from the cup.
-Cinematography: Shot on Arri Alexa Mini LF with Cooke Anamorphic /i Full Frame Plus 40mm lens at T2.3, shallow depth of field rendering the pine trees outside the window into soft oval bokeh, natural film grain, 16:9 widescreen composition.
-```
-
-### 3.5 Mode G: 2x2 4-Panel Storyboard Grid
-
-```text
-A professional film production 4-panel storyboard grid arranged in a clean 2x2 rectangular layout with thin black gutters, illustrating a 4-beat cinematic sequence in sequential reading order (Panel 1: Top-Left, Panel 2: Top-Right, Panel 3: Bottom-Left, Panel 4: Bottom-Right):
-Visual Continuity Lock: The same protagonist ([CHARACTER_NAME] in cobalt-blue chore jacket) and the same location ([ENVIRONMENT_NAME] with morning window light) appear consistently across all four panels.
-- Panel 1 (Top-Left - 0s): Medium shot, character reaches toward the ceramic mug on the marble counter.
-- Panel 2 (Top-Right - 3s): Tight close-up macro, fingers wrap around the warm ceramic surface; condensation and steam rise crisply.
-- Panel 3 (Bottom-Left - 6s): Wide over-the-shoulder shot, character lifts the mug and takes a sip while gazing out the rain-streaked window.
-- Panel 4 (Bottom-Right - 10s): Low-angle medium-close hero shot, character lowers the mug with a subtle, satisfied half-smile as the morning sun breaks through the clouds.
-Aesthetic: Hand-drawn cinematic storyboard sketches with digital color wash, crisp linework, camera movement directional arrows indicated, professional A24 feature film pre-visualization sheet.
-```
+#### Anchor 3: Scene First Frame Keyframe (`SCENE_KEYFRAME`) & Mode G 2x2 Grid
+- **First Frame ($t=0.0s$)**: Binds `<image_1>` subject into `<image_2>` environment at the exact CRAFT camera angle, lens focal length, and 9:16 safe-zone focal centroid (`x ∈ [0.28, 0.72]`, `y ∈ [0.14, 0.76]`).
+- **Mode G (2x2 Storyboard Grid)**: 4-panel sequential reading-order grid (`0s`, `3s`, `6s`, `10s`) locking character and lighting across all 4 beats with thin black gutters and directional camera arrows.
 
 ---
 
-## 4. Nano Banana Technical Parameters & Negative Directives
-
-When invoking `gemini-3-pro-image` via the Gen AI SDK:
+## 4. Technical SDK Parameters & Quality Guardrails
 
 ```python
-NANO_BANANA_CONFIG = {
-    "aspect_ratio": "16:9",      # Or "9:16", "1:1", "2.39:1"
+NANO_BANANA_PRO_CONFIG = {
+    "model": "gemini-3-pro-image",      # Current AGENTS.md runtime default
+    "aspect_ratio": "16:9",             # Or "9:16", "1:1", "2.39:1"
     "number_of_images": 1,
     "output_mime_type": "image/png",
     "person_generation": "ALLOW_ADULT",
 }
 
-NANO_BANANA_NEGATIVE_PROMPT = (
-    "oversaturated HDR, plastic skin, mannequin face, airbrushed textures, "
-    "deformed fingers, extra digits, unnatural limb bending, floating objects, "
-    "warped architectural lines, fisheye distortion, double faces, cloned people, "
-    "low resolution, watermark, stock photo watermark, jpeg compression artifacts"
-)
+NANO_BANANA_LAYERED_PREVIS_CAPABILITIES = {
+    "model": "gemini-3-pro-image",      # Strictly enforced AGENTS.md runtime model (shipped PM-FEAT-063)
+    "max_reference_images": 14,
+    "native_resolutions": ["1K", "2K", "4K"],
+    "upscale_max": "8K",
+    "layer_splitting": ["background_inpainted", "subject_alpha_cutout", "graphics", "editable_svg_text"],
+    "precision_controls": ["exact_hex_recolor", "named_font_restyling", "transparent_png"],
+    "provenance": ["SynthID", "C2PA_Content_Credentials"],
+}
 ```
 
 ---
 
-## 5. Dark-Room Cinema HTML Animatic UI Specification
+## 5. Dark-Room Cinema HTML5 Animatic UI Specification (`v2.32.0`)
 
-The compiled `storyboard_preview.html` delivers an A24 / Frame.io style presentation:
-- **Color Tokens**:
-  * Canvas: `#08090D` (Pitch Black)
-  * Surface / Card: `#0F111A` (Elevation 1)
-  * Border: `#23283B`
-  * Director Telemetry: `#00F0FF` (Cyan)
-  * Lighting & Notes: `#FFB703` (Amber)
-  * Speed Lock: `#10B981` (Emerald)
-  * DNA & Identity: `#A855F7` (Violet)
-- **Interactive Capabilities**:
-  * Click-to-copy Hex swatches with visual toast.
-  * Collapsible prompt inspection drawers for Character Sheets and Master Plates.
-  * Audio player with synchronized timecode progression.
-  * Shot-by-shot timeline with dual media viewport (Keyframe Image $\leftrightarrow$ Live MP4 Video).
-  * One-click "Copy Omni Prompt" button.
-  * Fullscreen Theater Mode with keyboard navigation (`Left`/`Right` arrows, `Spacebar`, `C`).
+Compiled by `omni_director/tools/html_compiler.py` and modular HUD plugins (`html_hud_v212.py` through `html_hud_v232.py`):
+- **Design Tokens**: Canvas `#08090D`, Surface `#0F111A`, Border `#23283B`, Director Cyan `#00F0FF`, Cinema Amber `#FFB703`, Speed Lock Emerald `#10B981`, Identity Violet `#A855F7`.
+- **Core Review Controls**: `#btn-play-animatic`, 24fps `#smpte-timecode`, draggable `.scrubber-track`, dynamic beat rows matching `len(scene.action_beats)` with color-coded audio cues (`[Dialogue]`, `[SFX]`, `[Ambience]`, `[Music]`), multi-cam coverage selector, Closed Caption (`CC`) HUD, per-scene `.audit-drawer`, and `#btn-export-bible`.
+- **Specialist Modals & Non-Colliding Hotkeys (`F1`–`F10`)**:
+  - Command Palette (`/` or `Cmd/Ctrl+K`, 61 registered commands via `window.registerHudCommand`).
+  - **`[F3]` Multi-Layer Storyboard Decomposition & Alpha-Cutout Parallax HUD** (`#modal-storyboard-layers`, `#storyboard-layers-parallax-svg`, 5-plane Z-depth scrubber, alpha matte & halo gauges, editable-SVG layer export).
+  - **`[F6]` Stunt Rigging & Practical SFX Physics HUD** (`#modal-stunt-sfx`, `#stunt-sfx-physics-svg`, live Dry/Wet `μ` stopping-distance simulator, ANSI E1.6 `10x` WLL & OSHA `5.0 mg/m³` haze gauges, client-side JSON/CSV/MD downloads).
+  - **`[F7]` Creative Attention, Visual Saliency & ABCD Hook HUD** (`#modal-attention-saliency`, `#attention-saliency-svg`, 16:9/9:16 foveal heatmap + saccade vector arrows + First-3s Hook & clutter curves, client-side downloads).
+  - **`[F10]` Post-Production Critical-Path (CPM) Finishing Schedule HUD** (`#modal-post-schedule-cpm`, `#post-schedule-cpm-svg`, 12-milestone acyclic DAG Gantt, 0-slack critical path, air-date buffer & `.ics` calendar export).
+- **Security & WCAG 2.2 AA Invariants**:
+  - `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-hidden` sync, `:focus-visible`, `>= 44px` hit targets, `Escape` dismissal + focus restoration, `prefers-reduced-motion: reduce`.
+  - Zero `alert()`, `confirm()`, or `prompt()` (all feedback via `.cinema-toast` / `showToast()`).
+  - Single-pass regex JSON substitution, `html.escape()`, `</script` and `<!--` escaping, finite JSON (`allow_nan=False`), zero `innerHTML` on untrusted data, exact `0.0` preservation (`_v231Num`), RFC 5545 `.ics` CRLF injection hardening, and leading-whitespace CSV formula neutralization.

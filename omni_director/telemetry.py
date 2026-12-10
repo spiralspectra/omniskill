@@ -227,6 +227,20 @@ SAFE_KEYS = {
     "attention_max_clutter_idx",
     "attention_abcd_score",
     "attention_pretest_passed",
+    # PM-FEAT-063: Multi-Layer Storyboard Decomposition, Alpha Matte Integrity & Z-Plane Parallax Engine
+    "storyboard_layers_token",
+    "storyboard_layers_count",
+    "storyboard_min_alpha_integrity",
+    "storyboard_max_parallax_pct",
+    "storyboard_z_order_valid",
+    "storyboard_layers_cleared",
+    # PM-FEAT-064: Post-Production Critical-Path (CPM) Finishing Schedule, Suite Bookings & Air-Date Engine
+    "post_schedule_token",
+    "post_makespan_hours",
+    "post_critical_path_tasks",
+    "post_air_date_buffer_hours",
+    "post_rush_overtime_usd",
+    "post_schedule_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -573,6 +587,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "saliency_fixation_heatmap.csv",
     "abcd_hook_scorecard.csv",
     "creative_attention_brief.md",
+    # PM-FEAT-063: Multi-Layer Storyboard Decomposition, Alpha Matte Integrity & Z-Plane Parallax Engine
+    "storyboard_layer_stack.json",
+    "layer_matte_inventory.csv",
+    "storyboard_layered_plate.svg",
+    "layer_split_comp_brief.md",
+    # PM-FEAT-064: Post-Production Critical-Path (CPM) Finishing Schedule, Suite Bookings & Air-Date Engine
+    "post_schedule_manifest.json",
+    "post_critical_path_gantt.csv",
+    "finishing_suite_bookings.ics",
+    "post_production_calendar.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -604,6 +628,7 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".chan",
     ".mtl",
     ".iif",
+    ".ics",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({

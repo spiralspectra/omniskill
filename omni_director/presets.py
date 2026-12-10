@@ -91,6 +91,7 @@ from omni_director.schemas import (
     OpticalLensSpec,
     PackshotAngleZoneEnum,
     PackshotSurfaceShaderEnum,
+    PostSuiteTypeEnum,
     PracticalSfxTriggerModeEnum,
     PseFlashCheckSpec,
     QcVerdictStatus,
@@ -128,6 +129,7 @@ from omni_director.schemas import (
     StandbyMedicalAndEmergencySpec,
     StemChannelStrip,
     StemType,
+    StoryboardLayerRoleEnum,
     StorytellingMode,
     StuntDisciplineEnum,
     SyntheticDisclosureTier,
@@ -8579,6 +8581,441 @@ def hydrate_stunt_sfx_and_attention_specs(
     return bible
 
 
+# ==============================================================================
+# PM-FEAT-063: Nano Banana Multi-Layer Storyboard Decomposition & Parallax Engine
+# ==============================================================================
+
+_DOMAIN_STORYBOARD_LAYERS_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.95,
+        "focal_length_mm": 35.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 7.4,
+        "base_halo_pct": 0.75,
+        "base_feather_px": 1.0,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (45.0, 0.12),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (14.0, 0.45),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (4.8, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (2.8, 1.25),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (1.2, 1.55),
+        },
+        "hero_bbox": (0.34, 0.24, 0.32, 0.44),
+        "sku_bbox": (0.38, 0.34, 0.24, 0.32),
+        "palette_fallback": ["#0B1020", "#1E293B", "#38BDF8", "#F97316", "#E2E8F0"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+    "culinary_asmr": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.22,
+        "focal_length_mm": 50.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 7.0,
+        "base_halo_pct": 0.65,
+        "base_feather_px": 0.8,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (12.0, 0.15),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (4.5, 0.50),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (2.2, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (1.35, 1.20),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (0.65, 1.45),
+        },
+        "hero_bbox": (0.35, 0.22, 0.30, 0.46),
+        "sku_bbox": (0.37, 0.30, 0.26, 0.36),
+        "palette_fallback": ["#1C130E", "#3B281E", "#D97706", "#F59E0B", "#FEF3C7"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+    "luxury_fashion": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.48,
+        "focal_length_mm": 50.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 6.8,
+        "base_halo_pct": 0.70,
+        "base_feather_px": 1.1,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (28.0, 0.14),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (9.5, 0.48),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (3.8, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (2.3, 1.22),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (1.0, 1.50),
+        },
+        "hero_bbox": (0.36, 0.18, 0.28, 0.52),
+        "sku_bbox": (0.40, 0.32, 0.20, 0.32),
+        "palette_fallback": ["#141016", "#2E2233", "#C084FC", "#F4D03F", "#F8FAFC"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+    "kinetic_action": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.85,
+        "focal_length_mm": 28.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 7.6,
+        "base_halo_pct": 0.85,
+        "base_feather_px": 1.0,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (40.0, 0.15),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (12.0, 0.50),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (4.2, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (2.5, 1.25),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (1.1, 1.60),
+        },
+        "hero_bbox": (0.33, 0.20, 0.34, 0.48),
+        "sku_bbox": (0.38, 0.30, 0.24, 0.34),
+        "palette_fallback": ["#0F172A", "#1E293B", "#EF4444", "#F59E0B", "#E2E8F0"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+    "tech_hardware": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.32,
+        "focal_length_mm": 50.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 8.0,
+        "base_halo_pct": 0.55,
+        "base_feather_px": 0.75,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (16.0, 0.12),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (5.8, 0.46),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (2.6, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (1.55, 1.20),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (0.75, 1.45),
+        },
+        "hero_bbox": (0.35, 0.24, 0.30, 0.42),
+        "sku_bbox": (0.36, 0.28, 0.28, 0.36),
+        "palette_fallback": ["#090D16", "#162033", "#06B6D4", "#818CF8", "#F1F5F9"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+    "architectural_sanctuary": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.55,
+        "focal_length_mm": 35.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 6.6,
+        "base_halo_pct": 0.72,
+        "base_feather_px": 1.0,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (50.0, 0.10),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (15.0, 0.42),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (4.6, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (2.7, 1.22),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (1.15, 1.50),
+        },
+        "hero_bbox": (0.35, 0.22, 0.30, 0.46),
+        "sku_bbox": (0.39, 0.32, 0.22, 0.32),
+        "palette_fallback": ["#0E1726", "#243447", "#38BDF8", "#D4AF37", "#E5E7EB"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+    "general": {
+        "image_model_ref": "gemini-3-pro-image",
+        "lateral_camera_travel_m": 0.45,
+        "focal_length_mm": 40.0,
+        "sensor_width_mm": 36.0,
+        "contrast_ratio": 7.0,
+        "base_halo_pct": 0.70,
+        "base_feather_px": 0.95,
+        "z_planes": {
+            StoryboardLayerRoleEnum.SKY_BACKDROP: (32.0, 0.12),
+            StoryboardLayerRoleEnum.ENVIRONMENT_CLEANPLATE: (10.5, 0.46),
+            StoryboardLayerRoleEnum.HERO_SUBJECT_CUTOUT: (3.6, 1.00),
+            StoryboardLayerRoleEnum.HERO_SKU_PROP_CUTOUT: (2.1, 1.22),
+            StoryboardLayerRoleEnum.ATMOSPHERE_GFX_FOREGROUND: (0.95, 1.50),
+        },
+        "hero_bbox": (0.35, 0.22, 0.30, 0.46),
+        "sku_bbox": (0.38, 0.31, 0.24, 0.34),
+        "palette_fallback": ["#0F172A", "#1E293B", "#38BDF8", "#F59E0B", "#F8FAFC"],
+        "min_alpha_target": 85.0,
+        "max_halo_target_pct": 2.5,
+        "max_parallax_target_mode_a": 14.0,
+        "max_parallax_target_mode_b": 7.5,
+    },
+}
+
+
+def get_domain_storyboard_layers_profile(
+    domain_or_bible: Any = "general",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Multi-Layer Storyboard Decomposition & Z-Plane Parallax profile across the 6 archetypes + general default (PM-FEAT-063)."""
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "general"
+    else:
+        resolved = _normalize_domain_key(
+            domain_or_bible if domain_or_bible is not None else "architectural_sanctuary"
+        )
+    src = _DOMAIN_STORYBOARD_LAYERS_CALIBRATIONS.get(
+        resolved, _DOMAIN_STORYBOARD_LAYERS_CALIBRATIONS["general"]
+    )
+    out = dict(src)
+    out["z_planes"] = dict(src["z_planes"])
+    out["palette_fallback"] = list(src["palette_fallback"])
+    out["domain_archetype"] = resolved
+    return out
+
+
+# ==============================================================================
+# PM-FEAT-064: Post-Production Critical-Path (CPM) Finishing Schedule & Air-Date Engine
+# ==============================================================================
+
+_DOMAIN_POST_SCHEDULE_CALIBRATIONS: Dict[str, Dict[str, Any]] = {
+    "automotive_robotics": {
+        "target_window_hours": 168.0,
+        "domain_concurrency": 3,
+        "aicp_post_budget_fallback_usd": 39520.0,
+        "base_vfx_hours": 36.0,
+        "base_color_hours": 14.0,
+        "base_audio_hours": 12.0,
+        "base_gfx_hours": 10.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 120.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 185.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 260.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 220.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 195.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 95.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 135.0,
+        },
+    },
+    "culinary_asmr": {
+        "target_window_hours": 144.0,
+        "domain_concurrency": 2,
+        "aicp_post_budget_fallback_usd": 14820.0,
+        "base_vfx_hours": 14.0,
+        "base_color_hours": 10.0,
+        "base_audio_hours": 12.0,
+        "base_gfx_hours": 8.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 65.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 95.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 130.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 115.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 105.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 55.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 75.0,
+        },
+    },
+    "luxury_fashion": {
+        "target_window_hours": 156.0,
+        "domain_concurrency": 2,
+        "aicp_post_budget_fallback_usd": 24700.0,
+        "base_vfx_hours": 22.0,
+        "base_color_hours": 14.0,
+        "base_audio_hours": 10.0,
+        "base_gfx_hours": 8.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 90.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 135.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 195.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 155.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 145.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 75.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 105.0,
+        },
+    },
+    "kinetic_action": {
+        "target_window_hours": 168.0,
+        "domain_concurrency": 3,
+        "aicp_post_budget_fallback_usd": 32110.0,
+        "base_vfx_hours": 32.0,
+        "base_color_hours": 12.0,
+        "base_audio_hours": 14.0,
+        "base_gfx_hours": 10.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 105.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 165.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 215.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 190.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 170.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 85.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 115.0,
+        },
+    },
+    "tech_hardware": {
+        "target_window_hours": 156.0,
+        "domain_concurrency": 2,
+        "aicp_post_budget_fallback_usd": 23465.0,
+        "base_vfx_hours": 24.0,
+        "base_color_hours": 12.0,
+        "base_audio_hours": 10.0,
+        "base_gfx_hours": 12.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 85.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 135.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 180.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 150.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 140.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 75.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 100.0,
+        },
+    },
+    "architectural_sanctuary": {
+        "target_window_hours": 144.0,
+        "domain_concurrency": 2,
+        "aicp_post_budget_fallback_usd": 17290.0,
+        "base_vfx_hours": 16.0,
+        "base_color_hours": 12.0,
+        "base_audio_hours": 10.0,
+        "base_gfx_hours": 8.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 70.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 105.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 145.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 125.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 115.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 60.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 80.0,
+        },
+    },
+    "general": {
+        "target_window_hours": 156.0,
+        "domain_concurrency": 2,
+        "aicp_post_budget_fallback_usd": 22000.0,
+        "base_vfx_hours": 20.0,
+        "base_color_hours": 12.0,
+        "base_audio_hours": 10.0,
+        "base_gfx_hours": 8.0,
+        "shoot_wrap_iso": "2026-06-01T18:00:00Z",
+        "min_safe_buffer_hours": 24.0,
+        "mode_b_vfx_concurrency": 1,
+        "mode_b_color_buffer_multiplier": 1.25,
+        "suite_rates": {
+            PostSuiteTypeEnum.OFFLINE_EDIT_BAY: 80.0,
+            PostSuiteTypeEnum.VFX_FARM_COMP: 125.0,
+            PostSuiteTypeEnum.COLOR_HDR_SUITE: 170.0,
+            PostSuiteTypeEnum.ATMOS_MIX_STAGE: 145.0,
+            PostSuiteTypeEnum.ONLINE_CONFORM_QC: 135.0,
+            PostSuiteTypeEnum.LEGAL_CLEARCAST_GATE: 70.0,
+            PostSuiteTypeEnum.TRAFFICKING_MASTERING: 95.0,
+        },
+    },
+}
+
+
+def get_domain_post_schedule_profile(
+    domain_or_bible: Any = "general",
+) -> Dict[str, Any]:
+    """Retrieve calibrated Post-Production CPM Finishing Schedule & Suite Booking profile across the 6 archetypes + general default (PM-FEAT-064)."""
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "general"
+    else:
+        resolved = _normalize_domain_key(
+            domain_or_bible if domain_or_bible is not None else "architectural_sanctuary"
+        )
+    src = _DOMAIN_POST_SCHEDULE_CALIBRATIONS.get(
+        resolved, _DOMAIN_POST_SCHEDULE_CALIBRATIONS["general"]
+    )
+    out = dict(src)
+    out["suite_rates"] = dict(src["suite_rates"])
+    out["domain_archetype"] = resolved
+    return out
+
+
+def hydrate_storyboard_layers_and_post_cpm_specs(
+    bible: MasterProductionBible,
+    force: bool = False,
+    storyboard_layers_profile: Optional[Dict[str, Any]] = None,
+    post_schedule_profile: Optional[Dict[str, Any]] = None,
+) -> MasterProductionBible:
+    """Compile and attach master and per-scene Multi-Layer Storyboard Decomposition (PM-FEAT-063) and Post-Production CPM Finishing Schedule (PM-FEAT-064) specs."""
+    arch = _normalize_domain_key(bible)
+    resolved_layers = storyboard_layers_profile or get_domain_storyboard_layers_profile(arch)
+    resolved_post = post_schedule_profile or get_domain_post_schedule_profile(arch)
+
+    existing_layers = getattr(bible, "master_storyboard_layers", None)
+    if force or existing_layers is None or not getattr(existing_layers, "scene_specs", None):
+        try:
+            from omni_director.tools.storyboard_layer_split import compile_storyboard_layers_manifest
+
+            bible.master_storyboard_layers = compile_storyboard_layers_manifest(
+                bible,
+                domain_profile=resolved_layers,
+            )
+        except ImportError:
+            pass
+
+    master_layers = getattr(bible, "master_storyboard_layers", None)
+    layers_list = list(getattr(master_layers, "scene_specs", None) or []) if master_layers is not None else []
+    layers_by_num = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in layers_list}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "storyboard_layers_spec", None)) and master_layers is not None:
+            matched_layers = layers_by_num.get(sc_idx)
+            if matched_layers is None and len(layers_list) >= idx:
+                matched_layers = layers_list[idx - 1]
+            if matched_layers is not None:
+                scene.storyboard_layers_spec = matched_layers.model_copy(deep=True)
+
+    existing_post = getattr(bible, "master_post_schedule_cpm", None)
+    if force or existing_post is None or not getattr(existing_post, "tasks", None):
+        try:
+            from omni_director.tools.post_schedule_cpm import compile_post_schedule_manifest
+
+            bible.master_post_schedule_cpm = compile_post_schedule_manifest(
+                bible,
+                domain_profile=resolved_post,
+            )
+        except ImportError:
+            pass
+
+    master_post = getattr(bible, "master_post_schedule_cpm", None)
+    post_list = list(getattr(master_post, "scene_specs", None) or []) if master_post is not None else []
+    post_by_num = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in post_list}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "post_finishing_spec", None)) and master_post is not None:
+            matched_post = post_by_num.get(sc_idx)
+            if matched_post is None and len(post_list) >= idx:
+                matched_post = post_list[idx - 1]
+            if matched_post is not None:
+                scene.post_finishing_spec = matched_post.model_copy(deep=True)
+
+    return bible
+
+
 DOMAINS_6: List[str] = list(DOMAIN_ARCHETYPES.keys())
 
 
@@ -9370,6 +9807,11 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
         bible,
         stunt_sfx_profile=get_domain_stunt_sfx_profile(arch),
         attention_saliency_profile=get_domain_attention_saliency_profile(arch),
+    )
+    hydrate_storyboard_layers_and_post_cpm_specs(
+        bible,
+        storyboard_layers_profile=get_domain_storyboard_layers_profile(arch),
+        post_schedule_profile=get_domain_post_schedule_profile(arch),
     )
 
     for idx, scene in enumerate(bible.scenes, 1):

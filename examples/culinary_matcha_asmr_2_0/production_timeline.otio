@@ -710,6 +710,50 @@
               "check_id": "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME",
               "delta": "Creative attention 3s hook (>=72), brand fixation (>=22%), clutter (<=68), saccade (<=0.45) & 9:16 focal safe-zone aligned"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_storyboard_layers_vs_vfx_packshot:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT",
+              "delta": "Multi-layer storyboard Z-planes monotonic, alpha >= 85.0, halo <= 2.5%, parallax <= 14.0%/s & <=3 anchors aligned"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_post_cpm_vs_finishing_airdate:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-23-POST-CPM-FINISHING-AIRDATE",
+              "delta": "Post-production 12-milestone CPM makespan, >=24h air-date buffer & AICP post budget aligned"
+            }
           }
         ],
         "metadata": {}
@@ -1358,7 +1402,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.31.0",
+      "omni_version": "2.32.0",
       "domain_archetype": "culinary_asmr",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 240

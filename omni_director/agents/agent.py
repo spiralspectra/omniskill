@@ -83,6 +83,8 @@ from omni_director.tools.motion_graphics import (
     format_motion_graphics_token,
 )
 from omni_director.tools.otio_coherence import (
+    OTIO_RECONCILED_MASTER_ATTRS,
+    OTIO_RECONCILED_SCENE_ATTRS,
     compile_otio_coherence_manifest,
     format_otio_coherence_token,
     reconcile_cross_department_conflicts,
@@ -193,11 +195,13 @@ from omni_director.tools.prompt_auditor import (
     _format_location_scout_token_safe,
     _format_matchmove_token_safe,
     _format_packshot_lookdev_token_safe,
+    _format_post_schedule_token_safe,
     _format_power_dmx_token_safe,
     _format_production_finance_token_safe,
     _format_prompt_ab_token_safe,
     _format_rights_claims_token_safe,
     _format_script_supervisor_token_safe,
+    _format_storyboard_layers_token_safe,
     _format_stunt_sfx_token_safe,
     _format_temporal_identity_token_safe,
     _format_usd_stage_token_safe,
@@ -569,6 +573,8 @@ def synthesize_custom_bible(
         "master_production_finance",
         "master_stunt_sfx",
         "master_attention_saliency",
+        "master_storyboard_layers",
+        "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
         setattr(bible, _m_attr, None)
@@ -600,6 +606,8 @@ def synthesize_custom_bible(
             "finance_allocation_spec",
             "stunt_sfx_spec",
             "attention_saliency_spec",
+            "storyboard_layers_spec",
+            "post_finishing_spec",
             "otio_sync_token",
         ):
             setattr(sc, _sc_attr, None)
@@ -1725,6 +1733,101 @@ def _backfill_production_specs(
         _attn_missing_pre and getattr(bible, "master_attention_saliency", None) is not None
     )
 
+    # PM-FEAT-063 (Multi-Layer Storyboard Decomposition) & PM-FEAT-064 (Post-Production CPM Finishing Schedule)
+    # Ordered BEFORE master_archive_vault & master_otio_coherence so vault & coherence see every manifest.
+    _existing_layers_pre = getattr(bible, "master_storyboard_layers", None)
+    _existing_post_pre = getattr(bible, "master_post_schedule_cpm", None)
+    _layers_missing_pre = _existing_layers_pre is None or not getattr(_existing_layers_pre, "scene_specs", None)
+    _post_missing_pre = (
+        _existing_post_pre is None
+        or not getattr(_existing_post_pre, "tasks", None)
+        or not getattr(_existing_post_pre, "scene_specs", None)
+    )
+    layers_prof_fn = getattr(_presets_mod, "get_domain_storyboard_layers_profile", None)
+    post_prof_fn = getattr(_presets_mod, "get_domain_post_schedule_profile", None)
+    hydrate_layers_post_fn = getattr(_presets_mod, "hydrate_storyboard_layers_and_post_cpm_specs", None)
+    layers_profile = layers_prof_fn(arch) if callable(layers_prof_fn) else None
+    post_profile = post_prof_fn(arch) if callable(post_prof_fn) else None
+    if callable(hydrate_layers_post_fn):
+        try:
+            hydrate_layers_post_fn(
+                bible,
+                storyboard_layers_profile=layers_profile,
+                post_schedule_profile=post_profile,
+            )
+        except TypeError:
+            hydrate_layers_post_fn(bible)
+
+    _cur_layers = getattr(bible, "master_storyboard_layers", None)
+    if _cur_layers is None or not getattr(_cur_layers, "scene_specs", None):
+        try:
+            from omni_director.tools import storyboard_layer_split as _layers_mod  # type: ignore
+
+            syn_layers_fn = getattr(_layers_mod, "compile_storyboard_layers_manifest", None) or getattr(
+                _layers_mod, "synthesize_storyboard_layers_manifest", None
+            )
+            if callable(syn_layers_fn):
+                try:
+                    bible.master_storyboard_layers = syn_layers_fn(bible, domain_profile=layers_profile)
+                except TypeError:
+                    bible.master_storyboard_layers = syn_layers_fn(bible)
+        except Exception:
+            pass
+    master_layers = getattr(bible, "master_storyboard_layers", None)
+    if master_layers is not None:
+        layer_specs = list(getattr(master_layers, "scene_specs", None) or [])
+        layers_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in layer_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "storyboard_layers_spec", None):
+                matched_layers = layers_by_sc.get(sc_num)
+                if matched_layers is None and len(layer_specs) >= idx:
+                    matched_layers = layer_specs[idx - 1]
+                if matched_layers is not None:
+                    sc.storyboard_layers_spec = matched_layers.model_copy(deep=True)
+
+    _cur_post = getattr(bible, "master_post_schedule_cpm", None)
+    if (
+        _cur_post is None
+        or not getattr(_cur_post, "tasks", None)
+        or not getattr(_cur_post, "scene_specs", None)
+    ):
+        try:
+            from omni_director.tools import post_schedule_cpm as _post_mod  # type: ignore
+
+            syn_post_fn = getattr(_post_mod, "compile_post_schedule_manifest", None) or getattr(
+                _post_mod, "synthesize_post_schedule_manifest", None
+            )
+            if callable(syn_post_fn):
+                try:
+                    bible.master_post_schedule_cpm = syn_post_fn(bible, domain_profile=post_profile)
+                except TypeError:
+                    bible.master_post_schedule_cpm = syn_post_fn(bible)
+        except Exception:
+            pass
+    master_post = getattr(bible, "master_post_schedule_cpm", None)
+    if master_post is not None:
+        post_specs = list(getattr(master_post, "scene_specs", None) or [])
+        post_by_sc = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in post_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "post_finishing_spec", None):
+                matched_post = post_by_sc.get(sc_num)
+                if matched_post is None and len(post_specs) >= idx:
+                    matched_post = post_specs[idx - 1]
+                if matched_post is not None:
+                    sc.post_finishing_spec = matched_post.model_copy(deep=True)
+
+    _layers_or_post_hydrated = (
+        _layers_missing_pre
+        and getattr(bible, "master_storyboard_layers", None) is not None
+        and bool(getattr(bible.master_storyboard_layers, "scene_specs", None))
+    ) or (
+        _post_missing_pre
+        and getattr(bible, "master_post_schedule_cpm", None) is not None
+        and bool(getattr(bible.master_post_schedule_cpm, "tasks", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -1756,7 +1859,12 @@ def _backfill_production_specs(
 
     pre_otio_wrap_snap = _wrap_input_snapshot(bible)
     otio_ran = False
-    if not getattr(bible, "master_otio_coherence", None) or _pk_or_fin_hydrated or _stunt_or_attn_hydrated:
+    if (
+        not getattr(bible, "master_otio_coherence", None)
+        or _pk_or_fin_hydrated
+        or _stunt_or_attn_hydrated
+        or _layers_or_post_hydrated
+    ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
         if callable(otio_fn):
@@ -1768,34 +1876,7 @@ def _backfill_production_specs(
                 bible.master_otio_coherence = compile_otio_coherence_manifest(
                     reconciled_bible, tolerances=otio_res, auto_reconcile=True
                 )
-                for _attr in (
-                    "master_dof_spec",
-                    "dof_spec",
-                    "master_lighting_rig",
-                    "master_continuity_blocking",
-                    "continuity_blocking",
-                    "master_audio_mixer",
-                    "spotting_manifest",
-                    "editorial_spotting",
-                    "master_motion_graphics",
-                    "master_reframe_manifest",
-                    "reframe_manifest",
-                    "master_rights_claims",
-                    "master_power_dmx",
-                    "master_vfx_turnover",
-                    "master_editorial_conform",
-                    "master_brand_revision",
-                    "master_dco_matrix",
-                    "master_audio_turnover",
-                    "master_equipment_rental",
-                    "master_casting_hmu",
-                    "master_temporal_identity",
-                    "master_crew_payroll_comms",
-                    "master_product_packshot",
-                    "master_production_finance",
-                    "master_stunt_sfx",
-                    "master_attention_saliency",
-                ):
+                for _attr in OTIO_RECONCILED_MASTER_ATTRS:
                     _val = getattr(reconciled_bible, _attr, None)
                     if _val is not None and hasattr(bible, _attr):
                         setattr(bible, _attr, _val)
@@ -1808,26 +1889,7 @@ def _backfill_production_specs(
                     list(getattr(reconciled_bible, "scenes", None) or []),
                     list(getattr(bible, "scenes", None) or []),
                 ):
-                    for _sc_attr in (
-                        "dof_spec",
-                        "motion_graphics_spec",
-                        "rights_claims_spec",
-                        "power_dmx_spec",
-                        "vfx_turnover_spec",
-                        "conform_lock_spec",
-                        "brand_safety_spec",
-                        "dco_participation_spec",
-                        "audio_turnover_spec",
-                        "equipment_package_spec",
-                        "casting_hmu_spec",
-                        "temporal_identity_spec",
-                        "crew_comms_spec",
-                        "packshot_lock_spec",
-                        "finance_allocation_spec",
-                        "stunt_sfx_spec",
-                        "attention_saliency_spec",
-                        "otio_sync_token",
-                    ):
+                    for _sc_attr in OTIO_RECONCILED_SCENE_ATTRS:
                         _sc_val = getattr(_src_sc, _sc_attr, None)
                         if _sc_val is not None and hasattr(_dst_sc, _sc_attr):
                             setattr(_dst_sc, _sc_attr, _sc_val)
@@ -2687,6 +2749,38 @@ class ScenePromptAgent(BaseAgent):
                 attn_token = _format_attention_saliency_token_safe(scene, bible)
                 if attn_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {attn_token}."
+
+            # Ensure PM-FEAT-063 [STORYBOARD_LAYERS: ...] token is attached
+            master_layers = getattr(bible, "master_storyboard_layers", None)
+            layers_spec = getattr(scene, "storyboard_layers_spec", None)
+            if layers_spec is None and master_layers is not None:
+                for sc_ly in (getattr(master_layers, "scene_specs", None) or []):
+                    if int(getattr(sc_ly, "scene_number", 0) or 0) == int(scene.scene_index):
+                        layers_spec = sc_ly.model_copy(deep=True)
+                        scene.storyboard_layers_spec = layers_spec
+                        break
+            if (master_layers is not None or layers_spec is not None) and not re.search(
+                r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                layers_token = _format_storyboard_layers_token_safe(scene, bible)
+                if layers_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {layers_token}."
+
+            # Ensure PM-FEAT-064 [POST_CPM: ...] token is attached
+            master_post = getattr(bible, "master_post_schedule_cpm", None)
+            post_spec = getattr(scene, "post_finishing_spec", None)
+            if post_spec is None and master_post is not None:
+                for sc_ps in (getattr(master_post, "scene_specs", None) or []):
+                    if int(getattr(sc_ps, "scene_number", 0) or 0) == int(scene.scene_index):
+                        post_spec = sc_ps.model_copy(deep=True)
+                        scene.post_finishing_spec = post_spec
+                        break
+            if (master_post is not None or post_spec is not None) and not re.search(
+                r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                post_token = _format_post_schedule_token_safe(scene, bible)
+                if post_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {post_token}."
         return context
 
 
@@ -3066,6 +3160,26 @@ class PromptAuditorAgent(BaseAgent):
                 )
             )
             attn_compliance_fail = not getattr(result, "attention_saliency_compliant", True)
+            layers_spec = getattr(scene, "storyboard_layers_spec", None)
+            needs_layers_token = bool(
+                (layers_spec is not None or getattr(bible, "master_storyboard_layers", None) is not None)
+                and not re.search(
+                    r"\[STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            layers_compliance_fail = not getattr(result, "storyboard_layers_compliant", True)
+            post_spec = getattr(scene, "post_finishing_spec", None)
+            needs_post_token = bool(
+                (post_spec is not None or getattr(bible, "master_post_schedule_cpm", None) is not None)
+                and not re.search(
+                    r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?",
+                    scene.omni_prose_prompt,
+                    re.IGNORECASE,
+                )
+            )
+            post_compliance_fail = not getattr(result, "post_schedule_compliant", True)
             
             s3d_compliance_fail = False
             s3d_spec = getattr(scene, "s3d_spec", None)
@@ -3146,6 +3260,10 @@ class PromptAuditorAgent(BaseAgent):
                 or stunt_compliance_fail
                 or needs_attn_token
                 or attn_compliance_fail
+                or needs_layers_token
+                or layers_compliance_fail
+                or needs_post_token
+                or post_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
             ):
@@ -4367,6 +4485,75 @@ class DirectorPipeline:
             else True
         )
 
+        # PM-FEAT-063 & PM-FEAT-064 telemetry metrics
+        layers_manifest = getattr(bible, "master_storyboard_layers", None)
+        storyboard_layers_token = (
+            str(getattr(layers_manifest, "storyboard_layers_token", "") or "").strip()
+            if layers_manifest is not None
+            else ""
+        )
+        if not storyboard_layers_token and layers_manifest is not None:
+            storyboard_layers_token = _format_storyboard_layers_token_safe(None, bible)
+        storyboard_layers_count = (
+            int(getattr(layers_manifest, "total_layers_count", 0) or 0)
+            if layers_manifest is not None
+            else 0
+        )
+        storyboard_min_alpha_integrity = (
+            round(float(getattr(layers_manifest, "min_alpha_integrity_score", 0.0) or 0.0), 2)
+            if layers_manifest is not None
+            else 0.0
+        )
+        storyboard_max_parallax_pct = (
+            round(float(getattr(layers_manifest, "max_parallax_shift_pct", 0.0) or 0.0), 3)
+            if layers_manifest is not None
+            else 0.0
+        )
+        storyboard_z_order_valid = (
+            bool(getattr(layers_manifest, "all_z_planes_monotonic", True))
+            if layers_manifest is not None
+            else True
+        )
+        storyboard_layers_cleared = (
+            bool(getattr(layers_manifest, "all_layers_cleared", True))
+            if layers_manifest is not None
+            else True
+        )
+
+        post_manifest = getattr(bible, "master_post_schedule_cpm", None)
+        post_schedule_token = (
+            str(getattr(post_manifest, "post_schedule_token", "") or "").strip()
+            if post_manifest is not None
+            else ""
+        )
+        if not post_schedule_token and post_manifest is not None:
+            post_schedule_token = _format_post_schedule_token_safe(None, bible)
+        post_makespan_hours = (
+            round(float(getattr(post_manifest, "total_makespan_hours", 0.0) or 0.0), 2)
+            if post_manifest is not None
+            else 0.0
+        )
+        post_critical_path_tasks = (
+            int(getattr(post_manifest, "critical_path_count", 0) or 0)
+            if post_manifest is not None
+            else 0
+        )
+        post_air_date_buffer_hours = (
+            round(float(getattr(post_manifest, "air_date_buffer_hours", 0.0) or 0.0), 2)
+            if post_manifest is not None
+            else 0.0
+        )
+        post_rush_overtime_usd = (
+            round(float(getattr(post_manifest, "rush_overtime_surcharge_usd", 0.0) or 0.0), 2)
+            if post_manifest is not None
+            else 0.0
+        )
+        post_schedule_cleared = (
+            bool(getattr(post_manifest, "all_milestones_cleared", True))
+            if post_manifest is not None
+            else True
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4514,6 +4701,18 @@ class DirectorPipeline:
             "attention_max_clutter_idx": attention_max_clutter_idx,
             "attention_abcd_score": attention_abcd_score,
             "attention_pretest_passed": attention_pretest_passed,
+            "storyboard_layers_token": storyboard_layers_token,
+            "storyboard_layers_count": storyboard_layers_count,
+            "storyboard_min_alpha_integrity": storyboard_min_alpha_integrity,
+            "storyboard_max_parallax_pct": storyboard_max_parallax_pct,
+            "storyboard_z_order_valid": storyboard_z_order_valid,
+            "storyboard_layers_cleared": storyboard_layers_cleared,
+            "post_schedule_token": post_schedule_token,
+            "post_makespan_hours": post_makespan_hours,
+            "post_critical_path_tasks": post_critical_path_tasks,
+            "post_air_date_buffer_hours": post_air_date_buffer_hours,
+            "post_rush_overtime_usd": post_rush_overtime_usd,
+            "post_schedule_cleared": post_schedule_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

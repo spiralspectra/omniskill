@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.31.0"
+    DEFAULT_DOCTOR_VERSION = "2.32.0"
 
 
 class CheckStatus(str, Enum):
@@ -421,6 +421,20 @@ def run_doctor(
             "attention_max_clutter_idx",
             "attention_abcd_score",
             "attention_pretest_passed",
+            # PM-FEAT-063
+            "storyboard_layers_token",
+            "storyboard_layers_count",
+            "storyboard_min_alpha_integrity",
+            "storyboard_max_parallax_pct",
+            "storyboard_z_order_valid",
+            "storyboard_layers_cleared",
+            # PM-FEAT-064
+            "post_schedule_token",
+            "post_makespan_hours",
+            "post_critical_path_tasks",
+            "post_air_date_buffer_hours",
+            "post_rush_overtime_usd",
+            "post_schedule_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -500,6 +514,16 @@ def run_doctor(
             "saliency_fixation_heatmap.csv",
             "abcd_hook_scorecard.csv",
             "creative_attention_brief.md",
+            # PM-FEAT-063
+            "storyboard_layer_stack.json",
+            "layer_matte_inventory.csv",
+            "storyboard_layered_plate.svg",
+            "layer_split_comp_brief.md",
+            # PM-FEAT-064
+            "post_schedule_manifest.json",
+            "post_critical_path_gantt.csv",
+            "finishing_suite_bookings.ics",
+            "post_production_calendar.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -524,6 +548,7 @@ def run_doctor(
             ".sh",
             ".mtl",
             ".iif",
+            ".ics",
         )
         missing_extensions = [
             ext for ext in required_extensions if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
@@ -536,24 +561,39 @@ def run_doctor(
             k for k in EXACT_ARTIFACT_DEPARTMENT_MAP
             if k not in KNOWN_PRODUCTION_ARTIFACTS and k.lower() not in known_lower
         ]
+        from omni_director.cli import _OPTIONAL_SUBSYSTEM_SPECS
+
+        cli_spec_artifacts = [
+            art_spec[1]
+            for sub_cfg in _OPTIONAL_SUBSYSTEM_SPECS.values()
+            for art_spec in sub_cfg.get("artifacts", {}).values()
+            if isinstance(art_spec, (tuple, list)) and len(art_spec) >= 2
+        ]
+        missing_cli_spec_artifacts = [
+            fname for fname in cli_spec_artifacts
+            if fname not in KNOWN_PRODUCTION_ARTIFACTS and fname.lower() not in known_lower
+        ]
         if (
             not missing_safe_keys
             and not missing_recent_artifacts
             and not missing_extensions
             and not missing_from_vault
             and not extra_in_vault
+            and not missing_cli_spec_artifacts
         ):
             checks.append(DiagnosticCheck(
                 name="artifact_telemetry_parity",
                 status=CheckStatus.PASS,
                 message=(
                     f"Telemetry & BagIt vault parity verified "
-                    f"({len(KNOWN_PRODUCTION_ARTIFACTS)} artifacts, {len(SAFE_KEYS)} safe keys)"
+                    f"({len(KNOWN_PRODUCTION_ARTIFACTS)} artifacts, {len(SAFE_KEYS)} safe keys, "
+                    f"{len(cli_spec_artifacts)} CLI spec artifacts)"
                 ),
                 details={
                     "known_artifacts": len(KNOWN_PRODUCTION_ARTIFACTS),
                     "exact_vault_entries": len(EXACT_ARTIFACT_DEPARTMENT_MAP),
                     "safe_keys_count": len(SAFE_KEYS),
+                    "cli_spec_artifacts_count": len(cli_spec_artifacts),
                 },
             ))
         else:
@@ -568,17 +608,23 @@ def run_doctor(
                 issues.append(f"unmapped artifacts in EXACT_ARTIFACT_DEPARTMENT_MAP: {', '.join(missing_from_vault)}")
             if extra_in_vault:
                 issues.append(f"extra entries in EXACT_ARTIFACT_DEPARTMENT_MAP: {', '.join(extra_in_vault)}")
+            if missing_cli_spec_artifacts:
+                issues.append(
+                    f"CLI _OPTIONAL_SUBSYSTEM_SPECS artifacts missing from KNOWN_PRODUCTION_ARTIFACTS: "
+                    f"{', '.join(missing_cli_spec_artifacts)}"
+                )
             checks.append(DiagnosticCheck(
                 name="artifact_telemetry_parity",
                 status=CheckStatus.FAIL,
                 message=f"Telemetry/BagIt vault parity drift detected: {'; '.join(issues)}",
-                remediation="Align telemetry.SAFE_KEYS, telemetry.KNOWN_PRODUCTION_ARTIFACTS, and archive_vault.EXACT_ARTIFACT_DEPARTMENT_MAP.",
+                remediation="Align telemetry.SAFE_KEYS, telemetry.KNOWN_PRODUCTION_ARTIFACTS, archive_vault.EXACT_ARTIFACT_DEPARTMENT_MAP, and cli._OPTIONAL_SUBSYSTEM_SPECS.",
                 details={
                     "missing_safe_keys": missing_safe_keys,
                     "missing_recent_artifacts": missing_recent_artifacts,
                     "missing_extensions": missing_extensions,
                     "missing_from_vault": missing_from_vault,
                     "extra_in_vault": extra_in_vault,
+                    "missing_cli_spec_artifacts": missing_cli_spec_artifacts,
                 },
             ))
     except Exception as e:
@@ -599,6 +645,7 @@ def run_doctor(
         from omni_director.tools import html_hud_v229 as _hud_v229_mod
         from omni_director.tools import html_hud_v230 as _hud_v230_mod
         from omni_director.tools import html_hud_v231 as _hud_v231_mod
+        from omni_director.tools import html_hud_v232 as _hud_v232_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -620,12 +667,13 @@ def run_doctor(
             "html_hud_v229_runtime": str(getattr(_hud_v229_mod, "__version__", "") or "").strip(),
             "html_hud_v230_runtime": str(getattr(_hud_v230_mod, "__version__", "") or "").strip(),
             "html_hud_v231_runtime": str(getattr(_hud_v231_mod, "__version__", "") or "").strip(),
+            "html_hud_v232_runtime": str(getattr(_hud_v232_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
 
         stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py"):
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py"):
             _hud_path = pkg_root / "tools" / _hud_filename
             if _hud_path.is_file():
                 _hud_text = _hud_path.read_text(encoding="utf-8")
@@ -709,7 +757,7 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, and html_hud_v231.py import `__version__` from `omni_director.schemas` "
+                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, and html_hud_v232.py import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
@@ -732,7 +780,7 @@ def run_doctor(
                 remediation=(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
                     "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
-                    "html_hud_v230.py, html_hud_v231.py, and scripts/run_daily_council.py."
+                    "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

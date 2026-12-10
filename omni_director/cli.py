@@ -43,6 +43,174 @@ from omni_director.schemas import (
 
 logger = logging.getLogger("omni_director.cli")
 
+# Declarative optional export subsystem registry (single source of truth for --format choices,
+# standalone flags, and doctor.py artifact_telemetry_parity checks).
+_OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
+    "equipment-rental": {
+        "module": "omni_director.tools.equipment_rental",
+        "label": "Equipment Rental",
+        "bundle_fn": "export_equipment_rental_bundle",
+        "manifest_attr": "master_equipment_rental",
+        "compilers": (
+            "compile_equipment_rental_manifest",
+            "synthesize_equipment_rental_manifest",
+            "synthesize_default_equipment_rental",
+        ),
+        "artifacts": {
+            "equipment-json": ("export_equipment_rental_json", "equipment_rental_manifest.json", "equipment_rental_manifest_json"),
+            "rental-po-csv": ("export_camera_ge_rental_po_csv", "camera_ge_rental_po.csv", "camera_ge_rental_po_csv"),
+            "prep-checkout-md": ("export_prep_house_checkout_md", "prep_house_checkout_checklist.md", "prep_house_checkout_checklist_md"),
+            "truck-pack-csv": ("export_truck_pack_load_csv", "truck_pack_load_sheet.csv", "truck_pack_load_sheet_csv"),
+        },
+    },
+    "casting-hmu": {
+        "module": "omni_director.tools.casting_hmu_residuals",
+        "label": "Casting, HMU & SAG Residuals",
+        "bundle_fn": "export_casting_hmu_bundle",
+        "manifest_attr": "master_casting_hmu",
+        "compilers": (
+            "compile_casting_hmu_manifest",
+            "synthesize_casting_hmu_manifest",
+            "synthesize_default_casting_hmu",
+        ),
+        "artifacts": {
+            "casting-hmu-json": ("export_casting_hmu_json", "casting_hmu_manifest.json", "casting_hmu_manifest_json"),
+            "sag-residuals-csv": ("export_sag_session_residuals_csv", "sag_session_residual_ledger.csv", "sag_session_residual_ledger_csv"),
+            "hmu-bible-md": ("export_hmu_continuity_bible_md", "hmu_continuity_bible.md", "hmu_continuity_bible_md"),
+            "talent-calls-csv": ("export_talent_call_times_csv", "talent_call_times_schedule.csv", "talent_call_times_schedule_csv"),
+        },
+    },
+    "temporal-identity": {
+        "module": "omni_director.tools.temporal_identity_qa",
+        "label": "Temporal Identity QA",
+        "bundle_fn": "export_temporal_identity_bundle",
+        "manifest_attr": "master_temporal_identity",
+        "compilers": (
+            "compile_temporal_identity_manifest",
+            "synthesize_temporal_identity_manifest",
+        ),
+        "artifacts": {
+            "temporal-json": ("export_temporal_identity_json", "temporal_identity_manifest.json", "temporal_identity_manifest_json"),
+            "identity-matrix-csv": ("export_cross_shot_identity_matrix_csv", "cross_shot_identity_matrix.csv", "cross_shot_identity_matrix_csv"),
+            "retake-triage-md": ("export_temporal_retake_triage_md", "temporal_retake_triage.md", "temporal_retake_triage_md"),
+            "anchor-lineage-json": ("export_anchor_lineage_graph_json", "anchor_lineage_graph.json", "anchor_lineage_graph_json"),
+        },
+    },
+    "crew-payroll": {
+        "module": "omni_director.tools.crew_payroll_comms",
+        "label": "Crew Payroll & Comms",
+        "bundle_fn": "export_crew_payroll_comms_bundle",
+        "manifest_attr": "master_crew_payroll_comms",
+        "compilers": (
+            "compile_crew_payroll_comms_manifest",
+            "synthesize_crew_payroll_comms_manifest",
+        ),
+        "artifacts": {
+            "crew-json": ("export_crew_payroll_comms_json", "crew_payroll_comms_manifest.json", "crew_payroll_comms_manifest_json"),
+            "deal-memos-csv": ("export_crew_deal_memos_csv", "crew_deal_memos_overtime.csv", "crew_deal_memos_overtime_csv"),
+            "walkie-plan-csv": ("export_walkie_ifb_channel_plan_csv", "walkie_ifb_channel_plan.csv", "walkie_ifb_channel_plan_csv"),
+            "crew-summary-md": ("export_crew_wrap_payroll_summary_md", "crew_wrap_payroll_summary.md", "crew_wrap_payroll_summary_md"),
+        },
+    },
+    "packshot-lookdev": {
+        "module": "omni_director.tools.product_packshot_lookdev",
+        "label": "Product Packshot Look-Dev",
+        "bundle_fn": "export_product_packshot_bundle",
+        "manifest_attr": "master_product_packshot",
+        "compilers": (
+            "compile_product_packshot_manifest",
+            "synthesize_product_packshot_manifest",
+        ),
+        "artifacts": {
+            "packshot-json": ("export_product_packshot_json", "product_packshot_manifest.json", "product_packshot_manifest_json"),
+            "sku-scale-csv": ("export_sku_dimensional_scale_csv", "sku_dimensional_scale_matrix.csv", "sku_dimensional_scale_matrix_csv"),
+            "pbr-mtl": ("export_pbr_shader_mtl", "pbr_shader_lookdev.mtl", "pbr_shader_lookdev_mtl"),
+            "packshot-md": ("export_packshot_qc_markdown", "packshot_qc_brief.md", "packshot_qc_brief_md"),
+        },
+    },
+    "production-finance": {
+        "module": "omni_director.tools.production_finance_rebates",
+        "label": "Production Finance & Tax Rebates",
+        "bundle_fn": "export_production_finance_bundle",
+        "manifest_attr": "master_production_finance",
+        "compilers": (
+            "compile_production_finance_manifest",
+            "synthesize_production_finance_manifest",
+        ),
+        "artifacts": {
+            "finance-json": ("export_production_finance_json", "production_finance_manifest.json", "production_finance_manifest_json"),
+            "po-ledger-csv": ("export_po_encumbrance_ledger_csv", "po_encumbrance_ledger.csv", "po_encumbrance_ledger_csv"),
+            "milestone-billing-csv": ("export_milestone_invoice_schedule_csv", "milestone_invoice_schedule.csv", "milestone_invoice_schedule_csv"),
+            "cashflow-iif": ("export_cashflow_ledger_iif", "cashflow_ledger_qbo.iif", "cashflow_ledger_qbo_iif"),
+            "tax-rebate-md": ("export_tax_incentive_rebate_markdown", "tax_incentive_rebate_report.md", "tax_incentive_rebate_report_md"),
+        },
+    },
+    "stunt-sfx": {
+        "module": "omni_director.tools.stunt_sfx_choreography",
+        "label": "Stunt Rigging & Practical SFX Physics",
+        "bundle_fn": "export_stunt_sfx_bundle",
+        "manifest_attr": "master_stunt_sfx",
+        "compilers": (
+            "compile_stunt_sfx_manifest",
+            "synthesize_stunt_sfx_manifest",
+        ),
+        "artifacts": {
+            "stunt-sfx-json": ("export_stunt_sfx_json", "stunt_sfx_manifest.json", "stunt_sfx_manifest_json"),
+            "rigging-physics-csv": ("export_rigging_load_physics_csv", "rigging_load_physics.csv", "rigging_load_physics_csv"),
+            "sfx-cues-csv": ("export_sfx_cue_trigger_csv", "sfx_cue_trigger_sheet.csv", "sfx_cue_trigger_sheet_csv"),
+            "stunt-plan-md": ("export_stunt_tech_plan_markdown", "stunt_coordinator_tech_plan.md", "stunt_coordinator_tech_plan_md"),
+        },
+    },
+    "attention-saliency": {
+        "module": "omni_director.tools.attention_saliency_qa",
+        "label": "Creative Attention & Visual Saliency QA",
+        "bundle_fn": "export_attention_saliency_bundle",
+        "manifest_attr": "master_attention_saliency",
+        "compilers": (
+            "compile_attention_saliency_manifest",
+            "synthesize_attention_saliency_manifest",
+        ),
+        "artifacts": {
+            "attention-json": ("export_attention_saliency_json", "attention_saliency_manifest.json", "attention_saliency_manifest_json"),
+            "saliency-heatmap-csv": ("export_saliency_fixation_csv", "saliency_fixation_heatmap.csv", "saliency_fixation_heatmap_csv"),
+            "abcd-scorecard-csv": ("export_abcd_hook_scorecard_csv", "abcd_hook_scorecard.csv", "abcd_hook_scorecard_csv"),
+            "attention-brief-md": ("export_creative_attention_markdown", "creative_attention_brief.md", "creative_attention_brief_md"),
+        },
+    },
+    "storyboard-layers": {
+        "module": "omni_director.tools.storyboard_layer_split",
+        "label": "Multi-Layer Storyboard Decomposition",
+        "bundle_fn": "export_storyboard_layers_bundle",
+        "manifest_attr": "master_storyboard_layers",
+        "compilers": (
+            "compile_storyboard_layers_manifest",
+            "synthesize_storyboard_layers_manifest",
+        ),
+        "artifacts": {
+            "layer-stack-json": ("export_storyboard_layer_stack_json", "storyboard_layer_stack.json", "storyboard_layer_stack_json"),
+            "layer-matte-csv": ("export_layer_matte_inventory_csv", "layer_matte_inventory.csv", "layer_matte_inventory_csv"),
+            "layered-plate-svg": ("export_layered_storyboard_svg", "storyboard_layered_plate.svg", "storyboard_layered_plate_svg"),
+            "layer-brief-md": ("export_layer_split_comp_brief_md", "layer_split_comp_brief.md", "layer_split_comp_brief_md"),
+        },
+    },
+    "post-schedule": {
+        "module": "omni_director.tools.post_schedule_cpm",
+        "label": "Post-Production CPM Finishing Schedule",
+        "bundle_fn": "export_post_schedule_bundle",
+        "manifest_attr": "master_post_schedule_cpm",
+        "compilers": (
+            "compile_post_schedule_manifest",
+            "synthesize_post_schedule_manifest",
+        ),
+        "artifacts": {
+            "post-cpm-json": ("export_post_schedule_json", "post_schedule_manifest.json", "post_schedule_manifest_json"),
+            "post-gantt-csv": ("export_post_critical_path_csv", "post_critical_path_gantt.csv", "post_critical_path_gantt_csv"),
+            "suite-bookings-ics": ("export_finishing_suite_bookings_ics", "finishing_suite_bookings.ics", "finishing_suite_bookings_ics"),
+            "post-calendar-md": ("export_post_production_calendar_md", "post_production_calendar.md", "post_production_calendar_md"),
+        },
+    },
+}
+
 
 def print_banner() -> None:
     banner_text = (
@@ -427,52 +595,52 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll), product packshot SKU scale, OCR legibility & PBR look-dev (packshot-lookdev), production finance PO encumbrance, 50/25/25 cashflow & tax-incentive rebates (production-finance), stunt rigging physics & practical SFX trigger cues (stunt-sfx), and creative attention saliency & ABCD hook-retention QA (attention-saliency)")
+    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll), product packshot SKU scale, OCR legibility & PBR look-dev (packshot-lookdev), production finance PO encumbrance, 50/25/25 cashflow & tax-incentive rebates (production-finance), stunt rigging physics & practical SFX trigger cues (stunt-sfx), creative attention saliency & ABCD hook-retention QA (attention-saliency), multi-layer storyboard decomposition & alpha matte parallax (storyboard-layers), and post-production CPM finishing schedules & suite bookings (post-schedule)")
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
     parser.add_argument("--apply-patch", type=str, default=None, help="Path to RevisionPatchOperationSpec JSON or revision_patch_bundle.patch.json to apply with rehydration before export")
+    _base_export_formats: List[str] = [
+        "all", "edl", "fcpxml", "csv", "md", "srt", "vtt", "cdl", "stems", "lens", "vp", "moco",
+        "lighting", "dof", "lut", "spatial", "vfx", "hdr", "stripboard", "film", "slate", "drone",
+        "aicp", "reframe", "qc", "continuity", "review", "c2pa", "safety", "i18n", "spotting",
+        "s3d", "ad", "ad-vtt", "art-dept", "economics", "motion-graphics", "mogrt-json",
+        "supers-ass", "endcard-md", "coherence", "otio", "coherence-json", "coherence-md",
+        "render-jobs", "render-manifest", "take-qa", "rough-cut",
+        "treatment", "lookbook", "treatment-md", "treatment-json",
+        "imf-dcp", "imf-assetmap", "imf-pkl", "imf-cpl", "dcp-spec",
+        "voice-ducking", "voice-cast", "ducking-csv", "viseme-md",
+        "color-scopes", "scopes-json", "shot-match-csv", "scopes-md",
+        "archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
+        "location-scout", "scout-json", "solar-csv", "tech-scout-md",
+        "usd-stage", "usda", "usd-json", "rigging-md",
+        "matchmove-bundle", "vfx-matchmove", "matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md",
+        "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
+        "script-supervisor", "dailies", "facing-pages", "dpr", "dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md",
+        "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
+        "rights-claims", "rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md",
+        "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
+        "vfx-turnover", "vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md",
+        "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
+        "conform", "vast-xml", "conform-edl", "editorial-conform",
+        "brand-guardrail", "revision-patch", "brand-revision",
+        "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
+        "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
+    ]
+    _optional_export_formats: List[str] = []
+    for _spec_key, _spec_cfg in _OPTIONAL_SUBSYSTEM_SPECS.items():
+        _optional_export_formats.append(_spec_key)
+        _optional_export_formats.extend(_spec_cfg["artifacts"].keys())
+    _all_export_format_choices: List[str] = _base_export_formats + [
+        _choice for _choice in _optional_export_formats if _choice not in _base_export_formats
+    ]
     parser.add_argument(
         "--format",
         "-f",
         type=str,
         default=None,
-        choices=[
-            "all", "edl", "fcpxml", "csv", "md", "srt", "vtt", "cdl", "stems", "lens", "vp", "moco",
-            "lighting", "dof", "lut", "spatial", "vfx", "hdr", "stripboard", "film", "slate", "drone",
-            "aicp", "reframe", "qc", "continuity", "review", "c2pa", "safety", "i18n", "spotting",
-            "s3d", "ad", "ad-vtt", "art-dept", "economics", "motion-graphics", "mogrt-json",
-            "supers-ass", "endcard-md", "coherence", "otio", "coherence-json", "coherence-md",
-            "render-jobs", "render-manifest", "take-qa", "rough-cut",
-            "treatment", "lookbook", "treatment-md", "treatment-json",
-            "imf-dcp", "imf-assetmap", "imf-pkl", "imf-cpl", "dcp-spec",
-            "voice-ducking", "voice-cast", "ducking-csv", "viseme-md",
-            "color-scopes", "scopes-json", "shot-match-csv", "scopes-md",
-            "archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
-            "location-scout", "scout-json", "solar-csv", "tech-scout-md",
-            "usd-stage", "usda", "usd-json", "rigging-md",
-            "matchmove-bundle", "vfx-matchmove", "matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md",
-            "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
-            "script-supervisor", "dailies", "facing-pages", "dpr", "dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md",
-            "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
-            "rights-claims", "rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md",
-            "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
-            "vfx-turnover", "vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md",
-            "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
-            "conform", "vast-xml", "conform-edl", "editorial-conform",
-            "brand-guardrail", "revision-patch", "brand-revision",
-            "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
-            "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
-            "equipment-rental", "equipment-json", "rental-po-csv", "prep-checkout-md", "truck-pack-csv",
-            "casting-hmu", "casting-hmu-json", "sag-residuals-csv", "hmu-bible-md", "talent-calls-csv",
-            "temporal-identity", "temporal-json", "identity-matrix-csv", "retake-triage-md", "anchor-lineage-json",
-            "crew-payroll", "crew-json", "deal-memos-csv", "walkie-plan-csv", "crew-summary-md",
-            "packshot-lookdev", "packshot-json", "sku-scale-csv", "pbr-mtl", "packshot-md",
-            "production-finance", "finance-json", "po-ledger-csv", "milestone-billing-csv", "cashflow-iif", "tax-rebate-md",
-            "stunt-sfx", "stunt-sfx-json", "rigging-physics-csv", "sfx-cues-csv", "stunt-plan-md",
-            "attention-saliency", "attention-json", "saliency-heatmap-csv", "abcd-scorecard-csv", "attention-brief-md",
-        ],
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, etc.)",
+        choices=_all_export_format_choices,
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -715,6 +883,18 @@ def handle_export(args_list: List[str]) -> int:
     attention_group.add_argument("--saliency-heatmap-csv", action="store_true", help="Export Visual Saliency Fixation Heatmap & 9:16 Safe-Zone CSV (saliency_fixation_heatmap.csv)")
     attention_group.add_argument("--abcd-scorecard-csv", action="store_true", help="Export Per-Scene Hook Retention & ABCD Creative Scorecard CSV (abcd_hook_scorecard.csv)")
     attention_group.add_argument("--attention-brief-md", action="store_true", help="Export Creative Attention, Saliency & ABCD Pre-Test Executive Brief Markdown (creative_attention_brief.md)")
+    layers_group = parser.add_argument_group("Export Subsystem: Multi-Layer Storyboard Decomposition, Alpha Matte Integrity & Z-Plane Parallax (PM-FEAT-063)")
+    layers_group.add_argument("--storyboard-layers", action="store_true", help="Export full Multi-Layer Storyboard Decomposition bundle (storyboard_layer_stack.json, layer_matte_inventory.csv, storyboard_layered_plate.svg, layer_split_comp_brief.md)")
+    layers_group.add_argument("--layer-stack-json", action="store_true", help="Export Multi-Layer Storyboard Stack manifest JSON (storyboard_layer_stack.json)")
+    layers_group.add_argument("--layer-matte-csv", action="store_true", help="Export Per-Plane Alpha Matte & Parallax Inventory CSV (layer_matte_inventory.csv)")
+    layers_group.add_argument("--layered-plate-svg", action="store_true", help="Export Layered Multi-Plane Vector Storyboard Plate SVG (storyboard_layered_plate.svg)")
+    layers_group.add_argument("--layer-brief-md", action="store_true", help="Export Multi-Layer Storyboard Compositing Brief Markdown (layer_split_comp_brief.md)")
+    post_cpm_group = parser.add_argument_group("Export Subsystem: Post-Production Critical-Path (CPM) Finishing Schedule & Suite Bookings (PM-FEAT-064)")
+    post_cpm_group.add_argument("--post-schedule", action="store_true", help="Export full Post-Production CPM Finishing Schedule bundle (post_schedule_manifest.json, post_critical_path_gantt.csv, finishing_suite_bookings.ics, post_production_calendar.md)")
+    post_cpm_group.add_argument("--post-cpm-json", action="store_true", help="Export Post-Production CPM Schedule manifest JSON (post_schedule_manifest.json)")
+    post_cpm_group.add_argument("--post-gantt-csv", action="store_true", help="Export 12-Milestone CPM Gantt Schedule & Suite Costs CSV (post_critical_path_gantt.csv)")
+    post_cpm_group.add_argument("--suite-bookings-ics", action="store_true", help="Export RFC 5545 Finishing Suite Bookings iCalendar (finishing_suite_bookings.ics)")
+    post_cpm_group.add_argument("--post-calendar-md", action="store_true", help="Export Post-Production CPM Finishing Calendar Markdown (post_production_calendar.md)")
     parser.add_argument("--output-dir", "-o", type=str, default="./output", help="Target directory for exported files")
     parser.add_argument("--fps", type=int, default=24, choices=[24, 25, 30, 48, 60], help="Frame rate for timecode calculations (default: 24)")
     parser.add_argument("--refresh-telemetry", action="store_true", default=False, help="Refresh telemetry.json SHA-256 artifact checksums after export")
@@ -1497,140 +1677,6 @@ def handle_export(args_list: List[str]) -> int:
         exported_files[export_key] = str(p.resolve())
         return True
 
-    _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
-        "equipment-rental": {
-            "module": "omni_director.tools.equipment_rental",
-            "label": "Equipment Rental",
-            "bundle_fn": "export_equipment_rental_bundle",
-            "manifest_attr": "master_equipment_rental",
-            "compilers": (
-                "compile_equipment_rental_manifest",
-                "synthesize_equipment_rental_manifest",
-                "synthesize_default_equipment_rental",
-            ),
-            "artifacts": {
-                "equipment-json": ("export_equipment_rental_json", "equipment_rental_manifest.json", "equipment_rental_manifest_json"),
-                "rental-po-csv": ("export_camera_ge_rental_po_csv", "camera_ge_rental_po.csv", "camera_ge_rental_po_csv"),
-                "prep-checkout-md": ("export_prep_house_checkout_md", "prep_house_checkout_checklist.md", "prep_house_checkout_checklist_md"),
-                "truck-pack-csv": ("export_truck_pack_load_csv", "truck_pack_load_sheet.csv", "truck_pack_load_sheet_csv"),
-            },
-        },
-        "casting-hmu": {
-            "module": "omni_director.tools.casting_hmu_residuals",
-            "label": "Casting, HMU & SAG Residuals",
-            "bundle_fn": "export_casting_hmu_bundle",
-            "manifest_attr": "master_casting_hmu",
-            "compilers": (
-                "compile_casting_hmu_manifest",
-                "synthesize_casting_hmu_manifest",
-                "synthesize_default_casting_hmu",
-            ),
-            "artifacts": {
-                "casting-hmu-json": ("export_casting_hmu_json", "casting_hmu_manifest.json", "casting_hmu_manifest_json"),
-                "sag-residuals-csv": ("export_sag_session_residuals_csv", "sag_session_residual_ledger.csv", "sag_session_residual_ledger_csv"),
-                "hmu-bible-md": ("export_hmu_continuity_bible_md", "hmu_continuity_bible.md", "hmu_continuity_bible_md"),
-                "talent-calls-csv": ("export_talent_call_times_csv", "talent_call_times_schedule.csv", "talent_call_times_schedule_csv"),
-            },
-        },
-        "temporal-identity": {
-            "module": "omni_director.tools.temporal_identity_qa",
-            "label": "Temporal Identity QA",
-            "bundle_fn": "export_temporal_identity_bundle",
-            "manifest_attr": "master_temporal_identity",
-            "compilers": (
-                "compile_temporal_identity_manifest",
-                "synthesize_temporal_identity_manifest",
-            ),
-            "artifacts": {
-                "temporal-json": ("export_temporal_identity_json", "temporal_identity_manifest.json", "temporal_identity_manifest_json"),
-                "identity-matrix-csv": ("export_cross_shot_identity_matrix_csv", "cross_shot_identity_matrix.csv", "cross_shot_identity_matrix_csv"),
-                "retake-triage-md": ("export_temporal_retake_triage_md", "temporal_retake_triage.md", "temporal_retake_triage_md"),
-                "anchor-lineage-json": ("export_anchor_lineage_graph_json", "anchor_lineage_graph.json", "anchor_lineage_graph_json"),
-            },
-        },
-        "crew-payroll": {
-            "module": "omni_director.tools.crew_payroll_comms",
-            "label": "Crew Payroll & Comms",
-            "bundle_fn": "export_crew_payroll_comms_bundle",
-            "manifest_attr": "master_crew_payroll_comms",
-            "compilers": (
-                "compile_crew_payroll_comms_manifest",
-                "synthesize_crew_payroll_comms_manifest",
-            ),
-            "artifacts": {
-                "crew-json": ("export_crew_payroll_comms_json", "crew_payroll_comms_manifest.json", "crew_payroll_comms_manifest_json"),
-                "deal-memos-csv": ("export_crew_deal_memos_csv", "crew_deal_memos_overtime.csv", "crew_deal_memos_overtime_csv"),
-                "walkie-plan-csv": ("export_walkie_ifb_channel_plan_csv", "walkie_ifb_channel_plan.csv", "walkie_ifb_channel_plan_csv"),
-                "crew-summary-md": ("export_crew_wrap_payroll_summary_md", "crew_wrap_payroll_summary.md", "crew_wrap_payroll_summary_md"),
-            },
-        },
-        "packshot-lookdev": {
-            "module": "omni_director.tools.product_packshot_lookdev",
-            "label": "Product Packshot Look-Dev",
-            "bundle_fn": "export_product_packshot_bundle",
-            "manifest_attr": "master_product_packshot",
-            "compilers": (
-                "compile_product_packshot_manifest",
-                "synthesize_product_packshot_manifest",
-            ),
-            "artifacts": {
-                "packshot-json": ("export_product_packshot_json", "product_packshot_manifest.json", "product_packshot_manifest_json"),
-                "sku-scale-csv": ("export_sku_dimensional_scale_csv", "sku_dimensional_scale_matrix.csv", "sku_dimensional_scale_matrix_csv"),
-                "pbr-mtl": ("export_pbr_shader_mtl", "pbr_shader_lookdev.mtl", "pbr_shader_lookdev_mtl"),
-                "packshot-md": ("export_packshot_qc_markdown", "packshot_qc_brief.md", "packshot_qc_brief_md"),
-            },
-        },
-        "production-finance": {
-            "module": "omni_director.tools.production_finance_rebates",
-            "label": "Production Finance & Tax Rebates",
-            "bundle_fn": "export_production_finance_bundle",
-            "manifest_attr": "master_production_finance",
-            "compilers": (
-                "compile_production_finance_manifest",
-                "synthesize_production_finance_manifest",
-            ),
-            "artifacts": {
-                "finance-json": ("export_production_finance_json", "production_finance_manifest.json", "production_finance_manifest_json"),
-                "po-ledger-csv": ("export_po_encumbrance_ledger_csv", "po_encumbrance_ledger.csv", "po_encumbrance_ledger_csv"),
-                "milestone-billing-csv": ("export_milestone_invoice_schedule_csv", "milestone_invoice_schedule.csv", "milestone_invoice_schedule_csv"),
-                "cashflow-iif": ("export_cashflow_ledger_iif", "cashflow_ledger_qbo.iif", "cashflow_ledger_qbo_iif"),
-                "tax-rebate-md": ("export_tax_incentive_rebate_markdown", "tax_incentive_rebate_report.md", "tax_incentive_rebate_report_md"),
-            },
-        },
-        "stunt-sfx": {
-            "module": "omni_director.tools.stunt_sfx_choreography",
-            "label": "Stunt Rigging & Practical SFX Physics",
-            "bundle_fn": "export_stunt_sfx_bundle",
-            "manifest_attr": "master_stunt_sfx",
-            "compilers": (
-                "compile_stunt_sfx_manifest",
-                "synthesize_stunt_sfx_manifest",
-            ),
-            "artifacts": {
-                "stunt-sfx-json": ("export_stunt_sfx_json", "stunt_sfx_manifest.json", "stunt_sfx_manifest_json"),
-                "rigging-physics-csv": ("export_rigging_load_physics_csv", "rigging_load_physics.csv", "rigging_load_physics_csv"),
-                "sfx-cues-csv": ("export_sfx_cue_trigger_csv", "sfx_cue_trigger_sheet.csv", "sfx_cue_trigger_sheet_csv"),
-                "stunt-plan-md": ("export_stunt_tech_plan_markdown", "stunt_coordinator_tech_plan.md", "stunt_coordinator_tech_plan_md"),
-            },
-        },
-        "attention-saliency": {
-            "module": "omni_director.tools.attention_saliency_qa",
-            "label": "Creative Attention & Visual Saliency QA",
-            "bundle_fn": "export_attention_saliency_bundle",
-            "manifest_attr": "master_attention_saliency",
-            "compilers": (
-                "compile_attention_saliency_manifest",
-                "synthesize_attention_saliency_manifest",
-            ),
-            "artifacts": {
-                "attention-json": ("export_attention_saliency_json", "attention_saliency_manifest.json", "attention_saliency_manifest_json"),
-                "saliency-heatmap-csv": ("export_saliency_fixation_csv", "saliency_fixation_heatmap.csv", "saliency_fixation_heatmap_csv"),
-                "abcd-scorecard-csv": ("export_abcd_hook_scorecard_csv", "abcd_hook_scorecard.csv", "abcd_hook_scorecard_csv"),
-                "attention-brief-md": ("export_creative_attention_markdown", "creative_attention_brief.md", "creative_attention_brief_md"),
-            },
-        },
-    }
-
     def _export_optional_subsystem_bundle_guarded(subsystem_key: str) -> bool:
         cfg_spec = _OPTIONAL_SUBSYSTEM_SPECS[subsystem_key]
         try:
@@ -1672,16 +1718,24 @@ def handle_export(args_list: List[str]) -> int:
             return _export_optional_subsystem_bundle_guarded(subsystem_key)
 
         sig_params = inspect.signature(fn).parameters
-        if any(p_name in sig_params for p_name in ("output_dir", "out_dir", "output_path", "file_path", "out_path")):
-            target = out_dir if ("output_dir" in sig_params or "out_dir" in sig_params) else (out_dir / filename)
+        out_param_name = next(
+            (p_name for p_name in ("output_dir", "out_dir", "output_path", "file_path", "out_path") if p_name in sig_params),
+            None,
+        )
+        if out_param_name is not None:
+            target = out_dir if out_param_name in ("output_dir", "out_dir") else (out_dir / filename)
             param_names = list(sig_params.keys())
             call_kwargs: Dict[str, Any] = {}
             if "fps" in sig_params:
                 call_kwargs["fps"] = int(args.fps)
             if "bible" in sig_params:
-                if "manifest" in sig_params and manifest is not None:
-                    call_kwargs["manifest"] = manifest
-                res_p = fn(bible, target, **call_kwargs)
+                if len(param_names) >= 2 and param_names[1] == "manifest":
+                    call_kwargs[out_param_name] = target
+                    res_p = fn(bible, manifest, **call_kwargs)
+                else:
+                    if "manifest" in sig_params and manifest is not None:
+                        call_kwargs["manifest"] = manifest
+                    res_p = fn(bible, target, **call_kwargs)
             elif param_names and param_names[0] == "manifest":
                 res_p = fn(manifest if manifest is not None else bible, target, **call_kwargs)
             else:
@@ -1710,8 +1764,34 @@ def handle_export(args_list: List[str]) -> int:
         exported_files[export_key] = str(p.resolve())
         return True
 
+    telemetry_path = out_dir / "telemetry.json"
+    export_telemetry_obj: Optional[Any] = None
+    if telemetry_path.is_file() or args.refresh_telemetry or fmt == "all":
+        from omni_director.telemetry import RuntimeTelemetry
+        if telemetry_path.is_file():
+            try:
+                existing_telemetry = json.loads(telemetry_path.read_text(encoding="utf-8"))
+                if isinstance(existing_telemetry, dict):
+                    export_telemetry_obj = RuntimeTelemetry(**existing_telemetry)
+            except Exception as tel_exc:
+                logger.warning(
+                    "Existing telemetry.json could not be loaded (%s); reinitializing RuntimeTelemetry.",
+                    tel_exc,
+                )
+                export_telemetry_obj = None
+        if export_telemetry_obj is None:
+            export_telemetry_obj = RuntimeTelemetry(project_title=bible.project_title)
+
     if fmt == "all":
-        exported_files.update(export_all_nle_artifacts(bible, out_dir, fps=args.fps, include_archive_vault=False))
+        exported_files.update(
+            export_all_nle_artifacts(
+                bible,
+                out_dir,
+                fps=args.fps,
+                include_archive_vault=False,
+                telemetry=export_telemetry_obj,
+            )
+        )
         srt_path = out_dir / "subtitles.srt"
         vtt_path = out_dir / "subtitles.vtt"
         srt_path.write_text(compile_subtitles_srt(bible, fps=args.fps), encoding="utf-8")
@@ -2612,16 +2692,8 @@ def handle_export(args_list: List[str]) -> int:
         if args.audio_turnover_md and fmt != "audio-turnover-md":
             if not _write_audio_turnover_artifact("audio-turnover-md"):
                 return 1
-    for _sub_key, _sub_bundle_flag in (
-        ("equipment-rental", args.equipment_rental),
-        ("casting-hmu", args.casting_hmu),
-        ("temporal-identity", args.temporal_identity),
-        ("crew-payroll", args.crew_payroll),
-        ("packshot-lookdev", args.packshot_lookdev),
-        ("production-finance", args.production_finance),
-        ("stunt-sfx", args.stunt_sfx),
-        ("attention-saliency", args.attention_saliency),
-    ):
+    for _sub_key in _OPTIONAL_SUBSYSTEM_SPECS:
+        _sub_bundle_flag = bool(getattr(args, _sub_key.replace("-", "_"), False))
         if _sub_bundle_flag and fmt not in ("all", _sub_key):
             if not _export_optional_subsystem_bundle_guarded(_sub_key):
                 return 1
@@ -2719,24 +2791,8 @@ def handle_export(args_list: List[str]) -> int:
 
     exported_files = {k: str(v) for k, v in exported_files.items()}
 
-    telemetry_path = out_dir / "telemetry.json"
-    if telemetry_path.is_file() or args.refresh_telemetry or fmt == "all":
-        from omni_director.telemetry import RuntimeTelemetry
-        telemetry_obj: Optional[RuntimeTelemetry] = None
-        if telemetry_path.is_file():
-            try:
-                existing_telemetry = json.loads(telemetry_path.read_text(encoding="utf-8"))
-                if isinstance(existing_telemetry, dict):
-                    telemetry_obj = RuntimeTelemetry(**existing_telemetry)
-            except Exception as tel_exc:
-                logger.warning(
-                    "Existing telemetry.json could not be loaded (%s); reinitializing RuntimeTelemetry.",
-                    tel_exc,
-                )
-                telemetry_obj = None
-        if telemetry_obj is None:
-            telemetry_obj = RuntimeTelemetry(project_title=bible.project_title)
-        telemetry_obj.write_manifest(out_dir)
+    if export_telemetry_obj is not None:
+        export_telemetry_obj.write_manifest(out_dir)
 
     if args.json:
         print(json.dumps({"project_title": bible.project_title, "exported": exported_files}, indent=2))
@@ -3400,14 +3456,19 @@ def main(argv: Optional[list[str]] = None) -> int:
             from omni_director.tools.nle_export import export_all_nle_artifacts
             out_p = Path(args.output_dir)
             run_fps = getattr(args, "fps", 24)
-            export_all_nle_artifacts(bundle.bible, out_p, fps=run_fps, include_archive_vault=False)
-            (out_p / "subtitles.srt").write_text(compile_subtitles_srt(bundle.bible, fps=run_fps), encoding="utf-8")
-            (out_p / "subtitles.vtt").write_text(compile_subtitles_vtt(bundle.bible), encoding="utf-8")
-
             telemetry_obj = getattr(pipeline, "telemetry", None)
             if telemetry_obj is None:
                 from omni_director.telemetry import RuntimeTelemetry
                 telemetry_obj = RuntimeTelemetry(project_title=bundle.bible.project_title)
+            export_all_nle_artifacts(
+                bundle.bible,
+                out_p,
+                fps=run_fps,
+                include_archive_vault=False,
+                telemetry=telemetry_obj,
+            )
+            (out_p / "subtitles.srt").write_text(compile_subtitles_srt(bundle.bible, fps=run_fps), encoding="utf-8")
+            (out_p / "subtitles.vtt").write_text(compile_subtitles_vtt(bundle.bible), encoding="utf-8")
 
             if defer_council_until_after_nle:
                 # Refresh telemetry manifest before council audit so all NLE exports are SHA-256 verified
