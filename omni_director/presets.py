@@ -1,3 +1,4 @@
+
 import hashlib
 import json
 import math
@@ -9587,6 +9588,70 @@ def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
     return (bible_sig, scene_sig)
 
 
+_DOMAIN_PICTURE_CAR_CALIBRATIONS = {
+    "general": {"convoy_spacing_m": 10.0},
+    "automotive_robotics": {"convoy_spacing_m": 5.0},
+    "culinary_asmr": {"convoy_spacing_m": 15.0},
+    "luxury_fashion": {"convoy_spacing_m": 15.0},
+    "kinetic_action": {"convoy_spacing_m": 3.0},
+    "tech_hardware": {"convoy_spacing_m": 15.0},
+    "architectural_sanctuary": {"convoy_spacing_m": 15.0},
+}
+
+def get_domain_picture_car_profile(domain_or_bible: Any = "general") -> dict:
+    from omni_director.tools.picture_car_logistics import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "automotive_robotics"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = _DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["automotive_robotics"])
+    return dict(base)
+
+
+def get_domain_volumetric_scan_profile(domain_or_bible: Any = "general") -> dict:
+    from omni_director.tools.lidar_photogrammetry import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = _DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["tech_hardware"])
+    return dict(base)
+
+def hydrate_picture_car_and_volumetric_scan_specs(
+    bible: Any,
+    force: bool = False,
+    picture_car_profile: Any = None,
+    volumetric_scan_profile: Any = None,
+) -> Any:
+    try:
+        from omni_director.tools.picture_car_logistics import compile_picture_car_manifest
+    except ImportError:
+        compile_picture_car_manifest = None
+    try:
+        from omni_director.tools.lidar_photogrammetry import compile_volumetric_scan_manifest
+    except ImportError:
+        compile_volumetric_scan_manifest = None
+
+    arch = _normalize_domain_key(bible)
+
+    resolved_pc = picture_car_profile or get_domain_picture_car_profile(arch)
+    resolved_vs = volumetric_scan_profile or get_domain_volumetric_scan_profile(arch)
+
+    if not getattr(bible, "master_picture_car", None) or force:
+        try:
+            bible.master_picture_car = compile_picture_car_manifest(bible, resolved_pc) if compile_picture_car_manifest else None
+        except Exception:
+            pass
+
+    if not getattr(bible, "master_volumetric_scan", None) or force:
+        try:
+            bible.master_volumetric_scan = compile_volumetric_scan_manifest(bible, resolved_vs) if compile_volumetric_scan_manifest else None
+        except Exception:
+            pass
+            
+    return bible
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
     _before_upstream_snap = _upstream_manifest_snapshot(bible)
@@ -9980,6 +10045,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
 
     # Hydrate PM-FEAT-034 LAST so all prior department specs are present for cross-department reconciliation.
     # Recompute OTIO coherence whenever unset OR any upstream manifest/scene spec was hydrated/changed.
+    hydrate_picture_car_and_volumetric_scan_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)
@@ -10188,5 +10254,7 @@ get_preset = get_preset_bible
 # Backfill golden preset constants with domain specs at module import time
 for _p in PRESETS.values():
     _hydrate_bible_domain_specs(_p)
+
+
 
 

@@ -1,0 +1,131 @@
+{
+  "volumetric_scan_token": "VOLSCAN-736CA5E9B5FF",
+  "domain_archetype": "luxury_fashion",
+  "storytelling_mode": "B",
+  "total_scan_stations": 4,
+  "lidar_mean_density_m2": 167733.33,
+  "photogrammetry_overlap_pct": 82.0,
+  "lidar_max_rmse_mm": 1.1,
+  "digital_doubles_count": 1,
+  "cross_polarized_verified": true,
+  "volumetric_scan_cleared": true,
+  "clearance_status": "CLEARED",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scan_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+      "lidar_pulse": {
+        "scanner_model": "Leica BLK360 G2 + Cross-Polarized LightStage Dome",
+        "laser_pulse_rate_hz": 680000.0,
+        "scan_duration_s": 60.0,
+        "scan_area_m2": 180.0,
+        "surface_reflectivity_albedo": 0.74,
+        "point_cloud_density_m2": 167733.33,
+        "registration_rmse_mm": 1.1
+      },
+      "photogrammetry": {
+        "camera_rig_count": 64,
+        "forward_overlap_pct": 86.0,
+        "side_overlap_pct": 82.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.58,
+        "ground_sampling_distance_mm": 0.35
+      },
+      "digital_doubles": [
+        {
+          "subject_id": "DD-S01-HERO",
+          "subject_name": "Couture Principal Talent 4D Double",
+          "capture_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+          "rig_camera_count": 144,
+          "albedo_bit_depth": 16,
+          "blendshape_count": 96,
+          "consent_linked": true
+        }
+      ],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=LIGHTSTAGE_4D_DIGITAL_DOUBLE | density=167733pts/m2 | overlap=86/82% | rmse=1.10mm | xpol=95.6%]"
+    },
+    {
+      "scene_index": 2,
+      "scan_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+      "lidar_pulse": {
+        "scanner_model": "Leica BLK360 G2 + Cross-Polarized LightStage Dome",
+        "laser_pulse_rate_hz": 680000.0,
+        "scan_duration_s": 60.0,
+        "scan_area_m2": 180.0,
+        "surface_reflectivity_albedo": 0.74,
+        "point_cloud_density_m2": 167733.33,
+        "registration_rmse_mm": 1.1
+      },
+      "photogrammetry": {
+        "camera_rig_count": 64,
+        "forward_overlap_pct": 86.0,
+        "side_overlap_pct": 82.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.58,
+        "ground_sampling_distance_mm": 0.35
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=LIGHTSTAGE_4D_DIGITAL_DOUBLE | density=167733pts/m2 | overlap=86/82% | rmse=1.10mm | xpol=95.6%]"
+    },
+    {
+      "scene_index": 3,
+      "scan_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+      "lidar_pulse": {
+        "scanner_model": "Leica BLK360 G2 + Cross-Polarized LightStage Dome",
+        "laser_pulse_rate_hz": 680000.0,
+        "scan_duration_s": 60.0,
+        "scan_area_m2": 180.0,
+        "surface_reflectivity_albedo": 0.74,
+        "point_cloud_density_m2": 167733.33,
+        "registration_rmse_mm": 1.1
+      },
+      "photogrammetry": {
+        "camera_rig_count": 64,
+        "forward_overlap_pct": 86.0,
+        "side_overlap_pct": 82.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.58,
+        "ground_sampling_distance_mm": 0.35
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=LIGHTSTAGE_4D_DIGITAL_DOUBLE | density=167733pts/m2 | overlap=86/82% | rmse=1.10mm | xpol=95.6%]"
+    },
+    {
+      "scene_index": 4,
+      "scan_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+      "lidar_pulse": {
+        "scanner_model": "Leica BLK360 G2 + Cross-Polarized LightStage Dome",
+        "laser_pulse_rate_hz": 680000.0,
+        "scan_duration_s": 60.0,
+        "scan_area_m2": 180.0,
+        "surface_reflectivity_albedo": 0.74,
+        "point_cloud_density_m2": 167733.33,
+        "registration_rmse_mm": 1.1
+      },
+      "photogrammetry": {
+        "camera_rig_count": 64,
+        "forward_overlap_pct": 86.0,
+        "side_overlap_pct": 82.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.58,
+        "ground_sampling_distance_mm": 0.35
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=LIGHTSTAGE_4D_DIGITAL_DOUBLE | density=167733pts/m2 | overlap=86/82% | rmse=1.10mm | xpol=95.6%]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode B luxury_fashion volumetric capture across 4 station(s); mean density 167733 pts/m^2, min-axis overlap 82.0%, max RMSE 1.10mm."
+}

@@ -1,17 +1,17 @@
 # Product Council Audit Report: IKEA: The Living Room Unfolds
 
-**Version**: 2.32.0 | **Timestamp**: `2026-12-10T11:31:22.223048+00:00`
-**Overall Score**: **`95.5 / 100.0`** | **Status**: **PASSED**
+**Version**: 2.33.0 | **Timestamp**: `2026-12-11T10:18:12.287712+00:00`
+**Overall Score**: **`95.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
 ## Persona Scorecard
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 43 | FDE review completed with score 25.0/25.0. 43 findings. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 44 | FDE review completed with score 25.0/25.0. 44 findings. |
 | `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **21.0** | 79 | Agent Engineer review completed with score 21.0/25.0 (Prompt Audit avg: 100.0%). |
 | `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 60 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **24.5** | 102 | UX Designer review completed with score 24.5/25.0. |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **24.0** | 105 | UX Designer review completed with score 24.0/25.0. |
 
 ## Findings & Action Items
 
@@ -28,13 +28,14 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (4 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=8).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (4 cues, max_wpm=107.1, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=db1c24abe826..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=00bed7003980..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **video_model_matrix_compliance**: Video model verified as gemini-omni-1.1-flash-preview.
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (4 job(s), 2026 Model Matrix compliant, overall_qa_score=94.1, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-aed170c10d, 12 board(s), domain=architectural_sanctuary).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-c2672eb6fb58, assets=12 with 64-char SHA-256 digests, cpls=9).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=1, scene_profiles=4, monotonic_keyframes=16).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-d1f81522, scene_scopes=4, mean_dE2000=1.48).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-9cbde58f, oxum=844526.242, entries=242 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-f29b7988, oxum=872421.250, entries=250 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=45, min_clearance=1.79m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.292, solve_passed=True).
@@ -84,7 +85,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=220.0 Mbps <= 250.0 Mbps, assets=12, cpls=9).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=3.00, EV jump ceiling=0.70 stops, mean_dE2000=1.48).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-9cbde58f, oxum=844526.242, artifacts=242).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-f29b7988, oxum=872421.250, artifacts=250).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=30.6<=36.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=4, rmse_px=0.292, solve_passed=True).
@@ -178,7 +179,7 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'architectural_sanctuary' (profile=ST_2067_21_App2E, cpls=9, deduplicated_picture_reuse_pct=88.9%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'architectural_sanctuary' (register=BASS, music_duck=-7.5 dB, ad_ducking_kfs=16).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'architectural_sanctuary' (std=rec709_24, dE2000<=3.00, EV<=0.70).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-09).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-10).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=1.79m >= 1.00m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'architectural_sanctuary' (shutter=standard_cmos_7ms, rmse=0.292px <= 0.65px).
@@ -290,6 +291,8 @@
 - [INFO] **animatic_hotkeys_stunt_attention**: Stunt Rigging, Practical SFX Physics & WLL HUD [F6], Creative Attention, Visual Saliency & ABCD Hook QA HUD [F7] global keyboard hotkeys verified (v231).
 - [INFO] **animatic_hotkeys_layers_post_cpm**: Global keydown handler (v232) missing required hotkey binding(s): F3, F10.
   - *Suggested Fix*: Bind F3 (Nano Banana Multi-Layer Storyboard & Parallax HUD), F10 (Post-Production CPM Finishing Schedule HUD) in global keydown listener.
+- [INFO] **animatic_hotkeys_picture_car_volumetric**: Global keydown handler (v233) missing required hotkey binding(s): Shift+F2, Shift+F4.
+  - *Suggested Fix*: Bind Shift+F2 (Picture Car Fleet & Rolling Roadblock HUD), Shift+F4 (Volumetric LiDAR & Digital Double HUD) in global keydown listener.
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (4/4 >= 30.0px, blocked=0).
 - [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
@@ -309,6 +312,8 @@
 - [INFO] **ux_attention_saliency_readiness**: Creative Attention, Visual Saliency & ABCD UX telemetry verified (fixations=8, hook=85.8, brand_fix=28.5%, clutter=35.0, saccade=0.00).
 - [INFO] **ux_storyboard_layers_readiness**: Multi-Layer Storyboard & Parallax UX telemetry verified (planes=20, alpha=94.6, halo=0.76%, parallax=2.48%/s).
 - [INFO] **ux_post_schedule_cpm_readiness**: Post-Production CPM Finishing Schedule UX telemetry verified (tasks=12, crit=9, makespan=68.0h/144.0h, buffer=+76.0h).
+- [INFO] **ux_picture_car_readiness**: Picture Car Fleet UX telemetry verified.
+- [INFO] **ux_volumetric_scan_readiness**: Volumetric Scan UX telemetry verified.
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -380,9 +385,12 @@
 | `PM-FEAT-062` | **P1** | `implemented` | **Pre-Flight Creative Attention, Visual Saliency & ABCD Hook-Retention QA Engine**: Implement AttentionPlatformBenchmarkEnum, SaliencyFocusZoneEnum, AttentionPretestVerdictEnum, SaliencyFixationPointSpec, AbcdScorecardSpec, SceneAttentionSaliencySpec, and MasterAttentionSaliencyManifest schemas (master_attention_saliency / scene.attention_saliency_spec); omni_director.tools.attention_saliency_qa (compute_first_3s_hook_score, compute_saccade_jump_norm, compute_cognitive_clutter_index, evaluate_abcd_pillars, format_attention_saliency_token, compile_attention_saliency_manifest, export_attention_saliency_json, export_saliency_fixation_csv, export_abcd_hook_scorecard_csv, export_creative_attention_markdown, export_attention_saliency_bundle); 6-domain calibration via get_domain_attention_saliency_profile(); [ATTENTION_QA: ...] telemetry token stripping; OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check; and the Creative Attention & Visual Saliency QA HUD (#modal-attention-saliency, #btn-attention-saliency-animatic, #attention-saliency-svg, hotkey 'F7'). | `omni_director/schemas.py`, `omni_director/tools/attention_saliency_qa.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v231.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
 | `PM-FEAT-063` | **P0** | `implemented` | **Nano Banana Multi-Layer Storyboard Decomposition, Alpha-Cutout Matte Masks & Editable-SVG Parallax Engine**: Implement StoryboardLayerRoleEnum, AlphaMatteModeEnum, LayerSplitClearanceEnum, StoryboardLayerPlaneSpec, SceneStoryboardLayerSplitSpec, and MasterStoryboardLayersManifest schemas (master_storyboard_layers / scene.storyboard_layers_spec); omni_director.tools.storyboard_layer_split (compute_alpha_edge_integrity, compute_parallax_displacement_pct, validate_z_plane_monotonicity, format_storyboard_layers_token, compile_storyboard_layers_manifest, export_storyboard_layer_stack_json, export_layer_matte_inventory_csv, export_layered_storyboard_svg, export_layer_split_comp_brief_md, export_storyboard_layers_bundle); 6-domain calibration via get_domain_storyboard_layers_profile(); [STORYBOARD_LAYERS: ...] telemetry token stripping; OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check; and the Multi-Layer Storyboard & Parallax HUD (#modal-storyboard-layers, #btn-storyboard-layers-animatic, #storyboard-layers-parallax-svg, Command Palette 'storyboardlayers', hotkey 'F3'). | `omni_director/schemas.py`, `omni_director/tools/storyboard_layer_split.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v232.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
 | `PM-FEAT-064` | **P0** | `implemented` | **Post-Production Critical-Path Scheduler (CPM), Finishing Suite Booking & Broadcast Air-Date Countdown Engine**: Implement PostMilestoneStageEnum, PostSuiteTypeEnum, PostScheduleStatusEnum, PostTaskNodeSpec, ScenePostFinishingSpec, and MasterPostScheduleCpmManifest schemas (master_post_schedule_cpm / scene.post_finishing_spec); omni_director.tools.post_schedule_cpm (solve_cpm_dag, compute_suite_rush_surcharge_usd, format_post_schedule_token, compile_post_schedule_manifest, export_post_schedule_json, export_post_critical_path_csv, export_finishing_suite_bookings_ics, export_post_production_calendar_md, export_post_schedule_bundle); 6-domain calibration via get_domain_post_schedule_profile(); [POST_CPM: ...] telemetry token stripping; OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check; and the Post-Production CPM Finishing Schedule HUD (#modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic, #post-schedule-cpm-svg, Command Palette 'postschedulecpm', hotkey 'F10'). | `omni_director/schemas.py`, `omni_director/tools/post_schedule_cpm.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v232.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
+| `PM-FEAT-065` | **P0** | `implemented` | **Picture Car Fleet, Insert Trailer & Rolling Roadblock Logistics Engine**: Implement PictureCarClassEnum, RollingRoadblockStatusEnum, TowingPayloadSpec, RollingRoadblockItcSpec, SceneConvoySpec, and MasterPictureCarManifest schemas (master_picture_car / scene.picture_car_spec); omni_director.tools.picture_car_logistics (compute_load_degraded_mu, compute_convoy_braking_distance_m, compute_min_safe_convoy_gap_m, evaluate_convoy_safety, compile_picture_car_manifest, export_picture_car_bundle exporting picture_car_manifest.json, convoy_spacing_physics.csv, insert_trailer_load_sheet.csv, and rolling_roadblock_itc.md); 6-domain calibration via get_domain_picture_car_profile(); [PICTURE_CAR: ...] prompt stripping & compliance; OTIO CHK-24-PICTURE-CAR-STUNT-SPACING; and the Dark-Room Cinema Animatic v2.33.0 Picture Car Fleet HUD (#modal-picture-car, #btn-picture-car-animatic, #picture-car-convoy-svg, Command Palette 'picturecar', hotkey 'Shift+F2'). | `omni_director/schemas.py`, `omni_director/tools/picture_car_logistics.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v233.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-066` | **P0** | `implemented` | **Volumetric LiDAR Scanning, Photogrammetry & Digital Double Acquisition Engine**: Implement ScanModalityEnum, VolumetricScanStatusEnum, LidarPulseSpec, PhotogrammetryOverlapSpec, DigitalDoubleSpec, SceneVolumetricScanSpec, and MasterVolumetricScanManifest schemas (master_volumetric_scan / scene.volumetric_scan_spec); omni_director.tools.lidar_photogrammetry (compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, evaluate_volumetric_scan_qa, compile_volumetric_scan_manifest, export_volumetric_scan_bundle exporting volumetric_scan_manifest.json, point_cloud_density_matrix.csv, cross_polarized_albedo.md, and digital_double_turnover.csv); 6-domain calibration via get_domain_volumetric_scan_profile(); [VOLUMETRIC_SCAN: ...] prompt stripping & compliance; OTIO CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE; and the Dark-Room Cinema Animatic v2.33.0 Volumetric LiDAR HUD (#modal-volumetric-scan, #btn-volumetric-animatic, #lidar-point-cloud-svg, Command Palette 'volumetricscan', hotkey 'Shift+F4'). | `omni_director/schemas.py`, `omni_director/tools/lidar_photogrammetry.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v233.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 
 ## Recommendations
 
 1. Attach [STORYBOARD_LAYERS:] telemetry token and resolve Z-plane monotonicity / alpha / halo / parallax / anchor holds on flagged scenes.
 1. Attach [POST_CPM:] telemetry token and resolve air-date buffer / rush shift / AICP budget holds on flagged scenes.
 1. Bind F3 (Nano Banana Multi-Layer Storyboard & Parallax HUD), F10 (Post-Production CPM Finishing Schedule HUD) in global keydown listener.
+1. Bind Shift+F2 (Picture Car Fleet & Rolling Roadblock HUD), Shift+F4 (Volumetric LiDAR & Digital Double HUD) in global keydown listener.

@@ -1,6 +1,6 @@
 # Production Insurance COI, Guild Fringe & Wrap Variance Report — Solarpunk Architectural Sanctuary Featur
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `architectural_sanctuary`
 - **All COI / E&O Endorsements Cleared**: `True` (`0` open block(s))
 - **Total Guild Fringes**: `$30,357.20`

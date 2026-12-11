@@ -1944,7 +1944,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1956,7 +1956,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2855,7 +2855,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5357,7 +5357,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5399,7 +5399,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5836,7 +5836,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6449,7 +6449,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7129,7 +7129,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7715,7 +7715,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7837,7 +7837,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8461,7 +8461,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8814,7 +8814,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9006,7 +9006,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9492,7 +9492,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9886,14 +9886,14 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -9930,7 +9930,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10321,14 +10321,14 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10367,7 +10367,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10883,14 +10883,14 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10932,7 +10932,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert hasattr(presets_mod, "get_domain_matchmove_profile")
         expected_043 = (
             "LensDistortionModelEnum",
@@ -11260,13 +11260,13 @@ class TestV222VfxMatchmoveAndPromptAB:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -11311,7 +11311,7 @@ class TestV223ScriptSupervisorAndFoleyMe:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert hasattr(presets_mod, "get_domain_script_supervisor_profile")
         assert hasattr(presets_mod, "hydrate_script_supervisor_and_foley_me_specs")
         expected_045 = (
@@ -11838,13 +11838,13 @@ class TestV223ScriptSupervisorAndFoleyMe:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -12143,7 +12143,7 @@ class TestV224RightsClaimsAndPowerDmx:
         from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS, SECRET_PATTERN
         from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP, classify_artifact_department
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
 
         # 1. P1/P2 Exact BagIt Vault parity & telemetry SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12245,14 +12245,14 @@ class TestV224RightsClaimsAndPowerDmx:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.24.0/v2.26.0
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -12684,7 +12684,7 @@ class TestV225VfxTurnoverAndInsuranceWrap:
         from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
         from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
 
         # 1. EXACT_ARTIFACT_DEPARTMENT_MAP vs KNOWN_PRODUCTION_ARTIFACTS 100% parity, .ale extension, & SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12830,13 +12830,13 @@ class TestV225VfxTurnoverAndInsuranceWrap:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -13385,15 +13385,15 @@ class TestV226EditorialConformAndBrandRevision:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.26.0
-        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         doc = run_doctor()
-        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0")
+        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -14570,7 +14570,7 @@ class TestV229Suite:
         otio_ok = compile_otio_coherence_manifest(seph40)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 23
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 25
 
         b_bad = seph40.model_copy(deep=True)
         b_bad.master_temporal_identity.temporal_qa_passed = False
@@ -15030,7 +15030,7 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         otio_ok = compile_otio_coherence_manifest(ikea)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 23
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 25
         chk18_ok = [c for c in otio_ok.coherence_checks if c.pair == CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME]
         assert chk18_ok and chk18_ok[0].status == CoherenceCheckStatusEnum.PASS
 
@@ -16826,7 +16826,7 @@ class TestV231StuntSfxAndAttentionSaliencyFeatures:
 
         # OTIO Coherence Checks CHK-20 and CHK-21 evaluation
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == 23
+        assert len(checks) == 25
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-20-STUNT-SFX-SAFETY-COI" in chk_map
         assert "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME" in chk_map
@@ -17641,10 +17641,10 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         assert ics_lines.count("BEGIN:VEVENT") == 12
         assert ics_lines.count("END:VEVENT") == 12
 
-        # 6. Telemetry zero-leak SAFE_KEYS (214), KNOWN_PRODUCTION_ARTIFACTS (242), EXACT_ARTIFACT_DEPARTMENT_MAP (242)
-        assert len(SAFE_KEYS) == 214
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 242
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 242
+        # 6. Telemetry zero-leak SAFE_KEYS (226), KNOWN_PRODUCTION_ARTIFACTS (250), EXACT_ARTIFACT_DEPARTMENT_MAP (250)
+        assert len(SAFE_KEYS) == 226
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 250
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 250
 
         tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
         meta = tel_data.get("metadata", {})
@@ -17676,9 +17676,9 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None
         assert parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") == 242
-        assert parity_chk.details.get("exact_vault_entries") == 242
-        assert parity_chk.details.get("safe_keys_count") == 214
+        assert parity_chk.details.get("known_artifacts") == 250
+        assert parity_chk.details.get("exact_vault_entries") == 250
+        assert parity_chk.details.get("safe_keys_count") == 226
         assert int(parity_chk.details.get("cli_spec_artifacts_count", 0)) > 0
 
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
@@ -17687,9 +17687,9 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         assert len(ver_chk.details) >= 16
         assert "html_hud_v232_runtime" in ver_chk.details
 
-        # 8. ProductManagerAgent (64 proposals including PM-FEAT-063 & PM-FEAT-064)
+        # 8. ProductManagerAgent (66 proposals including PM-FEAT-063..066)
         pm_proposals = ProductManagerAgent().inspect_product()
-        assert len(pm_proposals) == 64
+        assert len(pm_proposals) == 66
         pm_by_id = {p.feature_id: p for p in pm_proposals}
         assert "PM-FEAT-063" in pm_by_id and pm_by_id["PM-FEAT-063"].status == "implemented"
         assert "PM-FEAT-064" in pm_by_id and pm_by_id["PM-FEAT-064"].status == "implemented"
@@ -17850,7 +17850,7 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         """Verify OTIO CHK-22/CHK-23 pass and compile_otio_coherence_manifest(auto_reconcile=True) syncs bible in place."""
         ikea = get_preset_bible("ikea-asmr")
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == 23
+        assert len(checks) == 25
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT" in chk_map
         assert "CHK-23-POST-CPM-FINISHING-AIRDATE" in chk_map
@@ -18807,3 +18807,779 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         for sc_rehydrated in empty_specs_bible.scenes:
             assert sc_rehydrated.storyboard_layers_spec is not None
             assert sc_rehydrated.post_finishing_spec is not None
+
+
+# ==============================================================================
+# v2.33.0: PM-FEAT-065 (Picture Car Fleet, Insert Trailer & Rolling Roadblock)
+#        & PM-FEAT-066 (Volumetric LiDAR, Photogrammetry & Digital Double)
+#        End-to-End Integration & Adversarial Test Suite
+# ==============================================================================
+
+
+class TestV233PictureCarAndVolumetricScanFeatures:
+    """End-to-end integration tests for PM-FEAT-065, PM-FEAT-066, CLI, NLE/BagIt, HUD, OTIO & Council."""
+
+    def test_pm_feat_065_picture_car_physics_mode_a_vs_mode_b_and_six_domains(self, tmp_path):
+        from omni_director.presets import (
+            get_domain_picture_car_profile,
+            get_preset_bible,
+        )
+        from omni_director.schemas import (
+            RollingRoadblockStatusEnum,
+            StorytellingMode,
+        )
+        from omni_director.tools.picture_car_logistics import (
+            compile_picture_car_manifest,
+            compute_convoy_braking_distance_m,
+            compute_load_degraded_mu,
+            compute_min_safe_convoy_gap_m,
+            export_picture_car_bundle,
+        )
+
+        # Deterministic braking physics verification: d = v * t_r + v^2 / (2 * mu * g)
+        mu_nominal = compute_load_degraded_mu(0.78, 2450.0, 6800.0)
+        assert 0.70 < mu_nominal < 0.78
+        bd = compute_convoy_braking_distance_m(16.0, 0.75, mu_nominal)
+        expected_bd = round(16.0 * 0.75 + (16.0 ** 2) / (2.0 * mu_nominal * 9.80665), 2)
+        assert bd == expected_bd
+        assert compute_min_safe_convoy_gap_m(0.0, 0.0, is_static_lockoff=True) == 0.0
+        gap_a = compute_min_safe_convoy_gap_m(16.0, bd, is_static_lockoff=False, mode_b=False)
+        gap_b = compute_min_safe_convoy_gap_m(16.0, bd, is_static_lockoff=False, mode_b=True)
+        assert gap_a >= 16.0 * 1.5 + 10.0
+        assert gap_b >= gap_a
+
+        # Six-domain calibration across Mode A & Mode B
+        domains = (
+            "automotive_robotics",
+            "kinetic_action",
+            "luxury_fashion",
+            "culinary_asmr",
+            "tech_hardware",
+            "architectural_sanctuary",
+        )
+        base_bible = get_preset_bible("ikea-asmr")
+        for dom in domains:
+            prof = get_domain_picture_car_profile(dom)
+            assert isinstance(prof, dict) and "base_friction_mu" in prof
+            b_dom = base_bible.model_copy(deep=True)
+            b_dom.domain_archetype = dom
+            for sc in b_dom.scenes:
+                sc.picture_car_spec = None
+            b_dom.master_picture_car = None
+            manifest = compile_picture_car_manifest(b_dom, domain_profile=prof)
+            assert manifest.picture_car_cleared is True
+            assert manifest.clearance_status == RollingRoadblockStatusEnum.CLEARED
+            assert manifest.picture_car_token.startswith("PICCAR-")
+            assert len(manifest.scene_specs) == len(b_dom.scenes)
+            if dom in ("luxury_fashion", "culinary_asmr", "tech_hardware"):
+                assert manifest.convoy_max_speed_mps == 0.0
+                assert all(s.planned_convoy_gap_m == 0.0 and s.is_static_lockoff for s in manifest.scene_specs)
+            else:
+                assert manifest.convoy_max_speed_mps > 0.0
+                assert all(
+                    s.planned_convoy_gap_m >= s.min_safe_convoy_gap_m
+                    for s in manifest.scene_specs
+                )
+
+        # Mode B continuous convoy check on Sephora 40s extension
+        seph40 = get_preset_bible("sephora-extension-40s")
+        assert seph40.storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        assert seph40.master_picture_car is not None
+        assert seph40.master_picture_car.storytelling_mode == "B"
+        assert seph40.master_picture_car.picture_car_cleared is True
+
+        # Export all 4 artifacts and validate contents
+        out = export_picture_car_bundle(seph40, tmp_path / "pic_car")
+        assert set(out.keys()) == {"picture_car_json", "convoy_physics_csv", "trailer_load_csv", "roadblock_itc_md"}
+        for path in out.values():
+            assert path.is_file() and path.stat().st_size > 20
+        md_text = out["roadblock_itc_md"].read_text(encoding="utf-8")
+        assert "\n" in md_text and "\\n" not in md_text
+
+    def test_pm_feat_066_volumetric_lidar_photogrammetry_albedo_and_digital_doubles(self, tmp_path):
+        from omni_director.presets import (
+            get_domain_volumetric_scan_profile,
+            get_preset_bible,
+        )
+        from omni_director.schemas import VolumetricScanStatusEnum
+        from omni_director.tools.lidar_photogrammetry import (
+            compile_volumetric_scan_manifest,
+            compute_cross_polarized_albedo_purity,
+            compute_point_cloud_density_m2,
+            export_volumetric_scan_bundle,
+        )
+
+        # Deterministic physics verification
+        density = compute_point_cloud_density_m2(2_000_000.0, 90.0, 480.0, 0.62)
+        assert density == round((2_000_000.0 * 90.0 / 480.0) * 0.62, 2)
+        assert density >= 5000.0
+        purity_on = compute_cross_polarized_albedo_purity(True, 0.68, raw_specular_pct=20.0)
+        purity_off = compute_cross_polarized_albedo_purity(False, 0.68, raw_specular_pct=20.0)
+        assert purity_on >= 92.0 and purity_on > purity_off
+
+        domains = (
+            "automotive_robotics",
+            "kinetic_action",
+            "luxury_fashion",
+            "culinary_asmr",
+            "tech_hardware",
+            "architectural_sanctuary",
+        )
+        base_bible = get_preset_bible("ikea-asmr")
+        for dom in domains:
+            prof = get_domain_volumetric_scan_profile(dom)
+            assert isinstance(prof, dict) and "laser_pulse_rate_hz" in prof
+            b_dom = base_bible.model_copy(deep=True)
+            b_dom.domain_archetype = dom
+            for sc in b_dom.scenes:
+                sc.volumetric_scan_spec = None
+            b_dom.master_volumetric_scan = None
+            manifest = compile_volumetric_scan_manifest(b_dom, domain_profile=prof)
+            assert manifest.volumetric_scan_cleared is True
+            assert manifest.clearance_status == VolumetricScanStatusEnum.CLEARED
+            assert manifest.volumetric_scan_token.startswith("VOLSCAN-")
+            assert manifest.lidar_mean_density_m2 >= 5000.0
+            assert manifest.photogrammetry_overlap_pct >= 75.0
+            assert manifest.cross_polarized_verified is True
+            assert len(manifest.scene_specs) == len(b_dom.scenes)
+
+        # Mode B tighter RMSE (<= 2.0mm)
+        seph40 = get_preset_bible("sephora-extension-40s")
+        assert seph40.master_volumetric_scan is not None
+        assert seph40.master_volumetric_scan.lidar_max_rmse_mm <= 2.0
+        assert seph40.master_volumetric_scan.volumetric_scan_cleared is True
+
+        # Export all 4 artifacts
+        out = export_volumetric_scan_bundle(seph40, tmp_path / "vol_scan")
+        assert set(out.keys()) == {"volumetric_json", "point_cloud_csv", "albedo_md", "digital_double_csv"}
+        for path in out.values():
+            assert path.is_file() and path.stat().st_size > 20
+
+    def test_v233_cli_export_standalone_flags_and_format_registry(self, tmp_path):
+        from omni_director.cli import _BASE_EXPORT_FORMATS, _OPTIONAL_SUBSYSTEM_SPECS, main
+
+        # Registry DRY verification: no duplicates in _BASE_EXPORT_FORMATS and both new subsystems registered
+        assert len(_BASE_EXPORT_FORMATS) == len(set(_BASE_EXPORT_FORMATS))
+        assert "picture-car" in _OPTIONAL_SUBSYSTEM_SPECS
+        assert "volumetric-scan" in _OPTIONAL_SUBSYSTEM_SPECS
+
+        # 1. CLI --format picture-car and --format volumetric-scan
+        dir_fmt = tmp_path / "cli_fmt"
+        assert main(["export", "--preset", "ikea-asmr", "--format", "picture-car", "-o", str(dir_fmt)]) == 0
+        assert main(["export", "--preset", "ikea-asmr", "--format", "volumetric-scan", "-o", str(dir_fmt)]) == 0
+        expected_8 = (
+            "picture_car_manifest.json",
+            "convoy_spacing_physics.csv",
+            "insert_trailer_load_sheet.csv",
+            "rolling_roadblock_itc.md",
+            "volumetric_scan_manifest.json",
+            "point_cloud_density_matrix.csv",
+            "cross_polarized_albedo.md",
+            "digital_double_turnover.csv",
+        )
+        for fname in expected_8:
+            assert (dir_fmt / fname).is_file(), f"Missing CLI --format artifact: {fname}"
+
+        # 2. Standalone CLI flags WITHOUT --format
+        dir_standalone = tmp_path / "cli_standalone"
+        rc = main([
+            "export",
+            "--preset",
+            "ikea-asmr",
+            "--picture-car",
+            "--volumetric-scan",
+            "-o",
+            str(dir_standalone),
+        ])
+        assert rc == 0
+        for fname in expected_8:
+            assert (dir_standalone / fname).is_file(), f"Missing standalone flag artifact: {fname}"
+
+        # 3. Single-artifact standalone flags without --format
+        dir_single = tmp_path / "cli_single"
+        rc2 = main([
+            "export",
+            "--preset",
+            "ikea-asmr",
+            "--convoy-physics-csv",
+            "--point-cloud-csv",
+            "-o",
+            str(dir_single),
+        ])
+        assert rc2 == 0
+        assert (dir_single / "convoy_spacing_physics.csv").is_file()
+        assert (dir_single / "point_cloud_density_matrix.csv").is_file()
+
+    def test_v233_full_pipeline_nle_bagit_telemetry_doctor_and_council(self, tmp_path):
+        import json
+        from omni_director import DirectorPipeline
+        from omni_director.agents.council import ProductCouncilOrchestrator, ProductManagerAgent
+        from omni_director.doctor import CheckStatus, run_doctor
+        from omni_director.telemetry import (
+            KNOWN_PRODUCTION_ARTIFACTS,
+            SAFE_KEYS,
+            verify_bundle_checksums,
+        )
+        from omni_director.tools.archive_vault import (
+            EXACT_ARTIFACT_DEPARTMENT_MAP,
+            compile_archive_vault_manifest,
+            export_archive_vault_bundle,
+        )
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        out_dir = tmp_path / "v233_e2e_bundle"
+        pipeline = DirectorPipeline()
+        bundle = pipeline.run(
+            preset_name="ikea-asmr",
+            output_dir=str(out_dir),
+            dry_run=True,
+            render_video=False,
+            run_council=False,
+        )
+        exported = export_all_nle_artifacts(bundle.bible, out_dir, fps=24, telemetry=pipeline.telemetry)
+        for key in (
+            "picture_car_json",
+            "convoy_physics_csv",
+            "trailer_load_csv",
+            "roadblock_itc_md",
+            "volumetric_json",
+            "point_cloud_csv",
+            "albedo_md",
+            "digital_double_csv",
+        ):
+            assert key in exported and Path(exported[key]).is_file()
+
+        vault_m = compile_archive_vault_manifest(bundle.bible, output_dir=out_dir)
+        export_archive_vault_bundle(bundle.bible, out_dir, manifest=vault_m)
+        pipeline.telemetry.write_manifest(out_dir)
+
+        valid_ck, msg_ck = verify_bundle_checksums(out_dir)
+        assert valid_ck is True, msg_ck
+
+        # Telemetry zero-leak SAFE_KEYS (226), KNOWN_PRODUCTION_ARTIFACTS (250), EXACT_ARTIFACT_DEPARTMENT_MAP (250)
+        assert len(SAFE_KEYS) == 226
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 250
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 250
+
+        tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
+        meta = tel_data.get("metadata", {})
+        for sk in (
+            "picture_car_token",
+            "convoy_max_speed_mps",
+            "trailer_payload_kg",
+            "picture_car_braking_dist_m",
+            "itc_clearance_passed",
+            "picture_car_cleared",
+            "volumetric_scan_token",
+            "lidar_mean_density_m2",
+            "photogrammetry_overlap_pct",
+            "lidar_max_rmse_mm",
+            "digital_doubles_count",
+            "volumetric_scan_cleared",
+        ):
+            assert sk in SAFE_KEYS
+            assert sk in meta and meta[sk] is not None
+            assert "[REDACTED]" not in str(meta[sk])
+
+        # Doctor PASS including html_hud_v233_runtime & 250/226 parity
+        doc_report = run_doctor()
+        assert doc_report.passed is True
+        parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
+        assert parity_chk is not None and parity_chk.status == CheckStatus.PASS
+        assert parity_chk.details.get("known_artifacts") == 250
+        assert parity_chk.details.get("exact_vault_entries") == 250
+        assert parity_chk.details.get("safe_keys_count") == 226
+        ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
+        assert ver_chk is not None and ver_chk.status == CheckStatus.PASS
+        assert "html_hud_v233_runtime" in ver_chk.details
+
+        # ProductManagerAgent (66 proposals) + Council 100.0/100.0
+        pm_proposals = ProductManagerAgent().inspect_product()
+        assert len(pm_proposals) == 66
+        pm_ids = {p.feature_id: p for p in pm_proposals}
+        assert "PM-FEAT-065" in pm_ids and pm_ids["PM-FEAT-065"].status == "implemented"
+        assert "PM-FEAT-066" in pm_ids and pm_ids["PM-FEAT-066"].status == "implemented"
+
+        audit_report = ProductCouncilOrchestrator().audit(bundle, output_dir=out_dir)
+        assert audit_report.overall_score == 100.0
+        assert audit_report.critical_findings_count == 0
+        assert audit_report.passed is True
+
+    def test_v233_prompt_auditor_strip_heal_otio_chk24_chk25_and_backfill(self):
+        from omni_director.agents.agent import _backfill_production_specs
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            CoherenceCheckStatusEnum,
+            CoherenceDomainPairEnum,
+            MasterPictureCarManifest,
+            MasterVolumetricScanManifest,
+            RollingRoadblockItcSpec,
+            RollingRoadblockStatusEnum,
+            VolumetricScanStatusEnum,
+        )
+        from omni_director.tools.otio_coherence import (
+            compile_otio_coherence_manifest,
+            evaluate_cross_department_coherence,
+        )
+        from omni_director.tools.prompt_auditor import (
+            audit_omni_scene_prompt,
+            compile_clean_omni_prompt,
+            heal_omni_scene_prompt,
+        )
+
+        # 1. Clean telemetry token stripping & healing
+        dirty = (
+            "Wide tracking shot at dawn. "
+            "[PICTURE_CAR: class=camera_tracking_arm_car | v=16.5m/s | mu=0.75] "
+            "[VOLUMETRIC_SCAN: modality=terrestrial_lidar_blk360 | density=250000pts/m2] "
+            "Crisp tire resonance on wet tarmac."
+        )
+        cleaned = compile_clean_omni_prompt(dirty)
+        assert "[PICTURE_CAR:" not in cleaned
+        assert "[VOLUMETRIC_SCAN:" not in cleaned
+
+        ikea = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        sc0 = ikea.scenes[0]
+        sc0.omni_prose_prompt = sc0.omni_prose_prompt + " [PICTURE_CAR: leak=1] [VOLUMETRIC_SCAN: leak=2]"
+        rep_dirty = audit_omni_scene_prompt(sc0, bible=ikea)
+        assert rep_dirty.picture_car_compliant is False
+        assert rep_dirty.volumetric_scan_compliant is False
+        healed, rep_clean = heal_omni_scene_prompt(sc0, bible=ikea)
+        assert "[PICTURE_CAR:" not in healed.omni_prose_prompt
+        assert "[VOLUMETRIC_SCAN:" not in healed.omni_prose_prompt
+        assert rep_clean.picture_car_compliant is True
+        assert rep_clean.volumetric_scan_compliant is True
+        assert rep_clean.score >= 90
+
+        # 2. OTIO Coherence CHK-24 & CHK-25 (25 total checks) + auto_reconcile in-place sync
+        checks = evaluate_cross_department_coherence(ikea)
+        assert len(checks) == len(CoherenceDomainPairEnum) == 25
+        chk_map = {c.check_id: c for c in checks}
+        assert chk_map["CHK-24-PICTURE-CAR-STUNT-SPACING"].status == CoherenceCheckStatusEnum.PASS
+        assert chk_map["CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE"].status == CoherenceCheckStatusEnum.PASS
+
+        broken = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        broken.master_picture_car.clearance_status = RollingRoadblockStatusEnum.REJECTED
+        broken.master_picture_car.picture_car_cleared = False
+        broken.master_picture_car.min_effective_mu = 0.05
+        broken.master_volumetric_scan.clearance_status = VolumetricScanStatusEnum.REJECTED
+        broken.master_volumetric_scan.volumetric_scan_cleared = False
+        broken.master_volumetric_scan.lidar_max_rmse_mm = 9.5
+
+        bad_checks = {c.check_id: c for c in evaluate_cross_department_coherence(broken)}
+        assert bad_checks["CHK-24-PICTURE-CAR-STUNT-SPACING"].status == CoherenceCheckStatusEnum.CONFLICT
+        assert bad_checks["CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        reconciled = compile_otio_coherence_manifest(broken, auto_reconcile=True)
+        rec_map = {c.check_id: c for c in reconciled.coherence_checks}
+        assert rec_map["CHK-24-PICTURE-CAR-STUNT-SPACING"].status == CoherenceCheckStatusEnum.PASS
+        assert rec_map["CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE"].status == CoherenceCheckStatusEnum.PASS
+
+        # 3. _backfill_production_specs rehydrates empty v233 manifests
+        empty_b = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        empty_b.master_picture_car = MasterPictureCarManifest(
+            picture_car_token="EMPTY",
+            domain_archetype="automotive_robotics",
+            roadblock_itc=RollingRoadblockItcSpec(),
+            scene_specs=[],
+        )
+        empty_b.master_volumetric_scan = MasterVolumetricScanManifest(
+            volumetric_scan_token="EMPTY",
+            domain_archetype="automotive_robotics",
+            scene_specs=[],
+        )
+        for s in empty_b.scenes:
+            s.picture_car_spec = None
+            s.volumetric_scan_spec = None
+        _backfill_production_specs(empty_b, "automotive_robotics")
+        assert len(empty_b.master_picture_car.scene_specs) == len(empty_b.scenes)
+        assert len(empty_b.master_volumetric_scan.scene_specs) == len(empty_b.scenes)
+        assert all(s.picture_car_spec is not None and s.volumetric_scan_spec is not None for s in empty_b.scenes)
+
+    def test_v233_html_animatic_huds_wcag_semantic_section_and_node_syntax(self, tmp_path):
+        import pathlib
+        import re
+        import shutil
+        import subprocess
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import ProductionBundle
+        from omni_director.tools.html_compiler import compile_storyboard_html
+
+        # Zero hardcoded version literals in html_hud_v233.py
+        hud_src = pathlib.Path("omni_director/tools/html_hud_v233.py").read_text(encoding="utf-8")
+        assert re.search(r"from\s+omni_director\.schemas\s+import\s+[^\n]*\b__version__\b", hud_src)
+        assert not re.findall(r"""["']v?(\d+\.\d+\.\d+)["']""", hud_src)
+
+        bible = get_preset_bible("ikea-asmr")
+        bundle = ProductionBundle(
+            bible=bible,
+            storyboard_html_path=str(tmp_path / "storyboard_preview.html"),
+            bundle_json_path=str(tmp_path / "production_bundle.json"),
+        )
+        html = compile_storyboard_html(bundle, tmp_path).read_text(encoding="utf-8")
+
+        # DOM IDs, semantic <section>, WCAG :focus-visible, Shift+F2 / Shift+F4 & 63 Command Palette entries
+        for marker in (
+            'id="modal-picture-car"',
+            'id="btn-picture-car-animatic"',
+            'id="picture-car-convoy-svg"',
+            'id="modal-volumetric-scan"',
+            'id="btn-volumetric-animatic"',
+            'id="lidar-point-cloud-svg"',
+            '<section class="scene-card"',
+            ".swatch-box:focus-visible",
+            "toggleV233PictureCarHUD",
+            "toggleV233VolumetricScanHUD",
+            "'picturecar'",
+            "'volumetricscan'",
+        ):
+            assert marker in html, f"Expected HUD/UX marker missing: {marker}"
+
+        # Zero blocking dialogs & zero duplicate e.key literals in keydown listener
+        assert not re.search(r"\b(?:alert|confirm|prompt)\s*\(", html)
+        kd_match = re.search(
+            r"window\.addEventListener\(['\"]keydown['\"].*?^\s*\}\);",
+            html,
+            re.DOTALL | re.MULTILINE,
+        )
+        assert kd_match is not None
+        bound_keys = re.findall(r"e\.key\s*===\s*['\"]([^'\"]+)['\"]", kd_match.group(0))
+        assert len(bound_keys) == len(set(bound_keys)), f"Duplicate e.key bindings: {bound_keys}"
+
+        # Node JS syntax check
+        node_bin = shutil.which("node")
+        if node_bin:
+            scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.DOTALL)
+            js_file = tmp_path / "v233_check.js"
+            js_file.write_text("\n;\n".join(scripts), encoding="utf-8")
+            proc = subprocess.run([node_bin, "--check", str(js_file)], capture_output=True, text=True)
+            assert proc.returncode == 0, f"node --check failed: {proc.stderr}"
+
+
+class TestV233AdversarialSuite:
+    """Adversarial boundary, physics saturation, NaN/Inf, XSS, CSV formula & tamper tests for v2.33.0."""
+
+    def test_v233_adversarial_physics_saturation_overload_and_fail_closed(self):
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            PictureCarClassEnum,
+            RollingRoadblockStatusEnum,
+            SceneConvoySpec,
+            TowingPayloadSpec,
+        )
+        from omni_director.tools.otio_coherence import evaluate_cross_department_coherence
+        from omni_director.tools.picture_car_logistics import (
+            compile_picture_car_manifest,
+            compute_convoy_braking_distance_m,
+            compute_load_degraded_mu,
+            evaluate_convoy_safety,
+        )
+        from omni_director.tools.prompt_auditor import audit_omni_scene_prompt
+
+        # 50,000 kg extreme insert trailer payload collapses effective friction mu below 0.10 -> REJECTED
+        eff_mu = compute_load_degraded_mu(base_mu=0.78, payload_kg=50000.0, tow_rating_kg=6800.0)
+        assert eff_mu < 0.10
+        bd = compute_convoy_braking_distance_m(15.0, 0.75, eff_mu)
+        assert bd >= 999999.0
+
+        bad_payload = TowingPayloadSpec(
+            tow_vehicle_model="Overloaded Rig",
+            trailer_type="Heavy Flatbed",
+            payload_kg=50000.0,
+            tow_rating_kg=6800.0,
+            gross_combined_weight_kg=54000.0,
+            base_friction_mu=0.78,
+            effective_friction_mu=eff_mu,
+            tongue_weight_pct=18.0,
+            drawbar_safety_factor=1.5,
+        )
+        bad_scene = SceneConvoySpec(
+            scene_index=1,
+            picture_car_class=PictureCarClassEnum.LOW_LOADER_INSERT_TRAILER,
+            is_static_lockoff=False,
+            convoy_speed_mps=18.0,
+            reaction_time_sec=0.75,
+            effective_friction_mu=eff_mu,
+            braking_distance_m=bd,
+            min_safe_convoy_gap_m=100.0,
+            planned_convoy_gap_m=8.0,
+            mode_b_continuous_lock=True,
+            towing_payload=bad_payload,
+        )
+        status, viols = evaluate_convoy_safety(bad_scene, stunt_max_stopping_m=30.0)
+        assert status == RollingRoadblockStatusEnum.REJECTED
+        assert len(viols) >= 4
+
+        # Full manifest compilation on overloaded bible must fail closed
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bible.scenes[0].picture_car_spec = bad_scene
+        manifest = compile_picture_car_manifest(bible)
+        bible.master_picture_car = manifest
+        assert manifest.clearance_status == RollingRoadblockStatusEnum.REJECTED
+        assert manifest.picture_car_cleared is False
+        assert manifest.itc_clearance_passed is False
+
+        # Auditor & OTIO CHK-24 must both flag failure
+        aud = audit_omni_scene_prompt(bible.scenes[0], bible=bible)
+        assert aud.picture_car_compliant is False
+        chks = {c.check_id: c for c in evaluate_cross_department_coherence(bible)}
+        assert chks["CHK-24-PICTURE-CAR-STUNT-SPACING"].status.value == "conflict"
+
+    def test_v233_adversarial_nan_inf_negative_zero_and_missing_consent(self):
+        import math
+        from pydantic import ValidationError
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            DigitalDoubleSpec,
+            LidarPulseSpec,
+            PhotogrammetryOverlapSpec,
+            ScanModalityEnum,
+            SceneVolumetricScanSpec,
+            TowingPayloadSpec,
+            VolumetricScanStatusEnum,
+        )
+        from omni_director.tools.lidar_photogrammetry import (
+            compile_volumetric_scan_manifest,
+            compute_cross_polarized_albedo_purity,
+            compute_point_cloud_density_m2,
+            evaluate_volumetric_scan_qa,
+        )
+        from omni_director.tools.picture_car_logistics import (
+            compute_convoy_braking_distance_m,
+            compute_load_degraded_mu,
+            compute_min_safe_convoy_gap_m,
+        )
+        from omni_director.tools.prompt_auditor import audit_omni_scene_prompt
+
+        # Fail-closed NaN / +Inf / -Inf / negative / zero / boolean / None / malformed inputs in physics helpers
+        for bad_val in (float("nan"), float("inf"), float("-inf"), -100.0, 0.0, True):
+            assert compute_point_cloud_density_m2(bad_val, 60.0, 100.0, 0.7) == 0.0
+        assert compute_cross_polarized_albedo_purity(True, float("nan"), 15.0) == 0.0
+        assert compute_cross_polarized_albedo_purity(True, 1.5, 15.0) == 0.0
+        for bad_payload in (None, float("nan"), float("inf"), float("-inf"), -10.0, "not-a-number", True):
+            assert compute_load_degraded_mu(0.78, bad_payload, 6800.0) == 0.0
+        assert compute_load_degraded_mu(float("nan"), 1000.0, 5000.0) == 0.0
+        assert compute_convoy_braking_distance_m(float("inf"), 0.75, 0.75) >= 999999.0
+        assert compute_min_safe_convoy_gap_m(-5.0, 10.0) >= 999999.0
+
+        # Pydantic schemas reject NaN and Inf strictly
+        with pytest.raises(ValidationError):
+            LidarPulseSpec(
+                laser_pulse_rate_hz=float("nan"),
+                scan_duration_s=60.0,
+                scan_area_m2=100.0,
+                surface_reflectivity_albedo=0.7,
+                point_cloud_density_m2=10000.0,
+                registration_rmse_mm=1.0,
+            )
+        with pytest.raises(ValidationError):
+            TowingPayloadSpec(
+                tow_vehicle_model="Truck",
+                trailer_type="Trailer",
+                payload_kg=float("-inf"),
+                tow_rating_kg=5000.0,
+                gross_combined_weight_kg=6000.0,
+                base_friction_mu=0.75,
+                effective_friction_mu=0.70,
+                tongue_weight_pct=12.0,
+                drawbar_safety_factor=5.0,
+            )
+
+        # Missing digital double consent + low overlap (< 60%) + excessive Mode B RMSE (> 2.0mm) -> REJECTED
+        bad_scan = SceneVolumetricScanSpec(
+            scene_index=1,
+            scan_modality=ScanModalityEnum.LIGHTSTAGE_4D_DIGITAL_DOUBLE,
+            lidar_pulse=LidarPulseSpec(
+                laser_pulse_rate_hz=100.0,
+                scan_duration_s=10.0,
+                scan_area_m2=500.0,
+                surface_reflectivity_albedo=0.5,
+                point_cloud_density_m2=1.0,
+                registration_rmse_mm=5.5,
+            ),
+            photogrammetry=PhotogrammetryOverlapSpec(
+                camera_rig_count=4,
+                forward_overlap_pct=45.0,
+                side_overlap_pct=50.0,
+                cross_polarized_enabled=True,
+                specular_suppression_pct=65.0,
+                ground_sampling_distance_mm=1.2,
+            ),
+            digital_doubles=[
+                DigitalDoubleSpec(
+                    subject_id="DD-UNCONSENTED",
+                    subject_name="Unconsented Talent",
+                    consent_linked=False,
+                )
+            ],
+        )
+        qa_status, qa_viols = evaluate_volumetric_scan_qa(bad_scan, mode_b=True, requires_vfx_lidar=True)
+        assert qa_status == VolumetricScanStatusEnum.REJECTED
+        assert any("consent" in v.lower() for v in qa_viols)
+        assert any("overlap" in v.lower() for v in qa_viols)
+
+        bible = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        bible.scenes[0].volumetric_scan_spec = bad_scan
+        manifest = compile_volumetric_scan_manifest(bible)
+        bible.master_volumetric_scan = manifest
+        assert manifest.volumetric_scan_cleared is False
+        assert manifest.clearance_status == VolumetricScanStatusEnum.REJECTED
+        assert math.isfinite(manifest.lidar_mean_density_m2)
+        aud = audit_omni_scene_prompt(bible.scenes[0], bible=bible)
+        assert aud.volumetric_scan_compliant is False
+
+    def test_v233_adversarial_xss_palette_csv_formula_secret_redaction_and_bagit_tamper(self, tmp_path):
+        import json
+        import re
+        import shutil
+        import subprocess
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import DigitalDoubleSpec, ProductionBundle
+        from omni_director.telemetry import RuntimeTelemetry, verify_bundle_checksums
+        from omni_director.tools.html_compiler import compile_storyboard_html
+        from omni_director.tools.lidar_photogrammetry import export_volumetric_scan_bundle
+        from omni_director.tools.picture_car_logistics import export_picture_car_bundle
+
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+
+        # 1. Color palette XSS & VP badge XSS + script breakout injection
+        bible.color_palette = [
+            "#00F0FF",
+            "red;background:url(javascript:alert(1))",
+            "#123456' onclick='alert(1)",
+        ]
+        vp_obj = getattr(bible.scenes[0], "virtual_production", None) or getattr(bible, "virtual_production", None)
+        if vp_obj is not None:
+            vp_obj.stage_name = '<script>alert("vp_xss")</script>'
+        bible.master_picture_car.roadblock_itc.permit_authority = '=CMD|" /C calc"!A0 </script><!-- xss'
+        bible.scenes[0].picture_car_spec.towing_payload.tow_vehicle_model = " \t+SUM(1,1)"
+        bible.scenes[0].picture_car_spec.towing_payload.trailer_type = "\r@IMPORTXML('http://evil')"
+        bible.scenes[0].volumetric_scan_spec.lidar_pulse.scanner_model = "-2+2</script><!--"
+        bible.scenes[0].volumetric_scan_spec.digital_doubles = [
+            DigitalDoubleSpec(
+                subject_id="=HYPERLINK(\"http://evil\")",
+                subject_name=" \t=1+1",
+                consent_linked=True,
+            )
+        ]
+
+        # 2. CSV formula neutralization across all 4 new CSV artifacts
+        adv_dir = tmp_path / "adv_bundle"
+        pc_out = export_picture_car_bundle(bible, adv_dir)
+        vol_out = export_volumetric_scan_bundle(bible, adv_dir)
+        with pc_out["trailer_load_csv"].open("r", encoding="utf-8", newline="") as fh:
+            load_csv = fh.read()
+        assert "' \t+SUM(1,1)" in load_csv
+        assert "'\r@IMPORTXML" in load_csv
+        density_csv = vol_out["point_cloud_csv"].read_text(encoding="utf-8")
+        assert "'-2+2" in density_csv
+        dd_csv = vol_out["digital_double_csv"].read_text(encoding="utf-8")
+        assert "'=HYPERLINK" in dd_csv
+        assert "' \t=1+1" in dd_csv
+
+        # 3. HTML XSS sanitization (color palette, VP badge, v233 script payload) & node --check
+        bundle = ProductionBundle(
+            bible=bible,
+            storyboard_html_path=str(adv_dir / "storyboard_preview.html"),
+            bundle_json_path=str(adv_dir / "production_bundle.json"),
+        )
+        (adv_dir / "production_bundle.json").write_text(bundle.model_dump_json(indent=2), encoding="utf-8")
+        html = compile_storyboard_html(bundle, adv_dir).read_text(encoding="utf-8")
+        for style_val in re.findall(r'style="([^"]*)"', html):
+            assert "javascript:alert(1)" not in style_val, f"XSS leaked into style attr: {style_val}"
+        for onclick_val in re.findall(r'onclick="([^"]*)"', html):
+            assert "alert(1)" not in onclick_val, f"XSS leaked into onclick attr: {onclick_val}"
+        swatch_divs = re.findall(r'<div class="swatch-box"[^>]*>.*?</div>', html, re.DOTALL)
+        assert len(swatch_divs) == 3
+        for sw in swatch_divs:
+            assert "javascript:alert(1)" not in sw
+            assert "onclick='alert(1)" not in sw
+        assert '<script>alert("vp_xss")</script>' not in html
+        scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.DOTALL)
+        joined_scripts = "\n".join(scripts)
+        assert "calc\"!A0 </script><!-- xss" not in joined_scripts
+        node_bin = shutil.which("node")
+        if node_bin:
+            js_path = tmp_path / "adv_v233.js"
+            js_path.write_text(joined_scripts, encoding="utf-8")
+            res = subprocess.run([node_bin, "--check", str(js_path)], capture_output=True, text=True)
+            assert res.returncode == 0, f"node --check failed: {res.stderr}"
+
+        # 4. Telemetry redaction preserves SAFE tokens while scrubbing secrets, & BagIt tamper detection
+        tel = RuntimeTelemetry(project_title="Adversarial v233")
+        tel.metadata.update({
+            "picture_car_token": bible.master_picture_car.picture_car_token,
+            "volumetric_scan_token": bible.master_volumetric_scan.volumetric_scan_token,
+            "api_key": "AIzaSySecretKey1234567890123456789012",
+        })
+        tel.write_manifest(adv_dir)
+        tel_json = json.loads((adv_dir / "telemetry.json").read_text(encoding="utf-8"))
+        assert tel_json["metadata"]["picture_car_token"] == bible.master_picture_car.picture_car_token
+        assert tel_json["metadata"]["volumetric_scan_token"] == bible.master_volumetric_scan.volumetric_scan_token
+        assert "AIzaSySecretKey" not in json.dumps(tel_json)
+
+        # 5. Adversary regression checks: real non-stub HUD state synthesis, benign CSV preservation,
+        #    zero duplicate keydown listener in html_hud_v233.py, and non-trapping modal focus restoration
+        from omni_director.tools import html_hud_v233
+
+        pic_state = html_hud_v233.synthesize_v233_picture_car_state(bible)
+        assert pic_state["picture_car_token"] == bible.master_picture_car.picture_car_token
+        assert len(pic_state["scenes"]) == len(bible.scenes)
+        assert pic_state["convoy_max_speed_mps"] == round(bible.master_picture_car.convoy_max_speed_mps, 2)
+
+        vol_state = html_hud_v233.synthesize_v233_volumetric_scan_state(bible)
+        assert vol_state["volumetric_scan_token"] == bible.master_volumetric_scan.volumetric_scan_token
+        assert len(vol_state["scenes"]) == len(bible.scenes)
+        assert vol_state["lidar_mean_density_m2"] == round(bible.master_volumetric_scan.lidar_mean_density_m2, 1)
+
+        # Benign leading spaces preserved while formula injection neutralized
+        assert html_hud_v233._sanitize_csv_cell("   Shot 1") == "   Shot 1"
+        assert html_hud_v233._sanitize_csv_cell("  =SUM(1,1)") == "'  =SUM(1,1)"
+        assert html_hud_v233._sanitize_csv_cell("\t+1") == "'\t+1"
+
+        # No competing duplicate keydown listener inside html_hud_v233.py & opener focus guard present
+        hud_js = html_hud_v233.build_v233_hud_js(pic_state, vol_state)
+        assert "addEventListener('keydown'" not in hud_js
+        assert "_v233IsInsideV233Modal" in hud_js
+        assert "window._v233Initialized" in hud_js
+
+        ok_before, msg_before = verify_bundle_checksums(adv_dir)
+        assert ok_before is True, f"Expected clean checksum verification, got: {msg_before}"
+        # Tamper with picture_car_manifest.json -> checksum verification must fail closed
+        pc_out["picture_car_json"].write_text('{"tampered": true}', encoding="utf-8")
+        ok_after, msg_after = verify_bundle_checksums(adv_dir)
+        assert ok_after is False and any("picture_car_manifest.json" in m for m in (msg_after if isinstance(msg_after, list) else [str(msg_after)]))
+
+    def test_v233_adversarial_video_model_matrix_gate_and_action_beat_copy_safety(self, tmp_path):
+        from omni_director.agents.council import ProductCouncilOrchestrator
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import ActionBeatSpec, ProductionBundle
+        from omni_director.tools.html_compiler import compile_storyboard_html
+
+        # ActionBeatSpec copy/re-validation safety (PM strategist cross-cutting fix)
+        beat = ActionBeatSpec(
+            beat_index=1,
+            timestamp="0:00-0:04",
+            description="Carbon-fiber tracking arm glides past hero coupe with tactile tire hum",
+        )
+        beat_copy = ActionBeatSpec.model_validate(beat)
+        assert beat_copy.beat_index == beat.beat_index
+        assert beat_copy.timestamp == beat.timestamp
+        assert beat_copy.description == beat.description
+
+        # Positive 2026 video model assertion in council FDE review
+        bible = get_preset_bible("ikea-asmr")
+        bundle = ProductionBundle(
+            bible=bible,
+            storyboard_html_path=str(tmp_path / "storyboard_preview.html"),
+            bundle_json_path=str(tmp_path / "production_bundle.json"),
+        )
+        compile_storyboard_html(bundle, tmp_path)
+        bundle.telemetry = {"models": {"video_model": "unapproved-rogue-video-0.9"}}
+        rep_bad = ProductCouncilOrchestrator().audit(bundle, output_dir=tmp_path)
+        fde_bad = rep_bad.persona_reviews["council-fde"]
+        assert any(
+            "gemini-omni-1.1-flash-preview" in f.message
+            for f in fde_bad.findings
+            if f.severity.value in ("critical", "high", "medium")
+        )

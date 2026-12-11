@@ -698,6 +698,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.attention_saliency_qa", "export_attention_saliency_bundle", "Creative attention & saliency bundle"),
         ("omni_director.tools.storyboard_layer_split", "export_storyboard_layers_bundle", "Multi-layer storyboard decomposition bundle"),
         ("omni_director.tools.post_schedule_cpm", "export_post_schedule_bundle", "Post-production CPM schedule bundle"),
+        ("omni_director.tools.picture_car_logistics", "export_picture_car_bundle", "Picture car & convoy logistics bundle"),
+        ("omni_director.tools.lidar_photogrammetry", "export_volumetric_scan_bundle", "Volumetric scan & photogrammetry bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)

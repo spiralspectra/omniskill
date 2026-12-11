@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — Advanced Quantum Computing Silicon Proce
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `tech_hardware`
 - **Regulatory Body**: `FTC / NAD / Clearcast`
 - **Total Legal Claims**: `2` (`2` readable >= 30.0px @ 1080p)

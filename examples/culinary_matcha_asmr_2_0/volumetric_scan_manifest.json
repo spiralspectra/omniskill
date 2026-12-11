@@ -1,0 +1,69 @@
+{
+  "volumetric_scan_token": "VOLSCAN-722E239913B3",
+  "domain_archetype": "culinary_asmr",
+  "storytelling_mode": "A",
+  "total_scan_stations": 2,
+  "lidar_mean_density_m2": 235384.62,
+  "photogrammetry_overlap_pct": 84.0,
+  "lidar_max_rmse_mm": 0.7,
+  "digital_doubles_count": 0,
+  "cross_polarized_verified": true,
+  "volumetric_scan_cleared": true,
+  "clearance_status": "CLEARED",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scan_modality": "CROSS_POLARIZED_PHOTOGRAMMETRY",
+      "lidar_pulse": {
+        "scanner_model": "Artec Space Spider + Cross-Polarized Macro Turntable",
+        "laser_pulse_rate_hz": 500000.0,
+        "scan_duration_s": 45.0,
+        "scan_area_m2": 65.0,
+        "surface_reflectivity_albedo": 0.68,
+        "point_cloud_density_m2": 235384.62,
+        "registration_rmse_mm": 0.7
+      },
+      "photogrammetry": {
+        "camera_rig_count": 6,
+        "forward_overlap_pct": 88.0,
+        "side_overlap_pct": 84.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 94.98,
+        "ground_sampling_distance_mm": 0.18
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=CROSS_POLARIZED_PHOTOGRAMMETRY | density=235385pts/m2 | overlap=88/84% | rmse=0.70mm | xpol=95.0%]"
+    },
+    {
+      "scene_index": 2,
+      "scan_modality": "CROSS_POLARIZED_PHOTOGRAMMETRY",
+      "lidar_pulse": {
+        "scanner_model": "Artec Space Spider + Cross-Polarized Macro Turntable",
+        "laser_pulse_rate_hz": 500000.0,
+        "scan_duration_s": 45.0,
+        "scan_area_m2": 65.0,
+        "surface_reflectivity_albedo": 0.68,
+        "point_cloud_density_m2": 235384.62,
+        "registration_rmse_mm": 0.7
+      },
+      "photogrammetry": {
+        "camera_rig_count": 6,
+        "forward_overlap_pct": 88.0,
+        "side_overlap_pct": 84.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 94.98,
+        "ground_sampling_distance_mm": 0.18
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=CROSS_POLARIZED_PHOTOGRAMMETRY | density=235385pts/m2 | overlap=88/84% | rmse=0.70mm | xpol=95.0%]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A culinary_asmr volumetric capture across 2 station(s); mean density 235385 pts/m^2, min-axis overlap 84.0%, max RMSE 0.70mm."
+}

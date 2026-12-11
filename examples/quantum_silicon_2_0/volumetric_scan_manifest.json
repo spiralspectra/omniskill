@@ -1,0 +1,69 @@
+{
+  "volumetric_scan_token": "VOLSCAN-6E4535DF91B9",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "A",
+  "total_scan_stations": 2,
+  "lidar_mean_density_m2": 354315.79,
+  "photogrammetry_overlap_pct": 83.0,
+  "lidar_max_rmse_mm": 0.6,
+  "digital_doubles_count": 0,
+  "cross_polarized_verified": true,
+  "volumetric_scan_cleared": true,
+  "clearance_status": "CLEARED",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scan_modality": "HANDHELD_STRUCTURED_LIGHT",
+      "lidar_pulse": {
+        "scanner_model": "GOM ATOS Q Blue-Light Metrology + BLK360 Room Tie",
+        "laser_pulse_rate_hz": 850000.0,
+        "scan_duration_s": 55.0,
+        "scan_area_m2": 95.0,
+        "surface_reflectivity_albedo": 0.72,
+        "point_cloud_density_m2": 354315.79,
+        "registration_rmse_mm": 0.6
+      },
+      "photogrammetry": {
+        "camera_rig_count": 10,
+        "forward_overlap_pct": 87.0,
+        "side_overlap_pct": 83.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 94.38,
+        "ground_sampling_distance_mm": 0.15
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=HANDHELD_STRUCTURED_LIGHT | density=354316pts/m2 | overlap=87/83% | rmse=0.60mm | xpol=94.4%]"
+    },
+    {
+      "scene_index": 2,
+      "scan_modality": "HANDHELD_STRUCTURED_LIGHT",
+      "lidar_pulse": {
+        "scanner_model": "GOM ATOS Q Blue-Light Metrology + BLK360 Room Tie",
+        "laser_pulse_rate_hz": 850000.0,
+        "scan_duration_s": 55.0,
+        "scan_area_m2": 95.0,
+        "surface_reflectivity_albedo": 0.72,
+        "point_cloud_density_m2": 354315.79,
+        "registration_rmse_mm": 0.6
+      },
+      "photogrammetry": {
+        "camera_rig_count": 10,
+        "forward_overlap_pct": 87.0,
+        "side_overlap_pct": 83.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 94.38,
+        "ground_sampling_distance_mm": 0.15
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=HANDHELD_STRUCTURED_LIGHT | density=354316pts/m2 | overlap=87/83% | rmse=0.60mm | xpol=94.4%]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A tech_hardware volumetric capture across 2 station(s); mean density 354316 pts/m^2, min-axis overlap 83.0%, max RMSE 0.60mm."
+}

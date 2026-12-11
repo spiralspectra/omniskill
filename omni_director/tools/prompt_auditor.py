@@ -4637,6 +4637,89 @@ def audit_omni_scene_prompt(
         details["storyboard_layers_reward"] = 1.0
         details["storyboard_layers_descriptor"] = layers_match.group(0)
 
+    # Picture Car Fleet & Rolling Roadblock Logistics (PM-FEAT-065)
+    pic_car_scene = getattr(scene, "picture_car_spec", None) if isinstance(scene, ScenePromptSpec) else None
+    pic_car_master = getattr(bible_ctx, "master_picture_car", None) if bible_ctx else None
+    pic_car_matches = re.finditer(r"\[PICTURE[-_ ]CAR[^\]]*\]", prompt, re.IGNORECASE)
+    pic_car_errors = []
+    
+    if pic_car_scene is not None:
+        _pc_sc_status = getattr(pic_car_scene, "clearance_status", "")
+        if getattr(_pc_sc_status, "value", str(_pc_sc_status)).upper() == "REJECTED":
+            pic_car_errors.append("Picture car scene spec is REJECTED.")
+        if float(getattr(pic_car_scene, "effective_friction_mu", 1.0)) < 0.10:
+            pic_car_errors.append("effective_friction_mu < 0.10.")
+        if not getattr(pic_car_scene, "is_static_lockoff", False):
+            if float(getattr(pic_car_scene, "planned_convoy_gap_m", 0.0)) < float(getattr(pic_car_scene, "min_safe_convoy_gap_m", 0.0)):
+                pic_car_errors.append("planned_convoy_gap_m < min_safe_convoy_gap_m.")
+                
+    if pic_car_master is not None:
+        _pc_m_status = getattr(pic_car_master, "clearance_status", "")
+        if (
+            getattr(_pc_m_status, "value", str(_pc_m_status)).upper() == "REJECTED"
+            or not getattr(pic_car_master, "picture_car_cleared", True)
+        ):
+            pic_car_errors.append("Picture car master spec is REJECTED.")
+            
+    has_leaked_pic_car = False
+    for m in pic_car_matches:
+        if m.group(0):
+            has_leaked_pic_car = True
+            
+    if pic_car_errors or has_leaked_pic_car:
+        details["picture_car_compliant"] = False
+        if pic_car_errors:
+            warnings.append(f"Picture Car Warning: {' '.join(pic_car_errors)}")
+        if has_leaked_pic_car:
+            errors.append("Prompt contains raw leaked [PICTURE_CAR: ...] telemetry token in prose.")
+    else:
+        details["picture_car_compliant"] = True
+
+    # Volumetric LiDAR Scanning & Digital Double (PM-FEAT-066)
+    vol_scan_scene = getattr(scene, "volumetric_scan_spec", None) if isinstance(scene, ScenePromptSpec) else None
+    vol_scan_master = getattr(bible_ctx, "master_volumetric_scan", None) if bible_ctx else None
+    vol_scan_matches = re.finditer(r"\[VOLUMETRIC[-_ ]SCAN[^\]]*\]", prompt, re.IGNORECASE)
+    vol_scan_errors = []
+    
+    if vol_scan_scene is not None:
+        _vs_sc_status = getattr(vol_scan_scene, "clearance_status", "")
+        if getattr(_vs_sc_status, "value", str(_vs_sc_status)).upper() == "REJECTED":
+            vol_scan_errors.append("Volumetric scan scene spec is REJECTED.")
+        lp = getattr(vol_scan_scene, "lidar_pulse", None)
+        if lp and float(getattr(lp, "point_cloud_density_m2", 5000.0)) < 5000.0:
+            vol_scan_errors.append("point_cloud_density_m2 < 5000.")
+        pg = getattr(vol_scan_scene, "photogrammetry", None)
+        if pg and (
+            float(getattr(pg, "forward_overlap_pct", 75.0)) < 75.0
+            or float(getattr(pg, "side_overlap_pct", 75.0)) < 75.0
+        ):
+            vol_scan_errors.append("photogrammetry overlap < 75%.")
+        dds = getattr(vol_scan_scene, "digital_doubles", [])
+        if any(not getattr(d, "consent_linked", False) for d in dds):
+            vol_scan_errors.append("Digital double consent missing.")
+            
+    if vol_scan_master is not None:
+        _vs_m_status = getattr(vol_scan_master, "clearance_status", "")
+        if (
+            getattr(_vs_m_status, "value", str(_vs_m_status)).upper() == "REJECTED"
+            or not getattr(vol_scan_master, "volumetric_scan_cleared", True)
+        ):
+            vol_scan_errors.append("Volumetric scan master spec is REJECTED.")
+            
+    has_leaked_vol_scan = False
+    for m in vol_scan_matches:
+        if m.group(0):
+            has_leaked_vol_scan = True
+            
+    if vol_scan_errors or has_leaked_vol_scan:
+        details["volumetric_scan_compliant"] = False
+        if vol_scan_errors:
+            warnings.append(f"Volumetric Scan Warning: {' '.join(vol_scan_errors)}")
+        if has_leaked_vol_scan:
+            errors.append("Prompt contains raw leaked [VOLUMETRIC_SCAN: ...] telemetry token in prose.")
+    else:
+        details["volumetric_scan_compliant"] = True
+
     # Post-Production Critical-Path (CPM) Schedule & Air-Date Compliance (PM-FEAT-064)
     kw_post = kwargs.get("post_schedule_cpm") or kwargs.get("post_schedule_manifest")
     master_post_obj = (
@@ -5055,6 +5138,8 @@ def audit_omni_scene_prompt(
         attention_saliency_compliant=attention_saliency_compliant_val,
         storyboard_layers_compliant=storyboard_layers_compliant_val,
         post_schedule_compliant=post_schedule_compliant_val,
+        picture_car_compliant=bool(details.get("picture_car_compliant", True)),
+        volumetric_scan_compliant=bool(details.get("volumetric_scan_compliant", True)),
     )
 
 
@@ -5978,6 +6063,8 @@ def heal_omni_scene_prompt(
             or not re.search(r"\[POST[-_ ]CPM(?:[-_ ]MASTER)?:?", current_prompt, re.IGNORECASE)
         )
     )
+    needs_picture_car_injection = bool(not getattr(current_audit, "picture_car_compliant", True))
+    needs_volumetric_scan_injection = bool(not getattr(current_audit, "volumetric_scan_compliant", True))
 
     if (
         current_audit.passed
@@ -10432,6 +10519,22 @@ def heal_omni_scene_prompt(
                     applied_patches.append("trimmed_action_beats")
             target_to_audit = working_prompt
 
+        # Strip any raw leaked v2.33 [PICTURE_CAR: ...] or [VOLUMETRIC_SCAN: ...] tokens before re-auditing
+        if re.search(r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN)[^\]]*\]", working_prompt, re.IGNORECASE):
+            working_prompt = re.sub(
+                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN)[^\]]*\]\s*",
+                " ",
+                working_prompt,
+                flags=re.IGNORECASE,
+            )
+            working_prompt = re.sub(r"\s{2,}", " ", working_prompt).strip()
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                target_to_audit.omni_prose_prompt = working_prompt
+            else:
+                target_to_audit = working_prompt
+            if "stripped_v233_telemetry_tokens" not in applied_patches:
+                applied_patches.append("stripped_v233_telemetry_tokens")
+
         current_audit = audit_omni_scene_prompt(
             scene=target_to_audit,
             regime=eff_regime,
@@ -10704,6 +10807,9 @@ def heal_omni_scene_prompt(
             )
             or not getattr(current_audit, "post_schedule_compliant", True)
         )
+        needs_picture_car_still = bool(not getattr(current_audit, "picture_car_compliant", True))
+        needs_volumetric_scan_still = bool(not getattr(current_audit, "volumetric_scan_compliant", True))
+        
         if (
             current_audit.passed
             and current_audit.score >= 90.0
@@ -10839,7 +10945,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"STUNT[-_ ]SFX(?:[-_ ]MASTER)?|"
     r"ATTENTION[-_ ]QA(?:[-_ ]MASTER)?|"
     r"STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?|"
-    r"POST[-_ ]CPM(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"POST[-_ ]CPM(?:[-_ ]MASTER)?|"
+    r"PICTURE[-_ ]CAR(?:[-_ ]MASTER)?|"
+    r"VOLUMETRIC[-_ ]SCAN(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

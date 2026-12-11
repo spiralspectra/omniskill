@@ -1,0 +1,131 @@
+{
+  "volumetric_scan_token": "VOLSCAN-C45E972CA060",
+  "domain_archetype": "kinetic_action",
+  "storytelling_mode": "A",
+  "total_scan_stations": 4,
+  "lidar_mean_density_m2": 123483.87,
+  "photogrammetry_overlap_pct": 80.0,
+  "lidar_max_rmse_mm": 1.6,
+  "digital_doubles_count": 1,
+  "cross_polarized_verified": true,
+  "volumetric_scan_cleared": true,
+  "clearance_status": "CLEARED",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scan_modality": "AERIAL_UAV_LIDAR",
+      "lidar_pulse": {
+        "scanner_model": "Riegl VUX-1UAV + Leica BLK360 Ground Tie",
+        "laser_pulse_rate_hz": 1200000.0,
+        "scan_duration_s": 110.0,
+        "scan_area_m2": 620.0,
+        "surface_reflectivity_albedo": 0.58,
+        "point_cloud_density_m2": 123483.87,
+        "registration_rmse_mm": 1.6
+      },
+      "photogrammetry": {
+        "camera_rig_count": 12,
+        "forward_overlap_pct": 85.0,
+        "side_overlap_pct": 80.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.22,
+        "ground_sampling_distance_mm": 0.8
+      },
+      "digital_doubles": [
+        {
+          "subject_id": "DD-S01-HERO",
+          "subject_name": "Hero Stunt Performer 4D Rig",
+          "capture_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+          "rig_camera_count": 120,
+          "albedo_bit_depth": 16,
+          "blendshape_count": 96,
+          "consent_linked": true
+        }
+      ],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=AERIAL_UAV_LIDAR | density=123484pts/m2 | overlap=85/80% | rmse=1.60mm | xpol=95.2%]"
+    },
+    {
+      "scene_index": 2,
+      "scan_modality": "AERIAL_UAV_LIDAR",
+      "lidar_pulse": {
+        "scanner_model": "Riegl VUX-1UAV + Leica BLK360 Ground Tie",
+        "laser_pulse_rate_hz": 1200000.0,
+        "scan_duration_s": 110.0,
+        "scan_area_m2": 620.0,
+        "surface_reflectivity_albedo": 0.58,
+        "point_cloud_density_m2": 123483.87,
+        "registration_rmse_mm": 1.6
+      },
+      "photogrammetry": {
+        "camera_rig_count": 12,
+        "forward_overlap_pct": 85.0,
+        "side_overlap_pct": 80.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.22,
+        "ground_sampling_distance_mm": 0.8
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=AERIAL_UAV_LIDAR | density=123484pts/m2 | overlap=85/80% | rmse=1.60mm | xpol=95.2%]"
+    },
+    {
+      "scene_index": 3,
+      "scan_modality": "AERIAL_UAV_LIDAR",
+      "lidar_pulse": {
+        "scanner_model": "Riegl VUX-1UAV + Leica BLK360 Ground Tie",
+        "laser_pulse_rate_hz": 1200000.0,
+        "scan_duration_s": 110.0,
+        "scan_area_m2": 620.0,
+        "surface_reflectivity_albedo": 0.58,
+        "point_cloud_density_m2": 123483.87,
+        "registration_rmse_mm": 1.6
+      },
+      "photogrammetry": {
+        "camera_rig_count": 12,
+        "forward_overlap_pct": 85.0,
+        "side_overlap_pct": 80.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.22,
+        "ground_sampling_distance_mm": 0.8
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=AERIAL_UAV_LIDAR | density=123484pts/m2 | overlap=85/80% | rmse=1.60mm | xpol=95.2%]"
+    },
+    {
+      "scene_index": 4,
+      "scan_modality": "AERIAL_UAV_LIDAR",
+      "lidar_pulse": {
+        "scanner_model": "Riegl VUX-1UAV + Leica BLK360 Ground Tie",
+        "laser_pulse_rate_hz": 1200000.0,
+        "scan_duration_s": 110.0,
+        "scan_area_m2": 620.0,
+        "surface_reflectivity_albedo": 0.58,
+        "point_cloud_density_m2": 123483.87,
+        "registration_rmse_mm": 1.6
+      },
+      "photogrammetry": {
+        "camera_rig_count": 12,
+        "forward_overlap_pct": 85.0,
+        "side_overlap_pct": 80.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.22,
+        "ground_sampling_distance_mm": 0.8
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=AERIAL_UAV_LIDAR | density=123484pts/m2 | overlap=85/80% | rmse=1.60mm | xpol=95.2%]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A kinetic_action volumetric capture across 4 station(s); mean density 123484 pts/m^2, min-axis overlap 80.0%, max RMSE 1.60mm."
+}

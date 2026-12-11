@@ -31,6 +31,36 @@ from omni_director.doctor import (
     DoctorReport,
     run_doctor,
 )
+
+from omni_director.presets import (
+    get_domain_picture_car_profile,
+    get_domain_volumetric_scan_profile,
+    hydrate_picture_car_and_volumetric_scan_specs,
+)
+
+try:
+    from omni_director.tools.picture_car_logistics import (
+        compile_picture_car_manifest, export_picture_car_bundle, 
+        compute_load_degraded_mu, compute_convoy_braking_distance_m, 
+        compute_min_safe_convoy_gap_m, evaluate_convoy_safety
+    )
+except ImportError:
+    pass
+
+try:
+    from omni_director.tools.lidar_photogrammetry import (
+        compile_volumetric_scan_manifest, export_volumetric_scan_bundle, 
+        compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, 
+        evaluate_volumetric_scan_qa
+    )
+except ImportError:
+    pass
+
+try:
+    from omni_director.tools.dark_room_cinema_v233 import build_v233_hud_assets
+except ImportError:
+    pass
+
 from omni_director.presets import (
     CURATED_PRESETS,
     DOMAIN_ARCHETYPES,
@@ -118,6 +148,15 @@ from omni_director.presets import (
     get_preset_bible,
 )
 from omni_director.schemas import (
+    PictureCarClassEnum,
+    MasterPictureCarManifest,
+    ScanModalityEnum,
+    VolumetricScanStatusEnum,
+    LidarPulseSpec,
+    PhotogrammetryOverlapSpec,
+    DigitalDoubleSpec,
+    SceneVolumetricScanSpec,
+    MasterVolumetricScanManifest,
     AcousticMaterialType,
     AcousticRoomImpulseResponse,
     ActionBeatSpec,
@@ -1319,9 +1358,34 @@ from omni_director.tools.otio_coherence import (
     reconcile_cross_department_conflicts,
 )
 
-__version__ = "2.32.0"
+__version__ = "2.33.0"
 
 __all__ = [
+    "PictureCarClassEnum",
+    "SceneConvoySpec",
+    "MasterPictureCarManifest",
+    "ScanModalityEnum",
+    "VolumetricScanStatusEnum",
+    "LidarPulseSpec",
+    "PhotogrammetryOverlapSpec",
+    "DigitalDoubleSpec",
+    "SceneVolumetricScanSpec",
+    "MasterVolumetricScanManifest",
+    "compile_picture_car_manifest",
+    "export_picture_car_bundle",
+    "compute_load_degraded_mu",
+    "compute_convoy_braking_distance_m",
+    "compute_min_safe_convoy_gap_m",
+    "evaluate_convoy_safety",
+    "compile_volumetric_scan_manifest",
+    "export_volumetric_scan_bundle",
+    "compute_point_cloud_density_m2",
+    "compute_cross_polarized_albedo_purity",
+    "evaluate_volumetric_scan_qa",
+    "get_domain_picture_car_profile",
+    "get_domain_volumetric_scan_profile",
+    "hydrate_picture_car_and_volumetric_scan_specs",
+    "build_v233_hud_assets",
     # Top-Level Runner & Config
     "DirectorPipeline",
     "OmniDirectorPipeline",

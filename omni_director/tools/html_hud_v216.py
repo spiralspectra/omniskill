@@ -1242,7 +1242,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'stuntsfx', name: 'Stunt Rigging & Practical SFX Physics HUD', dept: 'Prep', key: 'F6', fn: 'toggleV231StuntSfxHUD' },
       { id: 'attentionsaliency', name: 'Creative Attention, Visual Saliency & ABCD Hook HUD', dept: 'Delivery', key: 'F7', fn: 'toggleV231AttentionSaliencyHUD' },
       { id: 'storyboardlayers', name: 'Nano Banana Layer-Split & 2.5D Parallax Studio', dept: 'Color', key: 'F3', fn: 'toggleV232StoryboardLayersHUD' },
-      { id: 'postschedulecpm', name: 'Post-Production Critical-Path CPM & Suite Calendar', dept: 'Delivery', key: 'F10', fn: 'toggleV232PostScheduleCpmHUD' }
+      { id: 'postschedulecpm', name: 'Post-Production Critical-Path CPM & Suite Calendar', dept: 'Delivery', key: 'F10', fn: 'toggleV232PostScheduleCpmHUD' },
+      { id: 'picturecar', name: 'Picture Car Fleet & Rolling Roadblock HUD', dept: 'Safety', key: 'Shift+F2', fn: 'toggleV233PictureCarHUD' },
+      { id: 'volumetricscan', name: 'Volumetric LiDAR & Digital Double HUD', dept: 'VFX', key: 'Shift+F4', fn: 'toggleV233VolumetricScanHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

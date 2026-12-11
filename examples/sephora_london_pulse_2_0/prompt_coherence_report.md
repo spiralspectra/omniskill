@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — SEPHORA: London Pulse (Midnight Velvet)
 
-- **Benchmark Version**: `2.32.0`
+- **Benchmark Version**: `2.33.0`
 - **Variants Evaluated**: `12`
 - **Mean Baseline Score**: `93.11`
 - **Mean Winner Score**: `95.90` (`+2.79` pts lift)

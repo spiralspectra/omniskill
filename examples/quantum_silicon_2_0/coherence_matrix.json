@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 29,
+      "marker_count": 31,
       "total_frames_24fps": 240
     },
     {
@@ -331,12 +331,36 @@
       "expected_bound": "makespan <= target_window_hours & air_date_buffer_hours >= 24.0h & suite_cost <= aicp_post_budget_usd & on_schedule",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-24-PICTURE-CAR-STUNT-SPACING",
+      "pair": "kinetic_vs_stunt_rigging",
+      "status": "pass",
+      "source_spec": "master_picture_car (PM-FEAT-065)",
+      "target_spec": "master_stunt_sfx",
+      "delta_summary": "Picture Car tracking aligned",
+      "measured_value": "mu=0.84, max_braking=0.00m",
+      "expected_bound": "min_effective_mu >= 0.10, braking <= stunt_max_stopping, planned_gap >= min_safe_gap",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE",
+      "pair": "volumetric_vs_vfx_matchmove",
+      "status": "pass",
+      "source_spec": "master_volumetric_scan (PM-FEAT-066)",
+      "target_spec": "master_vfx_turnover / master_matchmove",
+      "delta_summary": "Volumetric scans aligned with VFX",
+      "measured_value": "density=354315.8, overlap=83.0%, rmse=0.60mm",
+      "expected_bound": "density>=5000, overlap>=75%, consent=True, rmse bounds",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "3d4e597505eaa29d6a5a011bb98b3cc80ccb117e49af9db1a2ef49dc8bd2ca11",
+  "otio_sha256": "64a76cd4561741e6feff6c18229d2d36b05489f817a583181b8e065d6b71b9aa",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=3d4e597505ea][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=64a76cd45617][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

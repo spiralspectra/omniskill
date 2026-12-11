@@ -1,10 +1,10 @@
 # Brand Safety Guardrails & Client Revision Patch Audit — `rev-01`
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `automotive_robotics`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `86365a039d572aa61cddfa0ecb563005d1419a868ec56f2fcd5ab39cfefb4482`
+- **Rollback Snapshot SHA-256**: `298b79f7a79fea4d8fea73baf321336937aed7df45ac1957bfcdd72cf0bb3ef2`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

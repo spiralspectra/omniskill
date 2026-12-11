@@ -1,6 +1,6 @@
 {
-  "version": "2.32.0",
-  "timestamp": "2026-12-10T11:31:39.512679+00:00",
+  "version": "2.33.0",
+  "timestamp": "2026-12-11T10:18:37.231314+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1264,6 +1264,54 @@
         "omni_director/telemetry.py",
         "omni_director/cli.py",
         "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-065",
+      "title": "Picture Car Fleet, Insert Trailer & Rolling Roadblock Logistics Engine",
+      "problem_statement": "Automotive, kinetic action, and location unit production managers lack a deterministic picture car convoy and insert trailer physics engine that computes load-degraded tire friction mu, braking distances under trailer payload (d = v*t_r + v^2/(2*mu*g)), Mode A static lock-off vs Mode B continuous convoy gap spacing, Highway Patrol Intermittent Traffic Control (ITC) permits, and stunt stopping-envelope reconciliation.",
+      "proposed_solution": "Implement PictureCarClassEnum, RollingRoadblockStatusEnum, TowingPayloadSpec, RollingRoadblockItcSpec, SceneConvoySpec, and MasterPictureCarManifest schemas (master_picture_car / scene.picture_car_spec); omni_director.tools.picture_car_logistics (compute_load_degraded_mu, compute_convoy_braking_distance_m, compute_min_safe_convoy_gap_m, evaluate_convoy_safety, compile_picture_car_manifest, export_picture_car_bundle exporting picture_car_manifest.json, convoy_spacing_physics.csv, insert_trailer_load_sheet.csv, and rolling_roadblock_itc.md); 6-domain calibration via get_domain_picture_car_profile(); [PICTURE_CAR: ...] prompt stripping & compliance; OTIO CHK-24-PICTURE-CAR-STUNT-SPACING; and the Dark-Room Cinema Animatic v2.33.0 Picture Car Fleet HUD (#modal-picture-car, #btn-picture-car-animatic, #picture-car-convoy-svg, Command Palette 'picturecar', hotkey 'Shift+F2').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/picture_car_logistics.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v233.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-066",
+      "title": "Volumetric LiDAR Scanning, Photogrammetry & Digital Double Acquisition Engine",
+      "problem_statement": "VFX supervisors, virtual production TDs, and digital-double producers lack a deterministic terrestrial/UAV LiDAR point-cloud density engine, cross-polarized photogrammetry specular-suppression and >=75% overlap QA gate, Mode A (<=3.5mm) vs Mode B (<=2.0mm) corridor registration RMSE verifier, and C2PA/likeness consent-locked 4D LightStage digital-double turnover.",
+      "proposed_solution": "Implement ScanModalityEnum, VolumetricScanStatusEnum, LidarPulseSpec, PhotogrammetryOverlapSpec, DigitalDoubleSpec, SceneVolumetricScanSpec, and MasterVolumetricScanManifest schemas (master_volumetric_scan / scene.volumetric_scan_spec); omni_director.tools.lidar_photogrammetry (compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, evaluate_volumetric_scan_qa, compile_volumetric_scan_manifest, export_volumetric_scan_bundle exporting volumetric_scan_manifest.json, point_cloud_density_matrix.csv, cross_polarized_albedo.md, and digital_double_turnover.csv); 6-domain calibration via get_domain_volumetric_scan_profile(); [VOLUMETRIC_SCAN: ...] prompt stripping & compliance; OTIO CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE; and the Dark-Room Cinema Animatic v2.33.0 Volumetric LiDAR HUD (#modal-volumetric-scan, #btn-volumetric-animatic, #lidar-point-cloud-svg, Command Palette 'volumetricscan', hotkey 'Shift+F4').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/lidar_photogrammetry.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v233.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
         "omni_director/__init__.py"
       ],
       "priority": "P0",

@@ -1,6 +1,6 @@
 # Product Council Audit Report: Artisanal Japanese Culinary Ceremonial M
 
-**Version**: 2.32.0 | **Timestamp**: `2026-12-10T11:31:50.215863+00:00`
+**Version**: 2.33.0 | **Timestamp**: `2026-12-11T10:18:52.725290+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 97 | FDE review completed with score 25.0/25.0. 97 findings. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 98 | FDE review completed with score 25.0/25.0. 98 findings. |
 | `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 80 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
 | `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 60 | Strategist review completed with score 25.0/25.0 (Domain: culinary_asmr). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 104 | UX Designer review completed with score 25.0/25.0. |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 107 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -82,13 +82,14 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (2 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=6).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (2 cues, max_wpm=150.0, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=b4b77834f560..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=8c2ba7dac612..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **video_model_matrix_compliance**: Video model verified as gemini-omni-1.1-flash-preview.
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (2 job(s), 2026 Model Matrix compliant, overall_qa_score=98.3, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-9420e23f89, 10 board(s), domain=culinary_asmr).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-a94328b3e4d6, assets=14 with 64-char SHA-256 digests, cpls=9).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=2, scene_profiles=2, monotonic_keyframes=8).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-86b16c80, scene_scopes=2, mean_dE2000=1.51).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-79532552, oxum=844526.242, entries=242 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-98c8d251, oxum=872421.250, entries=250 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Culinary Asmr Sanctuary, solar_points=15, peak=115.9kW, gen=166.7kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=27, min_clearance=1.92m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=2, rmse_px=0.369, solve_passed=True).
@@ -140,7 +141,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=200.0 Mbps <= 250.0 Mbps, assets=14, cpls=9).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=2.50, EV jump ceiling=0.60 stops, mean_dE2000=1.51).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-79532552, oxum=844526.242, artifacts=242).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-98c8d251, oxum=872421.250, artifacts=250).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Culinary Asmr Sanctuary, solar_points=15, peak=115.9kW, gen=166.7kVA, max_dBA=22.3<=28.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=27, min_clearance=1.92m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=2, rmse_px=0.369, solve_passed=True).
@@ -194,7 +195,7 @@
 - [INFO] **audit_report_temporal_identity_and_crew_payroll_compliance**: Bundle audit_reports verified temporal_identity_compliant=True and crew_payroll_compliant=True across 2 scene(s).
 - [INFO] **audit_report_packshot_and_production_finance_compliance**: Bundle audit_reports verified packshot_lookdev_compliant=True and production_finance_compliant=True across 2 scene(s).
 - [INFO] **audit_report_stunt_sfx_and_attention_saliency_compliance**: Bundle audit_reports verified stunt_sfx_compliant=True and attention_saliency_compliant=True across 2 scene(s).
-- [INFO] **audit_report_storyboard_layers_and_post_schedule_compliance**: Bundle audit_reports verified storyboard_layers_compliant=True and post_schedule_compliant=True across 2 scene(s).
+- [INFO] **audit_report_all_features_compliance**: Bundle audit_reports verified compliant=True across 2 scene(s).
 
 ### COUNCIL-STRATEGIST
 - [INFO] **domain_color_grading**: Deterministic ASC CDL look preset aligned: 'ColorLookPreset.KODAK_5219_VISION3' for domain 'culinary_asmr'.
@@ -231,7 +232,7 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'culinary_asmr' (profile=ST_2067_50_ProRes, cpls=9, deduplicated_picture_reuse_pct=88.9%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'culinary_asmr' (register=WHISPER_ASMR, music_duck=-12.0 dB, ad_ducking_kfs=8).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'culinary_asmr' (std=rec709_24, dE2000<=2.50, EV<=0.60).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-10).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'culinary_asmr' (retention_tier=agency_90_day, rights_expiry=2027-03-11).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'culinary_asmr' (env=soundstage_controlled, permit=exempt_private_stage, ceiling=28.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'culinary_asmr' (up_axis=Y, min_stage_clearance_m=1.92m >= 0.35m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'culinary_asmr' (shutter=standard_cmos_7ms, rmse=0.369px <= 0.65px).
@@ -344,6 +345,7 @@
 - [INFO] **animatic_hotkeys_packshot_finance**: Product Packshot Scale, OCR & PBR LookDev HUD [F2], Production Finance, 50/25/25 Cashflow & Tax Rebate HUD [F4] global keyboard hotkeys verified (v230).
 - [INFO] **animatic_hotkeys_stunt_attention**: Stunt Rigging, Practical SFX Physics & WLL HUD [F6], Creative Attention, Visual Saliency & ABCD Hook QA HUD [F7] global keyboard hotkeys verified (v231).
 - [INFO] **animatic_hotkeys_layers_post_cpm**: Nano Banana Multi-Layer Storyboard & Parallax HUD [F3], Post-Production CPM Finishing Schedule HUD [F10] global keyboard hotkeys verified (v232).
+- [INFO] **animatic_hotkeys_picture_car_volumetric**: Picture Car Fleet & Rolling Roadblock HUD [Shift+F2], Volumetric LiDAR & Digital Double HUD [Shift+F4] global keyboard hotkeys verified (v233).
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($158,002.24 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (2/2 >= 30.0px, blocked=0).
 - [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
@@ -363,6 +365,8 @@
 - [INFO] **ux_attention_saliency_readiness**: Creative Attention, Visual Saliency & ABCD UX telemetry verified (fixations=4, hook=89.9, brand_fix=36.0%, clutter=35.9, saccade=0.00).
 - [INFO] **ux_storyboard_layers_readiness**: Multi-Layer Storyboard & Parallax UX telemetry verified (planes=10, alpha=95.2, halo=0.68%, parallax=4.53%/s).
 - [INFO] **ux_post_schedule_cpm_readiness**: Post-Production CPM Finishing Schedule UX telemetry verified (tasks=12, crit=9, makespan=67.0h/144.0h, buffer=+77.0h).
+- [INFO] **ux_picture_car_readiness**: Picture Car Fleet UX telemetry verified.
+- [INFO] **ux_volumetric_scan_readiness**: Volumetric Scan UX telemetry verified.
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -434,3 +438,5 @@
 | `PM-FEAT-062` | **P1** | `implemented` | **Pre-Flight Creative Attention, Visual Saliency & ABCD Hook-Retention QA Engine**: Implement AttentionPlatformBenchmarkEnum, SaliencyFocusZoneEnum, AttentionPretestVerdictEnum, SaliencyFixationPointSpec, AbcdScorecardSpec, SceneAttentionSaliencySpec, and MasterAttentionSaliencyManifest schemas (master_attention_saliency / scene.attention_saliency_spec); omni_director.tools.attention_saliency_qa (compute_first_3s_hook_score, compute_saccade_jump_norm, compute_cognitive_clutter_index, evaluate_abcd_pillars, format_attention_saliency_token, compile_attention_saliency_manifest, export_attention_saliency_json, export_saliency_fixation_csv, export_abcd_hook_scorecard_csv, export_creative_attention_markdown, export_attention_saliency_bundle); 6-domain calibration via get_domain_attention_saliency_profile(); [ATTENTION_QA: ...] telemetry token stripping; OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check; and the Creative Attention & Visual Saliency QA HUD (#modal-attention-saliency, #btn-attention-saliency-animatic, #attention-saliency-svg, hotkey 'F7'). | `omni_director/schemas.py`, `omni_director/tools/attention_saliency_qa.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v231.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
 | `PM-FEAT-063` | **P0** | `implemented` | **Nano Banana Multi-Layer Storyboard Decomposition, Alpha-Cutout Matte Masks & Editable-SVG Parallax Engine**: Implement StoryboardLayerRoleEnum, AlphaMatteModeEnum, LayerSplitClearanceEnum, StoryboardLayerPlaneSpec, SceneStoryboardLayerSplitSpec, and MasterStoryboardLayersManifest schemas (master_storyboard_layers / scene.storyboard_layers_spec); omni_director.tools.storyboard_layer_split (compute_alpha_edge_integrity, compute_parallax_displacement_pct, validate_z_plane_monotonicity, format_storyboard_layers_token, compile_storyboard_layers_manifest, export_storyboard_layer_stack_json, export_layer_matte_inventory_csv, export_layered_storyboard_svg, export_layer_split_comp_brief_md, export_storyboard_layers_bundle); 6-domain calibration via get_domain_storyboard_layers_profile(); [STORYBOARD_LAYERS: ...] telemetry token stripping; OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check; and the Multi-Layer Storyboard & Parallax HUD (#modal-storyboard-layers, #btn-storyboard-layers-animatic, #storyboard-layers-parallax-svg, Command Palette 'storyboardlayers', hotkey 'F3'). | `omni_director/schemas.py`, `omni_director/tools/storyboard_layer_split.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v232.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
 | `PM-FEAT-064` | **P0** | `implemented` | **Post-Production Critical-Path Scheduler (CPM), Finishing Suite Booking & Broadcast Air-Date Countdown Engine**: Implement PostMilestoneStageEnum, PostSuiteTypeEnum, PostScheduleStatusEnum, PostTaskNodeSpec, ScenePostFinishingSpec, and MasterPostScheduleCpmManifest schemas (master_post_schedule_cpm / scene.post_finishing_spec); omni_director.tools.post_schedule_cpm (solve_cpm_dag, compute_suite_rush_surcharge_usd, format_post_schedule_token, compile_post_schedule_manifest, export_post_schedule_json, export_post_critical_path_csv, export_finishing_suite_bookings_ics, export_post_production_calendar_md, export_post_schedule_bundle); 6-domain calibration via get_domain_post_schedule_profile(); [POST_CPM: ...] telemetry token stripping; OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check; and the Post-Production CPM Finishing Schedule HUD (#modal-post-schedule-cpm, #btn-post-schedule-cpm-animatic, #post-schedule-cpm-svg, Command Palette 'postschedulecpm', hotkey 'F10'). | `omni_director/schemas.py`, `omni_director/tools/post_schedule_cpm.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v232.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/tools/__init__.py`, `omni_director/__init__.py` |
+| `PM-FEAT-065` | **P0** | `implemented` | **Picture Car Fleet, Insert Trailer & Rolling Roadblock Logistics Engine**: Implement PictureCarClassEnum, RollingRoadblockStatusEnum, TowingPayloadSpec, RollingRoadblockItcSpec, SceneConvoySpec, and MasterPictureCarManifest schemas (master_picture_car / scene.picture_car_spec); omni_director.tools.picture_car_logistics (compute_load_degraded_mu, compute_convoy_braking_distance_m, compute_min_safe_convoy_gap_m, evaluate_convoy_safety, compile_picture_car_manifest, export_picture_car_bundle exporting picture_car_manifest.json, convoy_spacing_physics.csv, insert_trailer_load_sheet.csv, and rolling_roadblock_itc.md); 6-domain calibration via get_domain_picture_car_profile(); [PICTURE_CAR: ...] prompt stripping & compliance; OTIO CHK-24-PICTURE-CAR-STUNT-SPACING; and the Dark-Room Cinema Animatic v2.33.0 Picture Car Fleet HUD (#modal-picture-car, #btn-picture-car-animatic, #picture-car-convoy-svg, Command Palette 'picturecar', hotkey 'Shift+F2'). | `omni_director/schemas.py`, `omni_director/tools/picture_car_logistics.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v233.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-066` | **P0** | `implemented` | **Volumetric LiDAR Scanning, Photogrammetry & Digital Double Acquisition Engine**: Implement ScanModalityEnum, VolumetricScanStatusEnum, LidarPulseSpec, PhotogrammetryOverlapSpec, DigitalDoubleSpec, SceneVolumetricScanSpec, and MasterVolumetricScanManifest schemas (master_volumetric_scan / scene.volumetric_scan_spec); omni_director.tools.lidar_photogrammetry (compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, evaluate_volumetric_scan_qa, compile_volumetric_scan_manifest, export_volumetric_scan_bundle exporting volumetric_scan_manifest.json, point_cloud_density_matrix.csv, cross_polarized_albedo.md, and digital_double_turnover.csv); 6-domain calibration via get_domain_volumetric_scan_profile(); [VOLUMETRIC_SCAN: ...] prompt stripping & compliance; OTIO CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE; and the Dark-Room Cinema Animatic v2.33.0 Volumetric LiDAR HUD (#modal-volumetric-scan, #btn-volumetric-animatic, #lidar-point-cloud-svg, Command Palette 'volumetricscan', hotkey 'Shift+F4'). | `omni_director/schemas.py`, `omni_director/tools/lidar_photogrammetry.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v233.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |

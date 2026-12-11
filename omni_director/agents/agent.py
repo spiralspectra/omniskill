@@ -574,6 +574,8 @@ def synthesize_custom_bible(
         "master_stunt_sfx",
         "master_attention_saliency",
         "master_storyboard_layers",
+        "master_picture_car",
+        "master_volumetric_scan",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -607,6 +609,8 @@ def synthesize_custom_bible(
             "stunt_sfx_spec",
             "attention_saliency_spec",
             "storyboard_layers_spec",
+            "picture_car_spec",
+            "volumetric_scan_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -1828,6 +1832,49 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_post_schedule_cpm, "tasks", None))
     )
 
+    # PM-FEAT-065 & PM-FEAT-066: Picture Car Fleet & Volumetric LiDAR/Photogrammetry Backfill
+    _pic_pre = getattr(bible, "master_picture_car", None)
+    _pic_missing_pre = _pic_pre is None or not getattr(_pic_pre, "scene_specs", None)
+    _vol_pre = getattr(bible, "master_volumetric_scan", None)
+    _vol_missing_pre = _vol_pre is None or not getattr(_vol_pre, "scene_specs", None)
+    if _pic_missing_pre or _vol_missing_pre:
+        if _pic_missing_pre:
+            bible.master_picture_car = None
+        if _vol_missing_pre:
+            bible.master_volumetric_scan = None
+        hydrate_v233_fn = getattr(_presets_mod, "hydrate_picture_car_and_volumetric_scan_specs", None)
+        if callable(hydrate_v233_fn):
+            hydrate_v233_fn(bible)
+    _cur_pic = getattr(bible, "master_picture_car", None)
+    if _cur_pic is not None:
+        pic_specs = list(getattr(_cur_pic, "scene_specs", None) or [])
+        pic_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in pic_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "picture_car_spec", None):
+                matched_pic = pic_by_sc.get(sc_num) or (pic_specs[idx - 1] if len(pic_specs) >= idx else None)
+                if matched_pic is not None:
+                    sc.picture_car_spec = matched_pic.model_copy(deep=True)
+    _cur_vol = getattr(bible, "master_volumetric_scan", None)
+    if _cur_vol is not None:
+        vol_specs = list(getattr(_cur_vol, "scene_specs", None) or [])
+        vol_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in vol_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "volumetric_scan_spec", None):
+                matched_vol = vol_by_sc.get(sc_num) or (vol_specs[idx - 1] if len(vol_specs) >= idx else None)
+                if matched_vol is not None:
+                    sc.volumetric_scan_spec = matched_vol.model_copy(deep=True)
+    _pic_or_vol_hydrated = (
+        _pic_missing_pre
+        and getattr(bible, "master_picture_car", None) is not None
+        and bool(getattr(bible.master_picture_car, "scene_specs", None))
+    ) or (
+        _vol_missing_pre
+        and getattr(bible, "master_volumetric_scan", None) is not None
+        and bool(getattr(bible.master_volumetric_scan, "scene_specs", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -1864,6 +1911,7 @@ def _backfill_production_specs(
         or _pk_or_fin_hydrated
         or _stunt_or_attn_hydrated
         or _layers_or_post_hydrated
+        or _pic_or_vol_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -4554,6 +4602,24 @@ class DirectorPipeline:
             else True
         )
 
+
+        # PM-FEAT-065 & PM-FEAT-066 telemetry metrics (all 12 canonical SAFE_KEYS)
+        pc_manifest = getattr(bible, "master_picture_car", None)
+        picture_car_token = str(getattr(pc_manifest, "picture_car_token", "") or "").strip() if pc_manifest else ""
+        convoy_max_speed_mps = round(float(getattr(pc_manifest, "convoy_max_speed_mps", 0.0) or 0.0), 2) if pc_manifest else 0.0
+        trailer_payload_kg = round(float(getattr(pc_manifest, "trailer_payload_kg", 0.0) or 0.0), 2) if pc_manifest else 0.0
+        picture_car_braking_dist_m = round(float(getattr(pc_manifest, "max_braking_distance_m", 0.0) or 0.0), 2) if pc_manifest else 0.0
+        itc_clearance_passed = bool(getattr(pc_manifest, "itc_clearance_passed", True)) if pc_manifest else True
+        picture_car_cleared = bool(getattr(pc_manifest, "picture_car_cleared", True)) if pc_manifest else True
+
+        vs_manifest = getattr(bible, "master_volumetric_scan", None)
+        volumetric_scan_token = str(getattr(vs_manifest, "volumetric_scan_token", "") or "").strip() if vs_manifest else ""
+        lidar_mean_density_m2 = round(float(getattr(vs_manifest, "lidar_mean_density_m2", 0.0) or 0.0), 2) if vs_manifest else 0.0
+        photogrammetry_overlap_pct = round(float(getattr(vs_manifest, "photogrammetry_overlap_pct", 0.0) or 0.0), 2) if vs_manifest else 0.0
+        lidar_max_rmse_mm = round(float(getattr(vs_manifest, "lidar_max_rmse_mm", 0.0) or 0.0), 2) if vs_manifest else 0.0
+        digital_doubles_count = int(getattr(vs_manifest, "digital_doubles_count", 0) or 0) if vs_manifest else 0
+        volumetric_scan_cleared = bool(getattr(vs_manifest, "volumetric_scan_cleared", True)) if vs_manifest else True
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4713,6 +4779,18 @@ class DirectorPipeline:
             "post_air_date_buffer_hours": post_air_date_buffer_hours,
             "post_rush_overtime_usd": post_rush_overtime_usd,
             "post_schedule_cleared": post_schedule_cleared,
+            "picture_car_token": picture_car_token,
+            "convoy_max_speed_mps": convoy_max_speed_mps,
+            "trailer_payload_kg": trailer_payload_kg,
+            "picture_car_braking_dist_m": picture_car_braking_dist_m,
+            "itc_clearance_passed": itc_clearance_passed,
+            "picture_car_cleared": picture_car_cleared,
+            "volumetric_scan_token": volumetric_scan_token,
+            "lidar_mean_density_m2": lidar_mean_density_m2,
+            "photogrammetry_overlap_pct": photogrammetry_overlap_pct,
+            "lidar_max_rmse_mm": lidar_max_rmse_mm,
+            "digital_doubles_count": digital_doubles_count,
+            "volumetric_scan_cleared": volumetric_scan_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

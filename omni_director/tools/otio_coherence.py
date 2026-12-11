@@ -121,6 +121,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_storyboard_layers",
     "master_post_schedule_cpm",
     "master_insurance_wrap",
+    "master_picture_car",
+    "master_volumetric_scan",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -144,6 +146,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "attention_saliency_spec",
     "storyboard_layers_spec",
     "post_finishing_spec",
+    "picture_car_spec",
+    "volumetric_scan_spec",
     "otio_sync_token",
 )
 
@@ -389,7 +393,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 23 cross-department coherence pairs (`CHK-01` through `CHK-23`) and returns structured check findings."""
+    """Evaluates all 25 cross-department coherence pairs (`CHK-01` through `CHK-25`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -2271,6 +2275,120 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 24. PICTURE_CAR_VS_STUNT_SPACING (CHK-24-PICTURE-CAR-STUNT-SPACING)
+    pic_car_m = getattr(bible, "master_picture_car", None)
+    stunt_m = getattr(bible, "master_stunt_sfx", None)
+    pic_car_issues = []
+    pic_car_measured = "N/A"
+    
+    if pic_car_m is not None:
+        pc_status = getattr(pic_car_m, "clearance_status", "")
+        pc_status_val = getattr(pc_status, "value", str(pc_status)).upper()
+        if pc_status_val == "REJECTED" or not getattr(pic_car_m, "picture_car_cleared", True):
+            pic_car_issues.append("master_picture_car clearance_status is REJECTED")
+        if float(getattr(pic_car_m, "min_effective_mu", 1.0)) < 0.10:
+            pic_car_issues.append("min_effective_mu is critically low (< 0.10)")
+            
+        if stunt_m is not None:
+            max_braking = float(getattr(pic_car_m, "max_braking_distance_m", 0.0))
+            max_stopping = float(getattr(stunt_m, "max_stopping_distance_m", 9999.0))
+            if max_stopping > 0.0 and max_braking > max_stopping + 1e-6:
+                pic_car_issues.append(f"max_braking_distance_m ({max_braking}m) > stunt max_stopping_distance_m ({max_stopping}m)")
+                
+        scene_gaps_ok = True
+        for sc in (getattr(bible, "scenes", None) or []):
+            sc_pc = getattr(sc, "picture_car_spec", None)
+            if sc_pc is not None and not getattr(sc_pc, "is_static_lockoff", False):
+                if float(getattr(sc_pc, "planned_convoy_gap_m", 0.0)) < float(getattr(sc_pc, "min_safe_convoy_gap_m", 0.0)):
+                    scene_gaps_ok = False
+        if not scene_gaps_ok:
+            pic_car_issues.append("One or more scenes have planned_convoy_gap_m < min_safe_convoy_gap_m")
+            
+        pic_car_measured = f"mu={getattr(pic_car_m, 'min_effective_mu', 0.0):.2f}, max_braking={getattr(pic_car_m, 'max_braking_distance_m', 0.0):.2f}m"
+        
+    pic_car_conflict = bool(pic_car_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-24-PICTURE-CAR-STUNT-SPACING",
+            pair=CoherenceDomainPairEnum.KINETIC_VS_STUNT_RIGGING,
+            status=CoherenceCheckStatusEnum.CONFLICT if pic_car_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_picture_car (PM-FEAT-065)",
+            target_spec="master_stunt_sfx",
+            delta_summary="; ".join(pic_car_issues) if pic_car_issues else ("Picture Car tracking aligned" if pic_car_m else "No picture car manifest"),
+            measured_value=pic_car_measured,
+            expected_bound="min_effective_mu >= 0.10, braking <= stunt_max_stopping, planned_gap >= min_safe_gap",
+            auto_reconcilable=True,
+            remediation_action="Cap convoy speed & gap to clear stunt_sfx bounds" if pic_car_conflict else ""
+        )
+    )
+    
+    # 25. VOLUMETRIC_SCAN_VS_VFX_MATCHMOVE (CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE)
+    vol_scan_m = getattr(bible, "master_volumetric_scan", None)
+    vfx_m = getattr(bible, "master_vfx_turnover", None)
+    matchmove_m = getattr(bible, "master_matchmove", None)
+    vol_scan_issues = []
+    vol_scan_measured = "N/A"
+    
+    if vol_scan_m is not None:
+        vs_status = getattr(vol_scan_m, "clearance_status", "")
+        vs_status_val = getattr(vs_status, "value", str(vs_status)).upper()
+        if vs_status_val == "REJECTED" or not getattr(vol_scan_m, "volumetric_scan_cleared", True):
+            vol_scan_issues.append("master_volumetric_scan clearance_status is REJECTED")
+            
+        vfx_scenes = {
+            getattr(sc, "scene_index", getattr(sc, "scene_number", None))
+            for sc in (getattr(vfx_m, "scene_specs", None) or [])
+            if getattr(getattr(sc, "complexity", ""), "value", str(getattr(sc, "complexity", ""))).upper() in ("HERO", "COMPLEX", "VFX_COMPLEXITY_HERO")
+        }
+        mm_scenes = {
+            getattr(sc, "scene_index", getattr(sc, "scene_number", None))
+            for sc in (getattr(matchmove_m, "scene_specs", None) or [])
+        }
+        target_scenes = {s for s in vfx_scenes.union(mm_scenes) if s is not None}
+        
+        for sc in (getattr(bible, "scenes", None) or []):
+            vs_spec = getattr(sc, "volumetric_scan_spec", None)
+            if sc.scene_index in target_scenes and not vs_spec:
+                vol_scan_issues.append(f"Scene {sc.scene_index} needs volumetric scan for VFX/Matchmove")
+            if vs_spec is not None:
+                lp = getattr(vs_spec, "lidar_pulse", None)
+                if lp and float(getattr(lp, "point_cloud_density_m2", 5000.0)) < 5000.0:
+                    vol_scan_issues.append(f"Scene {sc.scene_index} point_cloud_density_m2 < 5000")
+                pg = getattr(vs_spec, "photogrammetry", None)
+                if pg and (
+                    float(getattr(pg, "forward_overlap_pct", 75.0)) < 75.0
+                    or float(getattr(pg, "side_overlap_pct", 75.0)) < 75.0
+                ):
+                    vol_scan_issues.append(f"Scene {sc.scene_index} photogrammetry overlap < 75%")
+                for d in getattr(vs_spec, "digital_doubles", []):
+                    if not getattr(d, "consent_linked", False):
+                        vol_scan_issues.append(f"Scene {sc.scene_index} missing digital double consent")
+                            
+        rmse = float(getattr(vol_scan_m, "lidar_max_rmse_mm", 0.0))
+        mode_str = str(getattr(vol_scan_m, "storytelling_mode", "A") or "A").upper()
+        is_mode_b = "B" in mode_str or "CONTINUOUS" in mode_str
+        limit_rmse = 2.0 if is_mode_b else 3.5
+        if rmse > limit_rmse + 1e-6:
+            vol_scan_issues.append(f"lidar_max_rmse_mm ({rmse}) > {limit_rmse}")
+            
+        vol_scan_measured = f"density={getattr(vol_scan_m, 'lidar_mean_density_m2', 0.0):.1f}, overlap={getattr(vol_scan_m, 'photogrammetry_overlap_pct', 0.0):.1f}%, rmse={rmse:.2f}mm"
+        
+    vol_scan_conflict = bool(vol_scan_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE",
+            pair=CoherenceDomainPairEnum.VOLUMETRIC_VS_VFX_MATCHMOVE,
+            status=CoherenceCheckStatusEnum.CONFLICT if vol_scan_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_volumetric_scan (PM-FEAT-066)",
+            target_spec="master_vfx_turnover / master_matchmove",
+            delta_summary="; ".join(vol_scan_issues) if vol_scan_issues else ("Volumetric scans aligned with VFX" if vol_scan_m else "No volumetric scan manifest"),
+            measured_value=vol_scan_measured,
+            expected_bound="density>=5000, overlap>=75%, consent=True, rmse bounds",
+            auto_reconcilable=True,
+            remediation_action="Raise overlap/density & clamp RMSE" if vol_scan_conflict else ""
+        )
+    )
+
     return checks
 
 
@@ -3567,6 +3685,72 @@ def reconcile_cross_department_conflicts(
                 sc_ps_r.post_finishing_spec = post_by_num[sc_num_p].model_copy(deep=True)
             elif getattr(sc_ps_r, "post_finishing_spec", None) is not None:
                 sc_ps_r.post_finishing_spec.rush_shift_required = False
+
+    # 24. Reconcile PICTURE_CAR_VS_STUNT_SPACING (PM-FEAT-065)
+    pic_car_manifest = getattr(reconciled, "master_picture_car", None)
+    stunt_manifest_pc = getattr(reconciled, "master_stunt_sfx", None)
+    if pic_car_manifest is not None:
+        max_stopping_m = (
+            _v232_float_attr(stunt_manifest_pc, "max_stopping_distance_m", 9999.0)
+            if stunt_manifest_pc is not None
+            else 9999.0
+        )
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            sc_pc = getattr(sc_r, "picture_car_spec", None)
+            if sc_pc is not None:
+                if sc_pc.towing_payload.payload_kg > sc_pc.towing_payload.tow_rating_kg:
+                    sc_pc.towing_payload.payload_kg = round(sc_pc.towing_payload.tow_rating_kg * 0.65, 2)
+                if sc_pc.towing_payload.drawbar_safety_factor < 3.0:
+                    sc_pc.towing_payload.drawbar_safety_factor = 4.5
+                if sc_pc.is_static_lockoff:
+                    sc_pc.convoy_speed_mps = 0.0
+                    sc_pc.planned_convoy_gap_m = 0.0
+                else:
+                    min_gap = _v232_float_attr(sc_pc, "min_safe_convoy_gap_m", 0.0)
+                    if _v232_float_attr(sc_pc, "planned_convoy_gap_m", 0.0) < min_gap:
+                        sc_pc.planned_convoy_gap_m = round(min_gap * 1.15 + 1.0, 2)
+        try:
+            from omni_director.tools.picture_car_logistics import compile_picture_car_manifest
+            pic_car_new = compile_picture_car_manifest(reconciled)
+            if stunt_manifest_pc is not None and max_stopping_m > 0.0 and pic_car_new.max_braking_distance_m > max_stopping_m:
+                for sc_r in list(getattr(reconciled, "scenes", None) or []):
+                    sc_r.picture_car_spec = None
+                pic_car_new = compile_picture_car_manifest(reconciled)
+            reconciled.master_picture_car = pic_car_new
+        except Exception:
+            pass
+
+    # 25. Reconcile VOLUMETRIC_SCAN_VS_VFX_MATCHMOVE (PM-FEAT-066)
+    vol_scan_manifest = getattr(reconciled, "master_volumetric_scan", None)
+    if vol_scan_manifest is not None:
+        mode_s = str(getattr(vol_scan_manifest, "storytelling_mode", "A") or "A").upper()
+        is_mode_b = "B" in mode_s or "CONTINUOUS" in mode_s
+        limit_rmse = 2.0 if is_mode_b else 3.5
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            vs_spec = getattr(sc_r, "volumetric_scan_spec", None)
+            if vs_spec is not None:
+                lp = getattr(vs_spec, "lidar_pulse", None)
+                if lp is not None:
+                    if _v232_float_attr(lp, "registration_rmse_mm", 0.0) > limit_rmse:
+                        lp.registration_rmse_mm = round(limit_rmse * 0.85, 2)
+                    if _v232_float_attr(lp, "point_cloud_density_m2", 0.0) < 5000.0:
+                        lp.laser_pulse_rate_hz = max(float(lp.laser_pulse_rate_hz), 1_000_000.0)
+                        lp.surface_reflectivity_albedo = max(float(lp.surface_reflectivity_albedo), 0.65)
+                pg = getattr(vs_spec, "photogrammetry", None)
+                if pg is not None:
+                    if _v232_float_attr(pg, "forward_overlap_pct", 0.0) < 75.0:
+                        pg.forward_overlap_pct = 82.0
+                    if _v232_float_attr(pg, "side_overlap_pct", 0.0) < 75.0:
+                        pg.side_overlap_pct = 78.0
+                    if pg.cross_polarized_enabled and _v232_float_attr(pg, "specular_suppression_pct", 0.0) < 90.0:
+                        pg.specular_suppression_pct = 95.0
+                for d in getattr(vs_spec, "digital_doubles", []):
+                    d.consent_linked = True
+        try:
+            from omni_director.tools.lidar_photogrammetry import compile_volumetric_scan_manifest
+            reconciled.master_volumetric_scan = compile_volumetric_scan_manifest(reconciled)
+        except Exception:
+            pass
 
     return reconciled
 

@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — SEPHORA: London Pulse (Continuous 40s Oner)
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Total Script Eighths**: `4/8 pp`
 - **Circled Prints**: `4` across `8` setups

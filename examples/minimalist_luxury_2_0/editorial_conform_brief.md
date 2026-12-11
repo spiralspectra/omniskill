@@ -1,6 +1,6 @@
 # Online Editorial Conform & Multi-Channel Trafficking Brief — `LUXF6958170H`
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Ad-ID Root**: `LUXF6958170H`
 - **Broadcast Leader**: Head Slate `00:59:50:00` | 2-Pop `00:59:58:00` | FFOA `01:00:00:00`

@@ -1,0 +1,76 @@
+{
+  "picture_car_token": "PICCAR-851EB03B8766",
+  "domain_archetype": "automotive_robotics",
+  "storytelling_mode": "A",
+  "fleet_unit_count": 2,
+  "convoy_max_speed_mps": 17.25,
+  "max_braking_distance_m": 32.45,
+  "trailer_payload_kg": 2450.0,
+  "min_effective_mu": 0.7575,
+  "itc_clearance_passed": true,
+  "picture_car_cleared": true,
+  "clearance_status": "CLEARED",
+  "roadblock_itc": {
+    "itc_required": true,
+    "permit_authority": "CHP Film Media Unit / Municipal DOT",
+    "escort_motor_units": 4,
+    "lockup_window_minutes": 18.0,
+    "closure_corridor_km": 3.4,
+    "itc_radio_channel": "CH-14 ITC / Precision Driver",
+    "clearance_status": "CLEARED"
+  },
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "picture_car_class": "CAMERA_TRACKING_ARM_CAR",
+      "is_static_lockoff": false,
+      "convoy_speed_mps": 16.5,
+      "reaction_time_sec": 0.72,
+      "effective_friction_mu": 0.7575,
+      "braking_distance_m": 30.2,
+      "min_safe_convoy_gap_m": 34.75,
+      "planned_convoy_gap_m": 43.0,
+      "mode_b_continuous_lock": false,
+      "towing_payload": {
+        "tow_vehicle_model": "Ford F-450 Super Duty Process Tractor",
+        "trailer_type": "Low-Loader Hydro-Drop Insert Trailer",
+        "payload_kg": 2450.0,
+        "tow_rating_kg": 6800.0,
+        "gross_combined_weight_kg": 6950.0,
+        "base_friction_mu": 0.78,
+        "effective_friction_mu": 0.7575,
+        "tongue_weight_pct": 12.5,
+        "drawbar_safety_factor": 5.2
+      },
+      "clearance_status": "CLEARED",
+      "prompt_token": "[PICTURE_CAR: class=CAMERA_TRACKING_ARM_CAR | v=16.5m/s | mu=0.76 | brake=30.2m | gap=43.0m]"
+    },
+    {
+      "scene_index": 2,
+      "picture_car_class": "CAMERA_TRACKING_ARM_CAR",
+      "is_static_lockoff": false,
+      "convoy_speed_mps": 17.25,
+      "reaction_time_sec": 0.72,
+      "effective_friction_mu": 0.7575,
+      "braking_distance_m": 32.45,
+      "min_safe_convoy_gap_m": 37.32,
+      "planned_convoy_gap_m": 46.04,
+      "mode_b_continuous_lock": false,
+      "towing_payload": {
+        "tow_vehicle_model": "Ford F-450 Super Duty Process Tractor",
+        "trailer_type": "Low-Loader Hydro-Drop Insert Trailer",
+        "payload_kg": 2450.0,
+        "tow_rating_kg": 6800.0,
+        "gross_combined_weight_kg": 6950.0,
+        "base_friction_mu": 0.78,
+        "effective_friction_mu": 0.7575,
+        "tongue_weight_pct": 12.5,
+        "drawbar_safety_factor": 5.2
+      },
+      "clearance_status": "CLEARED",
+      "prompt_token": "[PICTURE_CAR: class=CAMERA_TRACKING_ARM_CAR | v=17.2m/s | mu=0.76 | brake=32.5m | gap=46.0m]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A automotive_robotics fleet calibrated across 2 scene(s); max speed 17.2 m/s, max braking 32.5 m, min mu 0.757."
+}

@@ -241,6 +241,20 @@ SAFE_KEYS = {
     "post_air_date_buffer_hours",
     "post_rush_overtime_usd",
     "post_schedule_cleared",
+    # PM-FEAT-065: Picture Car, Convoy Spacing & Insert Trailer Load Physics
+    "picture_car_token",
+    "convoy_max_speed_mps",
+    "trailer_payload_kg",
+    "picture_car_braking_dist_m",
+    "itc_clearance_passed",
+    "picture_car_cleared",
+    # PM-FEAT-066: Volumetric Scanning, LiDAR Density & Photogrammetry Digital Doubles
+    "volumetric_scan_token",
+    "lidar_mean_density_m2",
+    "photogrammetry_overlap_pct",
+    "lidar_max_rmse_mm",
+    "digital_doubles_count",
+    "volumetric_scan_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -597,6 +611,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "post_critical_path_gantt.csv",
     "finishing_suite_bookings.ics",
     "post_production_calendar.md",
+    # PM-FEAT-065: Picture Car, Convoy Spacing & Insert Trailer Load Physics
+    "picture_car_manifest.json",
+    "convoy_spacing_physics.csv",
+    "insert_trailer_load_sheet.csv",
+    "rolling_roadblock_itc.md",
+    # PM-FEAT-066: Volumetric Scanning, LiDAR Density & Photogrammetry Digital Doubles
+    "volumetric_scan_manifest.json",
+    "point_cloud_density_matrix.csv",
+    "cross_polarized_albedo.md",
+    "digital_double_turnover.csv",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

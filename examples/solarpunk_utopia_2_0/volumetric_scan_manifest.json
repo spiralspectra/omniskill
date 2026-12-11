@@ -1,0 +1,69 @@
+{
+  "volumetric_scan_token": "VOLSCAN-3893E5397C35",
+  "domain_archetype": "architectural_sanctuary",
+  "storytelling_mode": "A",
+  "total_scan_stations": 2,
+  "lidar_mean_density_m2": 253333.33,
+  "photogrammetry_overlap_pct": 79.0,
+  "lidar_max_rmse_mm": 1.3,
+  "digital_doubles_count": 0,
+  "cross_polarized_verified": true,
+  "volumetric_scan_cleared": true,
+  "clearance_status": "CLEARED",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scan_modality": "TERRESTRIAL_LIDAR_BLK360",
+      "lidar_pulse": {
+        "scanner_model": "Leica RTC360 High-Density Architectural Suite",
+        "laser_pulse_rate_hz": 2000000.0,
+        "scan_duration_s": 120.0,
+        "scan_area_m2": 720.0,
+        "surface_reflectivity_albedo": 0.76,
+        "point_cloud_density_m2": 253333.33,
+        "registration_rmse_mm": 1.3
+      },
+      "photogrammetry": {
+        "camera_rig_count": 8,
+        "forward_overlap_pct": 84.0,
+        "side_overlap_pct": 79.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.82,
+        "ground_sampling_distance_mm": 0.55
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=TERRESTRIAL_LIDAR_BLK360 | density=253333pts/m2 | overlap=84/79% | rmse=1.30mm | xpol=95.8%]"
+    },
+    {
+      "scene_index": 2,
+      "scan_modality": "TERRESTRIAL_LIDAR_BLK360",
+      "lidar_pulse": {
+        "scanner_model": "Leica RTC360 High-Density Architectural Suite",
+        "laser_pulse_rate_hz": 2000000.0,
+        "scan_duration_s": 120.0,
+        "scan_area_m2": 720.0,
+        "surface_reflectivity_albedo": 0.76,
+        "point_cloud_density_m2": 253333.33,
+        "registration_rmse_mm": 1.3
+      },
+      "photogrammetry": {
+        "camera_rig_count": 8,
+        "forward_overlap_pct": 84.0,
+        "side_overlap_pct": 79.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 95.82,
+        "ground_sampling_distance_mm": 0.55
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=TERRESTRIAL_LIDAR_BLK360 | density=253333pts/m2 | overlap=84/79% | rmse=1.30mm | xpol=95.8%]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A architectural_sanctuary volumetric capture across 2 station(s); mean density 253333 pts/m^2, min-axis overlap 79.0%, max RMSE 1.30mm."
+}

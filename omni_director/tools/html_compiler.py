@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.32.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.33.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -292,6 +292,25 @@ def _inject_v232_toolbar_launchers(toolbar_html: str, v232_bundle: Dict[str, Any
     return updated
 
 
+def _inject_v233_toolbar_launchers(toolbar_html: str, v233_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures Picture Car [Shift+F2] (Prep) and Volumetric LiDAR [Shift+F4] (Color/VFX) launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="prep",
+        btn_id="btn-picture-car-animatic",
+        button_html=str(v233_bundle.get("launcher_picture_car", "")),
+        hotkey_label="[Shift+F2] Pic Car",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="color",
+        btn_id="btn-volumetric-animatic",
+        button_html=str(v233_bundle.get("launcher_volumetric_scan", "")),
+        hotkey_label="[Shift+F4] LiDAR",
+    )
+    return updated
+
+
 
 def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") -> str:
     """Renders plate value into self-contained HTML (inline SVG or base64 img).
@@ -406,12 +425,16 @@ def compile_storyboard_html(
     total_frames = total_runtime_sec * 24
 
     # Build color swatches
-    swatches_html = "".join([
-        f'<div class="swatch-box" style="background: {c};" role="button" tabindex="0" '
-        f'onclick="copyText(this, \'{c}\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \') copyText(this, \'{c}\')">'
-        f'<span>{c}</span></div>'
-        for c in (bible.color_palette or ["#1A1A24", "#FF4B4B", "#00F0FF", "#F0F0F5"])
-    ])
+    swatches_html = ""
+    _hex_re = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+    for c in (bible.color_palette or ["#1A1A24", "#FF4B4B", "#00F0FF", "#F0F0F5"]):
+        valid_c = c if _hex_re.match(str(c).strip()) else "#1A1A24"
+        c_esc = _html_escape(valid_c)
+        swatches_html += (
+            f'<div class="swatch-box" style="background: {c_esc};" role="button" tabindex="0" '
+            f'onclick="copyText(this, \'{c_esc}\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \') {{ event.preventDefault(); copyText(this, \'{c_esc}\'); }}">'
+            f'<span>{c_esc}</span></div>'
+        )
 
     # Build 3-Tier Visual Continuity Bible cards
     bible_cards_html = []
@@ -669,10 +692,12 @@ def compile_storyboard_html(
         vp_badge_html = ""
         if vp_spec is not None:
             proto_val = vp_spec.frustum_tracking_protocol.value if hasattr(vp_spec.frustum_tracking_protocol, "value") else str(vp_spec.frustum_tracking_protocol)
-            vp_badge_html = f'<span class="badge-vp" title="LED Volume: {vp_spec.stage_name}, Tracking: {proto_val}">🎬 {vp_spec.stage_name}</span>'
+            stage_name_esc = _html_escape(str(vp_spec.stage_name))
+            proto_val_esc = _html_escape(str(proto_val))
+            vp_badge_html = f'<span class="badge-vp" title="LED Volume: {stage_name_esc}, Tracking: {proto_val_esc}">🎬 {stage_name_esc}</span>'
 
         scenes_html.append(f"""
-        <div class="scene-card" id="scene-{s_idx}" data-scene-index="{s_idx}" data-start-sec="{scene_start_sec:.2f}" data-end-sec="{scene_end_sec:.2f}" data-caption="{scene_caption_attr}" role="region" aria-label="Scene {s_idx}">
+        <section class="scene-card" id="scene-{s_idx}" data-scene-index="{s_idx}" data-start-sec="{scene_start_sec:.2f}" data-end-sec="{scene_end_sec:.2f}" data-caption="{scene_caption_attr}" aria-label="Scene {s_idx}">
           <div class="scene-header">
             <div class="scene-title-wrap">
               <span class="scene-badge">SCENE {s_idx}</span>
@@ -765,8 +790,9 @@ def compile_storyboard_html(
               {edit_deltas_html}
             </div>
           </div>
-        </div>
-        """)
+        </section>
+        """
+        )
 
     timeline_html = "\n".join(scenes_html)
     jump_pills_bar = "\n".join(jump_pills_html)
@@ -1576,6 +1602,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v230 import build_v230_hud_bundle
     from omni_director.tools.html_hud_v231 import build_v231_hud_bundle
     from omni_director.tools.html_hud_v232 import compile_v232_hud_bundle
+    from omni_director.tools.html_hud_v233 import build_v233_hud_assets
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1727,6 +1754,12 @@ def compile_storyboard_html(
     v232_css = v232_bundle.get("css", "")
     v232_modals_html = v232_bundle.get("modals_html", v232_bundle.get("html", ""))
     v232_js = v232_bundle.get("scripts_html", v232_bundle.get("js", ""))
+    
+    v233_bundle = build_v233_hud_assets(bible)
+    v212_toolbar_html = _inject_v233_toolbar_launchers(v212_toolbar_html, v233_bundle)
+    v233_css = v233_bundle.get("css", "")
+    v233_modals_html = v233_bundle.get("modals_html", "")
+    v233_js = v233_bundle.get("js", "")
     
 
     # Serialize bible for client-side export
@@ -2127,7 +2160,8 @@ def compile_storyboard_html(
       cursor: pointer;
       transition: transform 0.15s;
     }}
-    .swatch-box:hover, .swatch-box:focus-visible {{ transform: translateY(-2px); outline: 2px solid #FFF; }}
+    .swatch-box:hover {{ transform: translateY(-2px); outline: 2px solid #FFF; }}
+    .swatch-box:focus-visible {{ outline: 2px solid var(--accent-cyan, #00F0FF); outline-offset: 2px; }}
 
     /* 3-Tier Visual Continuity Cards */
     .bible-grid {{
@@ -5320,6 +5354,7 @@ def compile_storyboard_html(
     {v230_css}
     {v231_css}
     {v232_css}
+    {v233_css}
   </style>
 </head>
 <body>
@@ -5578,7 +5613,7 @@ def compile_storyboard_html(
           <span class="vp-icon">🎬</span>
           <div>
             <h3 class="vp-heading">VIRTUAL PRODUCTION LED VOLUME</h3>
-            <span class="vp-subheading">{vp_stage_name} · {vp_tracking_protocol}</span>
+            <span class="vp-subheading">{_html_escape(str(vp_stage_name))} · {_html_escape(str(vp_tracking_protocol))}</span>
           </div>
         </div>
         <button type="button" class="btn-vp-close" onclick="toggleVPStageModal()" aria-label="Close Virtual Production Modal">✕</button>
@@ -5593,11 +5628,11 @@ def compile_storyboard_html(
         <div class="vp-specs-col">
           <div class="col-heading">ICVFX &amp; NDISPLAY TELEMETRY</div>
           <div class="vp-telemetry-block">
-            <strong>Stage Name:</strong> {vp_stage_name}<br>
-            <strong>LED Wall Curve:</strong> {vp_wall_curve}<br>
-            <strong>Dimensions:</strong> {vp_wall_dims}<br>
-            <strong>Ceiling Canopy:</strong> {vp_ceiling_info}<br>
-            <strong>Tracking Protocol:</strong> {vp_tracking_protocol}<br>
+            <strong>Stage Name:</strong> {_html_escape(str(vp_stage_name))}<br>
+            <strong>LED Wall Curve:</strong> {_html_escape(str(vp_wall_curve))}<br>
+            <strong>Dimensions:</strong> {_html_escape(str(vp_wall_dims))}<br>
+            <strong>Ceiling Canopy:</strong> {_html_escape(str(vp_ceiling_info))}<br>
+            <strong>Tracking Protocol:</strong> {_html_escape(str(vp_tracking_protocol))}<br>
             <strong>Unreal Engine:</strong> UE 5.4 ICVFX nDisplay<br>
             <strong>Color Space:</strong> ACEScg / DCI-P3 LED Panels
           </div>
@@ -6937,6 +6972,7 @@ def compile_storyboard_html(
 {v230_modals_html}
 {v231_modals_html}
 {v232_modals_html}
+{v233_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9593,8 +9629,10 @@ def compile_storyboard_html(
     {v230_js}
     {v231_js}
     {v232_js}
+    {v233_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
+      if (typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
       if (!Array.isArray(window.__omniHudModals)) return false;
       let closedAny = false;
       for (let i = 0; i < window.__omniHudModals.length; i += 1) {{
@@ -9660,8 +9698,9 @@ def compile_storyboard_html(
       const attentionSaliencyOpen = (typeof v231AttentionSaliencyOpen !== 'undefined') && v231AttentionSaliencyOpen;
       const storyboardLayersOpen = (typeof v232StoryboardLayersOpen !== 'undefined') && v232StoryboardLayersOpen;
       const postScheduleCpmOpen = (typeof v232PostScheduleCpmOpen !== 'undefined') && v232PostScheduleCpmOpen;
+      const v233Open = (typeof isV233HudOpen === 'function') && isV233HudOpen();
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9720,6 +9759,7 @@ def compile_storyboard_html(
       if (exceptKey !== 'attentionsaliency' && attentionSaliencyOpen && typeof toggleV231AttentionSaliencyHUD === 'function') toggleV231AttentionSaliencyHUD(false);
       if (exceptKey !== 'storyboardlayers' && storyboardLayersOpen && typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD(false);
       if (exceptKey !== 'postschedulecpm' && postScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD(false);
+      if (v233Open && typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
@@ -9770,6 +9810,7 @@ def compile_storyboard_html(
         || (typeof v231AttentionSaliencyOpen !== 'undefined' && v231AttentionSaliencyOpen)
         || (typeof v232StoryboardLayersOpen !== 'undefined' && v232StoryboardLayersOpen)
         || (typeof v232PostScheduleCpmOpen !== 'undefined' && v232PostScheduleCpmOpen)
+        || (typeof isV233HudOpen === 'function' && isV233HudOpen())
       );
     }}
     window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
@@ -9825,6 +9866,7 @@ def compile_storyboard_html(
         if (typeof v231AttentionSaliencyOpen !== "undefined" && v231AttentionSaliencyOpen && typeof toggleV231AttentionSaliencyHUD === "function") toggleV231AttentionSaliencyHUD(false);
         if (typeof v232StoryboardLayersOpen !== "undefined" && v232StoryboardLayersOpen && typeof toggleV232StoryboardLayersHUD === "function") toggleV232StoryboardLayersHUD(false);
         if (typeof v232PostScheduleCpmOpen !== "undefined" && v232PostScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === "function") toggleV232PostScheduleCpmHUD(false);
+        if (typeof closeV233HUDs === "function") closeV233HUDs();
         closeSecondaryOpenHUDs();
         _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
@@ -9837,16 +9879,28 @@ def compile_storyboard_html(
       const activeRole = activeEl && activeEl.getAttribute ? (activeEl.getAttribute('role') || '').toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (activeEl && activeEl.isContentEditable)) return;
       if (e.key === 'F2') {{
-        e.preventDefault();
-        if (typeof toggleV230PackshotLookdevHUD === 'function') toggleV230PackshotLookdevHUD();
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV233PictureCarHUD === 'function') toggleV233PictureCarHUD();
+          }} else {{
+            if (typeof toggleV230PackshotLookdevHUD === 'function') toggleV230PackshotLookdevHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F3' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {{
         e.preventDefault();
         if (typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD();
         return;
       }} else if (e.key === 'F4') {{
-        e.preventDefault();
-        if (typeof toggleV230ProductionFinanceHUD === 'function') toggleV230ProductionFinanceHUD();
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV233VolumetricScanHUD === 'function') toggleV233VolumetricScanHUD();
+          }} else {{
+            if (typeof toggleV230ProductionFinanceHUD === 'function') toggleV230ProductionFinanceHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F6') {{
         e.preventDefault();
@@ -9875,6 +9929,7 @@ def compile_storyboard_html(
         || (typeof _getOpenModalDialog === 'function' && _getOpenModalDialog())
         || (activeEl && typeof activeEl.closest === 'function' && activeEl.closest('[role="dialog"][aria-modal="true"]'))
         || isAnySecondaryHudOpen()
+        || (typeof isV233HudOpen === 'function' && isV233HudOpen())
       );
       if (_activeModalOpen) return;
       if (e.key === '/') {{
@@ -9977,6 +10032,7 @@ def compile_storyboard_html(
       if (typeof initV230HUDs === 'function') initV230HUDs();
       if (typeof initV231HUDs === 'function') initV231HUDs();
       if (typeof initV232HUDs === 'function') initV232HUDs();
+      if (typeof initV233HUDs === 'function') initV233HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

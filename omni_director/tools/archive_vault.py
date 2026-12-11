@@ -343,6 +343,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "post_critical_path_gantt.csv": VaultDepartmentEnum.EDITORIAL_TIMELINES,
     "finishing_suite_bookings.ics": VaultDepartmentEnum.EDITORIAL_TIMELINES,
     "post_production_calendar.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-065: Picture Car, Convoy Spacing & Insert Trailer Load Physics
+    "picture_car_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "convoy_spacing_physics.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "insert_trailer_load_sheet.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "rolling_roadblock_itc.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-066: Volumetric Scanning, LiDAR Density & Photogrammetry Digital Doubles
+    "volumetric_scan_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "point_cloud_density_matrix.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "cross_polarized_albedo.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "digital_double_turnover.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -386,7 +396,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "dailies_c2c_manifest", "camera_sound_report",
             "power_dmx_sustainability", "dmx512_universe_patch", "power_load_phase_schedule",
             "equipment_rental_", "camera_ge_", "truck_pack_", "sku_dimensional_",
-            "rigging_load_", "sfx_cue_",
+            "rigging_load_", "sfx_cue_", "insert_trailer_",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -424,6 +434,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "production_finance_", "po_encumbrance_", "milestone_invoice_", "invoice",
             "cashflow_ledger_", "tax_incentive_",
             "stunt_sfx_", "stunt_coordinator_",
+            "picture_car_", "convoy_spacing_", "rolling_roadblock_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -455,6 +466,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "product_packshot_", "pbr_shader_", "packshot_qc_",
             "saliency_fixation_",
             "storyboard_layer", "layer_matte_", "layer_split_",
+            "volumetric_scan_", "point_cloud_", "cross_polarized_", "digital_double_",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR

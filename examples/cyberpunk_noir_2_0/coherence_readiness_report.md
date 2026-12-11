@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `c74896885e5cbb8240a2ea2b3de8bdb9fdeb0acfb7e851bdcb5a98feac3d6ae1`
+- **OTIO SHA-256**: `64aab8ee3b1227d502ee27dfcf5ff49f480074e2fb05cc390636ac42aeefc2cd`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 29 | 240 |
+| `V1_Picture_Master` | Video | 2 | 31 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 3 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 23-Pair Cross-Department Coherence Matrix
+## 25-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 4.0mm / 0.0T | <= 8.0mm / <= 1.4T | None |
@@ -45,3 +45,5 @@
 | `CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME` | `attention_saliency_vs_packshot_reframe` | `PASS` | hook=93.9, clutter=36.7, saccade=0.00, cleared=True | hook_3s >= 72.0 & brand_fix >= 22.0% & clutter <= 68.0 & saccade <= 0.45 & focal in 9:16 safe bounds | None |
 | `CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT` | `storyboard_layers_vs_vfx_packshot` | `PASS` | alpha=94.9, halo=0.79%, parallax=6.60%/s, mono=True | z_monotonic & min_z_sep >= 0.15m & alpha >= 85.0 & halo <= 2.5% & parallax <= 14.0%/s & anchors <= 3 | None |
 | `CHK-23-POST-CPM-FINISHING-AIRDATE` | `post_cpm_vs_finishing_airdate` | `PASS` | makespan=67.0h/168.0h, buffer=+101.0h, suite=$17,486/$39,520, status=on_schedule | makespan <= target_window_hours & air_date_buffer_hours >= 24.0h & suite_cost <= aicp_post_budget_usd & on_schedule | None |
+| `CHK-24-PICTURE-CAR-STUNT-SPACING` | `kinetic_vs_stunt_rigging` | `PASS` | mu=0.76, max_braking=32.45m | min_effective_mu >= 0.10, braking <= stunt_max_stopping, planned_gap >= min_safe_gap | None |
+| `CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE` | `volumetric_vs_vfx_matchmove` | `PASS` | density=232500.0, overlap=78.0%, rmse=1.40mm | density>=5000, overlap>=75%, consent=True, rmse bounds | None |

@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Primary Power Source**: `studio_grid_clean`
 - **Recommended Generator / BESS Capacity**: `19.60 kVA` / `69.33 kWh`

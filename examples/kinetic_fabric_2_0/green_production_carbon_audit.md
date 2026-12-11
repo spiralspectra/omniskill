@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — The Kinetic Fabric: Grounded Innovation
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `kinetic_action`
 - **Primary Power Source**: `hvo100_renewable_diesel_gen`
 - **Recommended Generator / BESS Capacity**: `10.00 kVA` / `71.28 kWh`

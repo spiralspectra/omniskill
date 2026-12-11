@@ -1,0 +1,79 @@
+{
+  "volumetric_scan_token": "VOLSCAN-21041D08A1D6",
+  "domain_archetype": "automotive_robotics",
+  "storytelling_mode": "A",
+  "total_scan_stations": 2,
+  "lidar_mean_density_m2": 232500.0,
+  "photogrammetry_overlap_pct": 78.0,
+  "lidar_max_rmse_mm": 1.4,
+  "digital_doubles_count": 1,
+  "cross_polarized_verified": true,
+  "volumetric_scan_cleared": true,
+  "clearance_status": "CLEARED",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "scan_modality": "TERRESTRIAL_LIDAR_BLK360",
+      "lidar_pulse": {
+        "scanner_model": "Leica RTC360 LT Terrestrial Laser Scanner",
+        "laser_pulse_rate_hz": 2000000.0,
+        "scan_duration_s": 90.0,
+        "scan_area_m2": 480.0,
+        "surface_reflectivity_albedo": 0.62,
+        "point_cloud_density_m2": 232500.0,
+        "registration_rmse_mm": 1.4
+      },
+      "photogrammetry": {
+        "camera_rig_count": 8,
+        "forward_overlap_pct": 84.0,
+        "side_overlap_pct": 78.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 94.62,
+        "ground_sampling_distance_mm": 0.65
+      },
+      "digital_doubles": [
+        {
+          "subject_id": "DD-S01-HERO",
+          "subject_name": "Precision Hero Driver Double",
+          "capture_modality": "LIGHTSTAGE_4D_DIGITAL_DOUBLE",
+          "rig_camera_count": 96,
+          "albedo_bit_depth": 16,
+          "blendshape_count": 96,
+          "consent_linked": true
+        }
+      ],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=TERRESTRIAL_LIDAR_BLK360 | density=232500pts/m2 | overlap=84/78% | rmse=1.40mm | xpol=94.6%]"
+    },
+    {
+      "scene_index": 2,
+      "scan_modality": "TERRESTRIAL_LIDAR_BLK360",
+      "lidar_pulse": {
+        "scanner_model": "Leica RTC360 LT Terrestrial Laser Scanner",
+        "laser_pulse_rate_hz": 2000000.0,
+        "scan_duration_s": 90.0,
+        "scan_area_m2": 480.0,
+        "surface_reflectivity_albedo": 0.62,
+        "point_cloud_density_m2": 232500.0,
+        "registration_rmse_mm": 1.4
+      },
+      "photogrammetry": {
+        "camera_rig_count": 8,
+        "forward_overlap_pct": 84.0,
+        "side_overlap_pct": 78.0,
+        "cross_polarized_enabled": true,
+        "specular_suppression_pct": 94.62,
+        "ground_sampling_distance_mm": 0.65
+      },
+      "digital_doubles": [],
+      "vfx_matchmove_linked": true,
+      "usd_stage_aligned": true,
+      "clearance_status": "CLEARED",
+      "prompt_token": "[VOLUMETRIC_SCAN: modality=TERRESTRIAL_LIDAR_BLK360 | density=232500pts/m2 | overlap=84/78% | rmse=1.40mm | xpol=94.6%]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A automotive_robotics volumetric capture across 2 station(s); mean density 232500 pts/m^2, min-axis overlap 78.0%, max RMSE 1.40mm."
+}

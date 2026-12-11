@@ -209,7 +209,67 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "post-calendar-md": ("export_post_production_calendar_md", "post_production_calendar.md", "post_production_calendar_md"),
         },
     },
+    "picture-car": {
+        "module": "omni_director.tools.picture_car_logistics",
+        "label": "Picture Car, Convoy & Rolling Roadblock ITC",
+        "bundle_fn": "export_picture_car_bundle",
+        "manifest_attr": "master_picture_car",
+        "compilers": (
+            "compile_picture_car_manifest",
+            "synthesize_picture_car_manifest",
+        ),
+        "artifacts": {
+            "picture-car-json": ("compile_picture_car_json", "picture_car_manifest.json", "picture_car_manifest_json"),
+            "convoy-physics-csv": ("compile_convoy_spacing_physics_csv", "convoy_spacing_physics.csv", "convoy_spacing_physics_csv"),
+            "trailer-load-csv": ("compile_insert_trailer_load_sheet_csv", "insert_trailer_load_sheet.csv", "insert_trailer_load_sheet_csv"),
+            "roadblock-itc-md": ("compile_rolling_roadblock_itc_md", "rolling_roadblock_itc.md", "rolling_roadblock_itc_md"),
+        },
+    },
+    "volumetric-scan": {
+        "module": "omni_director.tools.lidar_photogrammetry",
+        "label": "Volumetric Scanning, LiDAR & Photogrammetry",
+        "bundle_fn": "export_volumetric_scan_bundle",
+        "manifest_attr": "master_volumetric_scan",
+        "compilers": (
+            "compile_volumetric_scan_manifest",
+            "synthesize_volumetric_scan_manifest",
+        ),
+        "artifacts": {
+            "volumetric-json": ("compile_volumetric_scan_json", "volumetric_scan_manifest.json", "volumetric_scan_manifest_json"),
+            "point-cloud-csv": ("compile_point_cloud_density_matrix_csv", "point_cloud_density_matrix.csv", "point_cloud_density_matrix_csv"),
+            "albedo-md": ("compile_cross_polarized_albedo_md", "cross_polarized_albedo.md", "cross_polarized_albedo_md"),
+            "digital-double-csv": ("compile_digital_double_turnover_csv", "digital_double_turnover.csv", "digital_double_turnover_csv"),
+        },
+    },
 }
+
+_BASE_EXPORT_FORMATS: tuple[str, ...] = (
+    "all", "edl", "fcpxml", "csv", "md", "srt", "vtt", "cdl", "stems", "lens", "vp", "moco",
+    "lighting", "dof", "lut", "spatial", "vfx", "hdr", "stripboard", "film", "slate", "drone",
+    "aicp", "reframe", "qc", "continuity", "review", "c2pa", "safety", "i18n", "spotting",
+    "s3d", "ad", "ad-vtt", "art-dept", "economics", "motion-graphics", "mogrt-json",
+    "supers-ass", "endcard-md", "coherence", "otio", "coherence-json", "coherence-md",
+    "render-jobs", "render-manifest", "take-qa", "rough-cut",
+    "treatment", "lookbook", "treatment-md", "treatment-json",
+    "imf-dcp", "imf-assetmap", "imf-pkl", "imf-cpl", "dcp-spec",
+    "voice-ducking", "voice-cast", "ducking-csv", "viseme-md",
+    "color-scopes", "scopes-json", "shot-match-csv", "scopes-md",
+    "archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
+    "location-scout", "scout-json", "solar-csv", "tech-scout-md",
+    "usd-stage", "usda", "usd-json", "rigging-md",
+    "matchmove-bundle", "vfx-matchmove", "matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md",
+    "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
+    "script-supervisor", "dailies", "facing-pages", "dpr", "dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md",
+    "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
+    "rights-claims", "rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md",
+    "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
+    "vfx-turnover", "vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md",
+    "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
+    "conform", "vast-xml", "conform-edl", "editorial-conform",
+    "brand-guardrail", "revision-patch", "brand-revision",
+    "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
+    "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
+)
 
 
 def print_banner() -> None:
@@ -600,39 +660,12 @@ def handle_export(args_list: List[str]) -> int:
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
     parser.add_argument("--apply-patch", type=str, default=None, help="Path to RevisionPatchOperationSpec JSON or revision_patch_bundle.patch.json to apply with rehydration before export")
-    _base_export_formats: List[str] = [
-        "all", "edl", "fcpxml", "csv", "md", "srt", "vtt", "cdl", "stems", "lens", "vp", "moco",
-        "lighting", "dof", "lut", "spatial", "vfx", "hdr", "stripboard", "film", "slate", "drone",
-        "aicp", "reframe", "qc", "continuity", "review", "c2pa", "safety", "i18n", "spotting",
-        "s3d", "ad", "ad-vtt", "art-dept", "economics", "motion-graphics", "mogrt-json",
-        "supers-ass", "endcard-md", "coherence", "otio", "coherence-json", "coherence-md",
-        "render-jobs", "render-manifest", "take-qa", "rough-cut",
-        "treatment", "lookbook", "treatment-md", "treatment-json",
-        "imf-dcp", "imf-assetmap", "imf-pkl", "imf-cpl", "dcp-spec",
-        "voice-ducking", "voice-cast", "ducking-csv", "viseme-md",
-        "color-scopes", "scopes-json", "shot-match-csv", "scopes-md",
-        "archive-vault", "bagit-txt", "bag-info", "bag-manifest", "vault-json", "delivery-readme",
-        "location-scout", "scout-json", "solar-csv", "tech-scout-md",
-        "usd-stage", "usda", "usd-json", "rigging-md",
-        "matchmove-bundle", "vfx-matchmove", "matchmove-json", "camera-chan", "distortion-csv", "lens-grid-md",
-        "prompt-ab-bundle", "prompt-ab", "prompt-ab-json", "prompt-variant-csv", "prompt-coherence-md",
-        "script-supervisor", "dailies", "facing-pages", "dpr", "dailies-json", "camera-sound-csv", "facing-pages-md", "dpr-md",
-        "foley-me", "foley", "me-stems", "daw-tracks", "foley-me-json", "foley-cue-csv", "daw-track-csv", "me-qc-md",
-        "rights-claims", "rights-claims-json", "legal-supers-csv", "licensing-csv", "bla-report-md",
-        "power-dmx", "power-dmx-json", "dmx-patch-csv", "power-phase-csv", "carbon-audit-md",
-        "vfx-turnover", "vfx-turnover-json", "vfx-pull-ale", "vfx-bids-csv", "vfx-turnover-md",
-        "insurance-wrap", "insurance-wrap-json", "wrap-actuals-csv", "coi-fringe-md",
-        "conform", "vast-xml", "conform-edl", "editorial-conform",
-        "brand-guardrail", "revision-patch", "brand-revision",
-        "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
-        "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
-    ]
     _optional_export_formats: List[str] = []
     for _spec_key, _spec_cfg in _OPTIONAL_SUBSYSTEM_SPECS.items():
         _optional_export_formats.append(_spec_key)
         _optional_export_formats.extend(_spec_cfg["artifacts"].keys())
-    _all_export_format_choices: List[str] = _base_export_formats + [
-        _choice for _choice in _optional_export_formats if _choice not in _base_export_formats
+    _all_export_format_choices: List[str] = list(_BASE_EXPORT_FORMATS) + [
+        _choice for _choice in _optional_export_formats if _choice not in _BASE_EXPORT_FORMATS
     ]
     parser.add_argument(
         "--format",
@@ -640,7 +673,7 @@ def handle_export(args_list: List[str]) -> int:
         type=str,
         default=None,
         choices=_all_export_format_choices,
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -699,6 +732,18 @@ def handle_export(args_list: List[str]) -> int:
     s3d_group = parser.add_argument_group("Export Subsystem: Stereoscopic 3D & Spatial Video (PM-FEAT-029)")
     s3d_group.add_argument("--s3d-csv", action="store_true", help="Export S3D IO/Convergence parallax log CSV (s3d_parallax_log.csv)")
     s3d_group.add_argument("--spatial-manifest", action="store_true", help="Export MV-HEVC spatial video manifest JSON (spatial_video_manifest.json)")
+    pic_car_group = parser.add_argument_group("Export Subsystem: Picture Car & Convoy ITC (PM-FEAT-065)")
+    pic_car_group.add_argument("--picture-car", action="store_true", help="Export all PM-FEAT-065 Picture Car logistics & ITC safety artifacts")
+    pic_car_group.add_argument("--picture-car-json", action="store_true", help="Export picture car manifest JSON")
+    pic_car_group.add_argument("--convoy-physics-csv", action="store_true", help="Export convoy spacing & kinetic physics CSV")
+    pic_car_group.add_argument("--trailer-load-csv", action="store_true", help="Export insert trailer weight limit load sheet CSV")
+    pic_car_group.add_argument("--roadblock-itc-md", action="store_true", help="Export rolling roadblock ITC clearance certificate Markdown")
+    vol_scan_group = parser.add_argument_group("Export Subsystem: Volumetric Scan & LiDAR (PM-FEAT-066)")
+    vol_scan_group.add_argument("--volumetric-scan", action="store_true", help="Export all PM-FEAT-066 Volumetric LiDAR & Photogrammetry artifacts")
+    vol_scan_group.add_argument("--volumetric-json", action="store_true", help="Export volumetric scan manifest JSON")
+    vol_scan_group.add_argument("--point-cloud-csv", action="store_true", help="Export LiDAR point cloud density matrix CSV")
+    vol_scan_group.add_argument("--albedo-md", action="store_true", help="Export cross-polarized albedo & diffuse texturing Markdown")
+    vol_scan_group.add_argument("--digital-double-csv", action="store_true", help="Export digital double VFX turnover mapping CSV")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")

@@ -1,6 +1,6 @@
 # Script Supervisor Facing Pages & Continuity Log — The Kinetic Fabric: Grounded Innovation
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `kinetic_action`
 - **Total Script Eighths**: `4/8 pp`
 - **Circled Prints**: `4` across `12` setups

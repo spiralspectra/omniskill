@@ -235,6 +235,10 @@ REQUIRED_HUD_HOTKEYS = (
         ("F3", r"""e\.key\s*===\s*(?:'F3'|"F3")""", "Nano Banana Multi-Layer Storyboard & Parallax HUD"),
         ("F10", r"""e\.key\s*===\s*(?:'F10'|"F10")""", "Post-Production CPM Finishing Schedule HUD"),
     )),
+    ("v233", "animatic_hotkeys_picture_car_volumetric", (
+        ("Shift+F2", r"""e\.shiftKey[\s\S]{0,160}toggleV233PictureCarHUD""", "Picture Car Fleet & Rolling Roadblock HUD"),
+        ("Shift+F4", r"""e\.shiftKey[\s\S]{0,160}toggleV233VolumetricScanHUD""", "Volumetric LiDAR & Digital Double HUD"),
+    )),
 )
 
 
@@ -2281,6 +2285,88 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/telemetry.py",
                     "omni_director/cli.py",
                     "omni_director/tools/__init__.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-065",
+                title="Picture Car Fleet, Insert Trailer & Rolling Roadblock Logistics Engine",
+                problem_statement=(
+                    f"Automotive, kinetic action, and location unit production managers{project_ctx} lack a deterministic "
+                    "picture car convoy and insert trailer physics engine that computes load-degraded tire friction mu, "
+                    "braking distances under trailer payload (d = v*t_r + v^2/(2*mu*g)), Mode A static lock-off vs Mode B "
+                    "continuous convoy gap spacing, Highway Patrol Intermittent Traffic Control (ITC) permits, and stunt "
+                    "stopping-envelope reconciliation."
+                ),
+                proposed_solution=(
+                    "Implement PictureCarClassEnum, RollingRoadblockStatusEnum, TowingPayloadSpec, "
+                    "RollingRoadblockItcSpec, SceneConvoySpec, and MasterPictureCarManifest schemas "
+                    "(master_picture_car / scene.picture_car_spec); omni_director.tools.picture_car_logistics "
+                    "(compute_load_degraded_mu, compute_convoy_braking_distance_m, compute_min_safe_convoy_gap_m, "
+                    "evaluate_convoy_safety, compile_picture_car_manifest, export_picture_car_bundle exporting "
+                    "picture_car_manifest.json, convoy_spacing_physics.csv, insert_trailer_load_sheet.csv, and "
+                    "rolling_roadblock_itc.md); 6-domain calibration via get_domain_picture_car_profile(); "
+                    "[PICTURE_CAR: ...] prompt stripping & compliance; OTIO CHK-24-PICTURE-CAR-STUNT-SPACING; "
+                    "and the Dark-Room Cinema Animatic v2.33.0 Picture Car Fleet HUD (#modal-picture-car, "
+                    "#btn-picture-car-animatic, #picture-car-convoy-svg, Command Palette 'picturecar', hotkey 'Shift+F2')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/picture_car_logistics.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v233.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-066",
+                title="Volumetric LiDAR Scanning, Photogrammetry & Digital Double Acquisition Engine",
+                problem_statement=(
+                    f"VFX supervisors, virtual production TDs, and digital-double producers{project_ctx} lack a "
+                    "deterministic terrestrial/UAV LiDAR point-cloud density engine, cross-polarized photogrammetry "
+                    "specular-suppression and >=75% overlap QA gate, Mode A (<=3.5mm) vs Mode B (<=2.0mm) corridor "
+                    "registration RMSE verifier, and C2PA/likeness consent-locked 4D LightStage digital-double turnover."
+                ),
+                proposed_solution=(
+                    "Implement ScanModalityEnum, VolumetricScanStatusEnum, LidarPulseSpec, "
+                    "PhotogrammetryOverlapSpec, DigitalDoubleSpec, SceneVolumetricScanSpec, and "
+                    "MasterVolumetricScanManifest schemas (master_volumetric_scan / scene.volumetric_scan_spec); "
+                    "omni_director.tools.lidar_photogrammetry (compute_point_cloud_density_m2, "
+                    "compute_cross_polarized_albedo_purity, evaluate_volumetric_scan_qa, "
+                    "compile_volumetric_scan_manifest, export_volumetric_scan_bundle exporting "
+                    "volumetric_scan_manifest.json, point_cloud_density_matrix.csv, cross_polarized_albedo.md, and "
+                    "digital_double_turnover.csv); 6-domain calibration via get_domain_volumetric_scan_profile(); "
+                    "[VOLUMETRIC_SCAN: ...] prompt stripping & compliance; OTIO CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE; "
+                    "and the Dark-Room Cinema Animatic v2.33.0 Volumetric LiDAR HUD (#modal-volumetric-scan, "
+                    "#btn-volumetric-animatic, #lidar-point-cloud-svg, Command Palette 'volumetricscan', hotkey 'Shift+F4')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/lidar_photogrammetry.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v233.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
                     "omni_director/__init__.py",
                 ],
                 priority="P0",
@@ -6339,6 +6425,30 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
 
         # Verify PM-FEAT-035 (Live-Render Jobs) & PM-FEAT-036 (Pitch Treatment) schema presence & 2026 Model Matrix
+        _tel_models = (
+            (bundle.telemetry.get("models") if isinstance(getattr(bundle, "telemetry", None), dict) else None)
+            or {}
+        )
+        vid_model = (
+            getattr(bundle, "video_model", None)
+            or (_tel_models.get("video_model") if isinstance(_tel_models, dict) else None)
+            or getattr(getattr(self, "config", None), "video_model", None)
+        )
+        if vid_model and vid_model != "gemini-omni-1.1-flash-preview":
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.CRITICAL,
+                category="video_model_matrix_violation",
+                message=f"Configured video_model '{vid_model}' violates 2026 Model Matrix Law (must be 'gemini-omni-1.1-flash-preview').",
+                suggested_fix="Set video_model strictly to 'gemini-omni-1.1-flash-preview'.",
+            ))
+            score -= 5.0
+        elif vid_model == "gemini-omni-1.1-flash-preview":
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.INFO,
+                category="video_model_matrix_compliance",
+                message="Video model verified as gemini-omni-1.1-flash-preview.",
+            ))
+
         rj_spec = getattr(bible, "master_render_jobs", None)
         if rj_spec is not None:
             rj_jobs = list(getattr(rj_spec, "jobs", None) or [])
@@ -11454,11 +11564,51 @@ class ProductCouncilOrchestrator(BaseAgent):
                     suggested_fix="Attach [POST_CPM:] telemetry token and resolve air-date buffer / rush shift / AICP budget holds on flagged scenes.",
                 ))
                 penalty_points += 2.0
-            if not non_layers_scenes and not non_post_cpm_scenes:
+            non_pic_car_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "picture_car_compliant",
+                        (getattr(rep, "details", None) or {}).get("picture_car_compliant", True),
+                    )
+                )
+            ]
+            non_vol_scan_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "volumetric_scan_compliant",
+                        (getattr(rep, "details", None) or {}).get("volumetric_scan_compliant", True),
+                    )
+                )
+            ]
+            
+            if non_pic_car_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_picture_car_non_compliant",
+                    message=f"Bundle audit_reports flagged picture_car_compliant=False on scene(s): {non_pic_car_scenes}.",
+                    suggested_fix="Attach [PICTURE_CAR:] telemetry token and resolve spacing bounds.",
+                ))
+                penalty_points += 2.0
+            if non_vol_scan_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_volumetric_scan_non_compliant",
+                    message=f"Bundle audit_reports flagged volumetric_scan_compliant=False on scene(s): {non_vol_scan_scenes}.",
+                    suggested_fix="Attach [VOLUMETRIC_SCAN:] telemetry token and resolve VFX matchmove bounds.",
+                ))
+                penalty_points += 2.0
+                
+            if not non_layers_scenes and not non_post_cpm_scenes and not non_pic_car_scenes and not non_vol_scan_scenes:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
-                    category="audit_report_storyboard_layers_and_post_schedule_compliance",
-                    message=f"Bundle audit_reports verified storyboard_layers_compliant=True and post_schedule_compliant=True across {len(bundle.audit_reports)} scene(s).",
+                    category="audit_report_all_features_compliance",
+                    message=f"Bundle audit_reports verified compliant=True across {len(bundle.audit_reports)} scene(s).",
                 ))
 
         avg_audit_score = sum(audit_scores) / len(audit_scores) if audit_scores else 0.0
@@ -15738,6 +15888,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-attention-saliency", ("_closeRegisteredHudModals", "v231AttentionSaliencyOpen", "toggleV231AttentionSaliencyHUD", "modal-attention-saliency")),
                             ("modal-storyboard-layers", ("_closeRegisteredHudModals", "v232StoryboardLayersOpen", "toggleV232StoryboardLayersHUD", "modal-storyboard-layers")),
                             ("modal-post-schedule-cpm", ("_closeRegisteredHudModals", "v232PostScheduleCpmOpen", "toggleV232PostScheduleCpmHUD", "modal-post-schedule-cpm")),
+                            ("modal-picture-car", ("_closeRegisteredHudModals", "v233PictureCarOpen", "toggleV233PictureCarHUD", "modal-picture-car")),
+                            ("modal-volumetric-scan", ("_closeRegisteredHudModals", "v233VolumetricScanOpen", "toggleV233VolumetricScanHUD", "modal-volumetric-scan")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -16319,6 +16471,42 @@ class ProductCouncilOrchestrator(BaseAgent):
                         f"Post-Production CPM Finishing Schedule UX telemetry verified "
                         f"(tasks={len(ps_tasks_ux)}, crit={len(ps_crit_ux)}, makespan={ps_mk_ux:.1f}h/{ps_win_ux:.1f}h, buffer={ps_buf_ux:+.1f}h)."
                     ),
+                ))
+
+        pic_car_ux = getattr(bible, "master_picture_car", None)
+        if pic_car_ux is not None:
+            pc_clr = bool(getattr(pic_car_ux, "picture_car_cleared", False))
+            if not pc_clr:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_picture_car_readiness",
+                    message="Picture Car Fleet UX telemetry flagged issue (cleared=False).",
+                    suggested_fix="Ensure picture_car_cleared=True.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_picture_car_readiness",
+                    message="Picture Car Fleet UX telemetry verified.",
+                ))
+                
+        vol_scan_ux = getattr(bible, "master_volumetric_scan", None)
+        if vol_scan_ux is not None:
+            vs_clr = bool(getattr(vol_scan_ux, "volumetric_scan_cleared", False))
+            if not vs_clr:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_volumetric_scan_readiness",
+                    message="Volumetric Scan UX telemetry flagged issue (cleared=False).",
+                    suggested_fix="Ensure volumetric_scan_cleared=True.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_volumetric_scan_readiness",
+                    message="Volumetric Scan UX telemetry verified.",
                 ))
 
         score = max(0.0, min(25.0, round(score, 2)))

@@ -1,6 +1,6 @@
 # Foley Cue Sheet & International M&E Stem QC Report — SEPHORA: London Pulse (Continuous 40s Oner)
 
-- **Manifest Version**: `2.32.0`
+- **Manifest Version**: `2.33.0`
 - **Domain Archetype**: `luxury_fashion`
 - **DAW Session Format**: `Pro Tools .ptx / BWF WAV 48kHz 24-bit`
 - **International M&E Gate (`<= -60.0 dBFS`)**: `PASSED`

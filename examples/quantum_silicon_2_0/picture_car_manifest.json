@@ -1,0 +1,76 @@
+{
+  "picture_car_token": "PICCAR-1F814571941D",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "A",
+  "fleet_unit_count": 2,
+  "convoy_max_speed_mps": 0.0,
+  "max_braking_distance_m": 0.0,
+  "trailer_payload_kg": 580.0,
+  "min_effective_mu": 0.84,
+  "itc_clearance_passed": true,
+  "picture_car_cleared": true,
+  "clearance_status": "CLEARED",
+  "roadblock_itc": {
+    "itc_required": false,
+    "permit_authority": "Cleanroom Lab Facility Access Control",
+    "escort_motor_units": 0,
+    "lockup_window_minutes": 0.0,
+    "closure_corridor_km": 0.0,
+    "itc_radio_channel": "CH-09 Lab Logistics",
+    "clearance_status": "CLEARED"
+  },
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "picture_car_class": "ELECTRIC_SILENT_TRACKING_RIG",
+      "is_static_lockoff": true,
+      "convoy_speed_mps": 0.0,
+      "reaction_time_sec": 0.75,
+      "effective_friction_mu": 0.84,
+      "braking_distance_m": 0.0,
+      "min_safe_convoy_gap_m": 0.0,
+      "planned_convoy_gap_m": 0.0,
+      "mode_b_continuous_lock": false,
+      "towing_payload": {
+        "tow_vehicle_model": "Cleanroom Electric Linear Track Carrier",
+        "trailer_type": "Anti-Static ISO-5 Transport Skid",
+        "payload_kg": 580.0,
+        "tow_rating_kg": 3000.0,
+        "gross_combined_weight_kg": 1880.0,
+        "base_friction_mu": 0.84,
+        "effective_friction_mu": 0.84,
+        "tongue_weight_pct": 11.0,
+        "drawbar_safety_factor": 6.8
+      },
+      "clearance_status": "CLEARED",
+      "prompt_token": "[PICTURE_CAR: class=ELECTRIC_SILENT_TRACKING_RIG | v=0.0m/s | mu=0.84 | brake=0.0m | gap=0.0m]"
+    },
+    {
+      "scene_index": 2,
+      "picture_car_class": "ELECTRIC_SILENT_TRACKING_RIG",
+      "is_static_lockoff": true,
+      "convoy_speed_mps": 0.0,
+      "reaction_time_sec": 0.75,
+      "effective_friction_mu": 0.84,
+      "braking_distance_m": 0.0,
+      "min_safe_convoy_gap_m": 0.0,
+      "planned_convoy_gap_m": 0.0,
+      "mode_b_continuous_lock": false,
+      "towing_payload": {
+        "tow_vehicle_model": "Cleanroom Electric Linear Track Carrier",
+        "trailer_type": "Anti-Static ISO-5 Transport Skid",
+        "payload_kg": 580.0,
+        "tow_rating_kg": 3000.0,
+        "gross_combined_weight_kg": 1880.0,
+        "base_friction_mu": 0.84,
+        "effective_friction_mu": 0.84,
+        "tongue_weight_pct": 11.0,
+        "drawbar_safety_factor": 6.8
+      },
+      "clearance_status": "CLEARED",
+      "prompt_token": "[PICTURE_CAR: class=ELECTRIC_SILENT_TRACKING_RIG | v=0.0m/s | mu=0.84 | brake=0.0m | gap=0.0m]"
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A tech_hardware fleet calibrated across 2 scene(s); max speed 0.0 m/s, max braking 0.0 m, min mu 0.840."
+}

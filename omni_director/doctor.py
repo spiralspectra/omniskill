@@ -37,7 +37,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.32.0"
+    DEFAULT_DOCTOR_VERSION = "2.33.0"
 
 
 class CheckStatus(str, Enum):
@@ -435,6 +435,20 @@ def run_doctor(
             "post_air_date_buffer_hours",
             "post_rush_overtime_usd",
             "post_schedule_cleared",
+            # PM-FEAT-065
+            "picture_car_token",
+            "convoy_max_speed_mps",
+            "trailer_payload_kg",
+            "picture_car_braking_dist_m",
+            "itc_clearance_passed",
+            "picture_car_cleared",
+            # PM-FEAT-066
+            "volumetric_scan_token",
+            "lidar_mean_density_m2",
+            "photogrammetry_overlap_pct",
+            "lidar_max_rmse_mm",
+            "digital_doubles_count",
+            "volumetric_scan_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -524,6 +538,16 @@ def run_doctor(
             "post_critical_path_gantt.csv",
             "finishing_suite_bookings.ics",
             "post_production_calendar.md",
+            # PM-FEAT-065
+            "picture_car_manifest.json",
+            "convoy_spacing_physics.csv",
+            "insert_trailer_load_sheet.csv",
+            "rolling_roadblock_itc.md",
+            # PM-FEAT-066
+            "volumetric_scan_manifest.json",
+            "point_cloud_density_matrix.csv",
+            "cross_polarized_albedo.md",
+            "digital_double_turnover.csv",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -646,6 +670,7 @@ def run_doctor(
         from omni_director.tools import html_hud_v230 as _hud_v230_mod
         from omni_director.tools import html_hud_v231 as _hud_v231_mod
         from omni_director.tools import html_hud_v232 as _hud_v232_mod
+        from omni_director.tools import html_hud_v233 as _hud_v233_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -668,12 +693,13 @@ def run_doctor(
             "html_hud_v230_runtime": str(getattr(_hud_v230_mod, "__version__", "") or "").strip(),
             "html_hud_v231_runtime": str(getattr(_hud_v231_mod, "__version__", "") or "").strip(),
             "html_hud_v232_runtime": str(getattr(_hud_v232_mod, "__version__", "") or "").strip(),
+            "html_hud_v233_runtime": str(getattr(_hud_v233_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
 
         stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py"):
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py"):
             _hud_path = pkg_root / "tools" / _hud_filename
             if _hud_path.is_file():
                 _hud_text = _hud_path.read_text(encoding="utf-8")
@@ -757,7 +783,7 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, and html_hud_v232.py import `__version__` from `omni_director.schemas` "
+                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, and html_hud_v233.py import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
@@ -780,7 +806,7 @@ def run_doctor(
                 remediation=(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
                     "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
-                    "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, and scripts/run_daily_council.py."
+                    "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

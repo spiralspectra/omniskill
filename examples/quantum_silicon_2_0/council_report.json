@@ -1,7 +1,7 @@
 {
-  "version": "2.32.0",
+  "version": "2.33.0",
   "project_title": "Advanced Quantum Computing Silicon Proce",
-  "timestamp": "2026-12-10T11:31:51.205141+00:00",
+  "timestamp": "2026-12-11T10:18:54.129876+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -940,14 +940,22 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=3d4e597505ea..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=64a76cd45617..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "3d4e597505ea"
+            "otio_sha256_prefix": "64a76cd45617"
           }
+        },
+        {
+          "severity": "info",
+          "category": "video_model_matrix_compliance",
+          "message": "Video model verified as gemini-omni-1.1-flash-preview.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         },
         {
           "severity": "info",
@@ -1013,13 +1021,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-618c680f, oxum=844526.242, entries=242 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-e1533d63, oxum=872421.250, entries=250 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-618c680f",
-            "payload_oxum": "844526.242",
-            "entries_count": 242
+            "bag_id": "bag-e1533d63",
+            "payload_oxum": "872421.250",
+            "entries_count": 250
           }
         },
         {
@@ -1338,7 +1346,7 @@
           "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 97 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 98 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1595,7 +1603,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-618c680f, oxum=844526.242, artifacts=242).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-e1533d63, oxum=872421.250, artifacts=250).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2026,8 +2034,8 @@
         },
         {
           "severity": "info",
-          "category": "audit_report_storyboard_layers_and_post_schedule_compliance",
-          "message": "Bundle audit_reports verified storyboard_layers_compliant=True and post_schedule_compliant=True across 2 scene(s).",
+          "category": "audit_report_all_features_compliance",
+          "message": "Bundle audit_reports verified compliant=True across 2 scene(s).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2487,13 +2495,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-09).",
+          "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-10).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "tech_hardware",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-09"
+            "rights_expiry_iso": "2028-12-10"
           }
         },
         {
@@ -3544,6 +3552,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_picture_car_volumetric",
+          "message": "Picture Car Fleet & Rolling Roadblock HUD [Shift+F2], Volumetric LiDAR & Digital Double HUD [Shift+F4] global keyboard hotkeys verified (v233).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($233,778.83 matches master_aicp_bid).",
           "remediation": null,
@@ -3690,6 +3706,22 @@
           "severity": "info",
           "category": "ux_post_schedule_cpm_readiness",
           "message": "Post-Production CPM Finishing Schedule UX telemetry verified (tasks=12, crit=9, makespan=67.6h/156.0h, buffer=+88.4h).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_picture_car_readiness",
+          "message": "Picture Car Fleet UX telemetry verified.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_volumetric_scan_readiness",
+          "message": "Volumetric Scan UX telemetry verified.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4961,6 +4993,54 @@
         "omni_director/telemetry.py",
         "omni_director/cli.py",
         "omni_director/tools/__init__.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-065",
+      "title": "Picture Car Fleet, Insert Trailer & Rolling Roadblock Logistics Engine",
+      "problem_statement": "Automotive, kinetic action, and location unit production managers for 'Advanced Quantum Computing Silicon Proce' lack a deterministic picture car convoy and insert trailer physics engine that computes load-degraded tire friction mu, braking distances under trailer payload (d = v*t_r + v^2/(2*mu*g)), Mode A static lock-off vs Mode B continuous convoy gap spacing, Highway Patrol Intermittent Traffic Control (ITC) permits, and stunt stopping-envelope reconciliation.",
+      "proposed_solution": "Implement PictureCarClassEnum, RollingRoadblockStatusEnum, TowingPayloadSpec, RollingRoadblockItcSpec, SceneConvoySpec, and MasterPictureCarManifest schemas (master_picture_car / scene.picture_car_spec); omni_director.tools.picture_car_logistics (compute_load_degraded_mu, compute_convoy_braking_distance_m, compute_min_safe_convoy_gap_m, evaluate_convoy_safety, compile_picture_car_manifest, export_picture_car_bundle exporting picture_car_manifest.json, convoy_spacing_physics.csv, insert_trailer_load_sheet.csv, and rolling_roadblock_itc.md); 6-domain calibration via get_domain_picture_car_profile(); [PICTURE_CAR: ...] prompt stripping & compliance; OTIO CHK-24-PICTURE-CAR-STUNT-SPACING; and the Dark-Room Cinema Animatic v2.33.0 Picture Car Fleet HUD (#modal-picture-car, #btn-picture-car-animatic, #picture-car-convoy-svg, Command Palette 'picturecar', hotkey 'Shift+F2').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/picture_car_logistics.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v233.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-066",
+      "title": "Volumetric LiDAR Scanning, Photogrammetry & Digital Double Acquisition Engine",
+      "problem_statement": "VFX supervisors, virtual production TDs, and digital-double producers for 'Advanced Quantum Computing Silicon Proce' lack a deterministic terrestrial/UAV LiDAR point-cloud density engine, cross-polarized photogrammetry specular-suppression and >=75% overlap QA gate, Mode A (<=3.5mm) vs Mode B (<=2.0mm) corridor registration RMSE verifier, and C2PA/likeness consent-locked 4D LightStage digital-double turnover.",
+      "proposed_solution": "Implement ScanModalityEnum, VolumetricScanStatusEnum, LidarPulseSpec, PhotogrammetryOverlapSpec, DigitalDoubleSpec, SceneVolumetricScanSpec, and MasterVolumetricScanManifest schemas (master_volumetric_scan / scene.volumetric_scan_spec); omni_director.tools.lidar_photogrammetry (compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, evaluate_volumetric_scan_qa, compile_volumetric_scan_manifest, export_volumetric_scan_bundle exporting volumetric_scan_manifest.json, point_cloud_density_matrix.csv, cross_polarized_albedo.md, and digital_double_turnover.csv); 6-domain calibration via get_domain_volumetric_scan_profile(); [VOLUMETRIC_SCAN: ...] prompt stripping & compliance; OTIO CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE; and the Dark-Room Cinema Animatic v2.33.0 Volumetric LiDAR HUD (#modal-volumetric-scan, #btn-volumetric-animatic, #lidar-point-cloud-svg, Command Palette 'volumetricscan', hotkey 'Shift+F4').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/lidar_photogrammetry.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v233.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
         "omni_director/__init__.py"
       ],
       "priority": "P0",
