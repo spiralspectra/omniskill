@@ -1,6 +1,6 @@
 # VFX Shot Turnover & Vendor Bid Brief — SEPHORA: London Pulse (Midnight Velvet)
 
-- **Manifest Version**: `2.33.0`
+- **Manifest Version**: `2.34.0`
 - **Domain Archetype**: `luxury_fashion`
 - **Default Frame Handles**: `+10 / +10` frames
 - **Total VFX Shots / Mandays**: `4` shots / `4.80` mandays

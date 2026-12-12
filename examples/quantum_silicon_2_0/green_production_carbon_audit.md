@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Advanced Quantum Computing Silicon Proce
 
-- **Manifest Version**: `2.33.0`
+- **Manifest Version**: `2.34.0`
 - **Domain Archetype**: `tech_hardware`
 - **Primary Power Source**: `studio_grid_clean`
 - **Recommended Generator / BESS Capacity**: `19.56 kVA` / `62.88 kWh`

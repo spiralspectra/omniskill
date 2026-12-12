@@ -1,0 +1,85 @@
+{
+  "underwater_marine_token": "UM-CE21896AA684",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "A",
+  "water_body_type": "ingress_test_chamber",
+  "max_depth_m": 1.5,
+  "housing_depth_rating_m": 15.0,
+  "max_hydrostatic_pressure_bar": 1.1603,
+  "water_attenuation_alpha": 0.03,
+  "min_light_transmission_pct": 95.6,
+  "red_compensation_stops": 0.11,
+  "dive_team_count": 0,
+  "vessel_required": false,
+  "open_safety_holds": 0,
+  "underwater_marine_cleared": true,
+  "clearance_status": "cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "water_body_type": "ingress_test_chamber",
+      "is_submerged": true,
+      "optics": {
+        "housing_type": "borosilicate_lab_port",
+        "housing_model": "ISO-IPX8 Borosilicate Optical Viewport",
+        "port_type": "flat",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.03,
+        "light_transmission_pct": 95.6,
+        "red_channel_loss_pct": 36.24,
+        "red_compensation_stops": 0.11
+      },
+      "dive_logistics": {
+        "target_depth_m": 1.5,
+        "housing_depth_rating_m": 15.0,
+        "hydrostatic_pressure_bar": 1.1603,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 15.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 20.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: ingress_test_chamber depth=1.50m alpha=0.03 P=1.16bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "water_body_type": "ingress_test_chamber",
+      "is_submerged": true,
+      "optics": {
+        "housing_type": "borosilicate_lab_port",
+        "housing_model": "ISO-IPX8 Borosilicate Optical Viewport",
+        "port_type": "flat",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.03,
+        "light_transmission_pct": 95.6,
+        "red_channel_loss_pct": 36.24,
+        "red_compensation_stops": 0.11
+      },
+      "dive_logistics": {
+        "target_depth_m": 1.5,
+        "housing_depth_rating_m": 15.0,
+        "hydrostatic_pressure_bar": 1.1603,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 15.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 20.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: ingress_test_chamber depth=1.50m alpha=0.03 P=1.16bar status=cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A tech_hardware marine logistics calibrated across 2 scene(s); max depth 1.50m, max pressure 1.160bar, transmission 95.6%."
+}

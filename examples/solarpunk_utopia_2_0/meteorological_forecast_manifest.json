@@ -1,0 +1,93 @@
+{
+  "meteorological_token": "MF-5F8A05126EC4",
+  "domain_archetype": "architectural_sanctuary",
+  "storytelling_mode": "A",
+  "primary_condition": "maritime_haze",
+  "solar_simulation_type": "PRACTICAL_SOLAR_EPHEMERIS",
+  "solar_elevation_deg": 5.5,
+  "cloud_cover_pct": 18.8,
+  "magic_hour_duration_min": 34.0,
+  "effective_cct_kelvin": 3400.0,
+  "max_wind_gust_mps": 4.0,
+  "weather_delay_risk_pct": 6.0,
+  "lightning_strike_risk": false,
+  "weather_go_no_go": "GO",
+  "meteorological_cleared": true,
+  "weather_action": "exterior_cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "is_exterior": true,
+      "solar_simulation_type": "PRACTICAL_SOLAR_EPHEMERIS",
+      "condition": "maritime_haze",
+      "microclimate": {
+        "barometric_pressure_hpa": 1018.4,
+        "pressure_trend_hpa_per_h": 0.0,
+        "ambient_temp_c": 16.5,
+        "relative_humidity_pct": 68.0,
+        "dew_point_c": 10.57,
+        "condensation_risk": false,
+        "wind_speed_mps": 2.5,
+        "wind_gust_mps": 4.0,
+        "cloud_cover_octas": 1.5,
+        "precipitation_prob_pct": 5.0,
+        "wet_down_tankers_count": 0,
+        "rain_towers_lpm": 0.0
+      },
+      "magic_hour": {
+        "phase": "sunrise_golden_hour",
+        "solar_elevation_deg": 5.5,
+        "solar_azimuth_deg": 78.0,
+        "window_start_smpte": "01:00:00:00",
+        "window_duration_minutes": 34.0,
+        "effective_cct_kelvin": 3400.0,
+        "cct_drift_kelvin_per_sec": 12.0,
+        "aerosol_optical_depth": 0.2,
+        "lux_attenuation_factor": 0.928,
+        "estimated_lux": 25282.12
+      },
+      "weather_action": "exterior_cleared",
+      "cover_set_standby": false,
+      "prompt_token": "[METEOROLOGICAL_FORECAST: maritime_haze el=5.5deg octas=1.5 cct=3400K action=exterior_cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "is_exterior": true,
+      "solar_simulation_type": "PRACTICAL_SOLAR_EPHEMERIS",
+      "condition": "maritime_haze",
+      "microclimate": {
+        "barometric_pressure_hpa": 1018.4,
+        "pressure_trend_hpa_per_h": 0.0,
+        "ambient_temp_c": 16.5,
+        "relative_humidity_pct": 68.0,
+        "dew_point_c": 10.57,
+        "condensation_risk": false,
+        "wind_speed_mps": 2.5,
+        "wind_gust_mps": 4.0,
+        "cloud_cover_octas": 1.5,
+        "precipitation_prob_pct": 5.0,
+        "wet_down_tankers_count": 0,
+        "rain_towers_lpm": 0.0
+      },
+      "magic_hour": {
+        "phase": "sunrise_golden_hour",
+        "solar_elevation_deg": 5.5,
+        "solar_azimuth_deg": 78.0,
+        "window_start_smpte": "01:15:00:00",
+        "window_duration_minutes": 34.0,
+        "effective_cct_kelvin": 3400.0,
+        "cct_drift_kelvin_per_sec": 12.0,
+        "aerosol_optical_depth": 0.2,
+        "lux_attenuation_factor": 0.928,
+        "estimated_lux": 25282.12
+      },
+      "weather_action": "exterior_cleared",
+      "cover_set_standby": false,
+      "prompt_token": "[METEOROLOGICAL_FORECAST: maritime_haze el=5.5deg octas=1.5 cct=3400K action=exterior_cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A architectural_sanctuary meteorological tracking across 2 scene(s); primary condition 'maritime_haze', mean solar elevation 5.5°, max wind gust 4.0 m/s, overall status GO."
+}

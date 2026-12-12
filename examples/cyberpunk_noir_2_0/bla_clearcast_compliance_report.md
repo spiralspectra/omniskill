@@ -1,6 +1,6 @@
 # Broadcast Legal & Clearcast Substantiation Report — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Manifest Version**: `2.33.0`
+- **Manifest Version**: `2.34.0`
 - **Domain Archetype**: `automotive_robotics`
 - **Regulatory Body**: `FTC / EPA / NHTSA`
 - **Total Legal Claims**: `2` (`2` readable >= 30.0px @ 1080p)

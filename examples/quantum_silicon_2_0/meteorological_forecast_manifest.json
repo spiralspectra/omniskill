@@ -1,0 +1,93 @@
+{
+  "meteorological_token": "MF-6E815FAF1BF8",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "A",
+  "primary_condition": "led_volume_virtual_sun",
+  "solar_simulation_type": "LED_VOLUME_VIRTUAL_SUN",
+  "solar_elevation_deg": 65.0,
+  "cloud_cover_pct": 0.0,
+  "magic_hour_duration_min": 60.0,
+  "effective_cct_kelvin": 5600.0,
+  "max_wind_gust_mps": 0.0,
+  "weather_delay_risk_pct": 0.0,
+  "lightning_strike_risk": false,
+  "weather_go_no_go": "GO",
+  "meteorological_cleared": true,
+  "weather_action": "studio_locked",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "is_exterior": false,
+      "solar_simulation_type": "LED_VOLUME_VIRTUAL_SUN",
+      "condition": "led_volume_virtual_sun",
+      "microclimate": {
+        "barometric_pressure_hpa": 1013.25,
+        "pressure_trend_hpa_per_h": 0.0,
+        "ambient_temp_c": 20.0,
+        "relative_humidity_pct": 40.0,
+        "dew_point_c": 5.98,
+        "condensation_risk": false,
+        "wind_speed_mps": 0.0,
+        "wind_gust_mps": 0.0,
+        "cloud_cover_octas": 0.0,
+        "precipitation_prob_pct": 0.0,
+        "wet_down_tankers_count": 0,
+        "rain_towers_lpm": 0.0
+      },
+      "magic_hour": {
+        "phase": "studio_controlled",
+        "solar_elevation_deg": 65.0,
+        "solar_azimuth_deg": 180.0,
+        "window_start_smpte": "01:00:00:00",
+        "window_duration_minutes": 60.0,
+        "effective_cct_kelvin": 5600.0,
+        "cct_drift_kelvin_per_sec": 0.0,
+        "aerosol_optical_depth": 0.02,
+        "lux_attenuation_factor": 0.993,
+        "estimated_lux": 11916.29
+      },
+      "weather_action": "studio_locked",
+      "cover_set_standby": false,
+      "prompt_token": "[METEOROLOGICAL_FORECAST: led_volume_virtual_sun el=65.0deg octas=0.0 cct=5600K action=studio_locked]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "is_exterior": false,
+      "solar_simulation_type": "LED_VOLUME_VIRTUAL_SUN",
+      "condition": "led_volume_virtual_sun",
+      "microclimate": {
+        "barometric_pressure_hpa": 1013.25,
+        "pressure_trend_hpa_per_h": 0.0,
+        "ambient_temp_c": 20.0,
+        "relative_humidity_pct": 40.0,
+        "dew_point_c": 5.98,
+        "condensation_risk": false,
+        "wind_speed_mps": 0.0,
+        "wind_gust_mps": 0.0,
+        "cloud_cover_octas": 0.0,
+        "precipitation_prob_pct": 0.0,
+        "wet_down_tankers_count": 0,
+        "rain_towers_lpm": 0.0
+      },
+      "magic_hour": {
+        "phase": "studio_controlled",
+        "solar_elevation_deg": 65.0,
+        "solar_azimuth_deg": 180.0,
+        "window_start_smpte": "01:15:00:00",
+        "window_duration_minutes": 60.0,
+        "effective_cct_kelvin": 5600.0,
+        "cct_drift_kelvin_per_sec": 0.0,
+        "aerosol_optical_depth": 0.02,
+        "lux_attenuation_factor": 0.993,
+        "estimated_lux": 11916.29
+      },
+      "weather_action": "studio_locked",
+      "cover_set_standby": false,
+      "prompt_token": "[METEOROLOGICAL_FORECAST: led_volume_virtual_sun el=65.0deg octas=0.0 cct=5600K action=studio_locked]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A tech_hardware meteorological tracking across 2 scene(s); primary condition 'led_volume_virtual_sun', mean solar elevation 65.0°, max wind gust 0.0 m/s, overall status GO."
+}

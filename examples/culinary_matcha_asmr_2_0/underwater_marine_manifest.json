@@ -1,0 +1,85 @@
+{
+  "underwater_marine_token": "UM-9AF209C1AD74",
+  "domain_archetype": "culinary_asmr",
+  "storytelling_mode": "A",
+  "water_body_type": "tabletop_macro_immersion",
+  "max_depth_m": 0.25,
+  "housing_depth_rating_m": 3.0,
+  "max_hydrostatic_pressure_bar": 1.0378,
+  "water_attenuation_alpha": 0.04,
+  "min_light_transmission_pct": 99.0,
+  "red_compensation_stops": 0.02,
+  "dive_team_count": 0,
+  "vessel_required": false,
+  "open_safety_holds": 0,
+  "underwater_marine_cleared": true,
+  "clearance_status": "cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "water_body_type": "tabletop_macro_immersion",
+      "is_submerged": true,
+      "optics": {
+        "housing_type": "macro_submersible_probe",
+        "housing_model": "Laowa/Probe IP68 Optical Glass Tip",
+        "port_type": "flat",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.04,
+        "light_transmission_pct": 99.0,
+        "red_channel_loss_pct": 7.23,
+        "red_compensation_stops": 0.02
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.25,
+        "housing_depth_rating_m": 3.0,
+        "hydrostatic_pressure_bar": 1.0378,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 15.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 22.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: tabletop_macro_immersion depth=0.25m alpha=0.04 P=1.04bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "water_body_type": "tabletop_macro_immersion",
+      "is_submerged": true,
+      "optics": {
+        "housing_type": "macro_submersible_probe",
+        "housing_model": "Laowa/Probe IP68 Optical Glass Tip",
+        "port_type": "flat",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.04,
+        "light_transmission_pct": 99.0,
+        "red_channel_loss_pct": 7.23,
+        "red_compensation_stops": 0.02
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.25,
+        "housing_depth_rating_m": 3.0,
+        "hydrostatic_pressure_bar": 1.0378,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 15.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 22.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: tabletop_macro_immersion depth=0.25m alpha=0.04 P=1.04bar status=cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A culinary_asmr marine logistics calibrated across 2 scene(s); max depth 0.25m, max pressure 1.038bar, transmission 99.0%."
+}

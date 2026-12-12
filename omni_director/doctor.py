@@ -15,6 +15,10 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 from pydantic import BaseModel, Field
 
 from omni_director.config import (
@@ -37,7 +41,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.33.0"
+    DEFAULT_DOCTOR_VERSION = "2.34.0"
 
 
 class CheckStatus(str, Enum):
@@ -449,6 +453,20 @@ def run_doctor(
             "lidar_max_rmse_mm",
             "digital_doubles_count",
             "volumetric_scan_cleared",
+            # PM-FEAT-067
+            "underwater_marine_token",
+            "underwater_max_depth_m",
+            "underwater_attenuation_alpha",
+            "underwater_dive_team_count",
+            "underwater_red_comp_stops",
+            "underwater_marine_cleared",
+            # PM-FEAT-068
+            "meteorological_token",
+            "meteo_solar_elevation_deg",
+            "meteo_cloud_cover_pct",
+            "meteo_magic_hour_min",
+            "meteo_max_wind_gust_mps",
+            "meteorological_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -548,6 +566,16 @@ def run_doctor(
             "point_cloud_density_matrix.csv",
             "cross_polarized_albedo.md",
             "digital_double_turnover.csv",
+            # PM-FEAT-067
+            "underwater_marine_manifest.json",
+            "hydrodynamic_light_absorption.csv",
+            "diver_safety_roster.csv",
+            "underwater_housing_spec.md",
+            # PM-FEAT-068
+            "meteorological_forecast_manifest.json",
+            "solar_ephemeris_tracking.csv",
+            "atmospheric_effects_log.csv",
+            "magic_hour_schedule.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -671,6 +699,7 @@ def run_doctor(
         from omni_director.tools import html_hud_v231 as _hud_v231_mod
         from omni_director.tools import html_hud_v232 as _hud_v232_mod
         from omni_director.tools import html_hud_v233 as _hud_v233_mod
+        from omni_director.tools import html_hud_v234 as _hud_v234_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -694,12 +723,13 @@ def run_doctor(
             "html_hud_v231_runtime": str(getattr(_hud_v231_mod, "__version__", "") or "").strip(),
             "html_hud_v232_runtime": str(getattr(_hud_v232_mod, "__version__", "") or "").strip(),
             "html_hud_v233_runtime": str(getattr(_hud_v233_mod, "__version__", "") or "").strip(),
+            "html_hud_v234_runtime": str(getattr(_hud_v234_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
 
         stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py"):
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py"):
             _hud_path = pkg_root / "tools" / _hud_filename
             if _hud_path.is_file():
                 _hud_text = _hud_path.read_text(encoding="utf-8")
@@ -783,7 +813,7 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, and html_hud_v233.py import `__version__` from `omni_director.schemas` "
+                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, and html_hud_v234.py import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
@@ -806,7 +836,8 @@ def run_doctor(
                 remediation=(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
                     "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
-                    "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, and scripts/run_daily_council.py."
+                    "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, "
+                    "html_hud_v234.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

@@ -4,13 +4,14 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Union
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 SAFE_KEYS = {
     "keyframe",
@@ -255,6 +256,20 @@ SAFE_KEYS = {
     "lidar_max_rmse_mm",
     "digital_doubles_count",
     "volumetric_scan_cleared",
+    # PM-FEAT-067: Underwater Cinematography, Hydrodynamic Attenuation & Marine Logistics
+    "underwater_marine_token",
+    "underwater_max_depth_m",
+    "underwater_attenuation_alpha",
+    "underwater_dive_team_count",
+    "underwater_red_comp_stops",
+    "underwater_marine_cleared",
+    # PM-FEAT-068: Meteorological Tracking, Solar Ephemeris & Atmospheric Magic-Hour Forecasting
+    "meteorological_token",
+    "meteo_solar_elevation_deg",
+    "meteo_cloud_cover_pct",
+    "meteo_magic_hour_min",
+    "meteo_max_wind_gust_mps",
+    "meteorological_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -306,7 +321,7 @@ SECRET_PATTERN = re.compile(
     r"|\bBearer\s+[A-Za-z0-9._\-+/=]{8,}"
     r"|\bBasic\s+(?=[A-Za-z0-9+/=]*(?:[0-9+/=]|[a-z][A-Z]|[A-Z]{2}[a-z]))[A-Za-z0-9+/=]{8,}"
     r"|\bAKIA[0-9A-Z]{16}\b"
-    r"|-----BEGIN [A-Z ]*PRIVATE KEY-----(?:[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----)?"
+    r"|-----BEGIN [A-Z ]*PRIVATE KEY-----(?:[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----|[\s\S]*)"
 )
 
 KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
@@ -621,6 +636,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "point_cloud_density_matrix.csv",
     "cross_polarized_albedo.md",
     "digital_double_turnover.csv",
+    # PM-FEAT-067: Underwater Cinematography, Hydrodynamic Attenuation & Marine Logistics
+    "underwater_marine_manifest.json",
+    "hydrodynamic_light_absorption.csv",
+    "diver_safety_roster.csv",
+    "underwater_housing_spec.md",
+    # PM-FEAT-068: Meteorological Tracking, Solar Ephemeris & Atmospheric Magic-Hour Forecasting
+    "meteorological_forecast_manifest.json",
+    "solar_ephemeris_tracking.csv",
+    "atmospheric_effects_log.csv",
+    "magic_hour_schedule.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -711,22 +736,28 @@ def _is_sensitive_key(key: str) -> bool:
     return any(term in k_norm for term in SENSITIVE_KEY_TERMS)
 
 
-def _sanitize_value(val: Any) -> Any:
-    """Recursively walks dicts, lists, and strings redacting sensitive keys and credential patterns."""
+EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}\b")
+
+
+def _sanitize_value(val: Any, current_key: Optional[str] = None) -> Any:
+    """Recursively walks dicts, lists, and strings redacting sensitive keys, credential patterns, and raw emails."""
     if isinstance(val, dict):
         sanitized: Dict[str, Any] = {}
         for k, v in val.items():
             if _is_sensitive_key(str(k)):
                 sanitized[k] = "[REDACTED]"
             else:
-                sanitized[k] = _sanitize_value(v)
+                sanitized[k] = _sanitize_value(v, current_key=str(k).strip().lower())
         return sanitized
     elif isinstance(val, list):
-        return [_sanitize_value(item) for item in val]
+        return [_sanitize_value(item, current_key=current_key) for item in val]
     elif isinstance(val, tuple):
-        return tuple(_sanitize_value(item) for item in val)
+        return tuple(_sanitize_value(item, current_key=current_key) for item in val)
     elif isinstance(val, str):
-        return SECRET_PATTERN.sub("[REDACTED]", val)
+        sanitized_str = SECRET_PATTERN.sub("[REDACTED]", val)
+        if current_key not in ("author_email", "package_email"):
+            sanitized_str = EMAIL_PATTERN.sub("[EMAIL_REDACTED]", sanitized_str)
+        return sanitized_str
     return val
 
 
@@ -753,6 +784,47 @@ class RuntimeTelemetry(BaseModel):
         default_factory=dict,
         description="SHA-256 hex digests of generated bundle files",
     )
+    events: List[Dict[str, Any]] = Field(
+        default_factory=list,
+        description="Synchronous telemetry event log",
+    )
+    _lock: threading.Lock = PrivateAttr(default_factory=threading.Lock)
+    _event_buffer: List[Dict[str, Any]] = PrivateAttr(default_factory=list)
+
+    def record_metric(self, key: str, value: Any) -> None:
+        """Records a custom metric or audit parameter into metadata under lock."""
+        with self._lock:
+            self.metadata[key] = _sanitize_value(value)
+
+    def buffer_event(self, event_name: str, payload: Optional[Dict[str, Any]] = None) -> int:
+        """Sanitizes payload and buffers an event atomically under lock, returning current buffer size."""
+        sanitized_payload = _sanitize_value(payload or {})
+        event_entry = {
+            "event": str(event_name),
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "payload": sanitized_payload,
+        }
+        with self._lock:
+            self._event_buffer.append(event_entry)
+            return len(self._event_buffer)
+
+    def flush_buffered_events(self, output_path: Optional[Union[str, Path]] = None) -> int:
+        """Drains self._event_buffer into self.events under lock, optionally triggers atomic write_json,
+        and returns count of flushed events."""
+        with self._lock:
+            if not self._event_buffer:
+                return 0
+            to_flush = list(self._event_buffer)
+            self._event_buffer.clear()
+            self.events.extend(to_flush)
+            count = len(to_flush)
+
+        self.record_metric("buffered_events_flushed", len(self.events))
+
+        if output_path is not None:
+            self.write_json(output_path)
+
+        return count
 
     def add_timing(
         self,

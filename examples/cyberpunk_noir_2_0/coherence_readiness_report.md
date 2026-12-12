@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `64aab8ee3b1227d502ee27dfcf5ff49f480074e2fb05cc390636ac42aeefc2cd`
+- **OTIO SHA-256**: `b095e2f3c68b238508fdb72ac97239064ccaf90cfccb900a14e2022a37e377bb`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 31 | 240 |
+| `V1_Picture_Master` | Video | 2 | 33 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 3 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 25-Pair Cross-Department Coherence Matrix
+## 27-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 4.0mm / 0.0T | <= 8.0mm / <= 1.4T | None |
@@ -47,3 +47,5 @@
 | `CHK-23-POST-CPM-FINISHING-AIRDATE` | `post_cpm_vs_finishing_airdate` | `PASS` | makespan=67.0h/168.0h, buffer=+101.0h, suite=$17,486/$39,520, status=on_schedule | makespan <= target_window_hours & air_date_buffer_hours >= 24.0h & suite_cost <= aicp_post_budget_usd & on_schedule | None |
 | `CHK-24-PICTURE-CAR-STUNT-SPACING` | `kinetic_vs_stunt_rigging` | `PASS` | mu=0.76, max_braking=32.45m | min_effective_mu >= 0.10, braking <= stunt_max_stopping, planned_gap >= min_safe_gap | None |
 | `CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE` | `volumetric_vs_vfx_matchmove` | `PASS` | density=232500.0, overlap=78.0%, rmse=1.40mm | density>=5000, overlap>=75%, consent=True, rmse bounds | None |
+| `CHK-26-UNDERWATER-MARINE-SAFETY` | `underwater_vs_safety_dive_logistics` | `PASS` | depth=0.35m/5.00m, holds=0, vessel_req=False, cleared=True | underwater_marine_cleared=True, open_safety_holds=0, max_depth <= 0.80*rating, vessel_support>=1 | None |
+| `CHK-27-METEOROLOGY-SOLAR-LIGHTING` | `meteorology_vs_location_scout_solar` | `PASS` | go_no_go=GO, cleared=True, max_gust=7.0m/s, lightning=False | meteorological_cleared=True, weather_go_no_go!=HOLD, gust<=15.0m/s, cover_set_standby on precip>40% or lightning | None |

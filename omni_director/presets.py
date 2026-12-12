@@ -9652,6 +9652,99 @@ def hydrate_picture_car_and_volumetric_scan_specs(
             pass
             
     return bible
+
+
+def get_domain_underwater_marine_profile(domain_or_bible: Any = "general") -> dict:
+    from omni_director.tools.underwater_marine import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "automotive_robotics"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = _DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["automotive_robotics"])
+    return dict(base)
+
+
+def get_domain_meteorological_profile(domain_or_bible: Any = "general") -> dict:
+    from omni_director.tools.meteorological_forecast import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = _DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["tech_hardware"])
+    return dict(base)
+
+
+def hydrate_underwater_marine_and_meteorological_specs(
+    bible: Any,
+    force: bool = False,
+    underwater_profile: Any = None,
+    meteorological_profile: Any = None,
+) -> Any:
+    try:
+        from omni_director.tools.underwater_marine import compile_underwater_marine_manifest
+    except ImportError:
+        compile_underwater_marine_manifest = None
+    try:
+        from omni_director.tools.meteorological_forecast import compile_meteorological_manifest
+    except ImportError:
+        compile_meteorological_manifest = None
+
+    arch = _normalize_domain_key(bible)
+
+    resolved_uw = underwater_profile or get_domain_underwater_marine_profile(arch)
+    resolved_meteo = meteorological_profile or get_domain_meteorological_profile(arch)
+
+    if not getattr(bible, "master_underwater_marine", None) or force:
+        try:
+            bible.master_underwater_marine = (
+                compile_underwater_marine_manifest(bible, profile=resolved_uw)
+                if compile_underwater_marine_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_uw = getattr(bible, "master_underwater_marine", None)
+    uw_scenes = list(getattr(master_uw, "scene_specs", None) or []) if master_uw is not None else []
+    uw_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in uw_scenes}
+
+    if not getattr(bible, "master_meteorological_forecast", None) or force:
+        try:
+            bible.master_meteorological_forecast = (
+                compile_meteorological_manifest(bible, domain_profile=resolved_meteo)
+                if compile_meteorological_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_meteo = getattr(bible, "master_meteorological_forecast", None)
+    meteo_scenes = list(getattr(master_meteo, "scene_specs", None) or []) if master_meteo is not None else []
+    meteo_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in meteo_scenes}
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "underwater_marine_spec", None)) and master_uw is not None:
+            matched_uw = uw_by_num.get(sc_idx)
+            if matched_uw is None and len(uw_scenes) >= idx:
+                matched_uw = uw_scenes[idx - 1]
+            if matched_uw is not None:
+                scene.underwater_marine_spec = (
+                    matched_uw.model_copy(deep=True) if hasattr(matched_uw, "model_copy") else matched_uw
+                )
+        if (force or not getattr(scene, "meteorological_spec", None)) and master_meteo is not None:
+            matched_meteo = meteo_by_num.get(sc_idx)
+            if matched_meteo is None and len(meteo_scenes) >= idx:
+                matched_meteo = meteo_scenes[idx - 1]
+            if matched_meteo is not None:
+                scene.meteorological_spec = (
+                    matched_meteo.model_copy(deep=True) if hasattr(matched_meteo, "model_copy") else matched_meteo
+                )
+
+    return bible
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
     _before_upstream_snap = _upstream_manifest_snapshot(bible)
@@ -10046,6 +10139,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     # Hydrate PM-FEAT-034 LAST so all prior department specs are present for cross-department reconciliation.
     # Recompute OTIO coherence whenever unset OR any upstream manifest/scene spec was hydrated/changed.
     hydrate_picture_car_and_volumetric_scan_specs(bible)
+    hydrate_underwater_marine_and_meteorological_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)

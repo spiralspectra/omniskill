@@ -1,6 +1,6 @@
 # Prompt A/B Benchmark & Cross-Department Coherence Report — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Benchmark Version**: `2.33.0`
+- **Benchmark Version**: `2.34.0`
 - **Variants Evaluated**: `6`
 - **Mean Baseline Score**: `96.19`
 - **Mean Winner Score**: `98.26` (`+2.08` pts lift)

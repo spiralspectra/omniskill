@@ -1,0 +1,85 @@
+{
+  "underwater_marine_token": "UM-F7640306C3D8",
+  "domain_archetype": "automotive_robotics",
+  "storytelling_mode": "A",
+  "water_body_type": "splash_trough_wading",
+  "max_depth_m": 0.35,
+  "housing_depth_rating_m": 5.0,
+  "max_hydrostatic_pressure_bar": 1.0476,
+  "water_attenuation_alpha": 0.06,
+  "min_light_transmission_pct": 97.92,
+  "red_compensation_stops": 0.03,
+  "dive_team_count": 0,
+  "vessel_required": false,
+  "open_safety_holds": 0,
+  "underwater_marine_cleared": true,
+  "clearance_status": "cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "water_body_type": "splash_trough_wading",
+      "is_submerged": false,
+      "optics": {
+        "housing_type": "splash_bag_surface_housing",
+        "housing_model": "HydroShield Splash Bag IP67 + Rain Spinner",
+        "port_type": "splash_shield",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.06,
+        "light_transmission_pct": 97.92,
+        "red_channel_loss_pct": 9.97,
+        "red_compensation_stops": 0.03
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.35,
+        "housing_depth_rating_m": 5.0,
+        "hydrostatic_pressure_bar": 1.0476,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 0.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 20.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: splash_trough_wading depth=0.35m alpha=0.06 P=1.05bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "water_body_type": "splash_trough_wading",
+      "is_submerged": false,
+      "optics": {
+        "housing_type": "splash_bag_surface_housing",
+        "housing_model": "HydroShield Splash Bag IP67 + Rain Spinner",
+        "port_type": "splash_shield",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.06,
+        "light_transmission_pct": 97.92,
+        "red_channel_loss_pct": 9.97,
+        "red_compensation_stops": 0.03
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.35,
+        "housing_depth_rating_m": 5.0,
+        "hydrostatic_pressure_bar": 1.0476,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 0.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 20.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: splash_trough_wading depth=0.35m alpha=0.06 P=1.05bar status=cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A automotive_robotics marine logistics calibrated across 2 scene(s); max depth 0.35m, max pressure 1.048bar, transmission 97.9%."
+}

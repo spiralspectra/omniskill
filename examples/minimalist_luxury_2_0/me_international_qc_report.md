@@ -1,6 +1,6 @@
 # Foley Cue Sheet & International M&E Stem QC Report — Minimalist Luxury Haute Couture Silk Vel
 
-- **Manifest Version**: `2.33.0`
+- **Manifest Version**: `2.34.0`
 - **Domain Archetype**: `luxury_fashion`
 - **DAW Session Format**: `Pro Tools .ptx / BWF WAV 48kHz 24-bit`
 - **International M&E Gate (`<= -60.0 dBFS`)**: `PASSED`

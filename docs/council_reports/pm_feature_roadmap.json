@@ -1,6 +1,6 @@
 {
-  "version": "2.33.0",
-  "timestamp": "2026-12-11T10:18:37.231314+00:00",
+  "version": "2.34.0",
+  "timestamp": "2026-12-12T11:59:24.871516+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1312,6 +1312,44 @@
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",
         "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-067",
+      "title": "Underwater Cinematography, Hydrodynamic Light Attenuation & Marine Logistics Engine",
+      "problem_statement": "Directors, underwater DPs, and marine production coordinators lack an automated hydrodynamic light attenuation physics calculator, Beer-Lambert spectral transmission & red-wavelength loss model, diver safety roster validator (divemaster, safety divers, standby medical, chamber distance), and depth-rated camera housing telemetry verifier.",
+      "proposed_solution": "Implement WaterBodyTypeEnum, UnderwaterHousingTypeEnum, DiveSafetyClearanceEnum, UnderwaterOpticsSpec, DiveLogisticsSpec, SceneUnderwaterSpec, and MasterUnderwaterMarineManifest schemas (master_underwater_marine / scene.underwater_marine_spec); omni_director.tools.underwater_marine (compute_beer_lambert_transmission, compute_hydrostatic_pressure_bar, compute_red_compensation_stops, compute_no_decompression_limit_min, evaluate_underwater_safety, compile_underwater_marine_manifest, export_underwater_marine_bundle exporting underwater_marine_manifest.json, hydrodynamic_light_absorption.csv, diver_safety_roster.csv, and underwater_housing_spec.md); 6-domain calibration via get_domain_underwater_marine_profile(); PII/SPI redaction and prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Underwater Marine HUD (#modal-underwater-marine, #btn-underwater-marine-animatic, #underwater-depth-svg, Command Palette 'underwatermarine', hotkey 'Shift+F5').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/underwater_marine.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_hud_v234.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-068",
+      "title": "Meteorological Tracking, Microclimate Telemetry & Magic-Hour Forecast Engine",
+      "problem_statement": "First ADs, location managers, and landscape cinematographers lack a deterministic solar ephemeris and magic-hour window calculator (golden hour, blue hour, twilight civil/nautical), real-time microclimate condition tracker (temperature, relative humidity, barometric pressure, wind gust, cloud cover), weather contingency go/no-go safety protocol engine, and studio vs exterior condition coherence verifier.",
+      "proposed_solution": "Implement AtmosphericConditionEnum, MagicHourPhaseEnum, WeatherCoverActionEnum, MicroclimateReadingSpec, MagicHourWindowSpec, SceneMeteorologicalSpec, and MasterMeteorologicalManifest schemas (master_meteorological_forecast / scene.meteorological_spec); omni_director.tools.meteorological_forecast (compute_solar_ephemeris_angles, compute_magic_hour_window_times, evaluate_weather_go_no_go, compile_meteorological_manifest, export_meteorological_bundle exporting meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, and magic_hour_schedule.md); 6-domain calibration via get_domain_meteorological_profile(); prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Meteorological Tracking HUD (#modal-meteorological-forecast, #btn-meteorological-animatic, #solar-ephemeris-svg, Command Palette 'meteorologicalforecast', hotkey 'Shift+F6').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/meteorological_forecast.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_hud_v234.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
         "omni_director/__init__.py"
       ],
       "priority": "P0",

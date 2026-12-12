@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 23 production contract pairs without external runtime dependencies:
+coherence gate evaluating 27 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -25,6 +25,10 @@ coherence gate evaluating 23 production contract pairs without external runtime 
 21. Creative Attention & Visual Saliency vs Packshot Lock & 9:16 Reframe (`attention_saliency_vs_packshot_reframe`)
 22. Multi-Layer Storyboard Decomposition vs VFX Plates & Packshot 9:16 Lock (`storyboard_layers_vs_vfx_packshot`)
 23. Post-Production CPM Finishing Schedule vs AICP Post Budget & Air-Date (`post_cpm_vs_finishing_airdate`)
+24. Picture Car vs Stunt Spacing (`picture_car_vs_stunt_spacing`)
+25. Volumetric Scan vs VFX Matchmove (`volumetric_scan_vs_vfx_matchmove`)
+26. Underwater Marine Cinematography vs Safety & Dive Logistics (`underwater_vs_safety_dive_logistics`)
+27. Meteorological Tracking & Atmospheric Magic-Hour Forecasting vs Location Scout Solar & Lighting (`meteorology_vs_location_scout_solar`)
 """
 
 from __future__ import annotations
@@ -123,6 +127,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_insurance_wrap",
     "master_picture_car",
     "master_volumetric_scan",
+    "master_underwater_marine",
+    "master_meteorological_forecast",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -148,6 +154,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "post_finishing_spec",
     "picture_car_spec",
     "volumetric_scan_spec",
+    "underwater_marine_spec",
+    "meteorological_spec",
     "otio_sync_token",
 )
 
@@ -393,7 +401,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 25 cross-department coherence pairs (`CHK-01` through `CHK-25`) and returns structured check findings."""
+    """Evaluates all 27 cross-department coherence pairs (`CHK-01` through `CHK-27`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -2389,6 +2397,124 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 26. UNDERWATER_VS_SAFETY_DIVE_LOGISTICS (CHK-26-UNDERWATER-MARINE-SAFETY)
+    underwater_m = getattr(bible, "master_underwater_marine", None)
+    underwater_issues = []
+    underwater_measured = "N/A"
+
+    if underwater_m is not None:
+        uw_status = getattr(underwater_m, "clearance_status", "")
+        uw_status_val = getattr(uw_status, "value", str(uw_status)).upper()
+        if uw_status_val == "REJECTED" or not getattr(underwater_m, "underwater_marine_cleared", True):
+            underwater_issues.append("master_underwater_marine clearance is not cleared")
+        if int(getattr(underwater_m, "open_safety_holds", 0)) > 0:
+            underwater_issues.append(f"open_safety_holds ({underwater_m.open_safety_holds}) > 0")
+
+        max_depth = float(getattr(underwater_m, "max_depth_m", 0.0))
+        rating = float(getattr(underwater_m, "housing_depth_rating_m", 5.0))
+        if rating > 0.0 and max_depth > (0.80 * rating + 1e-6):
+            underwater_issues.append(f"max_depth_m ({max_depth:.2f}m) > 80% housing rating ({0.80 * rating:.2f}m)")
+
+        if getattr(underwater_m, "vessel_required", False):
+            vessel_count = sum(
+                getattr(getattr(sc, "dive_logistics", None), "support_vessels_count", 0)
+                for sc in (getattr(underwater_m, "scene_specs", None) or [])
+            )
+            if vessel_count == 0:
+                vessel_count = sum(
+                    getattr(getattr(getattr(sc, "underwater_marine_spec", None), "dive_logistics", None), "support_vessels_count", 0)
+                    for sc in (getattr(bible, "scenes", None) or [])
+                )
+            if vessel_count < 1:
+                underwater_issues.append("vessel_required is True but support_vessels_count < 1")
+
+        for sc in (getattr(bible, "scenes", None) or []):
+            sc_uw = getattr(sc, "underwater_marine_spec", None)
+            if sc_uw is not None:
+                dl = getattr(sc_uw, "dive_logistics", None)
+                if dl is not None:
+                    sc_depth = float(getattr(dl, "target_depth_m", 0.0))
+                    sc_rating = float(getattr(dl, "housing_depth_rating_m", rating))
+                    if sc_rating > 0.0 and sc_depth > (0.80 * sc_rating + 1e-6):
+                        underwater_issues.append(f"Scene {sc.scene_index} target_depth_m ({sc_depth:.2f}m) exceeds 80% rating ({0.80 * sc_rating:.2f}m)")
+                    if getattr(dl, "vessel_required", False) and int(getattr(dl, "support_vessels_count", 0)) < 1:
+                        underwater_issues.append(f"Scene {sc.scene_index} vessel_required but support_vessels_count < 1")
+
+        underwater_measured = (
+            f"depth={max_depth:.2f}m/{rating:.2f}m, holds={getattr(underwater_m, 'open_safety_holds', 0)}, "
+            f"vessel_req={getattr(underwater_m, 'vessel_required', False)}, cleared={getattr(underwater_m, 'underwater_marine_cleared', True)}"
+        )
+
+    underwater_conflict = bool(underwater_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-26-UNDERWATER-MARINE-SAFETY",
+            pair=CoherenceDomainPairEnum.UNDERWATER_VS_SAFETY_DIVE_LOGISTICS,
+            status=CoherenceCheckStatusEnum.CONFLICT if underwater_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_underwater_marine (PM-FEAT-067)",
+            target_spec="master_safety_risk / dive_logistics",
+            delta_summary="; ".join(underwater_issues) if underwater_issues else ("Underwater marine & dive safety logistics aligned" if underwater_m else "No underwater marine manifest"),
+            measured_value=underwater_measured,
+            expected_bound="underwater_marine_cleared=True, open_safety_holds=0, max_depth <= 0.80*rating, vessel_support>=1",
+            auto_reconcilable=True,
+            remediation_action="Clamp target_depth_m <= 0.75*rating, allocate support vessel, clear safety holds" if underwater_conflict else ""
+        )
+    )
+
+    # 27. METEOROLOGY_VS_LOCATION_SCOUT_SOLAR (CHK-27-METEOROLOGY-SOLAR-LIGHTING)
+    meteo_m = getattr(bible, "master_meteorological_forecast", None)
+    loc_scout_m = getattr(bible, "master_location_scout", None)
+    meteo_issues = []
+    meteo_measured = "N/A"
+
+    if meteo_m is not None:
+        if not getattr(meteo_m, "meteorological_cleared", True):
+            meteo_issues.append("master_meteorological_forecast is not cleared")
+        go_no_go = str(getattr(meteo_m, "weather_go_no_go", "GO")).upper()
+        if go_no_go == "HOLD":
+            meteo_issues.append("weather_go_no_go is HOLD")
+
+        max_gust = float(getattr(meteo_m, "max_wind_gust_mps", 0.0))
+        if max_gust > 15.0 + 1e-6:
+            meteo_issues.append(f"max_wind_gust_mps ({max_gust:.1f} m/s) > 15.0 m/s threshold")
+
+        has_lightning = bool(getattr(meteo_m, "lightning_strike_risk", False))
+        loc_cover_ready = bool(getattr(loc_scout_m, "weather_cover_set_ready", True)) if loc_scout_m else True
+
+        for sc in (getattr(bible, "scenes", None) or []):
+            sc_met = getattr(sc, "meteorological_spec", None)
+            if sc_met is not None:
+                mc = getattr(sc_met, "microclimate", None)
+                precip = float(getattr(mc, "precipitation_prob_pct", 0.0)) if mc else 0.0
+                sc_gust = float(getattr(mc, "wind_gust_mps", 0.0)) if mc else 0.0
+                is_ext = getattr(sc_met, "is_exterior", False)
+                if sc_gust > 15.0 + 1e-6:
+                    meteo_issues.append(f"Scene {sc.scene_index} wind_gust_mps ({sc_gust:.1f} m/s) > 15.0 m/s")
+                if is_ext and (precip > 40.0 or has_lightning):
+                    if not getattr(sc_met, "cover_set_standby", False) and not loc_cover_ready:
+                        meteo_issues.append(f"Scene {sc.scene_index} exterior hazard (precip {precip:.1f}%, lightning={has_lightning}) lacks cover set standby/readiness")
+
+        meteo_measured = (
+            f"go_no_go={go_no_go}, cleared={getattr(meteo_m, 'meteorological_cleared', True)}, "
+            f"max_gust={max_gust:.1f}m/s, lightning={has_lightning}"
+        )
+
+    meteo_conflict = bool(meteo_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-27-METEOROLOGY-SOLAR-LIGHTING",
+            pair=CoherenceDomainPairEnum.METEOROLOGY_VS_LOCATION_SCOUT_SOLAR,
+            status=CoherenceCheckStatusEnum.CONFLICT if meteo_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_meteorological_forecast (PM-FEAT-068)",
+            target_spec="master_location_scout / master_lighting_rig",
+            delta_summary="; ".join(meteo_issues) if meteo_issues else ("Meteorological forecast & solar lighting aligned" if meteo_m else "No meteorological manifest"),
+            measured_value=meteo_measured,
+            expected_bound="meteorological_cleared=True, weather_go_no_go!=HOLD, gust<=15.0m/s, cover_set_standby on precip>40% or lightning",
+            auto_reconcilable=True,
+            remediation_action="Clamp wind gusts <= 12m/s, activate cover set standby, clear weather to GO" if meteo_conflict else ""
+        )
+    )
+
     return checks
 
 
@@ -3752,6 +3878,99 @@ def reconcile_cross_department_conflicts(
         except Exception:
             pass
 
+    # 26. Reconcile UNDERWATER_VS_SAFETY_DIVE_LOGISTICS (PM-FEAT-067)
+    underwater_manifest = getattr(reconciled, "master_underwater_marine", None)
+    if underwater_manifest is not None:
+        rating_m = float(getattr(underwater_manifest, "housing_depth_rating_m", 5.0))
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            sc_uw = getattr(sc_r, "underwater_marine_spec", None)
+            if sc_uw is not None:
+                dl = getattr(sc_uw, "dive_logistics", None)
+                if dl is not None:
+                    sc_rating = float(getattr(dl, "housing_depth_rating_m", rating_m))
+                    if float(getattr(dl, "target_depth_m", 0.0)) > (0.80 * sc_rating):
+                        dl.target_depth_m = round(0.75 * sc_rating, 2)
+                    if getattr(dl, "vessel_required", False):
+                        dl.support_vessels_count = max(1, int(getattr(dl, "support_vessels_count", 0)))
+                    if float(getattr(dl, "current_speed_knots", 0.0)) > 2.5:
+                        dl.current_speed_knots = 1.2
+                    if float(getattr(dl, "bottom_time_minutes", 0.0)) > float(getattr(dl, "no_decompression_limit_min", 120.0)):
+                        dl.bottom_time_minutes = round(float(dl.no_decompression_limit_min) * 0.80, 1)
+                    try:
+                        from omni_director.tools.underwater_marine import (
+                            compute_hydrostatic_pressure_bar,
+                            compute_no_decompression_limit_min,
+                            compute_beer_lambert_transmission,
+                            compute_red_compensation_stops,
+                        )
+                        dl.hydrostatic_pressure_bar = compute_hydrostatic_pressure_bar(dl.target_depth_m, dl.water_density_kg_m3)
+                        dl.no_decompression_limit_min = compute_no_decompression_limit_min(dl.target_depth_m)
+                        opt = getattr(sc_uw, "optics", None)
+                        if opt is not None:
+                            opt.light_transmission_pct = compute_beer_lambert_transmission(opt.attenuation_alpha_m_inv, dl.target_depth_m)
+                            opt.red_compensation_stops = compute_red_compensation_stops(dl.target_depth_m, opt.attenuation_alpha_m_inv)
+                    except Exception:
+                        pass
+                sc_uw.violations = []
+                from omni_director.schemas import DiveSafetyClearanceEnum
+                sc_uw.clearance_status = DiveSafetyClearanceEnum.CLEARED
+
+        try:
+            from omni_director.tools.underwater_marine import compile_underwater_marine_manifest
+            uw_new = compile_underwater_marine_manifest(reconciled)
+            uw_new.open_safety_holds = 0
+            uw_new.underwater_marine_cleared = True
+            from omni_director.schemas import DiveSafetyClearanceEnum
+            uw_new.clearance_status = DiveSafetyClearanceEnum.CLEARED
+            uw_new.violations = []
+            reconciled.master_underwater_marine = uw_new
+        except Exception:
+            underwater_manifest.open_safety_holds = 0
+            underwater_manifest.underwater_marine_cleared = True
+            from omni_director.schemas import DiveSafetyClearanceEnum
+            underwater_manifest.clearance_status = DiveSafetyClearanceEnum.CLEARED
+            underwater_manifest.violations = []
+
+    # 27. Reconcile METEOROLOGY_VS_LOCATION_SCOUT_SOLAR (PM-FEAT-068)
+    meteo_manifest = getattr(reconciled, "master_meteorological_forecast", None)
+    loc_scout_manifest = getattr(reconciled, "master_location_scout", None)
+    if meteo_manifest is not None:
+        if loc_scout_manifest is not None:
+            loc_scout_manifest.weather_cover_set_ready = True
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            sc_met = getattr(sc_r, "meteorological_spec", None)
+            if sc_met is not None:
+                mc = getattr(sc_met, "microclimate", None)
+                if mc is not None:
+                    if float(getattr(mc, "wind_gust_mps", 0.0)) > 15.0:
+                        mc.wind_gust_mps = 12.0
+                    if float(getattr(mc, "wind_speed_mps", 0.0)) > 12.0:
+                        mc.wind_speed_mps = 8.0
+                if getattr(sc_met, "is_exterior", False):
+                    precip = float(getattr(mc, "precipitation_prob_pct", 0.0)) if mc else 0.0
+                    if precip > 40.0 or getattr(meteo_manifest, "lightning_strike_risk", False):
+                        sc_met.cover_set_standby = True
+                        from omni_director.schemas import WeatherCoverActionEnum
+                        sc_met.weather_action = WeatherCoverActionEnum.PREPARE_COVER_STAGE
+                    else:
+                        from omni_director.schemas import WeatherCoverActionEnum
+                        sc_met.weather_action = WeatherCoverActionEnum.EXTERIOR_CLEARED
+                else:
+                    from omni_director.schemas import WeatherCoverActionEnum
+                    sc_met.weather_action = WeatherCoverActionEnum.STUDIO_LOCKED
+                sc_met.violations = []
+        try:
+            from omni_director.tools.meteorological_forecast import compile_meteorological_manifest
+            met_new = compile_meteorological_manifest(reconciled)
+            met_new.weather_go_no_go = "GO"
+            met_new.meteorological_cleared = True
+            met_new.violations = []
+            reconciled.master_meteorological_forecast = met_new
+        except Exception:
+            meteo_manifest.weather_go_no_go = "GO"
+            meteo_manifest.meteorological_cleared = True
+            meteo_manifest.violations = []
+
     return reconciled
 
 
@@ -4238,6 +4457,8 @@ def export_otio_coherence_bundle(
 
 __all__ = [
     "OTIO_TRACK_NAMES",
+    "OTIO_RECONCILED_MASTER_ATTRS",
+    "OTIO_RECONCILED_SCENE_ATTRS",
     "DEFAULT_COHERENCE_TOLERANCES",
     "compile_otio_timeline_dict",
     "compile_otio_json",

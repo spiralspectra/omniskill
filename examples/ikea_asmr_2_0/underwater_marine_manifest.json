@@ -1,0 +1,149 @@
+{
+  "underwater_marine_token": "UM-97E519AB8CE2",
+  "domain_archetype": "architectural_sanctuary",
+  "storytelling_mode": "A",
+  "water_body_type": "reflecting_pool_skim",
+  "max_depth_m": 0.5,
+  "housing_depth_rating_m": 5.0,
+  "max_hydrostatic_pressure_bar": 1.0623,
+  "water_attenuation_alpha": 0.05,
+  "min_light_transmission_pct": 97.53,
+  "red_compensation_stops": 0.04,
+  "dive_team_count": 0,
+  "vessel_required": false,
+  "open_safety_holds": 0,
+  "underwater_marine_cleared": true,
+  "clearance_status": "cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "water_body_type": "reflecting_pool_skim",
+      "is_submerged": false,
+      "optics": {
+        "housing_type": "splash_bag_surface_housing",
+        "housing_model": "PoleCam Waterproof Gimbal Splash Housing",
+        "port_type": "dome",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.05,
+        "light_transmission_pct": 97.53,
+        "red_channel_loss_pct": 13.93,
+        "red_compensation_stops": 0.04
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.5,
+        "housing_depth_rating_m": 5.0,
+        "hydrostatic_pressure_bar": 1.0623,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 0.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 21.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: reflecting_pool_skim depth=0.50m alpha=0.05 P=1.06bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "water_body_type": "reflecting_pool_skim",
+      "is_submerged": false,
+      "optics": {
+        "housing_type": "splash_bag_surface_housing",
+        "housing_model": "PoleCam Waterproof Gimbal Splash Housing",
+        "port_type": "dome",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.05,
+        "light_transmission_pct": 97.53,
+        "red_channel_loss_pct": 13.93,
+        "red_compensation_stops": 0.04
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.5,
+        "housing_depth_rating_m": 5.0,
+        "hydrostatic_pressure_bar": 1.0623,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 0.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 21.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: reflecting_pool_skim depth=0.50m alpha=0.05 P=1.06bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 3,
+      "water_body_type": "reflecting_pool_skim",
+      "is_submerged": false,
+      "optics": {
+        "housing_type": "splash_bag_surface_housing",
+        "housing_model": "PoleCam Waterproof Gimbal Splash Housing",
+        "port_type": "dome",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.05,
+        "light_transmission_pct": 97.53,
+        "red_channel_loss_pct": 13.93,
+        "red_compensation_stops": 0.04
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.5,
+        "housing_depth_rating_m": 5.0,
+        "hydrostatic_pressure_bar": 1.0623,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 0.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 21.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: reflecting_pool_skim depth=0.50m alpha=0.05 P=1.06bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 4,
+      "water_body_type": "reflecting_pool_skim",
+      "is_submerged": false,
+      "optics": {
+        "housing_type": "splash_bag_surface_housing",
+        "housing_model": "PoleCam Waterproof Gimbal Splash Housing",
+        "port_type": "dome",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.05,
+        "light_transmission_pct": 97.53,
+        "red_channel_loss_pct": 13.93,
+        "red_compensation_stops": 0.04
+      },
+      "dive_logistics": {
+        "target_depth_m": 0.5,
+        "housing_depth_rating_m": 5.0,
+        "hydrostatic_pressure_bar": 1.0623,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 0.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 21.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 1.0,
+        "dive_team_count": 0
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: reflecting_pool_skim depth=0.50m alpha=0.05 P=1.06bar status=cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A architectural_sanctuary marine logistics calibrated across 4 scene(s); max depth 0.50m, max pressure 1.062bar, transmission 97.5%."
+}

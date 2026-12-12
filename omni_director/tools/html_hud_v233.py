@@ -594,7 +594,7 @@ def build_v233_hud_js(pic_state: Dict[str, Any], vol_state: Dict[str, Any]) -> s
       renderV233PictureCarSVG(1);
       renderV233VolumetricScanSVG(1);
 
-      window._omniHudRegistry = window._omniHudRegistry || [];
+      window.__omniHudModals = window.__omniHudModals || [];
       const modalEntries = [
         {
           id: 'modal-picture-car',
@@ -615,29 +615,47 @@ def build_v233_hud_js(pic_state: Dict[str, Any], vol_state: Dict[str, Any]) -> s
           isOpenFn: () => Boolean(window.v233VolScanOpen)
         }
       ];
-      modalEntries.forEach((m) => {
-        if (!window._omniHudRegistry.some((e) => e && e.id === m.id)) {
-          window._omniHudRegistry.push(m);
-        }
-      });
+      if (typeof window.registerHudModal === 'function') {
+        modalEntries.forEach((m) => window.registerHudModal(m));
+      } else {
+        modalEntries.forEach((m) => {
+          const idx = window.__omniHudModals.findIndex((e) => e && e.id === m.id);
+          if (idx >= 0) window.__omniHudModals[idx] = m;
+          else window.__omniHudModals.push(m);
+        });
+      }
 
       if (typeof window.registerHudCommand === 'function') {
         window.registerHudCommand({
           id: 'picturecar',
+          name: 'Picture Car Fleet & Rolling Roadblock HUD',
           label: 'Picture Car Fleet & Rolling Roadblock ITC',
+          fn: 'toggleV233PictureCarHUD',
+          key: 'Shift+F2',
           shortcut: 'Shift+F2',
+          dept: 'Safety',
           category: 'Prep & Safety',
           action: () => toggleV233PictureCarHUD()
         });
         window.registerHudCommand({
           id: 'volumetricscan',
+          name: 'Volumetric LiDAR & Digital Double HUD',
           label: 'Volumetric LiDAR & Digital Double Acquisition',
+          fn: 'toggleV233VolumetricScanHUD',
+          key: 'Shift+F4',
           shortcut: 'Shift+F4',
+          dept: 'VFX',
           category: 'VFX & Capture',
           action: () => toggleV233VolumetricScanHUD()
         });
       }
     }
+
+    window.toggleV233PictureCarHUD = toggleV233PictureCarHUD;
+    window.toggleV233VolumetricScanHUD = toggleV233VolumetricScanHUD;
+    window.isV233HudOpen = isV233HudOpen;
+    window.closeV233HUDs = closeV233HUDs;
+    window.initV233HUDs = initV233HUDs;
     """
 
     subs = {

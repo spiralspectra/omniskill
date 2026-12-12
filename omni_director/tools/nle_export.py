@@ -700,6 +700,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.post_schedule_cpm", "export_post_schedule_bundle", "Post-production CPM schedule bundle"),
         ("omni_director.tools.picture_car_logistics", "export_picture_car_bundle", "Picture car & convoy logistics bundle"),
         ("omni_director.tools.lidar_photogrammetry", "export_volumetric_scan_bundle", "Volumetric scan & photogrammetry bundle"),
+        ("omni_director.tools.underwater_marine", "export_underwater_marine_bundle", "Underwater cinematography & marine logistics bundle"),
+        ("omni_director.tools.meteorological_forecast", "export_meteorological_forecast_bundle", "Meteorological tracking & magic-hour bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)

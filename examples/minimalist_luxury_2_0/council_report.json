@@ -1,7 +1,7 @@
 {
-  "version": "2.33.0",
+  "version": "2.34.0",
   "project_title": "Minimalist Luxury Haute Couture Silk Vel",
-  "timestamp": "2026-12-11T10:18:50.846221+00:00",
+  "timestamp": "2026-12-12T11:59:33.717725+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -812,6 +812,36 @@
         },
         {
           "severity": "info",
+          "category": "underwater_marine_delivery",
+          "message": "Underwater Cinematography & Marine Logistics deliverables verified on disk: underwater_marine_manifest.json, hydrodynamic_light_absorption.csv, diver_safety_roster.csv, underwater_housing_spec.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "underwater_marine_artifacts": [
+              "underwater_marine_manifest.json",
+              "hydrodynamic_light_absorption.csv",
+              "diver_safety_roster.csv",
+              "underwater_housing_spec.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "meteorological_forecast_delivery",
+          "message": "Meteorological Tracking & Magic-Hour Forecast deliverables verified on disk: meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, magic_hour_schedule.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "meteorological_forecast_artifacts": [
+              "meteorological_forecast_manifest.json",
+              "solar_ephemeris_tracking.csv",
+              "atmospheric_effects_log.csv",
+              "magic_hour_schedule.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -940,13 +970,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=3f72de8b2e95..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=12eb85a9c90a..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "3f72de8b2e95"
+            "otio_sha256_prefix": "12eb85a9c90a"
           }
         },
         {
@@ -1021,13 +1051,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-fcd4532d, oxum=872421.250, entries=250 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-a41b5e56, oxum=897309.258, entries=258 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-fcd4532d",
-            "payload_oxum": "872421.250",
-            "entries_count": 250
+            "bag_id": "bag-a41b5e56",
+            "payload_oxum": "897309.258",
+            "entries_count": 258
           }
         },
         {
@@ -1346,7 +1376,7 @@
           "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 98 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 100 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1603,7 +1633,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-fcd4532d, oxum=872421.250, artifacts=250).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-a41b5e56, oxum=897309.258, artifacts=258).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1860,6 +1890,22 @@
           "severity": "info",
           "category": "post_schedule_cpm_schema_compliance",
           "message": "Post-Production CPM Finishing Schedule contract verified (tasks=12, crit=9, makespan=66.0h/156.0h, buffer=+90.0h).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "underwater_marine_schema_compliance",
+          "message": "MasterUnderwaterMarineManifest verified (scenes=2, cleared=True, max_depth=2.5m).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "meteorological_forecast_schema_compliance",
+          "message": "MasterMeteorologicalManifest verified (scenes=2, cleared=True, status=GO).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2851,6 +2897,33 @@
         },
         {
           "severity": "info",
+          "category": "domain_underwater_marine_calibration",
+          "message": "Underwater Marine Logistics calibrated for 'luxury_fashion' (scenes=2, max_depth=2.5m, vessel_required=False).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "max_depth_m": 2.5,
+            "housing_depth_rating_m": 30.0,
+            "vessel_required": false,
+            "underwater_marine_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_meteorological_calibration",
+          "message": "Meteorological Forecast calibrated for 'luxury_fashion' (scenes=2, status=GO).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "scenes_count": 2,
+            "weather_go_no_go": "GO",
+            "meteorological_cleared": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.",
           "remediation": null,
@@ -3335,6 +3408,30 @@
         },
         {
           "severity": "info",
+          "category": "animatic_underwater_marine_hud",
+          "message": "Underwater Cinematography & Marine Logistics HUD verified (#btn-underwater-marine-animatic / #modal-underwater-marine / #underwater-depth-svg / Command Palette 'underwatermarine' / [Shift+F5]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_meteorological_forecast_hud",
+          "message": "Meteorological Tracking & Magic-Hour Forecast HUD verified (#btn-meteorological-animatic / #modal-meteorological-forecast / #solar-ephemeris-svg / Command Palette 'meteorologicalforecast' / [Shift+F6]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_hotkey_registry",
+          "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_cross_cutting_badges_palette",
           "message": "Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.",
           "remediation": null,
@@ -3376,7 +3473,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 94 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 95 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3559,6 +3656,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_underwater_meteorology",
+          "message": "Underwater Cinematography & Marine Logistics HUD [Shift+F5], Meteorological Tracking & Magic-Hour Forecast HUD [Shift+F6] global keyboard hotkeys verified (v234).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).",
           "remediation": null,
@@ -3721,6 +3826,22 @@
           "severity": "info",
           "category": "ux_volumetric_scan_readiness",
           "message": "Volumetric Scan UX telemetry verified.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_underwater_marine_readiness",
+          "message": "Underwater Marine UX telemetry verified.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_meteorological_forecast_readiness",
+          "message": "Meteorological Forecast UX telemetry verified.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -5040,6 +5161,44 @@
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",
         "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-067",
+      "title": "Underwater Cinematography, Hydrodynamic Light Attenuation & Marine Logistics Engine",
+      "problem_statement": "Directors, underwater DPs, and marine production coordinators for 'Minimalist Luxury Haute Couture Silk Vel' lack an automated hydrodynamic light attenuation physics calculator, Beer-Lambert spectral transmission & red-wavelength loss model, diver safety roster validator (divemaster, safety divers, standby medical, chamber distance), and depth-rated camera housing telemetry verifier.",
+      "proposed_solution": "Implement WaterBodyTypeEnum, UnderwaterHousingTypeEnum, DiveSafetyClearanceEnum, UnderwaterOpticsSpec, DiveLogisticsSpec, SceneUnderwaterSpec, and MasterUnderwaterMarineManifest schemas (master_underwater_marine / scene.underwater_marine_spec); omni_director.tools.underwater_marine (compute_beer_lambert_transmission, compute_hydrostatic_pressure_bar, compute_red_compensation_stops, compute_no_decompression_limit_min, evaluate_underwater_safety, compile_underwater_marine_manifest, export_underwater_marine_bundle exporting underwater_marine_manifest.json, hydrodynamic_light_absorption.csv, diver_safety_roster.csv, and underwater_housing_spec.md); 6-domain calibration via get_domain_underwater_marine_profile(); PII/SPI redaction and prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Underwater Marine HUD (#modal-underwater-marine, #btn-underwater-marine-animatic, #underwater-depth-svg, Command Palette 'underwatermarine', hotkey 'Shift+F5').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/underwater_marine.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_hud_v234.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-068",
+      "title": "Meteorological Tracking, Microclimate Telemetry & Magic-Hour Forecast Engine",
+      "problem_statement": "First ADs, location managers, and landscape cinematographers for 'Minimalist Luxury Haute Couture Silk Vel' lack a deterministic solar ephemeris and magic-hour window calculator (golden hour, blue hour, twilight civil/nautical), real-time microclimate condition tracker (temperature, relative humidity, barometric pressure, wind gust, cloud cover), weather contingency go/no-go safety protocol engine, and studio vs exterior condition coherence verifier.",
+      "proposed_solution": "Implement AtmosphericConditionEnum, MagicHourPhaseEnum, WeatherCoverActionEnum, MicroclimateReadingSpec, MagicHourWindowSpec, SceneMeteorologicalSpec, and MasterMeteorologicalManifest schemas (master_meteorological_forecast / scene.meteorological_spec); omni_director.tools.meteorological_forecast (compute_solar_ephemeris_angles, compute_magic_hour_window_times, evaluate_weather_go_no_go, compile_meteorological_manifest, export_meteorological_bundle exporting meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, and magic_hour_schedule.md); 6-domain calibration via get_domain_meteorological_profile(); prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Meteorological Tracking HUD (#modal-meteorological-forecast, #btn-meteorological-animatic, #solar-ephemeris-svg, Command Palette 'meteorologicalforecast', hotkey 'Shift+F6').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/meteorological_forecast.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/html_hud_v234.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
         "omni_director/__init__.py"
       ],
       "priority": "P0",

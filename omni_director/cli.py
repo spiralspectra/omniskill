@@ -241,6 +241,38 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "digital-double-csv": ("compile_digital_double_turnover_csv", "digital_double_turnover.csv", "digital_double_turnover_csv"),
         },
     },
+    "underwater-marine": {
+        "module": "omni_director.tools.underwater_marine",
+        "label": "Underwater Cinematography & Marine Logistics",
+        "bundle_fn": "export_underwater_marine_bundle",
+        "manifest_attr": "master_underwater_marine",
+        "compilers": (
+            "compile_underwater_marine_manifest",
+            "synthesize_underwater_marine_manifest",
+        ),
+        "artifacts": {
+            "underwater-json": ("compile_underwater_marine_json", "underwater_marine_manifest.json", "underwater_marine_manifest_json"),
+            "hydro-absorption-csv": ("compile_hydrodynamic_light_absorption_csv", "hydrodynamic_light_absorption.csv", "hydrodynamic_light_absorption_csv"),
+            "diver-safety-csv": ("compile_diver_safety_roster_csv", "diver_safety_roster.csv", "diver_safety_roster_csv"),
+            "housing-spec-md": ("compile_underwater_housing_spec_md", "underwater_housing_spec.md", "underwater_housing_spec_md"),
+        },
+    },
+    "meteorological-forecast": {
+        "module": "omni_director.tools.meteorological_forecast",
+        "label": "Meteorological Tracking & Atmospheric Magic-Hour Forecasting",
+        "bundle_fn": "export_meteorological_forecast_bundle",
+        "manifest_attr": "master_meteorological_forecast",
+        "compilers": (
+            "compile_meteorological_manifest",
+            "synthesize_meteorological_manifest",
+        ),
+        "artifacts": {
+            "meteorological-json": ("compile_meteorological_forecast_json", "meteorological_forecast_manifest.json", "meteorological_forecast_manifest_json"),
+            "solar-ephemeris-csv": ("compile_solar_ephemeris_tracking_csv", "solar_ephemeris_tracking.csv", "solar_ephemeris_tracking_csv"),
+            "atmospheric-effects-csv": ("compile_atmospheric_effects_log_csv", "atmospheric_effects_log.csv", "atmospheric_effects_log_csv"),
+            "magic-hour-md": ("compile_magic_hour_schedule_md", "magic_hour_schedule.md", "magic_hour_schedule_md"),
+        },
+    },
 }
 
 _BASE_EXPORT_FORMATS: tuple[str, ...] = (
@@ -673,7 +705,7 @@ def handle_export(args_list: List[str]) -> int:
         type=str,
         default=None,
         choices=_all_export_format_choices,
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, underwater-marine, meteorological-forecast, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -744,6 +776,18 @@ def handle_export(args_list: List[str]) -> int:
     vol_scan_group.add_argument("--point-cloud-csv", action="store_true", help="Export LiDAR point cloud density matrix CSV")
     vol_scan_group.add_argument("--albedo-md", action="store_true", help="Export cross-polarized albedo & diffuse texturing Markdown")
     vol_scan_group.add_argument("--digital-double-csv", action="store_true", help="Export digital double VFX turnover mapping CSV")
+    underwater_group = parser.add_argument_group("Export Subsystem: Underwater Cinematography & Marine Logistics (PM-FEAT-067)")
+    underwater_group.add_argument("--underwater-marine", action="store_true", help="Export all PM-FEAT-067 Underwater cinematography & marine logistics artifacts")
+    underwater_group.add_argument("--underwater-json", action="store_true", help="Export underwater marine manifest JSON")
+    underwater_group.add_argument("--hydro-absorption-csv", action="store_true", help="Export hydrodynamic light absorption spectral decay CSV")
+    underwater_group.add_argument("--diver-safety-csv", action="store_true", help="Export diver safety roster & dive decompression table CSV")
+    underwater_group.add_argument("--housing-spec-md", action="store_true", help="Export underwater camera housing & pressure enclosure spec Markdown")
+    meteo_group = parser.add_argument_group("Export Subsystem: Meteorological Tracking & Atmospheric Magic-Hour (PM-FEAT-068)")
+    meteo_group.add_argument("--meteorological-forecast", action="store_true", help="Export all PM-FEAT-068 Meteorological tracking & atmospheric magic-hour forecasting artifacts")
+    meteo_group.add_argument("--meteorological-json", action="store_true", help="Export meteorological forecast manifest JSON")
+    meteo_group.add_argument("--solar-ephemeris-csv", action="store_true", help="Export solar ephemeris tracking & golden hour window CSV")
+    meteo_group.add_argument("--atmospheric-effects-csv", action="store_true", help="Export atmospheric optical effects & turbidity log CSV")
+    meteo_group.add_argument("--magic-hour-md", action="store_true", help="Export magic hour production shooting schedule Markdown")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")

@@ -1,6 +1,6 @@
 # Green Production Carbon & Electrical Distribution Audit — Cyberpunk Neon-Lit High-Speed Electric M
 
-- **Manifest Version**: `2.33.0`
+- **Manifest Version**: `2.34.0`
 - **Domain Archetype**: `automotive_robotics`
 - **Primary Power Source**: `hvo100_renewable_diesel_gen`
 - **Recommended Generator / BESS Capacity**: `20.00 kVA` / `80.66 kWh`

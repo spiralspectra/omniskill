@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.33.0"
+__version__ = "2.34.0"
 
 
 class RegimeType(str, Enum):
@@ -3355,6 +3355,8 @@ class CoherenceDomainPairEnum(str, Enum):
     ATTENTION_SALIENCY_VS_PACKSHOT_REFRAME = "attention_saliency_vs_packshot_reframe"
     STORYBOARD_LAYERS_VS_VFX_PACKSHOT = "storyboard_layers_vs_vfx_packshot"
     POST_CPM_VS_FINISHING_AIRDATE = "post_cpm_vs_finishing_airdate"
+    UNDERWATER_VS_SAFETY_DIVE_LOGISTICS = "underwater_vs_safety_dive_logistics"
+    METEOROLOGY_VS_LOCATION_SCOUT_SOLAR = "meteorology_vs_location_scout_solar"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -6369,6 +6371,197 @@ class MasterVolumetricScanManifest(BaseModel):
     def _validate_finite_floats(cls, v: float) -> float:
         return _validate_finite_float(v)
 
+# PM-FEAT-067: Underwater Cinematography & Marine Logistics Engine
+class WaterBodyTypeEnum(str, Enum):
+    SPLASH_TROUGH_WADING = "splash_trough_wading"
+    TABLETOP_MACRO_IMMERSION = "tabletop_macro_immersion"
+    HEATED_STUDIO_TANK = "heated_studio_tank"
+    OPEN_OCEAN_OFFSHORE = "open_ocean_offshore"
+    INGRESS_TEST_CHAMBER = "ingress_test_chamber"
+    REFLECTING_POOL_SKIM = "reflecting_pool_skim"
+
+class UnderwaterHousingTypeEnum(str, Enum):
+    HYDROFLEX_SUBMERSIBLE_RIG = "hydroflex_submersible_rig"
+    NAUTICAM_CINEMA_DOME = "nauticam_cinema_dome"
+    SPLASH_BAG_SURFACE_HOUSING = "splash_bag_surface_housing"
+    BOROSILICATE_LAB_PORT = "borosilicate_lab_port"
+    MACRO_SUBMERSIBLE_PROBE = "macro_submersible_probe"
+
+class DiveSafetyClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    SAFETY_TETHER_REQUIRED = "safety_tether_required"
+    DECOMPRESSION_RESTRICTED = "decompression_restricted"
+    CURRENT_HOLD = "current_hold"
+    REJECTED = "rejected"
+
+class UnderwaterOpticsSpec(BaseModel):
+    housing_type: UnderwaterHousingTypeEnum = UnderwaterHousingTypeEnum.SPLASH_BAG_SURFACE_HOUSING
+    housing_model: str = "Splash Bag / Rain Spinner IP67"
+    port_type: str = "splash_shield"
+    water_refraction_index: float = Field(default=1.333, ge=1.0, le=2.0)
+    attenuation_alpha_m_inv: float = Field(default=0.05, ge=0.0)
+    light_transmission_pct: float = Field(default=98.0, ge=0.0, le=100.0)
+    red_channel_loss_pct: float = Field(default=5.0, ge=0.0, le=100.0)
+    red_compensation_stops: float = Field(default=0.0, ge=0.0)
+
+    @field_validator("water_refraction_index", "attenuation_alpha_m_inv", "light_transmission_pct", "red_channel_loss_pct", "red_compensation_stops", mode="after")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+class DiveLogisticsSpec(BaseModel):
+    target_depth_m: float = Field(default=0.0, ge=0.0)
+    housing_depth_rating_m: float = Field(default=5.0, gt=0.0)
+    hydrostatic_pressure_bar: float = Field(default=1.013, ge=0.0)
+    water_density_kg_m3: float = Field(default=1000.0, ge=900.0, le=1100.0)
+    bottom_time_minutes: float = Field(default=0.0, ge=0.0)
+    no_decompression_limit_min: float = Field(default=120.0, ge=0.0)
+    water_temp_c: float = Field(default=22.0, ge=-2.0, le=45.0)
+    current_speed_knots: float = Field(default=0.0, ge=0.0)
+    vessel_required: bool = False
+    support_vessels_count: int = Field(default=0, ge=0)
+    safety_diver_ratio: float = Field(default=1.0, ge=0.0)
+    dive_team_count: int = Field(default=0, ge=0)
+
+    @field_validator("target_depth_m", "housing_depth_rating_m", "hydrostatic_pressure_bar", "water_density_kg_m3", "bottom_time_minutes", "no_decompression_limit_min", "water_temp_c", "current_speed_knots", "safety_diver_ratio", mode="after")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+class SceneUnderwaterSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    water_body_type: WaterBodyTypeEnum = WaterBodyTypeEnum.SPLASH_TROUGH_WADING
+    is_submerged: bool = False
+    optics: UnderwaterOpticsSpec = Field(default_factory=UnderwaterOpticsSpec)
+    dive_logistics: DiveLogisticsSpec = Field(default_factory=DiveLogisticsSpec)
+    clearance_status: DiveSafetyClearanceEnum = DiveSafetyClearanceEnum.CLEARED
+    prompt_token: str = ""
+    violations: List[str] = Field(default_factory=list)
+
+class MasterUnderwaterMarineManifest(BaseModel):
+    underwater_marine_token: str = "UM-DEFAULT"
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    water_body_type: WaterBodyTypeEnum = WaterBodyTypeEnum.SPLASH_TROUGH_WADING
+    max_depth_m: float = Field(default=0.0, ge=0.0)
+    housing_depth_rating_m: float = Field(default=5.0, gt=0.0)
+    max_hydrostatic_pressure_bar: float = Field(default=1.013, ge=0.0)
+    water_attenuation_alpha: float = Field(default=0.05, ge=0.0)
+    min_light_transmission_pct: float = Field(default=98.0, ge=0.0, le=100.0)
+    red_compensation_stops: float = Field(default=0.0, ge=0.0)
+    dive_team_count: int = Field(default=0, ge=0)
+    vessel_required: bool = False
+    open_safety_holds: int = Field(default=0, ge=0)
+    underwater_marine_cleared: bool = True
+    clearance_status: DiveSafetyClearanceEnum = DiveSafetyClearanceEnum.CLEARED
+    scene_specs: List[SceneUnderwaterSpec] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    notes: str = ""
+
+    @field_validator("max_depth_m", "housing_depth_rating_m", "max_hydrostatic_pressure_bar", "water_attenuation_alpha", "min_light_transmission_pct", "red_compensation_stops", mode="after")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+# PM-FEAT-068: Meteorological Tracking & Atmospheric Magic-Hour Forecasting Engine
+class AtmosphericConditionEnum(str, Enum):
+    LED_VOLUME_VIRTUAL_SUN = "led_volume_virtual_sun"
+    CLEAR_ARID = "clear_arid"
+    MARITIME_HAZE = "maritime_haze"
+    SCATTERED_GOLDEN_CLOUDS = "scattered_golden_clouds"
+    OVERCAST_DIFFUSED = "overcast_diffused"
+    FRONTAL_PRECIPITATION = "frontal_precipitation"
+    STORM_CELL_RESTRICTED = "storm_cell_restricted"
+
+class MagicHourPhaseEnum(str, Enum):
+    STUDIO_CONTROLLED = "studio_controlled"
+    CIVIL_DAWN_BLUE_HOUR = "civil_dawn_blue_hour"
+    SUNRISE_GOLDEN_HOUR = "sunrise_golden_hour"
+    DIRECT_DAYLIGHT = "direct_daylight"
+    SUNSET_GOLDEN_HOUR = "sunset_golden_hour"
+    CIVIL_DUSK_BLUE_HOUR = "civil_dusk_blue_hour"
+    ASTRONOMICAL_NIGHT = "astronomical_night"
+
+class WeatherCoverActionEnum(str, Enum):
+    EXTERIOR_CLEARED = "exterior_cleared"
+    STUDIO_LOCKED = "studio_locked"
+    MONITOR_LIGHTNING_RADAR = "monitor_lightning_radar"
+    PREPARE_COVER_STAGE = "prepare_cover_stage"
+    EVACUATE_TO_COVER_SET = "evacuate_to_cover_set"
+
+class MicroclimateReadingSpec(BaseModel):
+    barometric_pressure_hpa: float = Field(default=1013.25, ge=850.0, le=1100.0)
+    pressure_trend_hpa_per_h: float = 0.0
+    ambient_temp_c: float = Field(default=21.0, ge=-40.0, le=60.0)
+    relative_humidity_pct: float = Field(default=45.0, ge=0.0, le=100.0)
+    dew_point_c: float = Field(default=8.6, ge=-50.0, le=50.0)
+    condensation_risk: bool = False
+    wind_speed_mps: float = Field(default=0.0, ge=0.0)
+    wind_gust_mps: float = Field(default=0.0, ge=0.0)
+    cloud_cover_octas: float = Field(default=0.0, ge=0.0, le=8.0)
+    precipitation_prob_pct: float = Field(default=0.0, ge=0.0, le=100.0)
+    wet_down_tankers_count: int = Field(default=0, ge=0)
+    rain_towers_lpm: float = Field(default=0.0, ge=0.0)
+
+    @field_validator("barometric_pressure_hpa", "pressure_trend_hpa_per_h", "ambient_temp_c", "relative_humidity_pct", "dew_point_c", "wind_speed_mps", "wind_gust_mps", "cloud_cover_octas", "precipitation_prob_pct", "rain_towers_lpm", mode="after")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+class MagicHourWindowSpec(BaseModel):
+    phase: MagicHourPhaseEnum = MagicHourPhaseEnum.STUDIO_CONTROLLED
+    solar_elevation_deg: float = Field(default=14.0, ge=-90.0, le=90.0)
+    solar_azimuth_deg: float = Field(default=240.0, ge=0.0, le=360.0)
+    window_start_smpte: str = "01:00:00:00"
+    window_duration_minutes: float = Field(default=35.0, ge=0.0)
+    effective_cct_kelvin: float = Field(default=3200.0, ge=1800.0, le=15000.0)
+    cct_drift_kelvin_per_sec: float = Field(default=0.0, ge=0.0)
+    aerosol_optical_depth: float = Field(default=0.12, ge=0.0, le=5.0)
+    lux_attenuation_factor: float = Field(default=0.95, ge=0.0, le=1.0)
+    estimated_lux: float = Field(default=12000.0, ge=0.0)
+
+    @field_validator("solar_elevation_deg", "solar_azimuth_deg", "window_duration_minutes", "effective_cct_kelvin", "cct_drift_kelvin_per_sec", "aerosol_optical_depth", "lux_attenuation_factor", "estimated_lux", mode="after")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
+class SceneMeteorologicalSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    is_exterior: bool = False
+    solar_simulation_type: str = "LED_VOLUME_VIRTUAL_SUN"
+    condition: AtmosphericConditionEnum = AtmosphericConditionEnum.LED_VOLUME_VIRTUAL_SUN
+    microclimate: MicroclimateReadingSpec = Field(default_factory=MicroclimateReadingSpec)
+    magic_hour: MagicHourWindowSpec = Field(default_factory=MagicHourWindowSpec)
+    weather_action: WeatherCoverActionEnum = WeatherCoverActionEnum.STUDIO_LOCKED
+    cover_set_standby: bool = False
+    prompt_token: str = ""
+    violations: List[str] = Field(default_factory=list)
+
+class MasterMeteorologicalManifest(BaseModel):
+    meteorological_token: str = "MF-DEFAULT"
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    primary_condition: AtmosphericConditionEnum = AtmosphericConditionEnum.LED_VOLUME_VIRTUAL_SUN
+    solar_simulation_type: str = "LED_VOLUME_VIRTUAL_SUN"
+    solar_elevation_deg: float = Field(default=14.0, ge=-90.0, le=90.0)
+    cloud_cover_pct: float = Field(default=0.0, ge=0.0, le=100.0)
+    magic_hour_duration_min: float = Field(default=35.0, ge=0.0)
+    effective_cct_kelvin: float = Field(default=3200.0, ge=1800.0, le=15000.0)
+    max_wind_gust_mps: float = Field(default=0.0, ge=0.0)
+    weather_delay_risk_pct: float = Field(default=0.0, ge=0.0, le=100.0)
+    lightning_strike_risk: bool = False
+    weather_go_no_go: str = "GO"
+    meteorological_cleared: bool = True
+    weather_action: WeatherCoverActionEnum = WeatherCoverActionEnum.STUDIO_LOCKED
+    scene_specs: List[SceneMeteorologicalSpec] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    notes: str = ""
+
+    @field_validator("solar_elevation_deg", "cloud_cover_pct", "magic_hour_duration_min", "effective_cct_kelvin", "max_wind_gust_mps", "weather_delay_risk_pct", mode="after")
+    @classmethod
+    def _validate_finite_floats(cls, v: float) -> float:
+        return _validate_finite_float(v)
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -6686,6 +6879,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("volumetric_scan_spec", "lidar_spec", "volumetric_scan"),
         description="Scene volumetric LiDAR scanning, photogrammetry & 4D digital double spec (PM-FEAT-066)"
+    )
+    underwater_marine_spec: Optional[SceneUnderwaterSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("underwater_marine_spec", "underwater_spec", "marine_spec"),
+        description="Scene underwater cinematography, optics & dive safety logistics spec (PM-FEAT-067)"
+    )
+    meteorological_spec: Optional[SceneMeteorologicalSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("meteorological_spec", "meteorological_forecast_spec", "weather_spec"),
+        description="Scene meteorological microclimate, magic-hour window & weather cover spec (PM-FEAT-068)"
     )
 
     @model_validator(mode="before")
@@ -7317,6 +7520,38 @@ class ScenePromptSpec(BaseModel):
     def lidar_spec(self, value: Optional[SceneVolumetricScanSpec]) -> None:
         self.volumetric_scan_spec = value
 
+    @property
+    def underwater_spec(self) -> Optional[SceneUnderwaterSpec]:
+        return self.underwater_marine_spec
+
+    @underwater_spec.setter
+    def underwater_spec(self, value: Optional[SceneUnderwaterSpec]) -> None:
+        self.underwater_marine_spec = value
+
+    @property
+    def marine_spec(self) -> Optional[SceneUnderwaterSpec]:
+        return self.underwater_marine_spec
+
+    @marine_spec.setter
+    def marine_spec(self, value: Optional[SceneUnderwaterSpec]) -> None:
+        self.underwater_marine_spec = value
+
+    @property
+    def meteorological_forecast_spec(self) -> Optional[SceneMeteorologicalSpec]:
+        return self.meteorological_spec
+
+    @meteorological_forecast_spec.setter
+    def meteorological_forecast_spec(self, value: Optional[SceneMeteorologicalSpec]) -> None:
+        self.meteorological_spec = value
+
+    @property
+    def weather_spec(self) -> Optional[SceneMeteorologicalSpec]:
+        return self.meteorological_spec
+
+    @weather_spec.setter
+    def weather_spec(self, value: Optional[SceneMeteorologicalSpec]) -> None:
+        self.meteorological_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -7425,6 +7660,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name in ("lidar_spec", "volumetric_scan"):
             super().__setattr__("volumetric_scan_spec", value)
+            return
+        if name in ("underwater_spec", "marine_spec"):
+            super().__setattr__("underwater_marine_spec", value)
+            return
+        if name in ("meteorological_forecast_spec", "weather_spec"):
+            super().__setattr__("meteorological_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -7878,6 +8119,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_volumetric_scan", "volumetric_scan", "volumetric_scan_manifest"),
         description="Master Volumetric LiDAR Scanning, Photogrammetry & Digital Double Manifest (PM-FEAT-066)"
     )
+    master_underwater_marine: Optional[MasterUnderwaterMarineManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_underwater_marine", "underwater_marine", "underwater_manifest", "master_marine"),
+        description="Master Underwater Cinematography, Submersible Optics & Dive Safety Manifest (PM-FEAT-067)"
+    )
+    master_meteorological_forecast: Optional[MasterMeteorologicalManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_meteorological_forecast", "meteorological_forecast", "meteorology_manifest", "master_meteorological"),
+        description="Master Meteorological Tracking & Atmospheric Magic-Hour Forecasting Manifest (PM-FEAT-068)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -8133,6 +8384,12 @@ class MasterProductionBible(BaseModel):
             "picture_car_manifest": "master_picture_car",
             "volumetric_scan": "master_volumetric_scan",
             "volumetric_scan_manifest": "master_volumetric_scan",
+            "underwater_marine": "master_underwater_marine",
+            "underwater_manifest": "master_underwater_marine",
+            "master_marine": "master_underwater_marine",
+            "meteorological_forecast": "master_meteorological_forecast",
+            "meteorology_manifest": "master_meteorological_forecast",
+            "master_meteorological": "master_meteorological_forecast",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -8712,6 +8969,38 @@ class MasterProductionBible(BaseModel):
     def volumetric_scan_manifest(self, value: Optional[MasterVolumetricScanManifest]) -> None:
         super().__setattr__("master_volumetric_scan", value)
 
+    @property
+    def underwater_marine(self) -> Optional[MasterUnderwaterMarineManifest]:
+        return self.master_underwater_marine
+
+    @underwater_marine.setter
+    def underwater_marine(self, value: Optional[MasterUnderwaterMarineManifest]) -> None:
+        super().__setattr__("master_underwater_marine", value)
+
+    @property
+    def underwater_manifest(self) -> Optional[MasterUnderwaterMarineManifest]:
+        return self.master_underwater_marine
+
+    @underwater_manifest.setter
+    def underwater_manifest(self, value: Optional[MasterUnderwaterMarineManifest]) -> None:
+        super().__setattr__("master_underwater_marine", value)
+
+    @property
+    def meteorological_forecast(self) -> Optional[MasterMeteorologicalManifest]:
+        return self.master_meteorological_forecast
+
+    @meteorological_forecast.setter
+    def meteorological_forecast(self, value: Optional[MasterMeteorologicalManifest]) -> None:
+        super().__setattr__("master_meteorological_forecast", value)
+
+    @property
+    def meteorology_manifest(self) -> Optional[MasterMeteorologicalManifest]:
+        return self.master_meteorological_forecast
+
+    @meteorology_manifest.setter
+    def meteorology_manifest(self, value: Optional[MasterMeteorologicalManifest]) -> None:
+        super().__setattr__("master_meteorological_forecast", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -8785,6 +9074,9 @@ class AuditResult(BaseModel):
     post_schedule_compliant: bool = True
     picture_car_compliant: bool = True
     volumetric_scan_compliant: bool = True
+    underwater_marine_compliant: bool = True
+    meteorological_forecast_compliant: bool = True
+    pii_spi_compliant: bool = True
 
     @property
     def rule_details(self) -> Dict[str, Any]:
@@ -8809,6 +9101,15 @@ class AuditResult(BaseModel):
             },
             "rule_7_continuous_continuity": {
                 "passed": not any("Rule 7" in e for e in self.errors),
+            },
+            "underwater_marine_compliant": {
+                "passed": self.underwater_marine_compliant,
+            },
+            "meteorological_forecast_compliant": {
+                "passed": self.meteorological_forecast_compliant,
+            },
+            "pii_spi_compliant": {
+                "passed": self.pii_spi_compliant,
             },
         }
 
@@ -9482,6 +9783,22 @@ __all__ = [
     "DigitalDoubleSpec",
     "SceneVolumetricScanSpec",
     "MasterVolumetricScanManifest",
+    # PM-FEAT-067: Underwater Cinematography & Marine Logistics Engine
+    "WaterBodyTypeEnum",
+    "UnderwaterHousingTypeEnum",
+    "DiveSafetyClearanceEnum",
+    "UnderwaterOpticsSpec",
+    "DiveLogisticsSpec",
+    "SceneUnderwaterSpec",
+    "MasterUnderwaterMarineManifest",
+    # PM-FEAT-068: Meteorological Tracking & Atmospheric Magic-Hour Forecasting Engine
+    "AtmosphericConditionEnum",
+    "MagicHourPhaseEnum",
+    "WeatherCoverActionEnum",
+    "MicroclimateReadingSpec",
+    "MagicHourWindowSpec",
+    "SceneMeteorologicalSpec",
+    "MasterMeteorologicalManifest",
     "load_bible_from_json",
 ]
 

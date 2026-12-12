@@ -1,0 +1,93 @@
+{
+  "meteorological_token": "MF-9C28030CB953",
+  "domain_archetype": "luxury_fashion",
+  "storytelling_mode": "A",
+  "primary_condition": "scattered_golden_clouds",
+  "solar_simulation_type": "PRACTICAL_SOLAR_EPHEMERIS",
+  "solar_elevation_deg": 5.2,
+  "cloud_cover_pct": 25.0,
+  "magic_hour_duration_min": 32.0,
+  "effective_cct_kelvin": 2950.0,
+  "max_wind_gust_mps": 5.2,
+  "weather_delay_risk_pct": 9.6,
+  "lightning_strike_risk": false,
+  "weather_go_no_go": "GO",
+  "meteorological_cleared": true,
+  "weather_action": "exterior_cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "is_exterior": true,
+      "solar_simulation_type": "PRACTICAL_SOLAR_EPHEMERIS",
+      "condition": "scattered_golden_clouds",
+      "microclimate": {
+        "barometric_pressure_hpa": 1016.0,
+        "pressure_trend_hpa_per_h": 0.0,
+        "ambient_temp_c": 24.0,
+        "relative_humidity_pct": 52.0,
+        "dew_point_c": 13.53,
+        "condensation_risk": false,
+        "wind_speed_mps": 3.0,
+        "wind_gust_mps": 5.2,
+        "cloud_cover_octas": 2.0,
+        "precipitation_prob_pct": 8.0,
+        "wet_down_tankers_count": 0,
+        "rain_towers_lpm": 0.0
+      },
+      "magic_hour": {
+        "phase": "sunset_golden_hour",
+        "solar_elevation_deg": 5.2,
+        "solar_azimuth_deg": 262.0,
+        "window_start_smpte": "01:00:00:00",
+        "window_duration_minutes": 32.0,
+        "effective_cct_kelvin": 2950.0,
+        "cct_drift_kelvin_per_sec": 12.0,
+        "aerosol_optical_depth": 0.22,
+        "lux_attenuation_factor": 0.915,
+        "estimated_lux": 23974.04
+      },
+      "weather_action": "exterior_cleared",
+      "cover_set_standby": false,
+      "prompt_token": "[METEOROLOGICAL_FORECAST: scattered_golden_clouds el=5.2deg octas=2.0 cct=2950K action=exterior_cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "is_exterior": true,
+      "solar_simulation_type": "PRACTICAL_SOLAR_EPHEMERIS",
+      "condition": "scattered_golden_clouds",
+      "microclimate": {
+        "barometric_pressure_hpa": 1016.0,
+        "pressure_trend_hpa_per_h": 0.0,
+        "ambient_temp_c": 24.0,
+        "relative_humidity_pct": 52.0,
+        "dew_point_c": 13.53,
+        "condensation_risk": false,
+        "wind_speed_mps": 3.0,
+        "wind_gust_mps": 5.2,
+        "cloud_cover_octas": 2.0,
+        "precipitation_prob_pct": 8.0,
+        "wet_down_tankers_count": 0,
+        "rain_towers_lpm": 0.0
+      },
+      "magic_hour": {
+        "phase": "sunset_golden_hour",
+        "solar_elevation_deg": 5.2,
+        "solar_azimuth_deg": 262.0,
+        "window_start_smpte": "01:15:00:00",
+        "window_duration_minutes": 32.0,
+        "effective_cct_kelvin": 2950.0,
+        "cct_drift_kelvin_per_sec": 12.0,
+        "aerosol_optical_depth": 0.22,
+        "lux_attenuation_factor": 0.915,
+        "estimated_lux": 23974.04
+      },
+      "weather_action": "exterior_cleared",
+      "cover_set_standby": false,
+      "prompt_token": "[METEOROLOGICAL_FORECAST: scattered_golden_clouds el=5.2deg octas=2.0 cct=2950K action=exterior_cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A luxury_fashion meteorological tracking across 2 scene(s); primary condition 'scattered_golden_clouds', mean solar elevation 5.2°, max wind gust 5.2 m/s, overall status GO."
+}

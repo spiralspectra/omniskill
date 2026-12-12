@@ -576,6 +576,8 @@ def synthesize_custom_bible(
         "master_storyboard_layers",
         "master_picture_car",
         "master_volumetric_scan",
+        "master_underwater_marine",
+        "master_meteorological_forecast",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -611,6 +613,8 @@ def synthesize_custom_bible(
             "storyboard_layers_spec",
             "picture_car_spec",
             "volumetric_scan_spec",
+            "underwater_marine_spec",
+            "meteorological_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -1873,6 +1877,49 @@ def _backfill_production_specs(
         _vol_missing_pre
         and getattr(bible, "master_volumetric_scan", None) is not None
         and bool(getattr(bible.master_volumetric_scan, "scene_specs", None))
+    )
+
+    # PM-FEAT-067 & PM-FEAT-068: Underwater Cinematography & Meteorological Tracking Backfill
+    _uw_pre = getattr(bible, "master_underwater_marine", None)
+    _uw_missing_pre = _uw_pre is None or not getattr(_uw_pre, "scene_specs", None)
+    _meteo_pre = getattr(bible, "master_meteorological_forecast", None)
+    _meteo_missing_pre = _meteo_pre is None or not getattr(_meteo_pre, "scene_specs", None)
+    if _uw_missing_pre or _meteo_missing_pre:
+        if _uw_missing_pre:
+            bible.master_underwater_marine = None
+        if _meteo_missing_pre:
+            bible.master_meteorological_forecast = None
+        hydrate_v234_fn = getattr(_presets_mod, "hydrate_underwater_marine_and_meteorological_specs", None)
+        if callable(hydrate_v234_fn):
+            hydrate_v234_fn(bible)
+    _cur_uw = getattr(bible, "master_underwater_marine", None)
+    if _cur_uw is not None:
+        uw_specs = list(getattr(_cur_uw, "scene_specs", None) or [])
+        uw_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in uw_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "underwater_marine_spec", None):
+                matched_uw = uw_by_sc.get(sc_num) or (uw_specs[idx - 1] if len(uw_specs) >= idx else None)
+                if matched_uw is not None:
+                    sc.underwater_marine_spec = matched_uw.model_copy(deep=True)
+    _cur_meteo = getattr(bible, "master_meteorological_forecast", None)
+    if _cur_meteo is not None:
+        meteo_specs = list(getattr(_cur_meteo, "scene_specs", None) or [])
+        meteo_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in meteo_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "meteorological_spec", None):
+                matched_meteo = meteo_by_sc.get(sc_num) or (meteo_specs[idx - 1] if len(meteo_specs) >= idx else None)
+                if matched_meteo is not None:
+                    sc.meteorological_spec = matched_meteo.model_copy(deep=True)
+    _uw_or_meteo_hydrated = (
+        _uw_missing_pre
+        and getattr(bible, "master_underwater_marine", None) is not None
+        and bool(getattr(bible.master_underwater_marine, "scene_specs", None))
+    ) or (
+        _meteo_missing_pre
+        and getattr(bible, "master_meteorological_forecast", None) is not None
+        and bool(getattr(bible.master_meteorological_forecast, "scene_specs", None))
     )
 
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
@@ -4620,6 +4667,23 @@ class DirectorPipeline:
         digital_doubles_count = int(getattr(vs_manifest, "digital_doubles_count", 0) or 0) if vs_manifest else 0
         volumetric_scan_cleared = bool(getattr(vs_manifest, "volumetric_scan_cleared", True)) if vs_manifest else True
 
+        # PM-FEAT-067 & PM-FEAT-068 telemetry metrics (all 12 canonical SAFE_KEYS)
+        uw_manifest = getattr(bible, "master_underwater_marine", None)
+        underwater_marine_token = str(getattr(uw_manifest, "underwater_marine_token", "") or "").strip() if uw_manifest else ""
+        underwater_max_depth_m = round(float(getattr(uw_manifest, "max_depth_m", 0.0) or 0.0), 2) if uw_manifest else 0.0
+        underwater_attenuation_alpha = round(float(getattr(uw_manifest, "water_attenuation_alpha", 0.0) or 0.0), 3) if uw_manifest else 0.0
+        underwater_dive_team_count = int(getattr(uw_manifest, "dive_team_count", 0) or 0) if uw_manifest else 0
+        underwater_red_comp_stops = round(float(getattr(uw_manifest, "red_compensation_stops", 0.0) or 0.0), 2) if uw_manifest else 0.0
+        underwater_marine_cleared = bool(getattr(uw_manifest, "underwater_marine_cleared", True)) if uw_manifest else True
+
+        meteo_manifest = getattr(bible, "master_meteorological_forecast", None)
+        meteorological_token = str(getattr(meteo_manifest, "meteorological_token", "") or "").strip() if meteo_manifest else ""
+        meteo_solar_elevation_deg = round(float(getattr(meteo_manifest, "solar_elevation_deg", 0.0) or 0.0), 2) if meteo_manifest else 0.0
+        meteo_cloud_cover_pct = round(float(getattr(meteo_manifest, "cloud_cover_pct", 0.0) or 0.0), 2) if meteo_manifest else 0.0
+        meteo_magic_hour_min = round(float(getattr(meteo_manifest, "magic_hour_duration_min", 0.0) or 0.0), 2) if meteo_manifest else 0.0
+        meteo_max_wind_gust_mps = round(float(getattr(meteo_manifest, "max_wind_gust_mps", 0.0) or 0.0), 2) if meteo_manifest else 0.0
+        meteorological_cleared = bool(getattr(meteo_manifest, "meteorological_cleared", True)) if meteo_manifest else True
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4791,6 +4855,18 @@ class DirectorPipeline:
             "lidar_max_rmse_mm": lidar_max_rmse_mm,
             "digital_doubles_count": digital_doubles_count,
             "volumetric_scan_cleared": volumetric_scan_cleared,
+            "underwater_marine_token": underwater_marine_token,
+            "underwater_max_depth_m": underwater_max_depth_m,
+            "underwater_attenuation_alpha": underwater_attenuation_alpha,
+            "underwater_dive_team_count": underwater_dive_team_count,
+            "underwater_red_comp_stops": underwater_red_comp_stops,
+            "underwater_marine_cleared": underwater_marine_cleared,
+            "meteorological_token": meteorological_token,
+            "meteo_solar_elevation_deg": meteo_solar_elevation_deg,
+            "meteo_cloud_cover_pct": meteo_cloud_cover_pct,
+            "meteo_magic_hour_min": meteo_magic_hour_min,
+            "meteo_max_wind_gust_mps": meteo_max_wind_gust_mps,
+            "meteorological_cleared": meteorological_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

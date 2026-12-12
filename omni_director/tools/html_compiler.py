@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.33.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.34.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -307,6 +307,25 @@ def _inject_v233_toolbar_launchers(toolbar_html: str, v233_bundle: Dict[str, Any
         btn_id="btn-volumetric-animatic",
         button_html=str(v233_bundle.get("launcher_volumetric_scan", "")),
         hotkey_label="[Shift+F4] LiDAR",
+    )
+    return updated
+
+
+def _inject_v234_toolbar_launchers(toolbar_html: str, v234_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures Underwater Marine [Shift+F5] and Meteorological [Shift+F6] launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="camera",
+        btn_id="btn-underwater-marine-animatic",
+        button_html=str(v234_bundle.get("launcher_underwater_marine", "")),
+        hotkey_label="[Shift+F5] Marine",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="camera",
+        btn_id="btn-meteorological-animatic",
+        button_html=str(v234_bundle.get("launcher_meteorological", "")),
+        hotkey_label="[Shift+F6] Meteo",
     )
     return updated
 
@@ -1603,6 +1622,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v231 import build_v231_hud_bundle
     from omni_director.tools.html_hud_v232 import compile_v232_hud_bundle
     from omni_director.tools.html_hud_v233 import build_v233_hud_assets
+    from omni_director.tools.html_hud_v234 import build_v234_hud_assets
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1760,6 +1780,12 @@ def compile_storyboard_html(
     v233_css = v233_bundle.get("css", "")
     v233_modals_html = v233_bundle.get("modals_html", "")
     v233_js = v233_bundle.get("js", "")
+
+    v234_bundle = build_v234_hud_assets(bible)
+    v212_toolbar_html = _inject_v234_toolbar_launchers(v212_toolbar_html, v234_bundle)
+    v234_css = v234_bundle.get("css", "")
+    v234_modals_html = v234_bundle.get("modals_html", "")
+    v234_js = v234_bundle.get("js", "")
     
 
     # Serialize bible for client-side export
@@ -5355,6 +5381,7 @@ def compile_storyboard_html(
     {v231_css}
     {v232_css}
     {v233_css}
+    {v234_css}
   </style>
 </head>
 <body>
@@ -6973,6 +7000,7 @@ def compile_storyboard_html(
 {v231_modals_html}
 {v232_modals_html}
 {v233_modals_html}
+{v234_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9630,9 +9658,11 @@ def compile_storyboard_html(
     {v231_js}
     {v232_js}
     {v233_js}
+    {v234_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       if (typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
+      if (typeof closeAllV234HUDs === 'function') closeAllV234HUDs(exceptKey);
       if (!Array.isArray(window.__omniHudModals)) return false;
       let closedAny = false;
       for (let i = 0; i < window.__omniHudModals.length; i += 1) {{
@@ -9699,8 +9729,9 @@ def compile_storyboard_html(
       const storyboardLayersOpen = (typeof v232StoryboardLayersOpen !== 'undefined') && v232StoryboardLayersOpen;
       const postScheduleCpmOpen = (typeof v232PostScheduleCpmOpen !== 'undefined') && v232PostScheduleCpmOpen;
       const v233Open = (typeof isV233HudOpen === 'function') && isV233HudOpen();
+      const v234Open = (typeof isV234HudOpen === 'function') && isV234HudOpen();
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9760,6 +9791,7 @@ def compile_storyboard_html(
       if (exceptKey !== 'storyboardlayers' && storyboardLayersOpen && typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD(false);
       if (exceptKey !== 'postschedulecpm' && postScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD(false);
       if (v233Open && typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
+      if (v234Open && typeof closeAllV234HUDs === 'function') closeAllV234HUDs(exceptKey);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
@@ -9811,9 +9843,38 @@ def compile_storyboard_html(
         || (typeof v232StoryboardLayersOpen !== 'undefined' && v232StoryboardLayersOpen)
         || (typeof v232PostScheduleCpmOpen !== 'undefined' && v232PostScheduleCpmOpen)
         || (typeof isV233HudOpen === 'function' && isV233HudOpen())
+        || (typeof isV234HudOpen === 'function' && isV234HudOpen())
       );
     }}
     window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
+
+    window.__OMNI_HOTKEY_REGISTRY__ = window.__OMNI_HOTKEY_REGISTRY__ || [
+      {{ key: 'F2', shiftKey: false, label: 'Packshot Lookdev', fn: 'toggleV230PackshotLookdevHUD' }},
+      {{ key: 'F2', shiftKey: true, label: 'Picture Car / Moto Prep', fn: 'toggleV233PictureCarHUD' }},
+      {{ key: 'F3', shiftKey: false, label: 'Storyboard Layer Stack', fn: 'toggleV232StoryboardLayersHUD' }},
+      {{ key: 'F4', shiftKey: false, label: 'Production Finance / Cost Curve', fn: 'toggleV230ProductionFinanceHUD' }},
+      {{ key: 'F4', shiftKey: true, label: 'Volumetric LiDAR / NeRF Stage', fn: 'toggleV233VolumetricScanHUD' }},
+      {{ key: 'F5', shiftKey: true, label: 'Underwater Marine Stage / Hydro-Rig', fn: 'toggleV234UnderwaterMarineHUD' }},
+      {{ key: 'F6', shiftKey: false, label: 'Stunt Coordinator / SFX Pyro', fn: 'toggleV231StuntSfxHUD' }},
+      {{ key: 'F6', shiftKey: true, label: 'Meteorological Atmospheric Forecast', fn: 'toggleV234MeteorologicalForecastHUD' }},
+      {{ key: 'F7', shiftKey: false, label: 'Attention Heatmap / Saliency', fn: 'toggleV231AttentionSaliencyHUD' }},
+      {{ key: 'F8', shiftKey: false, label: 'Temporal Actor Identity Lock', fn: 'toggleV229TemporalIdentityHUD' }},
+      {{ key: 'F9', shiftKey: false, label: 'Crew Payroll / Union Overtime', fn: 'toggleV229CrewPayrollHUD' }},
+      {{ key: 'F10', shiftKey: false, label: 'Post-Production CPM Critical Path', fn: 'toggleV232PostScheduleCpmHUD' }}
+    ];
+
+    window.registerHudHotkey = function(entry) {{
+      if (!entry || !entry.key) return;
+      window.__OMNI_HOTKEY_REGISTRY__ = window.__OMNI_HOTKEY_REGISTRY__ || [];
+      const idx = window.__OMNI_HOTKEY_REGISTRY__.findIndex(function(h) {{
+        return h && h.key === entry.key && Boolean(h.shiftKey) === Boolean(entry.shiftKey);
+      }});
+      if (idx >= 0) {{
+        window.__OMNI_HOTKEY_REGISTRY__[idx] = Object.assign({{}}, window.__OMNI_HOTKEY_REGISTRY__[idx], entry);
+      }} else {{
+        window.__OMNI_HOTKEY_REGISTRY__.push(entry);
+      }}
+    }};
 
     // Global Accessible Keyboard Navigation (Space, Arrow keys, 1-9, T, E, L, M, O, K, G, U, C, V, P, S, X, H, B, D, A, R, Q, W, N, Y, Z, I, J, [, ], /, ?, \\, ;, =, ', `, -, {{, }}, +, :, @, ~, #, %, ^, &, $, *, !, _, (, ), ", |, <, >, F2, F3, F4, F6, F7, F8, F9, F10, Escape)
     window.addEventListener('keydown', (e) => {{
@@ -9867,6 +9928,7 @@ def compile_storyboard_html(
         if (typeof v232StoryboardLayersOpen !== "undefined" && v232StoryboardLayersOpen && typeof toggleV232StoryboardLayersHUD === "function") toggleV232StoryboardLayersHUD(false);
         if (typeof v232PostScheduleCpmOpen !== "undefined" && v232PostScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === "function") toggleV232PostScheduleCpmHUD(false);
         if (typeof closeV233HUDs === "function") closeV233HUDs();
+        if (typeof closeAllV234HUDs === "function") closeAllV234HUDs();
         closeSecondaryOpenHUDs();
         _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
@@ -9902,9 +9964,21 @@ def compile_storyboard_html(
           }}
         }}
         return;
+      }} else if (e.key === 'F5') {{
+        if (!e.ctrlKey && !e.altKey && !e.metaKey && e.shiftKey) {{
+          e.preventDefault();
+          if (typeof toggleV234UnderwaterMarineHUD === 'function') toggleV234UnderwaterMarineHUD();
+        }}
+        return;
       }} else if (e.key === 'F6') {{
-        e.preventDefault();
-        if (typeof toggleV231StuntSfxHUD === 'function') toggleV231StuntSfxHUD();
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV234MeteorologicalForecastHUD === 'function') toggleV234MeteorologicalForecastHUD();
+          }} else {{
+            if (typeof toggleV231StuntSfxHUD === 'function') toggleV231StuntSfxHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F7') {{
         e.preventDefault();
@@ -9930,6 +10004,8 @@ def compile_storyboard_html(
         || (activeEl && typeof activeEl.closest === 'function' && activeEl.closest('[role="dialog"][aria-modal="true"]'))
         || isAnySecondaryHudOpen()
         || (typeof isV233HudOpen === 'function' && isV233HudOpen())
+        || (typeof isV234HudOpen === 'function' && isV234HudOpen())
+        || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some(function(m) {{ return m && ((typeof m.isOpen === 'function' && m.isOpen()) || (typeof m.isOpenFn === 'function' && m.isOpenFn())); }}))
       );
       if (_activeModalOpen) return;
       if (e.key === '/') {{
@@ -10033,6 +10109,7 @@ def compile_storyboard_html(
       if (typeof initV231HUDs === 'function') initV231HUDs();
       if (typeof initV232HUDs === 'function') initV232HUDs();
       if (typeof initV233HUDs === 'function') initV233HUDs();
+      if (typeof initV234HUDs === 'function') initV234HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

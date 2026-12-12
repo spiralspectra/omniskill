@@ -68,6 +68,10 @@ from omni_director.presets import (
     get_domain_attention_saliency_profile,
     get_domain_storyboard_layers_profile,
     get_domain_post_schedule_profile,
+    get_domain_picture_car_profile,
+    get_domain_volumetric_scan_profile,
+    get_domain_underwater_marine_profile,
+    get_domain_meteorological_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
@@ -238,6 +242,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v233", "animatic_hotkeys_picture_car_volumetric", (
         ("Shift+F2", r"""e\.shiftKey[\s\S]{0,160}toggleV233PictureCarHUD""", "Picture Car Fleet & Rolling Roadblock HUD"),
         ("Shift+F4", r"""e\.shiftKey[\s\S]{0,160}toggleV233VolumetricScanHUD""", "Volumetric LiDAR & Digital Double HUD"),
+    )),
+    ("v234", "animatic_hotkeys_underwater_meteorology", (
+        ("Shift+F5", r"""e\.shiftKey[\s\S]{0,160}toggleV234UnderwaterMarineHUD""", "Underwater Cinematography & Marine Logistics HUD"),
+        ("Shift+F6", r"""e\.shiftKey[\s\S]{0,160}toggleV234MeteorologicalForecastHUD""", "Meteorological Tracking & Magic-Hour Forecast HUD"),
     )),
 )
 
@@ -2372,6 +2380,74 @@ class ProductManagerAgent(BaseAgent):
                 priority="P0",
                 status="implemented",
             ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-067",
+                title="Underwater Cinematography, Hydrodynamic Light Attenuation & Marine Logistics Engine",
+                problem_statement=(
+                    f"Directors, underwater DPs, and marine production coordinators{project_ctx} lack an automated "
+                    "hydrodynamic light attenuation physics calculator, Beer-Lambert spectral transmission & red-wavelength loss model, "
+                    "diver safety roster validator (divemaster, safety divers, standby medical, chamber distance), and "
+                    "depth-rated camera housing telemetry verifier."
+                ),
+                proposed_solution=(
+                    "Implement WaterBodyTypeEnum, UnderwaterHousingTypeEnum, DiveSafetyClearanceEnum, UnderwaterOpticsSpec, "
+                    "DiveLogisticsSpec, SceneUnderwaterSpec, and MasterUnderwaterMarineManifest schemas "
+                    "(master_underwater_marine / scene.underwater_marine_spec); omni_director.tools.underwater_marine "
+                    "(compute_beer_lambert_transmission, compute_hydrostatic_pressure_bar, compute_red_compensation_stops, "
+                    "compute_no_decompression_limit_min, evaluate_underwater_safety, compile_underwater_marine_manifest, "
+                    "export_underwater_marine_bundle exporting underwater_marine_manifest.json, hydrodynamic_light_absorption.csv, "
+                    "diver_safety_roster.csv, and underwater_housing_spec.md); 6-domain calibration via get_domain_underwater_marine_profile(); "
+                    "PII/SPI redaction and prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Underwater Marine HUD "
+                    "(#modal-underwater-marine, #btn-underwater-marine-animatic, #underwater-depth-svg, Command Palette 'underwatermarine', hotkey 'Shift+F5')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/underwater_marine.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_hud_v234.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-068",
+                title="Meteorological Tracking, Microclimate Telemetry & Magic-Hour Forecast Engine",
+                problem_statement=(
+                    f"First ADs, location managers, and landscape cinematographers{project_ctx} lack a deterministic "
+                    "solar ephemeris and magic-hour window calculator (golden hour, blue hour, twilight civil/nautical), "
+                    "real-time microclimate condition tracker (temperature, relative humidity, barometric pressure, wind gust, cloud cover), "
+                    "weather contingency go/no-go safety protocol engine, and studio vs exterior condition coherence verifier."
+                ),
+                proposed_solution=(
+                    "Implement AtmosphericConditionEnum, MagicHourPhaseEnum, WeatherCoverActionEnum, MicroclimateReadingSpec, "
+                    "MagicHourWindowSpec, SceneMeteorologicalSpec, and MasterMeteorologicalManifest schemas "
+                    "(master_meteorological_forecast / scene.meteorological_spec); omni_director.tools.meteorological_forecast "
+                    "(compute_solar_ephemeris_angles, compute_magic_hour_window_times, evaluate_weather_go_no_go, "
+                    "compile_meteorological_manifest, export_meteorological_bundle exporting meteorological_forecast_manifest.json, "
+                    "solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, and magic_hour_schedule.md); "
+                    "6-domain calibration via get_domain_meteorological_profile(); prompt auditor integration; "
+                    "and the Dark-Room Cinema Animatic v2.34.0 Meteorological Tracking HUD (#modal-meteorological-forecast, "
+                    "#btn-meteorological-animatic, #solar-ephemeris-svg, Command Palette 'meteorologicalforecast', hotkey 'Shift+F6')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/meteorological_forecast.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/html_hud_v234.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
         ]
 
     recommend_features = inspect_product
@@ -2486,7 +2562,7 @@ class ProductCouncilOrchestrator(BaseAgent):
 
         if output_dir:
             resolved_out_dir = Path(output_dir)
-        elif not resolved_out_dir:
+        elif not resolved_out_dir and bundle is not None:
             resolved_out_dir = Path(self.config.output_dir)
 
         reviews: List[PersonaReviewResult] = []
@@ -6121,6 +6197,162 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Underwater Cinematography & Marine Logistics deliverables (PM-FEAT-067)
+            underwater_candidates = [
+                "underwater_marine_manifest.json",
+                "hydrodynamic_light_absorption.csv",
+                "diver_safety_roster.csv",
+                "underwater_housing_spec.md",
+            ]
+            underwater_items = [name for name in underwater_candidates if (eval_dir / name).is_file()]
+            if underwater_items:
+                missing_underwater = [name for name in underwater_candidates if name not in underwater_items]
+                underwater_invalid_reasons: List[str] = []
+                if (eval_dir / "underwater_marine_manifest.json").is_file():
+                    try:
+                        uw_doc = json.loads((eval_dir / "underwater_marine_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(uw_doc, dict) or not uw_doc.get("scene_specs"):
+                            underwater_invalid_reasons.append("underwater_marine_manifest.json missing scene_specs.")
+                        elif uw_doc.get("open_safety_holds_count", 0) > 0:
+                            underwater_invalid_reasons.append("underwater_marine_manifest.json has open safety holds.")
+                    except Exception as exc:
+                        underwater_invalid_reasons.append(f"Invalid JSON in underwater_marine_manifest.json: {exc}")
+                if (eval_dir / "hydrodynamic_light_absorption.csv").is_file():
+                    try:
+                        csv_lines = [ln.strip() for ln in (eval_dir / "hydrodynamic_light_absorption.csv").read_text(encoding="utf-8").splitlines() if ln.strip()]
+                        if len(csv_lines) < 2:
+                            underwater_invalid_reasons.append("hydrodynamic_light_absorption.csv missing data rows.")
+                    except Exception as exc:
+                        underwater_invalid_reasons.append(f"Failed reading hydrodynamic_light_absorption.csv: {exc}")
+                if (eval_dir / "diver_safety_roster.csv").is_file():
+                    try:
+                        csv_lines = [ln.strip() for ln in (eval_dir / "diver_safety_roster.csv").read_text(encoding="utf-8").splitlines() if ln.strip()]
+                        if len(csv_lines) < 2:
+                            underwater_invalid_reasons.append("diver_safety_roster.csv missing data rows.")
+                    except Exception as exc:
+                        underwater_invalid_reasons.append(f"Failed reading diver_safety_roster.csv: {exc}")
+                if (eval_dir / "underwater_housing_spec.md").is_file() and not (eval_dir / "underwater_housing_spec.md").read_text(encoding="utf-8").strip():
+                    underwater_invalid_reasons.append("underwater_housing_spec.md is empty.")
+                if underwater_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="underwater_marine_delivery",
+                        message=" ".join(underwater_invalid_reasons),
+                        suggested_fix="Regenerate Underwater Marine deliverables via export_underwater_marine_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_underwater and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="underwater_marine_delivery",
+                        message=f"Partial Underwater Marine deliverables on disk ({', '.join(underwater_items)}); missing: {', '.join(missing_underwater)}.",
+                        suggested_fix="Run export_underwater_marine_bundle() or export_all_nle_artifacts() to export all PM-FEAT-067 artifacts.",
+                        details={"underwater_marine_artifacts": underwater_items, "missing_artifacts": missing_underwater},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="underwater_marine_delivery",
+                        message=f"Underwater Cinematography & Marine Logistics deliverables verified on disk: {', '.join(underwater_items)}.",
+                        details={"underwater_marine_artifacts": underwater_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_uw = any(tok in _nle_src for tok in ("export_underwater_marine_bundle", "underwater_marine_manifest.json"))
+                except Exception:
+                    _nle_has_uw = False
+                if _nle_has_uw:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="underwater_marine_delivery",
+                        message="NLE exports present on disk without PM-FEAT-067 Underwater Marine deliverables.",
+                        suggested_fix="Run export_underwater_marine_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": underwater_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Meteorological Tracking & Magic-Hour Forecast deliverables (PM-FEAT-068)
+            meteo_candidates = [
+                "meteorological_forecast_manifest.json",
+                "solar_ephemeris_tracking.csv",
+                "atmospheric_effects_log.csv",
+                "magic_hour_schedule.md",
+            ]
+            meteo_items = [name for name in meteo_candidates if (eval_dir / name).is_file()]
+            if meteo_items:
+                missing_meteo = [name for name in meteo_candidates if name not in meteo_items]
+                meteo_invalid_reasons: List[str] = []
+                if (eval_dir / "meteorological_forecast_manifest.json").is_file():
+                    try:
+                        mf_doc = json.loads((eval_dir / "meteorological_forecast_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(mf_doc, dict) or not mf_doc.get("scene_specs"):
+                            meteo_invalid_reasons.append("meteorological_forecast_manifest.json missing scene_specs.")
+                        elif mf_doc.get("weather_go_no_go") != "GO":
+                            meteo_invalid_reasons.append("meteorological_forecast_manifest.json weather_go_no_go is not GO.")
+                    except Exception as exc:
+                        meteo_invalid_reasons.append(f"Invalid JSON in meteorological_forecast_manifest.json: {exc}")
+                if (eval_dir / "solar_ephemeris_tracking.csv").is_file():
+                    try:
+                        csv_lines = [ln.strip() for ln in (eval_dir / "solar_ephemeris_tracking.csv").read_text(encoding="utf-8").splitlines() if ln.strip()]
+                        if len(csv_lines) < 2:
+                            meteo_invalid_reasons.append("solar_ephemeris_tracking.csv missing data rows.")
+                    except Exception as exc:
+                        meteo_invalid_reasons.append(f"Failed reading solar_ephemeris_tracking.csv: {exc}")
+                if (eval_dir / "atmospheric_effects_log.csv").is_file():
+                    try:
+                        csv_lines = [ln.strip() for ln in (eval_dir / "atmospheric_effects_log.csv").read_text(encoding="utf-8").splitlines() if ln.strip()]
+                        if len(csv_lines) < 2:
+                            meteo_invalid_reasons.append("atmospheric_effects_log.csv missing data rows.")
+                    except Exception as exc:
+                        meteo_invalid_reasons.append(f"Failed reading atmospheric_effects_log.csv: {exc}")
+                if (eval_dir / "magic_hour_schedule.md").is_file() and not (eval_dir / "magic_hour_schedule.md").read_text(encoding="utf-8").strip():
+                    meteo_invalid_reasons.append("magic_hour_schedule.md is empty.")
+                if meteo_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="meteorological_forecast_delivery",
+                        message=" ".join(meteo_invalid_reasons),
+                        suggested_fix="Regenerate Meteorological Forecast deliverables via export_meteorological_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_meteo and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="meteorological_forecast_delivery",
+                        message=f"Partial Meteorological Forecast deliverables on disk ({', '.join(meteo_items)}); missing: {', '.join(missing_meteo)}.",
+                        suggested_fix="Run export_meteorological_bundle() or export_all_nle_artifacts() to export all PM-FEAT-068 artifacts.",
+                        details={"meteorological_forecast_artifacts": meteo_items, "missing_artifacts": missing_meteo},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="meteorological_forecast_delivery",
+                        message=f"Meteorological Tracking & Magic-Hour Forecast deliverables verified on disk: {', '.join(meteo_items)}.",
+                        details={"meteorological_forecast_artifacts": meteo_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_mf = any(tok in _nle_src for tok in ("export_meteorological_bundle", "meteorological_forecast_manifest.json"))
+                except Exception:
+                    _nle_has_mf = False
+                if _nle_has_mf:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="meteorological_forecast_delivery",
+                        message="NLE exports present on disk without PM-FEAT-068 Meteorological Forecast deliverables.",
+                        suggested_fix="Run export_meteorological_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": meteo_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -7857,6 +8089,30 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "post_air_date_buffer_hours",
                     "post_rush_overtime_usd",
                     "post_schedule_cleared",
+                    "picture_car_token",
+                    "convoy_max_speed_mps",
+                    "trailer_payload_kg",
+                    "picture_car_braking_dist_m",
+                    "itc_clearance_passed",
+                    "picture_car_cleared",
+                    "volumetric_scan_token",
+                    "lidar_mean_density_m2",
+                    "photogrammetry_overlap_pct",
+                    "lidar_max_rmse_mm",
+                    "digital_doubles_count",
+                    "volumetric_scan_cleared",
+                    "underwater_marine_token",
+                    "underwater_max_depth_m",
+                    "underwater_attenuation_alpha",
+                    "underwater_dive_team_count",
+                    "underwater_red_comp_stops",
+                    "underwater_marine_cleared",
+                    "meteorological_token",
+                    "meteo_solar_elevation_deg",
+                    "meteo_cloud_cover_pct",
+                    "meteo_magic_hour_min",
+                    "meteo_max_wind_gust_mps",
+                    "meteorological_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -10740,6 +10996,86 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        uw_spec_ae = getattr(bible, "master_underwater_marine", None)
+        if uw_spec_ae is not None:
+            uw_scs_ae = list(getattr(uw_spec_ae, "scene_specs", None) or [])
+            uw_clr_ae = bool(getattr(uw_spec_ae, "underwater_marine_cleared", False))
+            uw_holds_ae = int(getattr(uw_spec_ae, "open_safety_holds", 0) or 0)
+            uw_depth_ae = float(getattr(uw_spec_ae, "max_depth_m", 0.0) or 0.0)
+            uw_rating_ae = float(getattr(uw_spec_ae, "housing_depth_rating_m", 0.0) or 0.0)
+            uw_notes_ae = " ".join(
+                [str(n) for n in list(getattr(uw_spec_ae, "safety_hold_reasons", None) or [])]
+                + [str(getattr(s, "narrative_submersion_desc", "") or "") for s in uw_scs_ae]
+            )
+            uw_legacy_ae = [
+                pat.search(uw_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(uw_notes_ae)
+            ]
+            if uw_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_underwater_marine",
+                    message=f"Legacy deprecated model string '{uw_legacy_ae[0]}' detected in master_underwater_marine.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if not uw_scs_ae or not uw_clr_ae or uw_holds_ae > 0 or uw_rating_ae < uw_depth_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="underwater_marine_compliance_failed",
+                    message=(
+                        f"MasterUnderwaterMarineManifest failed invariants (scenes={len(uw_scs_ae)}, "
+                        f"cleared={uw_clr_ae}, holds={uw_holds_ae}, depth={uw_depth_ae:.1f}m, rating={uw_rating_ae:.1f}m)."
+                    ),
+                    suggested_fix="Ensure underwater_marine_cleared=True, open_safety_holds=0, and housing_depth_rating_m >= max_depth_m.",
+                ))
+                penalty_points += 2.0
+            elif not uw_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="underwater_marine_schema_compliance",
+                    message=f"MasterUnderwaterMarineManifest verified (scenes={len(uw_scs_ae)}, cleared={uw_clr_ae}, max_depth={uw_depth_ae:.1f}m).",
+                ))
+
+        meteo_spec_ae = getattr(bible, "master_meteorological_forecast", None)
+        if meteo_spec_ae is not None:
+            meteo_scs_ae = list(getattr(meteo_spec_ae, "scene_specs", None) or [])
+            meteo_clr_ae = bool(getattr(meteo_spec_ae, "meteorological_cleared", False))
+            meteo_gng_ae = str(getattr(getattr(meteo_spec_ae, "weather_go_no_go", None), "value", getattr(meteo_spec_ae, "weather_go_no_go", "")) or "").upper()
+            meteo_notes_ae = " ".join(
+                [str(getattr(s, "weather_mitigation_action", "") or "") for s in meteo_scs_ae]
+                + [str(getattr(meteo_spec_ae, "forecast_summary", "") or "")]
+            )
+            meteo_legacy_ae = [
+                pat.search(meteo_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(meteo_notes_ae)
+            ]
+            if meteo_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_meteorological_forecast",
+                    message=f"Legacy deprecated model string '{meteo_legacy_ae[0]}' detected in master_meteorological_forecast.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if not meteo_scs_ae or not meteo_clr_ae or meteo_gng_ae != "GO":
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="meteorological_forecast_compliance_failed",
+                    message=(
+                        f"MasterMeteorologicalManifest failed invariants (scenes={len(meteo_scs_ae)}, "
+                        f"cleared={meteo_clr_ae}, weather_go_no_go={meteo_gng_ae})."
+                    ),
+                    suggested_fix="Ensure meteorological_cleared=True and weather_go_no_go='GO'.",
+                ))
+                penalty_points += 2.0
+            elif not meteo_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="meteorological_forecast_schema_compliance",
+                    message=f"MasterMeteorologicalManifest verified (scenes={len(meteo_scs_ae)}, cleared={meteo_clr_ae}, status={meteo_gng_ae}).",
+                ))
+
         if layers_spec_ae is not None or post_spec_ae is not None:
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
@@ -11592,7 +11928,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.HIGH,
                     category="audit_report_picture_car_non_compliant",
                     message=f"Bundle audit_reports flagged picture_car_compliant=False on scene(s): {non_pic_car_scenes}.",
-                    suggested_fix="Attach [PICTURE_CAR:] telemetry token and resolve spacing bounds.",
+                    suggested_fix="Hydrate scene spec in Bible and compile clean prose prompt without leaking raw telemetry bracket tokens.",
                 ))
                 penalty_points += 2.0
             if non_vol_scan_scenes:
@@ -11600,11 +11936,74 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.HIGH,
                     category="audit_report_volumetric_scan_non_compliant",
                     message=f"Bundle audit_reports flagged volumetric_scan_compliant=False on scene(s): {non_vol_scan_scenes}.",
-                    suggested_fix="Attach [VOLUMETRIC_SCAN:] telemetry token and resolve VFX matchmove bounds.",
+                    suggested_fix="Hydrate scene spec in Bible and compile clean prose prompt without leaking raw telemetry bracket tokens.",
+                ))
+                penalty_points += 2.0
+
+            non_underwater_marine_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "underwater_marine_compliant",
+                        (getattr(rep, "details", None) or {}).get("underwater_marine_compliant", True),
+                    )
+                )
+            ]
+            non_meteorological_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "meteorological_forecast_compliant",
+                        (getattr(rep, "details", None) or {}).get("meteorological_forecast_compliant", True),
+                    )
+                )
+            ]
+            non_pii_spi_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "pii_spi_compliant",
+                        (getattr(rep, "details", None) or {}).get("pii_spi_compliant", True),
+                    )
+                )
+            ]
+            if non_underwater_marine_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_underwater_marine_non_compliant",
+                    message=f"Bundle audit_reports flagged underwater_marine_compliant=False on scene(s): {non_underwater_marine_scenes}.",
+                    suggested_fix="Hydrate scene spec in Bible and compile clean prose prompt without leaking raw telemetry bracket tokens.",
+                ))
+                penalty_points += 2.0
+            if non_meteorological_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_meteorological_forecast_non_compliant",
+                    message=f"Bundle audit_reports flagged meteorological_forecast_compliant=False on scene(s): {non_meteorological_scenes}.",
+                    suggested_fix="Hydrate scene spec in Bible and compile clean prose prompt without leaking raw telemetry bracket tokens.",
+                ))
+                penalty_points += 2.0
+            if non_pii_spi_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_pii_spi_non_compliant",
+                    message=f"Bundle audit_reports flagged pii_spi_compliant=False on scene(s): {non_pii_spi_scenes}.",
+                    suggested_fix="Redact detected PII/SPI patterns (API keys, SSNs, credit cards, emails, phone numbers) before audit.",
                 ))
                 penalty_points += 2.0
                 
-            if not non_layers_scenes and not non_post_cpm_scenes and not non_pic_car_scenes and not non_vol_scan_scenes:
+            if (
+                not non_layers_scenes and not non_post_cpm_scenes and
+                not non_pic_car_scenes and not non_vol_scan_scenes and
+                not non_underwater_marine_scenes and not non_meteorological_scenes and
+                not non_pii_spi_scenes
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="audit_report_all_features_compliance",
@@ -14256,6 +14655,125 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Underwater Cinematography & Marine Logistics Domain Calibration (PM-FEAT-067)
+        uw_st = getattr(bible, "master_underwater_marine", None)
+        if uw_st is not None:
+            expected_uw = get_domain_underwater_marine_profile(bible)
+            uw_scs_st = list(getattr(uw_st, "scene_specs", None) or [])
+            uw_clr_st = bool(getattr(uw_st, "underwater_marine_cleared", False))
+            uw_holds_st = int(getattr(uw_st, "open_safety_holds", 0) or 0)
+            uw_depth_st = float(getattr(uw_st, "max_depth_m", 0.0) or 0.0)
+            uw_rating_st = float(getattr(uw_st, "housing_depth_rating_m", 0.0) or 0.0)
+            uw_vessel_st = bool(getattr(uw_st, "vessel_required", False))
+            uw_exp_vessel = bool(expected_uw.get("vessel_required", False))
+            uw_notes_st = " ".join(
+                [str(n) for n in list(getattr(uw_st, "safety_hold_reasons", None) or [])]
+                + [str(getattr(s, "narrative_submersion_desc", "") or "") for s in uw_scs_st]
+            )
+            uw_legacy_st = [
+                pat.search(uw_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(uw_notes_st)
+            ]
+            if uw_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{uw_legacy_st[0]}' detected in master_underwater_marine for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if (
+                not uw_scs_st
+                or not uw_clr_st
+                or uw_holds_st > 0
+                or uw_rating_st < uw_depth_st
+                or (detected_domain != "kinetic_action" and uw_vessel_st)
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_underwater_marine_calibration",
+                    message=(
+                        f"MasterUnderwaterMarineManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={uw_clr_st}, holds={uw_holds_st}, depth={uw_depth_st:.1f}m, "
+                        f"rating={uw_rating_st:.1f}m, vessel={uw_vessel_st} vs expected {uw_exp_vessel})."
+                    ),
+                    suggested_fix="Calibrate master_underwater_marine via get_domain_underwater_marine_profile() with 0 holds and valid depth/vessel parameters.",
+                ))
+                score -= 1.5
+            elif not uw_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_underwater_marine_calibration",
+                    message=(
+                        f"Underwater Marine Logistics calibrated for '{detected_domain}' "
+                        f"(scenes={len(uw_scs_st)}, max_depth={uw_depth_st:.1f}m, vessel_required={uw_vessel_st})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "max_depth_m": uw_depth_st,
+                        "housing_depth_rating_m": uw_rating_st,
+                        "vessel_required": uw_vessel_st,
+                        "underwater_marine_cleared": uw_clr_st,
+                    },
+                ))
+
+        # Verify Meteorological Tracking & Magic-Hour Forecast Domain Calibration (PM-FEAT-068)
+        meteo_st = getattr(bible, "master_meteorological_forecast", None)
+        if meteo_st is not None:
+            expected_meteo = get_domain_meteorological_profile(bible)
+            meteo_scs_st = list(getattr(meteo_st, "scene_specs", None) or [])
+            meteo_clr_st = bool(getattr(meteo_st, "meteorological_cleared", False))
+            meteo_gng_st = str(getattr(getattr(meteo_st, "weather_go_no_go", None), "value", getattr(meteo_st, "weather_go_no_go", "")) or "").upper()
+            meteo_notes_st = " ".join(
+                [str(getattr(s, "weather_mitigation_action", "") or "") for s in meteo_scs_st]
+                + [str(getattr(meteo_st, "forecast_summary", "") or "")]
+            )
+            meteo_legacy_st = [
+                pat.search(meteo_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(meteo_notes_st)
+            ]
+            if meteo_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{meteo_legacy_st[0]}' detected in master_meteorological_forecast for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+
+            if (
+                not meteo_scs_st
+                or not meteo_clr_st
+                or meteo_gng_st != "GO"
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_meteorological_calibration",
+                    message=(
+                        f"MasterMeteorologicalManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={meteo_clr_st}, status={meteo_gng_st})."
+                    ),
+                    suggested_fix="Calibrate master_meteorological_forecast via get_domain_meteorological_profile() with weather_go_no_go='GO' and studio/exterior mode alignment.",
+                ))
+                score -= 1.5
+            elif not meteo_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_meteorological_calibration",
+                    message=(
+                        f"Meteorological Forecast calibrated for '{detected_domain}' "
+                        f"(scenes={len(meteo_scs_st)}, status={meteo_gng_st})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "scenes_count": len(meteo_scs_st),
+                        "weather_go_no_go": meteo_gng_st,
+                        "meteorological_cleared": meteo_clr_st,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -15656,6 +16174,61 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Post-Production CPM Finishing Schedule HUD verified (#btn-post-schedule-cpm-animatic / #modal-post-schedule-cpm / #post-schedule-cpm-svg / Command Palette 'postschedulecpm' / [F10]).",
                             ))
 
+                    # PM-FEAT-067 Underwater Cinematography & Marine Logistics HUD [Shift+F5] check
+                    if 'id="btn-underwater-marine-animatic"' in html_content or any(m in html_content for m in ("modal-underwater-marine", "underwater-depth-svg")):
+                        has_uw_hud = (
+                            'id="modal-underwater-marine"' in html_content
+                            and 'id="btn-underwater-marine-animatic"' in html_content
+                            and 'id="underwater-depth-svg"' in html_content
+                            and ("id: 'underwatermarine'" in html_content or "'underwatermarine'" in html_content or '"underwatermarine"' in html_content)
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV234UnderwaterMarineHUD""", html_content))
+                        )
+                        if not has_uw_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_underwater_marine_hud",
+                                message="Compiled storyboard HTML lacks complete Underwater Cinematography & Marine Logistics HUD controls (#modal-underwater-marine, #btn-underwater-marine-animatic, #underwater-depth-svg, Command Palette 'underwatermarine', 'Shift+F5' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-underwater-marine, #btn-underwater-marine-animatic [Shift+F5], #underwater-depth-svg, and Command Palette 'underwatermarine'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_underwater_marine_hud",
+                                message="Underwater Cinematography & Marine Logistics HUD verified (#btn-underwater-marine-animatic / #modal-underwater-marine / #underwater-depth-svg / Command Palette 'underwatermarine' / [Shift+F5]).",
+                            ))
+
+                    # PM-FEAT-068 Meteorological Tracking & Magic-Hour Forecast HUD [Shift+F6] check
+                    if 'id="btn-meteorological-animatic"' in html_content or any(m in html_content for m in ("modal-meteorological-forecast", "solar-ephemeris-svg")):
+                        has_meteo_hud = (
+                            'id="modal-meteorological-forecast"' in html_content
+                            and 'id="btn-meteorological-animatic"' in html_content
+                            and 'id="solar-ephemeris-svg"' in html_content
+                            and ("id: 'meteorologicalforecast'" in html_content or "'meteorologicalforecast'" in html_content or '"meteorologicalforecast"' in html_content)
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV234MeteorologicalForecastHUD""", html_content))
+                        )
+                        if not has_meteo_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_meteorological_forecast_hud",
+                                message="Compiled storyboard HTML lacks complete Meteorological Tracking & Magic-Hour Forecast HUD controls (#modal-meteorological-forecast, #btn-meteorological-animatic, #solar-ephemeris-svg, Command Palette 'meteorologicalforecast', 'Shift+F6' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-meteorological-forecast, #btn-meteorological-animatic [Shift+F6], #solar-ephemeris-svg, and Command Palette 'meteorologicalforecast'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_meteorological_forecast_hud",
+                                message="Meteorological Tracking & Magic-Hour Forecast HUD verified (#btn-meteorological-animatic / #modal-meteorological-forecast / #solar-ephemeris-svg / Command Palette 'meteorologicalforecast' / [Shift+F6]).",
+                            ))
+
+                    if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="animatic_hotkey_registry",
+                            message="window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
+                        ))
+
                     # Cross-cutting departmental status badge & [?] Palette discoverability check (when full v2.28+ animatic markers exist)
                     if 'id="dept-group-camera"' in html_content and (
                         'id="btn-equipment-rental-animatic"' in html_content
@@ -15890,6 +16463,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-post-schedule-cpm", ("_closeRegisteredHudModals", "v232PostScheduleCpmOpen", "toggleV232PostScheduleCpmHUD", "modal-post-schedule-cpm")),
                             ("modal-picture-car", ("_closeRegisteredHudModals", "v233PictureCarOpen", "toggleV233PictureCarHUD", "modal-picture-car")),
                             ("modal-volumetric-scan", ("_closeRegisteredHudModals", "v233VolumetricScanOpen", "toggleV233VolumetricScanHUD", "modal-volumetric-scan")),
+                            ("modal-underwater-marine", ("_closeRegisteredHudModals", "v234UnderwaterMarineOpen", "toggleV234UnderwaterMarineHUD", "modal-underwater-marine")),
+                            ("modal-meteorological-forecast", ("_closeRegisteredHudModals", "v234MeteorologicalForecastOpen", "toggleV234MeteorologicalForecastHUD", "modal-meteorological-forecast")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -16507,6 +17082,42 @@ class ProductCouncilOrchestrator(BaseAgent):
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_volumetric_scan_readiness",
                     message="Volumetric Scan UX telemetry verified.",
+                ))
+
+        uw_ux = getattr(bible, "master_underwater_marine", None)
+        if uw_ux is not None:
+            uw_clr = bool(getattr(uw_ux, "underwater_marine_cleared", False))
+            if not uw_clr:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_underwater_marine_readiness",
+                    message="Underwater Marine UX telemetry flagged issue (cleared=False).",
+                    suggested_fix="Ensure underwater_marine_cleared=True.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_underwater_marine_readiness",
+                    message="Underwater Marine UX telemetry verified.",
+                ))
+
+        meteo_ux = getattr(bible, "master_meteorological_forecast", None)
+        if meteo_ux is not None:
+            meteo_clr = bool(getattr(meteo_ux, "meteorological_cleared", False))
+            if not meteo_clr:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_meteorological_forecast_readiness",
+                    message="Meteorological Forecast UX telemetry flagged issue (cleared=False).",
+                    suggested_fix="Ensure meteorological_cleared=True.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_meteorological_forecast_readiness",
+                    message="Meteorological Forecast UX telemetry verified.",
                 ))
 
         score = max(0.0, min(25.0, round(score, 2)))

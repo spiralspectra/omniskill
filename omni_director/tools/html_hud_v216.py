@@ -1244,7 +1244,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'storyboardlayers', name: 'Nano Banana Layer-Split & 2.5D Parallax Studio', dept: 'Color', key: 'F3', fn: 'toggleV232StoryboardLayersHUD' },
       { id: 'postschedulecpm', name: 'Post-Production Critical-Path CPM & Suite Calendar', dept: 'Delivery', key: 'F10', fn: 'toggleV232PostScheduleCpmHUD' },
       { id: 'picturecar', name: 'Picture Car Fleet & Rolling Roadblock HUD', dept: 'Safety', key: 'Shift+F2', fn: 'toggleV233PictureCarHUD' },
-      { id: 'volumetricscan', name: 'Volumetric LiDAR & Digital Double HUD', dept: 'VFX', key: 'Shift+F4', fn: 'toggleV233VolumetricScanHUD' }
+      { id: 'volumetricscan', name: 'Volumetric LiDAR & Digital Double HUD', dept: 'VFX', key: 'Shift+F4', fn: 'toggleV233VolumetricScanHUD' },
+      { id: 'underwatermarine', name: 'Underwater Cinematography & Marine Logistics HUD', dept: 'Safety', key: 'Shift+F5', fn: 'toggleV234UnderwaterMarineHUD' },
+      { id: 'meteorologicalforecast', name: 'Meteorological Tracking & Magic-Hour Forecast HUD', dept: 'Lighting', key: 'Shift+F6', fn: 'toggleV234MeteorologicalForecastHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 
@@ -1257,12 +1259,15 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       const normId = String(cmd.id).trim();
       if (!normId) return false;
       const normKeyLower = normId.toLowerCase();
+      const fnName = typeof cmd.fn === 'string' ? cmd.fn : '';
+      const fnAction = typeof cmd.action === 'function' ? cmd.action : (typeof cmd.fn === 'function' ? cmd.fn : null);
       const normalized = Object.assign({}, cmd, {
         id: normId,
-        name: String(cmd.name || normId),
-        dept: String(cmd.dept || 'HUD'),
-        key: String(cmd.key || ''),
-        fn: String(cmd.fn || '')
+        name: String(cmd.name || cmd.label || normId),
+        dept: String(cmd.dept || cmd.category || 'HUD'),
+        key: String(cmd.key || cmd.shortcut || cmd.hotkey || ''),
+        fn: fnName,
+        action: fnAction
       });
       const existingIdx = V216_HUD_COMMANDS.findIndex(
         (c) => c && (c.id === normId || String(c.id || '').trim().toLowerCase() === normKeyLower)
@@ -1368,10 +1373,15 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
     function _launchPaletteCommand(cmd) {
       if (!cmd) return;
       toggleHudCommandPalette(false);
-      const fn = window[cmd.fn];
+      const fn = (typeof cmd.fn === 'string' && cmd.fn && typeof window[cmd.fn] === 'function')
+        ? window[cmd.fn]
+        : (typeof cmd.action === 'function' ? cmd.action : (typeof cmd.fn === 'function' ? cmd.fn : null));
       if (typeof fn === 'function') {
         if (cmd.openArg !== undefined) fn(cmd.openArg);
         else fn();
+      } else if (typeof cmd.action === 'function') {
+        if (cmd.openArg !== undefined) cmd.action(cmd.openArg);
+        else cmd.action();
       } else {
         _v216ShowToast('HUD unavailable: ' + cmd.name);
       }

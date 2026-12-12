@@ -36,6 +36,9 @@ from omni_director.presets import (
     get_domain_picture_car_profile,
     get_domain_volumetric_scan_profile,
     hydrate_picture_car_and_volumetric_scan_specs,
+    get_domain_underwater_marine_profile,
+    get_domain_meteorological_profile,
+    hydrate_underwater_marine_and_meteorological_specs,
 )
 
 try:
@@ -53,6 +56,49 @@ try:
         compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, 
         evaluate_volumetric_scan_qa
     )
+except ImportError:
+    pass
+
+try:
+    from omni_director.tools.underwater_marine import (
+        compile_underwater_marine_manifest, export_underwater_marine_bundle,
+        compute_beer_lambert_transmission, compute_hydrostatic_pressure_bar,
+        compute_red_compensation_stops, compute_no_decompression_limit_min,
+        evaluate_underwater_safety, get_domain_underwater_marine_profile,
+        synthesize_underwater_marine_manifest, compile_underwater_marine_json,
+        compile_hydrodynamic_light_absorption_csv, compile_diver_safety_roster_csv,
+        compile_underwater_housing_spec_md, format_underwater_marine_token,
+    )
+except ImportError:
+    pass
+
+try:
+    from omni_director.tools.meteorological_forecast import (
+        compile_meteorological_manifest, export_meteorological_bundle,
+        compute_solar_ephemeris_angles, compute_magic_hour_window_times,
+        evaluate_weather_go_no_go, get_domain_meteorological_profile,
+        synthesize_meteorological_manifest, compile_meteorological_manifest_json,
+        compile_solar_ephemeris_tracking_csv, compile_atmospheric_effects_log_csv,
+        compile_magic_hour_schedule_md, format_meteorological_token,
+    )
+except ImportError:
+    pass
+
+try:
+    from omni_director.tools.html_hud_v234 import (
+        synthesize_v234_underwater_marine_state,
+        synthesize_v234_meteorological_forecast_state,
+        build_v234_hud_css,
+        build_v234_hud_html,
+        build_v234_hud_js,
+        compile_v234_hud_bundle,
+        build_v234_hud_bundle,
+    )
+except ImportError:
+    pass
+
+try:
+    from omni_director.tools.prompt_auditor import redact_pii_spi
 except ImportError:
     pass
 
@@ -157,6 +203,22 @@ from omni_director.schemas import (
     DigitalDoubleSpec,
     SceneVolumetricScanSpec,
     MasterVolumetricScanManifest,
+    # PM-FEAT-067: Underwater Cinematography & Marine Logistics
+    WaterBodyTypeEnum,
+    UnderwaterHousingTypeEnum,
+    DiveSafetyClearanceEnum,
+    UnderwaterOpticsSpec,
+    DiveLogisticsSpec,
+    SceneUnderwaterSpec,
+    MasterUnderwaterMarineManifest,
+    # PM-FEAT-068: Meteorological Tracking & Magic-Hour Forecast
+    AtmosphericConditionEnum,
+    MagicHourPhaseEnum,
+    WeatherCoverActionEnum,
+    MicroclimateReadingSpec,
+    MagicHourWindowSpec,
+    SceneMeteorologicalSpec,
+    MasterMeteorologicalManifest,
     AcousticMaterialType,
     AcousticRoomImpulseResponse,
     ActionBeatSpec,
@@ -1358,7 +1420,7 @@ from omni_director.tools.otio_coherence import (
     reconcile_cross_department_conflicts,
 )
 
-__version__ = "2.33.0"
+__version__ = "2.34.0"
 
 __all__ = [
     "PictureCarClassEnum",
@@ -1385,6 +1447,60 @@ __all__ = [
     "get_domain_picture_car_profile",
     "get_domain_volumetric_scan_profile",
     "hydrate_picture_car_and_volumetric_scan_specs",
+    # Underwater Cinematography & Marine Logistics Engine (PM-FEAT-067)
+    "WaterBodyTypeEnum",
+    "UnderwaterHousingTypeEnum",
+    "DiveSafetyClearanceEnum",
+    "UnderwaterOpticsSpec",
+    "DiveLogisticsSpec",
+    "SceneUnderwaterSpec",
+    "MasterUnderwaterMarineManifest",
+    "compile_underwater_marine_manifest",
+    "synthesize_underwater_marine_manifest",
+    "export_underwater_marine_bundle",
+    "compute_beer_lambert_transmission",
+    "compute_hydrostatic_pressure_bar",
+    "compute_red_compensation_stops",
+    "compute_no_decompression_limit_min",
+    "evaluate_underwater_safety",
+    "get_domain_underwater_marine_profile",
+    "compile_underwater_marine_json",
+    "compile_hydrodynamic_light_absorption_csv",
+    "compile_diver_safety_roster_csv",
+    "compile_underwater_housing_spec_md",
+    "format_underwater_marine_token",
+    # Meteorological Tracking & Magic-Hour Forecast Engine (PM-FEAT-068)
+    "AtmosphericConditionEnum",
+    "MagicHourPhaseEnum",
+    "WeatherCoverActionEnum",
+    "MicroclimateReadingSpec",
+    "MagicHourWindowSpec",
+    "SceneMeteorologicalSpec",
+    "MasterMeteorologicalManifest",
+    "compile_meteorological_manifest",
+    "synthesize_meteorological_manifest",
+    "export_meteorological_bundle",
+    "compute_solar_ephemeris_angles",
+    "compute_magic_hour_window_times",
+    "evaluate_weather_go_no_go",
+    "get_domain_meteorological_profile",
+    "compile_meteorological_manifest_json",
+    "compile_solar_ephemeris_tracking_csv",
+    "compile_atmospheric_effects_log_csv",
+    "compile_magic_hour_schedule_md",
+    "format_meteorological_token",
+    # Preset Hydration
+    "hydrate_underwater_marine_and_meteorological_specs",
+    # Dark-Room Cinema v2.34.0 HUD (PM-FEAT-067 & PM-FEAT-068)
+    "synthesize_v234_underwater_marine_state",
+    "synthesize_v234_meteorological_forecast_state",
+    "build_v234_hud_css",
+    "build_v234_hud_html",
+    "build_v234_hud_js",
+    "compile_v234_hud_bundle",
+    "build_v234_hud_bundle",
+    # PII/SPI Redaction Tool
+    "redact_pii_spi",
     "build_v233_hud_assets",
     # Top-Level Runner & Config
     "DirectorPipeline",

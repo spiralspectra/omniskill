@@ -1,0 +1,85 @@
+{
+  "underwater_marine_token": "UM-D55D122D6ACC",
+  "domain_archetype": "luxury_fashion",
+  "storytelling_mode": "A",
+  "water_body_type": "heated_studio_tank",
+  "max_depth_m": 2.5,
+  "housing_depth_rating_m": 30.0,
+  "max_hydrostatic_pressure_bar": 1.2584,
+  "water_attenuation_alpha": 0.05,
+  "min_light_transmission_pct": 88.25,
+  "red_compensation_stops": 0.18,
+  "dive_team_count": 2,
+  "vessel_required": false,
+  "open_safety_holds": 0,
+  "underwater_marine_cleared": true,
+  "clearance_status": "cleared",
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "water_body_type": "heated_studio_tank",
+      "is_submerged": true,
+      "optics": {
+        "housing_type": "nauticam_cinema_dome",
+        "housing_model": "Nauticam Cinema 250mm Optical Acrylic Dome",
+        "port_type": "dome",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.05,
+        "light_transmission_pct": 88.25,
+        "red_channel_loss_pct": 52.76,
+        "red_compensation_stops": 0.18
+      },
+      "dive_logistics": {
+        "target_depth_m": 2.5,
+        "housing_depth_rating_m": 30.0,
+        "hydrostatic_pressure_bar": 1.2584,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 15.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 32.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 2.0,
+        "dive_team_count": 2
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: heated_studio_tank depth=2.50m alpha=0.05 P=1.26bar status=cleared]",
+      "violations": []
+    },
+    {
+      "scene_index": 2,
+      "water_body_type": "heated_studio_tank",
+      "is_submerged": true,
+      "optics": {
+        "housing_type": "nauticam_cinema_dome",
+        "housing_model": "Nauticam Cinema 250mm Optical Acrylic Dome",
+        "port_type": "dome",
+        "water_refraction_index": 1.333,
+        "attenuation_alpha_m_inv": 0.05,
+        "light_transmission_pct": 88.25,
+        "red_channel_loss_pct": 52.76,
+        "red_compensation_stops": 0.18
+      },
+      "dive_logistics": {
+        "target_depth_m": 2.5,
+        "housing_depth_rating_m": 30.0,
+        "hydrostatic_pressure_bar": 1.2584,
+        "water_density_kg_m3": 1000.0,
+        "bottom_time_minutes": 15.0,
+        "no_decompression_limit_min": 120.0,
+        "water_temp_c": 32.0,
+        "current_speed_knots": 0.0,
+        "vessel_required": false,
+        "support_vessels_count": 0,
+        "safety_diver_ratio": 2.0,
+        "dive_team_count": 2
+      },
+      "clearance_status": "cleared",
+      "prompt_token": "[UNDERWATER_MARINE: heated_studio_tank depth=2.50m alpha=0.05 P=1.26bar status=cleared]",
+      "violations": []
+    }
+  ],
+  "violations": [],
+  "notes": "Mode A luxury_fashion marine logistics calibrated across 2 scene(s); max depth 2.50m, max pressure 1.258bar, transmission 88.2%."
+}

@@ -798,6 +798,50 @@
               "check_id": "CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE",
               "delta": "Volumetric scans aligned with VFX"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_underwater_vs_safety_dive_logistics:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-26-UNDERWATER-MARINE-SAFETY",
+              "delta": "Underwater marine & dive safety logistics aligned"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_meteorology_vs_location_scout_solar:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-27-METEOROLOGY-SOLAR-LIGHTING",
+              "delta": "Meteorological forecast & solar lighting aligned"
+            }
           }
         ],
         "metadata": {}
@@ -1468,7 +1512,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.33.0",
+      "omni_version": "2.34.0",
       "domain_archetype": "automotive_robotics",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 240

@@ -148,6 +148,90 @@ from omni_director.schemas import (
 from omni_director.tools.optical_lens import format_optical_prompt_token
 from omni_director.tools.dof_simulator import format_dof_prompt_token
 from omni_director.tools.dit_lut import format_lut_prompt_token
+
+_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b")
+_PHONE_RE = re.compile(
+    r"(?<![A-Za-z0-9/-])(?:\+?1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s](?!01\d)(?!555[-.\s]01\d)[2-9]\d{2}[-.\s]\d{4}\b"
+)
+_SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
+_CARD_RE = re.compile(r"\b(?:4\d{3}|5[1-5]\d{2}|6011|3[47]\d{2})[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b")
+
+
+def _is_luhn_valid(pan_str: str) -> bool:
+    digits = [int(d) for d in pan_str if d.isdigit()]
+    if len(digits) < 13 or len(digits) > 19:
+        return False
+    checksum = 0
+    reverse_digits = digits[::-1]
+    for i, d in enumerate(reverse_digits):
+        if i % 2 == 1:
+            d = d * 2
+            if d > 9:
+                d -= 9
+        checksum += d
+    return checksum % 10 == 0
+
+
+def _is_hollywood_phone(p: str) -> bool:
+    clean = re.sub(r"[^0-9]", "", p)
+    if "55501" in clean:
+        idx = clean.find("55501")
+        if idx + 7 <= len(clean):
+            suffix = clean[idx + 3 : idx + 7]
+            if suffix.startswith("01") and len(suffix) == 4 and suffix.isdigit():
+                val = int(suffix)
+                if 100 <= val <= 199:
+                    return True
+    return False
+
+
+def redact_pii_spi(text: str) -> Tuple[str, List[str]]:
+    """Redacts unredacted PII/SPI (emails, phones, SSNs, payment cards) with zero false positives.
+
+    Exempts Hollywood 555-0100..555-0199 fictitious numbers, lens specifications (e.g. 24-70mm),
+    shutters, timecodes, and verifies payment cards using Luhn checksum.
+    """
+    if not text:
+        return text, []
+    redactions: List[str] = []
+
+    # 1. Emails
+    def _sub_email(m: re.Match) -> str:
+        matched = m.group(0)
+        redactions.append(f"[REDACTED_EMAIL]: {matched}")
+        return "[REDACTED_EMAIL]"
+
+    result = _EMAIL_RE.sub(_sub_email, text)
+
+    # 2. SSN
+    def _sub_ssn(m: re.Match) -> str:
+        matched = m.group(0)
+        redactions.append(f"[REDACTED_SSN]: {matched}")
+        return "[REDACTED_SSN]"
+
+    result = _SSN_RE.sub(_sub_ssn, result)
+
+    # 3. Payment cards with Luhn verification
+    def _sub_card(m: re.Match) -> str:
+        matched = m.group(0)
+        if _is_luhn_valid(matched):
+            redactions.append(f"[REDACTED_CARD]: {matched}")
+            return "[REDACTED_CARD]"
+        return matched
+
+    result = _CARD_RE.sub(_sub_card, result)
+
+    # 4. Phones (excluding Hollywood 555-0100..555-0199)
+    def _sub_phone(m: re.Match) -> str:
+        matched = m.group(0)
+        if _is_hollywood_phone(matched):
+            return matched
+        redactions.append(f"[REDACTED_PHONE]: {matched}")
+        return "[REDACTED_PHONE]"
+
+    result = _PHONE_RE.sub(_sub_phone, result)
+
+    return result, redactions
 from omni_director.tools.spatial_audio import format_spatial_audio_prompt_token
 from omni_director.tools.vfx_compositor import format_vfx_compositing_prompt_token
 from omni_director.tools.hdr_signal import format_hdr_prompt_token
@@ -4720,6 +4804,106 @@ def audit_omni_scene_prompt(
     else:
         details["volumetric_scan_compliant"] = True
 
+    # Underwater Cinematography & Marine Logistics Engine (PM-FEAT-067)
+    underwater_scene = (
+        (getattr(scene, "underwater_marine_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("underwater_marine_spec")
+        or kwargs.get("underwater_spec")
+    )
+    underwater_master = (
+        getattr(bible_ctx, "master_underwater_marine", None) if bible_ctx else None
+    ) or kwargs.get("master_underwater_marine")
+    underwater_matches = list(re.finditer(r"\[UNDERWATER[-_ ]MARINE[^\]]*\]", prompt, re.IGNORECASE))
+    underwater_errors = []
+
+    if underwater_scene is not None:
+        _um_sc_status = getattr(underwater_scene, "clearance_status", "")
+        if getattr(_um_sc_status, "value", str(_um_sc_status)).upper() == "REJECTED":
+            underwater_errors.append("Underwater marine scene spec is REJECTED.")
+        dl = getattr(underwater_scene, "dive_logistics", None)
+        if dl is not None:
+            depth = float(getattr(dl, "target_depth_m", 0.0) or 0.0)
+            rating = float(getattr(dl, "housing_depth_rating_m", 5.0) or 5.0)
+            if rating > 0.0 and depth > (0.80 * rating) + 1e-6:
+                underwater_errors.append(f"Scene target_depth_m ({depth}m) > 80% housing depth rating ({rating}m).")
+            if getattr(dl, "vessel_required", False) and int(getattr(dl, "support_vessels_count", 0) or 0) < 1:
+                underwater_errors.append("Underwater scene requires vessel but support_vessels_count < 1.")
+
+    if underwater_master is not None:
+        _um_m_status = getattr(underwater_master, "clearance_status", "")
+        if (
+            getattr(_um_m_status, "value", str(_um_m_status)).upper() == "REJECTED"
+            or not getattr(underwater_master, "underwater_marine_cleared", True)
+            or int(getattr(underwater_master, "open_safety_holds", 0) or 0) > 0
+        ):
+            underwater_errors.append("Underwater marine master spec has open safety holds or is not cleared.")
+        max_d = float(getattr(underwater_master, "max_depth_m", 0.0) or 0.0)
+        h_rating = float(getattr(underwater_master, "housing_depth_rating_m", 5.0) or 5.0)
+        if h_rating > 0.0 and max_d > (0.80 * h_rating) + 1e-6:
+            underwater_errors.append(f"Master max_depth_m ({max_d}m) > 80% housing depth rating ({h_rating}m).")
+
+    has_leaked_underwater = bool(underwater_matches)
+
+    if underwater_errors or has_leaked_underwater:
+        details["underwater_marine_compliant"] = False
+        if underwater_errors:
+            warnings.append(f"Underwater Marine Warning: {' '.join(underwater_errors)}")
+        if has_leaked_underwater:
+            errors.append("Prompt contains raw leaked [UNDERWATER_MARINE: ...] telemetry token in prose.")
+    else:
+        details["underwater_marine_compliant"] = True
+
+    # Meteorological Tracking & Atmospheric Magic-Hour Forecasting Engine (PM-FEAT-068)
+    meteo_scene = (
+        (getattr(scene, "meteorological_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("meteorological_spec")
+        or kwargs.get("weather_spec")
+    )
+    meteo_master = (
+        getattr(bible_ctx, "master_meteorological_forecast", None) if bible_ctx else None
+    ) or kwargs.get("master_meteorological_forecast")
+    meteo_matches = list(re.finditer(r"\[METEOROLOGICAL[-_ ]FORECAST[^\]]*\]", prompt, re.IGNORECASE))
+    meteo_errors = []
+
+    if meteo_scene is not None:
+        mc = getattr(meteo_scene, "microclimate", None)
+        if mc is not None:
+            if getattr(meteo_scene, "is_exterior", False):
+                wind_gust = float(getattr(mc, "wind_gust_mps", 0.0) or 0.0)
+                if wind_gust > 15.0 + 1e-6:
+                    meteo_errors.append(f"Exterior wind gust ({wind_gust} m/s) > 15.0 m/s threshold.")
+                precip = float(getattr(mc, "precipitation_prob_pct", 0.0) or 0.0)
+                if precip > 40.0 and not getattr(meteo_scene, "cover_set_standby", False):
+                    meteo_errors.append(f"Exterior precipitation prob ({precip}%) > 40% without cover_set_standby.")
+
+    if meteo_master is not None:
+        go_no_go = str(getattr(meteo_master, "weather_go_no_go", "GO") or "GO").upper()
+        if go_no_go == "HOLD" or not getattr(meteo_master, "meteorological_cleared", True):
+            meteo_errors.append("Meteorological forecast master status is HOLD or not cleared.")
+        max_g = float(getattr(meteo_master, "max_wind_gust_mps", 0.0) or 0.0)
+        if max_g > 15.0 + 1e-6:
+            meteo_errors.append(f"Master max_wind_gust_mps ({max_g} m/s) > 15.0 m/s.")
+
+    has_leaked_meteo = bool(meteo_matches)
+
+    if meteo_errors or has_leaked_meteo:
+        details["meteorological_forecast_compliant"] = False
+        if meteo_errors:
+            warnings.append(f"Meteorological Forecast Warning: {' '.join(meteo_errors)}")
+        if has_leaked_meteo:
+            errors.append("Prompt contains raw leaked [METEOROLOGICAL_FORECAST: ...] telemetry token in prose.")
+    else:
+        details["meteorological_forecast_compliant"] = True
+
+    # PII / SPI Redaction Compliance Check
+    _, pii_detected = redact_pii_spi(prompt)
+    if pii_detected:
+        details["pii_spi_compliant"] = False
+        details["pii_spi_redactions"] = pii_detected
+        errors.append(f"Prompt contains unredacted PII/SPI: {'; '.join(pii_detected)}")
+    else:
+        details["pii_spi_compliant"] = True
+
     # Post-Production Critical-Path (CPM) Schedule & Air-Date Compliance (PM-FEAT-064)
     kw_post = kwargs.get("post_schedule_cpm") or kwargs.get("post_schedule_manifest")
     master_post_obj = (
@@ -5140,6 +5324,9 @@ def audit_omni_scene_prompt(
         post_schedule_compliant=post_schedule_compliant_val,
         picture_car_compliant=bool(details.get("picture_car_compliant", True)),
         volumetric_scan_compliant=bool(details.get("volumetric_scan_compliant", True)),
+        underwater_marine_compliant=bool(details.get("underwater_marine_compliant", True)),
+        meteorological_forecast_compliant=bool(details.get("meteorological_forecast_compliant", True)),
+        pii_spi_compliant=bool(details.get("pii_spi_compliant", True)),
     )
 
 
@@ -6065,6 +6252,9 @@ def heal_omni_scene_prompt(
     )
     needs_picture_car_injection = bool(not getattr(current_audit, "picture_car_compliant", True))
     needs_volumetric_scan_injection = bool(not getattr(current_audit, "volumetric_scan_compliant", True))
+    needs_underwater_marine_injection = bool(not getattr(current_audit, "underwater_marine_compliant", True))
+    needs_meteorological_injection = bool(not getattr(current_audit, "meteorological_forecast_compliant", True))
+    needs_pii_redaction = bool(not getattr(current_audit, "pii_spi_compliant", True))
 
     if (
         current_audit.passed
@@ -6113,6 +6303,11 @@ def heal_omni_scene_prompt(
         and not needs_attention_saliency_injection
         and not needs_storyboard_layers_injection
         and not needs_post_schedule_injection
+        and not needs_picture_car_injection
+        and not needs_volumetric_scan_injection
+        and not needs_underwater_marine_injection
+        and not needs_meteorological_injection
+        and not needs_pii_redaction
     ):
         if current_audit.details is None:
             current_audit.details = {}
@@ -10519,10 +10714,10 @@ def heal_omni_scene_prompt(
                     applied_patches.append("trimmed_action_beats")
             target_to_audit = working_prompt
 
-        # Strip any raw leaked v2.33 [PICTURE_CAR: ...] or [VOLUMETRIC_SCAN: ...] tokens before re-auditing
-        if re.search(r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN)[^\]]*\]", working_prompt, re.IGNORECASE):
+        # Strip any raw leaked telemetry tokens before re-auditing
+        if re.search(r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST)[^\]]*\]", working_prompt, re.IGNORECASE):
             working_prompt = re.sub(
-                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN)[^\]]*\]\s*",
+                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST)[^\]]*\]\s*",
                 " ",
                 working_prompt,
                 flags=re.IGNORECASE,
@@ -10532,8 +10727,19 @@ def heal_omni_scene_prompt(
                 target_to_audit.omni_prose_prompt = working_prompt
             else:
                 target_to_audit = working_prompt
-            if "stripped_v233_telemetry_tokens" not in applied_patches:
-                applied_patches.append("stripped_v233_telemetry_tokens")
+            if "stripped_telemetry_tokens" not in applied_patches:
+                applied_patches.append("stripped_telemetry_tokens")
+
+        # Redact any unredacted PII/SPI before re-auditing
+        redacted_p, pii_items = redact_pii_spi(working_prompt)
+        if pii_items:
+            working_prompt = redacted_p
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                target_to_audit.omni_prose_prompt = working_prompt
+            else:
+                target_to_audit = working_prompt
+            if "redacted_pii_spi" not in applied_patches:
+                applied_patches.append("redacted_pii_spi")
 
         current_audit = audit_omni_scene_prompt(
             scene=target_to_audit,
@@ -10809,6 +11015,9 @@ def heal_omni_scene_prompt(
         )
         needs_picture_car_still = bool(not getattr(current_audit, "picture_car_compliant", True))
         needs_volumetric_scan_still = bool(not getattr(current_audit, "volumetric_scan_compliant", True))
+        needs_underwater_marine_still = bool(not getattr(current_audit, "underwater_marine_compliant", True))
+        needs_meteorological_still = bool(not getattr(current_audit, "meteorological_forecast_compliant", True))
+        needs_pii_redaction_still = bool(not getattr(current_audit, "pii_spi_compliant", True))
         
         if (
             current_audit.passed
@@ -10860,6 +11069,11 @@ def heal_omni_scene_prompt(
             and not needs_attention_saliency_still
             and not needs_storyboard_layers_still
             and not needs_post_schedule_still
+            and not needs_picture_car_still
+            and not needs_volumetric_scan_still
+            and not needs_underwater_marine_still
+            and not needs_meteorological_still
+            and not needs_pii_redaction_still
         ):
             break
 
@@ -10947,7 +11161,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"STORYBOARD[-_ ]LAYERS(?:[-_ ]MASTER)?|"
     r"POST[-_ ]CPM(?:[-_ ]MASTER)?|"
     r"PICTURE[-_ ]CAR(?:[-_ ]MASTER)?|"
-    r"VOLUMETRIC[-_ ]SCAN(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"VOLUMETRIC[-_ ]SCAN(?:[-_ ]MASTER)?|"
+    r"UNDERWATER[-_ ]MARINE(?:[-_ ]MASTER)?|"
+    r"METEOROLOGICAL[-_ ]FORECAST(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 
@@ -10959,3 +11175,6 @@ def compile_clean_omni_prompt(prose: str) -> str:
     cleaned = _MACHINE_TELEMETRY_TOKEN_RE.sub("", prose)
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
     return cleaned
+
+
+audit_omni_prompt = audit_omni_scene_prompt

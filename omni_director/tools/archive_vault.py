@@ -353,6 +353,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "point_cloud_density_matrix.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
     "cross_polarized_albedo.md": VaultDepartmentEnum.COLOR_VFX_HDR,
     "digital_double_turnover.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-067: Underwater Cinematography, Hydrodynamic Attenuation & Marine Logistics
+    "underwater_marine_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "hydrodynamic_light_absorption.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "diver_safety_roster.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "underwater_housing_spec.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-068: Meteorological Tracking, Solar Ephemeris & Atmospheric Magic-Hour Forecasting
+    "meteorological_forecast_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "solar_ephemeris_tracking.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "atmospheric_effects_log.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "magic_hour_schedule.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {

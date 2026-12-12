@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 37,
+      "marker_count": 39,
       "total_frames_24fps": 768
     },
     {
@@ -355,12 +355,36 @@
       "expected_bound": "density>=5000, overlap>=75%, consent=True, rmse bounds",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-26-UNDERWATER-MARINE-SAFETY",
+      "pair": "underwater_vs_safety_dive_logistics",
+      "status": "pass",
+      "source_spec": "master_underwater_marine (PM-FEAT-067)",
+      "target_spec": "master_safety_risk / dive_logistics",
+      "delta_summary": "Underwater marine & dive safety logistics aligned",
+      "measured_value": "depth=0.50m/5.00m, holds=0, vessel_req=False, cleared=True",
+      "expected_bound": "underwater_marine_cleared=True, open_safety_holds=0, max_depth <= 0.80*rating, vessel_support>=1",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-27-METEOROLOGY-SOLAR-LIGHTING",
+      "pair": "meteorology_vs_location_scout_solar",
+      "status": "pass",
+      "source_spec": "master_meteorological_forecast (PM-FEAT-068)",
+      "target_spec": "master_location_scout / master_lighting_rig",
+      "delta_summary": "Meteorological forecast & solar lighting aligned",
+      "measured_value": "go_no_go=GO, cleared=True, max_gust=4.0m/s, lightning=False",
+      "expected_bound": "meteorological_cleared=True, weather_go_no_go!=HOLD, gust<=15.0m/s, cover_set_standby on precip>40% or lightning",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "00bed7003980f53fa2e8b27a272c4191264b4b396869188ec8dd5f1c8ce24210",
+  "otio_sha256": "1fa1411352682afba5f00de13b59d69ab312df8777763724773b22360adb574d",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=00bed7003980][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=1fa141135268][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }
