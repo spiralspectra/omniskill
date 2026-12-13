@@ -9745,6 +9745,118 @@ def hydrate_underwater_marine_and_meteorological_specs(
                 )
 
     return bible
+
+
+def get_domain_rf_spectrum_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-069 RF Spectrum & Genlock Sync."""
+    from omni_director.tools.rf_spectrum_sync import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "automotive_robotics"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = _DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["automotive_robotics"])
+    return dict(base)
+
+
+def get_domain_mocap_volume_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-070 MoCap Optical Volume & Skeletal Retargeting."""
+    from omni_director.tools.mocap_performance_capture import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "kinetic_action"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = _DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["kinetic_action"])
+    return dict(base)
+
+
+def hydrate_rf_spectrum_and_mocap_specs(
+    bible: Any,
+    force: bool = False,
+    rf_spectrum_profile: Any = None,
+    mocap_profile: Any = None,
+) -> Any:
+    """Hydrate PM-FEAT-069 (master_rf_spectrum / scene.rf_spectrum_spec) and
+    PM-FEAT-070 (master_mocap_capture / scene.mocap_capture_spec) on a MasterProductionBible.
+    """
+    try:
+        from omni_director.tools.rf_spectrum_sync import compile_rf_spectrum_manifest
+    except ImportError:
+        compile_rf_spectrum_manifest = None
+    try:
+        from omni_director.tools.mocap_performance_capture import compile_mocap_capture_manifest
+    except ImportError:
+        compile_mocap_capture_manifest = None
+
+    arch = _normalize_domain_key(bible)
+    scenes = list(getattr(bible, "scenes", None) or [])
+
+    resolved_rf = rf_spectrum_profile if rf_spectrum_profile is not None else get_domain_rf_spectrum_profile(arch)
+    resolved_mocap = mocap_profile if mocap_profile is not None else get_domain_mocap_volume_profile(arch)
+
+    if not getattr(bible, "master_rf_spectrum", None) or force:
+        try:
+            has_existing_rf_scenes = any(getattr(sc, "rf_spectrum_spec", None) is not None for sc in scenes)
+            rf_prof_arg = (
+                None
+                if (rf_spectrum_profile is None and not force and has_existing_rf_scenes)
+                else resolved_rf
+            )
+            bible.master_rf_spectrum = (
+                compile_rf_spectrum_manifest(bible, domain_profile=rf_prof_arg)
+                if compile_rf_spectrum_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_rf = getattr(bible, "master_rf_spectrum", None)
+    rf_scenes = list(getattr(master_rf, "scene_specs", None) or []) if master_rf is not None else []
+    rf_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in rf_scenes}
+
+    if not getattr(bible, "master_mocap_capture", None) or force:
+        try:
+            has_existing_mc_scenes = any(getattr(sc, "mocap_capture_spec", None) is not None for sc in scenes)
+            mc_prof_arg = (
+                None
+                if (mocap_profile is None and not force and has_existing_mc_scenes)
+                else resolved_mocap
+            )
+            bible.master_mocap_capture = (
+                compile_mocap_capture_manifest(bible, domain_profile=mc_prof_arg)
+                if compile_mocap_capture_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_mc = getattr(bible, "master_mocap_capture", None)
+    mc_scenes = list(getattr(master_mc, "scene_specs", None) or []) if master_mc is not None else []
+    mc_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in mc_scenes}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "rf_spectrum_spec", None)) and master_rf is not None:
+            matched_rf = rf_by_num.get(sc_idx)
+            if matched_rf is None and len(rf_scenes) >= idx:
+                matched_rf = rf_scenes[idx - 1]
+            if matched_rf is not None:
+                scene.rf_spectrum_spec = (
+                    matched_rf.model_copy(deep=True) if hasattr(matched_rf, "model_copy") else matched_rf
+                )
+        if (force or not getattr(scene, "mocap_capture_spec", None)) and master_mc is not None:
+            matched_mc = mc_by_num.get(sc_idx)
+            if matched_mc is None and len(mc_scenes) >= idx:
+                matched_mc = mc_scenes[idx - 1]
+            if matched_mc is not None:
+                scene.mocap_capture_spec = (
+                    matched_mc.model_copy(deep=True) if hasattr(matched_mc, "model_copy") else matched_mc
+                )
+
+    return bible
+
+
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
     _before_upstream_snap = _upstream_manifest_snapshot(bible)
@@ -10140,6 +10252,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     # Recompute OTIO coherence whenever unset OR any upstream manifest/scene spec was hydrated/changed.
     hydrate_picture_car_and_volumetric_scan_specs(bible)
     hydrate_underwater_marine_and_meteorological_specs(bible)
+    hydrate_rf_spectrum_and_mocap_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)

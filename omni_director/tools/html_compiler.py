@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.34.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.35.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -330,6 +330,24 @@ def _inject_v234_toolbar_launchers(toolbar_html: str, v234_bundle: Dict[str, Any
     return updated
 
 
+def _inject_v235_toolbar_launchers(toolbar_html: str, v235_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures RF Spectrum Sync [Shift+F7] (Audio) and MoCap Volume QA [Shift+F8] (Color/VFX) launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="audio",
+        btn_id="btn-rf-spectrum-animatic",
+        button_html=str(v235_bundle.get("launcher_rf_spectrum", "")),
+        hotkey_label="[Shift+F7] RF Sync",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="color",
+        btn_id="btn-mocap-volume-animatic",
+        button_html=str(v235_bundle.get("launcher_mocap_volume", "")),
+        hotkey_label="[Shift+F8] MoCap",
+    )
+    return updated
+
 
 def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") -> str:
     """Renders plate value into self-contained HTML (inline SVG or base64 img).
@@ -339,8 +357,9 @@ def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") ->
     - If plate_value is an existing .png/.jpg file path on disk, returns a base64-encoded img tag.
     - Otherwise returns a clean placeholder.
     """
+    alt_esc = _html_escape(str(alt or "Visual Plate"), quote=True)
     if not plate_value or not str(plate_value).strip():
-        return f'<div class="svg-placeholder">{alt}</div>'
+        return f'<div class="svg-placeholder">{alt_esc}</div>'
 
     val = str(plate_value).strip()
     if val.startswith("<svg"):
@@ -356,11 +375,11 @@ def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") ->
                 raw_bytes = p.read_bytes()
                 b64 = base64.b64encode(raw_bytes).decode("ascii")
                 mime = "image/png" if suffix == ".png" else "image/jpeg"
-                return f'<img src="data:{mime};base64,{b64}" alt="{alt}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />'
+                return f'<img src="data:{mime};base64,{b64}" alt="{alt_esc}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />'
     except Exception:
         pass
 
-    return f'<div class="svg-placeholder">{alt}</div>'
+    return f'<div class="svg-placeholder">{alt_esc}</div>'
 
 
 def _parse_scene_times(scene: ScenePromptSpec, scene_idx: int, total_scenes: int, total_runtime: float) -> Tuple[float, float]:
@@ -460,21 +479,26 @@ def compile_storyboard_html(
     for asset in bible.nano_banana_assets:
         plate_val = asset.svg_markup or asset.local_path or bundle.visual_plates.get(asset.asset_id, "")
         svg_preview = _render_plate_html(plate_val, alt=asset.job_description)
-        escaped_prompt = (asset.generation_prompt or "").replace('`', "'").replace('"', '&quot;')
+        asset_id_esc = _html_escape(str(asset.asset_id or ""), quote=True)
+        asset_job_esc = _html_escape(str(asset.job_description or ""), quote=True)
+        asset_excl_esc = _html_escape(str(asset.exclusion_clause or ""), quote=True)
+        asset_prompt_raw = str(asset.generation_prompt or "")
+        asset_prompt_esc = _html_escape(asset_prompt_raw, quote=True)
+        escaped_prompt_js_attr = _html_escape(_escape_js_template_literal(asset_prompt_raw), quote=True)
         bible_cards_html.append(f"""
-        <div class="bible-card" role="region" aria-label="Visual Plate {asset.asset_id}">
+        <div class="bible-card" role="region" aria-label="Visual Plate {asset_id_esc}">
           <div class="bible-preview-wrap">
-            <div class="bible-tag">{asset.asset_id}</div>
+            <div class="bible-tag">{asset_id_esc}</div>
             <div class="plate-svg-container">{svg_preview}</div>
           </div>
           <div class="bible-content">
-            <div class="bible-title">{asset.job_description}</div>
-            <div class="bible-dna"><strong style="color: var(--crimson-accent);">Exclusion Clause:</strong> {asset.exclusion_clause}</div>
+            <div class="bible-title">{asset_job_esc}</div>
+            <div class="bible-dna"><strong style="color: var(--crimson-accent);">Exclusion Clause:</strong> {asset_excl_esc}</div>
             <details class="prompt-drawer">
               <summary class="prompt-drawer-btn"><span>NANO BANANA GENERATION PROMPT</span> ▾</summary>
               <div class="prompt-drawer-content">
-                <pre>{asset.generation_prompt}</pre>
-                <button type="button" class="btn-copy-sm" onclick="copyText(this, `{escaped_prompt}`)">Copy Prompt</button>
+                <pre>{asset_prompt_esc}</pre>
+                <button type="button" class="btn-copy-sm" onclick="copyText(this, `{escaped_prompt_js_attr}`)">Copy Prompt</button>
               </div>
             </details>
           </div>
@@ -605,25 +629,31 @@ def compile_storyboard_html(
             light_str = "Natural 5600K Key" if "neon" not in beat_desc.lower() else "High-Contrast Neon"
             audio_snippet = scene.diegetic_sonic.room_acoustics if scene.diegetic_sonic else "Tactile Foley"
 
+            beat_desc_esc = _html_escape(beat_desc, quote=True)
+            cam_str_esc = _html_escape(str(cam_str), quote=True)
+            light_str_esc = _html_escape(str(light_str), quote=True)
+
             beat_rows.append(f"""
             <div class="beat-row" role="button" tabindex="0" onclick="jumpToBeat({b_start:.2f})" onkeydown="if(event.key==='Enter'||event.key===' '){{event.preventDefault();jumpToBeat({b_start:.2f});}}" data-scene-index="{s_idx}" data-beat-index="{idx}" data-start-sec="{b_start:.2f}" data-end-sec="{b_end:.2f}">
               <div class="beat-meta">
                 <span class="beat-timecode">{time_range_str}</span>
                 <span class="badge-cue badge-cue-{badge_type.lower()}">[{badge_type}]</span>
-                <span class="beat-cam-badge">Cam: {cam_str}</span>
-                <span class="beat-light-badge">Light: {light_str}</span>
+                <span class="beat-cam-badge">Cam: {cam_str_esc}</span>
+                <span class="beat-light-badge">Light: {light_str_esc}</span>
               </div>
-              <div class="beat-desc"><strong>Beat {idx+1}:</strong> {beat_desc}</div>
+              <div class="beat-desc"><strong>Beat {idx+1}:</strong> {beat_desc_esc}</div>
             </div>
             """)
 
         dynamic_beats_html = "\n".join(beat_rows)
 
         # Kinetic Contact Chain
-        chain_html = f'<div class="chain-box"><strong>KINETIC CONTACT CHAIN:</strong> {scene.kinetic_contact_chain}</div>' if scene.kinetic_contact_chain else ''
+        chain_esc = _html_escape(str(scene.kinetic_contact_chain), quote=True) if scene.kinetic_contact_chain else ""
+        chain_html = f'<div class="chain-box"><strong>KINETIC CONTACT CHAIN:</strong> {chain_esc}</div>' if scene.kinetic_contact_chain else ''
 
         # CRAFT camera summary
         craft_summary = scene.craft_camera.to_summary() if scene.craft_camera else "35mm Studio Prime | Centered"
+        craft_summary_esc = _html_escape(str(craft_summary), quote=True)
 
         # SVG plate for scene
         scene_plate_val = bundle.visual_plates.get(f"scene_{s_idx}", "")
@@ -635,7 +665,7 @@ def compile_storyboard_html(
         scene_plate_svg = _render_plate_html(scene_plate_val, alt=f"Scene {s_idx} Keyframe")
         if not first_scene_plate_markup:
             first_scene_plate_markup = scene_plate_svg
-        escaped_omni_prompt = scene.omni_prose_prompt.replace('`', "'").replace('"', '&quot;')
+        escaped_omni_prompt = _html_escape(_escape_js_template_literal(str(scene.omni_prose_prompt or "")), quote=True)
 
         # Scene Jump Pill for Transport Bar
         jump_pills_html.append(
@@ -647,6 +677,8 @@ def compile_storyboard_html(
         # Tabbed Inspector Data
         diegetic_foley_str = ", ".join(scene.diegetic_sonic.foley_cues) if (scene.diegetic_sonic and scene.diegetic_sonic.foley_cues) else "Tactile contact foley"
         room_acoustics_str = scene.diegetic_sonic.room_acoustics if scene.diegetic_sonic else "Controlled Studio Acoustics"
+        diegetic_foley_esc = _html_escape(str(diegetic_foley_str), quote=True)
+        room_acoustics_esc = _html_escape(str(room_acoustics_str), quote=True)
 
         # Closed Caption Cue for Scene
         if scene.diegetic_sonic and scene.diegetic_sonic.dialogue_lines:
@@ -655,21 +687,22 @@ def compile_storyboard_html(
             scene_caption_raw = f"[SFX: {scene.diegetic_sonic.foley_cues[0]}]"
         else:
             scene_caption_raw = f"[SFX: {room_acoustics_str}]"
-        scene_caption_attr = scene_caption_raw.replace('"', '&quot;')
+        scene_caption_attr = _html_escape(str(scene_caption_raw), quote=True)
 
         # Multi-Cam Coverage Variants (A: Master, B: Dynamic, C: Macro)
         cov_map = generate_scene_coverage(scene, bible)
-        cov_master_prompt = cov_map["master"].prompt_text.replace('"', '&quot;')
-        cov_dynamic_prompt = scene.omni_prose_prompt.replace('"', '&quot;')
-        cov_macro_prompt = cov_map["macro"].prompt_text.replace('"', '&quot;')
-        cov_master_cam = cov_map["master"].craft_camera.to_summary().replace('"', '&quot;')
-        cov_dynamic_cam = craft_summary.replace('"', '&quot;')
-        cov_macro_cam = cov_map["macro"].craft_camera.to_summary().replace('"', '&quot;')
+        cov_master_prompt = _html_escape(str(cov_map["master"].prompt_text), quote=True)
+        cov_dynamic_prompt = _html_escape(str(scene.omni_prose_prompt or ""), quote=True)
+        cov_macro_prompt = _html_escape(str(cov_map["macro"].prompt_text), quote=True)
+        cov_master_cam = _html_escape(str(cov_map["master"].craft_camera.to_summary()), quote=True)
+        cov_dynamic_cam = _html_escape(str(craft_summary), quote=True)
+        cov_macro_cam = _html_escape(str(cov_map["macro"].craft_camera.to_summary()), quote=True)
 
         effective_deltas = scene.conversational_edit_deltas or synthesize_conversational_deltas(scene, bible)
         deltas_joined = " | ".join(effective_deltas) if effective_deltas else ""
+        deltas_joined_esc = _html_escape(str(deltas_joined), quote=True)
         edit_deltas_html = (
-            f'<div class="edit-deltas"><strong>Conversational Edit Deltas:</strong> {deltas_joined}</div>'
+            f'<div class="edit-deltas"><strong>Conversational Edit Deltas:</strong> {deltas_joined_esc}</div>'
             if deltas_joined
             else ""
         )
@@ -681,12 +714,12 @@ def compile_storyboard_html(
             peak_fps = getattr(s_ramp, "peak_capture_fps", 120.0)
             shutter_deg = getattr(s_ramp, "shutter_angle_deg", 180.0)
             mode_val = s_ramp.mode.value if hasattr(s_ramp.mode, "value") else str(s_ramp.mode)
-            mode_title = mode_val.replace("_", " ").title()
-            shutter_token = format_craft_shutter_tokens(shutter_deg, 24)
+            mode_title = _html_escape(mode_val.replace("_", " ").title(), quote=True)
+            shutter_token = _html_escape(format_craft_shutter_tokens(shutter_deg, 24), quote=True)
             speed_ramp_badge_html = f'<span class="badge-speed-ramp" title="{shutter_token}">⚡ {peak_fps:.0f}fps {mode_title} · {shutter_deg:.0f}° Shutter</span>'
         elif getattr(scene, "craft_camera", None) and getattr(scene.craft_camera, "shutter_angle_deg", 180.0) != 180.0:
             shutter_deg = scene.craft_camera.shutter_angle_deg
-            shutter_token = format_craft_shutter_tokens(shutter_deg, 24)
+            shutter_token = _html_escape(format_craft_shutter_tokens(shutter_deg, 24), quote=True)
             speed_ramp_badge_html = f'<span class="badge-speed-ramp" title="{shutter_token}">⚡ {shutter_deg:.0f}° Shutter</span>'
 
         # Optical Lens Spec Badge (PM-FEAT-007)
@@ -701,19 +734,32 @@ def compile_storyboard_html(
         if lens_spec is not None:
             sensor_str = lens_spec.sensor_format.value if hasattr(lens_spec.sensor_format, "value") else str(lens_spec.sensor_format)
             short_sensor = sensor_str.split(" ")[0]
-            lens_badge_html = f'<span class="badge-lens" title="Sensor: {sensor_str}, Squeeze: {lens_spec.anamorphic_squeeze}x, Lens: {lens_spec.lens_series}">🔭 {lens_spec.focal_length_mm}mm T{lens_spec.aperture_t_stop} ({short_sensor})</span>'
+            sensor_str_esc = _html_escape(str(sensor_str), quote=True)
+            short_sensor_esc = _html_escape(str(short_sensor), quote=True)
+            lens_series_esc = _html_escape(str(lens_spec.lens_series), quote=True)
+            lens_badge_html = f'<span class="badge-lens" title="Sensor: {sensor_str_esc}, Squeeze: {lens_spec.anamorphic_squeeze}x, Lens: {lens_series_esc}">🔭 {lens_spec.focal_length_mm}mm T{lens_spec.aperture_t_stop} ({short_sensor_esc})</span>'
             fov_part = f"{lens_spec.horizontal_fov_deg:.1f}° FOV" if lens_spec.horizontal_fov_deg is not None else ""
             hyper_part = f"H: {lens_spec.hyperfocal_distance_m:.1f}m" if lens_spec.hyperfocal_distance_m is not None else ""
-            lens_hud_text = f"VF: {lens_spec.focal_length_mm}mm T{lens_spec.aperture_t_stop} · {short_sensor} · {fov_part} · {hyper_part}".strip(" ·")
+            lens_hud_text = _html_escape(
+                f"VF: {lens_spec.focal_length_mm}mm T{lens_spec.aperture_t_stop} · {short_sensor} · {fov_part} · {hyper_part}".strip(" ·"),
+                quote=True,
+            )
 
         # Virtual Production Stage Badge (PM-FEAT-008)
         vp_spec = getattr(scene, "virtual_production", None) or getattr(bible, "virtual_production", None)
         vp_badge_html = ""
         if vp_spec is not None:
             proto_val = vp_spec.frustum_tracking_protocol.value if hasattr(vp_spec.frustum_tracking_protocol, "value") else str(vp_spec.frustum_tracking_protocol)
-            stage_name_esc = _html_escape(str(vp_spec.stage_name))
-            proto_val_esc = _html_escape(str(proto_val))
+            stage_name_esc = _html_escape(str(vp_spec.stage_name), quote=True)
+            proto_val_esc = _html_escape(str(proto_val), quote=True)
             vp_badge_html = f'<span class="badge-vp" title="LED Volume: {stage_name_esc}, Tracking: {proto_val_esc}">🎬 {stage_name_esc}</span>'
+
+        omni_prose_esc = _html_escape(str(scene.omni_prose_prompt or ""), quote=True)
+        craft_rig_esc = _html_escape(str(scene.craft_camera.rig_type if scene.craft_camera else "Locked Tripod"), quote=True)
+        craft_fl_esc = _html_escape(str(scene.craft_camera.focal_length_mm if scene.craft_camera else 35), quote=True)
+        craft_comp_esc = _html_escape(str(scene.craft_camera.composition if scene.craft_camera else "Centered"), quote=True)
+        craft_route_esc = _html_escape(str(scene.craft_camera.route if scene.craft_camera else "Static"), quote=True)
+        craft_anchor_esc = _html_escape(str(scene.craft_camera.action_anchor if scene.craft_camera else "Hero Subject"), quote=True)
 
         scenes_html.append(f"""
         <section class="scene-card" id="scene-{s_idx}" data-scene-index="{s_idx}" data-start-sec="{scene_start_sec:.2f}" data-end-sec="{scene_end_sec:.2f}" data-caption="{scene_caption_attr}" aria-label="Scene {s_idx}">
@@ -750,7 +796,7 @@ def compile_storyboard_html(
                 </div>
               </div>
               <div class="camera-telemetry" id="craft-telemetry-{s_idx}">
-                <span class="craft-tag">CRAFT CAMERA</span> <span id="craft-summary-{s_idx}">{craft_summary}</span>
+                <span class="craft-tag">CRAFT CAMERA</span> <span id="craft-summary-{s_idx}">{craft_summary_esc}</span>
               </div>
             </div>
 
@@ -785,23 +831,23 @@ def compile_storyboard_html(
                     <button type="button" class="btn-coverage-pill active" data-coverage="dynamic" data-prompt="{cov_dynamic_prompt}" data-cam="{cov_dynamic_cam}" onclick="selectCoverage({s_idx}, 'dynamic', this)">[B: Dynamic Hero]</button>
                     <button type="button" class="btn-coverage-pill" data-coverage="macro" data-prompt="{cov_macro_prompt}" data-cam="{cov_macro_cam}" onclick="selectCoverage({s_idx}, 'macro', this)">[C: Macro 100mm]</button>
                   </div>
-                  <div class="prompt-text" id="prompt-{s_idx}">{scene.omni_prose_prompt}</div>
+                  <div class="prompt-text" id="prompt-{s_idx}">{omni_prose_esc}</div>
                 </div>
 
                 <div class="tab-panel" id="panel-craft-{s_idx}" role="tabpanel" aria-labelledby="tab-craft-{s_idx}" style="display: none;">
                   <div class="telemetry-block">
-                    <strong>Rig:</strong> {scene.craft_camera.rig_type if scene.craft_camera else 'Locked Tripod'}<br>
-                    <strong>Focal Length:</strong> {scene.craft_camera.focal_length_mm if scene.craft_camera else 35}mm Prime<br>
-                    <strong>Composition:</strong> {scene.craft_camera.composition if scene.craft_camera else 'Centered'}<br>
-                    <strong>Route Vector:</strong> {scene.craft_camera.route if scene.craft_camera else 'Static'}<br>
-                    <strong>Action Anchor:</strong> {scene.craft_camera.action_anchor if scene.craft_camera else 'Hero Subject'}
+                    <strong>Rig:</strong> {craft_rig_esc}<br>
+                    <strong>Focal Length:</strong> {craft_fl_esc}mm Prime<br>
+                    <strong>Composition:</strong> {craft_comp_esc}<br>
+                    <strong>Route Vector:</strong> {craft_route_esc}<br>
+                    <strong>Action Anchor:</strong> {craft_anchor_esc}
                   </div>
                 </div>
 
                 <div class="tab-panel" id="panel-sonic-{s_idx}" role="tabpanel" aria-labelledby="tab-sonic-{s_idx}" style="display: none;">
                   <div class="telemetry-block">
-                    <strong>Foley Cues:</strong> {diegetic_foley_str}<br>
-                    <strong>Room Acoustics:</strong> {room_acoustics_str}
+                    <strong>Foley Cues:</strong> {diegetic_foley_esc}<br>
+                    <strong>Room Acoustics:</strong> {room_acoustics_esc}
                   </div>
                 </div>
               </div>
@@ -1623,6 +1669,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v232 import compile_v232_hud_bundle
     from omni_director.tools.html_hud_v233 import build_v233_hud_assets
     from omni_director.tools.html_hud_v234 import build_v234_hud_assets
+    from omni_director.tools.html_hud_v235 import build_v235_hud_assets
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1786,6 +1833,12 @@ def compile_storyboard_html(
     v234_css = v234_bundle.get("css", "")
     v234_modals_html = v234_bundle.get("modals_html", "")
     v234_js = v234_bundle.get("js", "")
+
+    v235_bundle = build_v235_hud_assets(bible)
+    v212_toolbar_html = _inject_v235_toolbar_launchers(v212_toolbar_html, v235_bundle)
+    v235_css = v235_bundle.get("css", "")
+    v235_modals_html = v235_bundle.get("modals_html", "")
+    v235_js = v235_bundle.get("js", "")
     
 
     # Serialize bible for client-side export
@@ -5382,6 +5435,7 @@ def compile_storyboard_html(
     {v232_css}
     {v233_css}
     {v234_css}
+    {v235_css}
   </style>
 </head>
 <body>
@@ -7001,6 +7055,7 @@ def compile_storyboard_html(
 {v232_modals_html}
 {v233_modals_html}
 {v234_modals_html}
+{v235_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9659,10 +9714,12 @@ def compile_storyboard_html(
     {v232_js}
     {v233_js}
     {v234_js}
+    {v235_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       if (typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
       if (typeof closeAllV234HUDs === 'function') closeAllV234HUDs(exceptKey);
+      if (typeof closeAllV235HUDs === 'function') closeAllV235HUDs(exceptKey, false);
       if (!Array.isArray(window.__omniHudModals)) return false;
       let closedAny = false;
       for (let i = 0; i < window.__omniHudModals.length; i += 1) {{
@@ -9730,8 +9787,9 @@ def compile_storyboard_html(
       const postScheduleCpmOpen = (typeof v232PostScheduleCpmOpen !== 'undefined') && v232PostScheduleCpmOpen;
       const v233Open = (typeof isV233HudOpen === 'function') && isV233HudOpen();
       const v234Open = (typeof isV234HudOpen === 'function') && isV234HudOpen();
+      const v235Open = (typeof isV235HudOpen === 'function') && isV235HudOpen();
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9792,6 +9850,7 @@ def compile_storyboard_html(
       if (exceptKey !== 'postschedulecpm' && postScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD(false);
       if (v233Open && typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
       if (v234Open && typeof closeAllV234HUDs === 'function') closeAllV234HUDs(exceptKey);
+      if (v235Open && typeof closeAllV235HUDs === 'function') closeAllV235HUDs(exceptKey, false);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
@@ -9844,6 +9903,7 @@ def compile_storyboard_html(
         || (typeof v232PostScheduleCpmOpen !== 'undefined' && v232PostScheduleCpmOpen)
         || (typeof isV233HudOpen === 'function' && isV233HudOpen())
         || (typeof isV234HudOpen === 'function' && isV234HudOpen())
+        || (typeof isV235HudOpen === 'function' && isV235HudOpen())
       );
     }}
     window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
@@ -9858,7 +9918,9 @@ def compile_storyboard_html(
       {{ key: 'F6', shiftKey: false, label: 'Stunt Coordinator / SFX Pyro', fn: 'toggleV231StuntSfxHUD' }},
       {{ key: 'F6', shiftKey: true, label: 'Meteorological Atmospheric Forecast', fn: 'toggleV234MeteorologicalForecastHUD' }},
       {{ key: 'F7', shiftKey: false, label: 'Attention Heatmap / Saliency', fn: 'toggleV231AttentionSaliencyHUD' }},
+      {{ key: 'F7', shiftKey: true, label: 'RF Spectrum Coordination & Genlock Sync HUD', fn: 'toggleV235RfSpectrumHUD' }},
       {{ key: 'F8', shiftKey: false, label: 'Temporal Actor Identity Lock', fn: 'toggleV229TemporalIdentityHUD' }},
+      {{ key: 'F8', shiftKey: true, label: 'Motion Capture Volume & Retargeting QA HUD', fn: 'toggleV235MocapVolumeHUD' }},
       {{ key: 'F9', shiftKey: false, label: 'Crew Payroll / Union Overtime', fn: 'toggleV229CrewPayrollHUD' }},
       {{ key: 'F10', shiftKey: false, label: 'Post-Production CPM Critical Path', fn: 'toggleV232PostScheduleCpmHUD' }}
     ];
@@ -9929,6 +9991,7 @@ def compile_storyboard_html(
         if (typeof v232PostScheduleCpmOpen !== "undefined" && v232PostScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === "function") toggleV232PostScheduleCpmHUD(false);
         if (typeof closeV233HUDs === "function") closeV233HUDs();
         if (typeof closeAllV234HUDs === "function") closeAllV234HUDs();
+        if (typeof closeAllV235HUDs === "function") closeAllV235HUDs();
         closeSecondaryOpenHUDs();
         _closeRegisteredHudModals('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
@@ -9981,12 +10044,24 @@ def compile_storyboard_html(
         }}
         return;
       }} else if (e.key === 'F7') {{
-        e.preventDefault();
-        if (typeof toggleV231AttentionSaliencyHUD === 'function') toggleV231AttentionSaliencyHUD();
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV235RfSpectrumHUD === 'function') toggleV235RfSpectrumHUD();
+          }} else {{
+            if (typeof toggleV231AttentionSaliencyHUD === 'function') toggleV231AttentionSaliencyHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F8') {{
-        e.preventDefault();
-        if (typeof toggleV229TemporalIdentityHUD === 'function') toggleV229TemporalIdentityHUD();
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV235MocapVolumeHUD === 'function') toggleV235MocapVolumeHUD();
+          }} else {{
+            if (typeof toggleV229TemporalIdentityHUD === 'function') toggleV229TemporalIdentityHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F9') {{
         e.preventDefault();
@@ -10005,6 +10080,7 @@ def compile_storyboard_html(
         || isAnySecondaryHudOpen()
         || (typeof isV233HudOpen === 'function' && isV233HudOpen())
         || (typeof isV234HudOpen === 'function' && isV234HudOpen())
+        || (typeof isV235HudOpen === 'function' && isV235HudOpen())
         || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some(function(m) {{ return m && ((typeof m.isOpen === 'function' && m.isOpen()) || (typeof m.isOpenFn === 'function' && m.isOpenFn())); }}))
       );
       if (_activeModalOpen) return;
@@ -10110,6 +10186,7 @@ def compile_storyboard_html(
       if (typeof initV232HUDs === 'function') initV232HUDs();
       if (typeof initV233HUDs === 'function') initV233HUDs();
       if (typeof initV234HUDs === 'function') initV234HUDs();
+      if (typeof initV235HUDs === 'function') initV235HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

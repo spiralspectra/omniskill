@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 from pydantic import ConfigDict
 
 from omni_director.config import DirectorConfig, cfg, validate_model_identifier
@@ -578,6 +579,8 @@ def synthesize_custom_bible(
         "master_volumetric_scan",
         "master_underwater_marine",
         "master_meteorological_forecast",
+        "master_rf_spectrum",
+        "master_mocap_capture",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -615,6 +618,8 @@ def synthesize_custom_bible(
             "volumetric_scan_spec",
             "underwater_marine_spec",
             "meteorological_spec",
+            "rf_spectrum_spec",
+            "mocap_capture_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -1922,6 +1927,58 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_meteorological_forecast, "scene_specs", None))
     )
 
+    # PM-FEAT-069 & PM-FEAT-070: On-Set RF Spectrum/Genlock & Motion Capture Volume Backfill
+    _rf_pre = getattr(bible, "master_rf_spectrum", None)
+    _rf_missing_pre = _rf_pre is None or not getattr(_rf_pre, "scene_specs", None)
+    _mocap_pre = getattr(bible, "master_mocap_capture", None)
+    _mocap_missing_pre = _mocap_pre is None or not getattr(_mocap_pre, "scene_specs", None)
+    if _rf_missing_pre or _mocap_missing_pre:
+        if _rf_missing_pre:
+            bible.master_rf_spectrum = None
+        if _mocap_missing_pre:
+            bible.master_mocap_capture = None
+        hydrate_v235_fn = getattr(_presets_mod, "hydrate_rf_spectrum_and_mocap_specs", None)
+        if callable(hydrate_v235_fn):
+            hydrate_v235_fn(bible)
+        else:
+            if _rf_missing_pre:
+                from omni_director.tools.rf_spectrum_sync import compile_rf_spectrum_manifest
+
+                bible.master_rf_spectrum = compile_rf_spectrum_manifest(bible)
+            if _mocap_missing_pre:
+                from omni_director.tools.mocap_performance_capture import compile_mocap_capture_manifest
+
+                bible.master_mocap_capture = compile_mocap_capture_manifest(bible)
+    _cur_rf = getattr(bible, "master_rf_spectrum", None)
+    if _cur_rf is not None:
+        rf_specs = list(getattr(_cur_rf, "scene_specs", None) or [])
+        rf_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in rf_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "rf_spectrum_spec", None):
+                matched_rf = rf_by_sc.get(sc_num) or (rf_specs[idx - 1] if len(rf_specs) >= idx else None)
+                if matched_rf is not None:
+                    sc.rf_spectrum_spec = matched_rf.model_copy(deep=True)
+    _cur_mocap = getattr(bible, "master_mocap_capture", None)
+    if _cur_mocap is not None:
+        mc_specs = list(getattr(_cur_mocap, "scene_specs", None) or [])
+        mc_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in mc_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "mocap_capture_spec", None):
+                matched_mc = mc_by_sc.get(sc_num) or (mc_specs[idx - 1] if len(mc_specs) >= idx else None)
+                if matched_mc is not None:
+                    sc.mocap_capture_spec = matched_mc.model_copy(deep=True)
+    _rf_or_mocap_hydrated = (
+        _rf_missing_pre
+        and getattr(bible, "master_rf_spectrum", None) is not None
+        and bool(getattr(bible.master_rf_spectrum, "scene_specs", None))
+    ) or (
+        _mocap_missing_pre
+        and getattr(bible, "master_mocap_capture", None) is not None
+        and bool(getattr(bible.master_mocap_capture, "scene_specs", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -1959,6 +2016,8 @@ def _backfill_production_specs(
         or _stunt_or_attn_hydrated
         or _layers_or_post_hydrated
         or _pic_or_vol_hydrated
+        or _uw_or_meteo_hydrated
+        or _rf_or_mocap_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -4684,6 +4743,55 @@ class DirectorPipeline:
         meteo_max_wind_gust_mps = round(float(getattr(meteo_manifest, "max_wind_gust_mps", 0.0) or 0.0), 2) if meteo_manifest else 0.0
         meteorological_cleared = bool(getattr(meteo_manifest, "meteorological_cleared", True)) if meteo_manifest else True
 
+        # PM-FEAT-069 & PM-FEAT-070 telemetry metrics (all 12 canonical SAFE_KEYS, fail-closed & NaN/Inf-guarded)
+        def _tel_finite_float(obj: Any, attr: str, digits: int = 2, fallback: float = 0.0) -> Tuple[float, bool]:
+            raw_v = getattr(obj, attr, None)
+            if raw_v is None or isinstance(raw_v, bool):
+                return fallback, False
+            try:
+                fv = float(raw_v)
+            except (TypeError, ValueError):
+                return fallback, False
+            if not math.isfinite(fv):
+                return fallback, False
+            return round(fv, digits), True
+
+        def _tel_safe_int(obj: Any, attr: str, fallback: int = 0) -> int:
+            raw_v = getattr(obj, attr, None)
+            if raw_v is None or isinstance(raw_v, bool):
+                return fallback
+            try:
+                fv = float(raw_v)
+            except (TypeError, ValueError):
+                return fallback
+            if not math.isfinite(fv):
+                return fallback
+            return int(round(fv))
+
+        rf_manifest = getattr(bible, "master_rf_spectrum", None)
+        rf_spectrum_token = str(getattr(rf_manifest, "rf_spectrum_token", "") or "").strip() if rf_manifest else ""
+        rf_channels_count = _tel_safe_int(rf_manifest, "total_rf_channels", 0) if rf_manifest else 0
+        rf_imd3_collisions = _tel_safe_int(rf_manifest, "imd3_collisions_count", 0) if rf_manifest else 0
+        rf_min_fade_margin_db, _ok_rf_m = _tel_finite_float(rf_manifest, "min_fade_margin_db", 2, -99.0) if rf_manifest else (0.0, False)
+        rf_genlock_drift_frames, _ok_rf_d = _tel_finite_float(rf_manifest, "max_projected_drift_frames", 4, 99.0) if rf_manifest else (0.0, False)
+        rf_spectrum_cleared = (
+            bool(getattr(rf_manifest, "rf_spectrum_cleared", False)) and _ok_rf_m and _ok_rf_d
+            if rf_manifest
+            else False
+        )
+
+        mocap_manifest = getattr(bible, "master_mocap_capture", None)
+        mocap_volume_token = str(getattr(mocap_manifest, "mocap_volume_token", "") or "").strip() if mocap_manifest else ""
+        mocap_camera_count = _tel_safe_int(mocap_manifest, "total_cameras", 0) if mocap_manifest else 0
+        mocap_capture_fps = _tel_safe_int(mocap_manifest, "capture_fps", 0) if mocap_manifest else 0
+        mocap_max_rmse_mm, _ok_mc_r = _tel_finite_float(mocap_manifest, "max_triangulation_rmse_mm", 4, 99.0) if mocap_manifest else (0.0, False)
+        mocap_max_foot_skate_mm, _ok_mc_s = _tel_finite_float(mocap_manifest, "max_foot_skate_mm_per_frame", 4, 99.0) if mocap_manifest else (0.0, False)
+        mocap_volume_cleared = (
+            bool(getattr(mocap_manifest, "mocap_capture_cleared", False)) and _ok_mc_r and _ok_mc_s
+            if mocap_manifest
+            else False
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4867,6 +4975,18 @@ class DirectorPipeline:
             "meteo_magic_hour_min": meteo_magic_hour_min,
             "meteo_max_wind_gust_mps": meteo_max_wind_gust_mps,
             "meteorological_cleared": meteorological_cleared,
+            "rf_spectrum_token": rf_spectrum_token,
+            "rf_channels_count": rf_channels_count,
+            "rf_imd3_collisions": rf_imd3_collisions,
+            "rf_min_fade_margin_db": rf_min_fade_margin_db,
+            "rf_genlock_drift_frames": rf_genlock_drift_frames,
+            "rf_spectrum_cleared": rf_spectrum_cleared,
+            "mocap_volume_token": mocap_volume_token,
+            "mocap_camera_count": mocap_camera_count,
+            "mocap_capture_fps": mocap_capture_fps,
+            "mocap_max_rmse_mm": mocap_max_rmse_mm,
+            "mocap_max_foot_skate_mm": mocap_max_foot_skate_mm,
+            "mocap_volume_cleared": mocap_volume_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

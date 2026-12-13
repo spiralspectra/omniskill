@@ -41,7 +41,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.34.0"
+    DEFAULT_DOCTOR_VERSION = "2.35.0"
 
 
 class CheckStatus(str, Enum):
@@ -467,6 +467,20 @@ def run_doctor(
             "meteo_magic_hour_min",
             "meteo_max_wind_gust_mps",
             "meteorological_cleared",
+            # PM-FEAT-069
+            "rf_spectrum_token",
+            "rf_channels_count",
+            "rf_imd3_collisions",
+            "rf_min_fade_margin_db",
+            "rf_genlock_drift_frames",
+            "rf_spectrum_cleared",
+            # PM-FEAT-070
+            "mocap_volume_token",
+            "mocap_camera_count",
+            "mocap_capture_fps",
+            "mocap_max_rmse_mm",
+            "mocap_max_foot_skate_mm",
+            "mocap_volume_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -576,6 +590,16 @@ def run_doctor(
             "solar_ephemeris_tracking.csv",
             "atmospheric_effects_log.csv",
             "magic_hour_schedule.md",
+            # PM-FEAT-069
+            "rf_spectrum_manifest.json",
+            "rf_frequency_coordination.csv",
+            "genlock_sync_topology.csv",
+            "rf_coordination_brief.md",
+            # PM-FEAT-070
+            "mocap_volume_manifest.json",
+            "skeleton_retarget_rig.bvh",
+            "mocap_marker_calibration.csv",
+            "mocap_stage_tech_brief.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -601,6 +625,7 @@ def run_doctor(
             ".mtl",
             ".iif",
             ".ics",
+            ".bvh",
         )
         missing_extensions = [
             ext for ext in required_extensions if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
@@ -700,6 +725,7 @@ def run_doctor(
         from omni_director.tools import html_hud_v232 as _hud_v232_mod
         from omni_director.tools import html_hud_v233 as _hud_v233_mod
         from omni_director.tools import html_hud_v234 as _hud_v234_mod
+        from omni_director.tools import html_hud_v235 as _hud_v235_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -724,12 +750,13 @@ def run_doctor(
             "html_hud_v232_runtime": str(getattr(_hud_v232_mod, "__version__", "") or "").strip(),
             "html_hud_v233_runtime": str(getattr(_hud_v233_mod, "__version__", "") or "").strip(),
             "html_hud_v234_runtime": str(getattr(_hud_v234_mod, "__version__", "") or "").strip(),
+            "html_hud_v235_runtime": str(getattr(_hud_v235_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
 
         stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py"):
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py", "html_hud_v235.py"):
             _hud_path = pkg_root / "tools" / _hud_filename
             if _hud_path.is_file():
                 _hud_text = _hud_path.read_text(encoding="utf-8")
@@ -813,7 +840,7 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, and html_hud_v234.py import `__version__` from `omni_director.schemas` "
+                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, html_hud_v234.py, and html_hud_v235.py import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
@@ -837,7 +864,7 @@ def run_doctor(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
                     "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
                     "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, "
-                    "html_hud_v234.py, and scripts/run_daily_council.py."
+                    "html_hud_v234.py, html_hud_v235.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

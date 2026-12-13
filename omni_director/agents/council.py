@@ -72,6 +72,8 @@ from omni_director.presets import (
     get_domain_volumetric_scan_profile,
     get_domain_underwater_marine_profile,
     get_domain_meteorological_profile,
+    get_domain_rf_spectrum_profile,
+    get_domain_mocap_volume_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
@@ -117,7 +119,7 @@ logger = logging.getLogger("omni_director.council")
 
 
 def _v231_float_or_fail(val: Any, fail_default: float) -> float:
-    """Fail-closed float coercion for v2.31 physics/attention QA checks.
+    """Fail-closed float coercion for v2.31+ physics/attention/RF/MoCap QA checks.
 
     Returns ``fail_default`` whenever ``val`` is ``None``, a ``bool``,
     non-parseable, or non-finite (NaN/Inf), while preserving legitimate ``0.0``.
@@ -129,6 +131,51 @@ def _v231_float_or_fail(val: Any, fail_default: float) -> float:
     except (TypeError, ValueError):
         return fail_default
     return num if math.isfinite(num) else fail_default
+
+
+def _v231_int_or_fail(val: Any, fail_default: int) -> int:
+    """Fail-closed integer coercion for v2.35+ council telemetry checks.
+
+    Returns ``fail_default`` whenever ``val`` is ``None``, a ``bool``,
+    non-finite (NaN/Inf), non-integer float, or non-integer string, while
+    preserving legitimate ``0``.
+    """
+    if val is None or isinstance(val, bool):
+        return fail_default
+    if isinstance(val, int):
+        return val
+    if isinstance(val, float):
+        if not math.isfinite(val) or not val.is_integer():
+            return fail_default
+        return int(val)
+    if isinstance(val, str):
+        raw = val.strip()
+        if not raw:
+            return fail_default
+        try:
+            return int(raw)
+        except ValueError:
+            return fail_default
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return fail_default
+    if not math.isfinite(num) or not num.is_integer():
+        return fail_default
+    return int(num)
+
+
+def _is_mode_b_str(raw_mode: Any) -> bool:
+    """Exact Mode B parser avoiding substring false positives (e.g. 'hybrid')."""
+    if raw_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+        return True
+    mode_str = str(getattr(raw_mode, "value", raw_mode) or "A").strip().upper()
+    return (
+        mode_str in ("B", "MODE_B", "MODE B")
+        or "MODE B" in mode_str
+        or "MODE_B" in mode_str
+        or "CONTINUOUS" in mode_str
+    )
 
 try:
     from google.adk.agents import BaseAgent
@@ -151,7 +198,7 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.32.0.
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.35.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -246,6 +293,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v234", "animatic_hotkeys_underwater_meteorology", (
         ("Shift+F5", r"""e\.shiftKey[\s\S]{0,160}toggleV234UnderwaterMarineHUD""", "Underwater Cinematography & Marine Logistics HUD"),
         ("Shift+F6", r"""e\.shiftKey[\s\S]{0,160}toggleV234MeteorologicalForecastHUD""", "Meteorological Tracking & Magic-Hour Forecast HUD"),
+    )),
+    ("v235", "animatic_hotkeys_rf_mocap", (
+        ("Shift+F7", r"""e\.shiftKey[\s\S]{0,160}toggleV235RfSpectrumHUD""", "RF Spectrum Coordination & Genlock Sync HUD"),
+        ("Shift+F8", r"""e\.shiftKey[\s\S]{0,160}toggleV235MocapVolumeHUD""", "Motion Capture Volume & Retargeting QA HUD"),
     )),
 )
 
@@ -2443,6 +2494,83 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
                     "omni_director/telemetry.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-069",
+                title="On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Master Clock Sync Engine",
+                problem_statement=(
+                    f"Production sound mixers, DITs, wireless FIZ technicians, and virtual-production video engineers{project_ctx} "
+                    "lack a deterministic Friis RF link-budget fade-margin engine, 2-tone and 3-tone third-order intermodulation "
+                    "(IMD3) collision detector, FCC Part 74 600 MHz prohibited-band (608-698 MHz) legal gate, and Mode A vs Mode B "
+                    "IEEE 1588 PTP (SMPTE ST 2059) / Tri-Level Genlock clock-drift verifier."
+                ),
+                proposed_solution=(
+                    "Implement RfBandClassEnum, GenlockSyncSourceEnum, RfClearanceStatusEnum, RfChannelAssignmentSpec, "
+                    "GenlockClockSpec, SceneRfSpectrumSpec, and MasterRfSpectrumManifest schemas "
+                    "(master_rf_spectrum / scene.rf_spectrum_spec); omni_director.tools.rf_spectrum_sync "
+                    "(compute_rf_link_margin_db, detect_imd3_collisions, is_fcc_part74_legal_freq, compute_genlock_drift_frames, "
+                    "compile_rf_spectrum_manifest, export_rf_spectrum_bundle exporting rf_spectrum_manifest.json, "
+                    "rf_frequency_coordination.csv, genlock_sync_topology.csv, and rf_coordination_brief.md); "
+                    "6-domain calibration via get_domain_rf_spectrum_profile(); [RF_SPECTRUM: ...] prompt stripping & compliance; "
+                    "OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK; and the Dark-Room Cinema Animatic v2.35.0 RF Spectrum & Genlock HUD "
+                    "(#modal-rf-spectrum, #btn-rf-spectrum-animatic, #rf-spectrum-imd3-svg, Command Palette 'rfspectrumsync', hotkey 'Shift+F7')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/rf_spectrum_sync.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v235.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-070",
+                title="Motion Capture Optical Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline",
+                problem_statement=(
+                    f"MoCap supervisors, creature/character TDs, and performance-capture producers{project_ctx} lack a "
+                    "deterministic multi-view optical triangulation RMSE calculator, Mode A vs Mode B retargeted foot-skate "
+                    "velocity gate, Head-Mounted Camera (HMC) cervical spine torque safety validator (<=1.25 Nm), Nyquist & "
+                    "24fps editorial divisibility sampling verifier, biometric likeness consent interlock, and .bvh rig exporter."
+                ),
+                proposed_solution=(
+                    "Implement MocapModalityEnum, FacialRigStandardEnum, MocapClearanceStatusEnum, MocapVolumeGeometrySpec, "
+                    "SkeletalRetargetSpec, SceneMocapCaptureSpec, and MasterMocapCaptureManifest schemas "
+                    "(master_mocap_capture / scene.mocap_capture_spec); omni_director.tools.mocap_performance_capture "
+                    "(compute_mocap_triangulation_rmse_mm, compute_foot_skate_mm_per_frame, compute_hmc_cervical_torque_nm, "
+                    "evaluate_mocap_sampling_rate, compile_mocap_capture_manifest, export_mocap_capture_bundle exporting "
+                    "mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, and "
+                    "mocap_stage_tech_brief.md); 6-domain calibration via get_domain_mocap_volume_profile(); "
+                    "[MOCAP_VOLUME: ...] prompt stripping & compliance; OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC; "
+                    "and the Dark-Room Cinema Animatic v2.35.0 Motion Capture Volume HUD (#modal-mocap-volume, "
+                    "#btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', hotkey 'Shift+F8')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/mocap_performance_capture.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v235.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
                     "omni_director/__init__.py",
                 ],
                 priority="P0",
@@ -6213,8 +6341,18 @@ class ProductCouncilOrchestrator(BaseAgent):
                         uw_doc = json.loads((eval_dir / "underwater_marine_manifest.json").read_text(encoding="utf-8"))
                         if not isinstance(uw_doc, dict) or not uw_doc.get("scene_specs"):
                             underwater_invalid_reasons.append("underwater_marine_manifest.json missing scene_specs.")
-                        elif uw_doc.get("open_safety_holds_count", 0) > 0:
-                            underwater_invalid_reasons.append("underwater_marine_manifest.json has open safety holds.")
+                        else:
+                            uw_holds_doc = uw_doc.get("open_safety_holds", uw_doc.get("open_safety_holds_count", 0))
+                            uw_depth_doc = _v231_float_or_fail(uw_doc.get("max_depth_m"), -1.0)
+                            uw_rating_doc = _v231_float_or_fail(uw_doc.get("housing_depth_rating_m"), -1.0)
+                            if isinstance(uw_holds_doc, bool) or int(uw_holds_doc or 0) > 0:
+                                underwater_invalid_reasons.append("underwater_marine_manifest.json has open safety holds.")
+                            if not bool(uw_doc.get("underwater_marine_cleared", False)):
+                                underwater_invalid_reasons.append("underwater_marine_manifest.json underwater_marine_cleared is False.")
+                            if uw_depth_doc < 0.0 or uw_rating_doc < uw_depth_doc or uw_rating_doc <= 0.0:
+                                underwater_invalid_reasons.append(
+                                    f"underwater_marine_manifest.json depth/rating invalid ({uw_depth_doc:.2f}m vs rating {uw_rating_doc:.2f}m)."
+                                )
                     except Exception as exc:
                         underwater_invalid_reasons.append(f"Invalid JSON in underwater_marine_manifest.json: {exc}")
                 if (eval_dir / "hydrodynamic_light_absorption.csv").is_file():
@@ -6291,8 +6429,18 @@ class ProductCouncilOrchestrator(BaseAgent):
                         mf_doc = json.loads((eval_dir / "meteorological_forecast_manifest.json").read_text(encoding="utf-8"))
                         if not isinstance(mf_doc, dict) or not mf_doc.get("scene_specs"):
                             meteo_invalid_reasons.append("meteorological_forecast_manifest.json missing scene_specs.")
-                        elif mf_doc.get("weather_go_no_go") != "GO":
-                            meteo_invalid_reasons.append("meteorological_forecast_manifest.json weather_go_no_go is not GO.")
+                        else:
+                            mf_gust_doc = _v231_float_or_fail(mf_doc.get("max_wind_gust_mps"), 999.0)
+                            if str(mf_doc.get("weather_go_no_go", "") or "").upper() != "GO":
+                                meteo_invalid_reasons.append("meteorological_forecast_manifest.json weather_go_no_go is not GO.")
+                            if not bool(mf_doc.get("meteorological_cleared", False)):
+                                meteo_invalid_reasons.append("meteorological_forecast_manifest.json meteorological_cleared is False.")
+                            if mf_gust_doc < 0.0 or mf_gust_doc > 15.0:
+                                meteo_invalid_reasons.append(
+                                    f"meteorological_forecast_manifest.json max_wind_gust_mps out of safe range ({mf_gust_doc:.2f} m/s)."
+                                )
+                            if bool(mf_doc.get("lightning_strike_risk", False)):
+                                meteo_invalid_reasons.append("meteorological_forecast_manifest.json flagged lightning_strike_risk=True.")
                     except Exception as exc:
                         meteo_invalid_reasons.append(f"Invalid JSON in meteorological_forecast_manifest.json: {exc}")
                 if (eval_dir / "solar_ephemeris_tracking.csv").is_file():
@@ -6350,6 +6498,217 @@ class ProductCouncilOrchestrator(BaseAgent):
                         message="NLE exports present on disk without PM-FEAT-068 Meteorological Forecast deliverables.",
                         suggested_fix="Run export_meteorological_bundle() or export_all_nle_artifacts().",
                         details={"missing_artifacts": meteo_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify RF Spectrum Coordination & Genlock/PTP Sync deliverables (PM-FEAT-069)
+            rf_candidates = [
+                "rf_spectrum_manifest.json",
+                "rf_frequency_coordination.csv",
+                "genlock_sync_topology.csv",
+                "rf_coordination_brief.md",
+            ]
+            rf_items = [name for name in rf_candidates if (eval_dir / name).is_file()]
+            if rf_items:
+                missing_rf = [name for name in rf_candidates if name not in rf_items]
+                rf_invalid_reasons: List[str] = []
+                if (eval_dir / "rf_spectrum_manifest.json").is_file():
+                    try:
+                        rf_doc = json.loads((eval_dir / "rf_spectrum_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(rf_doc, dict) or not rf_doc.get("scene_specs"):
+                            rf_invalid_reasons.append("rf_spectrum_manifest.json missing scene_specs.")
+                        else:
+                            rf_mode_b_doc = _is_mode_b_str(rf_doc.get("storytelling_mode", "A"))
+                            rf_fade_doc = _v231_float_or_fail(rf_doc.get("min_fade_margin_db"), -99.0)
+                            rf_drift_doc = _v231_float_or_fail(rf_doc.get("max_projected_drift_frames"), 99.0)
+                            rf_fade_min = 20.0 if rf_mode_b_doc else 15.0
+                            rf_drift_cap = 0.10 if rf_mode_b_doc else 0.50
+                            rf_ch_doc = _v231_int_or_fail(rf_doc.get("total_rf_channels"), -1)
+                            rf_imd3_doc = _v231_int_or_fail(rf_doc.get("imd3_collisions_count"), 99)
+                            rf_holds_doc = _v231_int_or_fail(rf_doc.get("open_rf_holds"), 99)
+                            rf_sync_doc = str(rf_doc.get("sync_source", "") or "").strip().lower()
+                            if not bool(rf_doc.get("rf_spectrum_cleared", False)):
+                                rf_invalid_reasons.append("rf_spectrum_manifest.json rf_spectrum_cleared is False.")
+                            if not bool(rf_doc.get("fcc_band_compliant", False)):
+                                rf_invalid_reasons.append("rf_spectrum_manifest.json fcc_band_compliant is False.")
+                            if rf_ch_doc <= 0:
+                                rf_invalid_reasons.append(f"rf_spectrum_manifest.json total_rf_channels={rf_ch_doc} invalid.")
+                            if rf_imd3_doc != 0:
+                                rf_invalid_reasons.append(f"rf_spectrum_manifest.json has invalid/non-zero IMD3 collisions ({rf_imd3_doc}).")
+                            if rf_holds_doc != 0:
+                                rf_invalid_reasons.append(f"rf_spectrum_manifest.json has invalid/open RF holds ({rf_holds_doc}).")
+                            if rf_mode_b_doc and rf_sync_doc == "free_run_internal":
+                                rf_invalid_reasons.append("rf_spectrum_manifest.json forbids free_run_internal genlock sync in Mode B.")
+                            if rf_fade_doc < rf_fade_min - 1e-6:
+                                rf_invalid_reasons.append(
+                                    f"rf_spectrum_manifest.json min_fade_margin_db={rf_fade_doc:.2f}dB < {rf_fade_min:.1f}dB."
+                                )
+                            if rf_drift_doc < 0.0 or rf_drift_doc > rf_drift_cap + 1e-6:
+                                rf_invalid_reasons.append(
+                                    f"rf_spectrum_manifest.json max_projected_drift_frames={rf_drift_doc:.4f}f exceeds cap {rf_drift_cap:.2f}f."
+                                )
+                    except Exception as exc:
+                        rf_invalid_reasons.append(f"Invalid JSON in rf_spectrum_manifest.json: {exc}")
+                for _csv_name in ("rf_frequency_coordination.csv", "genlock_sync_topology.csv"):
+                    if (eval_dir / _csv_name).is_file():
+                        try:
+                            csv_lines = [ln.strip() for ln in (eval_dir / _csv_name).read_text(encoding="utf-8").splitlines() if ln.strip()]
+                            if len(csv_lines) < 2:
+                                rf_invalid_reasons.append(f"{_csv_name} missing data rows.")
+                        except Exception as exc:
+                            rf_invalid_reasons.append(f"Failed reading {_csv_name}: {exc}")
+                if (eval_dir / "rf_coordination_brief.md").is_file() and not (eval_dir / "rf_coordination_brief.md").read_text(encoding="utf-8").strip():
+                    rf_invalid_reasons.append("rf_coordination_brief.md is empty.")
+                if rf_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="rf_spectrum_delivery",
+                        message=" ".join(rf_invalid_reasons),
+                        suggested_fix="Regenerate RF Spectrum & Genlock deliverables via export_rf_spectrum_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_rf and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="rf_spectrum_delivery",
+                        message=f"Partial RF Spectrum & Genlock deliverables on disk ({', '.join(rf_items)}); missing: {', '.join(missing_rf)}.",
+                        suggested_fix="Run export_rf_spectrum_bundle() or export_all_nle_artifacts() to export all PM-FEAT-069 artifacts.",
+                        details={"rf_spectrum_artifacts": rf_items, "missing_artifacts": missing_rf},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="rf_spectrum_delivery",
+                        message=f"RF Spectrum Coordination & Genlock deliverables verified on disk: {', '.join(rf_items)}.",
+                        details={"rf_spectrum_artifacts": rf_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_rf = any(tok in _nle_src for tok in ("export_rf_spectrum_bundle", "rf_spectrum_manifest.json"))
+                except Exception:
+                    _nle_has_rf = False
+                if _nle_has_rf:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="rf_spectrum_delivery",
+                        message="NLE exports present on disk without PM-FEAT-069 RF Spectrum & Genlock deliverables.",
+                        suggested_fix="Run export_rf_spectrum_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": rf_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Motion Capture Volume & Skeletal Retargeting deliverables (PM-FEAT-070)
+            mocap_candidates = [
+                "mocap_volume_manifest.json",
+                "skeleton_retarget_rig.bvh",
+                "mocap_marker_calibration.csv",
+                "mocap_stage_tech_brief.md",
+            ]
+            mocap_items = [name for name in mocap_candidates if (eval_dir / name).is_file()]
+            if mocap_items:
+                missing_mocap = [name for name in mocap_candidates if name not in mocap_items]
+                mocap_invalid_reasons: List[str] = []
+                if (eval_dir / "mocap_volume_manifest.json").is_file():
+                    try:
+                        mc_doc = json.loads((eval_dir / "mocap_volume_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(mc_doc, dict) or not mc_doc.get("scene_specs"):
+                            mocap_invalid_reasons.append("mocap_volume_manifest.json missing scene_specs.")
+                        else:
+                            mc_mode_b_doc = _is_mode_b_str(mc_doc.get("storytelling_mode", "A"))
+                            mc_rmse_doc = _v231_float_or_fail(mc_doc.get("max_triangulation_rmse_mm"), 99.0)
+                            mc_skate_doc = _v231_float_or_fail(mc_doc.get("max_foot_skate_mm_per_frame"), 99.0)
+                            mc_hmc_doc = _v231_float_or_fail(mc_doc.get("max_hmc_torque_nm"), 99.0)
+                            mc_cams_doc = _v231_int_or_fail(mc_doc.get("total_cameras"), -1)
+                            mc_fps_doc = _v231_int_or_fail(mc_doc.get("capture_fps"), -1)
+                            mc_rmse_cap = 0.35 if mc_mode_b_doc else 0.50
+                            mc_skate_cap = 1.0 if mc_mode_b_doc else 2.0
+                            mc_cleared_doc = bool(mc_doc.get("mocap_capture_cleared", mc_doc.get("mocap_volume_cleared", False)))
+                            mc_holds_doc = _v231_int_or_fail(mc_doc.get("open_mocap_holds"), 99)
+                            if not mc_cleared_doc:
+                                mocap_invalid_reasons.append("mocap_volume_manifest.json mocap_capture_cleared is False.")
+                            if not bool(mc_doc.get("all_biometric_consents_verified", False)):
+                                mocap_invalid_reasons.append("mocap_volume_manifest.json all_biometric_consents_verified is False.")
+                            if mc_cams_doc <= 0:
+                                mocap_invalid_reasons.append(f"mocap_volume_manifest.json total_cameras={mc_cams_doc} invalid.")
+                            if mc_holds_doc != 0:
+                                mocap_invalid_reasons.append(f"mocap_volume_manifest.json has invalid/open MoCap holds ({mc_holds_doc}).")
+                            if mc_rmse_doc <= 0.0 or mc_rmse_doc > mc_rmse_cap + 1e-6:
+                                mocap_invalid_reasons.append(
+                                    f"mocap_volume_manifest.json max_triangulation_rmse_mm={mc_rmse_doc:.4f}mm exceeds cap {mc_rmse_cap:.2f}mm."
+                                )
+                            if mc_skate_doc < 0.0 or mc_skate_doc > mc_skate_cap + 1e-6:
+                                mocap_invalid_reasons.append(
+                                    f"mocap_volume_manifest.json max_foot_skate_mm_per_frame={mc_skate_doc:.4f} exceeds cap {mc_skate_cap:.2f}."
+                                )
+                            if mc_hmc_doc < 0.0 or mc_hmc_doc > 1.25 + 1e-6:
+                                mocap_invalid_reasons.append(
+                                    f"mocap_volume_manifest.json max_hmc_torque_nm={mc_hmc_doc:.4f}Nm exceeds 1.25Nm ergonomic ceiling."
+                                )
+                            if mc_fps_doc <= 0 or (mc_fps_doc % 24) != 0 or (mc_mode_b_doc and mc_fps_doc < 120):
+                                mocap_invalid_reasons.append(
+                                    f"mocap_volume_manifest.json capture_fps={mc_fps_doc} invalid or not 24fps-divisible for mode."
+                                )
+                    except Exception as exc:
+                        mocap_invalid_reasons.append(f"Invalid JSON in mocap_volume_manifest.json: {exc}")
+                if (eval_dir / "skeleton_retarget_rig.bvh").is_file():
+                    try:
+                        bvh_text = (eval_dir / "skeleton_retarget_rig.bvh").read_text(encoding="utf-8")
+                        if "HIERARCHY" not in bvh_text or "MOTION" not in bvh_text:
+                            mocap_invalid_reasons.append("skeleton_retarget_rig.bvh missing HIERARCHY or MOTION section.")
+                    except Exception as exc:
+                        mocap_invalid_reasons.append(f"Failed reading skeleton_retarget_rig.bvh: {exc}")
+                if (eval_dir / "mocap_marker_calibration.csv").is_file():
+                    try:
+                        csv_lines = [ln.strip() for ln in (eval_dir / "mocap_marker_calibration.csv").read_text(encoding="utf-8").splitlines() if ln.strip()]
+                        if len(csv_lines) < 2:
+                            mocap_invalid_reasons.append("mocap_marker_calibration.csv missing data rows.")
+                    except Exception as exc:
+                        mocap_invalid_reasons.append(f"Failed reading mocap_marker_calibration.csv: {exc}")
+                if (eval_dir / "mocap_stage_tech_brief.md").is_file() and not (eval_dir / "mocap_stage_tech_brief.md").read_text(encoding="utf-8").strip():
+                    mocap_invalid_reasons.append("mocap_stage_tech_brief.md is empty.")
+                if mocap_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="mocap_volume_delivery",
+                        message=" ".join(mocap_invalid_reasons),
+                        suggested_fix="Regenerate Motion Capture Volume deliverables via export_mocap_capture_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_mocap and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="mocap_volume_delivery",
+                        message=f"Partial Motion Capture Volume deliverables on disk ({', '.join(mocap_items)}); missing: {', '.join(missing_mocap)}.",
+                        suggested_fix="Run export_mocap_capture_bundle() or export_all_nle_artifacts() to export all PM-FEAT-070 artifacts.",
+                        details={"mocap_volume_artifacts": mocap_items, "missing_artifacts": missing_mocap},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="mocap_volume_delivery",
+                        message=f"Motion Capture Volume & Skeletal Retargeting deliverables verified on disk: {', '.join(mocap_items)}.",
+                        details={"mocap_volume_artifacts": mocap_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_mc = any(tok in _nle_src for tok in ("export_mocap_capture_bundle", "mocap_volume_manifest.json"))
+                except Exception:
+                    _nle_has_mc = False
+                if _nle_has_mc:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="mocap_volume_delivery",
+                        message="NLE exports present on disk without PM-FEAT-070 Motion Capture Volume deliverables.",
+                        suggested_fix="Run export_mocap_capture_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": mocap_candidates},
                     ))
                     score -= 1.0
 
@@ -8070,7 +8429,224 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
-        if eval_dir and (eval_dir / "telemetry.json").is_file() and (layers_spec_fde is not None or post_spec_fde is not None):
+        # Verify PM-FEAT-067/068/069/070 in-memory schema manifests with fail-closed finite-float bounds
+        uw_spec_fde = getattr(bible, "master_underwater_marine", None)
+        if uw_spec_fde is not None:
+            uw_scs_f = list(getattr(uw_spec_fde, "scene_specs", None) or [])
+            uw_clr_f = bool(getattr(uw_spec_fde, "underwater_marine_cleared", False))
+            uw_holds_f = int(getattr(uw_spec_fde, "open_safety_holds", 0) or 0)
+            uw_depth_f = _v231_float_or_fail(getattr(uw_spec_fde, "max_depth_m", None), -1.0)
+            uw_rat_f = _v231_float_or_fail(getattr(uw_spec_fde, "housing_depth_rating_m", None), -1.0)
+            uw_bar_f = _v231_float_or_fail(getattr(uw_spec_fde, "max_hydrostatic_pressure_bar", None), -1.0)
+            uw_tr_f = _v231_float_or_fail(getattr(uw_spec_fde, "min_light_transmission_pct", None), -1.0)
+            if (
+                not uw_scs_f
+                or not uw_clr_f
+                or uw_holds_f > 0
+                or uw_depth_f < 0.0
+                or uw_rat_f <= 0.0
+                or uw_rat_f < uw_depth_f
+                or uw_bar_f < 1.0
+                or uw_tr_f <= 0.0
+                or uw_tr_f > 100.0
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="underwater_marine_schema",
+                    message=(
+                        f"MasterUnderwaterMarineManifest failed FDE finite-float invariants "
+                        f"(cleared={uw_clr_f}, holds={uw_holds_f}, depth={uw_depth_f:.2f}m/rating={uw_rat_f:.2f}m, "
+                        f"bar={uw_bar_f:.3f}, trans={uw_tr_f:.2f}%)."
+                    ),
+                    suggested_fix="Hydrate master_underwater_marine via compile_underwater_marine_manifest() with valid depth/rating/pressure bounds.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="underwater_marine_schema",
+                    message=f"MasterUnderwaterMarineManifest verified (scenes={len(uw_scs_f)}, depth={uw_depth_f:.2f}m/{uw_rat_f:.1f}m, bar={uw_bar_f:.3f}).",
+                ))
+
+        meteo_spec_fde = getattr(bible, "master_meteorological_forecast", None)
+        if meteo_spec_fde is not None:
+            mf_scs_f = list(getattr(meteo_spec_fde, "scene_specs", None) or [])
+            mf_clr_f = bool(getattr(meteo_spec_fde, "meteorological_cleared", False))
+            mf_gng_f = str(getattr(meteo_spec_fde, "weather_go_no_go", "") or "").upper()
+            mf_gust_f = _v231_float_or_fail(getattr(meteo_spec_fde, "max_wind_gust_mps", None), 999.0)
+            mf_mh_f = _v231_float_or_fail(getattr(meteo_spec_fde, "magic_hour_duration_min", None), -1.0)
+            mf_cct_f = _v231_float_or_fail(getattr(meteo_spec_fde, "effective_cct_kelvin", None), -1.0)
+            mf_ltg_f = bool(getattr(meteo_spec_fde, "lightning_strike_risk", False))
+            if (
+                not mf_scs_f
+                or not mf_clr_f
+                or mf_gng_f != "GO"
+                or mf_ltg_f
+                or mf_gust_f < 0.0
+                or mf_gust_f > 15.0
+                or mf_mh_f <= 0.0
+                or mf_cct_f < 1800.0
+                or mf_cct_f > 12000.0
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="meteorological_forecast_schema",
+                    message=(
+                        f"MasterMeteorologicalManifest failed FDE finite-float invariants "
+                        f"(cleared={mf_clr_f}, go_no_go={mf_gng_f}, gust={mf_gust_f:.1f}m/s, "
+                        f"magic_hr={mf_mh_f:.1f}m, cct={mf_cct_f:.0f}K, lightning={mf_ltg_f})."
+                    ),
+                    suggested_fix="Hydrate master_meteorological_forecast via compile_meteorological_manifest() with GO status and safe microclimate bounds.",
+                ))
+                score -= 2.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="meteorological_forecast_schema",
+                    message=f"MasterMeteorologicalManifest verified (scenes={len(mf_scs_f)}, gust={mf_gust_f:.1f}m/s, magic_hr={mf_mh_f:.1f}m, cct={mf_cct_f:.0f}K).",
+                ))
+
+        rf_spec_fde = getattr(bible, "master_rf_spectrum", None)
+        if rf_spec_fde is not None:
+            rf_scs_f = list(getattr(rf_spec_fde, "scene_specs", None) or [])
+            rf_clr_f = bool(getattr(rf_spec_fde, "rf_spectrum_cleared", False))
+            rf_fcc_f = bool(getattr(rf_spec_fde, "fcc_band_compliant", False))
+            rf_ch_f = _v231_int_or_fail(getattr(rf_spec_fde, "total_rf_channels", None), -1)
+            rf_imd3_f = _v231_int_or_fail(getattr(rf_spec_fde, "imd3_collisions_count", None), 99)
+            rf_holds_f = _v231_int_or_fail(getattr(rf_spec_fde, "open_rf_holds", None), 99)
+            rf_fade_f = _v231_float_or_fail(getattr(rf_spec_fde, "min_fade_margin_db", None), -99.0)
+            rf_drift_f = _v231_float_or_fail(getattr(rf_spec_fde, "max_projected_drift_frames", None), 99.0)
+            rf_sync_f = str(getattr(getattr(rf_spec_fde, "sync_source", None), "value", getattr(rf_spec_fde, "sync_source", "")) or "").strip().lower()
+            rf_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            rf_fade_min_f = 20.0 if rf_mode_b_f else 15.0
+            rf_drift_cap_f = 0.10 if rf_mode_b_f else 0.50
+            rf_notes_f = " ".join(
+                [str(getattr(rf_spec_fde, "notes", "") or "")]
+                + [str(v) for v in list(getattr(rf_spec_fde, "violations", None) or [])]
+            )
+            rf_legacy_f = [pat.search(rf_notes_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(rf_notes_f)]
+            if rf_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{rf_legacy_f[0]}' detected in master_rf_spectrum.",
+                    suggested_fix="Purge all legacy model strings from master_rf_spectrum per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if (
+                not rf_scs_f
+                or not rf_clr_f
+                or not rf_fcc_f
+                or rf_ch_f <= 0
+                or rf_imd3_f != 0
+                or rf_holds_f != 0
+                or (rf_mode_b_f and rf_sync_f == "free_run_internal")
+                or rf_fade_f < rf_fade_min_f - 1e-6
+                or rf_drift_f < 0.0
+                or rf_drift_f > rf_drift_cap_f + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="rf_spectrum_schema",
+                    message=(
+                        f"MasterRfSpectrumManifest failed FDE finite-float invariants "
+                        f"(cleared={rf_clr_f}, fcc={rf_fcc_f}, ch={rf_ch_f}, imd3={rf_imd3_f}, holds={rf_holds_f}, "
+                        f"sync={rf_sync_f}, fade={rf_fade_f:.2f}dB vs >={rf_fade_min_f:.1f}dB, drift={rf_drift_f:.4f}f vs <={rf_drift_cap_f:.2f}f)."
+                    ),
+                    suggested_fix="Hydrate master_rf_spectrum via compile_rf_spectrum_manifest() with 0 IMD3 collisions, FCC compliance, non-free-run Mode B sync, and mode-safe fade/drift bounds.",
+                ))
+                score -= 2.0
+            elif not rf_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="rf_spectrum_schema",
+                    message=(
+                        f"MasterRfSpectrumManifest verified (ch={rf_ch_f}, imd3={rf_imd3_f}, "
+                        f"sync={rf_sync_f}, fade={rf_fade_f:.1f}dB, drift={rf_drift_f:.4f}f, cleared={rf_clr_f})."
+                    ),
+                ))
+
+        mocap_spec_fde = getattr(bible, "master_mocap_capture", None)
+        if mocap_spec_fde is not None:
+            mc_scs_f = list(getattr(mocap_spec_fde, "scene_specs", None) or [])
+            mc_clr_f = bool(
+                getattr(
+                    mocap_spec_fde,
+                    "mocap_capture_cleared",
+                    getattr(mocap_spec_fde, "mocap_volume_cleared", False),
+                )
+            )
+            mc_bio_f = bool(getattr(mocap_spec_fde, "all_biometric_consents_verified", False))
+            mc_cams_f = _v231_int_or_fail(getattr(mocap_spec_fde, "total_cameras", None), -1)
+            mc_fps_f = _v231_int_or_fail(getattr(mocap_spec_fde, "capture_fps", None), -1)
+            mc_holds_f = _v231_int_or_fail(getattr(mocap_spec_fde, "open_mocap_holds", None), 99)
+            mc_rmse_f = _v231_float_or_fail(getattr(mocap_spec_fde, "max_triangulation_rmse_mm", None), 99.0)
+            mc_skate_f = _v231_float_or_fail(getattr(mocap_spec_fde, "max_foot_skate_mm_per_frame", None), 99.0)
+            mc_hmc_f = _v231_float_or_fail(getattr(mocap_spec_fde, "max_hmc_torque_nm", None), 99.0)
+            mc_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            mc_rmse_cap_f = 0.35 if mc_mode_b_f else 0.50
+            mc_skate_cap_f = 1.0 if mc_mode_b_f else 2.0
+            mc_notes_f = " ".join(
+                [str(getattr(mocap_spec_fde, "notes", "") or "")]
+                + [str(v) for v in list(getattr(mocap_spec_fde, "violations", None) or [])]
+            )
+            mc_legacy_f = [pat.search(mc_notes_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(mc_notes_f)]
+            if mc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{mc_legacy_f[0]}' detected in master_mocap_capture.",
+                    suggested_fix="Purge all legacy model strings from master_mocap_capture per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if (
+                not mc_scs_f
+                or not mc_clr_f
+                or not mc_bio_f
+                or mc_cams_f <= 0
+                or mc_fps_f <= 0
+                or (mc_fps_f % 24) != 0
+                or (mc_mode_b_f and mc_fps_f < 120)
+                or mc_holds_f != 0
+                or mc_rmse_f <= 0.0
+                or mc_rmse_f > mc_rmse_cap_f + 1e-6
+                or mc_skate_f < 0.0
+                or mc_skate_f > mc_skate_cap_f + 1e-6
+                or mc_hmc_f < 0.0
+                or mc_hmc_f > 1.25 + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="mocap_volume_schema",
+                    message=(
+                        f"MasterMocapCaptureManifest failed FDE finite-float invariants "
+                        f"(cleared={mc_clr_f}, bio={mc_bio_f}, cams={mc_cams_f}, fps={mc_fps_f}, holds={mc_holds_f}, "
+                        f"rmse={mc_rmse_f:.4f}mm vs <={mc_rmse_cap_f:.2f}mm, skate={mc_skate_f:.4f} vs <={mc_skate_cap_f:.2f}, "
+                        f"hmc={mc_hmc_f:.4f}Nm vs <=1.25Nm)."
+                    ),
+                    suggested_fix="Hydrate master_mocap_capture via compile_mocap_capture_manifest() with verified biometric consent, 24fps-divisible capture_fps, and mode-safe RMSE/skate/HMC bounds.",
+                ))
+                score -= 2.0
+            elif not mc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="mocap_volume_schema",
+                    message=(
+                        f"MasterMocapCaptureManifest verified (cams={mc_cams_f}, fps={mc_fps_f}, "
+                        f"rmse={mc_rmse_f:.4f}mm, skate={mc_skate_f:.4f}mm/f, hmc={mc_hmc_f:.4f}Nm, cleared={mc_clr_f})."
+                    ),
+                ))
+
+        if eval_dir and (eval_dir / "telemetry.json").is_file() and (
+            layers_spec_fde is not None
+            or post_spec_fde is not None
+            or getattr(bible, "master_picture_car", None) is not None
+            or getattr(bible, "master_volumetric_scan", None) is not None
+            or uw_spec_fde is not None
+            or meteo_spec_fde is not None
+            or rf_spec_fde is not None
+            or mocap_spec_fde is not None
+        ):
             try:
                 _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
                 _tel_meta_232 = _tel_doc_232.get("metadata") if isinstance(_tel_doc_232, dict) else {}
@@ -8113,6 +8689,18 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "meteo_magic_hour_min",
                     "meteo_max_wind_gust_mps",
                     "meteorological_cleared",
+                    "rf_spectrum_token",
+                    "rf_channels_count",
+                    "rf_imd3_collisions",
+                    "rf_min_fade_margin_db",
+                    "rf_genlock_drift_frames",
+                    "rf_spectrum_cleared",
+                    "mocap_volume_token",
+                    "mocap_camera_count",
+                    "mocap_capture_fps",
+                    "mocap_max_rmse_mm",
+                    "mocap_max_foot_skate_mm",
+                    "mocap_volume_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -8122,8 +8710,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="v232_telemetry_safe_keys",
-                        message=f"v2.32 telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
-                        suggested_fix="Add PM-FEAT-063/064 telemetry keys to SAFE_KEYS in omni_director/telemetry.py.",
+                        message=f"PM-FEAT-063..070 (v2.32-v2.35) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
+                        suggested_fix="Ensure PM-FEAT-063..070 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -11001,11 +11589,16 @@ class ProductCouncilOrchestrator(BaseAgent):
             uw_scs_ae = list(getattr(uw_spec_ae, "scene_specs", None) or [])
             uw_clr_ae = bool(getattr(uw_spec_ae, "underwater_marine_cleared", False))
             uw_holds_ae = int(getattr(uw_spec_ae, "open_safety_holds", 0) or 0)
-            uw_depth_ae = float(getattr(uw_spec_ae, "max_depth_m", 0.0) or 0.0)
-            uw_rating_ae = float(getattr(uw_spec_ae, "housing_depth_rating_m", 0.0) or 0.0)
+            uw_depth_ae = _v231_float_or_fail(getattr(uw_spec_ae, "max_depth_m", None), -1.0)
+            uw_rating_ae = _v231_float_or_fail(getattr(uw_spec_ae, "housing_depth_rating_m", None), -1.0)
+            uw_bar_ae = _v231_float_or_fail(getattr(uw_spec_ae, "max_hydrostatic_pressure_bar", None), -1.0)
+            uw_alpha_ae = _v231_float_or_fail(getattr(uw_spec_ae, "water_attenuation_alpha", None), -1.0)
+            uw_trans_ae = _v231_float_or_fail(getattr(uw_spec_ae, "min_light_transmission_pct", None), -1.0)
+            uw_red_ae = _v231_float_or_fail(getattr(uw_spec_ae, "red_compensation_stops", None), -1.0)
             uw_notes_ae = " ".join(
-                [str(n) for n in list(getattr(uw_spec_ae, "safety_hold_reasons", None) or [])]
-                + [str(getattr(s, "narrative_submersion_desc", "") or "") for s in uw_scs_ae]
+                [str(getattr(uw_spec_ae, "notes", "") or "")]
+                + [str(v) for v in list(getattr(uw_spec_ae, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in uw_scs_ae]
             )
             uw_legacy_ae = [
                 pat.search(uw_notes_ae).group(0)
@@ -11019,22 +11612,36 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=f"Legacy deprecated model string '{uw_legacy_ae[0]}' detected in master_underwater_marine.",
                     suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
                 ))
-            if not uw_scs_ae or not uw_clr_ae or uw_holds_ae > 0 or uw_rating_ae < uw_depth_ae:
+            if (
+                not uw_scs_ae
+                or not uw_clr_ae
+                or uw_holds_ae > 0
+                or uw_depth_ae < 0.0
+                or uw_rating_ae <= 0.0
+                or uw_rating_ae < uw_depth_ae
+                or uw_bar_ae < 1.0
+                or uw_alpha_ae < 0.0
+                or uw_trans_ae <= 0.0
+                or uw_trans_ae > 100.0
+                or uw_red_ae < 0.0
+                or uw_red_ae > 6.0
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.HIGH,
                     category="underwater_marine_compliance_failed",
                     message=(
                         f"MasterUnderwaterMarineManifest failed invariants (scenes={len(uw_scs_ae)}, "
-                        f"cleared={uw_clr_ae}, holds={uw_holds_ae}, depth={uw_depth_ae:.1f}m, rating={uw_rating_ae:.1f}m)."
+                        f"cleared={uw_clr_ae}, holds={uw_holds_ae}, depth={uw_depth_ae:.2f}m, "
+                        f"rating={uw_rating_ae:.2f}m, bar={uw_bar_ae:.3f}, trans={uw_trans_ae:.2f}%)."
                     ),
-                    suggested_fix="Ensure underwater_marine_cleared=True, open_safety_holds=0, and housing_depth_rating_m >= max_depth_m.",
+                    suggested_fix="Ensure underwater_marine_cleared=True, open_safety_holds=0, housing_depth_rating_m >= max_depth_m, and finite optical/pressure metrics.",
                 ))
                 penalty_points += 2.0
             elif not uw_legacy_ae:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="underwater_marine_schema_compliance",
-                    message=f"MasterUnderwaterMarineManifest verified (scenes={len(uw_scs_ae)}, cleared={uw_clr_ae}, max_depth={uw_depth_ae:.1f}m).",
+                    message=f"MasterUnderwaterMarineManifest verified (scenes={len(uw_scs_ae)}, cleared={uw_clr_ae}, max_depth={uw_depth_ae:.2f}m, bar={uw_bar_ae:.3f}).",
                 ))
 
         meteo_spec_ae = getattr(bible, "master_meteorological_forecast", None)
@@ -11042,9 +11649,16 @@ class ProductCouncilOrchestrator(BaseAgent):
             meteo_scs_ae = list(getattr(meteo_spec_ae, "scene_specs", None) or [])
             meteo_clr_ae = bool(getattr(meteo_spec_ae, "meteorological_cleared", False))
             meteo_gng_ae = str(getattr(getattr(meteo_spec_ae, "weather_go_no_go", None), "value", getattr(meteo_spec_ae, "weather_go_no_go", "")) or "").upper()
+            meteo_gust_ae = _v231_float_or_fail(getattr(meteo_spec_ae, "max_wind_gust_mps", None), 999.0)
+            meteo_mh_ae = _v231_float_or_fail(getattr(meteo_spec_ae, "magic_hour_duration_min", None), -1.0)
+            meteo_cct_ae = _v231_float_or_fail(getattr(meteo_spec_ae, "effective_cct_kelvin", None), -1.0)
+            meteo_cloud_ae = _v231_float_or_fail(getattr(meteo_spec_ae, "cloud_cover_pct", None), -1.0)
+            meteo_delay_ae = _v231_float_or_fail(getattr(meteo_spec_ae, "weather_delay_risk_pct", None), -1.0)
+            meteo_ltg_ae = bool(getattr(meteo_spec_ae, "lightning_strike_risk", False))
             meteo_notes_ae = " ".join(
-                [str(getattr(s, "weather_mitigation_action", "") or "") for s in meteo_scs_ae]
-                + [str(getattr(meteo_spec_ae, "forecast_summary", "") or "")]
+                [str(getattr(meteo_spec_ae, "notes", "") or "")]
+                + [str(v) for v in list(getattr(meteo_spec_ae, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in meteo_scs_ae]
             )
             meteo_legacy_ae = [
                 pat.search(meteo_notes_ae).group(0)
@@ -11058,25 +11672,208 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=f"Legacy deprecated model string '{meteo_legacy_ae[0]}' detected in master_meteorological_forecast.",
                     suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
                 ))
-            if not meteo_scs_ae or not meteo_clr_ae or meteo_gng_ae != "GO":
+            if (
+                not meteo_scs_ae
+                or not meteo_clr_ae
+                or meteo_gng_ae != "GO"
+                or meteo_ltg_ae
+                or meteo_gust_ae < 0.0
+                or meteo_gust_ae > 15.0
+                or meteo_mh_ae <= 0.0
+                or meteo_cct_ae < 1800.0
+                or meteo_cct_ae > 12000.0
+                or meteo_cloud_ae < 0.0
+                or meteo_cloud_ae > 100.0
+                or meteo_delay_ae < 0.0
+                or meteo_delay_ae > 100.0
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.HIGH,
                     category="meteorological_forecast_compliance_failed",
                     message=(
                         f"MasterMeteorologicalManifest failed invariants (scenes={len(meteo_scs_ae)}, "
-                        f"cleared={meteo_clr_ae}, weather_go_no_go={meteo_gng_ae})."
+                        f"cleared={meteo_clr_ae}, weather_go_no_go={meteo_gng_ae}, gust={meteo_gust_ae:.1f}m/s, "
+                        f"magic_hr={meteo_mh_ae:.1f}m, cct={meteo_cct_ae:.0f}K, lightning={meteo_ltg_ae})."
                     ),
-                    suggested_fix="Ensure meteorological_cleared=True and weather_go_no_go='GO'.",
+                    suggested_fix="Ensure meteorological_cleared=True, weather_go_no_go='GO', no lightning risk, and finite microclimate bounds.",
                 ))
                 penalty_points += 2.0
             elif not meteo_legacy_ae:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="meteorological_forecast_schema_compliance",
-                    message=f"MasterMeteorologicalManifest verified (scenes={len(meteo_scs_ae)}, cleared={meteo_clr_ae}, status={meteo_gng_ae}).",
+                    message=f"MasterMeteorologicalManifest verified (scenes={len(meteo_scs_ae)}, cleared={meteo_clr_ae}, status={meteo_gng_ae}, gust={meteo_gust_ae:.1f}m/s).",
                 ))
 
-        if layers_spec_ae is not None or post_spec_ae is not None:
+        # Verify PM-FEAT-069 (RF Spectrum & Genlock) & PM-FEAT-070 (MoCap Volume & Retargeting) token stripping & schema compliance
+        v235_strip_failed: List[int] = []
+        for idx, scene in enumerate(getattr(bible, "scenes", []) or [], 1):
+            raw_p = getattr(scene, "omni_prose_prompt", "") or ""
+            clean_p = compile_clean_omni_prompt(raw_p)
+            if any(tok in clean_p for tok in ("[RF_SPECTRUM:", "[RF_SPECTRUM_MASTER:", "[MOCAP_VOLUME:", "[MOCAP_VOLUME_MASTER:")):
+                v235_strip_failed.append(idx)
+        synthetic_v235_probe = compile_clean_omni_prompt(
+            "Hero shot in dark-room cinema. "
+            "[RF_SPECTRUM: ch=28 margin=28.0dB imd3=0 drift=0.04f] "
+            "[RF_SPECTRUM_MASTER: token=RF-01 ch=28 status=cleared] "
+            "[MOCAP_VOLUME: rmse=0.12mm skate=0.30mm/f hmc=0.45Nm] "
+            "[MOCAP_VOLUME_MASTER: token=MC-01 cams=28 status=cleared]"
+        )
+        if any(tok in synthetic_v235_probe for tok in ("[RF_SPECTRUM:", "[RF_SPECTRUM_MASTER:", "[MOCAP_VOLUME:", "[MOCAP_VOLUME_MASTER:")):
+            if 0 not in v235_strip_failed:
+                v235_strip_failed.append(0)
+        if v235_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="rf_mocap_token_strip_failed",
+                message=(
+                    f"Scene(s) {v235_strip_failed} failed to cleanly strip "
+                    "[RF_SPECTRUM:]/[RF_SPECTRUM_MASTER:]/[MOCAP_VOLUME:]/[MOCAP_VOLUME_MASTER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.35 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        rf_spec_ae = getattr(bible, "master_rf_spectrum", None)
+        if rf_spec_ae is not None:
+            rf_scs_ae = list(getattr(rf_spec_ae, "scene_specs", None) or [])
+            rf_clr_ae = bool(getattr(rf_spec_ae, "rf_spectrum_cleared", False))
+            rf_fcc_ae = bool(getattr(rf_spec_ae, "fcc_band_compliant", False))
+            rf_ch_ae = _v231_int_or_fail(getattr(rf_spec_ae, "total_rf_channels", None), -1)
+            rf_imd3_ae = _v231_int_or_fail(getattr(rf_spec_ae, "imd3_collisions_count", None), 99)
+            rf_holds_ae = _v231_int_or_fail(getattr(rf_spec_ae, "open_rf_holds", None), 99)
+            rf_fade_ae = _v231_float_or_fail(getattr(rf_spec_ae, "min_fade_margin_db", None), -99.0)
+            rf_drift_ae = _v231_float_or_fail(getattr(rf_spec_ae, "max_projected_drift_frames", None), 99.0)
+            rf_sync_ae = str(getattr(getattr(rf_spec_ae, "sync_source", None), "value", getattr(rf_spec_ae, "sync_source", "")) or "").strip().lower()
+            rf_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            rf_fade_min_ae = 20.0 if rf_mode_b_ae else 15.0
+            rf_drift_cap_ae = 0.10 if rf_mode_b_ae else 0.50
+            rf_notes_ae = " ".join(
+                [str(getattr(rf_spec_ae, "notes", "") or "")]
+                + [str(v) for v in list(getattr(rf_spec_ae, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in rf_scs_ae]
+            )
+            rf_legacy_ae = [
+                pat.search(rf_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(rf_notes_ae)
+            ]
+            if rf_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_rf_spectrum",
+                    message=f"Legacy deprecated model string '{rf_legacy_ae[0]}' detected in master_rf_spectrum.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if (
+                not rf_scs_ae
+                or not rf_clr_ae
+                or not rf_fcc_ae
+                or rf_ch_ae <= 0
+                or rf_imd3_ae != 0
+                or rf_holds_ae != 0
+                or (rf_mode_b_ae and rf_sync_ae == "free_run_internal")
+                or rf_fade_ae < rf_fade_min_ae - 1e-6
+                or rf_drift_ae < 0.0
+                or rf_drift_ae > rf_drift_cap_ae + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="rf_spectrum_compliance_failed",
+                    message=(
+                        f"MasterRfSpectrumManifest failed invariants (scenes={len(rf_scs_ae)}, cleared={rf_clr_ae}, "
+                        f"fcc={rf_fcc_ae}, ch={rf_ch_ae}, imd3={rf_imd3_ae}, holds={rf_holds_ae}, sync={rf_sync_ae}, "
+                        f"fade={rf_fade_ae:.2f}dB vs >={rf_fade_min_ae:.1f}dB, drift={rf_drift_ae:.4f}f vs <={rf_drift_cap_ae:.2f}f)."
+                    ),
+                    suggested_fix="Ensure rf_spectrum_cleared=True, fcc_band_compliant=True, 0 IMD3 collisions, 0 holds, non-free-run Mode B sync, and mode-safe fade/drift bounds.",
+                ))
+                penalty_points += 2.0
+            elif not v235_strip_failed and not rf_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="rf_spectrum_schema_compliance",
+                    message=(
+                        f"MasterRfSpectrumManifest verified (scenes={len(rf_scs_ae)}, ch={rf_ch_ae}, "
+                        f"sync={rf_sync_ae}, fade={rf_fade_ae:.1f}dB, imd3={rf_imd3_ae}, drift={rf_drift_ae:.4f}f)."
+                    ),
+                ))
+
+        mocap_spec_ae = getattr(bible, "master_mocap_capture", None)
+        if mocap_spec_ae is not None:
+            mc_scs_ae = list(getattr(mocap_spec_ae, "scene_specs", None) or [])
+            mc_clr_ae = bool(
+                getattr(
+                    mocap_spec_ae,
+                    "mocap_capture_cleared",
+                    getattr(mocap_spec_ae, "mocap_volume_cleared", False),
+                )
+            )
+            mc_bio_ae = bool(getattr(mocap_spec_ae, "all_biometric_consents_verified", False))
+            mc_cams_ae = _v231_int_or_fail(getattr(mocap_spec_ae, "total_cameras", None), -1)
+            mc_fps_ae = _v231_int_or_fail(getattr(mocap_spec_ae, "capture_fps", None), -1)
+            mc_holds_ae = _v231_int_or_fail(getattr(mocap_spec_ae, "open_mocap_holds", None), 99)
+            mc_rmse_ae = _v231_float_or_fail(getattr(mocap_spec_ae, "max_triangulation_rmse_mm", None), 99.0)
+            mc_skate_ae = _v231_float_or_fail(getattr(mocap_spec_ae, "max_foot_skate_mm_per_frame", None), 99.0)
+            mc_hmc_ae = _v231_float_or_fail(getattr(mocap_spec_ae, "max_hmc_torque_nm", None), 99.0)
+            mc_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            mc_rmse_cap_ae = 0.35 if mc_mode_b_ae else 0.50
+            mc_skate_cap_ae = 1.0 if mc_mode_b_ae else 2.0
+            mc_notes_ae = " ".join(
+                [str(getattr(mocap_spec_ae, "notes", "") or "")]
+                + [str(v) for v in list(getattr(mocap_spec_ae, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in mc_scs_ae]
+            )
+            mc_legacy_ae = [
+                pat.search(mc_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(mc_notes_ae)
+            ]
+            if mc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_mocap_volume",
+                    message=f"Legacy deprecated model string '{mc_legacy_ae[0]}' detected in master_mocap_capture.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if (
+                not mc_scs_ae
+                or not mc_clr_ae
+                or not mc_bio_ae
+                or mc_cams_ae <= 0
+                or mc_fps_ae <= 0
+                or (mc_fps_ae % 24) != 0
+                or (mc_mode_b_ae and mc_fps_ae < 120)
+                or mc_holds_ae != 0
+                or mc_rmse_ae <= 0.0
+                or mc_rmse_ae > mc_rmse_cap_ae + 1e-6
+                or mc_skate_ae < 0.0
+                or mc_skate_ae > mc_skate_cap_ae + 1e-6
+                or mc_hmc_ae < 0.0
+                or mc_hmc_ae > 1.25 + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="mocap_volume_compliance_failed",
+                    message=(
+                        f"MasterMocapCaptureManifest failed invariants (scenes={len(mc_scs_ae)}, cleared={mc_clr_ae}, "
+                        f"bio={mc_bio_ae}, cams={mc_cams_ae}, fps={mc_fps_ae}, holds={mc_holds_ae}, "
+                        f"rmse={mc_rmse_ae:.4f}mm vs <={mc_rmse_cap_ae:.2f}mm, skate={mc_skate_ae:.4f} vs <={mc_skate_cap_ae:.2f}, "
+                        f"hmc={mc_hmc_ae:.4f}Nm vs <=1.25Nm)."
+                    ),
+                    suggested_fix="Ensure mocap_capture_cleared=True, all_biometric_consents_verified=True, 24fps-divisible capture_fps, and mode-safe RMSE/skate/HMC bounds.",
+                ))
+                penalty_points += 2.0
+            elif not v235_strip_failed and not mc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="mocap_volume_schema_compliance",
+                    message=(
+                        f"MasterMocapCaptureManifest verified (scenes={len(mc_scs_ae)}, cams={mc_cams_ae}, fps={mc_fps_ae}, "
+                        f"rmse={mc_rmse_ae:.4f}mm, skate={mc_skate_ae:.4f}mm/f, hmc={mc_hmc_ae:.4f}Nm)."
+                    ),
+                ))
+
+        if layers_spec_ae is not None or post_spec_ae is not None or rf_spec_ae is not None or mocap_spec_ae is not None:
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
                 list(getattr(otio_spec_ae_232, "coherence_checks", None) or [])
@@ -11140,6 +11937,58 @@ class ProductCouncilOrchestrator(BaseAgent):
                             severity=CouncilFindingSeverity.INFO,
                             category="otio_chk23_post_schedule_cpm_coherence",
                             message="OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.",
+                        ))
+
+            if rf_spec_ae is not None:
+                chk28_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-28-RF-SPECTRUM-COMMS-GENLOCK"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "rf_spectrum_vs_comms_genlock"
+                ]
+                if chk28_hits:
+                    chk28_bad = [
+                        c for c in chk28_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk28_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk28_rf_spectrum_conflict",
+                            message=f"OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK conflict: {getattr(chk28_bad[0], 'delta_summary', 'RF spectrum IMD3 / walkie comms / genlock sync conflict')}.",
+                            suggested_fix="Reconcile RF spectrum channels, IMD3 spacing, FCC Part 74 legality, and PTP/Tri-Level genlock drift against crew comms.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk28_rf_spectrum_coherence",
+                            message="OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK coherence check passed.",
+                        ))
+
+            if mocap_spec_ae is not None:
+                chk29_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "mocap_volume_vs_digital_double"
+                ]
+                if chk29_hits:
+                    chk29_bad = [
+                        c for c in chk29_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk29_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk29_mocap_volume_conflict",
+                            message=f"OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC conflict: {getattr(chk29_bad[0], 'delta_summary', 'MoCap triangulation / biometric consent / digital-double conflict')}.",
+                            suggested_fix="Align MoCap RMSE, foot-skate, HMC ergonomic torque, and biometric likeness consent with C2PA & Volumetric Digital Double manifests.",
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk29_mocap_volume_coherence",
+                            message="OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.",
                         ))
 
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
@@ -11997,12 +12846,52 @@ class ProductCouncilOrchestrator(BaseAgent):
                     suggested_fix="Redact detected PII/SPI patterns (API keys, SSNs, credit cards, emails, phone numbers) before audit.",
                 ))
                 penalty_points += 2.0
-                
+
+            non_rf_spectrum_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "rf_spectrum_compliant",
+                        (getattr(rep, "details", None) or {}).get("rf_spectrum_compliant", True),
+                    )
+                )
+            ]
+            non_mocap_volume_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "mocap_volume_compliant",
+                        (getattr(rep, "details", None) or {}).get("mocap_volume_compliant", True),
+                    )
+                )
+            ]
+            if non_rf_spectrum_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_rf_spectrum_non_compliant",
+                    message=f"Bundle audit_reports flagged rf_spectrum_compliant=False on scene(s): {non_rf_spectrum_scenes}.",
+                    suggested_fix="Hydrate scene.rf_spectrum_spec and compile clean prose prompt without leaking raw [RF_SPECTRUM:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+            if non_mocap_volume_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_mocap_volume_non_compliant",
+                    message=f"Bundle audit_reports flagged mocap_volume_compliant=False on scene(s): {non_mocap_volume_scenes}.",
+                    suggested_fix="Hydrate scene.mocap_capture_spec and compile clean prose prompt without leaking raw [MOCAP_VOLUME:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+
             if (
                 not non_layers_scenes and not non_post_cpm_scenes and
                 not non_pic_car_scenes and not non_vol_scan_scenes and
                 not non_underwater_marine_scenes and not non_meteorological_scenes and
-                not non_pii_spi_scenes
+                not non_pii_spi_scenes and not non_rf_spectrum_scenes and
+                not non_mocap_volume_scenes
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
@@ -14662,13 +15551,18 @@ class ProductCouncilOrchestrator(BaseAgent):
             uw_scs_st = list(getattr(uw_st, "scene_specs", None) or [])
             uw_clr_st = bool(getattr(uw_st, "underwater_marine_cleared", False))
             uw_holds_st = int(getattr(uw_st, "open_safety_holds", 0) or 0)
-            uw_depth_st = float(getattr(uw_st, "max_depth_m", 0.0) or 0.0)
-            uw_rating_st = float(getattr(uw_st, "housing_depth_rating_m", 0.0) or 0.0)
+            uw_depth_st = _v231_float_or_fail(getattr(uw_st, "max_depth_m", None), -1.0)
+            uw_rating_st = _v231_float_or_fail(getattr(uw_st, "housing_depth_rating_m", None), -1.0)
+            uw_bar_st = _v231_float_or_fail(getattr(uw_st, "max_hydrostatic_pressure_bar", None), -1.0)
+            uw_alpha_st = _v231_float_or_fail(getattr(uw_st, "water_attenuation_alpha", None), -1.0)
+            uw_trans_st = _v231_float_or_fail(getattr(uw_st, "min_light_transmission_pct", None), -1.0)
+            uw_red_st = _v231_float_or_fail(getattr(uw_st, "red_compensation_stops", None), -1.0)
             uw_vessel_st = bool(getattr(uw_st, "vessel_required", False))
             uw_exp_vessel = bool(expected_uw.get("vessel_required", False))
             uw_notes_st = " ".join(
-                [str(n) for n in list(getattr(uw_st, "safety_hold_reasons", None) or [])]
-                + [str(getattr(s, "narrative_submersion_desc", "") or "") for s in uw_scs_st]
+                [str(getattr(uw_st, "notes", "") or "")]
+                + [str(v) for v in list(getattr(uw_st, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in uw_scs_st]
             )
             uw_legacy_st = [
                 pat.search(uw_notes_st).group(0)
@@ -14687,7 +15581,15 @@ class ProductCouncilOrchestrator(BaseAgent):
                 not uw_scs_st
                 or not uw_clr_st
                 or uw_holds_st > 0
+                or uw_depth_st < 0.0
+                or uw_rating_st <= 0.0
                 or uw_rating_st < uw_depth_st
+                or uw_bar_st < 1.0
+                or uw_alpha_st < 0.0
+                or uw_trans_st <= 0.0
+                or uw_trans_st > 100.0
+                or uw_red_st < 0.0
+                or uw_red_st > 6.0
                 or (detected_domain != "kinetic_action" and uw_vessel_st)
             ):
                 findings.append(CouncilFinding(
@@ -14695,10 +15597,11 @@ class ProductCouncilOrchestrator(BaseAgent):
                     category="domain_underwater_marine_calibration",
                     message=(
                         f"MasterUnderwaterMarineManifest misaligned for domain '{detected_domain}' "
-                        f"(cleared={uw_clr_st}, holds={uw_holds_st}, depth={uw_depth_st:.1f}m, "
-                        f"rating={uw_rating_st:.1f}m, vessel={uw_vessel_st} vs expected {uw_exp_vessel})."
+                        f"(cleared={uw_clr_st}, holds={uw_holds_st}, depth={uw_depth_st:.2f}m, "
+                        f"rating={uw_rating_st:.2f}m, bar={uw_bar_st:.3f}, trans={uw_trans_st:.2f}%, "
+                        f"vessel={uw_vessel_st} vs expected {uw_exp_vessel})."
                     ),
-                    suggested_fix="Calibrate master_underwater_marine via get_domain_underwater_marine_profile() with 0 holds and valid depth/vessel parameters.",
+                    suggested_fix="Calibrate master_underwater_marine via get_domain_underwater_marine_profile() with 0 holds and valid finite depth/optical/vessel parameters.",
                 ))
                 score -= 1.5
             elif not uw_legacy_st:
@@ -14707,7 +15610,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                     category="domain_underwater_marine_calibration",
                     message=(
                         f"Underwater Marine Logistics calibrated for '{detected_domain}' "
-                        f"(scenes={len(uw_scs_st)}, max_depth={uw_depth_st:.1f}m, vessel_required={uw_vessel_st})."
+                        f"(scenes={len(uw_scs_st)}, max_depth={uw_depth_st:.2f}m, vessel_required={uw_vessel_st})."
                     ),
                     details={
                         "domain": detected_domain,
@@ -14725,9 +15628,16 @@ class ProductCouncilOrchestrator(BaseAgent):
             meteo_scs_st = list(getattr(meteo_st, "scene_specs", None) or [])
             meteo_clr_st = bool(getattr(meteo_st, "meteorological_cleared", False))
             meteo_gng_st = str(getattr(getattr(meteo_st, "weather_go_no_go", None), "value", getattr(meteo_st, "weather_go_no_go", "")) or "").upper()
+            meteo_gust_st = _v231_float_or_fail(getattr(meteo_st, "max_wind_gust_mps", None), 999.0)
+            meteo_mh_st = _v231_float_or_fail(getattr(meteo_st, "magic_hour_duration_min", None), -1.0)
+            meteo_cct_st = _v231_float_or_fail(getattr(meteo_st, "effective_cct_kelvin", None), -1.0)
+            meteo_cloud_st = _v231_float_or_fail(getattr(meteo_st, "cloud_cover_pct", None), -1.0)
+            meteo_delay_st = _v231_float_or_fail(getattr(meteo_st, "weather_delay_risk_pct", None), -1.0)
+            meteo_ltg_st = bool(getattr(meteo_st, "lightning_strike_risk", False))
             meteo_notes_st = " ".join(
-                [str(getattr(s, "weather_mitigation_action", "") or "") for s in meteo_scs_st]
-                + [str(getattr(meteo_st, "forecast_summary", "") or "")]
+                [str(getattr(meteo_st, "notes", "") or "")]
+                + [str(v) for v in list(getattr(meteo_st, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in meteo_scs_st]
             )
             meteo_legacy_st = [
                 pat.search(meteo_notes_st).group(0)
@@ -14743,19 +15653,31 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 score -= 3.0
 
+            exp_mh_min = _v231_float_or_fail(expected_meteo.get("magic_hour_min"), 20.0)
             if (
                 not meteo_scs_st
                 or not meteo_clr_st
                 or meteo_gng_st != "GO"
+                or meteo_ltg_st
+                or meteo_gust_st < 0.0
+                or meteo_gust_st > 15.0
+                or meteo_mh_st <= 0.0
+                or meteo_cct_st < 1800.0
+                or meteo_cct_st > 12000.0
+                or meteo_cloud_st < 0.0
+                or meteo_cloud_st > 100.0
+                or meteo_delay_st < 0.0
+                or meteo_delay_st > 100.0
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.HIGH,
                     category="domain_meteorological_calibration",
                     message=(
                         f"MasterMeteorologicalManifest misaligned for domain '{detected_domain}' "
-                        f"(cleared={meteo_clr_st}, status={meteo_gng_st})."
+                        f"(cleared={meteo_clr_st}, status={meteo_gng_st}, gust={meteo_gust_st:.1f}m/s, "
+                        f"magic_hr={meteo_mh_st:.1f}m vs profile {exp_mh_min:.0f}m, cct={meteo_cct_st:.0f}K, lightning={meteo_ltg_st})."
                     ),
-                    suggested_fix="Calibrate master_meteorological_forecast via get_domain_meteorological_profile() with weather_go_no_go='GO' and studio/exterior mode alignment.",
+                    suggested_fix="Calibrate master_meteorological_forecast via get_domain_meteorological_profile() with weather_go_no_go='GO' and finite microclimate bounds.",
                 ))
                 score -= 1.5
             elif not meteo_legacy_st:
@@ -14764,13 +15686,213 @@ class ProductCouncilOrchestrator(BaseAgent):
                     category="domain_meteorological_calibration",
                     message=(
                         f"Meteorological Forecast calibrated for '{detected_domain}' "
-                        f"(scenes={len(meteo_scs_st)}, status={meteo_gng_st})."
+                        f"(scenes={len(meteo_scs_st)}, status={meteo_gng_st}, gust={meteo_gust_st:.1f}m/s, magic_hr={meteo_mh_st:.1f}m)."
                     ),
                     details={
                         "domain": detected_domain,
                         "scenes_count": len(meteo_scs_st),
                         "weather_go_no_go": meteo_gng_st,
+                        "max_wind_gust_mps": meteo_gust_st,
+                        "magic_hour_duration_min": meteo_mh_st,
                         "meteorological_cleared": meteo_clr_st,
+                    },
+                ))
+
+        # Verify RF Spectrum Coordination & Genlock/PTP Sync Domain Calibration (PM-FEAT-069)
+        rf_st = getattr(bible, "master_rf_spectrum", None)
+        if rf_st is not None:
+            expected_rf = get_domain_rf_spectrum_profile(bible)
+            rf_scs_st = list(getattr(rf_st, "scene_specs", None) or [])
+            rf_clr_st = bool(getattr(rf_st, "rf_spectrum_cleared", False))
+            rf_fcc_st = bool(getattr(rf_st, "fcc_band_compliant", False))
+            rf_ch_st = _v231_int_or_fail(getattr(rf_st, "total_rf_channels", None), -1)
+            rf_imd3_st = _v231_int_or_fail(getattr(rf_st, "imd3_collisions_count", None), 99)
+            rf_holds_st = _v231_int_or_fail(getattr(rf_st, "open_rf_holds", None), 99)
+            rf_fade_st = _v231_float_or_fail(getattr(rf_st, "min_fade_margin_db", None), -99.0)
+            rf_drift_st = _v231_float_or_fail(getattr(rf_st, "max_projected_drift_frames", None), 99.0)
+            rf_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            rf_fade_min_st = 20.0 if rf_mode_b_st else 15.0
+            rf_drift_cap_st = 0.10 if rf_mode_b_st else 0.50
+            rf_sync_st = str(getattr(getattr(rf_st, "sync_source", None), "value", getattr(rf_st, "sync_source", "")) or "").strip().lower()
+            exp_sync_obj = expected_rf.get("sync_source_b" if rf_mode_b_st else "sync_source_a")
+            exp_sync_str = str(getattr(exp_sync_obj, "value", exp_sync_obj or "")).strip().lower()
+            _valid_rf_sync_sources = frozenset({
+                "ptp_ieee1588_st2059",
+                "tri_level_bb_master",
+                "ambient_lockit_tcxo",
+                "free_run_internal",
+            })
+            _locked_mode_b_syncs = frozenset({"ptp_ieee1588_st2059", "tri_level_bb_master"})
+            rf_sync_incompatible = (
+                rf_sync_st not in _valid_rf_sync_sources
+                or (rf_mode_b_st and rf_sync_st == "free_run_internal")
+                or (rf_mode_b_st and exp_sync_str in _locked_mode_b_syncs and rf_sync_st not in _locked_mode_b_syncs)
+            )
+            rf_notes_st = " ".join(
+                [str(getattr(rf_st, "notes", "") or "")]
+                + [str(v) for v in list(getattr(rf_st, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in rf_scs_st]
+            )
+            rf_legacy_st = [
+                pat.search(rf_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(rf_notes_st)
+            ]
+            if rf_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{rf_legacy_st[0]}' detected in master_rf_spectrum for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if (
+                not rf_scs_st
+                or not rf_clr_st
+                or not rf_fcc_st
+                or rf_ch_st <= 0
+                or rf_imd3_st != 0
+                or rf_holds_st != 0
+                or rf_sync_incompatible
+                or rf_fade_st < rf_fade_min_st - 1e-6
+                or rf_drift_st < 0.0
+                or rf_drift_st > rf_drift_cap_st + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_rf_spectrum_calibration",
+                    message=(
+                        f"MasterRfSpectrumManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={rf_clr_st}, fcc={rf_fcc_st}, ch={rf_ch_st}, imd3={rf_imd3_st}, holds={rf_holds_st}, "
+                        f"fade={rf_fade_st:.2f}dB vs >={rf_fade_min_st:.1f}dB, drift={rf_drift_st:.4f}f vs <={rf_drift_cap_st:.2f}f, "
+                        f"sync={rf_sync_st} vs profile {exp_sync_str})."
+                    ),
+                    suggested_fix="Calibrate master_rf_spectrum via get_domain_rf_spectrum_profile() with 0 IMD3 collisions, FCC legality, Mode B PTP/Tri-Level genlock, and mode-safe fade/drift bounds.",
+                ))
+                score -= 1.5
+            elif not rf_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_rf_spectrum_calibration",
+                    message=(
+                        f"RF Spectrum & Genlock Sync calibrated for '{detected_domain}' "
+                        f"(ch={rf_ch_st}, fade={rf_fade_st:.1f}dB, imd3={rf_imd3_st}, drift={rf_drift_st:.4f}f, sync={rf_sync_st})."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "total_rf_channels": rf_ch_st,
+                        "min_fade_margin_db": rf_fade_st,
+                        "imd3_collisions_count": rf_imd3_st,
+                        "max_projected_drift_frames": rf_drift_st,
+                        "sync_source": rf_sync_st,
+                        "expected_sync_source": exp_sync_str,
+                        "rf_spectrum_cleared": rf_clr_st,
+                    },
+                ))
+
+        # Verify Motion Capture Volume & Skeletal Retargeting Domain Calibration (PM-FEAT-070)
+        mocap_st = getattr(bible, "master_mocap_capture", None)
+        if mocap_st is not None:
+            expected_mc = get_domain_mocap_volume_profile(bible)
+            mc_scs_st = list(getattr(mocap_st, "scene_specs", None) or [])
+            mc_clr_st = bool(
+                getattr(
+                    mocap_st,
+                    "mocap_capture_cleared",
+                    getattr(mocap_st, "mocap_volume_cleared", False),
+                )
+            )
+            mc_bio_st = bool(getattr(mocap_st, "all_biometric_consents_verified", False))
+            mc_cams_st = _v231_int_or_fail(getattr(mocap_st, "total_cameras", None), -1)
+            mc_fps_st = _v231_int_or_fail(getattr(mocap_st, "capture_fps", None), -1)
+            mc_holds_st = _v231_int_or_fail(getattr(mocap_st, "open_mocap_holds", None), 99)
+            mc_rmse_st = _v231_float_or_fail(getattr(mocap_st, "max_triangulation_rmse_mm", None), 99.0)
+            mc_skate_st = _v231_float_or_fail(getattr(mocap_st, "max_foot_skate_mm_per_frame", None), 99.0)
+            mc_hmc_st = _v231_float_or_fail(getattr(mocap_st, "max_hmc_torque_nm", None), 99.0)
+            mc_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            mc_rmse_cap_st = 0.35 if mc_mode_b_st else 0.50
+            mc_skate_cap_st = 1.0 if mc_mode_b_st else 2.0
+            mc_mod_st = str(getattr(getattr(mocap_st, "primary_modality", None), "value", getattr(mocap_st, "primary_modality", "")) or "").strip().lower()
+            exp_mod_obj = expected_mc.get("modality")
+            exp_mod_str = str(getattr(exp_mod_obj, "value", exp_mod_obj or "")).strip().lower()
+            _valid_mc_modalities = frozenset({
+                "optical_active_vicon",
+                "optical_passive_optitrack",
+                "inertial_imu_xsens",
+                "hybrid_optical_imu",
+                "markerless_depth_volumetric",
+            })
+            mc_min_vis_cams = _v231_int_or_fail(expected_mc.get("min_visible_cams"), 3)
+            mc_mod_incompatible = (
+                mc_mod_st not in _valid_mc_modalities
+                or (exp_mod_str == "optical_active_vicon" and mc_mod_st == "inertial_imu_xsens")
+                or mc_cams_st < max(3, mc_min_vis_cams)
+            )
+            mc_notes_st = " ".join(
+                [str(getattr(mocap_st, "notes", "") or "")]
+                + [str(v) for v in list(getattr(mocap_st, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in mc_scs_st]
+            )
+            mc_legacy_st = [
+                pat.search(mc_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(mc_notes_st)
+            ]
+            if mc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{mc_legacy_st[0]}' detected in master_mocap_capture for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if (
+                not mc_scs_st
+                or not mc_clr_st
+                or not mc_bio_st
+                or mc_cams_st <= 0
+                or mc_fps_st <= 0
+                or (mc_fps_st % 24) != 0
+                or (mc_mode_b_st and mc_fps_st < 120)
+                or mc_holds_st != 0
+                or mc_mod_incompatible
+                or mc_rmse_st <= 0.0
+                or mc_rmse_st > mc_rmse_cap_st + 1e-6
+                or mc_skate_st < 0.0
+                or mc_skate_st > mc_skate_cap_st + 1e-6
+                or mc_hmc_st < 0.0
+                or mc_hmc_st > 1.25 + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_mocap_volume_calibration",
+                    message=(
+                        f"MasterMocapCaptureManifest misaligned for domain '{detected_domain}' "
+                        f"(cleared={mc_clr_st}, bio={mc_bio_st}, cams={mc_cams_st}, fps={mc_fps_st}, holds={mc_holds_st}, "
+                        f"rmse={mc_rmse_st:.4f}mm vs <={mc_rmse_cap_st:.2f}mm, skate={mc_skate_st:.4f} vs <={mc_skate_cap_st:.2f}, "
+                        f"hmc={mc_hmc_st:.4f}Nm vs <=1.25Nm, modality={mc_mod_st} vs profile {exp_mod_str})."
+                    ),
+                    suggested_fix="Calibrate master_mocap_capture via get_domain_mocap_volume_profile() with verified biometric consent, compatible modality, and Mode A/B RMSE/skate/HMC bounds.",
+                ))
+                score -= 1.5
+            elif not mc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_mocap_volume_calibration",
+                    message=(
+                        f"Motion Capture Volume calibrated for '{detected_domain}' "
+                        f"(modality={mc_mod_st}, cams={mc_cams_st}, fps={mc_fps_st}, rmse={mc_rmse_st:.4f}mm, skate={mc_skate_st:.4f}mm/f)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "primary_modality": mc_mod_st,
+                        "expected_modality": exp_mod_str,
+                        "total_cameras": mc_cams_st,
+                        "capture_fps": mc_fps_st,
+                        "max_triangulation_rmse_mm": mc_rmse_st,
+                        "max_foot_skate_mm_per_frame": mc_skate_st,
+                        "max_hmc_torque_nm": mc_hmc_st,
+                        "mocap_capture_cleared": mc_clr_st,
                     },
                 ))
 
@@ -16222,6 +17344,54 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Meteorological Tracking & Magic-Hour Forecast HUD verified (#btn-meteorological-animatic / #modal-meteorological-forecast / #solar-ephemeris-svg / Command Palette 'meteorologicalforecast' / [Shift+F6]).",
                             ))
 
+                    # PM-FEAT-069 RF Spectrum Coordination & Genlock/PTP Sync HUD [Shift+F7] check
+                    if 'id="btn-rf-spectrum-animatic"' in html_content or any(m in html_content for m in ("modal-rf-spectrum", "rf-spectrum-imd3-svg")):
+                        has_rf_hud = (
+                            'id="modal-rf-spectrum"' in html_content
+                            and 'id="btn-rf-spectrum-animatic"' in html_content
+                            and 'id="rf-spectrum-imd3-svg"' in html_content
+                            and ("id: 'rfspectrumsync'" in html_content or "'rfspectrumsync'" in html_content or '"rfspectrumsync"' in html_content)
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV235RfSpectrumHUD""", html_content))
+                        )
+                        if not has_rf_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_rf_spectrum_hud",
+                                message="Compiled storyboard HTML lacks complete RF Spectrum & Genlock Sync HUD controls (#modal-rf-spectrum, #btn-rf-spectrum-animatic, #rf-spectrum-imd3-svg, Command Palette 'rfspectrumsync', 'Shift+F7' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-rf-spectrum, #btn-rf-spectrum-animatic [Shift+F7], #rf-spectrum-imd3-svg, and Command Palette 'rfspectrumsync'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_rf_spectrum_hud",
+                                message="RF Spectrum Coordination & Genlock Sync HUD verified (#btn-rf-spectrum-animatic / #modal-rf-spectrum / #rf-spectrum-imd3-svg / Command Palette 'rfspectrumsync' / [Shift+F7]).",
+                            ))
+
+                    # PM-FEAT-070 Motion Capture Volume & Skeletal Retargeting HUD [Shift+F8] check
+                    if 'id="btn-mocap-volume-animatic"' in html_content or any(m in html_content for m in ("modal-mocap-volume", "mocap-volume-svg")):
+                        has_mc_hud = (
+                            'id="modal-mocap-volume"' in html_content
+                            and 'id="btn-mocap-volume-animatic"' in html_content
+                            and 'id="mocap-volume-svg"' in html_content
+                            and ("id: 'mocapvolume'" in html_content or "'mocapvolume'" in html_content or '"mocapvolume"' in html_content)
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV235MocapVolumeHUD""", html_content))
+                        )
+                        if not has_mc_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_mocap_volume_hud",
+                                message="Compiled storyboard HTML lacks complete Motion Capture Volume HUD controls (#modal-mocap-volume, #btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', 'Shift+F8' hotkey).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-mocap-volume, #btn-mocap-volume-animatic [Shift+F8], #mocap-volume-svg, and Command Palette 'mocapvolume'.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_mocap_volume_hud",
+                                message="Motion Capture Volume & Skeletal Retargeting HUD verified (#btn-mocap-volume-animatic / #modal-mocap-volume / #mocap-volume-svg / Command Palette 'mocapvolume' / [Shift+F8]).",
+                            ))
+
                     if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
                         findings.append(CouncilFinding(
                             severity=CouncilFindingSeverity.INFO,
@@ -16465,6 +17635,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-volumetric-scan", ("_closeRegisteredHudModals", "v233VolumetricScanOpen", "toggleV233VolumetricScanHUD", "modal-volumetric-scan")),
                             ("modal-underwater-marine", ("_closeRegisteredHudModals", "v234UnderwaterMarineOpen", "toggleV234UnderwaterMarineHUD", "modal-underwater-marine")),
                             ("modal-meteorological-forecast", ("_closeRegisteredHudModals", "v234MeteorologicalForecastOpen", "toggleV234MeteorologicalForecastHUD", "modal-meteorological-forecast")),
+                            ("modal-rf-spectrum", ("_closeRegisteredHudModals", "v235RfSpectrumOpen", "toggleV235RfSpectrumHUD", "modal-rf-spectrum")),
+                            ("modal-mocap-volume", ("_closeRegisteredHudModals", "v235MocapVolumeOpen", "toggleV235MocapVolumeHUD", "modal-mocap-volume")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -16476,9 +17648,42 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 severity=CouncilFindingSeverity.LOW,
                                 category="animatic_escape_dismissal",
                                 message=f"Escape key handler does not dismiss open panels: {', '.join(missing_esc)}.",
-                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.17 HUDs and modals in global keydown handler.",
+                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.35 HUDs and modals in global keydown handler.",
                             ))
                             score -= 0.5
+
+                        # Explicit modal-registration check for v2.35 modals so _closeRegisteredHudModals cannot mask unregistered panels
+                        if "registerHudModal" in html_content:
+                            v235_init_body = _extract_js_function_body(html_content, "initV235HUDs") or ""
+                            unregistered_v235: list[str] = []
+                            for v235_modal_id in ("modal-rf-spectrum", "modal-mocap-volume"):
+                                if f'id="{v235_modal_id}"' in html_content:
+                                    in_init_reg = (
+                                        (f"'{v235_modal_id}'" in v235_init_body or f'"{v235_modal_id}"' in v235_init_body)
+                                        and "registerHudModal(" in v235_init_body
+                                    )
+                                    in_direct_reg = bool(
+                                        re.search(
+                                            rf"registerHudModal\s*\([\s\S]{{0,240}}['\"]{re.escape(v235_modal_id)}['\"]",
+                                            html_content,
+                                        )
+                                    )
+                                    if not (in_init_reg or in_direct_reg):
+                                        unregistered_v235.append(v235_modal_id)
+                            if unregistered_v235:
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category="animatic_v235_modal_registration",
+                                    message=f"v2.35 HUD modal(s) rendered in DOM without explicit registerHudModal() registration: {', '.join(unregistered_v235)}.",
+                                    suggested_fix="Register #modal-rf-spectrum and #modal-mocap-volume via window.registerHudModal() inside initV235HUDs() for modal isolation & Escape dismissal.",
+                                ))
+                                score -= 0.5
+                            elif any(f'id="{mid}"' in html_content for mid in ("modal-rf-spectrum", "modal-mocap-volume")):
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category="animatic_v235_modal_registration",
+                                    message="Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
+                                ))
 
                     # Verify real AICP bid values in HUD match bible.master_aicp_bid
                     aicp_bid = getattr(bible, "master_aicp_bid", None)
@@ -17048,76 +18253,279 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # Verify PM-FEAT-065..070 UX telemetry with fail-closed finite-float bounds
+        ux_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+
         pic_car_ux = getattr(bible, "master_picture_car", None)
         if pic_car_ux is not None:
             pc_clr = bool(getattr(pic_car_ux, "picture_car_cleared", False))
-            if not pc_clr:
+            pc_itc = bool(getattr(pic_car_ux, "itc_clearance_passed", False))
+            pc_scs = list(getattr(pic_car_ux, "scene_specs", None) or [])
+            pc_mu = _v231_float_or_fail(getattr(pic_car_ux, "min_effective_mu", None), -1.0)
+            pc_spd = _v231_float_or_fail(getattr(pic_car_ux, "convoy_max_speed_mps", None), -1.0)
+            pc_brk = _v231_float_or_fail(getattr(pic_car_ux, "max_braking_distance_m", None), -1.0)
+            pc_pay = _v231_float_or_fail(getattr(pic_car_ux, "trailer_payload_kg", None), -1.0)
+            if (
+                not pc_clr
+                or not pc_itc
+                or not pc_scs
+                or pc_mu < 0.30
+                or pc_mu > 1.20
+                or pc_spd < 0.0
+                or pc_brk < 0.0
+                or pc_pay < 0.0
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.MEDIUM,
                     category="ux_picture_car_readiness",
-                    message="Picture Car Fleet UX telemetry flagged issue (cleared=False).",
-                    suggested_fix="Ensure picture_car_cleared=True.",
+                    message=(
+                        f"Picture Car Fleet UX telemetry flagged issue (cleared={pc_clr}, itc={pc_itc}, "
+                        f"scenes={len(pc_scs)}, mu={pc_mu:.3f}, speed={pc_spd:.2f}m/s, brake={pc_brk:.2f}m, payload={pc_pay:.1f}kg)."
+                    ),
+                    suggested_fix="Ensure picture_car_cleared=True, itc_clearance_passed=True, and valid finite friction/braking/payload telemetry.",
                 ))
                 score -= 1.0
             else:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_picture_car_readiness",
-                    message="Picture Car Fleet UX telemetry verified.",
+                    message=(
+                        f"Picture Car Fleet UX telemetry verified (scenes={len(pc_scs)}, mu={pc_mu:.3f}, "
+                        f"speed={pc_spd:.1f}m/s, brake={pc_brk:.1f}m)."
+                    ),
                 ))
-                
+
         vol_scan_ux = getattr(bible, "master_volumetric_scan", None)
         if vol_scan_ux is not None:
             vs_clr = bool(getattr(vol_scan_ux, "volumetric_scan_cleared", False))
-            if not vs_clr:
+            vs_xpol = bool(getattr(vol_scan_ux, "cross_polarized_verified", False))
+            vs_scs = list(getattr(vol_scan_ux, "scene_specs", None) or [])
+            vs_dens = _v231_float_or_fail(getattr(vol_scan_ux, "lidar_mean_density_m2", None), -1.0)
+            vs_ovlp = _v231_float_or_fail(getattr(vol_scan_ux, "photogrammetry_overlap_pct", None), -1.0)
+            vs_rmse = _v231_float_or_fail(getattr(vol_scan_ux, "lidar_max_rmse_mm", None), 99.0)
+            vs_rmse_cap = 2.0 if ux_mode_b else 3.5
+            if (
+                not vs_clr
+                or not vs_xpol
+                or not vs_scs
+                or vs_dens <= 0.0
+                or vs_ovlp < 75.0
+                or vs_ovlp > 100.0
+                or vs_rmse <= 0.0
+                or vs_rmse > vs_rmse_cap + 1e-6
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.MEDIUM,
                     category="ux_volumetric_scan_readiness",
-                    message="Volumetric Scan UX telemetry flagged issue (cleared=False).",
-                    suggested_fix="Ensure volumetric_scan_cleared=True.",
+                    message=(
+                        f"Volumetric Scan UX telemetry flagged issue (cleared={vs_clr}, xpol={vs_xpol}, "
+                        f"scenes={len(vs_scs)}, density={vs_dens:.1f}/m2, overlap={vs_ovlp:.1f}%, "
+                        f"rmse={vs_rmse:.2f}mm vs cap {vs_rmse_cap:.1f}mm)."
+                    ),
+                    suggested_fix="Ensure volumetric_scan_cleared=True, cross_polarized_verified=True, overlap >=75%, and RMSE within mode cap.",
                 ))
                 score -= 1.0
             else:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_volumetric_scan_readiness",
-                    message="Volumetric Scan UX telemetry verified.",
+                    message=(
+                        f"Volumetric Scan UX telemetry verified (scenes={len(vs_scs)}, density={vs_dens:.0f}/m2, "
+                        f"overlap={vs_ovlp:.1f}%, rmse={vs_rmse:.2f}mm)."
+                    ),
                 ))
 
         uw_ux = getattr(bible, "master_underwater_marine", None)
         if uw_ux is not None:
             uw_clr = bool(getattr(uw_ux, "underwater_marine_cleared", False))
-            if not uw_clr:
+            uw_holds = int(getattr(uw_ux, "open_safety_holds", 0) or 0)
+            uw_scs = list(getattr(uw_ux, "scene_specs", None) or [])
+            uw_depth = _v231_float_or_fail(getattr(uw_ux, "max_depth_m", None), -1.0)
+            uw_rating = _v231_float_or_fail(getattr(uw_ux, "housing_depth_rating_m", None), -1.0)
+            uw_bar = _v231_float_or_fail(getattr(uw_ux, "max_hydrostatic_pressure_bar", None), -1.0)
+            uw_alpha = _v231_float_or_fail(getattr(uw_ux, "water_attenuation_alpha", None), -1.0)
+            uw_trans = _v231_float_or_fail(getattr(uw_ux, "min_light_transmission_pct", None), -1.0)
+            uw_red = _v231_float_or_fail(getattr(uw_ux, "red_compensation_stops", None), -1.0)
+            if (
+                not uw_clr
+                or uw_holds > 0
+                or not uw_scs
+                or uw_depth < 0.0
+                or uw_rating <= 0.0
+                or uw_rating < uw_depth
+                or uw_bar < 1.0
+                or uw_alpha < 0.0
+                or uw_trans <= 0.0
+                or uw_trans > 100.0
+                or uw_red < 0.0
+                or uw_red > 6.0
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.MEDIUM,
                     category="ux_underwater_marine_readiness",
-                    message="Underwater Marine UX telemetry flagged issue (cleared=False).",
-                    suggested_fix="Ensure underwater_marine_cleared=True.",
+                    message=(
+                        f"Underwater Marine UX telemetry flagged issue (cleared={uw_clr}, holds={uw_holds}, "
+                        f"depth={uw_depth:.2f}m/rating={uw_rating:.2f}m, bar={uw_bar:.3f}, trans={uw_trans:.2f}%, red={uw_red:.2f}EV)."
+                    ),
+                    suggested_fix="Ensure underwater_marine_cleared=True, 0 safety holds, housing_depth_rating_m >= max_depth_m, and finite optical/pressure metrics.",
                 ))
                 score -= 1.0
             else:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_underwater_marine_readiness",
-                    message="Underwater Marine UX telemetry verified.",
+                    message=(
+                        f"Underwater Marine UX telemetry verified (scenes={len(uw_scs)}, depth={uw_depth:.2f}m/{uw_rating:.1f}m, "
+                        f"bar={uw_bar:.3f}, trans={uw_trans:.1f}%)."
+                    ),
                 ))
 
         meteo_ux = getattr(bible, "master_meteorological_forecast", None)
         if meteo_ux is not None:
             meteo_clr = bool(getattr(meteo_ux, "meteorological_cleared", False))
-            if not meteo_clr:
+            meteo_gng = str(getattr(meteo_ux, "weather_go_no_go", "") or "").upper()
+            meteo_ltg = bool(getattr(meteo_ux, "lightning_strike_risk", False))
+            meteo_scs = list(getattr(meteo_ux, "scene_specs", None) or [])
+            meteo_gust = _v231_float_or_fail(getattr(meteo_ux, "max_wind_gust_mps", None), 999.0)
+            meteo_mh = _v231_float_or_fail(getattr(meteo_ux, "magic_hour_duration_min", None), -1.0)
+            meteo_cct = _v231_float_or_fail(getattr(meteo_ux, "effective_cct_kelvin", None), -1.0)
+            meteo_cloud = _v231_float_or_fail(getattr(meteo_ux, "cloud_cover_pct", None), -1.0)
+            meteo_delay = _v231_float_or_fail(getattr(meteo_ux, "weather_delay_risk_pct", None), -1.0)
+            if (
+                not meteo_clr
+                or meteo_gng != "GO"
+                or meteo_ltg
+                or not meteo_scs
+                or meteo_gust < 0.0
+                or meteo_gust > 15.0
+                or meteo_mh <= 0.0
+                or meteo_cct < 1800.0
+                or meteo_cct > 12000.0
+                or meteo_cloud < 0.0
+                or meteo_cloud > 100.0
+                or meteo_delay < 0.0
+                or meteo_delay > 100.0
+            ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.MEDIUM,
                     category="ux_meteorological_forecast_readiness",
-                    message="Meteorological Forecast UX telemetry flagged issue (cleared=False).",
-                    suggested_fix="Ensure meteorological_cleared=True.",
+                    message=(
+                        f"Meteorological Forecast UX telemetry flagged issue (cleared={meteo_clr}, go_no_go={meteo_gng}, "
+                        f"gust={meteo_gust:.1f}m/s, magic_hr={meteo_mh:.1f}m, cct={meteo_cct:.0f}K, lightning={meteo_ltg})."
+                    ),
+                    suggested_fix="Ensure meteorological_cleared=True, weather_go_no_go='GO', no lightning risk, and finite microclimate metrics.",
                 ))
                 score -= 1.0
             else:
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
                     category="ux_meteorological_forecast_readiness",
-                    message="Meteorological Forecast UX telemetry verified.",
+                    message=(
+                        f"Meteorological Forecast UX telemetry verified (scenes={len(meteo_scs)}, gust={meteo_gust:.1f}m/s, "
+                        f"magic_hr={meteo_mh:.1f}m, cct={meteo_cct:.0f}K)."
+                    ),
+                ))
+
+        rf_ux = getattr(bible, "master_rf_spectrum", None)
+        if rf_ux is not None:
+            rf_clr_ux = bool(getattr(rf_ux, "rf_spectrum_cleared", False))
+            rf_fcc_ux = bool(getattr(rf_ux, "fcc_band_compliant", False))
+            rf_scs_ux = list(getattr(rf_ux, "scene_specs", None) or [])
+            rf_ch_ux = _v231_int_or_fail(getattr(rf_ux, "total_rf_channels", None), -1)
+            rf_imd3_ux = _v231_int_or_fail(getattr(rf_ux, "imd3_collisions_count", None), 99)
+            rf_holds_ux = _v231_int_or_fail(getattr(rf_ux, "open_rf_holds", None), 99)
+            rf_fade_ux = _v231_float_or_fail(getattr(rf_ux, "min_fade_margin_db", None), -99.0)
+            rf_drift_ux = _v231_float_or_fail(getattr(rf_ux, "max_projected_drift_frames", None), 99.0)
+            rf_sync_ux = str(getattr(getattr(rf_ux, "sync_source", None), "value", getattr(rf_ux, "sync_source", "")) or "").strip().lower()
+            rf_fade_min_ux = 20.0 if ux_mode_b else 15.0
+            rf_drift_cap_ux = 0.10 if ux_mode_b else 0.50
+            if (
+                not rf_clr_ux
+                or not rf_fcc_ux
+                or not rf_scs_ux
+                or rf_ch_ux <= 0
+                or rf_imd3_ux != 0
+                or rf_holds_ux != 0
+                or (ux_mode_b and rf_sync_ux == "free_run_internal")
+                or rf_fade_ux < rf_fade_min_ux - 1e-6
+                or rf_drift_ux < 0.0
+                or rf_drift_ux > rf_drift_cap_ux + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_rf_spectrum_readiness",
+                    message=(
+                        f"RF Spectrum & Genlock UX telemetry flagged issue (cleared={rf_clr_ux}, fcc={rf_fcc_ux}, "
+                        f"ch={rf_ch_ux}, imd3={rf_imd3_ux}, holds={rf_holds_ux}, sync={rf_sync_ux}, "
+                        f"fade={rf_fade_ux:.2f}dB vs >={rf_fade_min_ux:.1f}dB, drift={rf_drift_ux:.4f}f vs <={rf_drift_cap_ux:.2f}f)."
+                    ),
+                    suggested_fix="Ensure rf_spectrum_cleared=True, fcc_band_compliant=True, 0 IMD3 collisions, non-free-run Mode B sync, and mode-safe fade/drift bounds.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_rf_spectrum_readiness",
+                    message=(
+                        f"RF Spectrum & Genlock UX telemetry verified (ch={rf_ch_ux}, imd3={rf_imd3_ux}, "
+                        f"sync={rf_sync_ux}, fade={rf_fade_ux:.1f}dB, drift={rf_drift_ux:.4f}f)."
+                    ),
+                ))
+
+        mocap_ux = getattr(bible, "master_mocap_capture", None)
+        if mocap_ux is not None:
+            mc_clr_ux = bool(
+                getattr(
+                    mocap_ux,
+                    "mocap_capture_cleared",
+                    getattr(mocap_ux, "mocap_volume_cleared", False),
+                )
+            )
+            mc_bio_ux = bool(getattr(mocap_ux, "all_biometric_consents_verified", False))
+            mc_scs_ux = list(getattr(mocap_ux, "scene_specs", None) or [])
+            mc_cams_ux = _v231_int_or_fail(getattr(mocap_ux, "total_cameras", None), -1)
+            mc_fps_ux = _v231_int_or_fail(getattr(mocap_ux, "capture_fps", None), -1)
+            mc_holds_ux = _v231_int_or_fail(getattr(mocap_ux, "open_mocap_holds", None), 99)
+            mc_rmse_ux = _v231_float_or_fail(getattr(mocap_ux, "max_triangulation_rmse_mm", None), 99.0)
+            mc_skate_ux = _v231_float_or_fail(getattr(mocap_ux, "max_foot_skate_mm_per_frame", None), 99.0)
+            mc_hmc_ux = _v231_float_or_fail(getattr(mocap_ux, "max_hmc_torque_nm", None), 99.0)
+            mc_rmse_cap_ux = 0.35 if ux_mode_b else 0.50
+            mc_skate_cap_ux = 1.0 if ux_mode_b else 2.0
+            if (
+                not mc_clr_ux
+                or not mc_bio_ux
+                or not mc_scs_ux
+                or mc_cams_ux <= 0
+                or mc_fps_ux <= 0
+                or (mc_fps_ux % 24) != 0
+                or (ux_mode_b and mc_fps_ux < 120)
+                or mc_holds_ux != 0
+                or mc_rmse_ux <= 0.0
+                or mc_rmse_ux > mc_rmse_cap_ux + 1e-6
+                or mc_skate_ux < 0.0
+                or mc_skate_ux > mc_skate_cap_ux + 1e-6
+                or mc_hmc_ux < 0.0
+                or mc_hmc_ux > 1.25 + 1e-6
+            ):
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_mocap_volume_readiness",
+                    message=(
+                        f"Motion Capture Volume UX telemetry flagged issue (cleared={mc_clr_ux}, bio={mc_bio_ux}, "
+                        f"cams={mc_cams_ux}, fps={mc_fps_ux}, holds={mc_holds_ux}, rmse={mc_rmse_ux:.4f}mm vs <={mc_rmse_cap_ux:.2f}mm, "
+                        f"skate={mc_skate_ux:.4f} vs <={mc_skate_cap_ux:.2f}, hmc={mc_hmc_ux:.4f}Nm vs <=1.25Nm)."
+                    ),
+                    suggested_fix="Ensure mocap_capture_cleared=True, all_biometric_consents_verified=True, 24fps-divisible capture_fps, and mode-safe RMSE/skate/HMC bounds.",
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_mocap_volume_readiness",
+                    message=(
+                        f"Motion Capture Volume UX telemetry verified (cams={mc_cams_ux}, fps={mc_fps_ux}, "
+                        f"rmse={mc_rmse_ux:.4f}mm, skate={mc_skate_ux:.4f}mm/f, hmc={mc_hmc_ux:.4f}Nm)."
+                    ),
                 ))
 
         score = max(0.0, min(25.0, round(score, 2)))

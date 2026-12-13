@@ -363,6 +363,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "solar_ephemeris_tracking.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
     "atmospheric_effects_log.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
     "magic_hour_schedule.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-069: RF Spectrum Coordination, Wireless Intercom & Genlock Timecode Sync
+    "rf_spectrum_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "rf_frequency_coordination.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "genlock_sync_topology.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "rf_coordination_brief.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-070: Motion Capture Volume, Optical Tracking & Skeleton Retargeting
+    "mocap_volume_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "skeleton_retarget_rig.bvh": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "mocap_marker_calibration.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "mocap_stage_tech_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -407,10 +417,15 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "power_dmx_sustainability", "dmx512_universe_patch", "power_load_phase_schedule",
             "equipment_rental_", "camera_ge_", "truck_pack_", "sku_dimensional_",
             "rigging_load_", "sfx_cue_", "insert_trailer_",
+            "underwater_", "hydrodynamic_", "meteorological_",
+            "solar_ephemeris_", "atmospheric_effects_",
+            "genlock_", "mocap_marker_",
         )
     ):
         if "ad_script" in name or "foley" in name:
             return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
+        if "underwater_housing_" in name:
+            return VaultDepartmentEnum.LEGAL_SAFETY_QC
         return VaultDepartmentEnum.CAMERA_OPTICS_VP
 
     if any(
@@ -421,6 +436,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "foley_me_manifest", "foley_cue_sheet", "foley", "daw_track_sheet",
             "me_international_qc_report",
             "audio_aaf_", "pro_tools_", "audio_turnover_",
+            "rf_spectrum_", "rf_frequency_", "rf_coordination_",
         )
     ) and "invoice" not in name:
         return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
@@ -445,6 +461,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "cashflow_ledger_", "tax_incentive_",
             "stunt_sfx_", "stunt_coordinator_",
             "picture_car_", "convoy_spacing_", "rolling_roadblock_",
+            "diver_safety_", "underwater_housing_", "magic_hour_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -477,6 +494,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "saliency_fixation_",
             "storyboard_layer", "layer_matte_", "layer_split_",
             "volumetric_scan_", "point_cloud_", "cross_polarized_", "digital_double_",
+            "mocap_", "skeleton_retarget_", ".bvh",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR
@@ -520,6 +538,7 @@ def _guess_mime_type(filename: Union[str, Path]) -> str:
         ".mtl": "text/plain",
         ".iif": "text/tab-separated-values",
         ".ics": "text/calendar",
+        ".bvh": "text/plain",
     }
     if ext in custom:
         return custom[ext]

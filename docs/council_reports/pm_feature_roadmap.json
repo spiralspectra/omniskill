@@ -1,6 +1,6 @@
 {
-  "version": "2.34.0",
-  "timestamp": "2026-12-12T11:59:24.871516+00:00",
+  "version": "2.35.0",
+  "timestamp": "2026-12-13T13:22:10.205756+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1350,6 +1350,52 @@
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-069",
+      "title": "On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Master Clock Sync Engine",
+      "problem_statement": "Production sound mixers, DITs, wireless FIZ technicians, and virtual-production video engineers lack a deterministic Friis RF link-budget fade-margin engine, 2-tone and 3-tone third-order intermodulation (IMD3) collision detector, FCC Part 74 600 MHz prohibited-band (608-698 MHz) legal gate, and Mode A vs Mode B IEEE 1588 PTP (SMPTE ST 2059) / Tri-Level Genlock clock-drift verifier.",
+      "proposed_solution": "Implement RfBandClassEnum, GenlockSyncSourceEnum, RfClearanceStatusEnum, RfChannelAssignmentSpec, GenlockClockSpec, SceneRfSpectrumSpec, and MasterRfSpectrumManifest schemas (master_rf_spectrum / scene.rf_spectrum_spec); omni_director.tools.rf_spectrum_sync (compute_rf_link_margin_db, detect_imd3_collisions, is_fcc_part74_legal_freq, compute_genlock_drift_frames, compile_rf_spectrum_manifest, export_rf_spectrum_bundle exporting rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, and rf_coordination_brief.md); 6-domain calibration via get_domain_rf_spectrum_profile(); [RF_SPECTRUM: ...] prompt stripping & compliance; OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK; and the Dark-Room Cinema Animatic v2.35.0 RF Spectrum & Genlock HUD (#modal-rf-spectrum, #btn-rf-spectrum-animatic, #rf-spectrum-imd3-svg, Command Palette 'rfspectrumsync', hotkey 'Shift+F7').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/rf_spectrum_sync.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v235.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-070",
+      "title": "Motion Capture Optical Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline",
+      "problem_statement": "MoCap supervisors, creature/character TDs, and performance-capture producers lack a deterministic multi-view optical triangulation RMSE calculator, Mode A vs Mode B retargeted foot-skate velocity gate, Head-Mounted Camera (HMC) cervical spine torque safety validator (<=1.25 Nm), Nyquist & 24fps editorial divisibility sampling verifier, biometric likeness consent interlock, and .bvh rig exporter.",
+      "proposed_solution": "Implement MocapModalityEnum, FacialRigStandardEnum, MocapClearanceStatusEnum, MocapVolumeGeometrySpec, SkeletalRetargetSpec, SceneMocapCaptureSpec, and MasterMocapCaptureManifest schemas (master_mocap_capture / scene.mocap_capture_spec); omni_director.tools.mocap_performance_capture (compute_mocap_triangulation_rmse_mm, compute_foot_skate_mm_per_frame, compute_hmc_cervical_torque_nm, evaluate_mocap_sampling_rate, compile_mocap_capture_manifest, export_mocap_capture_bundle exporting mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, and mocap_stage_tech_brief.md); 6-domain calibration via get_domain_mocap_volume_profile(); [MOCAP_VOLUME: ...] prompt stripping & compliance; OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC; and the Dark-Room Cinema Animatic v2.35.0 Motion Capture Volume HUD (#modal-mocap-volume, #btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', hotkey 'Shift+F8').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/mocap_performance_capture.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v235.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
         "omni_director/__init__.py"
       ],
       "priority": "P0",

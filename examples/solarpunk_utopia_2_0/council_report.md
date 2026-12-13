@@ -1,6 +1,6 @@
 # Product Council Audit Report: Solarpunk Architectural Sanctuary Featur
 
-**Version**: 2.34.0 | **Timestamp**: `2026-12-12T11:59:32.800485+00:00`
+**Version**: 2.35.0 | **Timestamp**: `2026-12-13T13:22:18.881164+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 100 | FDE review completed with score 25.0/25.0. 100 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 81 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 62 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 113 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 106 | FDE review completed with score 25.0/25.0. 106 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 85 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 64 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 119 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -73,6 +73,8 @@
 - [INFO] **post_schedule_cpm_delivery**: Post-Production CPM Finishing Schedule deliverables verified on disk: post_schedule_manifest.json, post_critical_path_gantt.csv, finishing_suite_bookings.ics, post_production_calendar.md.
 - [INFO] **underwater_marine_delivery**: Underwater Cinematography & Marine Logistics deliverables verified on disk: underwater_marine_manifest.json, hydrodynamic_light_absorption.csv, diver_safety_roster.csv, underwater_housing_spec.md.
 - [INFO] **meteorological_forecast_delivery**: Meteorological Tracking & Magic-Hour Forecast deliverables verified on disk: meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, magic_hour_schedule.md.
+- [INFO] **rf_spectrum_delivery**: RF Spectrum Coordination & Genlock deliverables verified on disk: rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, rf_coordination_brief.md.
+- [INFO] **mocap_volume_delivery**: Motion Capture Volume & Skeletal Retargeting deliverables verified on disk: mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, mocap_stage_tech_brief.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (2 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 2 scenes, manifest_signed=True).
@@ -84,14 +86,14 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (2 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=4).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (2 cues, max_wpm=120.0, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=c3cd575766c4..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=6a285d77e5ee..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **video_model_matrix_compliance**: Video model verified as gemini-omni-1.1-flash-preview.
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (2 job(s), 2026 Model Matrix compliant, overall_qa_score=96.7, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-a069576b42, 10 board(s), domain=architectural_sanctuary).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-07cd581ff9f3, assets=12 with 64-char SHA-256 digests, cpls=8).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=2, scene_profiles=2, monotonic_keyframes=8).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-7675b27d, scene_scopes=2, mean_dE2000=0.31).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-cfc845cf, oxum=897309.258, entries=258 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-48085db2, oxum=926288.266, entries=266 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Architectural Sanctuary Sanctuary, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=27, min_clearance=2.37m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=2, rmse_px=0.292, solve_passed=True).
@@ -116,6 +118,10 @@
 - [INFO] **attention_saliency_schema**: MasterAttentionSaliencyManifest verified (scenes=2, hook=85.8, brand_fix=28.5%, clutter=35.0, abcd=89.1, cleared=True).
 - [INFO] **storyboard_layers_schema**: MasterStoryboardLayersManifest verified (model=gemini-3-pro-image, planes=10, alpha=94.6, halo=0.76%, parallax=3.96%/s, cleared=True).
 - [INFO] **post_schedule_cpm_schema**: MasterPostScheduleCpmManifest verified (tasks=12, crit=9, makespan=65.0h/144.0h, buffer=+79.0h, cleared=True).
+- [INFO] **underwater_marine_schema**: MasterUnderwaterMarineManifest verified (scenes=2, depth=0.50m/5.0m, bar=1.062).
+- [INFO] **meteorological_forecast_schema**: MasterMeteorologicalManifest verified (scenes=2, gust=4.0m/s, magic_hr=34.0m, cct=3400K).
+- [INFO] **rf_spectrum_schema**: MasterRfSpectrumManifest verified (ch=14, imd3=0, sync=ambient_lockit_tcxo, fade=28.3dB, drift=0.1555f, cleared=True).
+- [INFO] **mocap_volume_schema**: MasterMocapCaptureManifest verified (cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f, hmc=0.0000Nm, cleared=True).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -142,7 +148,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=220.0 Mbps <= 250.0 Mbps, assets=12, cpls=8).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=3.00, EV jump ceiling=0.70 stops, mean_dE2000=0.31).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-cfc845cf, oxum=897309.258, artifacts=258).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-48085db2, oxum=926288.266, artifacts=266).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Architectural Sanctuary Sanctuary, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=29.8<=36.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=27, min_clearance=2.37m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=2, rmse_px=0.292, solve_passed=True).
@@ -175,10 +181,14 @@
 - [INFO] **otio_chk21_attention_saliency_coherence**: OTIO CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME coherence check passed.
 - [INFO] **storyboard_layers_schema_compliance**: Nano Banana Multi-Layer Storyboard contract verified (model=gemini-3-pro-image, planes=10, alpha=94.6, halo=0.76%, parallax=3.96%/s, z_mono=True).
 - [INFO] **post_schedule_cpm_schema_compliance**: Post-Production CPM Finishing Schedule contract verified (tasks=12, crit=9, makespan=65.0h/144.0h, buffer=+79.0h).
-- [INFO] **underwater_marine_schema_compliance**: MasterUnderwaterMarineManifest verified (scenes=2, cleared=True, max_depth=0.5m).
-- [INFO] **meteorological_forecast_schema_compliance**: MasterMeteorologicalManifest verified (scenes=2, cleared=True, status=GO).
+- [INFO] **underwater_marine_schema_compliance**: MasterUnderwaterMarineManifest verified (scenes=2, cleared=True, max_depth=0.50m, bar=1.062).
+- [INFO] **meteorological_forecast_schema_compliance**: MasterMeteorologicalManifest verified (scenes=2, cleared=True, status=GO, gust=4.0m/s).
+- [INFO] **rf_spectrum_schema_compliance**: MasterRfSpectrumManifest verified (scenes=2, ch=14, sync=ambient_lockit_tcxo, fade=28.3dB, imd3=0, drift=0.1555f).
+- [INFO] **mocap_volume_schema_compliance**: MasterMocapCaptureManifest verified (scenes=2, cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f, hmc=0.0000Nm).
 - [INFO] **otio_chk22_storyboard_layers_coherence**: OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.
 - [INFO] **otio_chk23_post_schedule_cpm_coherence**: OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.
+- [INFO] **otio_chk28_rf_spectrum_coherence**: OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK coherence check passed.
+- [INFO] **otio_chk29_mocap_volume_coherence**: OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 2 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 2 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 2 scene(s).
@@ -235,7 +245,7 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'architectural_sanctuary' (profile=ST_2067_21_App2E, cpls=8, deduplicated_picture_reuse_pct=87.5%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'architectural_sanctuary' (register=BASS, music_duck=-7.5 dB, ad_ducking_kfs=8).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'architectural_sanctuary' (std=rec709_24, dE2000<=3.00, EV<=0.70).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-11).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-12).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=2.37m >= 1.00m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'architectural_sanctuary' (shutter=standard_cmos_7ms, rmse=0.292px <= 0.65px).
@@ -260,8 +270,10 @@
 - [INFO] **domain_attention_saliency_calibration**: Creative Attention & Visual Saliency calibrated for 'architectural_sanctuary' (platform=cinema_preroll, hook=85.8, brand_fix=28.5%, clutter=35.0, abcd=89.1).
 - [INFO] **domain_storyboard_layers_calibration**: Multi-Layer Storyboard Decomposition calibrated for 'architectural_sanctuary' (model=gemini-3-pro-image, planes=10, alpha=94.6, halo=0.76%, parallax=3.96%/s <= 14.0%/s).
 - [INFO] **domain_post_schedule_calibration**: Post-Production CPM Finishing Schedule calibrated for 'architectural_sanctuary' (makespan=65.0h/144.0h, buffer=+79.0h, crit_tasks=9, suite_cost=$9,293).
-- [INFO] **domain_underwater_marine_calibration**: Underwater Marine Logistics calibrated for 'architectural_sanctuary' (scenes=2, max_depth=0.5m, vessel_required=False).
-- [INFO] **domain_meteorological_calibration**: Meteorological Forecast calibrated for 'architectural_sanctuary' (scenes=2, status=GO).
+- [INFO] **domain_underwater_marine_calibration**: Underwater Marine Logistics calibrated for 'architectural_sanctuary' (scenes=2, max_depth=0.50m, vessel_required=False).
+- [INFO] **domain_meteorological_calibration**: Meteorological Forecast calibrated for 'architectural_sanctuary' (scenes=2, status=GO, gust=4.0m/s, magic_hr=34.0m).
+- [INFO] **domain_rf_spectrum_calibration**: RF Spectrum & Genlock Sync calibrated for 'architectural_sanctuary' (ch=14, fade=28.3dB, imd3=0, drift=0.1555f, sync=ambient_lockit_tcxo).
+- [INFO] **domain_mocap_volume_calibration**: Motion Capture Volume calibrated for 'architectural_sanctuary' (modality=inertial_imu_xsens, cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -325,6 +337,8 @@
 - [INFO] **animatic_post_schedule_cpm_hud**: Post-Production CPM Finishing Schedule HUD verified (#btn-post-schedule-cpm-animatic / #modal-post-schedule-cpm / #post-schedule-cpm-svg / Command Palette 'postschedulecpm' / [F10]).
 - [INFO] **animatic_underwater_marine_hud**: Underwater Cinematography & Marine Logistics HUD verified (#btn-underwater-marine-animatic / #modal-underwater-marine / #underwater-depth-svg / Command Palette 'underwatermarine' / [Shift+F5]).
 - [INFO] **animatic_meteorological_forecast_hud**: Meteorological Tracking & Magic-Hour Forecast HUD verified (#btn-meteorological-animatic / #modal-meteorological-forecast / #solar-ephemeris-svg / Command Palette 'meteorologicalforecast' / [Shift+F6]).
+- [INFO] **animatic_rf_spectrum_hud**: RF Spectrum Coordination & Genlock Sync HUD verified (#btn-rf-spectrum-animatic / #modal-rf-spectrum / #rf-spectrum-imd3-svg / Command Palette 'rfspectrumsync' / [Shift+F7]).
+- [INFO] **animatic_mocap_volume_hud**: Motion Capture Volume & Skeletal Retargeting HUD verified (#btn-mocap-volume-animatic / #modal-mocap-volume / #mocap-volume-svg / Command Palette 'mocapvolume' / [Shift+F8]).
 - [INFO] **animatic_hotkey_registry**: window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.
 - [INFO] **animatic_cross_cutting_badges_palette**: Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.
 - [INFO] **animatic_register_hud_modal**: Cross-cutting registerHudModal registry verified in compiled animatic.
@@ -355,6 +369,8 @@
 - [INFO] **animatic_hotkeys_layers_post_cpm**: Nano Banana Multi-Layer Storyboard & Parallax HUD [F3], Post-Production CPM Finishing Schedule HUD [F10] global keyboard hotkeys verified (v232).
 - [INFO] **animatic_hotkeys_picture_car_volumetric**: Picture Car Fleet & Rolling Roadblock HUD [Shift+F2], Volumetric LiDAR & Digital Double HUD [Shift+F4] global keyboard hotkeys verified (v233).
 - [INFO] **animatic_hotkeys_underwater_meteorology**: Underwater Cinematography & Marine Logistics HUD [Shift+F5], Meteorological Tracking & Magic-Hour Forecast HUD [Shift+F6] global keyboard hotkeys verified (v234).
+- [INFO] **animatic_hotkeys_rf_mocap**: RF Spectrum Coordination & Genlock Sync HUD [Shift+F7], Motion Capture Volume & Retargeting QA HUD [Shift+F8] global keyboard hotkeys verified (v235).
+- [INFO] **animatic_v235_modal_registration**: Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (2/2 >= 30.0px, blocked=0).
 - [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
@@ -374,10 +390,12 @@
 - [INFO] **ux_attention_saliency_readiness**: Creative Attention, Visual Saliency & ABCD UX telemetry verified (fixations=4, hook=85.8, brand_fix=28.5%, clutter=35.0, saccade=0.00).
 - [INFO] **ux_storyboard_layers_readiness**: Multi-Layer Storyboard & Parallax UX telemetry verified (planes=10, alpha=94.6, halo=0.76%, parallax=3.96%/s).
 - [INFO] **ux_post_schedule_cpm_readiness**: Post-Production CPM Finishing Schedule UX telemetry verified (tasks=12, crit=9, makespan=65.0h/144.0h, buffer=+79.0h).
-- [INFO] **ux_picture_car_readiness**: Picture Car Fleet UX telemetry verified.
-- [INFO] **ux_volumetric_scan_readiness**: Volumetric Scan UX telemetry verified.
-- [INFO] **ux_underwater_marine_readiness**: Underwater Marine UX telemetry verified.
-- [INFO] **ux_meteorological_forecast_readiness**: Meteorological Forecast UX telemetry verified.
+- [INFO] **ux_picture_car_readiness**: Picture Car Fleet UX telemetry verified (scenes=2, mu=0.820, speed=7.2m/s, brake=8.7m).
+- [INFO] **ux_volumetric_scan_readiness**: Volumetric Scan UX telemetry verified (scenes=2, density=253333/m2, overlap=79.0%, rmse=1.30mm).
+- [INFO] **ux_underwater_marine_readiness**: Underwater Marine UX telemetry verified (scenes=2, depth=0.50m/5.0m, bar=1.062, trans=97.5%).
+- [INFO] **ux_meteorological_forecast_readiness**: Meteorological Forecast UX telemetry verified (scenes=2, gust=4.0m/s, magic_hr=34.0m, cct=3400K).
+- [INFO] **ux_rf_spectrum_readiness**: RF Spectrum & Genlock UX telemetry verified (ch=14, imd3=0, sync=ambient_lockit_tcxo, fade=28.3dB, drift=0.1555f).
+- [INFO] **ux_mocap_volume_readiness**: Motion Capture Volume UX telemetry verified (cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f, hmc=0.0000Nm).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -453,3 +471,5 @@
 | `PM-FEAT-066` | **P0** | `implemented` | **Volumetric LiDAR Scanning, Photogrammetry & Digital Double Acquisition Engine**: Implement ScanModalityEnum, VolumetricScanStatusEnum, LidarPulseSpec, PhotogrammetryOverlapSpec, DigitalDoubleSpec, SceneVolumetricScanSpec, and MasterVolumetricScanManifest schemas (master_volumetric_scan / scene.volumetric_scan_spec); omni_director.tools.lidar_photogrammetry (compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, evaluate_volumetric_scan_qa, compile_volumetric_scan_manifest, export_volumetric_scan_bundle exporting volumetric_scan_manifest.json, point_cloud_density_matrix.csv, cross_polarized_albedo.md, and digital_double_turnover.csv); 6-domain calibration via get_domain_volumetric_scan_profile(); [VOLUMETRIC_SCAN: ...] prompt stripping & compliance; OTIO CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE; and the Dark-Room Cinema Animatic v2.33.0 Volumetric LiDAR HUD (#modal-volumetric-scan, #btn-volumetric-animatic, #lidar-point-cloud-svg, Command Palette 'volumetricscan', hotkey 'Shift+F4'). | `omni_director/schemas.py`, `omni_director/tools/lidar_photogrammetry.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v233.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 | `PM-FEAT-067` | **P0** | `implemented` | **Underwater Cinematography, Hydrodynamic Light Attenuation & Marine Logistics Engine**: Implement WaterBodyTypeEnum, UnderwaterHousingTypeEnum, DiveSafetyClearanceEnum, UnderwaterOpticsSpec, DiveLogisticsSpec, SceneUnderwaterSpec, and MasterUnderwaterMarineManifest schemas (master_underwater_marine / scene.underwater_marine_spec); omni_director.tools.underwater_marine (compute_beer_lambert_transmission, compute_hydrostatic_pressure_bar, compute_red_compensation_stops, compute_no_decompression_limit_min, evaluate_underwater_safety, compile_underwater_marine_manifest, export_underwater_marine_bundle exporting underwater_marine_manifest.json, hydrodynamic_light_absorption.csv, diver_safety_roster.csv, and underwater_housing_spec.md); 6-domain calibration via get_domain_underwater_marine_profile(); PII/SPI redaction and prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Underwater Marine HUD (#modal-underwater-marine, #btn-underwater-marine-animatic, #underwater-depth-svg, Command Palette 'underwatermarine', hotkey 'Shift+F5'). | `omni_director/schemas.py`, `omni_director/tools/underwater_marine.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_hud_v234.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/__init__.py` |
 | `PM-FEAT-068` | **P0** | `implemented` | **Meteorological Tracking, Microclimate Telemetry & Magic-Hour Forecast Engine**: Implement AtmosphericConditionEnum, MagicHourPhaseEnum, WeatherCoverActionEnum, MicroclimateReadingSpec, MagicHourWindowSpec, SceneMeteorologicalSpec, and MasterMeteorologicalManifest schemas (master_meteorological_forecast / scene.meteorological_spec); omni_director.tools.meteorological_forecast (compute_solar_ephemeris_angles, compute_magic_hour_window_times, evaluate_weather_go_no_go, compile_meteorological_manifest, export_meteorological_bundle exporting meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, and magic_hour_schedule.md); 6-domain calibration via get_domain_meteorological_profile(); prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Meteorological Tracking HUD (#modal-meteorological-forecast, #btn-meteorological-animatic, #solar-ephemeris-svg, Command Palette 'meteorologicalforecast', hotkey 'Shift+F6'). | `omni_director/schemas.py`, `omni_director/tools/meteorological_forecast.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_hud_v234.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/__init__.py` |
+| `PM-FEAT-069` | **P0** | `implemented` | **On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Master Clock Sync Engine**: Implement RfBandClassEnum, GenlockSyncSourceEnum, RfClearanceStatusEnum, RfChannelAssignmentSpec, GenlockClockSpec, SceneRfSpectrumSpec, and MasterRfSpectrumManifest schemas (master_rf_spectrum / scene.rf_spectrum_spec); omni_director.tools.rf_spectrum_sync (compute_rf_link_margin_db, detect_imd3_collisions, is_fcc_part74_legal_freq, compute_genlock_drift_frames, compile_rf_spectrum_manifest, export_rf_spectrum_bundle exporting rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, and rf_coordination_brief.md); 6-domain calibration via get_domain_rf_spectrum_profile(); [RF_SPECTRUM: ...] prompt stripping & compliance; OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK; and the Dark-Room Cinema Animatic v2.35.0 RF Spectrum & Genlock HUD (#modal-rf-spectrum, #btn-rf-spectrum-animatic, #rf-spectrum-imd3-svg, Command Palette 'rfspectrumsync', hotkey 'Shift+F7'). | `omni_director/schemas.py`, `omni_director/tools/rf_spectrum_sync.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v235.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-070` | **P0** | `implemented` | **Motion Capture Optical Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline**: Implement MocapModalityEnum, FacialRigStandardEnum, MocapClearanceStatusEnum, MocapVolumeGeometrySpec, SkeletalRetargetSpec, SceneMocapCaptureSpec, and MasterMocapCaptureManifest schemas (master_mocap_capture / scene.mocap_capture_spec); omni_director.tools.mocap_performance_capture (compute_mocap_triangulation_rmse_mm, compute_foot_skate_mm_per_frame, compute_hmc_cervical_torque_nm, evaluate_mocap_sampling_rate, compile_mocap_capture_manifest, export_mocap_capture_bundle exporting mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, and mocap_stage_tech_brief.md); 6-domain calibration via get_domain_mocap_volume_profile(); [MOCAP_VOLUME: ...] prompt stripping & compliance; OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC; and the Dark-Room Cinema Animatic v2.35.0 Motion Capture Volume HUD (#modal-mocap-volume, #btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', hotkey 'Shift+F8'). | `omni_director/schemas.py`, `omni_director/tools/mocap_performance_capture.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v235.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |

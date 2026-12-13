@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.34.0"
+__version__ = "2.35.0"
 
 
 class RegimeType(str, Enum):
@@ -3357,6 +3357,8 @@ class CoherenceDomainPairEnum(str, Enum):
     POST_CPM_VS_FINISHING_AIRDATE = "post_cpm_vs_finishing_airdate"
     UNDERWATER_VS_SAFETY_DIVE_LOGISTICS = "underwater_vs_safety_dive_logistics"
     METEOROLOGY_VS_LOCATION_SCOUT_SOLAR = "meteorology_vs_location_scout_solar"
+    RF_SPECTRUM_VS_COMMS_GENLOCK = "rf_spectrum_vs_comms_genlock"
+    MOCAP_VOLUME_VS_DIGITAL_DOUBLE = "mocap_volume_vs_digital_double"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -6562,6 +6564,324 @@ class MasterMeteorologicalManifest(BaseModel):
     def _validate_finite_floats(cls, v: float) -> float:
         return _validate_finite_float(v)
 
+
+def _validate_strict_finite_float(v: Any) -> float:
+    """Fail-closed pre-coercion finite float validator rejecting bool, None, NaN, and +/-Inf."""
+    if isinstance(v, bool) or v is None:
+        raise ValueError("Float field must be a finite numeric value (bool/None/NaN/Inf prohibited)")
+    try:
+        f = float(v)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Float field must be a finite numeric value") from exc
+    if not math.isfinite(f):
+        raise ValueError("Float field must be finite (NaN/Inf prohibited)")
+    return f
+
+
+# PM-FEAT-069: On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Sync Engine
+class RfBandClassEnum(str, Enum):
+    UHF_TV_470_608 = "uhf_tv_470_608"
+    UHF_941_STL = "uhf_941_stl"
+    DECT_1920 = "dect_1920"
+    ISM_2400_FIZ = "ism_2400_fiz"
+    UNII_5GHZ_VIDEO = "unii_5ghz_video"
+    UNII_6GHZ_VIDEO = "unii_6ghz_video"
+
+
+class GenlockSyncSourceEnum(str, Enum):
+    PTP_IEEE1588_ST2059 = "ptp_ieee1588_st2059"
+    TRI_LEVEL_BB_MASTER = "tri_level_bb_master"
+    AMBIENT_LOCKIT_TCXO = "ambient_lockit_tcxo"
+    FREE_RUN_INTERNAL = "free_run_internal"
+
+
+class RfClearanceStatusEnum(str, Enum):
+    CLEARED = "cleared"
+    IMD3_COLLISION_HOLD = "imd3_collision_hold"
+    MARGIN_DEGRADED_WARN = "margin_degraded_warn"
+    FCC_PROHIBITED_BAND_HOLD = "fcc_prohibited_band_hold"
+    GENLOCK_DRIFT_HOLD = "genlock_drift_hold"
+
+
+class RfChannelAssignmentSpec(BaseModel):
+    channel_id: str = "RF-CH-01"
+    department: str = "Sound"
+    device_role: str = "Talent Lav TX"
+    band_class: RfBandClassEnum = RfBandClassEnum.UHF_TV_470_608
+    frequency_mhz: float = Field(default=512.125, gt=0.0, le=7125.0)
+    bandwidth_khz: float = Field(default=200.0, gt=0.0)
+    tx_power_mw: float = Field(default=50.0, gt=0.0)
+    distance_m: float = Field(default=25.0, ge=0.0)
+    wall_loss_db: float = Field(default=0.0, ge=0.0)
+    tx_gain_dbi: float = 0.0
+    rx_gain_dbi: float = 3.0
+    noise_floor_dbm: float = -95.0
+    min_snr_db: float = Field(default=20.0, ge=0.0)
+    fade_margin_db: float = 25.0
+    fcc_part74_legal: bool = True
+    imd3_conflict: bool = False
+    notes: str = ""
+
+    @field_validator(
+        "frequency_mhz",
+        "bandwidth_khz",
+        "tx_power_mw",
+        "distance_m",
+        "wall_loss_db",
+        "tx_gain_dbi",
+        "rx_gain_dbi",
+        "noise_floor_dbm",
+        "min_snr_db",
+        "fade_margin_db",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class GenlockClockSpec(BaseModel):
+    sync_source: GenlockSyncSourceEnum = GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER
+    master_clock_id: str = "CLK-MASTER-01"
+    reference_fps: float = Field(default=24.0, gt=0.0)
+    ppm_drift: float = Field(default=0.05, ge=0.0)
+    shoot_hours: float = Field(default=10.0, ge=0.0)
+    projected_drift_frames: float = Field(default=0.0432, ge=0.0)
+    ptp_domain_number: int = Field(default=127, ge=0, le=255)
+    st2059_locked: bool = True
+    cameras_synced: int = Field(default=2, ge=1)
+    word_clock_hz: int = Field(default=48000, ge=8000)
+    notes: str = ""
+
+    @field_validator("reference_fps", "ppm_drift", "shoot_hours", "projected_drift_frames", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("word_clock_hz", mode="before")
+    @classmethod
+    def _validate_word_clock_hz(cls, v: Any) -> int:
+        if isinstance(v, bool) or v is None:
+            raise ValueError("word_clock_hz must be an integer >= 8000 (bool/None prohibited)")
+        return int(v)
+
+
+class SceneRfSpectrumSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    channels: List[RfChannelAssignmentSpec] = Field(default_factory=list)
+    genlock: GenlockClockSpec = Field(default_factory=GenlockClockSpec)
+    min_fade_margin_db: float = 25.0
+    imd3_collisions_count: int = Field(default=0, ge=0)
+    imd3_collision_details: List[str] = Field(default_factory=list)
+    fcc_band_compliant: bool = True
+    projected_drift_frames: float = Field(default=0.0432, ge=0.0)
+    clearance_status: RfClearanceStatusEnum = RfClearanceStatusEnum.CLEARED
+    prompt_token: str = ""
+    violations: List[str] = Field(default_factory=list)
+
+    @field_validator("min_fade_margin_db", "projected_drift_frames", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def imd3_collision_count(self) -> int:
+        return self.imd3_collisions_count
+
+
+class MasterRfSpectrumManifest(BaseModel):
+    rf_spectrum_token: str = "RF-DEFAULT"
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    total_rf_channels: int = Field(default=0, ge=0)
+    min_fade_margin_db: float = 25.0
+    imd3_collisions_count: int = Field(default=0, ge=0)
+    fcc_band_compliant: bool = True
+    sync_source: GenlockSyncSourceEnum = GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER
+    max_projected_drift_frames: float = Field(default=0.0432, ge=0.0)
+    word_clock_hz: int = Field(default=48000, ge=8000)
+    open_rf_holds: int = Field(default=0, ge=0)
+    rf_spectrum_cleared: bool = True
+    clearance_status: RfClearanceStatusEnum = RfClearanceStatusEnum.CLEARED
+    scene_specs: List[SceneRfSpectrumSpec] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    notes: str = ""
+
+    @field_validator("min_fade_margin_db", "max_projected_drift_frames", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("word_clock_hz", mode="before")
+    @classmethod
+    def _validate_word_clock_hz(cls, v: Any) -> int:
+        if isinstance(v, bool) or v is None:
+            raise ValueError("word_clock_hz must be an integer >= 8000 (bool/None prohibited)")
+        return int(v)
+
+    @property
+    def imd3_collision_count(self) -> int:
+        return self.imd3_collisions_count
+
+    @property
+    def max_genlock_drift_frames(self) -> float:
+        return self.max_projected_drift_frames
+
+
+# PM-FEAT-070: Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline
+class MocapModalityEnum(str, Enum):
+    OPTICAL_ACTIVE_VICON = "optical_active_vicon"
+    OPTICAL_PASSIVE_OPTITRACK = "optical_passive_optitrack"
+    INERTIAL_IMU_XSENS = "inertial_imu_xsens"
+    HYBRID_OPTICAL_IMU = "hybrid_optical_imu"
+    MARKERLESS_DEPTH_VOLUMETRIC = "markerless_depth_volumetric"
+
+
+class FacialRigStandardEnum(str, Enum):
+    ARKIT_52_BLENDSHAPES = "arkit_52_blendshapes"
+    FACS_72_ACTION_UNITS = "facs_72_action_units"
+    METAHUMAN_DNA_4D = "metahuman_dna_4d"
+    NONE_BODY_ONLY = "none_body_only"
+
+
+class MocapClearanceStatusEnum(str, Enum):
+    CLEARED = "cleared"
+    RMSE_CALIBRATION_HOLD = "rmse_calibration_hold"
+    FOOT_SKATE_WARN = "foot_skate_warn"
+    NYQUIST_FPS_HOLD = "nyquist_fps_hold"
+    HMC_ERGONOMIC_HOLD = "hmc_ergonomic_hold"
+    CONSENT_HOLD = "consent_hold"
+
+
+class MocapVolumeGeometrySpec(BaseModel):
+    modality: MocapModalityEnum = MocapModalityEnum.OPTICAL_ACTIVE_VICON
+    volume_length_m: float = Field(default=12.0, gt=0.0)
+    volume_width_m: float = Field(default=10.0, gt=0.0)
+    volume_height_m: float = Field(default=5.0, gt=0.0)
+    camera_count: int = Field(default=24, ge=1)
+    min_visible_cams: int = Field(default=6, ge=0)
+    capture_fps: int = Field(default=120, ge=1)
+    editorial_fps: int = Field(default=24, ge=1)
+    peak_motion_hz: float = Field(default=15.0, ge=0.0)
+    pixel_err_px: float = Field(default=0.12, ge=0.0)
+    mean_cam_dist_mm: float = Field(default=5500.0, gt=0.0)
+    focal_length_px: float = Field(default=1800.0, gt=0.0)
+    triangulation_rmse_mm: float = Field(default=0.15, ge=0.0)
+    nyquist_compliant: bool = True
+    fps_divisible_by_editorial: bool = True
+    notes: str = ""
+
+    @field_validator(
+        "volume_length_m",
+        "volume_width_m",
+        "volume_height_m",
+        "peak_motion_hz",
+        "pixel_err_px",
+        "mean_cam_dist_mm",
+        "focal_length_px",
+        "triangulation_rmse_mm",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class SkeletalRetargetSpec(BaseModel):
+    performer_id: str = "PERF-01"
+    performer_name: str = "Lead Performance Artist"
+    skeleton_hierarchy_root: str = "Hips"
+    joint_count: int = Field(default=53, ge=1)
+    actor_height_cm: float = Field(default=178.0, gt=0.0)
+    target_height_cm: float = Field(default=182.0, gt=0.0)
+    sliding_vel_mm_s: float = Field(default=48.0, ge=0.0)
+    foot_skate_mm_per_frame: float = Field(default=0.41, ge=0.0)
+    facial_rig_standard: FacialRigStandardEnum = FacialRigStandardEnum.FACS_72_ACTION_UNITS
+    hmc_mounted: bool = True
+    hmc_mass_kg: float = Field(default=0.35, ge=0.0)
+    hmc_boom_arm_m: float = Field(default=0.18, ge=0.0)
+    hmc_cervical_torque_nm: float = Field(default=0.62, ge=0.0)
+    biometric_consent_verified: bool = True
+    notes: str = ""
+
+    @field_validator(
+        "actor_height_cm",
+        "target_height_cm",
+        "sliding_vel_mm_s",
+        "foot_skate_mm_per_frame",
+        "hmc_mass_kg",
+        "hmc_boom_arm_m",
+        "hmc_cervical_torque_nm",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def hmc_torque_nm(self) -> float:
+        return self.hmc_cervical_torque_nm
+
+
+class SceneMocapCaptureSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    volume_geometry: MocapVolumeGeometrySpec = Field(default_factory=MocapVolumeGeometrySpec)
+    retarget_specs: List[SkeletalRetargetSpec] = Field(default_factory=list)
+    triangulation_rmse_mm: float = Field(default=0.15, ge=0.0)
+    max_foot_skate_mm_per_frame: float = Field(default=0.41, ge=0.0)
+    max_hmc_torque_nm: float = Field(default=0.62, ge=0.0)
+    capture_fps: int = Field(default=120, ge=1)
+    all_biometric_consents_verified: bool = True
+    clearance_status: MocapClearanceStatusEnum = MocapClearanceStatusEnum.CLEARED
+    prompt_token: str = ""
+    violations: List[str] = Field(default_factory=list)
+
+    @field_validator("triangulation_rmse_mm", "max_foot_skate_mm_per_frame", "max_hmc_torque_nm", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def volume(self) -> MocapVolumeGeometrySpec:
+        return self.volume_geometry
+
+    @property
+    def retarget_rigs(self) -> List[SkeletalRetargetSpec]:
+        return self.retarget_specs
+
+
+class MasterMocapCaptureManifest(BaseModel):
+    mocap_volume_token: str = "MC-DEFAULT"
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    primary_modality: MocapModalityEnum = MocapModalityEnum.OPTICAL_ACTIVE_VICON
+    primary_facial_rig: FacialRigStandardEnum = FacialRigStandardEnum.FACS_72_ACTION_UNITS
+    total_cameras: int = Field(default=24, ge=0)
+    capture_fps: int = Field(default=120, ge=1)
+    max_triangulation_rmse_mm: float = Field(default=0.15, ge=0.0)
+    max_foot_skate_mm_per_frame: float = Field(default=0.41, ge=0.0)
+    max_hmc_torque_nm: float = Field(default=0.62, ge=0.0)
+    all_biometric_consents_verified: bool = True
+    open_mocap_holds: int = Field(default=0, ge=0)
+    mocap_capture_cleared: bool = True
+    clearance_status: MocapClearanceStatusEnum = MocapClearanceStatusEnum.CLEARED
+    scene_specs: List[SceneMocapCaptureSpec] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    notes: str = ""
+
+    @field_validator("max_triangulation_rmse_mm", "max_foot_skate_mm_per_frame", "max_hmc_torque_nm", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def total_mocap_cameras(self) -> int:
+        return self.total_cameras
+
+    @property
+    def mocap_volume_cleared(self) -> bool:
+        return self.mocap_capture_cleared
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -6889,6 +7209,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("meteorological_spec", "meteorological_forecast_spec", "weather_spec"),
         description="Scene meteorological microclimate, magic-hour window & weather cover spec (PM-FEAT-068)"
+    )
+    rf_spectrum_spec: Optional[SceneRfSpectrumSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("rf_spectrum_spec", "rf_spectrum"),
+        description="Scene RF spectrum channel coordination, IMD3 analysis & genlock/PTP sync spec (PM-FEAT-069)"
+    )
+    mocap_capture_spec: Optional[SceneMocapCaptureSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("mocap_capture_spec", "mocap_capture"),
+        description="Scene motion capture volume calibration, skeletal retargeting & HMC ergonomics spec (PM-FEAT-070)"
     )
 
     @model_validator(mode="before")
@@ -7552,6 +7882,22 @@ class ScenePromptSpec(BaseModel):
     def weather_spec(self, value: Optional[SceneMeteorologicalSpec]) -> None:
         self.meteorological_spec = value
 
+    @property
+    def rf_spectrum(self) -> Optional[SceneRfSpectrumSpec]:
+        return self.rf_spectrum_spec
+
+    @rf_spectrum.setter
+    def rf_spectrum(self, value: Optional[SceneRfSpectrumSpec]) -> None:
+        self.rf_spectrum_spec = value
+
+    @property
+    def mocap_capture(self) -> Optional[SceneMocapCaptureSpec]:
+        return self.mocap_capture_spec
+
+    @mocap_capture.setter
+    def mocap_capture(self, value: Optional[SceneMocapCaptureSpec]) -> None:
+        self.mocap_capture_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -7666,6 +8012,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name in ("meteorological_forecast_spec", "weather_spec"):
             super().__setattr__("meteorological_spec", value)
+            return
+        if name == "rf_spectrum":
+            super().__setattr__("rf_spectrum_spec", value)
+            return
+        if name == "mocap_capture":
+            super().__setattr__("mocap_capture_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -8129,6 +8481,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_meteorological_forecast", "meteorological_forecast", "meteorology_manifest", "master_meteorological"),
         description="Master Meteorological Tracking & Atmospheric Magic-Hour Forecasting Manifest (PM-FEAT-068)"
     )
+    master_rf_spectrum: Optional[MasterRfSpectrumManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_rf_spectrum", "rf_spectrum", "rf_spectrum_manifest"),
+        description="Master On-Set RF Spectrum Coordination, IMD3 Collision Analysis & PTP/Genlock Sync Manifest (PM-FEAT-069)"
+    )
+    master_mocap_capture: Optional[MasterMocapCaptureManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_mocap_capture", "mocap_capture", "mocap_capture_manifest"),
+        description="Master Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig Manifest (PM-FEAT-070)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -8390,6 +8752,10 @@ class MasterProductionBible(BaseModel):
             "meteorological_forecast": "master_meteorological_forecast",
             "meteorology_manifest": "master_meteorological_forecast",
             "master_meteorological": "master_meteorological_forecast",
+            "rf_spectrum": "master_rf_spectrum",
+            "rf_spectrum_manifest": "master_rf_spectrum",
+            "mocap_capture": "master_mocap_capture",
+            "mocap_capture_manifest": "master_mocap_capture",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -9001,6 +9367,38 @@ class MasterProductionBible(BaseModel):
     def meteorology_manifest(self, value: Optional[MasterMeteorologicalManifest]) -> None:
         super().__setattr__("master_meteorological_forecast", value)
 
+    @property
+    def rf_spectrum(self) -> Optional[MasterRfSpectrumManifest]:
+        return self.master_rf_spectrum
+
+    @rf_spectrum.setter
+    def rf_spectrum(self, value: Optional[MasterRfSpectrumManifest]) -> None:
+        super().__setattr__("master_rf_spectrum", value)
+
+    @property
+    def rf_spectrum_manifest(self) -> Optional[MasterRfSpectrumManifest]:
+        return self.master_rf_spectrum
+
+    @rf_spectrum_manifest.setter
+    def rf_spectrum_manifest(self, value: Optional[MasterRfSpectrumManifest]) -> None:
+        super().__setattr__("master_rf_spectrum", value)
+
+    @property
+    def mocap_capture(self) -> Optional[MasterMocapCaptureManifest]:
+        return self.master_mocap_capture
+
+    @mocap_capture.setter
+    def mocap_capture(self, value: Optional[MasterMocapCaptureManifest]) -> None:
+        super().__setattr__("master_mocap_capture", value)
+
+    @property
+    def mocap_capture_manifest(self) -> Optional[MasterMocapCaptureManifest]:
+        return self.master_mocap_capture
+
+    @mocap_capture_manifest.setter
+    def mocap_capture_manifest(self, value: Optional[MasterMocapCaptureManifest]) -> None:
+        super().__setattr__("master_mocap_capture", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -9076,6 +9474,8 @@ class AuditResult(BaseModel):
     volumetric_scan_compliant: bool = True
     underwater_marine_compliant: bool = True
     meteorological_forecast_compliant: bool = True
+    rf_spectrum_compliant: bool = True
+    mocap_volume_compliant: bool = True
     pii_spi_compliant: bool = True
 
     @property
@@ -9107,6 +9507,12 @@ class AuditResult(BaseModel):
             },
             "meteorological_forecast_compliant": {
                 "passed": self.meteorological_forecast_compliant,
+            },
+            "rf_spectrum_compliant": {
+                "passed": self.rf_spectrum_compliant,
+            },
+            "mocap_volume_compliant": {
+                "passed": self.mocap_volume_compliant,
             },
             "pii_spi_compliant": {
                 "passed": self.pii_spi_compliant,
@@ -9799,6 +10205,22 @@ __all__ = [
     "MagicHourWindowSpec",
     "SceneMeteorologicalSpec",
     "MasterMeteorologicalManifest",
+    # PM-FEAT-069: On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Sync Engine
+    "RfBandClassEnum",
+    "GenlockSyncSourceEnum",
+    "RfClearanceStatusEnum",
+    "RfChannelAssignmentSpec",
+    "GenlockClockSpec",
+    "SceneRfSpectrumSpec",
+    "MasterRfSpectrumManifest",
+    # PM-FEAT-070: Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline
+    "MocapModalityEnum",
+    "FacialRigStandardEnum",
+    "MocapClearanceStatusEnum",
+    "MocapVolumeGeometrySpec",
+    "SkeletalRetargetSpec",
+    "SceneMocapCaptureSpec",
+    "MasterMocapCaptureManifest",
     "load_bible_from_json",
 ]
 

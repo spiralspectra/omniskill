@@ -644,6 +644,58 @@ def export_all_nle_artifacts(
             exc,
         )
 
+    def _record_tel_metric(key: str, value: Any) -> None:
+        if telemetry is None:
+            return
+        record_fn = getattr(telemetry, "record_metric", None)
+        if callable(record_fn):
+            record_fn(key, value)
+        elif isinstance(getattr(telemetry, "metadata", None), dict):
+            telemetry.metadata[key] = value
+
+    def _first_attr(obj: Any, names: Tuple[str, ...], default: Any) -> Any:
+        for attr_name in names:
+            val = getattr(obj, attr_name, None)
+            if val is not None:
+                return val
+        return default
+
+    def _extract_rf_spectrum_metrics(manifest: Any) -> Dict[str, Any]:
+        channels_fallback = getattr(manifest, "channels", None) or getattr(manifest, "rf_channels", None) or getattr(manifest, "frequency_channels", None) or []
+        return {
+            "rf_spectrum_token": str(_first_attr(manifest, ("rf_spectrum_token", "spectrum_token"), "") or ""),
+            "rf_channels_count": int(_first_attr(manifest, ("rf_channels_count", "total_channels_count", "total_rf_channels", "channels_count"), len(channels_fallback))),
+            "rf_imd3_collisions": int(_first_attr(manifest, ("rf_imd3_collisions", "imd3_collisions_count", "imd3_collision_count", "total_imd3_collisions", "imd3_collisions"), 0)),
+            "rf_min_fade_margin_db": float(_first_attr(manifest, ("rf_min_fade_margin_db", "min_fade_margin_db", "minimum_fade_margin_db"), 0.0)),
+            "rf_genlock_drift_frames": float(_first_attr(manifest, ("rf_genlock_drift_frames", "max_projected_drift_frames", "genlock_drift_frames", "max_genlock_drift_frames"), 0.0)),
+            "rf_spectrum_cleared": bool(_first_attr(manifest, ("rf_spectrum_cleared", "spectrum_cleared", "cleared"), False)),
+        }
+
+    def _extract_mocap_capture_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "mocap_volume_token": str(_first_attr(manifest, ("mocap_volume_token", "mocap_token"), "") or ""),
+            "mocap_camera_count": int(_first_attr(manifest, ("mocap_camera_count", "total_cameras", "total_mocap_cameras", "camera_count", "optical_camera_count"), 0)),
+            "mocap_capture_fps": int(_first_attr(manifest, ("mocap_capture_fps", "capture_fps", "tracking_fps"), 0)),
+            "mocap_max_rmse_mm": float(_first_attr(manifest, ("mocap_max_rmse_mm", "max_triangulation_rmse_mm", "max_rmse_mm", "max_residual_rmse_mm", "calibration_rmse_mm"), 0.0)),
+            "mocap_max_foot_skate_mm": float(_first_attr(manifest, ("mocap_max_foot_skate_mm", "max_foot_skate_mm_per_frame", "max_foot_skate_mm", "foot_skate_mm"), 0.0)),
+            "mocap_volume_cleared": bool(_first_attr(manifest, ("mocap_volume_cleared", "mocap_capture_cleared", "volume_cleared", "cleared"), False)),
+        }
+
+    _subsystem_telemetry_hooks: Dict[str, Dict[str, Any]] = {
+        "omni_director.tools.rf_spectrum_sync": {
+            "compiler": "compile_rf_spectrum_manifest",
+            "profile_getter": "get_domain_rf_spectrum_profile",
+            "manifest_attrs": ("master_rf_spectrum", "master_rf_spectrum_sync", "rf_spectrum_manifest"),
+            "extractor": _extract_rf_spectrum_metrics,
+        },
+        "omni_director.tools.mocap_performance_capture": {
+            "compiler": "compile_mocap_capture_manifest",
+            "profile_getter": "get_domain_mocap_volume_profile",
+            "manifest_attrs": ("master_mocap_capture", "master_mocap_volume", "mocap_capture_manifest", "mocap_volume_manifest"),
+            "extractor": _extract_mocap_capture_metrics,
+        },
+    }
+
     for _mod_path, _fn_name, _label in (
         ("omni_director.tools.moco_kinematics", "export_moco_bundle", "MoCo bundle"),
         ("omni_director.tools.lighting_rig", "export_lighting_bundle", "Lighting bundle"),
@@ -702,12 +754,45 @@ def export_all_nle_artifacts(
         ("omni_director.tools.lidar_photogrammetry", "export_volumetric_scan_bundle", "Volumetric scan & photogrammetry bundle"),
         ("omni_director.tools.underwater_marine", "export_underwater_marine_bundle", "Underwater cinematography & marine logistics bundle"),
         ("omni_director.tools.meteorological_forecast", "export_meteorological_forecast_bundle", "Meteorological tracking & magic-hour bundle"),
+        ("omni_director.tools.rf_spectrum_sync", "export_rf_spectrum_bundle", "RF spectrum coordination & genlock sync bundle"),
+        ("omni_director.tools.mocap_performance_capture", "export_mocap_capture_bundle", "Motion capture volume & skeleton retargeting bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)
             _fn = getattr(_mod, _fn_name)
-            _kwargs = {"fps": fps} if "fps" in inspect.signature(_fn).parameters else {}
+            _fn_params = inspect.signature(_fn).parameters
+            _kwargs: Dict[str, Any] = {"fps": fps} if "fps" in _fn_params else {}
+            _hook = _subsystem_telemetry_hooks.get(_mod_path)
+            _sub_manifest: Any = None
+            if _hook is not None:
+                _sub_profile = None
+                try:
+                    _presets_mod = importlib.import_module("omni_director.presets")
+                    _getter = getattr(_presets_mod, _hook["profile_getter"], None)
+                    if callable(_getter):
+                        _sub_profile = _getter(bible)
+                except Exception as _prof_exc:
+                    logger.warning("%s domain profile lookup skipped: %s", _label, _prof_exc)
+                for _m_attr in _hook["manifest_attrs"]:
+                    _sub_manifest = getattr(bible, _m_attr, None)
+                    if _sub_manifest is not None:
+                        break
+                if _sub_manifest is None:
+                    _comp_fn = getattr(_mod, _hook["compiler"], None)
+                    if callable(_comp_fn):
+                        _comp_params = inspect.signature(_comp_fn).parameters
+                        _comp_kwargs: Dict[str, Any] = {"fps": fps} if "fps" in _comp_params else {}
+                        if "domain_profile" in _comp_params and _sub_profile is not None:
+                            _comp_kwargs["domain_profile"] = _sub_profile
+                        _sub_manifest = _comp_fn(bible, **_comp_kwargs)
+                if "manifest" in _fn_params and _sub_manifest is not None:
+                    _kwargs["manifest"] = _sub_manifest
+                if "domain_profile" in _fn_params and _sub_profile is not None:
+                    _kwargs["domain_profile"] = _sub_profile
             res.update({k: str(v) for k, v in _fn(bible, out_path, **_kwargs).items()})
+            if _hook is not None and _sub_manifest is not None and telemetry is not None:
+                for _mk, _mv in _hook["extractor"](_sub_manifest).items():
+                    _record_tel_metric(_mk, _mv)
         except Exception as exc:
             _record_skipped(_label, _mod_path, _fn_name, exc)
 

@@ -270,6 +270,20 @@ SAFE_KEYS = {
     "meteo_magic_hour_min",
     "meteo_max_wind_gust_mps",
     "meteorological_cleared",
+    # PM-FEAT-069: RF Spectrum Coordination, Wireless Intercom & Genlock Timecode Sync
+    "rf_spectrum_token",
+    "rf_channels_count",
+    "rf_imd3_collisions",
+    "rf_min_fade_margin_db",
+    "rf_genlock_drift_frames",
+    "rf_spectrum_cleared",
+    # PM-FEAT-070: Motion Capture Volume, Optical Tracking & Skeleton Retargeting
+    "mocap_volume_token",
+    "mocap_camera_count",
+    "mocap_capture_fps",
+    "mocap_max_rmse_mm",
+    "mocap_max_foot_skate_mm",
+    "mocap_volume_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -646,6 +660,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "solar_ephemeris_tracking.csv",
     "atmospheric_effects_log.csv",
     "magic_hour_schedule.md",
+    # PM-FEAT-069: RF Spectrum Coordination, Wireless Intercom & Genlock Timecode Sync
+    "rf_spectrum_manifest.json",
+    "rf_frequency_coordination.csv",
+    "genlock_sync_topology.csv",
+    "rf_coordination_brief.md",
+    # PM-FEAT-070: Motion Capture Volume, Optical Tracking & Skeleton Retargeting
+    "mocap_volume_manifest.json",
+    "skeleton_retarget_rig.bvh",
+    "mocap_marker_calibration.csv",
+    "mocap_stage_tech_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -678,6 +702,7 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".mtl",
     ".iif",
     ".ics",
+    ".bvh",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({

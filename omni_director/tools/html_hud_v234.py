@@ -397,7 +397,7 @@ def build_v234_hud_html(
           <span class="v234-pill">Rating: {uw_rating:.1f} m</span>
           <span class="v234-pill">Pressure: {uw_press:.3f} bar</span>
           <span class="v234-pill">Light Trans: {uw_trans:.1f}%</span>
-          <span class="v234-pill">&alpha;: {uw_alpha:.4f} m&sup1;</span>
+          <span class="v234-pill">&alpha;: {uw_alpha:.4f} m&#8315;&sup1;</span>
           <span class="v234-pill">Dive Team: {uw_team}</span>
         </div>
         <div class="v234-svg-wrap">
@@ -471,6 +471,12 @@ def build_v234_hud_js(
     window._v234Initialized = false;
     window.v234ActiveScene = 1;
 
+    function _v234Num(v, fb) {
+      if (v === null || v === '' || v === undefined || typeof v === 'boolean') return fb;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fb;
+    }
+
     function _v234Esc(val) {
       return String(val == null ? '' : val)
         .replace(/&/g, '&amp;')
@@ -482,7 +488,11 @@ def build_v234_hud_js(
 
     function _v234IsInsideV234Modal(el) {
       if (!el || typeof el.closest !== 'function') return false;
-      return Boolean(el.closest('#modal-underwater-marine') || el.closest('#modal-meteorological-forecast'));
+      return Boolean(
+        el.closest('#modal-underwater-marine') ||
+        el.closest('#modal-meteorological-forecast') ||
+        el.closest('[role="dialog"][aria-modal="true"]')
+      );
     }
 
     function _v234CaptureOpenerFocus() {
@@ -522,15 +532,15 @@ def build_v234_hud_js(
         return;
       }
 
-      const targetDepth = Number(sc.target_depth_m) || 0.0;
-      const rating = Number(sc.housing_depth_rating_m) || 5.0;
-      const pressure = Number(sc.hydrostatic_pressure_bar) || 1.013;
-      const trans = Number(sc.light_transmission_pct) || 98.0;
-      const redLoss = Number(sc.red_channel_loss_pct) || 5.0;
-      const redComp = Number(sc.red_compensation_stops) || 0.0;
-      const bottomTime = Number(sc.bottom_time_minutes) || 0.0;
-      const ndl = Number(sc.no_decompression_limit_min) || 120.0;
-      const alpha = Number(sc.attenuation_alpha_m_inv) || 0.05;
+      const targetDepth = _v234Num(sc.target_depth_m, 0.0);
+      const rating = _v234Num(sc.housing_depth_rating_m, 5.0);
+      const pressure = _v234Num(sc.hydrostatic_pressure_bar, 1.013);
+      const trans = _v234Num(sc.light_transmission_pct, 98.0);
+      const redLoss = _v234Num(sc.red_channel_loss_pct, 5.0);
+      const redComp = _v234Num(sc.red_compensation_stops, 0.0);
+      const bottomTime = _v234Num(sc.bottom_time_minutes, 0.0);
+      const ndl = _v234Num(sc.no_decompression_limit_min, 120.0);
+      const alpha = _v234Num(sc.attenuation_alpha_m_inv, 0.05);
 
       const cleared = String(sc.clearance_status || '').toUpperCase() === 'CLEARED';
       const badgeColor = cleared ? '#10b981' : '#ef4444';
@@ -588,7 +598,7 @@ def build_v234_hud_js(
 
         // Optics & Red Compensation Footer
         '<text x="24" y="112" fill="#e2e8f0" font-size="11" font-family="monospace">Light Trans: ' + trans.toFixed(1) + '% | Red Loss: ' + redLoss.toFixed(1) + '%</text>' +
-        '<text x="24" y="132" fill="#fca5a5" font-size="11" font-family="monospace">Red Comp: +' + redComp.toFixed(2) + ' stops (Refraction n=' + Number(sc.water_refraction_index || 1.333).toFixed(3) + ')</text>' +
+        '<text x="24" y="132" fill="#fca5a5" font-size="11" font-family="monospace">Red Comp: +' + redComp.toFixed(2) + ' stops (Refraction n=' + _v234Num(sc.water_refraction_index, 1.333).toFixed(3) + ')</text>' +
         '<line x1="24" y1="165" x2="736" y2="165" stroke="#1f2937" stroke-width="1"/>' +
         '<text x="24" y="188" fill="#cbd5e1" font-size="11" font-family="monospace">Housing: ' + _v234Esc(sc.housing_model) + ' (' + _v234Esc(sc.port_type) + ')</text>' +
         '<text x="24" y="206" fill="#94a3b8" font-size="11" font-family="monospace">Dive Team: ' + _v234Esc(sc.dive_team_count) + ' divers | Safety Ratio: ' + _v234Esc(sc.safety_diver_ratio) + ':1 | Support Vessel: ' + (sc.vessel_required ? 'REQUIRED' : 'STANDBY') + '</text>';
@@ -604,14 +614,14 @@ def build_v234_hud_js(
         return;
       }
 
-      const elev = Number(sc.solar_elevation_deg) || 14.0;
-      const az = Number(sc.solar_azimuth_deg) || 240.0;
-      const cct = Number(sc.effective_cct_kelvin) || 3200.0;
-      const gust = Number(sc.wind_gust_mps) || 0.0;
-      const octas = Number(sc.cloud_cover_octas) || 0.0;
+      const elev = _v234Num(sc.solar_elevation_deg, 14.0);
+      const az = _v234Num(sc.solar_azimuth_deg, 240.0);
+      const cct = _v234Num(sc.effective_cct_kelvin, 3200.0);
+      const gust = _v234Num(sc.wind_gust_mps, 0.0);
+      const octas = _v234Num(sc.cloud_cover_octas, 0.0);
       const isExt = Boolean(sc.is_exterior);
 
-      const cleared = String(sc.weather_action || '').toUpperCase() !== 'EVACUATE_TO_COVER_SET';
+      const cleared = String(sc.weather_action || '').toUpperCase() !== 'EVACUATE_TO_COVER_SET' && (!sc.violations || sc.violations.length === 0);
       const badgeColor = cleared ? '#10b981' : '#ef4444';
 
       // Solar altitude trajectory arc: horizon at y=125, angle from -15 deg to +75 deg
@@ -620,9 +630,9 @@ def build_v234_hud_js(
       const elevClamped = Math.max(-15, Math.min(85, elev));
       const sunY = Math.round(125 - (elevClamped / 85) * 80);
 
-      // Kelvin CCT Bar width (range 2000K to 9000K)
+      // Kelvin CCT Bar width (range 2000K to 9000K) on 160px gradient bar
       const cctPct = Math.max(0, Math.min(100, Math.round(((cct - 2000) / 7000) * 100)));
-      const cctW = Math.min(180, Math.round((cctPct / 100) * 180));
+      const cctW = Math.min(160, Math.round((cctPct / 100) * 160));
 
       // Wind Gust Bar (0 to 20 m/s, threshold 12 m/s)
       const gustPct = Math.min(100, Math.round((gust / 20.0) * 100));
@@ -684,8 +694,8 @@ def build_v234_hud_js(
 
         // Microclimate Details Footer
         '<line x1="24" y1="165" x2="736" y2="165" stroke="#1f2937" stroke-width="1"/>' +
-        '<text x="24" y="188" fill="#cbd5e1" font-size="11" font-family="monospace">Simulation: ' + _v234Esc(sc.solar_simulation_type) + ' | Window: ' + _v234Esc(sc.window_start_smpte) + ' (' + Number(sc.window_duration_minutes || 35).toFixed(0) + ' min)</text>' +
-        '<text x="24" y="206" fill="#94a3b8" font-size="11" font-family="monospace">Baro: ' + Number(sc.barometric_pressure_hpa || 1013.25).toFixed(1) + ' hPa | Temp: ' + Number(sc.ambient_temp_c || 21).toFixed(1) + '&deg;C | RH: ' + Number(sc.relative_humidity_pct || 45).toFixed(0) + '% | Precip Prob: ' + Number(sc.precipitation_prob_pct || 0).toFixed(0) + '%</text>';
+        '<text x="24" y="188" fill="#cbd5e1" font-size="11" font-family="monospace">Simulation: ' + _v234Esc(sc.solar_simulation_type) + ' | Window: ' + _v234Esc(sc.window_start_smpte) + ' (' + _v234Num(sc.window_duration_minutes, 35).toFixed(0) + ' min)</text>' +
+        '<text x="24" y="206" fill="#94a3b8" font-size="11" font-family="monospace">Baro: ' + _v234Num(sc.barometric_pressure_hpa, 1013.25).toFixed(1) + ' hPa | Temp: ' + _v234Num(sc.ambient_temp_c, 21).toFixed(1) + '&deg;C | RH: ' + _v234Num(sc.relative_humidity_pct, 45).toFixed(0) + '% | Precip Prob: ' + _v234Num(sc.precipitation_prob_pct, 0).toFixed(0) + '%</text>';
     }
 
     function toggleV234UnderwaterMarineHUD(force, restoreFocus) {
@@ -695,6 +705,7 @@ def build_v234_hud_js(
       if (willOpen && !window.v234UnderwaterOpen) {
         _v234CaptureOpenerFocus();
         closeAllV234HUDs('underwater', false);
+        if (typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('modal-underwater-marine');
         window.v234UnderwaterOpen = true;
         modal.classList.add('open');
         const sel = document.getElementById('v234-marine-scene-select');
@@ -717,6 +728,7 @@ def build_v234_hud_js(
       if (willOpen && !window.v234MeteorologicalOpen) {
         _v234CaptureOpenerFocus();
         closeAllV234HUDs('meteorological', false);
+        if (typeof closeSecondaryOpenHUDs === 'function') closeSecondaryOpenHUDs('modal-meteorological-forecast');
         window.v234MeteorologicalOpen = true;
         modal.classList.add('open');
         const sel = document.getElementById('v234-meteo-scene-select');
@@ -738,8 +750,8 @@ def build_v234_hud_js(
 
     function closeAllV234HUDs(except, restoreFocus) {
       const shouldRestore = restoreFocus !== false;
-      if (except !== 'underwater' && window.v234UnderwaterOpen) toggleV234UnderwaterMarineHUD(false, false);
-      if (except !== 'meteorological' && window.v234MeteorologicalOpen) toggleV234MeteorologicalForecastHUD(false, false);
+      if (except !== 'underwater' && except !== 'modal-underwater-marine' && window.v234UnderwaterOpen) toggleV234UnderwaterMarineHUD(false, false);
+      if (except !== 'meteorological' && except !== 'modal-meteorological-forecast' && window.v234MeteorologicalOpen) toggleV234MeteorologicalForecastHUD(false, false);
       if (shouldRestore && !isV234HudOpen()) {
         _v234RestoreOpenerFocus();
       }
@@ -897,8 +909,18 @@ def build_v234_hud_js(
 
       // Hotkey registration
       if (typeof window.registerHudHotkey === 'function') {
-        window.registerHudHotkey('Shift+F5', () => toggleV234UnderwaterMarineHUD());
-        window.registerHudHotkey('Shift+F6', () => toggleV234MeteorologicalForecastHUD());
+        window.registerHudHotkey({
+          key: 'F5',
+          shiftKey: true,
+          label: 'Underwater Cinematography & Marine Logistics HUD',
+          fn: 'toggleV234UnderwaterMarineHUD'
+        });
+        window.registerHudHotkey({
+          key: 'F6',
+          shiftKey: true,
+          label: 'Meteorological Tracking & Magic-Hour HUD',
+          fn: 'toggleV234MeteorologicalForecastHUD'
+        });
       }
 
       // Playhead sync hook: sync active scene highlight with current animatic scene
@@ -924,19 +946,12 @@ def build_v234_hud_js(
         }
       });
 
-      // Keyboard listener for Escape and hotkeys
+      // Keyboard listener for Escape (centralized Shift+F5 / Shift+F6 dispatch lives in html_compiler.py)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && isV234HudOpen()) {
           closeAllV234HUDs('', true);
           e.stopPropagation();
           return;
-        }
-        if (e.shiftKey && (e.key === 'F5' || e.code === 'F5')) {
-          e.preventDefault();
-          toggleV234UnderwaterMarineHUD();
-        } else if (e.shiftKey && (e.key === 'F6' || e.code === 'F6')) {
-          e.preventDefault();
-          toggleV234MeteorologicalForecastHUD();
         }
       });
     }

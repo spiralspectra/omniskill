@@ -9,11 +9,11 @@
   "magic_hour_duration_min": 28.0,
   "effective_cct_kelvin": 5400.0,
   "max_wind_gust_mps": 11.5,
-  "weather_delay_risk_pct": 30.0,
+  "weather_delay_risk_pct": 35.0,
   "lightning_strike_risk": false,
   "weather_go_no_go": "GO",
   "meteorological_cleared": true,
-  "weather_action": "exterior_cleared",
+  "weather_action": "prepare_cover_stage",
   "scene_specs": [
     {
       "scene_index": 1,
@@ -46,9 +46,9 @@
         "lux_attenuation_factor": 0.681,
         "estimated_lux": 19269.57
       },
-      "weather_action": "exterior_cleared",
+      "weather_action": "prepare_cover_stage",
       "cover_set_standby": true,
-      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=exterior_cleared]",
+      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=prepare_cover_stage]",
       "violations": []
     },
     {
@@ -82,9 +82,9 @@
         "lux_attenuation_factor": 0.681,
         "estimated_lux": 19269.57
       },
-      "weather_action": "exterior_cleared",
+      "weather_action": "prepare_cover_stage",
       "cover_set_standby": true,
-      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=exterior_cleared]",
+      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=prepare_cover_stage]",
       "violations": []
     },
     {
@@ -118,9 +118,9 @@
         "lux_attenuation_factor": 0.681,
         "estimated_lux": 19269.57
       },
-      "weather_action": "exterior_cleared",
+      "weather_action": "prepare_cover_stage",
       "cover_set_standby": true,
-      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=exterior_cleared]",
+      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=prepare_cover_stage]",
       "violations": []
     },
     {
@@ -154,9 +154,9 @@
         "lux_attenuation_factor": 0.681,
         "estimated_lux": 19269.57
       },
-      "weather_action": "exterior_cleared",
+      "weather_action": "prepare_cover_stage",
       "cover_set_standby": true,
-      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=exterior_cleared]",
+      "prompt_token": "[METEOROLOGICAL_FORECAST: overcast_diffused el=5.8deg octas=5.5 cct=5400K action=prepare_cover_stage]",
       "violations": []
     }
   ],

@@ -1946,7 +1946,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1958,7 +1958,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2857,7 +2857,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5359,7 +5359,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5401,7 +5401,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5838,7 +5838,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6451,7 +6451,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7131,7 +7131,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7717,7 +7717,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7839,7 +7839,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8463,7 +8463,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8816,7 +8816,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9008,7 +9008,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9494,7 +9494,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9888,14 +9888,14 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -9932,7 +9932,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10323,14 +10323,14 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10369,7 +10369,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10885,14 +10885,14 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10934,7 +10934,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert hasattr(presets_mod, "get_domain_matchmove_profile")
         expected_043 = (
             "LensDistortionModelEnum",
@@ -11262,13 +11262,13 @@ class TestV222VfxMatchmoveAndPromptAB:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -11313,7 +11313,7 @@ class TestV223ScriptSupervisorAndFoleyMe:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert hasattr(presets_mod, "get_domain_script_supervisor_profile")
         assert hasattr(presets_mod, "hydrate_script_supervisor_and_foley_me_specs")
         expected_045 = (
@@ -11840,13 +11840,13 @@ class TestV223ScriptSupervisorAndFoleyMe:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -12145,7 +12145,7 @@ class TestV224RightsClaimsAndPowerDmx:
         from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS, SECRET_PATTERN
         from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP, classify_artifact_department
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
 
         # 1. P1/P2 Exact BagIt Vault parity & telemetry SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12247,14 +12247,14 @@ class TestV224RightsClaimsAndPowerDmx:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.24.0/v2.26.0
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -12686,7 +12686,7 @@ class TestV225VfxTurnoverAndInsuranceWrap:
         from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
         from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
 
         # 1. EXACT_ARTIFACT_DEPARTMENT_MAP vs KNOWN_PRODUCTION_ARTIFACTS 100% parity, .ale extension, & SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12832,13 +12832,13 @@ class TestV225VfxTurnoverAndInsuranceWrap:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -13387,15 +13387,15 @@ class TestV226EditorialConformAndBrandRevision:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.26.0
-        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         doc = run_doctor()
-        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0")
+        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -14572,7 +14572,7 @@ class TestV229Suite:
         otio_ok = compile_otio_coherence_manifest(seph40)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 27
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 29
 
         b_bad = seph40.model_copy(deep=True)
         b_bad.master_temporal_identity.temporal_qa_passed = False
@@ -15032,7 +15032,7 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         otio_ok = compile_otio_coherence_manifest(ikea)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) == 27
+        assert len(pairs) == len(CoherenceDomainPairEnum) == 29
         chk18_ok = [c for c in otio_ok.coherence_checks if c.pair == CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME]
         assert chk18_ok and chk18_ok[0].status == CoherenceCheckStatusEnum.PASS
 
@@ -16828,7 +16828,7 @@ class TestV231StuntSfxAndAttentionSaliencyFeatures:
 
         # OTIO Coherence Checks CHK-20 and CHK-21 evaluation
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == 27
+        assert len(checks) == 29
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-20-STUNT-SFX-SAFETY-COI" in chk_map
         assert "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME" in chk_map
@@ -17643,10 +17643,10 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         assert ics_lines.count("BEGIN:VEVENT") == 12
         assert ics_lines.count("END:VEVENT") == 12
 
-        # 6. Telemetry zero-leak SAFE_KEYS (238), KNOWN_PRODUCTION_ARTIFACTS (258), EXACT_ARTIFACT_DEPARTMENT_MAP (258)
-        assert len(SAFE_KEYS) == 238
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 258
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 258
+        # 6. Telemetry zero-leak SAFE_KEYS (250), KNOWN_PRODUCTION_ARTIFACTS (266), EXACT_ARTIFACT_DEPARTMENT_MAP (266)
+        assert len(SAFE_KEYS) == 250
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 266
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 266
 
         tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
         meta = tel_data.get("metadata", {})
@@ -17678,9 +17678,9 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None
         assert parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") == 258
-        assert parity_chk.details.get("exact_vault_entries") == 258
-        assert parity_chk.details.get("safe_keys_count") == 238
+        assert parity_chk.details.get("known_artifacts") == 266
+        assert parity_chk.details.get("exact_vault_entries") == 266
+        assert parity_chk.details.get("safe_keys_count") == 250
         assert int(parity_chk.details.get("cli_spec_artifacts_count", 0)) > 0
 
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
@@ -17691,7 +17691,7 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
 
         # 8. ProductManagerAgent (68 proposals including PM-FEAT-063..068)
         pm_proposals = ProductManagerAgent().inspect_product()
-        assert len(pm_proposals) == 68
+        assert len(pm_proposals) == 70
         pm_by_id = {p.feature_id: p for p in pm_proposals}
         assert "PM-FEAT-063" in pm_by_id and pm_by_id["PM-FEAT-063"].status == "implemented"
         assert "PM-FEAT-064" in pm_by_id and pm_by_id["PM-FEAT-064"].status == "implemented"
@@ -17852,7 +17852,7 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         """Verify OTIO CHK-22/CHK-23 pass and compile_otio_coherence_manifest(auto_reconcile=True) syncs bible in place."""
         ikea = get_preset_bible("ikea-asmr")
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == 27
+        assert len(checks) == 29
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT" in chk_map
         assert "CHK-23-POST-CPM-FINISHING-AIRDATE" in chk_map
@@ -19058,10 +19058,10 @@ class TestV233PictureCarAndVolumetricScanFeatures:
         valid_ck, msg_ck = verify_bundle_checksums(out_dir)
         assert valid_ck is True, msg_ck
 
-        # Telemetry zero-leak SAFE_KEYS (238), KNOWN_PRODUCTION_ARTIFACTS (258), EXACT_ARTIFACT_DEPARTMENT_MAP (258)
-        assert len(SAFE_KEYS) == 238
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 258
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 258
+        # Telemetry zero-leak SAFE_KEYS (250), KNOWN_PRODUCTION_ARTIFACTS (266), EXACT_ARTIFACT_DEPARTMENT_MAP (266)
+        assert len(SAFE_KEYS) == 250
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 266
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 266
 
         tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
         meta = tel_data.get("metadata", {})
@@ -19088,16 +19088,16 @@ class TestV233PictureCarAndVolumetricScanFeatures:
         assert doc_report.passed is True
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None and parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") == 258
-        assert parity_chk.details.get("exact_vault_entries") == 258
-        assert parity_chk.details.get("safe_keys_count") == 238
+        assert parity_chk.details.get("known_artifacts") == 266
+        assert parity_chk.details.get("exact_vault_entries") == 266
+        assert parity_chk.details.get("safe_keys_count") == 250
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
         assert ver_chk is not None and ver_chk.status == CheckStatus.PASS
         assert "html_hud_v233_runtime" in ver_chk.details
 
         # ProductManagerAgent (68 proposals) + Council 100.0/100.0
         pm_proposals = ProductManagerAgent().inspect_product()
-        assert len(pm_proposals) == 68
+        assert len(pm_proposals) == 70
         pm_ids = {p.feature_id: p for p in pm_proposals}
         assert "PM-FEAT-065" in pm_ids and pm_ids["PM-FEAT-065"].status == "implemented"
         assert "PM-FEAT-066" in pm_ids and pm_ids["PM-FEAT-066"].status == "implemented"
@@ -19153,9 +19153,9 @@ class TestV233PictureCarAndVolumetricScanFeatures:
         assert rep_clean.volumetric_scan_compliant is True
         assert rep_clean.score >= 90
 
-        # 2. OTIO Coherence CHK-24 through CHK-27 (27 total checks) + auto_reconcile in-place sync
+        # 2. OTIO Coherence CHK-24 through CHK-29 (29 total checks) + auto_reconcile in-place sync
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == len(CoherenceDomainPairEnum) == 27
+        assert len(checks) == len(CoherenceDomainPairEnum) == 29
         chk_map = {c.check_id: c for c in checks}
         assert chk_map["CHK-24-PICTURE-CAR-STUNT-SPACING"].status == CoherenceCheckStatusEnum.PASS
         assert chk_map["CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE"].status == CoherenceCheckStatusEnum.PASS
@@ -19762,7 +19762,7 @@ class TestV234UnderwaterMeteorologyPiiAndHealingGuards:
         manifest = compile_otio_coherence_manifest(bible, auto_reconcile=True)
         assert manifest.coherence_score >= 90.0
         assert manifest.shoot_day_ready is True
-        assert len(manifest.coherence_checks) == 27
+        assert len(manifest.coherence_checks) == 29
 
     def test_v234_e2e_pipeline_and_six_domain_calibration(self, tmp_path):
         import json
@@ -20009,18 +20009,18 @@ class TestV234UnderwaterMeteorologyPiiAndHealingGuards:
         assert doc_report.passed is True
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None and parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") == 258
-        assert parity_chk.details.get("exact_vault_entries") == 258
-        assert parity_chk.details.get("safe_keys_count") == 238
-        assert parity_chk.details.get("cli_spec_artifacts_count") == 57
+        assert parity_chk.details.get("known_artifacts") == 266
+        assert parity_chk.details.get("exact_vault_entries") == 266
+        assert parity_chk.details.get("safe_keys_count") == 250
+        assert parity_chk.details.get("cli_spec_artifacts_count") == 65
 
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
         assert ver_chk is not None and ver_chk.status == CheckStatus.PASS
         assert "html_hud_v234_runtime" in ver_chk.details
 
-        assert len(SAFE_KEYS) == 238
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 258
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 258
+        assert len(SAFE_KEYS) == 250
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 266
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 266
 
     def test_v234_html5_animatic_hud_centralized_hotkeys_and_command_palette(self, tmp_path):
         import re
@@ -20057,12 +20057,12 @@ class TestV234UnderwaterMeteorologyPiiAndHealingGuards:
         # Ensure no legacy _omniHudRegistry remains
         assert "_omniHudRegistry" not in html
 
-        # Verify Command Palette count == 65
+        # Verify Command Palette count == 67
         v216_js = build_v216_hud_bundle(bible)["scripts"]
         cmd_block_match = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
         assert cmd_block_match is not None
         cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block_match.group(1))
-        assert len(cmd_ids) == 65
+        assert len(cmd_ids) == 67
         assert len(cmd_ids) == len(set(cmd_ids))
         assert {"underwatermarine", "meteorologicalforecast"}.issubset(set(cmd_ids))
 
@@ -20618,3 +20618,1178 @@ class TestV234AdversarialSuite:
             assert eval_res.returncode == 0, f"Negative azimuth JS evaluation failed: {eval_res.stderr}"
 
 
+
+
+class TestV235RfSpectrumMocapAndPlatformIntegration:
+    """End-to-end integration test suite for Omni Movie Director v2.35.0 (PM-FEAT-069 & PM-FEAT-070)."""
+
+    def test_v235_pm_feat_069_rf_spectrum_physics_six_domains_and_mode_ab(self, tmp_path):
+        from omni_director.presets import create_preset_bible, get_preset_bible
+        from omni_director.schemas import (
+            CommercialDomain,
+            GenlockSyncSourceEnum,
+            RfClearanceStatusEnum,
+            StorytellingMode,
+        )
+        from omni_director.tools.rf_spectrum_sync import (
+            compile_rf_spectrum_manifest,
+            compute_genlock_drift_frames,
+            compute_rf_link_margin_db,
+            detect_imd3_collisions,
+            export_rf_spectrum_bundle,
+            format_rf_spectrum_token,
+            is_fcc_part74_legal_freq,
+        )
+
+        # 1. Pure physics helpers
+        margin_uhf = compute_rf_link_margin_db(512.125, 25.0, 50.0, wall_loss_db=1.0)
+        assert margin_uhf > 30.0
+        margin_5g = compute_rf_link_margin_db(5785.0, 30.0, 200.0, tx_gain_dbi=3.0, rx_gain_dbi=6.0)
+        assert margin_5g >= 20.0
+        assert detect_imd3_collisions([482.125, 483.625, 486.875, 493.375]) == []
+        assert len(detect_imd3_collisions([500.0, 502.0, 504.0])) >= 1
+        assert len(detect_imd3_collisions([500.0, 503.0, 510.0, 513.0])) >= 1
+        assert is_fcc_part74_legal_freq(512.125) is True
+        assert is_fcc_part74_legal_freq(608.0) is False
+        assert is_fcc_part74_legal_freq(650.0) is False
+        assert is_fcc_part74_legal_freq(698.0) is False
+        assert abs(compute_genlock_drift_frames(0.05, 10.0, 24.0) - 0.0432) < 1e-4
+
+        # 2. All 6 commercial domains x Mode A & Mode B cleared & IMD3-free with distinct domain profiles
+        for mode in (StorytellingMode.MODE_A_PARALLEL_CUT, StorytellingMode.MODE_B_CONTINUOUS_CHAIN):
+            seen_uhf_bases = set()
+            for domain in CommercialDomain:
+                b = create_preset_bible("ikea-asmr", domain_archetype=domain.value)
+                assert b.domain_archetype == domain.value
+                b.storytelling_mode = mode
+                for s in b.scenes:
+                    s.rf_spectrum_spec = None
+                m = compile_rf_spectrum_manifest(b)
+                assert m.domain_archetype == domain.value
+                assert m.rf_spectrum_cleared is True, f"Failed {domain} {mode}: {m.violations}"
+                assert m.clearance_status == RfClearanceStatusEnum.CLEARED
+                assert m.imd3_collisions_count == 0
+                assert m.fcc_band_compliant is True
+                assert m.rf_spectrum_token.startswith("RF-")
+                seen_uhf_bases.add(m.scene_specs[0].channels[0].frequency_mhz)
+                if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+                    assert m.min_fade_margin_db >= 20.0
+                    assert m.max_projected_drift_frames <= 0.10
+                    assert m.sync_source in (
+                        GenlockSyncSourceEnum.PTP_IEEE1588_ST2059,
+                        GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER,
+                    )
+                else:
+                    assert m.min_fade_margin_db >= 15.0
+                    assert m.max_projected_drift_frames < 0.50
+            assert len(seen_uhf_bases) == 6, f"Expected 6 distinct domain UHF bases, got {seen_uhf_bases}"
+
+        # 3. Alias forwarding & format_rf_spectrum_token + bundle export
+        b_alias = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        m_alias = compile_rf_spectrum_manifest(b_alias)
+        b_alias.rf_spectrum = m_alias
+        assert b_alias.master_rf_spectrum is m_alias
+        assert b_alias.rf_spectrum is m_alias
+        b_alias.scenes[0].rf_spectrum = m_alias.scene_specs[0]
+        assert b_alias.scenes[0].rf_spectrum_spec is m_alias.scene_specs[0]
+
+        tok_sc = format_rf_spectrum_token(m_alias.scene_specs[0])
+        tok_master = format_rf_spectrum_token(m_alias)
+        assert tok_sc.startswith("[RF_SPECTRUM:") and tok_sc.endswith("]")
+        assert tok_master.startswith("[RF_SPECTRUM_MASTER:") and tok_master.endswith("]")
+
+        exported = export_rf_spectrum_bundle(b_alias, tmp_path / "rf_out", manifest=m_alias)
+        assert set(exported.keys()) == {"rf_spectrum_json", "rf_freq_csv", "genlock_csv", "rf_brief_md"}
+        for p in exported.values():
+            assert p.is_file() and p.stat().st_size > 0
+
+    def test_v235_pm_feat_070_mocap_volume_bvh_six_domains_and_mode_ab(self, tmp_path):
+        import re
+        from omni_director.presets import create_preset_bible, get_preset_bible
+        from omni_director.schemas import (
+            CommercialDomain,
+            MocapClearanceStatusEnum,
+            StorytellingMode,
+        )
+        from omni_director.tools.mocap_performance_capture import (
+            compile_mocap_capture_manifest,
+            compile_skeleton_retarget_bvh,
+            compute_foot_skate_mm_per_frame,
+            compute_hmc_cervical_torque_nm,
+            compute_mocap_triangulation_rmse_mm,
+            evaluate_mocap_sampling_rate,
+            export_mocap_capture_bundle,
+            format_mocap_volume_token,
+        )
+
+        # 1. Pure physics helpers
+        rmse = compute_mocap_triangulation_rmse_mm(0.11, 5500.0, 1800.0, 6)
+        assert 0.0 < rmse <= 0.35
+        skate = compute_foot_skate_mm_per_frame(42.0, 120, 178.0, 185.0)
+        assert 0.0 < skate <= 1.0
+        torque = compute_hmc_cervical_torque_nm(0.34, 0.17)
+        assert 0.0 < torque <= 1.25
+        assert evaluate_mocap_sampling_rate(120, 30.0, 24) == (True, True)
+        assert evaluate_mocap_sampling_rate(100, 30.0, 24) == (True, False)
+        assert evaluate_mocap_sampling_rate(48, 30.0, 24) == (False, True)
+
+        # 2. All 6 commercial domains x Mode A & Mode B cleared with distinct domain profiles
+        for mode in (StorytellingMode.MODE_A_PARALLEL_CUT, StorytellingMode.MODE_B_CONTINUOUS_CHAIN):
+            seen_modalities = set()
+            seen_cam_counts = set()
+            for domain in CommercialDomain:
+                b = create_preset_bible("ikea-asmr", domain_archetype=domain.value)
+                assert b.domain_archetype == domain.value
+                b.storytelling_mode = mode
+                for s in b.scenes:
+                    s.mocap_capture_spec = None
+                m = compile_mocap_capture_manifest(b)
+                assert m.domain_archetype == domain.value
+                assert m.mocap_capture_cleared is True, f"Failed {domain} {mode}: {m.violations}"
+                assert m.clearance_status == MocapClearanceStatusEnum.CLEARED
+                assert m.all_biometric_consents_verified is True
+                assert m.mocap_volume_token.startswith("MC-")
+                seen_modalities.add(m.primary_modality.value)
+                seen_cam_counts.add(m.total_cameras)
+                if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+                    assert m.max_triangulation_rmse_mm <= 0.35
+                    assert m.max_foot_skate_mm_per_frame <= 1.0
+                    assert m.capture_fps >= 120 and m.capture_fps % 24 == 0
+                else:
+                    assert m.max_triangulation_rmse_mm <= 0.50
+                    assert m.max_foot_skate_mm_per_frame <= 2.0
+                assert m.max_hmc_torque_nm <= 1.25
+            assert len(seen_modalities) >= 4, f"Expected distinct domain mocap modalities, got {seen_modalities}"
+            assert len(seen_cam_counts) >= 4, f"Expected distinct domain camera counts, got {seen_cam_counts}"
+
+        # 3. Alias forwarding & BVH structural validation
+        b_mc = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        m_mc = compile_mocap_capture_manifest(b_mc)
+        b_mc.mocap_capture = m_mc
+        assert b_mc.master_mocap_capture is m_mc
+        assert b_mc.mocap_capture is m_mc
+        assert getattr(m_mc, "mocap_capture_cleared", False) is True
+        b_mc.scenes[0].mocap_capture = m_mc.scene_specs[0]
+        assert b_mc.scenes[0].mocap_capture_spec is m_mc.scene_specs[0]
+
+        tok_sc = format_mocap_volume_token(m_mc.scene_specs[0])
+        tok_master = format_mocap_volume_token(m_mc)
+        assert tok_sc.startswith("[MOCAP_VOLUME:") and tok_sc.endswith("]")
+        assert tok_master.startswith("[MOCAP_VOLUME_MASTER:") and tok_master.endswith("]")
+
+        bvh = compile_skeleton_retarget_bvh(b_mc, manifest=m_mc)
+        assert "HIERARCHY" in bvh
+        assert "ROOT Hips" in bvh
+        assert "MOTION" in bvh
+        assert bvh.count("{") == bvh.count("}") and bvh.count("{") >= 20
+        channel_counts = [int(n) for n in re.findall(r"CHANNELS\s+(\d+)", bvh)]
+        total_channels = sum(channel_counts)
+        assert total_channels == 63
+        frames_match = re.search(r"Frames:\s*(\d+)", bvh)
+        ft_match = re.search(r"Frame Time:\s*([0-9.]+)", bvh)
+        assert frames_match is not None and ft_match is not None
+        expected_frames = int(frames_match.group(1))
+        assert abs(float(ft_match.group(1)) - (1.0 / m_mc.capture_fps)) < 1e-5
+        motion_rows = [ln.strip() for ln in bvh.split("Frame Time:")[1].splitlines()[1:] if ln.strip()]
+        assert len(motion_rows) == expected_frames
+        for row in motion_rows:
+            vals = row.split()
+            assert len(vals) == total_channels
+            for v in vals:
+                float(v)
+
+        exported = export_mocap_capture_bundle(b_mc, tmp_path / "mc_out", manifest=m_mc)
+        assert set(exported.keys()) == {"mocap_json", "skeleton_bvh", "mocap_calib_csv", "mocap_brief_md"}
+        for p in exported.values():
+            assert p.is_file() and p.stat().st_size > 0
+
+    def test_v235_cli_export_formats_and_standalone_flags(self, tmp_path):
+        from omni_director.cli import main
+        from omni_director.presets import get_preset_bible
+
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bible_file = tmp_path / "test_v235_bible.json"
+        bible_file.write_text(bible.model_dump_json(indent=2), encoding="utf-8")
+
+        # 1. Domain bundle formats (--format rf-spectrum, --format mocap-volume)
+        out_rf = tmp_path / "fmt_rf"
+        assert main(["export", "--bible-file", str(bible_file), "--output-dir", str(out_rf), "--format", "rf-spectrum"]) == 0
+        for fname in (
+            "rf_spectrum_manifest.json",
+            "rf_frequency_coordination.csv",
+            "genlock_sync_topology.csv",
+            "rf_coordination_brief.md",
+        ):
+            assert (out_rf / fname).is_file() and (out_rf / fname).stat().st_size > 0
+
+        out_mc = tmp_path / "fmt_mc"
+        assert main(["export", "--bible-file", str(bible_file), "--output-dir", str(out_mc), "--format", "mocap-volume"]) == 0
+        for fname in (
+            "mocap_volume_manifest.json",
+            "skeleton_retarget_rig.bvh",
+            "mocap_marker_calibration.csv",
+            "mocap_stage_tech_brief.md",
+        ):
+            assert (out_mc / fname).is_file() and (out_mc / fname).stat().st_size > 0
+
+        # 2. Individual --format keys (all 8)
+        indiv_cases = [
+            ("rf-spectrum-json", "rf_spectrum_manifest.json"),
+            ("rf-freq-csv", "rf_frequency_coordination.csv"),
+            ("genlock-csv", "genlock_sync_topology.csv"),
+            ("rf-brief-md", "rf_coordination_brief.md"),
+            ("mocap-json", "mocap_volume_manifest.json"),
+            ("skeleton-bvh", "skeleton_retarget_rig.bvh"),
+            ("mocap-calib-csv", "mocap_marker_calibration.csv"),
+            ("mocap-brief-md", "mocap_stage_tech_brief.md"),
+        ]
+        for fmt_key, expected_file in indiv_cases:
+            sub = tmp_path / f"indiv_{fmt_key}"
+            rc = main(["export", "--bible-file", str(bible_file), "--output-dir", str(sub), "--format", fmt_key])
+            assert rc == 0, f"CLI --format {fmt_key} failed with rc={rc}"
+            assert (sub / expected_file).is_file() and (sub / expected_file).stat().st_size > 0
+
+        # 3. Standalone flags without --format
+        standalone_cases = [
+            (["--rf-spectrum"], ["rf_spectrum_manifest.json", "rf_frequency_coordination.csv", "genlock_sync_topology.csv", "rf_coordination_brief.md"]),
+            (["--mocap-volume"], ["mocap_volume_manifest.json", "skeleton_retarget_rig.bvh", "mocap_marker_calibration.csv", "mocap_stage_tech_brief.md"]),
+            (["--skeleton-bvh"], ["skeleton_retarget_rig.bvh"]),
+            (["--rf-freq-csv"], ["rf_frequency_coordination.csv"]),
+        ]
+        for idx, (flags, expected_files) in enumerate(standalone_cases):
+            sub = tmp_path / f"standalone_{idx}"
+            rc = main(["export", "--bible-file", str(bible_file), "--output-dir", str(sub), *flags])
+            assert rc == 0, f"CLI standalone {flags} failed with rc={rc}"
+            for ef in expected_files:
+                assert (sub / ef).is_file() and (sub / ef).stat().st_size > 0
+
+    def test_v235_full_pipeline_nle_bagit_telemetry_doctor_and_council(self, tmp_path):
+        import json
+        import re
+        import omni_director
+        import omni_director.tools as tools_pkg
+        from omni_director import DirectorPipeline
+        from omni_director.agents.council import ProductCouncilOrchestrator, ProductManagerAgent
+        from omni_director.doctor import CheckStatus, run_doctor
+        from omni_director.schemas import VaultDepartmentEnum
+        from omni_director.telemetry import (
+            KNOWN_PRODUCTION_ARTIFACTS,
+            RuntimeTelemetry,
+            SAFE_KEYS,
+            verify_bundle_checksums,
+        )
+        from omni_director.tools.archive_vault import (
+            EXACT_ARTIFACT_DEPARTMENT_MAP,
+            export_archive_vault_bundle,
+        )
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        out_dir = tmp_path / "sephora_v235_e2e"
+        bundle = DirectorPipeline().run(
+            preset_name="sephora-extension-40s",
+            output_dir=str(out_dir),
+            render_video=False,
+            dry_run=True,
+            run_council=False,
+        )
+        assert bundle.bible.master_rf_spectrum is not None
+        assert bundle.bible.master_mocap_capture is not None
+        assert bundle.bible.master_rf_spectrum.rf_spectrum_cleared is True
+        assert bundle.bible.master_mocap_capture.mocap_capture_cleared is True
+
+        tel = RuntimeTelemetry(project_title=bundle.bible.project_title)
+        export_all_nle_artifacts(bundle.bible, out_dir, telemetry=tel)
+        vault_out = export_archive_vault_bundle(bundle.bible, out_dir)
+        assert vault_out
+
+        # Verify all 8 v2.35 artifacts exist & map to exact vault departments
+        expected_dept_map = {
+            "rf_spectrum_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+            "rf_frequency_coordination.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+            "genlock_sync_topology.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+            "rf_coordination_brief.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+            "mocap_volume_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+            "skeleton_retarget_rig.bvh": VaultDepartmentEnum.COLOR_VFX_HDR,
+            "mocap_marker_calibration.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+            "mocap_stage_tech_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+        }
+        for fname, dept in expected_dept_map.items():
+            assert (out_dir / fname).is_file() and (out_dir / fname).stat().st_size > 0
+            assert EXACT_ARTIFACT_DEPARTMENT_MAP[fname] == dept
+            assert fname in KNOWN_PRODUCTION_ARTIFACTS
+
+        # Verify BagIt manifest seals all 8 artifacts and .bvh MIME/fallback is present
+        bagit_txt = (out_dir / "manifest-sha256.txt").read_text(encoding="utf-8")
+        for fname in expected_dept_map:
+            assert fname in bagit_txt, f"Missing {fname} in BagIt manifest-sha256.txt"
+        vault_json = json.loads((out_dir / "archive_vault_manifest.json").read_text(encoding="utf-8"))
+        bvh_entries = [e for e in vault_json.get("entries", []) if e.get("filename") == "skeleton_retarget_rig.bvh"]
+        assert len(bvh_entries) == 1
+        assert bvh_entries[0].get("mime_type")
+
+        # Verify bundle checksums
+        tel_path = out_dir / "telemetry.json"
+        assert tel_path.is_file()
+        ok_chk, chk_errs = verify_bundle_checksums(out_dir)
+        assert ok_chk is True, f"Bundle checksum verification failed: {chk_errs}"
+
+        # Verify all 12 v2.35 SAFE_KEYS exist & are accurate in telemetry.json
+        tel_data = json.loads(tel_path.read_text(encoding="utf-8"))
+        meta = tel_data.get("metadata", {})
+        v235_keys = (
+            "rf_spectrum_token",
+            "rf_channels_count",
+            "rf_imd3_collisions",
+            "rf_min_fade_margin_db",
+            "rf_genlock_drift_frames",
+            "rf_spectrum_cleared",
+            "mocap_volume_token",
+            "mocap_camera_count",
+            "mocap_capture_fps",
+            "mocap_max_rmse_mm",
+            "mocap_max_foot_skate_mm",
+            "mocap_volume_cleared",
+        )
+        for k in v235_keys:
+            assert k in SAFE_KEYS
+            assert k in meta, f"Missing telemetry SAFE_KEY '{k}' in telemetry.json"
+        assert meta["rf_spectrum_token"] == bundle.bible.master_rf_spectrum.rf_spectrum_token
+        assert meta["rf_spectrum_cleared"] is True
+        assert meta["rf_imd3_collisions"] == 0
+        assert meta["mocap_volume_token"] == bundle.bible.master_mocap_capture.mocap_volume_token
+        assert meta["mocap_volume_cleared"] is True
+        assert meta["mocap_capture_fps"] >= 120
+
+        # Verify run_doctor() PASS & exact parity counts
+        doc = run_doctor()
+        assert doc.passed is True
+        parity = next(c for c in doc.checks if c.name == "artifact_telemetry_parity")
+        assert parity.status == CheckStatus.PASS
+        assert parity.details["known_artifacts"] == 266
+        assert parity.details["exact_vault_entries"] == 266
+        assert parity.details["safe_keys_count"] == 250
+        assert parity.details["cli_spec_artifacts_count"] == 65
+        ver = next(c for c in doc.checks if c.name == "version_metadata_parity")
+        assert ver.status == CheckStatus.PASS
+        assert len(ver.details) == 19
+        assert "html_hud_v235_runtime" in ver.details
+
+        # Zero hardcoded version strings in html_hud_v235.py
+        hud_v235_src = Path("omni_director/tools/html_hud_v235.py").read_text(encoding="utf-8")
+        assert not re.search(r"['\"]2\.3[45]\.0['\"]", hud_v235_src)
+
+        # Council audit >= 95.0, crit == 0
+        council_report = ProductCouncilOrchestrator().audit(bundle, output_dir=out_dir)
+        assert council_report.passed is True
+        assert council_report.critical_findings_count == 0
+        assert council_report.overall_score >= 95.0, f"Council score {council_report.overall_score} < 95.0"
+
+        # Senior PM roadmap has 70 items including PM-FEAT-069 & PM-FEAT-070
+        pm_items = ProductManagerAgent().inspect_product(bundle.bible)
+        assert len(pm_items) == 70
+        pm_ids = {p.feature_id for p in pm_items}
+        assert {"PM-FEAT-069", "PM-FEAT-070"}.issubset(pm_ids)
+
+        # Export integrity on omni_director.__all__ and omni_director.tools.__all__
+        missing_root = [sym for sym in omni_director.__all__ if not hasattr(omni_director, sym)]
+        missing_tools = [sym for sym in tools_pkg.__all__ if not hasattr(tools_pkg, sym)]
+        assert missing_root == [], f"Missing root exports: {missing_root}"
+        assert missing_tools == [], f"Missing tools exports: {missing_tools}"
+
+    def test_v235_prompt_auditor_strip_heal_otio_chk28_chk29_and_reconcile(self):
+        from omni_director.agents.agent import _backfill_production_specs
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            CoherenceCheckStatusEnum,
+            CoherenceDomainPairEnum,
+            CommsChannelScopeEnum,
+            GenlockSyncSourceEnum,
+            StorytellingMode,
+            WalkieChannelAssignmentSpec,
+        )
+        from omni_director.tools.mocap_performance_capture import compile_mocap_capture_manifest
+        from omni_director.tools.otio_coherence import (
+            compile_otio_coherence_manifest,
+            evaluate_cross_department_coherence,
+            reconcile_cross_department_conflicts,
+        )
+        from omni_director.tools.prompt_auditor import (
+            audit_omni_scene_prompt,
+            compile_clean_omni_prompt,
+            heal_omni_scene_prompt,
+        )
+        from omni_director.tools.rf_spectrum_sync import compile_rf_spectrum_manifest
+
+        # 1. Token stripping via compile_clean_omni_prompt
+        dirty = (
+            "Wide tracking shot across sunlit studio. "
+            "[RF_SPECTRUM: ch=7 margin=25.0dB imd3=0] "
+            "[RF_SPECTRUM_MASTER: token=RF-AABBCCDDEEFF ch=28] "
+            "[MOCAP_VOLUME: modality=optical_active_vicon rmse=0.14mm] "
+            "[MOCAP_VOLUME_MASTER: token=MC-112233445566 fps=120] "
+            "Natural foley footsteps echo."
+        )
+        clean = compile_clean_omni_prompt(dirty)
+        for leaked_tag in ("RF_SPECTRUM", "MOCAP_VOLUME"):
+            assert leaked_tag not in clean
+        assert "Wide tracking shot" in clean and "Natural foley footsteps" in clean
+
+        # 2. audit_omni_scene_prompt + heal_omni_scene_prompt
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(bible)
+        compile_mocap_capture_manifest(bible)
+        sc = bible.scenes[0].model_copy(deep=True)
+        sc.omni_prose_prompt += " [RF_SPECTRUM: ch=7] [MOCAP_VOLUME: fps=120]"
+        sc.rf_spectrum_spec.channels[0].frequency_mhz = 650.0
+        sc.mocap_capture_spec.retarget_specs[0].hmc_mass_kg = 1.4
+        aud_before = audit_omni_scene_prompt(sc)
+        assert aud_before.rf_spectrum_compliant is False
+        assert aud_before.mocap_volume_compliant is False
+        healed_sc, aud_after = heal_omni_scene_prompt(sc)
+        assert "[RF_SPECTRUM" not in healed_sc.omni_prose_prompt
+        assert "[MOCAP_VOLUME" not in healed_sc.omni_prose_prompt
+        assert aud_after.rf_spectrum_compliant is True
+        assert aud_after.mocap_volume_compliant is True
+
+        # 3. 29 OTIO checks & in-place auto-reconciliation for CHK-28 and CHK-29
+        b_otio = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_otio.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        compile_rf_spectrum_manifest(b_otio)
+        compile_mocap_capture_manifest(b_otio)
+        # Inject CHK-28 conflicts: IMD3 (500/502/504) + walkie overlap + word_clock mismatch + free-run
+        b_otio.scenes[0].rf_spectrum_spec.channels[0].frequency_mhz = 500.0
+        b_otio.scenes[0].rf_spectrum_spec.channels[1].frequency_mhz = 502.0
+        b_otio.scenes[0].rf_spectrum_spec.channels[2].frequency_mhz = 504.0
+        b_otio.scenes[0].rf_spectrum_spec.genlock.sync_source = GenlockSyncSourceEnum.FREE_RUN_INTERNAL
+        b_otio.scenes[0].rf_spectrum_spec.genlock.ppm_drift = 2.0
+        if b_otio.master_crew_payroll_comms is not None:
+            b_otio.master_crew_payroll_comms.walkie_channels.append(
+                WalkieChannelAssignmentSpec(
+                    channel_number=11,
+                    label="Pyro Walkie 482.125 MHz",
+                    scope=list(CommsChannelScopeEnum)[0],
+                )
+            )
+        if b_otio.master_audio_turnover is not None:
+            b_otio.master_audio_turnover.sample_rate_hz = 96000
+        # Inject CHK-29 conflicts: 100fps + high RMSE + >1.25 Nm HMC torque
+        b_otio.scenes[0].mocap_capture_spec.volume_geometry.capture_fps = 100
+        b_otio.scenes[0].mocap_capture_spec.volume_geometry.pixel_err_px = 0.80
+        b_otio.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_mass_kg = 1.2
+        b_otio.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_boom_arm_m = 0.25
+
+        pre_checks = evaluate_cross_department_coherence(b_otio)
+        assert len(pre_checks) == 29
+        pre_map = {c.check_id: c for c in pre_checks}
+        assert pre_map["CHK-28-RF-SPECTRUM-COMMS-GENLOCK"].status == CoherenceCheckStatusEnum.CONFLICT
+        assert pre_map["CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        reconciled = reconcile_cross_department_conflicts(b_otio)
+        post_checks = evaluate_cross_department_coherence(reconciled)
+        post_map = {c.check_id: c for c in post_checks}
+        assert post_map["CHK-28-RF-SPECTRUM-COMMS-GENLOCK"].pair == CoherenceDomainPairEnum.RF_SPECTRUM_VS_COMMS_GENLOCK
+        assert post_map["CHK-28-RF-SPECTRUM-COMMS-GENLOCK"].status == CoherenceCheckStatusEnum.PASS
+        assert post_map["CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC"].pair == CoherenceDomainPairEnum.MOCAP_VOLUME_VS_DIGITAL_DOUBLE
+        assert post_map["CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC"].status == CoherenceCheckStatusEnum.PASS
+
+        # 4. v2.34.0 regression: Beer-Lambert OTIO reconciliation returns percentage in [0.0, 100.0]
+        b_uw = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        b_uw.scenes[0].underwater_marine_spec.dive_logistics.target_depth_m = 0.5
+        b_uw.scenes[0].underwater_marine_spec.optics.attenuation_alpha_m_inv = 0.1
+        rec_uw = reconcile_cross_department_conflicts(b_uw)
+        trans_pct = rec_uw.scenes[0].underwater_marine_spec.optics.light_transmission_pct
+        assert 90.0 <= trans_pct <= 100.0, f"Beer-Lambert unit bug regressed: {trans_pct}"
+
+        # 5. agent.py backfills v2.35 specs AND triggers OTIO re-compilation even when old OTIO existed
+        b_ag = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        old_otio = compile_otio_coherence_manifest(b_ag, auto_reconcile=False)
+        b_ag.master_otio_coherence = old_otio
+        b_ag.master_rf_spectrum = None
+        b_ag.master_mocap_capture = None
+        for s in b_ag.scenes:
+            s.rf_spectrum_spec = None
+            s.mocap_capture_spec = None
+        _backfill_production_specs(b_ag, "culinary_asmr")
+        assert b_ag.master_rf_spectrum is not None
+        assert b_ag.master_mocap_capture is not None
+        assert b_ag.master_otio_coherence is not None
+        assert b_ag.master_otio_coherence is not old_otio
+        assert len(b_ag.master_otio_coherence.coherence_checks) == 29
+
+    def test_v235_html5_animatic_hud_hotkeys_palette_and_js_syntax(self, tmp_path):
+        import re
+        import shutil
+        import subprocess
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import ProductionBundle
+        from omni_director.tools.html_compiler import compile_storyboard_html
+        from omni_director.tools.html_hud_v216 import build_v216_hud_bundle
+
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bundle = ProductionBundle(
+            bible=bible,
+            storyboard_html_path=str(tmp_path / "storyboard_preview.html"),
+            bundle_json_path=str(tmp_path / "production_bundle.json"),
+        )
+        html_path = compile_storyboard_html(bundle, tmp_path)
+        html = html_path.read_text(encoding="utf-8")
+
+        for marker in (
+            'id="modal-rf-spectrum"',
+            'id="btn-rf-spectrum-animatic"',
+            'id="rf-spectrum-imd3-svg"',
+            'id="modal-mocap-volume"',
+            'id="btn-mocap-volume-animatic"',
+            'id="mocap-volume-svg"',
+            "window.registerHudModal",
+            "window.registerHudHotkey",
+        ):
+            assert marker in html, f"Missing v2.35 HUD marker: {marker}"
+
+        # 67 unique Command Palette commands including rfspectrumsync & mocapvolume
+        v216_js = build_v216_hud_bundle(bible)["scripts"]
+        cmd_block_match = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
+        assert cmd_block_match is not None
+        cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block_match.group(1))
+        assert len(cmd_ids) == 67
+        assert len(cmd_ids) == len(set(cmd_ids))
+        assert {"rfspectrumsync", "mocapvolume"}.issubset(set(cmd_ids))
+
+        # Single centralized e.key handlers for F5/F6/F7/F8 across HTML
+        for fkey in ("F5", "F6", "F7", "F8"):
+            matches = re.findall(rf"e\.key\s*===\s*['\"]{fkey}['\"]", html)
+            assert len(matches) == 1, f"Expected single centralized e.key === '{fkey}' handler, found {len(matches)}"
+
+        # v2.34 HUD fixes verified in source: no duplicate Shift+F5/Shift+F6 e.key listener, object signature on registerHudHotkey, CCT scale 160, m&#8315;&sup1;
+        v234_src = Path("omni_director/tools/html_hud_v234.py").read_text(encoding="utf-8")
+        assert not re.search(r"e\.key\s*===\s*['\"]F[56]['\"]", v234_src)
+        assert "window.registerHudHotkey({" in v234_src
+        assert "Math.min(160" in v234_src
+        assert "m&#8315;&sup1;" in v234_src
+
+        # Zero blocking dialogs & node --check on all extracted <script> blocks
+        scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.DOTALL)
+        assert scripts
+        joined_js = "\n".join(scripts)
+        assert "alert(" not in joined_js
+        assert "confirm(" not in joined_js
+        assert "prompt(" not in joined_js
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            for idx, scr in enumerate(scripts):
+                js_file = tmp_path / f"v235_script_{idx}.js"
+                js_file.write_text(scr, encoding="utf-8")
+                res = subprocess.run([node_bin, "--check", str(js_file)], capture_output=True, text=True)
+                assert res.returncode == 0, f"node --check failed on script block {idx}: {res.stderr}"
+
+
+class TestV235AdversarialSuite:
+    """Adversarial, boundary, security, and failure-path test suite for Omni Movie Director v2.35.0."""
+
+    def test_v235_adversarial_physics_nan_inf_bool_zero_negative_fail_closed(self):
+        from pydantic import ValidationError
+        from omni_director.schemas import (
+            GenlockClockSpec,
+            MocapVolumeGeometrySpec,
+            RfChannelAssignmentSpec,
+            SkeletalRetargetSpec,
+        )
+        from omni_director.tools.mocap_performance_capture import (
+            compute_foot_skate_mm_per_frame,
+            compute_hmc_cervical_torque_nm,
+            compute_mocap_triangulation_rmse_mm,
+            evaluate_mocap_sampling_rate,
+        )
+        from omni_director.tools.rf_spectrum_sync import (
+            compute_genlock_drift_frames,
+            compute_rf_link_margin_db,
+            detect_imd3_collisions,
+            is_fcc_part74_legal_freq,
+        )
+
+        bad_vals = (None, True, False, float("nan"), float("inf"), float("-inf"), "bad")
+        for bad in bad_vals:
+            assert compute_rf_link_margin_db(bad, 25.0, 50.0) == -99.0
+            assert compute_rf_link_margin_db(512.0, bad, 50.0) == -99.0
+            assert compute_rf_link_margin_db(512.0, 25.0, bad) == -99.0
+            assert len(detect_imd3_collisions([500.0, bad])) >= 1
+            assert len(detect_imd3_collisions([500.0, 505.0], guard_mhz=bad)) >= 1
+            assert is_fcc_part74_legal_freq(bad) is False
+            assert compute_genlock_drift_frames(bad) == 99.0
+            assert compute_genlock_drift_frames(0.1, shoot_hours=bad) == 99.0
+            assert compute_genlock_drift_frames(0.1, fps=bad) == 99.0
+
+            assert compute_mocap_triangulation_rmse_mm(bad, 5000.0, 1800.0, 6) == 99.0
+            assert compute_mocap_triangulation_rmse_mm(0.12, bad, 1800.0, 6) == 99.0
+            assert compute_mocap_triangulation_rmse_mm(0.12, 5000.0, bad, 6) == 99.0
+            assert compute_mocap_triangulation_rmse_mm(0.12, 5000.0, 1800.0, bad) == 99.0
+            assert compute_foot_skate_mm_per_frame(bad, 120, 178.0, 180.0) == 99.0
+            assert compute_foot_skate_mm_per_frame(40.0, bad, 178.0, 180.0) == 99.0
+            assert compute_hmc_cervical_torque_nm(bad, 0.18) == 99.0
+            assert compute_hmc_cervical_torque_nm(0.35, bad) == 99.0
+            assert evaluate_mocap_sampling_rate(bad, 20.0, 24) == (False, False)
+            assert evaluate_mocap_sampling_rate(120, bad, 24) == (False, False)
+            assert evaluate_mocap_sampling_rate(120, 20.0, bad) == (False, False)
+
+        # Zero & negative physical boundaries fail closed
+        assert compute_rf_link_margin_db(0.0, 25.0, 50.0) == -99.0
+        assert compute_rf_link_margin_db(-10.0, 25.0, 50.0) == -99.0
+        assert compute_rf_link_margin_db(512.0, -1.0, 50.0) == -99.0
+        assert compute_rf_link_margin_db(512.0, 25.0, 0.0) == -99.0
+        assert is_fcc_part74_legal_freq(0.0) is False
+        assert is_fcc_part74_legal_freq(-1.0) is False
+        assert is_fcc_part74_legal_freq(7126.0) is False
+        assert compute_genlock_drift_frames(-0.5) == 99.0
+        assert compute_genlock_drift_frames(0.1, shoot_hours=-1.0) == 99.0
+        assert compute_genlock_drift_frames(0.1, fps=0.0) == 99.0
+        assert compute_mocap_triangulation_rmse_mm(-0.1, 5000.0, 1800.0, 6) == 99.0
+        assert compute_mocap_triangulation_rmse_mm(0.1, 0.0, 1800.0, 6) == 99.0
+        assert compute_foot_skate_mm_per_frame(-5.0, 120, 178.0, 180.0) == 99.0
+        assert compute_foot_skate_mm_per_frame(40.0, 0, 178.0, 180.0) == 99.0
+        assert compute_hmc_cervical_torque_nm(-0.2, 0.18) == 99.0
+        assert compute_hmc_cervical_torque_nm(0.35, -0.1) == 99.0
+        assert evaluate_mocap_sampling_rate(0, 20.0, 24) == (False, False)
+        assert evaluate_mocap_sampling_rate(120, -1.0, 24) == (False, False)
+
+        # Pydantic ValidationError on NaN / Inf / bool
+        for bad_num in (float("nan"), float("inf"), float("-inf"), True, False):
+            with pytest.raises(ValidationError):
+                RfChannelAssignmentSpec(frequency_mhz=bad_num)
+            with pytest.raises(ValidationError):
+                GenlockClockSpec(ppm_drift=bad_num)
+            with pytest.raises(ValidationError):
+                MocapVolumeGeometrySpec(pixel_err_px=bad_num)
+            with pytest.raises(ValidationError):
+                SkeletalRetargetSpec(hmc_mass_kg=bad_num)
+
+    def test_v235_adversarial_rf_fcc_prohibited_imd3_and_mode_b_freerun_holds(self):
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            GenlockSyncSourceEnum,
+            RfClearanceStatusEnum,
+            StorytellingMode,
+        )
+        from omni_director.tools.rf_spectrum_sync import compile_rf_spectrum_manifest
+
+        # 1. FCC Ch.37 (610 MHz) & 600MHz (650 MHz) holds on mutated pre-existing spec
+        for bad_freq in (610.0, 650.0):
+            b = get_preset_bible("ikea-asmr").model_copy(deep=True)
+            compile_rf_spectrum_manifest(b)
+            b.scenes[0].rf_spectrum_spec.channels[0].frequency_mhz = bad_freq
+            m = compile_rf_spectrum_manifest(b)
+            assert m.rf_spectrum_cleared is False
+            assert m.fcc_band_compliant is False
+            assert m.clearance_status == RfClearanceStatusEnum.FCC_PROHIBITED_BAND_HOLD
+
+        # 2. 2-tone (500/502/504) & 3-tone (500/503/507/510) IMD3 collision holds
+        b2 = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b2)
+        b2.scenes[0].rf_spectrum_spec.channels[0].frequency_mhz = 500.0
+        b2.scenes[0].rf_spectrum_spec.channels[1].frequency_mhz = 502.0
+        b2.scenes[0].rf_spectrum_spec.channels[2].frequency_mhz = 504.0
+        m2 = compile_rf_spectrum_manifest(b2)
+        assert m2.rf_spectrum_cleared is False
+        assert m2.imd3_collisions_count >= 1
+        assert m2.clearance_status == RfClearanceStatusEnum.IMD3_COLLISION_HOLD
+
+        b3 = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b3)
+        b3.scenes[0].rf_spectrum_spec.channels[0].frequency_mhz = 500.0
+        b3.scenes[0].rf_spectrum_spec.channels[1].frequency_mhz = 503.0
+        b3.scenes[0].rf_spectrum_spec.channels[2].frequency_mhz = 507.0
+        b3.scenes[0].rf_spectrum_spec.channels[3].frequency_mhz = 510.0
+        m3 = compile_rf_spectrum_manifest(b3)
+        assert m3.rf_spectrum_cleared is False
+        assert m3.imd3_collisions_count >= 1
+        assert m3.clearance_status == RfClearanceStatusEnum.IMD3_COLLISION_HOLD
+
+        # 3. Mode B FREE_RUN_INTERNAL hold on mutated spec
+        b_fr = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_fr.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        compile_rf_spectrum_manifest(b_fr)
+        b_fr.scenes[0].rf_spectrum_spec.genlock.sync_source = GenlockSyncSourceEnum.FREE_RUN_INTERNAL
+        m_fr = compile_rf_spectrum_manifest(b_fr)
+        assert m_fr.rf_spectrum_cleared is False
+        assert m_fr.clearance_status == RfClearanceStatusEnum.GENLOCK_DRIFT_HOLD
+
+        # 4. Mode B fade margin < 20 dB (~17 dB) hold on mutated spec
+        b_mg = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_mg.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        compile_rf_spectrum_manifest(b_mg)
+        ch0 = b_mg.scenes[0].rf_spectrum_spec.channels[0]
+        # Set wall_loss so margin lands ~17 dB (>=15 dB Mode A, <20 dB Mode B)
+        cur_m = ch0.fade_margin_db
+        ch0.wall_loss_db = round(ch0.wall_loss_db + (cur_m - 17.0), 2)
+        m_mg = compile_rf_spectrum_manifest(b_mg)
+        assert 15.0 <= m_mg.min_fade_margin_db < 20.0
+        assert m_mg.rf_spectrum_cleared is False
+        assert m_mg.clearance_status == RfClearanceStatusEnum.MARGIN_DEGRADED_WARN
+
+    def test_v235_adversarial_mocap_occlusion_nyquist_hmc_torque_and_consent_non_bypassable(self):
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            LikenessConsentStatus,
+            MocapClearanceStatusEnum,
+            StorytellingMode,
+            TalentLikenessRecordSpec,
+        )
+        from omni_director.tools.mocap_performance_capture import compile_mocap_capture_manifest
+        from omni_director.tools.otio_coherence import reconcile_cross_department_conflicts
+        from omni_director.tools.prompt_auditor import heal_omni_scene_prompt
+
+        # 1. < 3 visible cameras -> RMSE_CALIBRATION_HOLD
+        b_occ = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_mocap_capture_manifest(b_occ)
+        b_occ.scenes[0].mocap_capture_spec.volume_geometry.min_visible_cams = 2
+        m_occ = compile_mocap_capture_manifest(b_occ)
+        assert m_occ.mocap_capture_cleared is False
+        assert m_occ.clearance_status == MocapClearanceStatusEnum.RMSE_CALIBRATION_HOLD
+
+        # 2. Non-24fps-divisible 100fps & Mode B 72fps -> NYQUIST_FPS_HOLD
+        b_100 = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_mocap_capture_manifest(b_100)
+        b_100.scenes[0].mocap_capture_spec.volume_geometry.capture_fps = 100
+        m_100 = compile_mocap_capture_manifest(b_100)
+        assert m_100.mocap_capture_cleared is False
+        assert m_100.clearance_status == MocapClearanceStatusEnum.NYQUIST_FPS_HOLD
+
+        b_72 = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_72.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        compile_mocap_capture_manifest(b_72)
+        b_72.scenes[0].mocap_capture_spec.volume_geometry.capture_fps = 72
+        m_72 = compile_mocap_capture_manifest(b_72)
+        assert m_72.mocap_capture_cleared is False
+        assert m_72.clearance_status == MocapClearanceStatusEnum.NYQUIST_FPS_HOLD
+
+        # 3. > 1.25 Nm HMC torque -> HMC_ERGONOMIC_HOLD
+        b_hmc = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_mocap_capture_manifest(b_hmc)
+        b_hmc.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_mounted = True
+        b_hmc.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_mass_kg = 0.85
+        b_hmc.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_boom_arm_m = 0.22
+        m_hmc = compile_mocap_capture_manifest(b_hmc)
+        assert m_hmc.max_hmc_torque_nm > 1.25
+        assert m_hmc.mocap_capture_cleared is False
+        assert m_hmc.clearance_status == MocapClearanceStatusEnum.HMC_ERGONOMIC_HOLD
+
+        # 4. Revoked biometric consent (performer flag + C2PA + Volumetric) is NON-BYPASSABLE
+        b_con = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_mocap_capture_manifest(b_con)
+        b_con.scenes[0].mocap_capture_spec.retarget_specs[0].biometric_consent_verified = False
+        m_con = compile_mocap_capture_manifest(b_con)
+        assert m_con.clearance_status == MocapClearanceStatusEnum.CONSENT_HOLD
+        assert m_con.all_biometric_consents_verified is False
+
+        # heal_omni_scene_prompt must NOT fabricate consent
+        sc_healed, aud_con = heal_omni_scene_prompt(b_con.scenes[0], bible=b_con)
+        assert sc_healed.mocap_capture_spec.retarget_specs[0].biometric_consent_verified is False
+        assert aud_con.mocap_volume_compliant is False
+
+        # reconcile_cross_department_conflicts must NOT fabricate consent
+        rec_con = reconcile_cross_department_conflicts(b_con)
+        assert rec_con.master_mocap_capture.clearance_status == MocapClearanceStatusEnum.CONSENT_HOLD
+        assert rec_con.scenes[0].mocap_capture_spec.retarget_specs[0].biometric_consent_verified is False
+
+        # C2PA revocation cross-check -> CONSENT_HOLD
+        b_c2pa = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        if b_c2pa.master_c2pa_provenance is not None:
+            b_c2pa.master_c2pa_provenance.all_likeness_consents_verified = False
+            b_c2pa.master_c2pa_provenance.talent_likeness_records.append(
+                TalentLikenessRecordSpec(
+                    character_name="Hero Performer",
+                    consent_status=LikenessConsentStatus.REVOKED,
+                )
+            )
+        m_c2pa = compile_mocap_capture_manifest(b_c2pa)
+        assert m_c2pa.clearance_status == MocapClearanceStatusEnum.CONSENT_HOLD
+        assert m_c2pa.all_biometric_consents_verified is False
+
+        # Volumetric digital double revocation cross-check -> CONSENT_HOLD
+        b_vol = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        if b_vol.master_volumetric_scan is not None and b_vol.master_volumetric_scan.scene_specs:
+            for dd in b_vol.master_volumetric_scan.scene_specs[0].digital_doubles:
+                dd.consent_linked = False
+            if b_vol.master_volumetric_scan.scene_specs[0].digital_doubles:
+                m_vol = compile_mocap_capture_manifest(b_vol)
+                assert m_vol.clearance_status == MocapClearanceStatusEnum.CONSENT_HOLD
+                assert m_vol.all_biometric_consents_verified is False
+
+    def test_v235_adversarial_meteorological_mutated_spec_recomputation(self):
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import WeatherCoverActionEnum
+        from omni_director.tools.meteorological_forecast import compile_meteorological_manifest
+
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        bible.domain_archetype = "kinetic_action"
+        for s in bible.scenes:
+            s.meteorological_spec = None
+        m_init = compile_meteorological_manifest(bible)
+        assert m_init.meteorological_cleared is True
+        assert m_init.weather_go_no_go == "GO"
+
+        # Mutate cleared SceneMeteorologicalSpec with hazardous wind & precipitation while leaving stale action
+        sc_met = bible.scenes[0].meteorological_spec
+        sc_met.is_exterior = True
+        sc_met.microclimate.wind_gust_mps = 35.0
+        sc_met.microclimate.precipitation_prob_pct = 90.0
+        sc_met.weather_action = WeatherCoverActionEnum.EXTERIOR_CLEARED
+        sc_met.violations = []
+
+        m_recomp = compile_meteorological_manifest(bible)
+        assert m_recomp.meteorological_cleared is False
+        assert m_recomp.weather_go_no_go != "GO"
+        assert m_recomp.weather_action == WeatherCoverActionEnum.EVACUATE_TO_COVER_SET
+        assert len(m_recomp.violations) >= 2
+
+    def test_v235_adversarial_xss_csv_formula_injection_and_council_nan_detection(self, tmp_path):
+        import json
+        import re
+        import shutil
+        import subprocess
+        from omni_director.agents.council import ProductCouncilOrchestrator
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import ProductionBundle
+        from omni_director.tools.html_compiler import compile_storyboard_html
+        from omni_director.tools.html_hud_v235 import build_v235_hud_assets
+        from omni_director.tools.mocap_performance_capture import (
+            _csv_safe as mc_csv_safe,
+            compile_mocap_capture_manifest,
+            export_mocap_capture_bundle,
+        )
+        from omni_director.tools.rf_spectrum_sync import (
+            _csv_safe as rf_csv_safe,
+            compile_rf_spectrum_manifest,
+            export_rf_spectrum_bundle,
+        )
+
+        # 1. Stored XSS payload across characters, environment, action_beats, prompt, craft_camera, RF & MoCap
+        xss = '<script>alert(1)</script><img src=x onerror=alert(2)>'
+        bible = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(bible)
+        compile_mocap_capture_manifest(bible)
+        if bible.characters:
+            bible.characters[0].name = f"Hero {xss}"
+        bible.environment.location_name = f"Stage {xss}"
+        bible.scenes[0].action_beats = [f"Actor steps forward {xss}"]
+        bible.scenes[0].omni_prose_prompt = f"Wide tracking shot {xss} with rich foley."
+        if bible.scenes[0].craft_camera is not None:
+            bible.scenes[0].craft_camera.composition = f"Medium close-up {xss}"
+        bible.scenes[0].rf_spectrum_spec.channels[0].device_role = f"Lav {xss}"
+        bible.scenes[0].mocap_capture_spec.retarget_specs[0].performer_name = f"Stunt {xss}"
+
+        xss_dir = tmp_path / "adv_v235_xss"
+        xss_dir.mkdir(parents=True, exist_ok=True)
+        bundle = ProductionBundle(
+            bible=bible,
+            storyboard_html_path=str(xss_dir / "storyboard_preview.html"),
+            bundle_json_path=str(xss_dir / "production_bundle.json"),
+        )
+        html_path = compile_storyboard_html(bundle, xss_dir)
+        html = html_path.read_text(encoding="utf-8")
+        html_markup = re.sub(r"<script[^>]*>.*?</script>", "", html, flags=re.DOTALL | re.IGNORECASE)
+        assert "<script>alert(1)</script>" not in html
+        assert "<script>alert(1)</script>" not in html_markup
+        assert "<img src=x onerror=alert(2)>" not in html_markup
+        assert "&lt;img src=x onerror=alert(2)&gt;" in html_markup
+
+        assets_235 = build_v235_hud_assets(bible)
+        assert "</script>" not in assets_235["js"]
+        assert "<img src=x onerror=alert(2)>" not in assets_235["html"]
+        node_bin = shutil.which("node")
+        if node_bin:
+            scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.DOTALL)
+            for idx, scr in enumerate(scripts):
+                jsf = xss_dir / f"xss_check_{idx}.js"
+                jsf.write_text(scr, encoding="utf-8")
+                res = subprocess.run([node_bin, "--check", str(jsf)], capture_output=True, text=True)
+                assert res.returncode == 0, f"XSS broke JS syntax in script {idx}: {res.stderr}"
+
+        # 2. CSV formula injection neutralization while preserving benign leading spaces
+        b_csv = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b_csv)
+        compile_mocap_capture_manifest(b_csv)
+        b_csv.scenes[0].rf_spectrum_spec.channels[0].device_role = "=CMD|' /C calc'!A0"
+        b_csv.scenes[0].rf_spectrum_spec.channels[1].device_role = "  +1+1"
+        b_csv.scenes[0].rf_spectrum_spec.channels[2].device_role = "\t@SUM(A1)"
+        b_csv.scenes[0].rf_spectrum_spec.channels[3].device_role = "-2+3"
+        b_csv.scenes[0].mocap_capture_spec.retarget_specs[0].performer_name = "=HYPERLINK('http://evil')"
+
+        rf_files = export_rf_spectrum_bundle(b_csv, tmp_path / "csv_rf")
+        mc_files = export_mocap_capture_bundle(b_csv, tmp_path / "csv_mc")
+        rf_csv_txt = rf_files["rf_freq_csv"].read_text(encoding="utf-8")
+        mc_csv_txt = mc_files["mocap_calib_csv"].read_text(encoding="utf-8")
+        assert "'=CMD|' /C calc'!A0" in rf_csv_txt
+        assert "'  +1+1" in rf_csv_txt
+        assert "'\t@SUM(A1)" in rf_csv_txt
+        assert "'-2+3" in rf_csv_txt
+        assert "'=HYPERLINK('http://evil')" in mc_csv_txt
+
+        # Benign leading spaces preserved without leading apostrophe
+        assert rf_csv_safe("  Clean Channel") == "  Clean Channel"
+        assert mc_csv_safe("  Clean Performer") == "  Clean Performer"
+
+        # 3. Council audit catches EACH tampered manifest IN ISOLATION with scene_specs populated (exercising FDE on-disk else-branches & all 4 personas)
+        from omni_director.schemas import GenlockSyncSourceEnum, StorytellingMode
+
+        def _non_info_findings(report, persona_id):
+            rev = report.persona_reviews[persona_id]
+            return [f for f in rev.findings if str(f.severity).lower() not in ("info", "councilfindingseverity.info")]
+
+        # 3a. Isolated underwater_marine_manifest.json with scene_specs & open_safety_holds=2
+        uw_dir = tmp_path / "adv_council_uw_isolated"
+        uw_dir.mkdir(parents=True, exist_ok=True)
+        b_uw = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        b_uw.master_underwater_marine.open_safety_holds = 2
+        b_uw.master_underwater_marine.underwater_marine_cleared = False
+        uw_bundle = ProductionBundle(
+            bible=b_uw,
+            storyboard_html_path=str(uw_dir / "storyboard_preview.html"),
+            bundle_json_path=str(uw_dir / "production_bundle.json"),
+        )
+        compile_storyboard_html(uw_bundle, uw_dir)
+        uw_payload = json.loads(b_uw.master_underwater_marine.model_dump_json())
+        uw_payload["open_safety_holds"] = 2
+        uw_payload["underwater_marine_cleared"] = False
+        assert uw_payload.get("scene_specs"), "scene_specs must be populated to exercise FDE else-branch"
+        (uw_dir / "underwater_marine_manifest.json").write_text(json.dumps(uw_payload), encoding="utf-8")
+        rep_uw = ProductCouncilOrchestrator().audit(uw_bundle, output_dir=uw_dir)
+        fde_uw = _non_info_findings(rep_uw, "council-fde")
+        assert any("open safety holds" in f.message.lower() for f in fde_uw), fde_uw
+        for pid in ("council-fde", "council-agent-engineer", "council-strategist", "council-ux-designer"):
+            assert len(_non_info_findings(rep_uw, pid)) >= 1, f"{pid} missed isolated underwater tamper"
+
+        # 3b. Isolated rf_spectrum_manifest.json with scene_specs, imd3=3, fcc=False & live NaN fade margin
+        rf_dir = tmp_path / "adv_council_rf_isolated"
+        rf_dir.mkdir(parents=True, exist_ok=True)
+        b_rf = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b_rf)
+        rf_payload = json.loads(b_rf.master_rf_spectrum.model_dump_json())
+        rf_payload["rf_spectrum_cleared"] = False
+        rf_payload["imd3_collisions_count"] = 3
+        rf_payload["fcc_band_compliant"] = False
+        rf_payload["open_rf_holds"] = 2
+        assert rf_payload.get("scene_specs")
+        object.__setattr__(b_rf.master_rf_spectrum, "min_fade_margin_db", float("nan"))
+        b_rf.master_rf_spectrum.rf_spectrum_cleared = False
+        b_rf.master_rf_spectrum.imd3_collisions_count = 3
+        b_rf.master_rf_spectrum.fcc_band_compliant = False
+        rf_bundle = ProductionBundle(
+            bible=b_rf,
+            storyboard_html_path=str(rf_dir / "storyboard_preview.html"),
+            bundle_json_path=str(rf_dir / "production_bundle.json"),
+        )
+        compile_storyboard_html(rf_bundle, rf_dir)
+        (rf_dir / "rf_spectrum_manifest.json").write_text(json.dumps(rf_payload), encoding="utf-8")
+        rep_rf = ProductCouncilOrchestrator().audit(rf_bundle, output_dir=rf_dir)
+        fde_rf = _non_info_findings(rep_rf, "council-fde")
+        assert any("imd3" in f.message.lower() and "fcc_band_compliant" in f.message.lower() for f in fde_rf), fde_rf
+        for pid in ("council-fde", "council-agent-engineer", "council-strategist", "council-ux-designer"):
+            assert len(_non_info_findings(rep_rf, pid)) >= 1, f"{pid} missed isolated RF tamper"
+
+        # 3c. Isolated mocap_volume_manifest.json with scene_specs, open_mocap_holds=2, capture_fps=100, consent=False & live NaN RMSE
+        mc_dir = tmp_path / "adv_council_mc_isolated"
+        mc_dir.mkdir(parents=True, exist_ok=True)
+        b_mc = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_mocap_capture_manifest(b_mc)
+        mc_payload = json.loads(b_mc.master_mocap_capture.model_dump_json())
+        mc_payload["mocap_capture_cleared"] = False
+        mc_payload["open_mocap_holds"] = 2
+        mc_payload["capture_fps"] = 100
+        mc_payload["all_biometric_consents_verified"] = False
+        assert mc_payload.get("scene_specs")
+        object.__setattr__(b_mc.master_mocap_capture, "max_triangulation_rmse_mm", float("nan"))
+        b_mc.master_mocap_capture.mocap_capture_cleared = False
+        b_mc.master_mocap_capture.open_mocap_holds = 2
+        b_mc.master_mocap_capture.capture_fps = 100
+        b_mc.master_mocap_capture.all_biometric_consents_verified = False
+        mc_bundle = ProductionBundle(
+            bible=b_mc,
+            storyboard_html_path=str(mc_dir / "storyboard_preview.html"),
+            bundle_json_path=str(mc_dir / "production_bundle.json"),
+        )
+        compile_storyboard_html(mc_bundle, mc_dir)
+        (mc_dir / "mocap_volume_manifest.json").write_text(json.dumps(mc_payload), encoding="utf-8")
+        rep_mc = ProductCouncilOrchestrator().audit(mc_bundle, output_dir=mc_dir)
+        fde_mc = _non_info_findings(rep_mc, "council-fde")
+        assert any("capture_fps" in f.message.lower() or "biometric" in f.message.lower() or "mocap" in f.message.lower() for f in fde_mc), fde_mc
+        for pid in ("council-fde", "council-agent-engineer", "council-strategist", "council-ux-designer"):
+            assert len(_non_info_findings(rep_mc, pid)) >= 1, f"{pid} missed isolated MoCap tamper"
+
+        # 3d. Isolated Mode B FREE_RUN_INTERNAL RF manifest tamper
+        mb_dir = tmp_path / "adv_council_modeb_freerun"
+        mb_dir.mkdir(parents=True, exist_ok=True)
+        b_mb = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_mb.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        compile_rf_spectrum_manifest(b_mb)
+        b_mb.master_rf_spectrum.sync_source = GenlockSyncSourceEnum.FREE_RUN_INTERNAL
+        b_mb.master_rf_spectrum.rf_spectrum_cleared = False
+        b_mb.scenes[0].rf_spectrum_spec.genlock.sync_source = GenlockSyncSourceEnum.FREE_RUN_INTERNAL
+        mb_payload = json.loads(b_mb.master_rf_spectrum.model_dump_json())
+        mb_payload["storytelling_mode"] = "B"
+        mb_payload["sync_source"] = "free_run_internal"
+        assert mb_payload.get("scene_specs")
+        mb_bundle = ProductionBundle(
+            bible=b_mb,
+            storyboard_html_path=str(mb_dir / "storyboard_preview.html"),
+            bundle_json_path=str(mb_dir / "production_bundle.json"),
+        )
+        compile_storyboard_html(mb_bundle, mb_dir)
+        (mb_dir / "rf_spectrum_manifest.json").write_text(json.dumps(mb_payload), encoding="utf-8")
+        rep_mb = ProductCouncilOrchestrator().audit(mb_bundle, output_dir=mb_dir)
+        fde_mb = _non_info_findings(rep_mb, "council-fde")
+        assert any("free_run_internal" in f.message.lower() for f in fde_mb), fde_mb
+        for pid in ("council-fde", "council-agent-engineer", "council-strategist", "council-ux-designer"):
+            assert len(_non_info_findings(rep_mb, pid)) >= 1, f"{pid} missed isolated Mode B FREE_RUN_INTERNAL"
+
+    def test_v235_adversarial_fresh_eyes_regressions(self):
+        """Regression suite locking in all fresh-eyes adversary fixes for v2.35.0."""
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            CoherenceCheckStatusEnum,
+            MasterProductionBible,
+            MocapClearanceStatusEnum,
+            RfBandClassEnum,
+            RfChannelAssignmentSpec,
+            StorytellingMode,
+            WeatherCoverActionEnum,
+        )
+        from omni_director.tools.html_hud_v235 import (
+            build_v235_hud_assets,
+            synthesize_v235_mocap_volume_state,
+            synthesize_v235_rf_spectrum_state,
+        )
+        from omni_director.tools.meteorological_forecast import compile_meteorological_manifest
+        from omni_director.tools.mocap_performance_capture import compile_mocap_capture_manifest
+        from omni_director.tools.otio_coherence import (
+            evaluate_cross_department_coherence,
+            reconcile_cross_department_conflicts,
+        )
+        from omni_director.tools.prompt_auditor import audit_omni_scene_prompt, heal_omni_scene_prompt
+        from omni_director.tools.rf_spectrum_sync import (
+            compile_rf_spectrum_manifest,
+            detect_imd3_collisions,
+            is_fcc_part74_legal_freq,
+        )
+
+        # 1. word_clock_hz=96000 survives JSON roundtrip & model_copy(deep=True), and HUD state reports 96.0 kHz
+        b_wc = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        b_wc.master_audio_turnover.sample_rate_hz = 96000
+        for s in b_wc.scenes:
+            s.rf_spectrum_spec = None
+        compile_rf_spectrum_manifest(b_wc)
+        assert b_wc.master_rf_spectrum.word_clock_hz == 96000
+        b_wc_copy = b_wc.model_copy(deep=True)
+        assert b_wc_copy.master_rf_spectrum.word_clock_hz == 96000
+        b_wc_reloaded = MasterProductionBible.model_validate_json(b_wc.model_dump_json())
+        assert b_wc_reloaded.master_rf_spectrum.word_clock_hz == 96000
+        assert b_wc_reloaded.scenes[0].rf_spectrum_spec.genlock.word_clock_hz == 96000
+        rf_hud_state = synthesize_v235_rf_spectrum_state(b_wc_reloaded)
+        assert rf_hud_state["scenes"][0]["genlock"]["word_clock_khz"] == 96.0
+
+        # 2. 10-channel RF healing & OTIO CHK-28 reconciliation stays strictly < 608.0 MHz & IMD3-free
+        b_10 = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b_10)
+        b_10.scenes[0].rf_spectrum_spec.channels = [
+            RfChannelAssignmentSpec(
+                channel_id=f"UHF-{i + 1:02d}",
+                band_class=RfBandClassEnum.UHF_TV_470_608,
+                frequency_mhz=500.0 + i * 2.0,
+            )
+            for i in range(10)
+        ]
+        rec_10 = reconcile_cross_department_conflicts(b_10)
+        rec_freqs = [c.frequency_mhz for c in rec_10.scenes[0].rf_spectrum_spec.channels]
+        assert len(rec_freqs) == 10
+        assert all(f < 608.0 and is_fcc_part74_legal_freq(f) for f in rec_freqs)
+        assert detect_imd3_collisions(rec_freqs) == []
+        assert rec_10.master_rf_spectrum.imd3_collisions_count == 0
+
+        sc_10_heal = b_10.scenes[0].model_copy(deep=True)
+        healed_10, aud_10 = heal_omni_scene_prompt(sc_10_heal)
+        healed_freqs = [c.frequency_mhz for c in healed_10.rf_spectrum_spec.channels]
+        assert len(healed_freqs) == 10
+        assert all(f < 608.0 and is_fcc_part74_legal_freq(f) for f in healed_freqs)
+        assert detect_imd3_collisions(healed_freqs) == []
+        assert aud_10.rf_spectrum_compliant is True
+
+        # 3. Empty retarget_specs=[] fails closed everywhere
+        b_empty = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_mocap_capture_manifest(b_empty)
+        b_empty.scenes[0].mocap_capture_spec.retarget_specs = []
+        m_empty = compile_mocap_capture_manifest(b_empty)
+        assert m_empty.all_biometric_consents_verified is False
+        assert m_empty.clearance_status == MocapClearanceStatusEnum.CONSENT_HOLD
+        aud_empty = audit_omni_scene_prompt(b_empty.scenes[0], bible=b_empty)
+        assert aud_empty.mocap_volume_compliant is False
+        chk_empty = {c.check_id: c for c in evaluate_cross_department_coherence(b_empty)}
+        assert chk_empty["CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        # 4. Meteorological weather_action downgrade cannot bypass wind/lightning holds
+        b_met = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        m_met = compile_meteorological_manifest(
+            b_met,
+            domain_profile={
+                "weather_action": "exterior_cleared",
+                "wind_gust_mps": 35.0,
+                "lightning_strike_risk": True,
+                "is_exterior": True,
+            },
+        )
+        assert m_met.meteorological_cleared is False
+        assert m_met.weather_go_no_go != "GO"
+        assert m_met.weather_action == WeatherCoverActionEnum.EVACUATE_TO_COVER_SET
+
+        # 5. String-boolean consent "false" fails closed -> CONSENT_HOLD
+        b_str = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        m_str = compile_mocap_capture_manifest(b_str, domain_profile={"biometric_consent_verified": "false"})
+        assert m_str.all_biometric_consents_verified is False
+        assert m_str.clearance_status == MocapClearanceStatusEnum.CONSENT_HOLD
+
+        # 6. Long shoot_hours=48.0 Mode B genlock healing & OTIO reconciliation converges <= 0.10f
+        b_48 = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_48.storytelling_mode = StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        compile_rf_spectrum_manifest(b_48)
+        for s in b_48.scenes:
+            s.rf_spectrum_spec.genlock.shoot_hours = 48.0
+            s.rf_spectrum_spec.genlock.ppm_drift = 0.05
+        compile_rf_spectrum_manifest(b_48)
+        assert b_48.master_rf_spectrum.max_projected_drift_frames > 0.10
+        rec_48 = reconcile_cross_department_conflicts(b_48)
+        assert rec_48.master_rf_spectrum.rf_spectrum_cleared is True
+        assert rec_48.master_rf_spectrum.max_projected_drift_frames <= 0.10
+
+        sc_48 = b_48.scenes[0].model_copy(deep=True)
+        healed_48, aud_48 = heal_omni_scene_prompt(sc_48, storytelling_mode=StorytellingMode.MODE_B_CONTINUOUS_CHAIN)
+        assert healed_48.rf_spectrum_spec.projected_drift_frames <= 0.10
+        assert aud_48.rf_spectrum_compliant is True
+
+        # 7. html_hud_v235: REVOKED / HOLD badge, 1.25 Nm HMC ceiling, 0.0 telemetry preservation, SHF/ISM >700 MHz strip
+        b_hud = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b_hud)
+        compile_mocap_capture_manifest(b_hud)
+        b_hud.scenes[0].mocap_capture_spec.retarget_specs[0].biometric_consent_verified = False
+        b_hud.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_mass_kg = 0.0
+        b_hud.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_boom_arm_m = 0.0
+        b_hud.scenes[0].mocap_capture_spec.retarget_specs[0].sliding_vel_mm_s = 0.0
+        compile_mocap_capture_manifest(b_hud)
+        mc_state = synthesize_v235_mocap_volume_state(b_hud)
+        assert mc_state["scenes"][0]["retarget_rigs"][0]["consent_token"] == "REVOKED / HOLD"
+        assert mc_state["scenes"][0]["retarget_rigs"][0]["hmc_torque_nm"] == 0.0
+        assert mc_state["scenes"][0]["retarget_rigs"][0]["foot_skate_mm_per_frame"] == 0.0
+        assert mc_state["max_hmc_torque_threshold_nm"] == 1.25
+        hud_assets = build_v235_hud_assets(b_hud)
+        assert "1.25 N&middot;m" in hud_assets["html"]
+        assert "if (f > 700.0) shfChannels.push(ch);" in hud_assets["js"]
+        assert "&gt;700 MHz OK" in hud_assets["js"]
+
+        # 8. prompt_auditor handles tampered NaN int fields without raising ValueError
+        b_nan_int = get_preset_bible("ikea-asmr").model_copy(deep=True)
+        compile_rf_spectrum_manifest(b_nan_int)
+        compile_mocap_capture_manifest(b_nan_int)
+        object.__setattr__(b_nan_int.master_rf_spectrum, "open_rf_holds", float("nan"))
+        object.__setattr__(b_nan_int.master_rf_spectrum, "imd3_collisions_count", float("nan"))
+        object.__setattr__(b_nan_int.master_mocap_capture, "open_mocap_holds", float("nan"))
+        aud_nan = audit_omni_scene_prompt(b_nan_int.scenes[0], bible=b_nan_int)
+        assert aud_nan.rf_spectrum_compliant is False
+        assert aud_nan.mocap_volume_compliant is False

@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 33,
+      "marker_count": 35,
       "total_frames_24fps": 240
     },
     {
@@ -379,12 +379,36 @@
       "expected_bound": "meteorological_cleared=True, weather_go_no_go!=HOLD, gust<=15.0m/s, cover_set_standby on precip>40% or lightning",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-28-RF-SPECTRUM-COMMS-GENLOCK",
+      "pair": "rf_spectrum_vs_comms_genlock",
+      "status": "pass",
+      "source_spec": "master_rf_spectrum (PM-FEAT-069)",
+      "target_spec": "master_crew_payroll_comms / master_audio_turnover / master_slate_spec",
+      "delta_summary": "RF spectrum, crew walkie comms & genlock/PTP clocks aligned",
+      "measured_value": "cleared=True, imd3=0, fcc=True, margin=35.0dB, drift=0.1728f, walkies=0",
+      "expected_bound": "rf_spectrum_cleared=True, imd3=0, fcc_legal=True, margin>=20dB (Mode B)/15dB (Mode A), drift<=0.10f (Mode B)/<0.50f (Mode A), zero +/-0.5MHz walkie overlap, word_clock==sample_rate",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC",
+      "pair": "mocap_volume_vs_digital_double",
+      "status": "pass",
+      "source_spec": "master_mocap_capture (PM-FEAT-070)",
+      "target_spec": "master_volumetric_scan / master_usd_stage / master_c2pa_provenance",
+      "delta_summary": "Mocap volume calibration, skeletal retarget & digital-double consent aligned",
+      "measured_value": "cleared=True, fps=120, rmse=0.0805mm, skate=0.2000mm/f, torque=0.0000Nm, consent=True",
+      "expected_bound": "mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "56c23790fcff18d314aa3e716a451a865d27135541e93c02ec1e83a38dede2b3",
+  "otio_sha256": "9f7d9f6dcfb81693395a738d7d39b168e129cbf09a1d17eda58688fa967dbd89",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=56c23790fcff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=9f7d9f6dcfb8][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

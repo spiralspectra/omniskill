@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `b095e2f3c68b238508fdb72ac97239064ccaf90cfccb900a14e2022a37e377bb`
+- **OTIO SHA-256**: `4309053dc24b6a0e861de1daf5559af77f54c9704230835511345cb876af1b3b`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 33 | 240 |
+| `V1_Picture_Master` | Video | 2 | 35 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 3 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 27-Pair Cross-Department Coherence Matrix
+## 29-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 4.0mm / 0.0T | <= 8.0mm / <= 1.4T | None |
@@ -49,3 +49,5 @@
 | `CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE` | `volumetric_vs_vfx_matchmove` | `PASS` | density=232500.0, overlap=78.0%, rmse=1.40mm | density>=5000, overlap>=75%, consent=True, rmse bounds | None |
 | `CHK-26-UNDERWATER-MARINE-SAFETY` | `underwater_vs_safety_dive_logistics` | `PASS` | depth=0.35m/5.00m, holds=0, vessel_req=False, cleared=True | underwater_marine_cleared=True, open_safety_holds=0, max_depth <= 0.80*rating, vessel_support>=1 | None |
 | `CHK-27-METEOROLOGY-SOLAR-LIGHTING` | `meteorology_vs_location_scout_solar` | `PASS` | go_no_go=GO, cleared=True, max_gust=7.0m/s, lightning=False | meteorological_cleared=True, weather_go_no_go!=HOLD, gust<=15.0m/s, cover_set_standby on precip>40% or lightning | None |
+| `CHK-28-RF-SPECTRUM-COMMS-GENLOCK` | `rf_spectrum_vs_comms_genlock` | `PASS` | cleared=True, imd3=0, fcc=True, margin=27.8dB, drift=0.0691f, walkies=0 | rf_spectrum_cleared=True, imd3=0, fcc_legal=True, margin>=20dB (Mode B)/15dB (Mode A), drift<=0.10f (Mode B)/<0.50f (Mode A), zero +/-0.5MHz walkie overlap, word_clock==sample_rate | None |
+| `CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC` | `mocap_volume_vs_digital_double` | `PASS` | cleared=True, fps=120, rmse=0.1372mm, skate=0.3638mm/f, torque=0.5668Nm, consent=True | mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True | None |

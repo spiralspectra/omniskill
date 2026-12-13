@@ -366,20 +366,40 @@ def _build_default_scene_meteorological_spec(
         else:
             weather_act_override = raw_weather_act
 
-    solar_el = float(prof.get("solar_elevation_deg", 5.0))
-    solar_az = float(prof.get("solar_azimuth_deg", 250.0))
-    octas = float(prof.get("cloud_cover_octas", 2.0))
-    aod = float(prof.get("aod", 0.15))
-    cct = float(prof.get("effective_cct_kelvin", 3200.0))
-    wind_speed = float(prof.get("wind_speed_mps", 0.0))
-    wind_gust = float(prof.get("wind_gust_mps", 0.0))
-    precip = float(prof.get("precip_prob", 0.0))
-    ambient_t = float(prof.get("ambient_temp_c", 20.0))
-    rh = float(prof.get("rh_pct", 50.0))
-    baro = float(prof.get("baro_hpa", 1013.25))
-    tankers = int(prof.get("wet_down_tankers", 0))
-    rain_towers = float(prof.get("rain_towers_lpm", 0.0))
-    dur_min = float(prof.get("magic_hour_min", 30.0))
+    def _parse_prof_float(key: str, default_val: float, lo: Optional[float] = None, hi: Optional[float] = None) -> float:
+        raw_v = prof.get(key, default_val)
+        v, ok_v = _safe_finite_float(raw_v, default_val)
+        if not ok_v:
+            enum_violations.append(f"Invalid numeric override '{key}={raw_v}' - failing closed to evacuation.")
+            return default_val
+        if (lo is not None and v < lo) or (hi is not None and v > hi):
+            enum_violations.append(f"Out-of-bounds override '{key}={v}' - failing closed to evacuation.")
+            return max(lo if lo is not None else v, min(hi if hi is not None else v, default_val))
+        return v
+
+    def _parse_prof_int(key: str, default_val: int, lo: int = 0) -> int:
+        raw_v = prof.get(key, default_val)
+        v, ok_v = _safe_finite_float(raw_v, float(default_val))
+        if not ok_v or abs(v - round(v)) > 1e-6 or int(round(v)) < lo:
+            enum_violations.append(f"Invalid integer override '{key}={raw_v}' - failing closed to evacuation.")
+            return default_val
+        return int(round(v))
+
+    solar_el = _parse_prof_float("solar_elevation_deg", 5.0, -90.0, 90.0)
+    solar_az = _parse_prof_float("solar_azimuth_deg", 250.0, 0.0, 360.0)
+    octas = _parse_prof_float("cloud_cover_octas", 2.0, 0.0, 8.0)
+    aod = _parse_prof_float("aod", 0.15, 0.0, 5.0)
+    cct = _parse_prof_float("effective_cct_kelvin", 3200.0, 1800.0, 15000.0)
+    wind_speed = _parse_prof_float("wind_speed_mps", 0.0, 0.0, None)
+    wind_gust = _parse_prof_float("wind_gust_mps", 0.0, 0.0, None)
+    precip = _parse_prof_float("precip_prob", 0.0, 0.0, 100.0)
+    ambient_t = _parse_prof_float("ambient_temp_c", 20.0, -40.0, 60.0)
+    rh = _parse_prof_float("rh_pct", 50.0, 0.0, 100.0)
+    baro = _parse_prof_float("baro_hpa", 1013.25, 850.0, 1100.0)
+    pressure_trend = _parse_prof_float("pressure_trend_hpa_per_h", 0.0, None, None)
+    tankers = _parse_prof_int("wet_down_tankers", 0, lo=0)
+    rain_towers = _parse_prof_float("rain_towers_lpm", 0.0, 0.0, None)
+    dur_min = _parse_prof_float("magic_hour_min", 30.0, 0.0, None)
 
     dew_point = compute_dew_point_c(ambient_t, rh)
     condensation = is_ext and ((ambient_t - dew_point) <= CONDENSATION_TEMP_MARGIN_C)
@@ -394,20 +414,10 @@ def _build_default_scene_meteorological_spec(
     solar_sim = "PRACTICAL_SOLAR_EPHEMERIS" if is_ext else "LED_VOLUME_VIRTUAL_SUN"
     cct_drift = 0.0 if not is_ext else (8.0 if mode_b else 12.0)
 
-    scene_violations: List[str] = []
+    scene_violations: List[str] = list(enum_violations)
     cover_standby = False
 
-    if enum_violations:
-        scene_violations.extend(enum_violations)
-        weather_act = WeatherCoverActionEnum.EVACUATE_TO_COVER_SET
-        cover_standby = True
-    elif weather_act_override is not None:
-        weather_act = weather_act_override
-        cover_standby = weather_act in (
-            WeatherCoverActionEnum.EVACUATE_TO_COVER_SET,
-            WeatherCoverActionEnum.PREPARE_COVER_STAGE,
-        )
-    elif not is_ext:
+    if not is_ext:
         weather_act = WeatherCoverActionEnum.STUDIO_LOCKED
         cct_drift = 0.0
     else:
@@ -422,9 +432,17 @@ def _build_default_scene_meteorological_spec(
             scene_violations.append(
                 f"Wind gust velocity ({wind_gust:.1f} m/s) exceeds safety limit ({MAX_SAFE_WIND_GUST_MPS:.1f} m/s)."
             )
+        if wind_speed > MAX_SAFE_WIND_GUST_MPS:
+            evacuate = True
+            scene_violations.append(
+                f"Sustained wind velocity ({wind_speed:.1f} m/s) exceeds safety limit ({MAX_SAFE_WIND_GUST_MPS:.1f} m/s)."
+            )
         if lightning_strike_hazard:
             evacuate = True
             scene_violations.append("Active lightning strike hazard within 10-mile radius.")
+        if cond == AtmosphericConditionEnum.STORM_CELL_RESTRICTED:
+            evacuate = True
+            scene_violations.append("Atmospheric condition STORM_CELL_RESTRICTED requires cover evacuation.")
 
         if evacuate:
             weather_act = WeatherCoverActionEnum.EVACUATE_TO_COVER_SET
@@ -462,14 +480,36 @@ def _build_default_scene_meteorological_spec(
                 f"Wind gust ({wind_gust:.1f} m/s) exceeds drone flight operating limit ({drone_wind_limit_mps:.1f} m/s)."
             )
 
-        if cover_standby and not cover_set_ready:
-            scene_violations.append(
-                "CRITICAL: Weather evacuation/cover standby active but location scout reports weather_cover_set_ready=False."
-            )
+    # Invalid profile overrides always fail closed to evacuation
+    if enum_violations:
+        weather_act = WeatherCoverActionEnum.EVACUATE_TO_COVER_SET
+        cover_standby = True
+
+    # Allow explicit weather_action override ONLY to escalate severity (never downgrade a hold/evacuation)
+    if weather_act_override is not None:
+        _severity = {
+            WeatherCoverActionEnum.STUDIO_LOCKED: 0,
+            WeatherCoverActionEnum.EXTERIOR_CLEARED: 0,
+            WeatherCoverActionEnum.MONITOR_LIGHTNING_RADAR: 1,
+            WeatherCoverActionEnum.PREPARE_COVER_STAGE: 2,
+            WeatherCoverActionEnum.EVACUATE_TO_COVER_SET: 3,
+        }
+        if _severity.get(weather_act_override, 0) > _severity.get(weather_act, 0):
+            weather_act = weather_act_override
+            if weather_act in (
+                WeatherCoverActionEnum.EVACUATE_TO_COVER_SET,
+                WeatherCoverActionEnum.PREPARE_COVER_STAGE,
+            ):
+                cover_standby = True
+
+    if cover_standby and not cover_set_ready:
+        scene_violations.append(
+            "CRITICAL: Weather evacuation/cover standby active but location scout reports weather_cover_set_ready=False."
+        )
 
     micro = MicroclimateReadingSpec(
         barometric_pressure_hpa=baro,
-        pressure_trend_hpa_per_h=float(prof.get("pressure_trend_hpa_per_h", 0.0)),
+        pressure_trend_hpa_per_h=pressure_trend,
         ambient_temp_c=ambient_t,
         relative_humidity_pct=rh,
         dew_point_c=dew_point,
@@ -513,6 +553,121 @@ def _build_default_scene_meteorological_spec(
         prompt_token=prompt_token,
         violations=scene_violations,
     )
+
+
+def _recompute_scene_meteorological_spec(
+    spec: SceneMeteorologicalSpec,
+    mode_b: bool,
+    lightning_strike_hazard: bool = False,
+    drone_wind_limit_mps: Optional[float] = None,
+    cover_set_ready: bool = True,
+) -> SceneMeteorologicalSpec:
+    """Deterministically recomputes physics, weather_action, and violations on an existing spec."""
+    mc = spec.microclimate
+    mh = spec.magic_hour
+    is_ext = bool(spec.is_exterior)
+
+    dew_point = compute_dew_point_c(mc.ambient_temp_c, mc.relative_humidity_pct)
+    condensation = is_ext and ((mc.ambient_temp_c - dew_point) <= CONDENSATION_TEMP_MARGIN_C)
+    mc.dew_point_c = dew_point
+    mc.condensation_risk = condensation
+
+    if is_ext:
+        base_lux = (
+            120000.0
+            if mh.solar_elevation_deg > 20.0
+            else (8000.0 + max(0.0, mh.solar_elevation_deg) * 3500.0)
+        )
+    else:
+        base_lux = 12000.0
+    attenuated_lux = compute_lux_attenuation(base_lux, mc.cloud_cover_octas, mh.aerosol_optical_depth)
+    lux_factor = round(min(1.0, max(0.0, attenuated_lux / base_lux if base_lux > 0 else 1.0)), 3)
+    mh.estimated_lux = attenuated_lux
+    mh.lux_attenuation_factor = lux_factor
+
+    scene_violations: List[str] = []
+    if not is_ext:
+        weather_act = WeatherCoverActionEnum.STUDIO_LOCKED
+        cover_standby = False
+        mh.cct_drift_kelvin_per_sec = 0.0
+        spec.solar_simulation_type = "LED_VOLUME_VIRTUAL_SUN"
+    else:
+        spec.solar_simulation_type = "PRACTICAL_SOLAR_EPHEMERIS"
+        evacuate = False
+        if mc.precipitation_prob_pct > MAX_SAFE_PRECIP_PROB_PCT:
+            evacuate = True
+            scene_violations.append(
+                f"Precipitation probability ({mc.precipitation_prob_pct:.1f}%) exceeds safety ceiling ({MAX_SAFE_PRECIP_PROB_PCT:.1f}%)."
+            )
+        if mc.wind_gust_mps > MAX_SAFE_WIND_GUST_MPS:
+            evacuate = True
+            scene_violations.append(
+                f"Wind gust velocity ({mc.wind_gust_mps:.1f} m/s) exceeds safety limit ({MAX_SAFE_WIND_GUST_MPS:.1f} m/s)."
+            )
+        if mc.wind_speed_mps > MAX_SAFE_WIND_GUST_MPS:
+            evacuate = True
+            scene_violations.append(
+                f"Sustained wind velocity ({mc.wind_speed_mps:.1f} m/s) exceeds safety limit ({MAX_SAFE_WIND_GUST_MPS:.1f} m/s)."
+            )
+        if lightning_strike_hazard:
+            evacuate = True
+            scene_violations.append("Active lightning strike hazard within 10-mile radius.")
+        if spec.condition == AtmosphericConditionEnum.STORM_CELL_RESTRICTED:
+            evacuate = True
+            scene_violations.append("Atmospheric condition STORM_CELL_RESTRICTED requires cover evacuation.")
+
+        if evacuate:
+            weather_act = WeatherCoverActionEnum.EVACUATE_TO_COVER_SET
+            cover_standby = True
+        elif mc.precipitation_prob_pct > 20.0 or mc.wind_gust_mps > 10.0:
+            weather_act = WeatherCoverActionEnum.PREPARE_COVER_STAGE
+            cover_standby = True
+        else:
+            weather_act = WeatherCoverActionEnum.EXTERIOR_CLEARED
+            cover_standby = False
+
+        if condensation:
+            scene_violations.append(
+                f"Condensation risk active (ambient {mc.ambient_temp_c:.1f}°C within 2.0°C of dew point {dew_point:.1f}°C); optical lens heater required."
+            )
+
+        if mode_b:
+            if mh.cct_drift_kelvin_per_sec > MAX_MODE_B_CCT_DRIFT_KELVIN_PER_SEC:
+                scene_violations.append(
+                    f"Mode B CCT drift rate ({mh.cct_drift_kelvin_per_sec:.1f} K/s) exceeds continuous ceiling ({MAX_MODE_B_CCT_DRIFT_KELVIN_PER_SEC:.1f} K/s)."
+                )
+            if mh.phase in (
+                MagicHourPhaseEnum.SUNSET_GOLDEN_HOUR,
+                MagicHourPhaseEnum.SUNRISE_GOLDEN_HOUR,
+                MagicHourPhaseEnum.CIVIL_DUSK_BLUE_HOUR,
+                MagicHourPhaseEnum.CIVIL_DAWN_BLUE_HOUR,
+            ):
+                if not (-4.0 <= mh.solar_elevation_deg <= 6.0):
+                    scene_violations.append(
+                        f"Mode B magic-hour continuous lock violation: solar elevation {mh.solar_elevation_deg:.1f}° outside [-4.0°, 6.0°] range."
+                    )
+
+        if drone_wind_limit_mps is not None and mc.wind_gust_mps > drone_wind_limit_mps:
+            scene_violations.append(
+                f"Wind gust ({mc.wind_gust_mps:.1f} m/s) exceeds drone flight operating limit ({drone_wind_limit_mps:.1f} m/s)."
+            )
+
+        if cover_standby and not cover_set_ready:
+            scene_violations.append(
+                "CRITICAL: Weather evacuation/cover standby active but location scout reports weather_cover_set_ready=False."
+            )
+
+    spec.weather_action = weather_act
+    spec.cover_set_standby = cover_standby
+    spec.violations = scene_violations
+    spec.prompt_token = (
+        f"[METEOROLOGICAL_FORECAST: {spec.condition.value} "
+        f"el={mh.solar_elevation_deg:.1f}deg "
+        f"octas={mc.cloud_cover_octas:.1f} "
+        f"cct={int(mh.effective_cct_kelvin)}K "
+        f"action={weather_act.value}]"
+    )
+    return spec
 
 
 def compile_meteorological_manifest(
@@ -561,13 +716,12 @@ def compile_meteorological_manifest(
                     cover_set_ready=cover_set_ready,
                 )
             else:
-                # Refresh prompt token deterministically
-                spec.prompt_token = (
-                    f"[METEOROLOGICAL_FORECAST: {spec.condition.value} "
-                    f"el={spec.magic_hour.solar_elevation_deg:.1f}deg "
-                    f"octas={spec.microclimate.cloud_cover_octas:.1f} "
-                    f"cct={int(spec.magic_hour.effective_cct_kelvin)}K "
-                    f"action={spec.weather_action.value}]"
+                spec = _recompute_scene_meteorological_spec(
+                    spec=spec,
+                    mode_b=mode_b,
+                    lightning_strike_hazard=lightning_hazard,
+                    drone_wind_limit_mps=drone_limit,
+                    cover_set_ready=cover_set_ready,
                 )
 
             scene.meteorological_spec = spec

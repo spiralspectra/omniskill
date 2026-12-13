@@ -1,7 +1,7 @@
 {
-  "version": "2.34.0",
+  "version": "2.35.0",
   "project_title": "SEPHORA: London Pulse (Midnight Velvet)",
-  "timestamp": "2026-12-12T11:59:30.964634+00:00",
+  "timestamp": "2026-12-13T13:22:16.746032+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -842,6 +842,36 @@
         },
         {
           "severity": "info",
+          "category": "rf_spectrum_delivery",
+          "message": "RF Spectrum Coordination & Genlock deliverables verified on disk: rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, rf_coordination_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "rf_spectrum_artifacts": [
+              "rf_spectrum_manifest.json",
+              "rf_frequency_coordination.csv",
+              "genlock_sync_topology.csv",
+              "rf_coordination_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "mocap_volume_delivery",
+          "message": "Motion Capture Volume & Skeletal Retargeting deliverables verified on disk: mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, mocap_stage_tech_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "mocap_volume_artifacts": [
+              "mocap_volume_manifest.json",
+              "skeleton_retarget_rig.bvh",
+              "mocap_marker_calibration.csv",
+              "mocap_stage_tech_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).",
           "remediation": null,
@@ -970,13 +1000,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=789abdf6d75a..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=1d81b9179228..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "789abdf6d75a"
+            "otio_sha256_prefix": "1d81b9179228"
           }
         },
         {
@@ -1051,13 +1081,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-48160914, oxum=897309.258, entries=258 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-9d93bb8a, oxum=926288.266, entries=266 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-48160914",
-            "payload_oxum": "897309.258",
-            "entries_count": 258
+            "bag_id": "bag-9d93bb8a",
+            "payload_oxum": "926288.266",
+            "entries_count": 266
           }
         },
         {
@@ -1374,9 +1404,41 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "underwater_marine_schema",
+          "message": "MasterUnderwaterMarineManifest verified (scenes=4, depth=2.50m/30.0m, bar=1.258).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "meteorological_forecast_schema",
+          "message": "MasterMeteorologicalManifest verified (scenes=4, gust=5.2m/s, magic_hr=32.0m, cct=2950K).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "rf_spectrum_schema",
+          "message": "MasterRfSpectrumManifest verified (ch=28, imd3=0, sync=tri_level_bb_master, fade=29.8dB, drift=0.0691f, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "mocap_volume_schema",
+          "message": "MasterMocapCaptureManifest verified (cams=28, fps=120, rmse=0.1074mm, skate=0.3033mm/f, hmc=0.4707Nm, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 100 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 106 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1643,7 +1705,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-48160914, oxum=897309.258, artifacts=258).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-9d93bb8a, oxum=926288.266, artifacts=266).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1907,7 +1969,7 @@
         {
           "severity": "info",
           "category": "underwater_marine_schema_compliance",
-          "message": "MasterUnderwaterMarineManifest verified (scenes=4, cleared=True, max_depth=2.5m).",
+          "message": "MasterUnderwaterMarineManifest verified (scenes=4, cleared=True, max_depth=2.50m, bar=1.258).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1915,7 +1977,23 @@
         {
           "severity": "info",
           "category": "meteorological_forecast_schema_compliance",
-          "message": "MasterMeteorologicalManifest verified (scenes=4, cleared=True, status=GO).",
+          "message": "MasterMeteorologicalManifest verified (scenes=4, cleared=True, status=GO, gust=5.2m/s).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "rf_spectrum_schema_compliance",
+          "message": "MasterRfSpectrumManifest verified (scenes=4, ch=28, sync=tri_level_bb_master, fade=29.8dB, imd3=0, drift=0.0691f).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "mocap_volume_schema_compliance",
+          "message": "MasterMocapCaptureManifest verified (scenes=4, cams=28, fps=120, rmse=0.1074mm, skate=0.3033mm/f, hmc=0.4707Nm).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1932,6 +2010,22 @@
           "severity": "info",
           "category": "otio_chk23_post_schedule_cpm_coherence",
           "message": "OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk28_rf_spectrum_coherence",
+          "message": "OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk29_mocap_volume_coherence",
+          "message": "OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2907,7 +3001,7 @@
         {
           "severity": "info",
           "category": "domain_underwater_marine_calibration",
-          "message": "Underwater Marine Logistics calibrated for 'luxury_fashion' (scenes=4, max_depth=2.5m, vessel_required=False).",
+          "message": "Underwater Marine Logistics calibrated for 'luxury_fashion' (scenes=4, max_depth=2.50m, vessel_required=False).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
@@ -2921,14 +3015,51 @@
         {
           "severity": "info",
           "category": "domain_meteorological_calibration",
-          "message": "Meteorological Forecast calibrated for 'luxury_fashion' (scenes=4, status=GO).",
+          "message": "Meteorological Forecast calibrated for 'luxury_fashion' (scenes=4, status=GO, gust=5.2m/s, magic_hr=32.0m).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "luxury_fashion",
             "scenes_count": 4,
             "weather_go_no_go": "GO",
+            "max_wind_gust_mps": 5.2,
+            "magic_hour_duration_min": 32.0,
             "meteorological_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_rf_spectrum_calibration",
+          "message": "RF Spectrum & Genlock Sync calibrated for 'luxury_fashion' (ch=28, fade=29.8dB, imd3=0, drift=0.0691f, sync=tri_level_bb_master).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "total_rf_channels": 28,
+            "min_fade_margin_db": 29.83,
+            "imd3_collisions_count": 0,
+            "max_projected_drift_frames": 0.0691,
+            "sync_source": "tri_level_bb_master",
+            "expected_sync_source": "tri_level_bb_master",
+            "rf_spectrum_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_mocap_volume_calibration",
+          "message": "Motion Capture Volume calibrated for 'luxury_fashion' (modality=hybrid_optical_imu, cams=28, fps=120, rmse=0.1074mm, skate=0.3033mm/f).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "luxury_fashion",
+            "primary_modality": "hybrid_optical_imu",
+            "expected_modality": "hybrid_optical_imu",
+            "total_cameras": 28,
+            "capture_fps": 120,
+            "max_triangulation_rmse_mm": 0.1074,
+            "max_foot_skate_mm_per_frame": 0.3033,
+            "max_hmc_torque_nm": 0.4707,
+            "mocap_capture_cleared": true
           }
         },
         {
@@ -3433,6 +3564,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_rf_spectrum_hud",
+          "message": "RF Spectrum Coordination & Genlock Sync HUD verified (#btn-rf-spectrum-animatic / #modal-rf-spectrum / #rf-spectrum-imd3-svg / Command Palette 'rfspectrumsync' / [Shift+F7]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_mocap_volume_hud",
+          "message": "Motion Capture Volume & Skeletal Retargeting HUD verified (#btn-mocap-volume-animatic / #modal-mocap-volume / #mocap-volume-svg / Command Palette 'mocapvolume' / [Shift+F8]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_hotkey_registry",
           "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
           "remediation": null,
@@ -3673,6 +3820,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_rf_mocap",
+          "message": "RF Spectrum Coordination & Genlock Sync HUD [Shift+F7], Motion Capture Volume & Retargeting QA HUD [Shift+F8] global keyboard hotkeys verified (v235).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_v235_modal_registration",
+          "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_aicp_real_data",
           "message": "AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).",
           "remediation": null,
@@ -3826,7 +3989,7 @@
         {
           "severity": "info",
           "category": "ux_picture_car_readiness",
-          "message": "Picture Car Fleet UX telemetry verified.",
+          "message": "Picture Car Fleet UX telemetry verified (scenes=4, mu=0.850, speed=0.0m/s, brake=0.0m).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3834,7 +3997,7 @@
         {
           "severity": "info",
           "category": "ux_volumetric_scan_readiness",
-          "message": "Volumetric Scan UX telemetry verified.",
+          "message": "Volumetric Scan UX telemetry verified (scenes=4, density=167733/m2, overlap=82.0%, rmse=1.10mm).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3842,7 +4005,7 @@
         {
           "severity": "info",
           "category": "ux_underwater_marine_readiness",
-          "message": "Underwater Marine UX telemetry verified.",
+          "message": "Underwater Marine UX telemetry verified (scenes=4, depth=2.50m/30.0m, bar=1.258, trans=88.2%).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3850,7 +4013,23 @@
         {
           "severity": "info",
           "category": "ux_meteorological_forecast_readiness",
-          "message": "Meteorological Forecast UX telemetry verified.",
+          "message": "Meteorological Forecast UX telemetry verified (scenes=4, gust=5.2m/s, magic_hr=32.0m, cct=2950K).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_rf_spectrum_readiness",
+          "message": "RF Spectrum & Genlock UX telemetry verified (ch=28, imd3=0, sync=tri_level_bb_master, fade=29.8dB, drift=0.0691f).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_mocap_volume_readiness",
+          "message": "Motion Capture Volume UX telemetry verified (cams=28, fps=120, rmse=0.1074mm, skate=0.3033mm/f, hmc=0.4707Nm).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -5208,6 +5387,52 @@
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-069",
+      "title": "On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Master Clock Sync Engine",
+      "problem_statement": "Production sound mixers, DITs, wireless FIZ technicians, and virtual-production video engineers for 'SEPHORA: London Pulse (Midnight Velvet)' lack a deterministic Friis RF link-budget fade-margin engine, 2-tone and 3-tone third-order intermodulation (IMD3) collision detector, FCC Part 74 600 MHz prohibited-band (608-698 MHz) legal gate, and Mode A vs Mode B IEEE 1588 PTP (SMPTE ST 2059) / Tri-Level Genlock clock-drift verifier.",
+      "proposed_solution": "Implement RfBandClassEnum, GenlockSyncSourceEnum, RfClearanceStatusEnum, RfChannelAssignmentSpec, GenlockClockSpec, SceneRfSpectrumSpec, and MasterRfSpectrumManifest schemas (master_rf_spectrum / scene.rf_spectrum_spec); omni_director.tools.rf_spectrum_sync (compute_rf_link_margin_db, detect_imd3_collisions, is_fcc_part74_legal_freq, compute_genlock_drift_frames, compile_rf_spectrum_manifest, export_rf_spectrum_bundle exporting rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, and rf_coordination_brief.md); 6-domain calibration via get_domain_rf_spectrum_profile(); [RF_SPECTRUM: ...] prompt stripping & compliance; OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK; and the Dark-Room Cinema Animatic v2.35.0 RF Spectrum & Genlock HUD (#modal-rf-spectrum, #btn-rf-spectrum-animatic, #rf-spectrum-imd3-svg, Command Palette 'rfspectrumsync', hotkey 'Shift+F7').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/rf_spectrum_sync.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v235.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-070",
+      "title": "Motion Capture Optical Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline",
+      "problem_statement": "MoCap supervisors, creature/character TDs, and performance-capture producers for 'SEPHORA: London Pulse (Midnight Velvet)' lack a deterministic multi-view optical triangulation RMSE calculator, Mode A vs Mode B retargeted foot-skate velocity gate, Head-Mounted Camera (HMC) cervical spine torque safety validator (<=1.25 Nm), Nyquist & 24fps editorial divisibility sampling verifier, biometric likeness consent interlock, and .bvh rig exporter.",
+      "proposed_solution": "Implement MocapModalityEnum, FacialRigStandardEnum, MocapClearanceStatusEnum, MocapVolumeGeometrySpec, SkeletalRetargetSpec, SceneMocapCaptureSpec, and MasterMocapCaptureManifest schemas (master_mocap_capture / scene.mocap_capture_spec); omni_director.tools.mocap_performance_capture (compute_mocap_triangulation_rmse_mm, compute_foot_skate_mm_per_frame, compute_hmc_cervical_torque_nm, evaluate_mocap_sampling_rate, compile_mocap_capture_manifest, export_mocap_capture_bundle exporting mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, and mocap_stage_tech_brief.md); 6-domain calibration via get_domain_mocap_volume_profile(); [MOCAP_VOLUME: ...] prompt stripping & compliance; OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC; and the Dark-Room Cinema Animatic v2.35.0 Motion Capture Volume HUD (#modal-mocap-volume, #btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', hotkey 'Shift+F8').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/mocap_performance_capture.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v235.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
         "omni_director/__init__.py"
       ],
       "priority": "P0",

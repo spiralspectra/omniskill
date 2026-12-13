@@ -273,6 +273,42 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "magic-hour-md": ("compile_magic_hour_schedule_md", "magic_hour_schedule.md", "magic_hour_schedule_md"),
         },
     },
+    "rf-spectrum": {
+        "module": "omni_director.tools.rf_spectrum_sync",
+        "label": "RF Spectrum Coordination, Wireless Intercom & Genlock Timecode Sync",
+        "bundle_fn": "export_rf_spectrum_bundle",
+        "manifest_attr": "master_rf_spectrum",
+        "manifest_attr_fallbacks": ("master_rf_spectrum_sync", "rf_spectrum_manifest"),
+        "profile_getter": "get_domain_rf_spectrum_profile",
+        "compilers": (
+            "compile_rf_spectrum_manifest",
+            "synthesize_rf_spectrum_manifest",
+        ),
+        "artifacts": {
+            "rf-spectrum-json": ("compile_rf_spectrum_json", "rf_spectrum_manifest.json", "rf_spectrum_manifest_json"),
+            "rf-freq-csv": ("compile_rf_frequency_csv", "rf_frequency_coordination.csv", "rf_frequency_coordination_csv"),
+            "genlock-csv": ("compile_genlock_topology_csv", "genlock_sync_topology.csv", "genlock_sync_topology_csv"),
+            "rf-brief-md": ("compile_rf_coordination_brief_md", "rf_coordination_brief.md", "rf_coordination_brief_md"),
+        },
+    },
+    "mocap-volume": {
+        "module": "omni_director.tools.mocap_performance_capture",
+        "label": "Motion Capture Volume, Optical Tracking & Skeleton Retargeting",
+        "bundle_fn": "export_mocap_capture_bundle",
+        "manifest_attr": "master_mocap_capture",
+        "manifest_attr_fallbacks": ("master_mocap_volume", "mocap_capture_manifest", "mocap_volume_manifest"),
+        "profile_getter": "get_domain_mocap_volume_profile",
+        "compilers": (
+            "compile_mocap_capture_manifest",
+            "synthesize_mocap_capture_manifest",
+        ),
+        "artifacts": {
+            "mocap-json": ("compile_mocap_manifest_json", "mocap_volume_manifest.json", "mocap_volume_manifest_json"),
+            "skeleton-bvh": ("compile_skeleton_retarget_bvh", "skeleton_retarget_rig.bvh", "skeleton_retarget_rig_bvh"),
+            "mocap-calib-csv": ("compile_mocap_calibration_csv", "mocap_marker_calibration.csv", "mocap_marker_calibration_csv"),
+            "mocap-brief-md": ("compile_mocap_tech_brief_md", "mocap_stage_tech_brief.md", "mocap_stage_tech_brief_md"),
+        },
+    },
 }
 
 _BASE_EXPORT_FORMATS: tuple[str, ...] = (
@@ -705,7 +741,7 @@ def handle_export(args_list: List[str]) -> int:
         type=str,
         default=None,
         choices=_all_export_format_choices,
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, underwater-marine, meteorological-forecast, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, underwater-marine, meteorological-forecast, rf-spectrum, mocap-volume, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -788,6 +824,18 @@ def handle_export(args_list: List[str]) -> int:
     meteo_group.add_argument("--solar-ephemeris-csv", action="store_true", help="Export solar ephemeris tracking & golden hour window CSV")
     meteo_group.add_argument("--atmospheric-effects-csv", action="store_true", help="Export atmospheric optical effects & turbidity log CSV")
     meteo_group.add_argument("--magic-hour-md", action="store_true", help="Export magic hour production shooting schedule Markdown")
+    rf_group = parser.add_argument_group("Export Subsystem: RF Spectrum Coordination, Wireless Intercom & Genlock Sync (PM-FEAT-069)")
+    rf_group.add_argument("--rf-spectrum", action="store_true", help="Export all PM-FEAT-069 RF spectrum coordination, wireless intercom & genlock timecode sync artifacts")
+    rf_group.add_argument("--rf-spectrum-json", action="store_true", help="Export RF spectrum & genlock sync manifest JSON (rf_spectrum_manifest.json)")
+    rf_group.add_argument("--rf-freq-csv", action="store_true", help="Export RF frequency coordination & IMD3 allocation CSV (rf_frequency_coordination.csv)")
+    rf_group.add_argument("--genlock-csv", action="store_true", help="Export genlock & PTP/SMPTE timecode sync topology CSV (genlock_sync_topology.csv)")
+    rf_group.add_argument("--rf-brief-md", action="store_true", help="Export RF spectrum coordination & wireless intercom brief Markdown (rf_coordination_brief.md)")
+    mocap_group = parser.add_argument_group("Export Subsystem: Motion Capture Volume, Optical Tracking & Skeleton Retargeting (PM-FEAT-070)")
+    mocap_group.add_argument("--mocap-volume", action="store_true", help="Export all PM-FEAT-070 Motion capture volume, optical tracking & skeleton retargeting artifacts")
+    mocap_group.add_argument("--mocap-json", action="store_true", help="Export motion capture volume manifest JSON (mocap_volume_manifest.json)")
+    mocap_group.add_argument("--skeleton-bvh", action="store_true", help="Export Biovision Hierarchy skeleton retargeting rig BVH (skeleton_retarget_rig.bvh)")
+    mocap_group.add_argument("--mocap-calib-csv", action="store_true", help="Export optical marker calibration & residual RMSE CSV (mocap_marker_calibration.csv)")
+    mocap_group.add_argument("--mocap-brief-md", action="store_true", help="Export motion capture stage technical brief Markdown (mocap_stage_tech_brief.md)")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")
@@ -1766,6 +1814,19 @@ def handle_export(args_list: List[str]) -> int:
         exported_files[export_key] = str(p.resolve())
         return True
 
+    def _resolve_optional_domain_profile(cfg_spec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        getter_name = cfg_spec.get("profile_getter")
+        if not getter_name:
+            return None
+        try:
+            presets_mod = importlib.import_module("omni_director.presets")
+            getter_fn = getattr(presets_mod, getter_name, None)
+            if getter_fn is not None:
+                return getter_fn(bible)
+        except Exception as prof_exc:
+            logger.warning("Domain profile lookup %s skipped: %s", getter_name, prof_exc)
+        return None
+
     def _export_optional_subsystem_bundle_guarded(subsystem_key: str) -> bool:
         cfg_spec = _OPTIONAL_SUBSYSTEM_SPECS[subsystem_key]
         try:
@@ -1776,6 +1837,10 @@ def handle_export(args_list: List[str]) -> int:
         export_fn = getattr(mod, cfg_spec["bundle_fn"])
         sig_params = inspect.signature(export_fn).parameters
         kwargs: Dict[str, Any] = {"fps": int(args.fps)} if "fps" in sig_params else {}
+        if "domain_profile" in sig_params:
+            _prof = _resolve_optional_domain_profile(cfg_spec)
+            if _prof is not None:
+                kwargs["domain_profile"] = _prof
         files = export_fn(bible, out_dir, **kwargs)
         exported_files.update({k: str(Path(v).resolve()) for k, v in files.items()})
         return True
@@ -1790,11 +1855,19 @@ def handle_export(args_list: List[str]) -> int:
 
         manifest = getattr(bible, cfg_spec["manifest_attr"], None)
         if manifest is None:
+            for _alt_attr in cfg_spec.get("manifest_attr_fallbacks", ()):
+                manifest = getattr(bible, _alt_attr, None)
+                if manifest is not None:
+                    break
+        if manifest is None:
+            _prof = _resolve_optional_domain_profile(cfg_spec)
             for comp_name in cfg_spec["compilers"]:
                 comp_fn = getattr(mod, comp_name, None)
                 if comp_fn is not None:
                     c_sig = inspect.signature(comp_fn).parameters
-                    c_kwargs = {"fps": int(args.fps)} if "fps" in c_sig else {}
+                    c_kwargs: Dict[str, Any] = {"fps": int(args.fps)} if "fps" in c_sig else {}
+                    if "domain_profile" in c_sig and _prof is not None:
+                        c_kwargs["domain_profile"] = _prof
                     manifest = comp_fn(bible, **c_kwargs)
                     break
 

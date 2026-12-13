@@ -4895,6 +4895,246 @@ def audit_omni_scene_prompt(
     else:
         details["meteorological_forecast_compliant"] = True
 
+    # On-Set RF Spectrum Coordination & Genlock/PTP Sync Engine (PM-FEAT-069)
+    _audit_mode_b = (
+        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        or (
+            bible_ctx is not None
+            and getattr(bible_ctx, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        )
+        or (
+            isinstance(scene, ScenePromptSpec)
+            and bool(re.search(r"\+10s|extension", getattr(scene, "timestamp_range", "") or "", re.IGNORECASE))
+        )
+    )
+    rf_scene = (
+        (getattr(scene, "rf_spectrum_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("rf_spectrum_spec")
+        or kwargs.get("rf_spectrum")
+    )
+    rf_master = (
+        getattr(bible_ctx, "master_rf_spectrum", None) if bible_ctx else None
+    ) or kwargs.get("master_rf_spectrum")
+    rf_matches = list(re.finditer(r"\[RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    rf_errors: List[str] = []
+
+    def _v235_safe_int(val: Any, fail_default: int) -> Tuple[int, bool]:
+        if val is None or isinstance(val, bool):
+            return fail_default, False
+        try:
+            fv = float(val)
+        except (TypeError, ValueError):
+            return fail_default, False
+        if not math.isfinite(fv) or abs(fv - round(fv)) > 1e-6:
+            return fail_default, False
+        return int(round(fv)), True
+
+    def _v235_safe_float(val: Any, fail_default: float) -> Tuple[float, bool]:
+        if val is None or isinstance(val, bool):
+            return fail_default, False
+        try:
+            fv = float(val)
+        except (TypeError, ValueError):
+            return fail_default, False
+        if not math.isfinite(fv):
+            return fail_default, False
+        return fv, True
+
+    if rf_scene is not None or rf_master is not None:
+        from omni_director.schemas import GenlockSyncSourceEnum, RfClearanceStatusEnum
+        from omni_director.tools.rf_spectrum_sync import (
+            compute_genlock_drift_frames,
+            compute_rf_link_margin_db,
+            detect_imd3_collisions,
+            is_fcc_part74_legal_freq,
+        )
+
+        _rf_min_margin = 20.0 if _audit_mode_b else 15.0
+        _rf_max_drift = 0.10 if _audit_mode_b else 0.50
+
+        if rf_scene is not None:
+            sc_status = getattr(rf_scene, "clearance_status", RfClearanceStatusEnum.CLEARED)
+            if getattr(sc_status, "value", str(sc_status)).lower() != "cleared":
+                rf_errors.append(f"Scene RF spectrum clearance status is '{getattr(sc_status, 'value', sc_status)}'.")
+            sc_margin_val, ok_sc_m = _v235_safe_float(getattr(rf_scene, "min_fade_margin_db", 25.0), -99.0)
+            if not ok_sc_m or sc_margin_val < _rf_min_margin - 1e-9:
+                rf_errors.append(f"Scene RF min_fade_margin_db ({getattr(rf_scene, 'min_fade_margin_db', None)} dB) violates Mode {'B' if _audit_mode_b else 'A'} bound ({_rf_min_margin} dB).")
+            sc_imd3_cnt, ok_sc_imd3 = _v235_safe_int(getattr(rf_scene, "imd3_collisions_count", 0), 99)
+            if not ok_sc_imd3 or sc_imd3_cnt != 0:
+                rf_errors.append(f"Scene RF spec reports invalid/non-zero IMD3 collisions ({getattr(rf_scene, 'imd3_collisions_count', None)}).")
+            if not bool(getattr(rf_scene, "fcc_band_compliant", True)):
+                rf_errors.append("Scene RF spec is not FCC Part 74 band compliant.")
+            sc_chs = list(getattr(rf_scene, "channels", None) or [])
+            if not sc_chs:
+                rf_errors.append("Scene RF spec has zero assigned channels.")
+            else:
+                ch_freqs = []
+                for ch in sc_chs:
+                    cf = getattr(ch, "frequency_mhz", 0.0)
+                    if not is_fcc_part74_legal_freq(cf):
+                        rf_errors.append(f"Scene RF channel {getattr(ch, 'channel_id', '?')} ({cf} MHz) violates FCC Part 74 legality.")
+                    ch_freqs.append(cf)
+                    cm = compute_rf_link_margin_db(
+                        cf, ch.distance_m, ch.tx_power_mw, ch.wall_loss_db,
+                        ch.tx_gain_dbi, ch.rx_gain_dbi, ch.noise_floor_dbm, ch.min_snr_db,
+                    )
+                    if cm < _rf_min_margin - 1e-9:
+                        rf_errors.append(f"Scene RF channel {getattr(ch, 'channel_id', '?')} recomputed fade margin ({cm:.2f} dB) < {_rf_min_margin} dB.")
+                live_imd3 = detect_imd3_collisions(ch_freqs)
+                if live_imd3:
+                    rf_errors.append(f"Scene RF channels have {len(live_imd3)} live IMD3 collision(s).")
+            sc_gl = getattr(rf_scene, "genlock", None)
+            if sc_gl is not None:
+                live_drift = compute_genlock_drift_frames(sc_gl.ppm_drift, sc_gl.shoot_hours, sc_gl.reference_fps)
+                if (_audit_mode_b and live_drift > _rf_max_drift + 1e-9) or (not _audit_mode_b and live_drift >= _rf_max_drift - 1e-9):
+                    rf_errors.append(f"Scene genlock drift ({live_drift:.4f}f) exceeds Mode {'B' if _audit_mode_b else 'A'} limit ({_rf_max_drift}f).")
+                if _audit_mode_b and sc_gl.sync_source not in (
+                    GenlockSyncSourceEnum.PTP_IEEE1588_ST2059,
+                    GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER,
+                ):
+                    rf_errors.append(f"Mode B scene genlock requires PTP/Tri-Level Master (found '{sc_gl.sync_source.value}').")
+
+        if rf_master is not None:
+            m_status = getattr(rf_master, "clearance_status", RfClearanceStatusEnum.CLEARED)
+            m_holds, ok_m_holds = _v235_safe_int(getattr(rf_master, "open_rf_holds", 0), 99)
+            if (
+                getattr(m_status, "value", str(m_status)).lower() != "cleared"
+                or not bool(getattr(rf_master, "rf_spectrum_cleared", True))
+                or not ok_m_holds
+                or m_holds != 0
+            ):
+                rf_errors.append("Master RF spectrum manifest has open holds or is not cleared.")
+            m_margin_val, ok_m_margin = _v235_safe_float(getattr(rf_master, "min_fade_margin_db", 25.0), -99.0)
+            if not ok_m_margin or m_margin_val < _rf_min_margin - 1e-9:
+                rf_errors.append(f"Master RF min_fade_margin_db ({getattr(rf_master, 'min_fade_margin_db', None)} dB) < {_rf_min_margin} dB.")
+            m_imd3_cnt, ok_m_imd3 = _v235_safe_int(getattr(rf_master, "imd3_collisions_count", 0), 99)
+            if not ok_m_imd3 or m_imd3_cnt != 0:
+                rf_errors.append(f"Master RF spectrum manifest reports invalid/non-zero IMD3 collisions ({getattr(rf_master, 'imd3_collisions_count', None)}).")
+            if not bool(getattr(rf_master, "fcc_band_compliant", True)):
+                rf_errors.append("Master RF spectrum manifest is not FCC Part 74 compliant.")
+            m_drift_val, ok_m_drift = _v235_safe_float(getattr(rf_master, "max_projected_drift_frames", 0.0), 99.0)
+            if not ok_m_drift or (
+                (_audit_mode_b and m_drift_val > _rf_max_drift + 1e-9)
+                or (not _audit_mode_b and m_drift_val >= _rf_max_drift - 1e-9)
+            ):
+                rf_errors.append(f"Master RF max_projected_drift_frames ({getattr(rf_master, 'max_projected_drift_frames', None)}f) exceeds bound ({_rf_max_drift}f).")
+
+    has_leaked_rf = bool(rf_matches)
+    if rf_errors or has_leaked_rf:
+        details["rf_spectrum_compliant"] = False
+        if rf_errors:
+            warnings.append(f"RF Spectrum Warning: {' '.join(rf_errors)}")
+        if has_leaked_rf:
+            errors.append("Prompt contains raw leaked [RF_SPECTRUM: ...] telemetry token in prose.")
+    else:
+        details["rf_spectrum_compliant"] = True
+
+    # Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline (PM-FEAT-070)
+    mocap_scene = (
+        (getattr(scene, "mocap_capture_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("mocap_capture_spec")
+        or kwargs.get("mocap_capture")
+    )
+    mocap_master = (
+        getattr(bible_ctx, "master_mocap_capture", None) if bible_ctx else None
+    ) or kwargs.get("master_mocap_capture")
+    mocap_matches = list(re.finditer(r"\[MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    mocap_errors: List[str] = []
+
+    if mocap_scene is not None or mocap_master is not None:
+        from omni_director.schemas import MocapClearanceStatusEnum
+        from omni_director.tools.mocap_performance_capture import (
+            _check_external_biometric_consent_revoked,
+            compute_foot_skate_mm_per_frame,
+            compute_hmc_cervical_torque_nm,
+            compute_mocap_triangulation_rmse_mm,
+            evaluate_mocap_sampling_rate,
+        )
+
+        _mc_max_rmse = 0.35 if _audit_mode_b else 0.50
+        _mc_max_skate = 1.0 if _audit_mode_b else 2.0
+        _mc_min_cams = 4 if _audit_mode_b else 3
+
+        if bible_ctx is not None:
+            ext_cons = _check_external_biometric_consent_revoked(
+                bible_ctx, scene=scene if isinstance(scene, ScenePromptSpec) else None
+            )
+            if ext_cons:
+                mocap_errors.extend(ext_cons)
+
+        if mocap_scene is not None:
+            mc_sc_status = getattr(mocap_scene, "clearance_status", MocapClearanceStatusEnum.CLEARED)
+            if getattr(mc_sc_status, "value", str(mc_sc_status)).lower() != "cleared":
+                mocap_errors.append(f"Scene mocap clearance status is '{getattr(mc_sc_status, 'value', mc_sc_status)}'.")
+            if not bool(getattr(mocap_scene, "all_biometric_consents_verified", True)):
+                mocap_errors.append("Scene mocap biometric consent not verified (CONSENT_HOLD).")
+            vg = getattr(mocap_scene, "volume_geometry", None)
+            if vg is not None:
+                live_rmse = compute_mocap_triangulation_rmse_mm(
+                    vg.pixel_err_px, vg.mean_cam_dist_mm, vg.focal_length_px, vg.min_visible_cams
+                )
+                vis_cams, ok_vc = _v235_safe_int(getattr(vg, "min_visible_cams", 0), 0)
+                if not ok_vc or vis_cams < _mc_min_cams:
+                    mocap_errors.append(f"Scene mocap min_visible_cams ({getattr(vg, 'min_visible_cams', None)}) < {_mc_min_cams}.")
+                if live_rmse > _mc_max_rmse + 1e-9:
+                    mocap_errors.append(f"Scene mocap triangulation RMSE ({live_rmse:.4f} mm) > {_mc_max_rmse} mm.")
+                nyq_ok, div_ok = evaluate_mocap_sampling_rate(vg.capture_fps, vg.peak_motion_hz, vg.editorial_fps)
+                cap_fps_v, ok_cfps = _v235_safe_int(getattr(vg, "capture_fps", 0), 0)
+                if not nyq_ok or not div_ok or not ok_cfps or (_audit_mode_b and cap_fps_v < 120):
+                    mocap_errors.append(f"Scene mocap capture_fps ({getattr(vg, 'capture_fps', None)}) fails Nyquist/24fps compliance.")
+            sc_retargets = list(getattr(mocap_scene, "retarget_specs", None) or [])
+            if not sc_retargets:
+                mocap_errors.append("Scene mocap retarget_specs is empty (fail-closed CONSENT_HOLD).")
+            for rt in sc_retargets:
+                eff_fps = vg.capture_fps if vg is not None else 120
+                live_skate = compute_foot_skate_mm_per_frame(
+                    rt.sliding_vel_mm_s, eff_fps, rt.actor_height_cm, rt.target_height_cm
+                )
+                if live_skate > _mc_max_skate + 1e-9:
+                    mocap_errors.append(f"Scene mocap performer {rt.performer_id} foot-skate ({live_skate:.4f} mm/f) > {_mc_max_skate}.")
+                live_torque = (
+                    compute_hmc_cervical_torque_nm(rt.hmc_mass_kg, rt.hmc_boom_arm_m)
+                    if (rt.hmc_mounted or rt.hmc_mass_kg > 0.0)
+                    else 0.0
+                )
+                if live_torque > 1.25 + 1e-9:
+                    mocap_errors.append(f"Scene mocap performer {rt.performer_id} HMC torque ({live_torque:.4f} Nm) > 1.25 Nm.")
+                if not rt.biometric_consent_verified:
+                    mocap_errors.append(f"Scene mocap performer {rt.performer_id} biometric consent revoked/unverified.")
+
+        if mocap_master is not None:
+            mc_m_status = getattr(mocap_master, "clearance_status", MocapClearanceStatusEnum.CLEARED)
+            mc_holds, ok_mc_holds = _v235_safe_int(getattr(mocap_master, "open_mocap_holds", 0), 99)
+            if (
+                getattr(mc_m_status, "value", str(mc_m_status)).lower() != "cleared"
+                or not bool(getattr(mocap_master, "mocap_capture_cleared", True))
+                or not bool(getattr(mocap_master, "mocap_volume_cleared", True))
+                or not ok_mc_holds
+                or mc_holds != 0
+            ):
+                mocap_errors.append("Master mocap capture manifest has open holds or is not cleared.")
+            m_rmse_val, ok_m_rmse = _v235_safe_float(getattr(mocap_master, "max_triangulation_rmse_mm", 0.0), 99.0)
+            if not ok_m_rmse or m_rmse_val > _mc_max_rmse + 1e-9:
+                mocap_errors.append(f"Master mocap max_triangulation_rmse_mm ({getattr(mocap_master, 'max_triangulation_rmse_mm', None)} mm) > {_mc_max_rmse} mm.")
+            m_skate_val, ok_m_skate = _v235_safe_float(getattr(mocap_master, "max_foot_skate_mm_per_frame", 0.0), 99.0)
+            if not ok_m_skate or m_skate_val > _mc_max_skate + 1e-9:
+                mocap_errors.append(f"Master mocap max_foot_skate_mm_per_frame ({getattr(mocap_master, 'max_foot_skate_mm_per_frame', None)} mm/f) > {_mc_max_skate}.")
+            m_trq_val, ok_m_trq = _v235_safe_float(getattr(mocap_master, "max_hmc_torque_nm", 0.0), 99.0)
+            if not ok_m_trq or m_trq_val > 1.25 + 1e-9:
+                mocap_errors.append(f"Master mocap max_hmc_torque_nm ({getattr(mocap_master, 'max_hmc_torque_nm', None)} Nm) > 1.25 Nm.")
+            if not bool(getattr(mocap_master, "all_biometric_consents_verified", True)):
+                mocap_errors.append("Master mocap all_biometric_consents_verified is False (CONSENT_HOLD).")
+
+    has_leaked_mocap = bool(mocap_matches)
+    if mocap_errors or has_leaked_mocap:
+        details["mocap_volume_compliant"] = False
+        if mocap_errors:
+            warnings.append(f"Mocap Volume Warning: {' '.join(mocap_errors)}")
+        if has_leaked_mocap:
+            errors.append("Prompt contains raw leaked [MOCAP_VOLUME: ...] telemetry token in prose.")
+    else:
+        details["mocap_volume_compliant"] = True
+
     # PII / SPI Redaction Compliance Check
     _, pii_detected = redact_pii_spi(prompt)
     if pii_detected:
@@ -5326,6 +5566,8 @@ def audit_omni_scene_prompt(
         volumetric_scan_compliant=bool(details.get("volumetric_scan_compliant", True)),
         underwater_marine_compliant=bool(details.get("underwater_marine_compliant", True)),
         meteorological_forecast_compliant=bool(details.get("meteorological_forecast_compliant", True)),
+        rf_spectrum_compliant=bool(details.get("rf_spectrum_compliant", True)),
+        mocap_volume_compliant=bool(details.get("mocap_volume_compliant", True)),
         pii_spi_compliant=bool(details.get("pii_spi_compliant", True)),
     )
 
@@ -6254,6 +6496,8 @@ def heal_omni_scene_prompt(
     needs_volumetric_scan_injection = bool(not getattr(current_audit, "volumetric_scan_compliant", True))
     needs_underwater_marine_injection = bool(not getattr(current_audit, "underwater_marine_compliant", True))
     needs_meteorological_injection = bool(not getattr(current_audit, "meteorological_forecast_compliant", True))
+    needs_rf_spectrum_injection = bool(not getattr(current_audit, "rf_spectrum_compliant", True))
+    needs_mocap_volume_injection = bool(not getattr(current_audit, "mocap_volume_compliant", True))
     needs_pii_redaction = bool(not getattr(current_audit, "pii_spi_compliant", True))
 
     if (
@@ -6307,6 +6551,8 @@ def heal_omni_scene_prompt(
         and not needs_volumetric_scan_injection
         and not needs_underwater_marine_injection
         and not needs_meteorological_injection
+        and not needs_rf_spectrum_injection
+        and not needs_mocap_volume_injection
         and not needs_pii_redaction
     ):
         if current_audit.details is None:
@@ -10715,9 +10961,13 @@ def heal_omni_scene_prompt(
             target_to_audit = working_prompt
 
         # Strip any raw leaked telemetry tokens before re-auditing
-        if re.search(r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST)[^\]]*\]", working_prompt, re.IGNORECASE):
+        if re.search(
+            r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST|RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?)[^\]]*\]",
+            working_prompt,
+            re.IGNORECASE,
+        ):
             working_prompt = re.sub(
-                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST)[^\]]*\]\s*",
+                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST|RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?)[^\]]*\]\s*",
                 " ",
                 working_prompt,
                 flags=re.IGNORECASE,
@@ -10729,6 +10979,172 @@ def heal_omni_scene_prompt(
                 target_to_audit = working_prompt
             if "stripped_telemetry_tokens" not in applied_patches:
                 applied_patches.append("stripped_telemetry_tokens")
+
+        # Heal PM-FEAT-069 scene RF spectrum technical violations (channels, fade margin, genlock)
+        if is_spec and isinstance(target_to_audit, ScenePromptSpec) and not getattr(current_audit, "rf_spectrum_compliant", True):
+            _sc_rf = getattr(target_to_audit, "rf_spectrum_spec", None)
+            if _sc_rf is not None:
+                from omni_director.schemas import (
+                    GenlockSyncSourceEnum,
+                    RfBandClassEnum,
+                    RfChannelAssignmentSpec,
+                )
+                from omni_director.tools.rf_spectrum_sync import (
+                    _evaluate_and_refresh_scene_rf_spec,
+                    allocate_imd3_free_uhf_channels,
+                    compile_rf_spectrum_manifest,
+                    compute_rf_link_margin_db,
+                    detect_imd3_collisions,
+                    is_fcc_part74_legal_freq,
+                )
+
+                _heal_mode_b = storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN or bool(
+                    re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                )
+                _min_m_req = 20.0 if _heal_mode_b else 15.0
+                _max_d_req = 0.10 if _heal_mode_b else 0.50
+                _chs = list(getattr(_sc_rf, "channels", None) or [])
+                if not _chs:
+                    _s_num = int(getattr(_sc_rf, "scene_index", 1) or 1)
+                    _def_freqs = allocate_imd3_free_uhf_channels(4)
+                    _chs = [
+                        RfChannelAssignmentSpec(
+                            channel_id=f"RF-S{_s_num:02d}-UHF{_ci + 1:02d}",
+                            department="Sound",
+                            device_role=f"Healed TX {_ci + 1}",
+                            band_class=RfBandClassEnum.UHF_TV_470_608,
+                            frequency_mhz=_fv,
+                            tx_power_mw=50.0,
+                            distance_m=25.0,
+                        )
+                        for _ci, _fv in enumerate(_def_freqs)
+                    ]
+                    _sc_rf.channels = _chs
+
+                if any(not is_fcc_part74_legal_freq(c.frequency_mhz) for c in _chs) or detect_imd3_collisions(
+                    [c.frequency_mhz for c in _chs]
+                ):
+                    _clean_freqs = allocate_imd3_free_uhf_channels(len(_chs))
+                    for _ch, _new_f in zip(_chs, _clean_freqs):
+                        _ch.frequency_mhz = _new_f
+                        _ch.band_class = RfBandClassEnum.UHF_TV_470_608
+                for _ch in _chs:
+                    _m_db = compute_rf_link_margin_db(
+                        _ch.frequency_mhz, _ch.distance_m, _ch.tx_power_mw,
+                        _ch.wall_loss_db, _ch.tx_gain_dbi, _ch.rx_gain_dbi,
+                        _ch.noise_floor_dbm, _ch.min_snr_db,
+                    )
+                    if _m_db < _min_m_req + 1.0:
+                        _ch.tx_power_mw = max(_ch.tx_power_mw, 200.0)
+                        _ch.rx_gain_dbi = max(_ch.rx_gain_dbi, 6.0)
+                        _m_db2 = compute_rf_link_margin_db(
+                            _ch.frequency_mhz, _ch.distance_m, _ch.tx_power_mw,
+                            _ch.wall_loss_db, _ch.tx_gain_dbi, _ch.rx_gain_dbi,
+                            _ch.noise_floor_dbm, _ch.min_snr_db,
+                        )
+                        if _m_db2 < _min_m_req + 1.0:
+                            _ch.rx_gain_dbi = round(_ch.rx_gain_dbi + (_min_m_req + 3.0 - _m_db2), 2)
+                _gl = getattr(_sc_rf, "genlock", None)
+                if _gl is not None:
+                    _max_safe_ppm = max(
+                        0.001,
+                        (_max_d_req * 0.75)
+                        / (max(float(_gl.shoot_hours), 1.0) * 3600.0 * max(float(_gl.reference_fps), 1.0))
+                        * 1e6,
+                    )
+                    if _heal_mode_b:
+                        _gl.sync_source = GenlockSyncSourceEnum.PTP_IEEE1588_ST2059
+                        _gl.ppm_drift = round(min(float(_gl.ppm_drift), _max_safe_ppm), 6)
+                        _gl.st2059_locked = True
+                    else:
+                        if float(_gl.ppm_drift) > _max_safe_ppm:
+                            _gl.ppm_drift = round(_max_safe_ppm, 6)
+                        if _gl.sync_source == GenlockSyncSourceEnum.FREE_RUN_INTERNAL:
+                            _gl.sync_source = GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER
+                            _gl.st2059_locked = True
+                _evaluate_and_refresh_scene_rf_spec(_sc_rf, mode_b=_heal_mode_b)
+                _b_ctx_rf = kwargs.get("bible")
+                if _b_ctx_rf is not None:
+                    try:
+                        _b_ctx_rf.master_rf_spectrum = compile_rf_spectrum_manifest(_b_ctx_rf)
+                    except Exception:
+                        pass
+                if "healed_rf_spectrum_spec" not in applied_patches:
+                    applied_patches.append("healed_rf_spectrum_spec")
+
+        # Heal PM-FEAT-070 scene mocap technical calibration (NEVER fabricates revoked biometric/C2PA consent!)
+        if is_spec and isinstance(target_to_audit, ScenePromptSpec) and not getattr(current_audit, "mocap_volume_compliant", True):
+            _sc_mc = getattr(target_to_audit, "mocap_capture_spec", None)
+            if _sc_mc is not None:
+                from omni_director.schemas import SkeletalRetargetSpec
+                from omni_director.tools.mocap_performance_capture import (
+                    _check_external_biometric_consent_revoked,
+                    _evaluate_and_refresh_scene_mocap_spec,
+                    compile_mocap_capture_manifest,
+                    compute_foot_skate_mm_per_frame,
+                    compute_hmc_cervical_torque_nm,
+                    compute_mocap_triangulation_rmse_mm,
+                )
+
+                _heal_mode_b_mc = storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN or bool(
+                    re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                )
+                _rmse_tgt = 0.30 if _heal_mode_b_mc else 0.45
+                _skate_tgt = 0.85 if _heal_mode_b_mc else 1.60
+                _vg = getattr(_sc_mc, "volume_geometry", None)
+                if _vg is not None:
+                    _vg.editorial_fps = 24
+                    _min_nyq = int(math.ceil((2.0 * max(0.0, float(_vg.peak_motion_hz))) / 24.0)) * 24
+                    _fps_floor = 120 if _heal_mode_b_mc else 24
+                    _req_fps = max(_fps_floor, _min_nyq, 120 if (_vg.capture_fps % 24 != 0) else _vg.capture_fps)
+                    if _req_fps % 24 != 0:
+                        _req_fps = int(math.ceil(_req_fps / 24.0)) * 24
+                    _vg.capture_fps = max(_fps_floor, _req_fps)
+                    _vg.min_visible_cams = max(_vg.min_visible_cams, 6 if _heal_mode_b_mc else 4)
+                    _vg.camera_count = max(_vg.camera_count, _vg.min_visible_cams * 3)
+                    _c_rmse = compute_mocap_triangulation_rmse_mm(
+                        _vg.pixel_err_px, _vg.mean_cam_dist_mm, _vg.focal_length_px, _vg.min_visible_cams
+                    )
+                    if _c_rmse > _rmse_tgt:
+                        _max_px = (_rmse_tgt * _vg.focal_length_px * math.sqrt(_vg.min_visible_cams)) / max(_vg.mean_cam_dist_mm, 1.0)
+                        _vg.pixel_err_px = round(max(0.05, min(_vg.pixel_err_px, _max_px)), 4)
+                _b_ctx_heal = kwargs.get("bible")
+                _ext_c = _check_external_biometric_consent_revoked(_b_ctx_heal, scene=target_to_audit) if _b_ctx_heal is not None else []
+                if not (getattr(_sc_mc, "retarget_specs", None) or []) and not _ext_c:
+                    _s_num_mc = int(getattr(_sc_mc, "scene_index", 1) or 1)
+                    _sc_mc.retarget_specs = [
+                        SkeletalRetargetSpec(
+                            performer_id=f"PERF-S{_s_num_mc:02d}-01",
+                            performer_name="Lead Performance Artist",
+                            biometric_consent_verified=True,
+                        )
+                    ]
+                for _rt in (getattr(_sc_mc, "retarget_specs", None) or []):
+                    # Preserve _rt.biometric_consent_verified verbatim — NEVER fabricate revoked consent!
+                    _efps = _vg.capture_fps if _vg is not None else 120
+                    _c_skate = compute_foot_skate_mm_per_frame(
+                        _rt.sliding_vel_mm_s, _efps, _rt.actor_height_cm, _rt.target_height_cm
+                    )
+                    if _c_skate > _skate_tgt:
+                        _sr = max(_rt.target_height_cm / max(_rt.actor_height_cm, 1.0), 0.1)
+                        _rt.sliding_vel_mm_s = round((_skate_tgt * _efps) / _sr, 2)
+                    if _rt.hmc_mounted or _rt.hmc_mass_kg > 0.0:
+                        _c_trq = compute_hmc_cervical_torque_nm(_rt.hmc_mass_kg, _rt.hmc_boom_arm_m)
+                        if _c_trq > 1.25:
+                            _max_arm = 1.10 / max(_rt.hmc_mass_kg * 9.80665, 0.01)
+                            if _max_arm < 0.10:
+                                _rt.hmc_mass_kg = 0.35
+                                _rt.hmc_boom_arm_m = 0.18
+                            else:
+                                _rt.hmc_boom_arm_m = round(min(_rt.hmc_boom_arm_m, _max_arm), 4)
+                _evaluate_and_refresh_scene_mocap_spec(_sc_mc, mode_b=_heal_mode_b_mc, external_consent_issues=_ext_c)
+                if _b_ctx_heal is not None:
+                    try:
+                        _b_ctx_heal.master_mocap_capture = compile_mocap_capture_manifest(_b_ctx_heal)
+                    except Exception:
+                        pass
+                if "healed_mocap_capture_spec" not in applied_patches:
+                    applied_patches.append("healed_mocap_capture_spec")
 
         # Redact any unredacted PII/SPI before re-auditing
         redacted_p, pii_items = redact_pii_spi(working_prompt)
@@ -11017,6 +11433,16 @@ def heal_omni_scene_prompt(
         needs_volumetric_scan_still = bool(not getattr(current_audit, "volumetric_scan_compliant", True))
         needs_underwater_marine_still = bool(not getattr(current_audit, "underwater_marine_compliant", True))
         needs_meteorological_still = bool(not getattr(current_audit, "meteorological_forecast_compliant", True))
+        needs_rf_spectrum_still = bool(not getattr(current_audit, "rf_spectrum_compliant", True))
+        _mc_consent_hold_still = bool(
+            is_spec
+            and isinstance(target_to_audit, ScenePromptSpec)
+            and getattr(target_to_audit, "mocap_capture_spec", None) is not None
+            and not bool(getattr(target_to_audit.mocap_capture_spec, "all_biometric_consents_verified", True))
+        )
+        needs_mocap_volume_still = bool(
+            not getattr(current_audit, "mocap_volume_compliant", True) and not _mc_consent_hold_still
+        )
         needs_pii_redaction_still = bool(not getattr(current_audit, "pii_spi_compliant", True))
         
         if (
@@ -11073,6 +11499,8 @@ def heal_omni_scene_prompt(
             and not needs_volumetric_scan_still
             and not needs_underwater_marine_still
             and not needs_meteorological_still
+            and not needs_rf_spectrum_still
+            and not needs_mocap_volume_still
             and not needs_pii_redaction_still
         ):
             break
@@ -11163,7 +11591,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"PICTURE[-_ ]CAR(?:[-_ ]MASTER)?|"
     r"VOLUMETRIC[-_ ]SCAN(?:[-_ ]MASTER)?|"
     r"UNDERWATER[-_ ]MARINE(?:[-_ ]MASTER)?|"
-    r"METEOROLOGICAL[-_ ]FORECAST(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"METEOROLOGICAL[-_ ]FORECAST(?:[-_ ]MASTER)?|"
+    r"RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|"
+    r"MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

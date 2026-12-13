@@ -842,6 +842,50 @@
               "check_id": "CHK-27-METEOROLOGY-SOLAR-LIGHTING",
               "delta": "Meteorological forecast & solar lighting aligned"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_rf_spectrum_vs_comms_genlock:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-28-RF-SPECTRUM-COMMS-GENLOCK",
+              "delta": "RF spectrum, crew walkie comms & genlock/PTP clocks aligned"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_mocap_volume_vs_digital_double:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC",
+              "delta": "Mocap volume calibration, skeletal retarget & digital-double consent aligned"
+            }
           }
         ],
         "metadata": {}
@@ -1490,7 +1534,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.34.0",
+      "omni_version": "2.35.0",
       "domain_archetype": "culinary_asmr",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 240

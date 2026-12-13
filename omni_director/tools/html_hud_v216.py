@@ -1246,7 +1246,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'picturecar', name: 'Picture Car Fleet & Rolling Roadblock HUD', dept: 'Safety', key: 'Shift+F2', fn: 'toggleV233PictureCarHUD' },
       { id: 'volumetricscan', name: 'Volumetric LiDAR & Digital Double HUD', dept: 'VFX', key: 'Shift+F4', fn: 'toggleV233VolumetricScanHUD' },
       { id: 'underwatermarine', name: 'Underwater Cinematography & Marine Logistics HUD', dept: 'Safety', key: 'Shift+F5', fn: 'toggleV234UnderwaterMarineHUD' },
-      { id: 'meteorologicalforecast', name: 'Meteorological Tracking & Magic-Hour Forecast HUD', dept: 'Lighting', key: 'Shift+F6', fn: 'toggleV234MeteorologicalForecastHUD' }
+      { id: 'meteorologicalforecast', name: 'Meteorological Tracking & Magic-Hour Forecast HUD', dept: 'Lighting', key: 'Shift+F6', fn: 'toggleV234MeteorologicalForecastHUD' },
+      { id: 'rfspectrumsync', name: 'RF Spectrum Coordination & Genlock Sync HUD', dept: 'Audio', key: 'Shift+F7', fn: 'toggleV235RfSpectrumHUD' },
+      { id: 'mocapvolume', name: 'Motion Capture Volume & Retargeting QA HUD', dept: 'VFX', key: 'Shift+F8', fn: 'toggleV235MocapVolumeHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

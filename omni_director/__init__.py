@@ -39,73 +39,129 @@ from omni_director.presets import (
     get_domain_underwater_marine_profile,
     get_domain_meteorological_profile,
     hydrate_underwater_marine_and_meteorological_specs,
+    get_domain_rf_spectrum_profile,
+    get_domain_mocap_volume_profile,
+    hydrate_rf_spectrum_and_mocap_specs,
 )
-
-try:
-    from omni_director.tools.picture_car_logistics import (
-        compile_picture_car_manifest, export_picture_car_bundle, 
-        compute_load_degraded_mu, compute_convoy_braking_distance_m, 
-        compute_min_safe_convoy_gap_m, evaluate_convoy_safety
-    )
-except ImportError:
-    pass
-
-try:
-    from omni_director.tools.lidar_photogrammetry import (
-        compile_volumetric_scan_manifest, export_volumetric_scan_bundle, 
-        compute_point_cloud_density_m2, compute_cross_polarized_albedo_purity, 
-        evaluate_volumetric_scan_qa
-    )
-except ImportError:
-    pass
-
-try:
-    from omni_director.tools.underwater_marine import (
-        compile_underwater_marine_manifest, export_underwater_marine_bundle,
-        compute_beer_lambert_transmission, compute_hydrostatic_pressure_bar,
-        compute_red_compensation_stops, compute_no_decompression_limit_min,
-        evaluate_underwater_safety, get_domain_underwater_marine_profile,
-        synthesize_underwater_marine_manifest, compile_underwater_marine_json,
-        compile_hydrodynamic_light_absorption_csv, compile_diver_safety_roster_csv,
-        compile_underwater_housing_spec_md, format_underwater_marine_token,
-    )
-except ImportError:
-    pass
-
-try:
-    from omni_director.tools.meteorological_forecast import (
-        compile_meteorological_manifest, export_meteorological_bundle,
-        compute_solar_ephemeris_angles, compute_magic_hour_window_times,
-        evaluate_weather_go_no_go, get_domain_meteorological_profile,
-        synthesize_meteorological_manifest, compile_meteorological_manifest_json,
-        compile_solar_ephemeris_tracking_csv, compile_atmospheric_effects_log_csv,
-        compile_magic_hour_schedule_md, format_meteorological_token,
-    )
-except ImportError:
-    pass
-
-try:
-    from omni_director.tools.html_hud_v234 import (
-        synthesize_v234_underwater_marine_state,
-        synthesize_v234_meteorological_forecast_state,
-        build_v234_hud_css,
-        build_v234_hud_html,
-        build_v234_hud_js,
-        compile_v234_hud_bundle,
-        build_v234_hud_bundle,
-    )
-except ImportError:
-    pass
-
-try:
-    from omni_director.tools.prompt_auditor import redact_pii_spi
-except ImportError:
-    pass
-
-try:
-    from omni_director.tools.dark_room_cinema_v233 import build_v233_hud_assets
-except ImportError:
-    pass
+from omni_director.tools.picture_car_logistics import (
+    compile_picture_car_manifest,
+    export_picture_car_bundle,
+    compute_load_degraded_mu,
+    compute_convoy_braking_distance_m,
+    compute_min_safe_convoy_gap_m,
+    evaluate_convoy_safety,
+)
+from omni_director.tools.lidar_photogrammetry import (
+    compile_volumetric_scan_manifest,
+    export_volumetric_scan_bundle,
+    compute_point_cloud_density_m2,
+    compute_cross_polarized_albedo_purity,
+    evaluate_volumetric_scan_qa,
+)
+from omni_director.tools.html_hud_v233 import (
+    synthesize_v233_picture_car_state,
+    synthesize_v233_volumetric_scan_state,
+    build_v233_hud_css,
+    build_v233_hud_html,
+    build_v233_hud_js,
+    build_v233_hud_assets,
+)
+from omni_director.tools.underwater_marine import (
+    compile_underwater_marine_manifest,
+    synthesize_underwater_marine_manifest,
+    export_underwater_marine_bundle,
+    compute_beer_lambert_transmission,
+    compute_hydrostatic_pressure_bar,
+    compute_red_compensation_stops,
+    compute_no_decompression_limit_min,
+    evaluate_underwater_safety,
+    compile_underwater_marine_json,
+    compile_hydrodynamic_light_absorption_csv,
+    compile_diver_safety_roster_csv,
+    compile_underwater_housing_spec_md,
+)
+from omni_director.tools.meteorological_forecast import (
+    compile_meteorological_manifest,
+    synthesize_meteorological_manifest,
+    export_meteorological_forecast_bundle,
+    compute_solar_elevation_deg,
+    compute_lux_attenuation,
+    compute_dew_point_c,
+    compute_rayleigh_cct_kelvin,
+    compile_meteorological_forecast_json,
+    compile_solar_ephemeris_tracking_csv,
+    compile_atmospheric_effects_log_csv,
+    compile_magic_hour_schedule_md,
+)
+from omni_director.tools.html_hud_v234 import (
+    synthesize_v234_underwater_marine_state,
+    synthesize_v234_meteorological_forecast_state,
+    build_v234_hud_css,
+    build_v234_hud_html,
+    build_v234_hud_js,
+    build_v234_hud_assets,
+)
+from omni_director.tools.rf_spectrum_sync import (
+    SPEED_OF_LIGHT_MPS,
+    FCC_PROHIBITED_MIN_MHZ,
+    FCC_PROHIBITED_MAX_MHZ,
+    MAX_LEGAL_FREQ_MHZ,
+    DEFAULT_IMD3_GUARD_MHZ,
+    MODE_A_MIN_FADE_MARGIN_DB,
+    MODE_B_MIN_FADE_MARGIN_DB,
+    MODE_A_MAX_DRIFT_FRAMES,
+    MODE_B_MAX_DRIFT_FRAMES,
+    compute_rf_link_margin_db,
+    detect_imd3_collisions,
+    is_fcc_part74_legal_freq,
+    compute_genlock_drift_frames,
+    format_rf_spectrum_token,
+    compile_rf_spectrum_manifest,
+    synthesize_rf_spectrum_manifest,
+    compile_rf_spectrum_json,
+    compile_rf_frequency_csv,
+    compile_genlock_topology_csv,
+    compile_rf_coordination_brief_md,
+    export_rf_spectrum_bundle,
+)
+from omni_director.tools.mocap_performance_capture import (
+    MODE_A_MAX_RMSE_MM,
+    MODE_B_MAX_RMSE_MM,
+    MODE_A_MAX_FOOT_SKATE_MM_F,
+    MODE_B_MAX_FOOT_SKATE_MM_F,
+    MAX_HMC_CERVICAL_TORQUE_NM,
+    MODE_A_MIN_VISIBLE_CAMS,
+    MODE_B_MIN_VISIBLE_CAMS,
+    MODE_B_MIN_CAPTURE_FPS,
+    get_domain_mocap_profile,
+    compute_mocap_triangulation_rmse_mm,
+    compute_foot_skate_mm_per_frame,
+    compute_hmc_cervical_torque_nm,
+    evaluate_mocap_sampling_rate,
+    format_mocap_volume_token,
+    compile_mocap_capture_manifest,
+    synthesize_mocap_capture_manifest,
+    compile_mocap_manifest_json,
+    compile_skeleton_retarget_bvh,
+    compile_mocap_calibration_csv,
+    compile_mocap_tech_brief_md,
+    export_mocap_capture_bundle,
+)
+from omni_director.tools.html_hud_v235 import (
+    synthesize_v235_rf_spectrum_state,
+    synthesize_v235_mocap_volume_state,
+    build_v235_hud_css,
+    build_v235_hud_html,
+    build_v235_hud_js,
+    build_v235_hud_assets,
+    build_v235_hud_bundle,
+    compile_v235_hud_styles,
+    compile_v235_hud_markup,
+    compile_v235_hud_html,
+    compile_v235_hud_script,
+    compile_v235_hud_bundle,
+)
+from omni_director.tools.prompt_auditor import redact_pii_spi
 
 from omni_director.presets import (
     CURATED_PRESETS,
@@ -195,6 +251,7 @@ from omni_director.presets import (
 )
 from omni_director.schemas import (
     PictureCarClassEnum,
+    SceneConvoySpec,
     MasterPictureCarManifest,
     ScanModalityEnum,
     VolumetricScanStatusEnum,
@@ -219,6 +276,22 @@ from omni_director.schemas import (
     MagicHourWindowSpec,
     SceneMeteorologicalSpec,
     MasterMeteorologicalManifest,
+    # PM-FEAT-069: RF Spectrum Coordination, IMD3 Analysis & Genlock/PTP Sync
+    RfBandClassEnum,
+    GenlockSyncSourceEnum,
+    RfClearanceStatusEnum,
+    RfChannelAssignmentSpec,
+    GenlockClockSpec,
+    SceneRfSpectrumSpec,
+    MasterRfSpectrumManifest,
+    # PM-FEAT-070: Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig
+    MocapModalityEnum,
+    FacialRigStandardEnum,
+    MocapClearanceStatusEnum,
+    MocapVolumeGeometrySpec,
+    SkeletalRetargetSpec,
+    SceneMocapCaptureSpec,
+    MasterMocapCaptureManifest,
     AcousticMaterialType,
     AcousticRoomImpulseResponse,
     ActionBeatSpec,
@@ -1420,7 +1493,7 @@ from omni_director.tools.otio_coherence import (
     reconcile_cross_department_conflicts,
 )
 
-__version__ = "2.34.0"
+__version__ = "2.35.0"
 
 __all__ = [
     "PictureCarClassEnum",
@@ -1468,7 +1541,6 @@ __all__ = [
     "compile_hydrodynamic_light_absorption_csv",
     "compile_diver_safety_roster_csv",
     "compile_underwater_housing_spec_md",
-    "format_underwater_marine_token",
     # Meteorological Tracking & Magic-Hour Forecast Engine (PM-FEAT-068)
     "AtmosphericConditionEnum",
     "MagicHourPhaseEnum",
@@ -1479,29 +1551,109 @@ __all__ = [
     "MasterMeteorologicalManifest",
     "compile_meteorological_manifest",
     "synthesize_meteorological_manifest",
-    "export_meteorological_bundle",
-    "compute_solar_ephemeris_angles",
-    "compute_magic_hour_window_times",
-    "evaluate_weather_go_no_go",
+    "export_meteorological_forecast_bundle",
+    "compute_solar_elevation_deg",
+    "compute_lux_attenuation",
+    "compute_dew_point_c",
+    "compute_rayleigh_cct_kelvin",
     "get_domain_meteorological_profile",
-    "compile_meteorological_manifest_json",
+    "compile_meteorological_forecast_json",
     "compile_solar_ephemeris_tracking_csv",
     "compile_atmospheric_effects_log_csv",
     "compile_magic_hour_schedule_md",
-    "format_meteorological_token",
-    # Preset Hydration
+    # Preset Hydration (v2.34.0)
     "hydrate_underwater_marine_and_meteorological_specs",
+    # Dark-Room Cinema v2.33.0 HUD (PM-FEAT-065 & PM-FEAT-066)
+    "synthesize_v233_picture_car_state",
+    "synthesize_v233_volumetric_scan_state",
+    "build_v233_hud_css",
+    "build_v233_hud_html",
+    "build_v233_hud_js",
+    "build_v233_hud_assets",
     # Dark-Room Cinema v2.34.0 HUD (PM-FEAT-067 & PM-FEAT-068)
     "synthesize_v234_underwater_marine_state",
     "synthesize_v234_meteorological_forecast_state",
     "build_v234_hud_css",
     "build_v234_hud_html",
     "build_v234_hud_js",
-    "compile_v234_hud_bundle",
-    "build_v234_hud_bundle",
+    "build_v234_hud_assets",
+    # RF Spectrum Coordination, IMD3 Analysis & Genlock/PTP Sync Engine (PM-FEAT-069)
+    "RfBandClassEnum",
+    "GenlockSyncSourceEnum",
+    "RfClearanceStatusEnum",
+    "RfChannelAssignmentSpec",
+    "GenlockClockSpec",
+    "SceneRfSpectrumSpec",
+    "MasterRfSpectrumManifest",
+    "SPEED_OF_LIGHT_MPS",
+    "FCC_PROHIBITED_MIN_MHZ",
+    "FCC_PROHIBITED_MAX_MHZ",
+    "MAX_LEGAL_FREQ_MHZ",
+    "DEFAULT_IMD3_GUARD_MHZ",
+    "MODE_A_MIN_FADE_MARGIN_DB",
+    "MODE_B_MIN_FADE_MARGIN_DB",
+    "MODE_A_MAX_DRIFT_FRAMES",
+    "MODE_B_MAX_DRIFT_FRAMES",
+    "get_domain_rf_spectrum_profile",
+    "compute_rf_link_margin_db",
+    "detect_imd3_collisions",
+    "is_fcc_part74_legal_freq",
+    "compute_genlock_drift_frames",
+    "format_rf_spectrum_token",
+    "compile_rf_spectrum_manifest",
+    "synthesize_rf_spectrum_manifest",
+    "compile_rf_spectrum_json",
+    "compile_rf_frequency_csv",
+    "compile_genlock_topology_csv",
+    "compile_rf_coordination_brief_md",
+    "export_rf_spectrum_bundle",
+    # Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline (PM-FEAT-070)
+    "MocapModalityEnum",
+    "FacialRigStandardEnum",
+    "MocapClearanceStatusEnum",
+    "MocapVolumeGeometrySpec",
+    "SkeletalRetargetSpec",
+    "SceneMocapCaptureSpec",
+    "MasterMocapCaptureManifest",
+    "MODE_A_MAX_RMSE_MM",
+    "MODE_B_MAX_RMSE_MM",
+    "MODE_A_MAX_FOOT_SKATE_MM_F",
+    "MODE_B_MAX_FOOT_SKATE_MM_F",
+    "MAX_HMC_CERVICAL_TORQUE_NM",
+    "MODE_A_MIN_VISIBLE_CAMS",
+    "MODE_B_MIN_VISIBLE_CAMS",
+    "MODE_B_MIN_CAPTURE_FPS",
+    "get_domain_mocap_volume_profile",
+    "get_domain_mocap_profile",
+    "compute_mocap_triangulation_rmse_mm",
+    "compute_foot_skate_mm_per_frame",
+    "compute_hmc_cervical_torque_nm",
+    "evaluate_mocap_sampling_rate",
+    "format_mocap_volume_token",
+    "compile_mocap_capture_manifest",
+    "synthesize_mocap_capture_manifest",
+    "compile_mocap_manifest_json",
+    "compile_skeleton_retarget_bvh",
+    "compile_mocap_calibration_csv",
+    "compile_mocap_tech_brief_md",
+    "export_mocap_capture_bundle",
+    # Preset Hydration (v2.35.0)
+    "hydrate_rf_spectrum_and_mocap_specs",
+    # Dark-Room Cinema v2.35.0 HUD (PM-FEAT-069 & PM-FEAT-070)
+    "synthesize_v235_rf_spectrum_state",
+    "synthesize_v235_mocap_volume_state",
+    "build_v235_hud_css",
+    "build_v235_hud_html",
+    "build_v235_hud_js",
+    "build_v235_hud_assets",
+    "build_v235_hud_bundle",
+    "compile_v235_hud_styles",
+    "compile_v235_hud_markup",
+    "compile_v235_hud_html",
+    "compile_v235_hud_script",
+    "compile_v235_hud_bundle",
     # PII/SPI Redaction Tool
     "redact_pii_spi",
-    "build_v233_hud_assets",
     # Top-Level Runner & Config
     "DirectorPipeline",
     "OmniDirectorPipeline",

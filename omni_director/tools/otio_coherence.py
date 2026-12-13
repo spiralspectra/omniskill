@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 27 production contract pairs without external runtime dependencies:
+coherence gate evaluating 29 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -29,6 +29,8 @@ coherence gate evaluating 27 production contract pairs without external runtime 
 25. Volumetric Scan vs VFX Matchmove (`volumetric_scan_vs_vfx_matchmove`)
 26. Underwater Marine Cinematography vs Safety & Dive Logistics (`underwater_vs_safety_dive_logistics`)
 27. Meteorological Tracking & Atmospheric Magic-Hour Forecasting vs Location Scout Solar & Lighting (`meteorology_vs_location_scout_solar`)
+28. On-Set RF Spectrum Coordination & Genlock/PTP Sync vs Crew Comms & Audio Turnover (`rf_spectrum_vs_comms_genlock`)
+29. Motion Capture Volume Calibration & Skeletal Retargeting vs Volumetric Digital Double & C2PA Consent (`mocap_volume_vs_digital_double`)
 """
 
 from __future__ import annotations
@@ -129,6 +131,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_volumetric_scan",
     "master_underwater_marine",
     "master_meteorological_forecast",
+    "master_rf_spectrum",
+    "master_mocap_capture",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -156,6 +160,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "volumetric_scan_spec",
     "underwater_marine_spec",
     "meteorological_spec",
+    "rf_spectrum_spec",
+    "mocap_capture_spec",
     "otio_sync_token",
 )
 
@@ -401,7 +407,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 27 cross-department coherence pairs (`CHK-01` through `CHK-27`) and returns structured check findings."""
+    """Evaluates all 29 cross-department coherence pairs (`CHK-01` through `CHK-29`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -2515,6 +2521,348 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 28. RF_SPECTRUM_VS_COMMS_GENLOCK (CHK-28-RF-SPECTRUM-COMMS-GENLOCK)
+    _mode_b_active = (
+        getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        or "B" in str(getattr(getattr(bible, "storytelling_mode", None), "value", getattr(bible, "storytelling_mode", "A"))).upper()
+    )
+    rf_m = getattr(bible, "master_rf_spectrum", None)
+    crew_comms_m = getattr(bible, "master_crew_payroll_comms", None)
+    audio_turnover_m = getattr(bible, "master_audio_turnover", None)
+    rf_issues: List[str] = []
+    rf_measured = "N/A"
+
+    # Extract numeric MHz walkie frequencies from master_crew_payroll_comms if present
+    walkie_freqs_mhz: List[float] = []
+    if crew_comms_m is not None:
+        for wc in (getattr(crew_comms_m, "walkie_channels", None) or []):
+            explicit_wf = getattr(wc, "frequency_mhz", None)
+            if explicit_wf is not None and not isinstance(explicit_wf, bool):
+                try:
+                    wf_val = float(explicit_wf)
+                    if math.isfinite(wf_val) and wf_val > 0.0:
+                        walkie_freqs_mhz.append(wf_val)
+                except (TypeError, ValueError):
+                    pass
+            for txt in (str(getattr(wc, "label", "")), str(getattr(wc, "ctcss_privacy_code", ""))):
+                for m_wf in re.finditer(r"(\d+(?:\.\d+)?)\s*mhz", txt, re.IGNORECASE):
+                    try:
+                        wf_val = float(m_wf.group(1))
+                        if math.isfinite(wf_val) and wf_val > 0.0:
+                            walkie_freqs_mhz.append(wf_val)
+                    except ValueError:
+                        pass
+
+    if rf_m is not None:
+        from omni_director.schemas import GenlockSyncSourceEnum
+        from omni_director.tools.rf_spectrum_sync import (
+            compute_genlock_drift_frames,
+            compute_rf_link_margin_db,
+            detect_imd3_collisions,
+            is_fcc_part74_legal_freq,
+        )
+
+        min_margin_bound = 20.0 if _mode_b_active else 15.0
+        max_drift_bound = 0.10 if _mode_b_active else 0.50
+
+        rf_cleared = bool(getattr(rf_m, "rf_spectrum_cleared", True))
+        if not rf_cleared:
+            rf_issues.append("master_rf_spectrum.rf_spectrum_cleared is False")
+
+        imd3_cnt = max(
+            int(getattr(rf_m, "imd3_collisions_count", 0) or 0),
+            int(getattr(rf_m, "imd3_collision_count", 0) or 0),
+        )
+        if imd3_cnt > 0:
+            rf_issues.append(f"imd3_collisions_count ({imd3_cnt}) > 0")
+
+        fcc_ok = bool(getattr(rf_m, "fcc_band_compliant", True))
+        if not fcc_ok:
+            rf_issues.append("fcc_band_compliant is False (FCC Part 74 / prohibited 608-698 MHz band violation)")
+
+        min_margin = float(getattr(rf_m, "min_fade_margin_db", 25.0))
+        if not math.isfinite(min_margin) or min_margin < min_margin_bound - 1e-9:
+            rf_issues.append(
+                f"min_fade_margin_db ({min_margin:.2f} dB) < Mode {'B' if _mode_b_active else 'A'} bound ({min_margin_bound:.1f} dB)"
+            )
+
+        max_drift = float(
+            getattr(
+                rf_m,
+                "max_projected_drift_frames",
+                getattr(rf_m, "max_genlock_drift_frames", 0.0),
+            )
+        )
+        if not math.isfinite(max_drift) or (
+            (_mode_b_active and max_drift > max_drift_bound + 1e-9)
+            or (not _mode_b_active and max_drift >= max_drift_bound - 1e-9)
+        ):
+            rf_issues.append(
+                f"max_projected_drift_frames ({max_drift:.4f}f) exceeds Mode {'B' if _mode_b_active else 'A'} bound ({max_drift_bound:.2f}f)"
+            )
+
+        m_sync = getattr(rf_m, "sync_source", None)
+        if _mode_b_active and m_sync not in (
+            GenlockSyncSourceEnum.PTP_IEEE1588_ST2059,
+            GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER,
+        ):
+            rf_issues.append(
+                f"Mode B requires PTP_IEEE1588_ST2059 or TRI_LEVEL_BB_MASTER genlock (found '{getattr(m_sync, 'value', m_sync)}')"
+            )
+
+        # Cross-check word_clock_hz vs master_audio_turnover.sample_rate_hz
+        if audio_turnover_m is not None:
+            at_sr = int(getattr(audio_turnover_m, "sample_rate_hz", 48000) or 48000)
+            master_wc = getattr(rf_m, "word_clock_hz", None)
+            if master_wc is not None and int(master_wc) != at_sr:
+                rf_issues.append(
+                    f"master_rf_spectrum word_clock_hz ({int(master_wc)} Hz) != master_audio_turnover.sample_rate_hz ({at_sr} Hz)"
+                )
+            elif master_wc is None and at_sr != 48000:
+                # Check if any scene genlock explicitly matches at_sr
+                scene_wcs = [
+                    getattr(getattr(sp, "genlock", None), "word_clock_hz", None)
+                    for sp in (getattr(rf_m, "scene_specs", None) or [])
+                ]
+                if not scene_wcs or any(wc_v is None or int(wc_v) != at_sr for wc_v in scene_wcs):
+                    rf_issues.append(
+                        f"RF genlock word_clock_hz (default 48000 Hz) != master_audio_turnover.sample_rate_hz ({at_sr} Hz)"
+                    )
+
+        # Scene-level checks (live physics + walkie overlap)
+        rf_scene_list = [
+            getattr(sc, "rf_spectrum_spec", None)
+            for sc in (getattr(bible, "scenes", None) or [])
+            if getattr(sc, "rf_spectrum_spec", None) is not None
+        ]
+        if not rf_scene_list:
+            rf_scene_list = list(getattr(rf_m, "scene_specs", None) or [])
+
+        for sc_rf in rf_scene_list:
+            s_idx = getattr(sc_rf, "scene_index", "?")
+            chs = list(getattr(sc_rf, "channels", None) or [])
+            if not chs:
+                rf_issues.append(f"Scene {s_idx}: zero RF channels assigned (fail-closed)")
+            freqs = [float(getattr(c, "frequency_mhz", 0.0)) for c in chs]
+            sc_imd3 = detect_imd3_collisions(freqs)
+            if sc_imd3:
+                rf_issues.append(f"Scene {s_idx}: {len(sc_imd3)} IMD3 collision(s) detected")
+            for ch in chs:
+                f_mhz = float(getattr(ch, "frequency_mhz", 0.0))
+                if not is_fcc_part74_legal_freq(f_mhz):
+                    rf_issues.append(f"Scene {s_idx} {ch.channel_id} ({f_mhz:.3f} MHz) illegal FCC band")
+                recomp_m = compute_rf_link_margin_db(
+                    freq_mhz=f_mhz,
+                    distance_m=ch.distance_m,
+                    tx_power_mw=ch.tx_power_mw,
+                    wall_loss_db=ch.wall_loss_db,
+                    tx_gain_dbi=ch.tx_gain_dbi,
+                    rx_gain_dbi=ch.rx_gain_dbi,
+                    noise_floor_dbm=ch.noise_floor_dbm,
+                    min_snr_db=ch.min_snr_db,
+                )
+                if recomp_m < min_margin_bound - 1e-9:
+                    rf_issues.append(
+                        f"Scene {s_idx} {ch.channel_id} fade margin ({recomp_m:.2f} dB) < {min_margin_bound:.1f} dB"
+                    )
+                if 470.0 <= f_mhz <= 608.0:
+                    for wf in walkie_freqs_mhz:
+                        if abs(f_mhz - wf) <= 0.5 + 1e-9:
+                            rf_issues.append(
+                                f"Scene {s_idx} UHF {ch.channel_id} ({f_mhz:.3f} MHz) overlaps crew walkie ({wf:.3f} MHz) within +/-0.5 MHz"
+                            )
+            gl = getattr(sc_rf, "genlock", None)
+            if gl is not None:
+                sc_drift = compute_genlock_drift_frames(gl.ppm_drift, gl.shoot_hours, gl.reference_fps)
+                if (_mode_b_active and sc_drift > max_drift_bound + 1e-9) or (
+                    not _mode_b_active and sc_drift >= max_drift_bound - 1e-9
+                ):
+                    rf_issues.append(f"Scene {s_idx} genlock drift ({sc_drift:.4f}f) exceeds bound ({max_drift_bound:.2f}f)")
+                if _mode_b_active and gl.sync_source not in (
+                    GenlockSyncSourceEnum.PTP_IEEE1588_ST2059,
+                    GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER,
+                ):
+                    rf_issues.append(f"Scene {s_idx} Mode B invalid sync_source '{gl.sync_source.value}'")
+                if audio_turnover_m is not None:
+                    sc_wc = getattr(gl, "word_clock_hz", None)
+                    at_sr = int(getattr(audio_turnover_m, "sample_rate_hz", 48000) or 48000)
+                    if sc_wc is not None and int(sc_wc) != at_sr:
+                        rf_issues.append(f"Scene {s_idx} word_clock_hz ({int(sc_wc)} Hz) != audio sample_rate_hz ({at_sr} Hz)")
+
+        rf_measured = (
+            f"cleared={rf_cleared}, imd3={imd3_cnt}, fcc={fcc_ok}, "
+            f"margin={min_margin:.1f}dB, drift={max_drift:.4f}f, walkies={len(walkie_freqs_mhz)}"
+        )
+
+    rf_conflict = bool(rf_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-28-RF-SPECTRUM-COMMS-GENLOCK",
+            pair=CoherenceDomainPairEnum.RF_SPECTRUM_VS_COMMS_GENLOCK,
+            status=CoherenceCheckStatusEnum.CONFLICT if rf_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_rf_spectrum (PM-FEAT-069)",
+            target_spec="master_crew_payroll_comms / master_audio_turnover / master_slate_spec",
+            delta_summary="; ".join(rf_issues) if rf_issues else ("RF spectrum, crew walkie comms & genlock/PTP clocks aligned" if rf_m else "No RF spectrum manifest"),
+            measured_value=rf_measured,
+            expected_bound=(
+                "rf_spectrum_cleared=True, imd3=0, fcc_legal=True, margin>=20dB (Mode B)/15dB (Mode A), "
+                "drift<=0.10f (Mode B)/<0.50f (Mode A), zero +/-0.5MHz walkie overlap, word_clock==sample_rate"
+            ),
+            auto_reconcilable=True,
+            remediation_action=(
+                "Re-allocate Golomb-stepped legal UHF frequencies avoiding walkie overlap, boost TX headroom, "
+                "align word_clock_hz to audio turnover sample_rate_hz, lock Mode B to PTP_IEEE1588_ST2059"
+                if rf_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 29. MOCAP_VOLUME_VS_DIGITAL_DOUBLE (CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC)
+    mocap_m = getattr(bible, "master_mocap_capture", None)
+    mocap_issues: List[str] = []
+    mocap_measured = "N/A"
+    mocap_consent_revoked = False
+
+    if mocap_m is not None:
+        from omni_director.tools.mocap_performance_capture import (
+            _check_external_biometric_consent_revoked,
+            compute_foot_skate_mm_per_frame,
+            compute_hmc_cervical_torque_nm,
+            compute_mocap_triangulation_rmse_mm,
+            evaluate_mocap_sampling_rate,
+        )
+
+        rmse_bound = 0.35 if _mode_b_active else 0.50
+        skate_bound = 1.0 if _mode_b_active else 2.0
+        torque_bound = 1.25
+        min_cams_bound = 4 if _mode_b_active else 3
+
+        mc_cleared = bool(
+            getattr(mocap_m, "mocap_capture_cleared", True)
+            and getattr(mocap_m, "mocap_volume_cleared", True)
+        )
+        if not mc_cleared:
+            mocap_issues.append("master_mocap_capture clearance flag is False")
+
+        m_fps = int(getattr(mocap_m, "capture_fps", 120) or 0)
+        if m_fps <= 0 or (m_fps % 24) != 0:
+            mocap_issues.append(f"capture_fps ({m_fps}) is not a multiple of 24fps")
+        if _mode_b_active and m_fps < 120:
+            mocap_issues.append(f"Mode B capture_fps ({m_fps}) < 120fps minimum")
+
+        m_rmse = float(getattr(mocap_m, "max_triangulation_rmse_mm", 0.0))
+        if not math.isfinite(m_rmse) or m_rmse > rmse_bound + 1e-9:
+            mocap_issues.append(
+                f"max_triangulation_rmse_mm ({m_rmse:.4f} mm) > Mode {'B' if _mode_b_active else 'A'} limit ({rmse_bound:.2f} mm)"
+            )
+
+        m_skate = float(getattr(mocap_m, "max_foot_skate_mm_per_frame", 0.0))
+        if not math.isfinite(m_skate) or m_skate > skate_bound + 1e-9:
+            mocap_issues.append(
+                f"max_foot_skate_mm_per_frame ({m_skate:.4f} mm/f) > Mode {'B' if _mode_b_active else 'A'} limit ({skate_bound:.2f} mm/f)"
+            )
+
+        m_torque = float(getattr(mocap_m, "max_hmc_torque_nm", 0.0))
+        if not math.isfinite(m_torque) or m_torque > torque_bound + 1e-9:
+            mocap_issues.append(f"max_hmc_torque_nm ({m_torque:.4f} N·m) > {torque_bound:.2f} N·m safety ceiling")
+
+        m_consents = bool(getattr(mocap_m, "all_biometric_consents_verified", True))
+        if not m_consents:
+            mocap_consent_revoked = True
+            mocap_issues.append("master_mocap_capture.all_biometric_consents_verified is False (CONSENT_HOLD)")
+
+        ext_consent_issues = _check_external_biometric_consent_revoked(bible)
+        if ext_consent_issues:
+            mocap_consent_revoked = True
+            mocap_issues.extend(ext_consent_issues)
+
+        # Scene-level live physics & consent verification
+        mc_scene_list = [
+            (sc, getattr(sc, "mocap_capture_spec", None))
+            for sc in (getattr(bible, "scenes", None) or [])
+            if getattr(sc, "mocap_capture_spec", None) is not None
+        ]
+        if not mc_scene_list:
+            mc_scene_list = [(None, sp) for sp in (getattr(mocap_m, "scene_specs", None) or [])]
+
+        for sc_obj, sc_mc in mc_scene_list:
+            s_idx = getattr(sc_mc, "scene_index", "?")
+            vg = getattr(sc_mc, "volume_geometry", None)
+            if vg is not None:
+                sc_rmse = compute_mocap_triangulation_rmse_mm(
+                    vg.pixel_err_px, vg.mean_cam_dist_mm, vg.focal_length_px, vg.min_visible_cams
+                )
+                if vg.min_visible_cams < min_cams_bound:
+                    mocap_issues.append(f"Scene {s_idx} min_visible_cams ({vg.min_visible_cams}) < {min_cams_bound}")
+                if sc_rmse > rmse_bound + 1e-9:
+                    mocap_issues.append(f"Scene {s_idx} triangulation RMSE ({sc_rmse:.4f} mm) > {rmse_bound:.2f} mm")
+                nyq_ok, div_ok = evaluate_mocap_sampling_rate(vg.capture_fps, vg.peak_motion_hz, vg.editorial_fps)
+                if not nyq_ok or not div_ok or (_mode_b_active and vg.capture_fps < 120):
+                    mocap_issues.append(f"Scene {s_idx} capture_fps ({vg.capture_fps}) fails Nyquist/24fps check")
+            sc_ext_consent = _check_external_biometric_consent_revoked(bible, scene=sc_obj) if sc_obj is not None else []
+            if sc_ext_consent:
+                mocap_consent_revoked = True
+                for ci in sc_ext_consent:
+                    if ci not in mocap_issues:
+                        mocap_issues.append(ci)
+            sc_retargets = list(getattr(sc_mc, "retarget_specs", None) or [])
+            if not sc_retargets:
+                mocap_consent_revoked = True
+                mocap_issues.append(f"Scene {s_idx}: zero skeletal retarget_specs defined (fail-closed CONSENT_HOLD)")
+            for rt in sc_retargets:
+                sc_skate = compute_foot_skate_mm_per_frame(
+                    rt.sliding_vel_mm_s,
+                    getattr(vg, "capture_fps", 120) if vg is not None else 120,
+                    rt.actor_height_cm,
+                    rt.target_height_cm,
+                )
+                if sc_skate > skate_bound + 1e-9:
+                    mocap_issues.append(f"Scene {s_idx} {rt.performer_id} foot-skate ({sc_skate:.4f} mm/f) > {skate_bound:.2f}")
+                sc_torque = (
+                    compute_hmc_cervical_torque_nm(rt.hmc_mass_kg, rt.hmc_boom_arm_m)
+                    if (rt.hmc_mounted or rt.hmc_mass_kg > 0.0)
+                    else 0.0
+                )
+                if sc_torque > torque_bound + 1e-9:
+                    mocap_issues.append(f"Scene {s_idx} {rt.performer_id} HMC torque ({sc_torque:.4f} N·m) > {torque_bound:.2f}")
+                if not rt.biometric_consent_verified:
+                    mocap_consent_revoked = True
+                    mocap_issues.append(f"Scene {s_idx} {rt.performer_id} biometric_consent_verified is False (CONSENT_HOLD)")
+
+        mocap_measured = (
+            f"cleared={mc_cleared}, fps={m_fps}, rmse={m_rmse:.4f}mm, "
+            f"skate={m_skate:.4f}mm/f, torque={m_torque:.4f}Nm, consent={m_consents and not mocap_consent_revoked}"
+        )
+
+    mocap_conflict = bool(mocap_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC",
+            pair=CoherenceDomainPairEnum.MOCAP_VOLUME_VS_DIGITAL_DOUBLE,
+            status=CoherenceCheckStatusEnum.CONFLICT if mocap_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_mocap_capture (PM-FEAT-070)",
+            target_spec="master_volumetric_scan / master_usd_stage / master_c2pa_provenance",
+            delta_summary="; ".join(mocap_issues) if mocap_issues else ("Mocap volume calibration, skeletal retarget & digital-double consent aligned" if mocap_m else "No mocap capture manifest"),
+            measured_value=mocap_measured,
+            expected_bound=(
+                "mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), "
+                "skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True"
+            ),
+            auto_reconcilable=not mocap_consent_revoked,
+            remediation_action=(
+                "CONSENT_HOLD requires signed performer biometric/C2PA release (never auto-fabricated)"
+                if mocap_consent_revoked
+                else (
+                    "Snap capture_fps to 24fps multiple (>=120 Mode B), add optical camera coverage for RMSE cap, "
+                    "tighten IK foot-skate, shorten HMC boom to <=1.25 N·m"
+                    if mocap_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
     return checks
 
 
@@ -3907,7 +4255,10 @@ def reconcile_cross_department_conflicts(
                         dl.no_decompression_limit_min = compute_no_decompression_limit_min(dl.target_depth_m)
                         opt = getattr(sc_uw, "optics", None)
                         if opt is not None:
-                            opt.light_transmission_pct = compute_beer_lambert_transmission(opt.attenuation_alpha_m_inv, dl.target_depth_m)
+                            opt.light_transmission_pct = round(
+                                compute_beer_lambert_transmission(opt.attenuation_alpha_m_inv, dl.target_depth_m) * 100.0,
+                                2,
+                            )
                             opt.red_compensation_stops = compute_red_compensation_stops(dl.target_depth_m, opt.attenuation_alpha_m_inv)
                     except Exception:
                         pass
@@ -3970,6 +4321,218 @@ def reconcile_cross_department_conflicts(
             meteo_manifest.weather_go_no_go = "GO"
             meteo_manifest.meteorological_cleared = True
             meteo_manifest.violations = []
+
+    # 28. Reconcile RF_SPECTRUM_VS_COMMS_GENLOCK (PM-FEAT-069)
+    _rec_mode_b = (
+        getattr(reconciled, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        or "B" in str(getattr(getattr(reconciled, "storytelling_mode", None), "value", getattr(reconciled, "storytelling_mode", "A"))).upper()
+    )
+    rf_manifest = getattr(reconciled, "master_rf_spectrum", None)
+    if rf_manifest is not None:
+        from omni_director.schemas import GenlockSyncSourceEnum, RfBandClassEnum, RfChannelAssignmentSpec
+        from omni_director.tools.rf_spectrum_sync import (
+            allocate_imd3_free_uhf_channels,
+            compile_rf_spectrum_manifest,
+            compute_rf_link_margin_db,
+            detect_imd3_collisions,
+            is_fcc_part74_legal_freq,
+        )
+
+        # Gather numeric MHz walkie frequencies to avoid +/- 0.5 MHz overlap
+        rec_walkie_freqs: List[float] = []
+        rec_comms = getattr(reconciled, "master_crew_payroll_comms", None)
+        if rec_comms is not None:
+            for wc in (getattr(rec_comms, "walkie_channels", None) or []):
+                ewf = getattr(wc, "frequency_mhz", None)
+                if ewf is not None and not isinstance(ewf, bool):
+                    try:
+                        val = float(ewf)
+                        if math.isfinite(val) and val > 0.0:
+                            rec_walkie_freqs.append(val)
+                    except (TypeError, ValueError):
+                        pass
+                for txt in (str(getattr(wc, "label", "")), str(getattr(wc, "ctcss_privacy_code", ""))):
+                    for m_wf in re.finditer(r"(\d+(?:\.\d+)?)\s*mhz", txt, re.IGNORECASE):
+                        try:
+                            val = float(m_wf.group(1))
+                            if math.isfinite(val) and val > 0.0:
+                                rec_walkie_freqs.append(val)
+                        except ValueError:
+                            pass
+
+        rec_audio_to = getattr(reconciled, "master_audio_turnover", None)
+        target_wc_hz = int(getattr(rec_audio_to, "sample_rate_hz", 48000) or 48000) if rec_audio_to is not None else 48000
+        min_margin_req = 20.0 if _rec_mode_b else 15.0
+        target_max_drift = 0.10 if _rec_mode_b else 0.50
+
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            sc_rf = getattr(sc_r, "rf_spectrum_spec", None)
+            if sc_rf is None:
+                continue
+            chs = list(getattr(sc_rf, "channels", None) or [])
+            if not chs:
+                default_freqs = allocate_imd3_free_uhf_channels(4, avoid_freqs_mhz=rec_walkie_freqs)
+                s_num = int(getattr(sc_rf, "scene_index", 1) or 1)
+                chs = [
+                    RfChannelAssignmentSpec(
+                        channel_id=f"RF-S{s_num:02d}-UHF{ci + 1:02d}",
+                        department="Sound",
+                        device_role=f"Reconciled TX {ci + 1}",
+                        band_class=RfBandClassEnum.UHF_TV_470_608,
+                        frequency_mhz=f_val,
+                        tx_power_mw=50.0,
+                        distance_m=25.0,
+                    )
+                    for ci, f_val in enumerate(default_freqs)
+                ]
+                sc_rf.channels = chs
+
+            uhf_chs = [
+                c for c in chs
+                if c.band_class == RfBandClassEnum.UHF_TV_470_608 or not is_fcc_part74_legal_freq(c.frequency_mhz)
+            ]
+            if uhf_chs:
+                clean_uhf = allocate_imd3_free_uhf_channels(len(uhf_chs), avoid_freqs_mhz=rec_walkie_freqs)
+                for c, new_f in zip(uhf_chs, clean_uhf):
+                    c.frequency_mhz = new_f
+                    c.band_class = RfBandClassEnum.UHF_TV_470_608
+
+            # Ensure zero IMD3 across full scene carrier list strictly within legal UHF band
+            if detect_imd3_collisions([c.frequency_mhz for c in chs]):
+                clean_all = allocate_imd3_free_uhf_channels(len(chs), avoid_freqs_mhz=rec_walkie_freqs)
+                for c, new_f in zip(chs, clean_all):
+                    c.frequency_mhz = new_f
+                    c.band_class = RfBandClassEnum.UHF_TV_470_608
+
+            # Restore TX headroom / diversity gain to clear fade margin
+            for c in chs:
+                m_db = compute_rf_link_margin_db(
+                    c.frequency_mhz, c.distance_m, c.tx_power_mw,
+                    c.wall_loss_db, c.tx_gain_dbi, c.rx_gain_dbi,
+                    c.noise_floor_dbm, c.min_snr_db,
+                )
+                if m_db < min_margin_req + 1.0:
+                    c.tx_power_mw = max(c.tx_power_mw, 200.0)
+                    c.rx_gain_dbi = max(c.rx_gain_dbi, 6.0)
+                    c.tx_gain_dbi = max(c.tx_gain_dbi, 3.0)
+                    m_db2 = compute_rf_link_margin_db(
+                        c.frequency_mhz, c.distance_m, c.tx_power_mw,
+                        c.wall_loss_db, c.tx_gain_dbi, c.rx_gain_dbi,
+                        c.noise_floor_dbm, c.min_snr_db,
+                    )
+                    if m_db2 < min_margin_req + 1.0:
+                        deficit = (min_margin_req + 3.0) - m_db2
+                        c.rx_gain_dbi = round(c.rx_gain_dbi + deficit, 2)
+
+            gl = getattr(sc_rf, "genlock", None)
+            if gl is not None:
+                max_safe_ppm = max(
+                    0.001,
+                    (target_max_drift * 0.75)
+                    / (max(float(gl.shoot_hours), 1.0) * 3600.0 * max(float(gl.reference_fps), 1.0))
+                    * 1e6,
+                )
+                if _rec_mode_b:
+                    gl.sync_source = GenlockSyncSourceEnum.PTP_IEEE1588_ST2059
+                    gl.ppm_drift = round(min(float(gl.ppm_drift), max_safe_ppm), 6)
+                    gl.st2059_locked = True
+                else:
+                    if float(gl.ppm_drift) > max_safe_ppm:
+                        gl.ppm_drift = round(max_safe_ppm, 6)
+                    if gl.sync_source == GenlockSyncSourceEnum.FREE_RUN_INTERNAL:
+                        gl.sync_source = GenlockSyncSourceEnum.TRI_LEVEL_BB_MASTER
+                        gl.st2059_locked = True
+                gl.word_clock_hz = target_wc_hz
+
+        try:
+            rf_new = compile_rf_spectrum_manifest(reconciled)
+            rf_new.word_clock_hz = target_wc_hz
+            for sp_rf in (getattr(rf_new, "scene_specs", None) or []):
+                if getattr(sp_rf, "genlock", None) is not None:
+                    sp_rf.genlock.word_clock_hz = target_wc_hz
+            reconciled.master_rf_spectrum = rf_new
+        except Exception:
+            pass
+
+    # 29. Reconcile MOCAP_VOLUME_VS_DIGITAL_DOUBLE (PM-FEAT-070)
+    # Technical calibration is auto-reconcilable; explicit biometric/C2PA consent revocations are NEVER fabricated.
+    mocap_manifest = getattr(reconciled, "master_mocap_capture", None)
+    if mocap_manifest is not None:
+        from omni_director.tools.mocap_performance_capture import (
+            compile_mocap_capture_manifest,
+            compute_foot_skate_mm_per_frame,
+            compute_hmc_cervical_torque_nm,
+            compute_mocap_triangulation_rmse_mm,
+        )
+
+        rmse_target = 0.30 if _rec_mode_b else 0.45
+        skate_target = 0.85 if _rec_mode_b else 1.60
+        min_cams_target = 6 if _rec_mode_b else 4
+
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            sc_mc = getattr(sc_r, "mocap_capture_spec", None)
+            if sc_mc is None:
+                continue
+            vg = getattr(sc_mc, "volume_geometry", None)
+            if vg is not None:
+                vg.editorial_fps = 24
+                min_nyq_fps = int(math.ceil((2.0 * max(0.0, float(vg.peak_motion_hz))) / 24.0)) * 24
+                min_fps_floor = 120 if _rec_mode_b else 24
+                req_fps = max(min_fps_floor, min_nyq_fps, 120 if (vg.capture_fps % 24 != 0) else vg.capture_fps)
+                if req_fps % 24 != 0:
+                    req_fps = int(math.ceil(req_fps / 24.0)) * 24
+                vg.capture_fps = max(min_fps_floor, req_fps)
+
+                if vg.min_visible_cams < min_cams_target:
+                    vg.min_visible_cams = min_cams_target
+                if vg.camera_count < vg.min_visible_cams * 2:
+                    vg.camera_count = max(vg.camera_count, vg.min_visible_cams * 3)
+
+                cur_rmse = compute_mocap_triangulation_rmse_mm(
+                    vg.pixel_err_px, vg.mean_cam_dist_mm, vg.focal_length_px, vg.min_visible_cams
+                )
+                if cur_rmse > rmse_target:
+                    # Increase camera coverage and tighten wand calibration residual
+                    vg.min_visible_cams = max(vg.min_visible_cams, 8)
+                    vg.camera_count = max(vg.camera_count, 32)
+                    cur_rmse = compute_mocap_triangulation_rmse_mm(
+                        vg.pixel_err_px, vg.mean_cam_dist_mm, vg.focal_length_px, vg.min_visible_cams
+                    )
+                    if cur_rmse > rmse_target:
+                        # Solve pixel_err_px for target RMSE
+                        max_px = (rmse_target * vg.focal_length_px * math.sqrt(vg.min_visible_cams)) / max(vg.mean_cam_dist_mm, 1.0)
+                        vg.pixel_err_px = round(max(0.05, min(vg.pixel_err_px, max_px)), 4)
+
+            sc_retargets = list(getattr(sc_mc, "retarget_specs", None) or [])
+            if not sc_retargets:
+                mocap_consent_revoked = True
+                mocap_issues.append(f"Scene {s_idx}: zero skeletal retarget_specs defined (fail-closed CONSENT_HOLD)")
+            for rt in sc_retargets:
+                # Tighten IK foot-skate without altering biometric_consent_verified
+                eff_fps = vg.capture_fps if vg is not None else 120
+                cur_skate = compute_foot_skate_mm_per_frame(
+                    rt.sliding_vel_mm_s, eff_fps, rt.actor_height_cm, rt.target_height_cm
+                )
+                if cur_skate > skate_target:
+                    scale_ratio = max(rt.target_height_cm / max(rt.actor_height_cm, 1.0), 0.1)
+                    rt.sliding_vel_mm_s = round((skate_target * eff_fps) / scale_ratio, 2)
+
+                # Shorten HMC boom arm (and cap HMC mass if needed) to enforce <= 1.25 Nm
+                if rt.hmc_mounted or rt.hmc_mass_kg > 0.0:
+                    cur_torque = compute_hmc_cervical_torque_nm(rt.hmc_mass_kg, rt.hmc_boom_arm_m)
+                    if cur_torque > 1.25:
+                        max_arm = 1.10 / max(rt.hmc_mass_kg * 9.80665, 0.01)
+                        if max_arm < 0.10:
+                            rt.hmc_mass_kg = 0.35
+                            rt.hmc_boom_arm_m = 0.18
+                        else:
+                            rt.hmc_boom_arm_m = round(min(rt.hmc_boom_arm_m, max_arm), 4)
+
+        try:
+            mc_new = compile_mocap_capture_manifest(reconciled)
+            reconciled.master_mocap_capture = mc_new
+        except Exception:
+            pass
 
     return reconciled
 
