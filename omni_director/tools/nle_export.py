@@ -330,6 +330,17 @@ def export_fcpxml(bible: MasterProductionBible, fps: int = 24) -> str:
     )
 
 
+def _neutralize_csv_cell(value: Any) -> str:
+    """Leading-whitespace-aware CSV formula injection neutralization."""
+    if value is None:
+        return ""
+    raw = str(value)
+    stripped = raw.lstrip()
+    if stripped.startswith(("=", "+", "-", "@")) or raw.startswith(("\t", "\r", "\n")):
+        return f"'{raw}"
+    return raw
+
+
 def export_shot_list_csv(bible: MasterProductionBible, fps: int = 24) -> str:
     """Export a structured CSV shot list for assistant directors and line producers."""
     buffer = io.StringIO()
@@ -372,14 +383,14 @@ def export_shot_list_csv(bible: MasterProductionBible, fps: int = 24) -> str:
 
         writer.writerow(
             [
-                scene.scene_index,
-                tc_start,
-                tc_end,
-                rig,
-                focal,
-                comp,
-                beats_str,
-                audio_str,
+                _neutralize_csv_cell(scene.scene_index),
+                _neutralize_csv_cell(tc_start),
+                _neutralize_csv_cell(tc_end),
+                _neutralize_csv_cell(rig),
+                _neutralize_csv_cell(focal),
+                _neutralize_csv_cell(comp),
+                _neutralize_csv_cell(beats_str),
+                _neutralize_csv_cell(audio_str),
             ]
         )
 
@@ -681,6 +692,29 @@ def export_all_nle_artifacts(
             "mocap_volume_cleared": bool(_first_attr(manifest, ("mocap_volume_cleared", "mocap_capture_cleared", "volume_cleared", "cleared"), False)),
         }
 
+    def _extract_high_speed_tabletop_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "high_speed_token": str(_first_attr(manifest, ("high_speed_token",), "") or ""),
+            "high_speed_peak_fps": float(_first_attr(manifest, ("peak_capture_fps", "high_speed_peak_fps"), 0.0)),
+            "high_speed_max_light_loss_stops": float(_first_attr(manifest, ("max_light_loss_stops", "high_speed_max_light_loss_stops"), 0.0)),
+            "high_speed_max_flicker_pct": float(_first_attr(manifest, ("max_flicker_modulation_pct", "high_speed_max_flicker_pct"), 0.0)),
+            "high_speed_max_temp_rise_c": float(_first_attr(manifest, ("max_subject_temp_rise_c", "high_speed_max_temp_rise_c"), 0.0)),
+            "high_speed_total_offload_gb": float(_first_attr(manifest, ("total_burst_offload_gb", "high_speed_total_offload_gb"), 0.0)),
+            "high_speed_cleared": bool(_first_attr(manifest, ("high_speed_cleared", "cleared"), False)),
+        }
+
+    def _extract_video_village_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "video_village_token": str(_first_attr(manifest, ("video_village_token",), "") or ""),
+            "video_village_links_count": int(_first_attr(manifest, ("total_signal_links", "video_village_links_count"), 0)),
+            "video_village_monitors_count": int(_first_attr(manifest, ("total_reference_monitors", "video_village_monitors_count"), 0)),
+            "video_village_max_sdi_loss_db": float(_first_attr(manifest, ("max_sdi_loss_db", "video_village_max_sdi_loss_db"), 0.0)),
+            "video_village_st2110_util_pct": float(_first_attr(manifest, ("peak_st2110_utilization_pct", "video_village_st2110_util_pct"), 0.0)),
+            "video_village_max_latency_ms": float(_first_attr(manifest, ("max_latency_ms", "video_village_max_latency_ms"), 0.0)),
+            "video_village_max_delta_e": float(_first_attr(manifest, ("max_monitor_delta_e", "video_village_max_delta_e"), 0.0)),
+            "video_village_cleared": bool(_first_attr(manifest, ("video_village_cleared", "cleared"), False)),
+        }
+
     _subsystem_telemetry_hooks: Dict[str, Dict[str, Any]] = {
         "omni_director.tools.rf_spectrum_sync": {
             "compiler": "compile_rf_spectrum_manifest",
@@ -693,6 +727,18 @@ def export_all_nle_artifacts(
             "profile_getter": "get_domain_mocap_volume_profile",
             "manifest_attrs": ("master_mocap_capture", "master_mocap_volume", "mocap_capture_manifest", "mocap_volume_manifest"),
             "extractor": _extract_mocap_capture_metrics,
+        },
+        "omni_director.tools.high_speed_tabletop": {
+            "compiler": "compile_high_speed_tabletop_manifest",
+            "profile_getter": "get_domain_high_speed_tabletop_profile",
+            "manifest_attrs": ("master_high_speed_tabletop", "high_speed_tabletop_manifest"),
+            "extractor": _extract_high_speed_tabletop_metrics,
+        },
+        "omni_director.tools.video_village_signal": {
+            "compiler": "compile_video_village_manifest",
+            "profile_getter": "get_domain_video_village_profile",
+            "manifest_attrs": ("master_video_village", "video_village_manifest"),
+            "extractor": _extract_video_village_metrics,
         },
     }
 
@@ -756,6 +802,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.meteorological_forecast", "export_meteorological_forecast_bundle", "Meteorological tracking & magic-hour bundle"),
         ("omni_director.tools.rf_spectrum_sync", "export_rf_spectrum_bundle", "RF spectrum coordination & genlock sync bundle"),
         ("omni_director.tools.mocap_performance_capture", "export_mocap_capture_bundle", "Motion capture volume & skeleton retargeting bundle"),
+        ("omni_director.tools.high_speed_tabletop", "export_high_speed_tabletop_bundle", "High-speed tabletop cinematography & macro optics bundle"),
+        ("omni_director.tools.video_village_signal", "export_video_village_bundle", "Video village 12G-SDI / ST 2110 signal topology & monitor calibration bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)
@@ -826,23 +874,27 @@ def export_all_nle_artifacts(
                 exc,
             )
 
-    if telemetry is not None and isinstance(getattr(telemetry, "metadata", None), dict):
-        telemetry.metadata["nle_export_exported_count"] = len(res)
-        telemetry.metadata["nle_export_skipped_count"] = len(skipped_subsystems)
+    if telemetry is not None:
+        _record_tel_metric("nle_export_exported_count", len(res))
+        _record_tel_metric("nle_export_skipped_count", len(skipped_subsystems))
         if skipped_subsystems:
-            telemetry.metadata["nle_export_skipped_subsystems"] = [
-                s["subsystem"] for s in skipped_subsystems
-            ]
-            telemetry.metadata["nle_export_skipped_details"] = [
-                {
-                    "subsystem": s["subsystem"],
-                    "module": s["module"],
-                    "function": s["function"],
-                    "error_type": s["error_type"],
-                    "error": s["error"],
-                }
-                for s in skipped_subsystems
-            ]
+            _record_tel_metric(
+                "nle_export_skipped_subsystems",
+                [s["subsystem"] for s in skipped_subsystems],
+            )
+            _record_tel_metric(
+                "nle_export_skipped_details",
+                [
+                    {
+                        "subsystem": s["subsystem"],
+                        "module": s["module"],
+                        "function": s["function"],
+                        "error_type": s["error_type"],
+                        "error": s["error"],
+                    }
+                    for s in skipped_subsystems
+                ],
+            )
 
     if skipped_subsystems:
         logger.warning(

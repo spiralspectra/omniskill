@@ -9562,7 +9562,12 @@ SEPHORA_LONDON_PULSE_BIBLE = SEPHORA_PULSE_BIBLE
 
 
 def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
-    """Content-hash snapshot of upstream master/scene specs excluding OTIO coherence."""
+    """Content-hash snapshot of upstream master/scene specs excluding OTIO coherence.
+
+    Automatically covers all Optional (default=None) master and scene manifests including
+    ``master_high_speed_tabletop`` / ``scene.high_speed_tabletop_spec`` (PM-FEAT-071) and
+    ``master_video_village`` / ``scene.video_village_spec`` (PM-FEAT-072).
+    """
     _otio_fields = {"master_otio_coherence", "otio_coherence_manifest", "otio_manifest"}
 
     def _hash_spec(val: Any) -> Optional[str]:
@@ -9852,6 +9857,150 @@ def hydrate_rf_spectrum_and_mocap_specs(
             if matched_mc is not None:
                 scene.mocap_capture_spec = (
                     matched_mc.model_copy(deep=True) if hasattr(matched_mc, "model_copy") else matched_mc
+                )
+
+    return bible
+
+
+def get_domain_high_speed_tabletop_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-071 High-Speed Tabletop & Macro Bellows Optics."""
+    from omni_director.tools.high_speed_tabletop import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "culinary_asmr"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = dict(_DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["culinary_asmr"]))
+
+    # Respect Mode B cumulative thermal budget if a multi-scene Mode B bible is passed directly
+    if hasattr(domain_or_bible, "storytelling_mode"):
+        mode_val = getattr(domain_or_bible, "storytelling_mode", None)
+        mode_str = str(getattr(mode_val, "value", mode_val) or "A").upper()
+        if mode_val == StorytellingMode.MODE_B_CONTINUOUS_CHAIN or "MODE_B" in mode_str or "CONTINUOUS" in mode_str:
+            n_scenes = max(1, len(list(getattr(domain_or_bible, "scenes", None) or [])))
+            if n_scenes > 4:
+                base["dwell_seconds"] = round(max(2.0, float(base.get("dwell_seconds", 8.0)) * (4.0 / n_scenes)), 2)
+    return base
+
+
+def get_domain_video_village_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-072 Video Village Signal Topology & Monitor Calibration."""
+    from omni_director.schemas import CoaxCableTypeEnum, GenlockSyncSourceEnum, VideoTransportProtocolEnum
+    from omni_director.tools.video_village_signal import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "automotive_robotics"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    base = dict(_DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["automotive_robotics"]))
+
+    # Safeguard long (>70m) trackside/corridor runs onto OS2 fiber even if an external RF manifest lacks PTP ST 2059
+    if hasattr(domain_or_bible, "master_rf_spectrum"):
+        rf_master = getattr(domain_or_bible, "master_rf_spectrum", None)
+        if rf_master is not None and float(base.get("cable_length_m", 0.0) or 0.0) > 70.0:
+            rf_sync = getattr(rf_master, "sync_source", None)
+            if rf_sync != GenlockSyncSourceEnum.PTP_IEEE1588_ST2059:
+                if base.get("primary_protocol_b") == VideoTransportProtocolEnum.SMPTE_ST2110_20_IP:
+                    base["primary_protocol_b"] = VideoTransportProtocolEnum.SMPTE_311M_FIBER
+                    base["cable_type_b"] = CoaxCableTypeEnum.SINGLE_MODE_OS2_FIBER
+                if base.get("primary_protocol_a") == VideoTransportProtocolEnum.SMPTE_ST2110_20_IP:
+                    base["primary_protocol_a"] = VideoTransportProtocolEnum.SMPTE_311M_FIBER
+                    base["cable_type_a"] = CoaxCableTypeEnum.SINGLE_MODE_OS2_FIBER
+    return base
+
+
+def hydrate_high_speed_and_video_village_specs(
+    bible: Any,
+    force: bool = False,
+    high_speed_profile: Any = None,
+    video_village_profile: Any = None,
+) -> Any:
+    """Hydrate PM-FEAT-071 (master_high_speed_tabletop / scene.high_speed_tabletop_spec) and
+    PM-FEAT-072 (master_video_village / scene.video_village_spec) on a MasterProductionBible.
+    """
+    try:
+        from omni_director.tools.high_speed_tabletop import compile_high_speed_tabletop_manifest
+    except ImportError:
+        compile_high_speed_tabletop_manifest = None
+    try:
+        from omni_director.tools.video_village_signal import compile_video_village_manifest
+    except ImportError:
+        compile_video_village_manifest = None
+
+    scenes = list(getattr(bible, "scenes", None) or [])
+
+    resolved_hs = (
+        high_speed_profile
+        if high_speed_profile is not None
+        else get_domain_high_speed_tabletop_profile(bible)
+    )
+    resolved_vv = (
+        video_village_profile
+        if video_village_profile is not None
+        else get_domain_video_village_profile(bible)
+    )
+
+    if not getattr(bible, "master_high_speed_tabletop", None) or force:
+        try:
+            has_existing_hs_scenes = any(
+                getattr(sc, "high_speed_tabletop_spec", None) is not None for sc in scenes
+            )
+            hs_prof_arg = (
+                None
+                if (high_speed_profile is None and not force and has_existing_hs_scenes)
+                else resolved_hs
+            )
+            bible.master_high_speed_tabletop = (
+                compile_high_speed_tabletop_manifest(bible, domain_profile=hs_prof_arg)
+                if compile_high_speed_tabletop_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_hs = getattr(bible, "master_high_speed_tabletop", None)
+    hs_scenes = list(getattr(master_hs, "scene_specs", None) or []) if master_hs is not None else []
+    hs_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in hs_scenes}
+
+    if not getattr(bible, "master_video_village", None) or force:
+        try:
+            has_existing_vv_scenes = any(
+                getattr(sc, "video_village_spec", None) is not None for sc in scenes
+            )
+            vv_prof_arg = (
+                None
+                if (video_village_profile is None and not force and has_existing_vv_scenes)
+                else resolved_vv
+            )
+            bible.master_video_village = (
+                compile_video_village_manifest(bible, domain_profile=vv_prof_arg)
+                if compile_video_village_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_vv = getattr(bible, "master_video_village", None)
+    vv_scenes = list(getattr(master_vv, "scene_specs", None) or []) if master_vv is not None else []
+    vv_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in vv_scenes}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "high_speed_tabletop_spec", None)) and master_hs is not None:
+            matched_hs = hs_by_num.get(sc_idx)
+            if matched_hs is None and len(hs_scenes) >= idx:
+                matched_hs = hs_scenes[idx - 1]
+            if matched_hs is not None:
+                scene.high_speed_tabletop_spec = (
+                    matched_hs.model_copy(deep=True) if hasattr(matched_hs, "model_copy") else matched_hs
+                )
+        if (force or not getattr(scene, "video_village_spec", None)) and master_vv is not None:
+            matched_vv = vv_by_num.get(sc_idx)
+            if matched_vv is None and len(vv_scenes) >= idx:
+                matched_vv = vv_scenes[idx - 1]
+            if matched_vv is not None:
+                scene.video_village_spec = (
+                    matched_vv.model_copy(deep=True) if hasattr(matched_vv, "model_copy") else matched_vv
                 )
 
     return bible
@@ -10253,6 +10402,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     hydrate_picture_car_and_volumetric_scan_specs(bible)
     hydrate_underwater_marine_and_meteorological_specs(bible)
     hydrate_rf_spectrum_and_mocap_specs(bible)
+    hydrate_high_speed_and_video_village_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)

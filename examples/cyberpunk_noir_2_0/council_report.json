@@ -1,7 +1,7 @@
 {
-  "version": "2.35.0",
+  "version": "2.36.0",
   "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-  "timestamp": "2026-12-13T13:22:17.739927+00:00",
+  "timestamp": "2026-12-14T11:13:03.505656+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -872,6 +872,36 @@
         },
         {
           "severity": "info",
+          "category": "high_speed_tabletop_delivery",
+          "message": "High-Speed Tabletop & Macro Bellows deliverables verified on disk: high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, tabletop_high_speed_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "high_speed_artifacts": [
+              "high_speed_tabletop_manifest.json",
+              "phantom_ram_trigger_schedule.csv",
+              "flicker_ballast_thermal_audit.csv",
+              "tabletop_high_speed_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "video_village_delivery",
+          "message": "Video Village Signal Topology & Monitor Cal deliverables verified on disk: video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, dit_signal_topology_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "video_village_artifacts": [
+              "video_village_signal_manifest.json",
+              "sdi_st2110_routing_matrix.csv",
+              "monitor_calibration_ledger.csv",
+              "dit_signal_topology_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -999,13 +1029,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=4309053dc24b..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=fdbd55bb89c2..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "4309053dc24b"
+            "otio_sha256_prefix": "fdbd55bb89c2"
           }
         },
         {
@@ -1080,13 +1110,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-e3808792, oxum=926288.266, entries=266 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-51a88c3c, oxum=958140.274, entries=274 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-e3808792",
-            "payload_oxum": "926288.266",
-            "entries_count": 266
+            "bag_id": "bag-51a88c3c",
+            "payload_oxum": "958140.274",
+            "entries_count": 274
           }
         },
         {
@@ -1435,9 +1465,25 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "high_speed_tabletop_schema",
+          "message": "MasterHighSpeedTabletopManifest verified (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "video_village_schema",
+          "message": "MasterVideoVillageManifest verified (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 106 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 110 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1693,7 +1739,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-e3808792, oxum=926288.266, artifacts=266).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-51a88c3c, oxum=958140.274, artifacts=274).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -1988,6 +2034,22 @@
         },
         {
           "severity": "info",
+          "category": "high_speed_tabletop_schema_compliance",
+          "message": "MasterHighSpeedTabletopManifest verified (scenes=2, cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "video_village_schema_compliance",
+          "message": "MasterVideoVillageManifest verified (scenes=2, links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "otio_chk22_storyboard_layers_coherence",
           "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
           "remediation": null,
@@ -2014,6 +2076,22 @@
           "severity": "info",
           "category": "otio_chk29_mocap_volume_coherence",
           "message": "OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk30_high_speed_coherence",
+          "message": "OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk31_video_village_coherence",
+          "message": "OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3052,6 +3130,52 @@
         },
         {
           "severity": "info",
+          "category": "domain_high_speed_tabletop_calibration",
+          "message": "High-Speed Tabletop & Macro Bellows calibrated for 'automotive_robotics' (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "automotive_robotics",
+            "expected_camera_system": "phantom_veo4k",
+            "scenes": 2,
+            "primary_camera_system": "phantom_veo4k",
+            "peak_capture_fps": 500.0,
+            "max_light_loss_stops": 5.025,
+            "max_flicker_modulation_pct": 0.35,
+            "flicker_cap": 3.0,
+            "max_subject_temp_rise_c": 0.0734,
+            "cumulative_temp_rise_c": 0.1468,
+            "min_safe_temp_cap_c": 5.0,
+            "total_burst_offload_gb": 33.178,
+            "open_high_speed_holds": 0,
+            "high_speed_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_video_village_calibration",
+          "message": "Video Village Signal Topology calibrated for 'automotive_robotics' (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "automotive_robotics",
+            "expected_protocol": "sdi_12g_st2082",
+            "scenes": 2,
+            "total_signal_links": 6,
+            "total_reference_monitors": 6,
+            "max_sdi_loss_db": 16.65,
+            "peak_st2110_utilization_pct": 0.0,
+            "util_cap": 80.0,
+            "max_latency_ms": 18.0,
+            "lat_cap": 83.3,
+            "max_monitor_delta_e": 1.6,
+            "all_monitors_calibrated": true,
+            "open_signal_holds": 0,
+            "video_village_cleared": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'automotive_robotics' matches strategic brief classification.",
           "remediation": null,
@@ -3568,6 +3692,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_high_speed_tabletop_hud",
+          "message": "High-Speed Tabletop & Macro Bellows HUD verified (#modal-high-speed-tabletop WCAG dialog / [Shift+F3]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_video_village_signal_hud",
+          "message": "Video Village Signal Topology & Monitor Cal HUD verified (#modal-video-village-signal WCAG dialog / [Shift+F9]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_hotkey_registry",
           "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
           "remediation": null,
@@ -3816,8 +3956,24 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_high_speed_video_village",
+          "message": "High-Speed Tabletop & Macro Bellows HUD [Shift+F3], Video Village Signal Topology & Monitor Cal HUD [Shift+F9] global keyboard hotkeys verified (v236).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_v235_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_v236_modal_registration",
+          "message": "Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4018,6 +4174,22 @@
           "severity": "info",
           "category": "ux_mocap_volume_readiness",
           "message": "Motion Capture Volume UX telemetry verified (cams=32, fps=120, rmse=0.1372mm, skate=0.3638mm/f, hmc=0.5668Nm).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_high_speed_tabletop_readiness",
+          "message": "High-Speed Tabletop UX telemetry verified (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_video_village_readiness",
+          "message": "Video Village Signal UX telemetry verified (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -5417,6 +5589,52 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v235.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-071",
+      "title": "High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine",
+      "problem_statement": "Tabletop cinematographers, Phantom/HFR technicians, gaffers, and food/beauty stylists for 'Cyberpunk Neon-Lit High-Speed Electric M' lack a deterministic macro bellows effective T-stop & photometric light-loss calculator, CineMag RAM burst duration & 1.25x headroom/offload verifier, high-speed ballast/PWM flicker modulation analyzer (<=1.0% Mode B / <=3.0% Mode A), and radiometric subject irradiance & cumulative Mode B thermal-melt gate.",
+      "proposed_solution": "Implement HighSpeedCameraSystemEnum, LightingBallastTypeEnum, HighSpeedClearanceStatusEnum, MacroOpticsBellowsSpec, HighSpeedBurstSpec, FlickerThermalSafetySpec, SceneHighSpeedTabletopSpec, and MasterHighSpeedTabletopManifest schemas (master_high_speed_tabletop / scene.high_speed_tabletop_spec); omni_director.tools.high_speed_tabletop (compute_macro_bellows_optics, compute_cinemag_ram_record_sec, compute_flicker_modulation_pct, compute_subject_temp_rise_c, evaluate_scene_high_speed_tabletop, compile_high_speed_tabletop_manifest, export_high_speed_tabletop_bundle exporting high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, and tabletop_high_speed_brief.md); 6-domain calibration via get_domain_high_speed_tabletop_profile(); [HIGH_SPEED_TABLETOP: ...] prompt stripping & compliance; OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD; and the Dark-Room Cinema Animatic v2.36.0 High-Speed Tabletop HUD (#modal-high-speed-tabletop, hotkey 'Shift+F3').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/high_speed_tabletop.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v236.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-072",
+      "title": "Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration Engine",
+      "problem_statement": "DITs, video village engineers, 1st ACs, and colorists for 'Cyberpunk Neon-Lit High-Speed Electric M' lack a deterministic 12G/6G/3G-SDI coaxial insertion-loss & 32/40 dB digital-cliff fiber cutover verifier, SMPTE ST 2110-20 uncompressed IP bitrate & switch-fabric headroom engine, IEEE 1588 PTP (ST 2059) cross-department lock reconciler against RF genlock, Mode A vs Mode B glass-to-glass latency & proxy Wi-Fi gate, and Grade-1/Grade-2 HDR PQ OLED calibration QA ledger.",
+      "proposed_solution": "Implement VideoTransportProtocolEnum, CoaxCableTypeEnum, MonitorCalibrationGradeEnum, VideoSignalClearanceEnum, SignalLinkSpec, ReferenceMonitorSpec, SceneVideoVillageSpec, and MasterVideoVillageManifest schemas (master_video_village / scene.video_village_spec); omni_director.tools.video_village_signal (compute_sdi_insertion_loss_db, compute_st2110_bitrate_gbps, evaluate_scene_video_village, compile_video_village_manifest, export_video_village_bundle exporting video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, and dit_signal_topology_brief.md); 6-domain calibration via get_domain_video_village_profile(); [VIDEO_VILLAGE: ...] prompt stripping & compliance; OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR; and the Dark-Room Cinema Animatic v2.36.0 Video Village Signal HUD (#modal-video-village-signal, hotkey 'Shift+F9').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/video_village_signal.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v236.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",

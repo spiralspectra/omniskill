@@ -284,6 +284,23 @@ SAFE_KEYS = {
     "mocap_max_rmse_mm",
     "mocap_max_foot_skate_mm",
     "mocap_volume_cleared",
+    # PM-FEAT-071: High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety
+    "high_speed_token",
+    "high_speed_peak_fps",
+    "high_speed_max_light_loss_stops",
+    "high_speed_max_flicker_pct",
+    "high_speed_max_temp_rise_c",
+    "high_speed_total_offload_gb",
+    "high_speed_cleared",
+    # PM-FEAT-072: Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Monitor Calibration
+    "video_village_token",
+    "video_village_links_count",
+    "video_village_monitors_count",
+    "video_village_max_sdi_loss_db",
+    "video_village_st2110_util_pct",
+    "video_village_max_latency_ms",
+    "video_village_max_delta_e",
+    "video_village_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -670,6 +687,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "skeleton_retarget_rig.bvh",
     "mocap_marker_calibration.csv",
     "mocap_stage_tech_brief.md",
+    # PM-FEAT-071: High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety
+    "high_speed_tabletop_manifest.json",
+    "phantom_ram_trigger_schedule.csv",
+    "flicker_ballast_thermal_audit.csv",
+    "tabletop_high_speed_brief.md",
+    # PM-FEAT-072: Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Monitor Calibration
+    "video_village_signal_manifest.json",
+    "sdi_st2110_routing_matrix.csv",
+    "monitor_calibration_ledger.csv",
+    "dit_signal_topology_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -761,7 +788,7 @@ def _is_sensitive_key(key: str) -> bool:
     return any(term in k_norm for term in SENSITIVE_KEY_TERMS)
 
 
-EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}\b")
+EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}\b")
 
 
 def _sanitize_value(val: Any, current_key: Optional[str] = None) -> Any:
@@ -780,7 +807,9 @@ def _sanitize_value(val: Any, current_key: Optional[str] = None) -> Any:
         return tuple(_sanitize_value(item, current_key=current_key) for item in val)
     elif isinstance(val, str):
         sanitized_str = SECRET_PATTERN.sub("[REDACTED]", val)
-        if current_key not in ("author_email", "package_email"):
+        # Preserve only 'author_email' for existing test compatibility (tests/test_director_suite.py:20004);
+        # all other fields (including 'package_email') have raw emails scrubbed.
+        if current_key != "author_email":
             sanitized_str = EMAIL_PATTERN.sub("[EMAIL_REDACTED]", sanitized_str)
         return sanitized_str
     return val
@@ -817,9 +846,14 @@ class RuntimeTelemetry(BaseModel):
     _event_buffer: List[Dict[str, Any]] = PrivateAttr(default_factory=list)
 
     def record_metric(self, key: str, value: Any) -> None:
-        """Records a custom metric or audit parameter into metadata under lock."""
+        """Records a custom metric or audit parameter into metadata under lock with secret redaction."""
+        key_str = str(key)
+        if _is_sensitive_key(key_str):
+            sanitized_val: Any = "[REDACTED]"
+        else:
+            sanitized_val = _sanitize_value(value, current_key=key_str.strip().lower())
         with self._lock:
-            self.metadata[key] = _sanitize_value(value)
+            self.metadata[key_str] = sanitized_val
 
     def buffer_event(self, event_name: str, payload: Optional[Dict[str, Any]] = None) -> int:
         """Sanitizes payload and buffers an event atomically under lock, returning current buffer size."""
@@ -843,8 +877,12 @@ class RuntimeTelemetry(BaseModel):
             self._event_buffer.clear()
             self.events.extend(to_flush)
             count = len(to_flush)
-
-        self.record_metric("buffered_events_flushed", len(self.events))
+            total_events = len(self.events)
+            prev_flushed = self.metadata.get("buffered_events_flushed", 0)
+            if isinstance(prev_flushed, int):
+                self.metadata["buffered_events_flushed"] = max(prev_flushed, total_events)
+            else:
+                self.metadata["buffered_events_flushed"] = total_events
 
         if output_path is not None:
             self.write_json(output_path)
@@ -859,17 +897,18 @@ class RuntimeTelemetry(BaseModel):
         end_time: Optional[str] = None,
         details: Optional[Dict[str, Any]] = None,
     ) -> StageTiming:
-        """Adds a completed stage timing entry and recalculates total_duration_ms."""
+        """Adds a completed stage timing entry under lock and recalculates total_duration_ms."""
         now_iso = datetime.now(timezone.utc).isoformat()
         timing = StageTiming(
             stage_name=stage_name,
             start_time=start_time or now_iso,
             end_time=end_time or now_iso,
             duration_ms=round(duration_ms, 2),
-            details=details or {},
+            details=_sanitize_value(details or {}),
         )
-        self.stage_timings.append(timing)
-        self.total_duration_ms = round(sum(t.duration_ms for t in self.stage_timings), 2)
+        with self._lock:
+            self.stage_timings.append(timing)
+            self.total_duration_ms = round(sum(t.duration_ms for t in self.stage_timings), 2)
         return timing
 
     @contextmanager
@@ -896,22 +935,42 @@ class RuntimeTelemetry(BaseModel):
         out_path = Path(output_dir)
         checksums: Dict[str, str] = {}
         if not out_path.is_dir():
-            self.artifact_checksums = checksums
+            with self._lock:
+                self.artifact_checksums = checksums
             return checksums
 
-        target_files: List[Path] = []
+        base_dir = out_path.resolve()
+
+        def _resolve_within_base(candidate: Path) -> Optional[Path]:
+            try:
+                if candidate.is_symlink():
+                    resolved = candidate.resolve()
+                    if not resolved.is_relative_to(base_dir):
+                        return None
+                else:
+                    resolved = candidate.resolve()
+                    if not resolved.is_relative_to(base_dir):
+                        return None
+                if not resolved.is_file():
+                    return None
+                return resolved
+            except OSError:
+                return None
+
+        target_files: List[tuple[str, Path]] = []
         seen_rel_paths: set[str] = set()
 
         for name in KNOWN_PRODUCTION_ARTIFACTS:
             p = out_path / name
-            if p.is_file():
+            resolved = _resolve_within_base(p)
+            if resolved is not None:
                 rel = p.relative_to(out_path).as_posix()
                 if rel not in seen_rel_paths and not _is_skippable_artifact(Path(rel)):
                     seen_rel_paths.add(rel)
-                    target_files.append(p)
+                    target_files.append((rel, resolved))
 
         discovered_files = sorted(
-            (p for p in out_path.rglob("*") if p.is_file()),
+            (p for p in out_path.rglob("*") if _resolve_within_base(p) is not None),
             key=lambda p: p.relative_to(out_path).as_posix(),
         )
         for p in discovered_files:
@@ -922,35 +981,44 @@ class RuntimeTelemetry(BaseModel):
                 continue
             rel = rel_obj.as_posix()
             if rel not in seen_rel_paths:
-                seen_rel_paths.add(rel)
-                target_files.append(p)
+                resolved = _resolve_within_base(p)
+                if resolved is not None:
+                    seen_rel_paths.add(rel)
+                    target_files.append((rel, resolved))
 
-        for file in target_files:
-            rel_path = file.relative_to(out_path).as_posix()
+        for rel_path, resolved_file in target_files:
+            if not resolved_file.is_relative_to(base_dir) or not resolved_file.is_file():
+                continue
             hasher = hashlib.sha256()
-            hasher.update(file.read_bytes())
+            hasher.update(resolved_file.read_bytes())
             checksums[rel_path] = hasher.hexdigest()
 
-        self.artifact_checksums = checksums
-        return checksums
+        with self._lock:
+            self.artifact_checksums = checksums
+        return dict(checksums)
 
     def write_manifest(self, output_dir: Union[str, Path]) -> Path:
-        """Computes artifact checksums and writes telemetry.json manifest to output_dir."""
+        """Flushes buffered events, computes artifact checksums, and writes telemetry.json manifest to output_dir."""
         out_path = Path(output_dir)
+        self.flush_buffered_events()
         self.compute_artifact_checksums(out_path)
         telemetry_file = out_path / "telemetry.json"
         return self.write_json(telemetry_file)
 
     def to_dict(self) -> Dict[str, Any]:
         """Converts telemetry to a dictionary with sensitive values stripped and redacted."""
-        data = self.model_dump()
+        with self._lock:
+            data = self.model_dump()
         return _sanitize_value(data)
 
     def write_json(self, file_path: Union[str, Path]) -> Path:
-        """Writes telemetry payload to a JSON file safely and atomically."""
+        """Flushes buffered events and writes telemetry payload to a JSON file safely and atomically."""
         target = Path(file_path)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if not self.artifact_checksums and target.parent.is_dir():
+        self.flush_buffered_events()
+        with self._lock:
+            has_checksums = bool(self.artifact_checksums)
+        if not has_checksums and target.parent.is_dir():
             self.compute_artifact_checksums(target.parent)
         payload = self.to_dict()
         tmp_target = target.with_suffix(f".tmp_{os.getpid()}_{uuid.uuid4().hex[:8]}")
@@ -974,14 +1042,35 @@ def verify_bundle_checksums(output_dir: Union[str, Path]) -> tuple[bool, List[st
     base_dir = out_path.resolve()
     errors: List[str] = []
 
-    telemetry_file = out_path / "telemetry.json"
-    if not telemetry_file.is_file():
-        telemetry_file = out_path / "telemetry_manifest.json"
-    if not telemetry_file.is_file():
+    telemetry_file: Optional[Path] = None
+    for candidate_name in ("telemetry.json", "telemetry_manifest.json"):
+        candidate = out_path / candidate_name
+        if candidate.is_symlink():
+            return False, [
+                f"Bundle verification failed: symlink telemetry manifest '{candidate_name}' is prohibited"
+            ]
+        if candidate.is_file():
+            telemetry_file = candidate
+            break
+
+    if telemetry_file is None:
         return False, [f"Bundle verification failed: telemetry.json manifest not found in directory '{out_path}'"]
 
+    if telemetry_file.is_symlink():
+        return False, [
+            f"Bundle verification failed: symlink telemetry manifest '{telemetry_file.name}' is prohibited"
+        ]
     try:
-        data = json.loads(telemetry_file.read_text(encoding="utf-8"))
+        resolved_telemetry = telemetry_file.resolve()
+    except OSError as exc:
+        return False, [f"Bundle verification failed: unable to resolve {telemetry_file.name}: {exc}"]
+    if not resolved_telemetry.is_relative_to(base_dir):
+        return False, [
+            f"Bundle verification failed: telemetry manifest '{telemetry_file.name}' escapes bundle directory"
+        ]
+
+    try:
+        data = json.loads(resolved_telemetry.read_text(encoding="utf-8"))
     except Exception as exc:
         return False, [f"Failed to parse {telemetry_file.name}: {exc}"]
 

@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 29 production contract pairs without external runtime dependencies:
+coherence gate evaluating 31 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -31,6 +31,8 @@ coherence gate evaluating 29 production contract pairs without external runtime 
 27. Meteorological Tracking & Atmospheric Magic-Hour Forecasting vs Location Scout Solar & Lighting (`meteorology_vs_location_scout_solar`)
 28. On-Set RF Spectrum Coordination & Genlock/PTP Sync vs Crew Comms & Audio Turnover (`rf_spectrum_vs_comms_genlock`)
 29. Motion Capture Volume Calibration & Skeletal Retargeting vs Volumetric Digital Double & C2PA Consent (`mocap_volume_vs_digital_double`)
+30. High-Speed Tabletop Cinematography & Macro Bellows Optics vs Lighting Power/DMX & DIT Offload (`high_speed_vs_lighting_offload`)
+31. Video Village Signal Topology & Reference Monitor Calibration vs RF Genlock/PTP & HDR Mastering (`video_village_vs_genlock_hdr`)
 """
 
 from __future__ import annotations
@@ -96,6 +98,22 @@ from omni_director.tools.rights_claims_clearance import (
 from omni_director.tools.vfx_turnover import format_vfx_turnover_token
 
 
+def _is_mode_b(bible_or_mode: Any) -> bool:
+    """Strict Mode B detector avoiding substring false positives (e.g. 'hybrid', 'storyboard_mode_a')."""
+    mode = getattr(bible_or_mode, "storytelling_mode", bible_or_mode)
+    if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+        return True
+    mode_str = str(getattr(mode, "value", mode) or "A").strip().upper()
+    return (
+        mode_str in ("B", "MODE_B", "MODE B")
+        or "MODE B" in mode_str
+        or "MODE_B" in mode_str
+        or "CONTINUOUS" in mode_str
+        or "EXTENSION" in mode_str
+        or "ONER" in mode_str
+    )
+
+
 OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_dof_spec",
     "dof_spec",
@@ -133,6 +151,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_meteorological_forecast",
     "master_rf_spectrum",
     "master_mocap_capture",
+    "master_high_speed_tabletop",
+    "master_video_village",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -162,6 +182,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "meteorological_spec",
     "rf_spectrum_spec",
     "mocap_capture_spec",
+    "high_speed_tabletop_spec",
+    "video_village_spec",
     "otio_sync_token",
 )
 
@@ -407,7 +429,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 29 cross-department coherence pairs (`CHK-01` through `CHK-29`) and returns structured check findings."""
+    """Evaluates all 31 cross-department coherence pairs (`CHK-01` through `CHK-31`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -2379,8 +2401,7 @@ def evaluate_cross_department_coherence(
                         vol_scan_issues.append(f"Scene {sc.scene_index} missing digital double consent")
                             
         rmse = float(getattr(vol_scan_m, "lidar_max_rmse_mm", 0.0))
-        mode_str = str(getattr(vol_scan_m, "storytelling_mode", "A") or "A").upper()
-        is_mode_b = "B" in mode_str or "CONTINUOUS" in mode_str
+        is_mode_b = _is_mode_b(vol_scan_m)
         limit_rmse = 2.0 if is_mode_b else 3.5
         if rmse > limit_rmse + 1e-6:
             vol_scan_issues.append(f"lidar_max_rmse_mm ({rmse}) > {limit_rmse}")
@@ -2522,10 +2543,7 @@ def evaluate_cross_department_coherence(
     )
 
     # 28. RF_SPECTRUM_VS_COMMS_GENLOCK (CHK-28-RF-SPECTRUM-COMMS-GENLOCK)
-    _mode_b_active = (
-        getattr(bible, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
-        or "B" in str(getattr(getattr(bible, "storytelling_mode", None), "value", getattr(bible, "storytelling_mode", "A"))).upper()
-    )
+    _mode_b_active = _is_mode_b(bible)
     rf_m = getattr(bible, "master_rf_spectrum", None)
     crew_comms_m = getattr(bible, "master_crew_payroll_comms", None)
     audio_turnover_m = getattr(bible, "master_audio_turnover", None)
@@ -2859,6 +2877,310 @@ def evaluate_cross_department_coherence(
                     if mocap_conflict
                     else ""
                 )
+            ),
+        )
+    )
+
+    # 30. HIGH_SPEED_VS_LIGHTING_OFFLOAD (CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD)
+    hs_m = getattr(bible, "master_high_speed_tabletop", None)
+    hs_issues: List[str] = []
+    hs_measured = "N/A"
+
+    if hs_m is not None:
+        from omni_director.tools.high_speed_tabletop import (
+            MODE_A_MAX_FLICKER_PCT,
+            MODE_B_FORBIDDEN_BALLASTS,
+            MODE_B_MAX_FLICKER_PCT,
+            RAM_BURST_HEADROOM_FACTOR,
+            compute_cinemag_ram_record_sec,
+            compute_flicker_modulation_pct,
+            compute_subject_temp_rise_c,
+        )
+
+        hs_max_flicker = MODE_B_MAX_FLICKER_PCT if _mode_b_active else MODE_A_MAX_FLICKER_PCT
+        hs_cleared = bool(getattr(hs_m, "high_speed_cleared", True))
+        if not hs_cleared:
+            hs_issues.append("master_high_speed_tabletop.high_speed_cleared is False")
+        if not bool(getattr(hs_m, "all_flicker_free", True)):
+            hs_issues.append("master_high_speed_tabletop.all_flicker_free is False (FLICKER_BANDING_HOLD)")
+        if not bool(getattr(hs_m, "all_thermal_safe", True)):
+            hs_issues.append("master_high_speed_tabletop.all_thermal_safe is False (THERMAL_MELT_HOLD)")
+
+        hs_scene_list = [
+            getattr(sc, "high_speed_tabletop_spec", None)
+            for sc in (getattr(bible, "scenes", None) or [])
+            if getattr(sc, "high_speed_tabletop_spec", None) is not None
+        ]
+        if not hs_scene_list:
+            hs_scene_list = list(getattr(hs_m, "scene_specs", None) or [])
+
+        if not hs_scene_list:
+            hs_issues.append("master_high_speed_tabletop has zero scene_specs (fail-closed)")
+        else:
+            cum_temp = 0.0
+            min_safe_cap = 999.0
+            for sc_hs in hs_scene_list:
+                s_idx = getattr(sc_hs, "scene_index", "?")
+                b_spec = getattr(sc_hs, "burst", None)
+                ft_spec = getattr(sc_hs, "flicker_thermal", None)
+                if b_spec is not None:
+                    live_gbps, live_ram_s = compute_cinemag_ram_record_sec(
+                        b_spec.ram_buffer_gb, b_spec.resolution_w, b_spec.resolution_h, b_spec.bit_depth, b_spec.capture_fps
+                    )
+                    unrounded_gbps = (
+                        (float(b_spec.resolution_w) * float(b_spec.resolution_h) * float(b_spec.bit_depth) * float(b_spec.capture_fps))
+                        / 1e9
+                        if live_gbps < 999.0
+                        else 999.0
+                    )
+                    stream_ok = (
+                        b_spec.sustained_stream_gbps > 0.0
+                        and live_gbps < 999.0
+                        and unrounded_gbps > 0.0
+                        and b_spec.sustained_stream_gbps >= max(live_gbps, unrounded_gbps) - 1e-9
+                    )
+                    if not stream_ok and live_ram_s < b_spec.burst_duration_sec * RAM_BURST_HEADROOM_FACTOR - 1e-9:
+                        hs_issues.append(
+                            f"Scene {s_idx} CineMag RAM ({live_ram_s:.2f}s) < 1.25x burst headroom ({b_spec.burst_duration_sec * RAM_BURST_HEADROOM_FACTOR:.2f}s)"
+                        )
+                if ft_spec is not None and b_spec is not None:
+                    live_mod = compute_flicker_modulation_pct(
+                        ft_spec.ballast_type, b_spec.capture_fps, b_spec.shutter_angle_deg, ft_spec.mains_hz, ft_spec.pwm_freq_hz
+                    )
+                    if _mode_b_active and ft_spec.ballast_type in MODE_B_FORBIDDEN_BALLASTS:
+                        hs_issues.append(f"Scene {s_idx} Mode B forbids ballast '{ft_spec.ballast_type.value}'")
+                    if live_mod > hs_max_flicker + 1e-9:
+                        hs_issues.append(f"Scene {s_idx} flicker ({live_mod:.3f}%) > {hs_max_flicker:.1f}%")
+                    _, live_t = compute_subject_temp_rise_c(
+                        ft_spec.required_lux, ft_spec.luminous_efficacy_lm_w, ft_spec.dwell_seconds
+                    )
+                    cum_temp += live_t
+                    min_safe_cap = min(min_safe_cap, float(ft_spec.max_safe_temp_rise_c))
+                    if live_t > float(ft_spec.max_safe_temp_rise_c) + 1e-9:
+                        hs_issues.append(f"Scene {s_idx} subject temp rise ({live_t:.3f} C) > {ft_spec.max_safe_temp_rise_c:.2f} C")
+            if _mode_b_active and cum_temp > min_safe_cap + 1e-9:
+                hs_issues.append(
+                    f"Mode B cumulative subject temp rise ({cum_temp:.3f} C) exceeds cap ({min_safe_cap:.2f} C)"
+                )
+
+        # Cross-department check vs master_power_dmx breaker safety for high-lux tabletop rigs
+        pd_m = getattr(bible, "master_power_dmx", None)
+        if pd_m is not None and float(getattr(hs_m, "peak_capture_fps", 0.0) or 0.0) >= 240.0:
+            for sc_pd in list(getattr(pd_m, "scene_specs", None) or []):
+                pb = getattr(sc_pd, "phase_balance", None)
+                if pb is not None and not bool(getattr(pb, "breaker_safe", True)):
+                    hs_issues.append(
+                        f"High-speed rig (>=240fps) power_dmx Scene {getattr(sc_pd, 'scene_index', '?')} breaker_safe=False"
+                    )
+
+        hs_measured = (
+            f"cleared={hs_cleared}, peak_fps={float(getattr(hs_m, 'peak_capture_fps', 0.0)):.0f}, "
+            f"flicker={float(getattr(hs_m, 'max_flicker_modulation_pct', 0.0)):.2f}%, "
+            f"temp=+{float(getattr(hs_m, 'max_subject_temp_rise_c', 0.0)):.2f}C, "
+            f"offload={float(getattr(hs_m, 'total_burst_offload_gb', 0.0)):.1f}GB"
+        )
+
+    hs_conflict = bool(hs_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD",
+            pair=CoherenceDomainPairEnum.HIGH_SPEED_VS_LIGHTING_OFFLOAD,
+            status=CoherenceCheckStatusEnum.CONFLICT if hs_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_high_speed_tabletop (PM-FEAT-071)",
+            target_spec="master_power_dmx / master_lighting_rig / master_script_supervisor",
+            delta_summary=(
+                "; ".join(hs_issues)
+                if hs_issues
+                else (
+                    "High-speed tabletop burst, macro bellows optics, flicker-free ballasts & thermal safety aligned"
+                    if hs_m
+                    else "No high-speed tabletop manifest"
+                )
+            ),
+            measured_value=hs_measured,
+            expected_bound=(
+                "high_speed_cleared=True, flicker<=1.0% (Mode B)/3.0% (Mode A), "
+                "RAM>=1.25x burst or sustained stream, thermal rise <= safe cap (cumulative in Mode B)"
+            ),
+            auto_reconcilable=True,
+            remediation_action=(
+                "Switch ballasts to DC_FLICKER_FREE_LED, expand CineMag RAM headroom >=1.25x, "
+                "and optimize cool LED efficacy/dwell within subject thermal cap"
+                if hs_conflict
+                else ""
+            ),
+        )
+    )
+
+    # 31. VIDEO_VILLAGE_VS_GENLOCK_HDR (CHK-31-VIDEO-VILLAGE-GENLOCK-HDR)
+    vv_m = getattr(bible, "master_video_village", None)
+    vv_issues: List[str] = []
+    vv_measured = "N/A"
+
+    if vv_m is not None:
+        from omni_director.schemas import MonitorCalibrationGradeEnum, VideoTransportProtocolEnum
+        from omni_director.tools.video_village_signal import (
+            MODE_A_MAX_FABRIC_UTIL_PCT,
+            MODE_A_MAX_LATENCY_MS,
+            MODE_B_MAX_FABRIC_UTIL_PCT,
+            MODE_B_MAX_LATENCY_MS,
+            SDI_SAFE_LOSS_DB,
+            _bible_requires_hdr_pq,
+            _check_external_ptp_sync_lock,
+            compute_sdi_insertion_loss_db,
+            compute_st2110_bitrate_gbps,
+        )
+
+        vv_max_lat = MODE_B_MAX_LATENCY_MS if _mode_b_active else MODE_A_MAX_LATENCY_MS
+        vv_max_util = MODE_B_MAX_FABRIC_UTIL_PCT if _mode_b_active else MODE_A_MAX_FABRIC_UTIL_PCT
+        hdr_pq_req = _bible_requires_hdr_pq(bible)
+
+        vv_cleared = bool(getattr(vv_m, "video_village_cleared", True))
+        if not vv_cleared:
+            vv_issues.append("master_video_village.video_village_cleared is False")
+        if not bool(getattr(vv_m, "all_monitors_calibrated", True)):
+            vv_issues.append("master_video_village.all_monitors_calibrated is False")
+
+        vv_scene_list = [
+            getattr(sc, "video_village_spec", None)
+            for sc in (getattr(bible, "scenes", None) or [])
+            if getattr(sc, "video_village_spec", None) is not None
+        ]
+        if not vv_scene_list:
+            vv_scene_list = list(getattr(vv_m, "scene_specs", None) or [])
+
+        live_max_sdi_loss = 0.0
+        live_peak_util = 0.0
+        live_max_lat = 0.0
+        live_max_de = 0.0
+        wired_protos = (
+            VideoTransportProtocolEnum.SDI_12G_ST2082,
+            VideoTransportProtocolEnum.SDI_6G_ST2081,
+            VideoTransportProtocolEnum.SDI_3G_ST424,
+            VideoTransportProtocolEnum.SMPTE_311M_FIBER,
+            VideoTransportProtocolEnum.SMPTE_ST2110_20_IP,
+        )
+        if not vv_scene_list:
+            vv_issues.append("master_video_village has zero scene_specs (fail-closed)")
+        else:
+            for sc_vv in vv_scene_list:
+                s_idx = int(getattr(sc_vv, "scene_index", 1) or 1)
+                sc_links = list(getattr(sc_vv, "links", None) or [])
+                sc_mons = list(getattr(sc_vv, "monitors", None) or [])
+                if not sc_links:
+                    vv_issues.append(f"Scene {s_idx} has zero video signal links")
+                if not sc_mons:
+                    vv_issues.append(f"Scene {s_idx} has zero reference monitors")
+                has_focus = any(m.grade == MonitorCalibrationGradeEnum.FIELD_FOCUS_7IN for m in sc_mons)
+                st2110_lks = []
+                for lk in sc_links:
+                    loss = compute_sdi_insertion_loss_db(lk.cable_type, lk.cable_length_m, lk.protocol)
+                    if lk.protocol in wired_protos:
+                        live_max_sdi_loss = max(live_max_sdi_loss, loss)
+                        safe_loss_lim = min(float(getattr(lk, "max_safe_loss_db", SDI_SAFE_LOSS_DB)), SDI_SAFE_LOSS_DB)
+                        if loss > safe_loss_lim + 1e-9:
+                            vv_issues.append(f"Scene {s_idx} {lk.link_id} wired loss ({loss:.2f} dB) > {safe_loss_lim:.1f} dB")
+                    if lk.protocol == VideoTransportProtocolEnum.SMPTE_ST2110_20_IP:
+                        st2110_lks.append(lk)
+                    live_max_lat = max(live_max_lat, float(lk.link_latency_ms))
+                    if lk.link_latency_ms > vv_max_lat + 1e-9:
+                        vv_issues.append(f"Scene {s_idx} {lk.link_id} latency ({lk.link_latency_ms:.1f} ms) > {vv_max_lat:.1f} ms")
+                    if lk.protocol == VideoTransportProtocolEnum.PROXY_WIFI_HLS and (
+                        _mode_b_active or has_focus or "focus" in lk.destination_device.lower()
+                    ):
+                        vv_issues.append(f"Scene {s_idx} {lk.link_id} uses forbidden proxy_wifi_hls")
+                if st2110_lks:
+                    tot_g = sum(
+                        compute_st2110_bitrate_gbps(l.resolution_w, l.resolution_h, l.fps, l.bit_depth, l.chroma_subsampling)
+                        for l in st2110_lks
+                    )
+                    min_c = min(l.fabric_capacity_gbps for l in st2110_lks)
+                    util = (tot_g / max(min_c, 1e-6)) * 100.0
+                    live_peak_util = max(live_peak_util, util)
+                    if util > vv_max_util + 1e-9:
+                        vv_issues.append(f"Scene {s_idx} ST 2110 fabric util ({util:.2f}%) > {vv_max_util:.1f}%")
+                    if not bool(getattr(sc_vv, "ptp_st2059_locked", True)):
+                        vv_issues.append(f"Scene {s_idx} ST 2110 active without PTP ST 2059 lock")
+                    else:
+                        ext_ok, ext_msg = _check_external_ptp_sync_lock(bible, s_idx)
+                        if not ext_ok:
+                            vv_issues.append(ext_msg or f"Scene {s_idx} RF genlock lacks PTP ST 2059 lock")
+                for mon in sc_mons:
+                    live_max_de = max(live_max_de, float(getattr(mon, "delta_e_2000", 0.0) or 0.0))
+                    if not bool(getattr(mon, "calibration_cleared", True)):
+                        vv_issues.append(f"Scene {s_idx} {mon.monitor_id} calibration_cleared=False")
+                    if mon.grade == MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE:
+                        max_age = 7 if _mode_b_active else 14
+                        max_de_lim = 1.0
+                        max_duv = 0.0020
+                        max_amb = 5.0
+                        if not bool(getattr(mon, "lut_box_active", False)):
+                            vv_issues.append(f"Scene {s_idx} Grade-1 {mon.monitor_id} requires active 3D LUT box")
+                        if hdr_pq_req and (not bool(getattr(mon, "supports_hdr_pq", False)) or float(mon.panel_peak_nits) < 600.0):
+                            vv_issues.append(f"Scene {s_idx} Grade-1 {mon.monitor_id} lacks HDR PQ >= 600 nits")
+                    elif mon.grade == MonitorCalibrationGradeEnum.GRADE2_CLIENT_VILLAGE:
+                        max_age = 14 if _mode_b_active else 30
+                        max_de_lim = 1.5 if _mode_b_active else 2.0
+                        max_duv = 0.0030
+                        max_amb = 15.0
+                    else:
+                        max_age = 30
+                        max_de_lim = 3.0
+                        max_duv = 0.0040
+                        max_amb = 50.0
+                    if int(mon.calibration_age_days) < 0 or int(mon.calibration_age_days) > max_age:
+                        vv_issues.append(
+                            f"Scene {s_idx} {mon.monitor_id} calibration age ({mon.calibration_age_days}d) > {max_age}d"
+                        )
+                    if float(mon.delta_e_2000) < 0.0 or float(mon.delta_e_2000) > max_de_lim + 1e-9:
+                        vv_issues.append(
+                            f"Scene {s_idx} {mon.monitor_id} Delta-E 2000 ({mon.delta_e_2000:.2f}) > {max_de_lim:.2f}"
+                        )
+                    if float(mon.whitepoint_duv) < 0.0 or float(mon.whitepoint_duv) > max_duv + 1e-9:
+                        vv_issues.append(
+                            f"Scene {s_idx} {mon.monitor_id} whitepoint Duv ({mon.whitepoint_duv:.4f}) > {max_duv:.4f}"
+                        )
+                    if float(mon.ambient_surround_nits) < 0.0 or float(mon.ambient_surround_nits) > max_amb + 1e-9:
+                        vv_issues.append(
+                            f"Scene {s_idx} {mon.monitor_id} ambient surround ({mon.ambient_surround_nits:.1f} nits) > {max_amb:.1f} nits"
+                        )
+
+        vv_measured = (
+            f"cleared={vv_cleared}, links={int(getattr(vv_m, 'total_signal_links', 0))}, "
+            f"sdi_loss={max(live_max_sdi_loss, float(getattr(vv_m, 'max_sdi_loss_db', 0.0))):.1f}dB, "
+            f"st2110={max(live_peak_util, float(getattr(vv_m, 'peak_st2110_utilization_pct', 0.0))):.1f}%, "
+            f"lat={max(live_max_lat, float(getattr(vv_m, 'max_latency_ms', 0.0))):.1f}ms, "
+            f"dE={max(live_max_de, float(getattr(vv_m, 'max_monitor_delta_e', 0.0))):.2f}"
+        )
+
+    vv_conflict = bool(vv_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-31-VIDEO-VILLAGE-GENLOCK-HDR",
+            pair=CoherenceDomainPairEnum.VIDEO_VILLAGE_VS_GENLOCK_HDR,
+            status=CoherenceCheckStatusEnum.CONFLICT if vv_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_video_village (PM-FEAT-072)",
+            target_spec="master_rf_spectrum (PTP ST 2059) / master_hdr_spec / master_lut_spec",
+            delta_summary=(
+                "; ".join(vv_issues)
+                if vv_issues
+                else (
+                    "Video village SDI/ST 2110 routing, PTP ST 2059 lock & Grade-1 HDR reference monitors aligned"
+                    if vv_m
+                    else "No video village manifest"
+                )
+            ),
+            measured_value=vv_measured,
+            expected_bound=(
+                "video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), "
+                "PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated"
+            ),
+            auto_reconcilable=True,
+            remediation_action=(
+                "Cut over >32dB SDI runs to SMPTE 311M OS2 fiber, upgrade ST 2110 fabric & lock RF genlock to PTP ST 2059, "
+                "replace proxy Wi-Fi with zero-delay 6G, and recalibrate Grade-1 HDR PQ reference monitors"
+                if vv_conflict
+                else ""
             ),
         )
     )
@@ -4197,8 +4519,7 @@ def reconcile_cross_department_conflicts(
     # 25. Reconcile VOLUMETRIC_SCAN_VS_VFX_MATCHMOVE (PM-FEAT-066)
     vol_scan_manifest = getattr(reconciled, "master_volumetric_scan", None)
     if vol_scan_manifest is not None:
-        mode_s = str(getattr(vol_scan_manifest, "storytelling_mode", "A") or "A").upper()
-        is_mode_b = "B" in mode_s or "CONTINUOUS" in mode_s
+        is_mode_b = _is_mode_b(vol_scan_manifest)
         limit_rmse = 2.0 if is_mode_b else 3.5
         for sc_r in list(getattr(reconciled, "scenes", None) or []):
             vs_spec = getattr(sc_r, "volumetric_scan_spec", None)
@@ -4323,10 +4644,7 @@ def reconcile_cross_department_conflicts(
             meteo_manifest.violations = []
 
     # 28. Reconcile RF_SPECTRUM_VS_COMMS_GENLOCK (PM-FEAT-069)
-    _rec_mode_b = (
-        getattr(reconciled, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
-        or "B" in str(getattr(getattr(reconciled, "storytelling_mode", None), "value", getattr(reconciled, "storytelling_mode", "A"))).upper()
-    )
+    _rec_mode_b = _is_mode_b(reconciled)
     rf_manifest = getattr(reconciled, "master_rf_spectrum", None)
     if rf_manifest is not None:
         from omni_director.schemas import GenlockSyncSourceEnum, RfBandClassEnum, RfChannelAssignmentSpec
@@ -4458,6 +4776,7 @@ def reconcile_cross_department_conflicts(
     # Technical calibration is auto-reconcilable; explicit biometric/C2PA consent revocations are NEVER fabricated.
     mocap_manifest = getattr(reconciled, "master_mocap_capture", None)
     if mocap_manifest is not None:
+        from omni_director.schemas import MocapClearanceStatusEnum
         from omni_director.tools.mocap_performance_capture import (
             compile_mocap_capture_manifest,
             compute_foot_skate_mm_per_frame,
@@ -4469,10 +4788,11 @@ def reconcile_cross_department_conflicts(
         skate_target = 0.85 if _rec_mode_b else 1.60
         min_cams_target = 6 if _rec_mode_b else 4
 
-        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+        for idx_mc, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), start=1):
             sc_mc = getattr(sc_r, "mocap_capture_spec", None)
             if sc_mc is None:
                 continue
+            sc_idx_mc = int(getattr(sc_r, "scene_index", None) or getattr(sc_mc, "scene_index", None) or idx_mc)
             vg = getattr(sc_mc, "volume_geometry", None)
             if vg is not None:
                 vg.editorial_fps = 24
@@ -4505,8 +4825,14 @@ def reconcile_cross_department_conflicts(
 
             sc_retargets = list(getattr(sc_mc, "retarget_specs", None) or [])
             if not sc_retargets:
-                mocap_consent_revoked = True
-                mocap_issues.append(f"Scene {s_idx}: zero skeletal retarget_specs defined (fail-closed CONSENT_HOLD)")
+                sc_mc.clearance_status = MocapClearanceStatusEnum.CONSENT_HOLD
+                empty_rt_msg = (
+                    f"Scene {sc_idx_mc}: zero skeletal retarget_specs defined (fail-closed CONSENT_HOLD)"
+                )
+                cur_mc_viols = list(getattr(sc_mc, "violations", None) or [])
+                if empty_rt_msg not in cur_mc_viols:
+                    cur_mc_viols.append(empty_rt_msg)
+                sc_mc.violations = cur_mc_viols
             for rt in sc_retargets:
                 # Tighten IK foot-skate without altering biometric_consent_verified
                 eff_fps = vg.capture_fps if vg is not None else 120
@@ -4531,6 +4857,210 @@ def reconcile_cross_department_conflicts(
         try:
             mc_new = compile_mocap_capture_manifest(reconciled)
             reconciled.master_mocap_capture = mc_new
+        except Exception:
+            pass
+
+    # 30. Reconcile HIGH_SPEED_VS_LIGHTING_OFFLOAD (PM-FEAT-071)
+    hs_manifest = getattr(reconciled, "master_high_speed_tabletop", None)
+    if hs_manifest is not None:
+        from omni_director.schemas import LightingBallastTypeEnum
+        from omni_director.tools.high_speed_tabletop import (
+            BASE_STUDIO_LUX_24FPS,
+            MODE_A_MAX_FLICKER_PCT,
+            MODE_B_FORBIDDEN_BALLASTS,
+            MODE_B_MAX_FLICKER_PCT,
+            RAM_BURST_HEADROOM_FACTOR,
+            compile_high_speed_tabletop_manifest,
+            compute_cinemag_ram_record_sec,
+            compute_flicker_modulation_pct,
+            compute_subject_temp_rise_c,
+        )
+
+        hs_max_fl = MODE_B_MAX_FLICKER_PCT if _rec_mode_b else MODE_A_MAX_FLICKER_PCT
+        hs_scenes = [
+            sc_r.high_speed_tabletop_spec
+            for sc_r in list(getattr(reconciled, "scenes", None) or [])
+            if getattr(sc_r, "high_speed_tabletop_spec", None) is not None
+        ]
+        n_hs = max(1, len(hs_scenes))
+        min_hs_cap = min(
+            (float(s.flicker_thermal.max_safe_temp_rise_c) for s in hs_scenes),
+            default=1.5,
+        )
+        for sc_hs in hs_scenes:
+            b_sp = sc_hs.burst
+            ft_sp = sc_hs.flicker_thermal
+            cur_fl = compute_flicker_modulation_pct(
+                ft_sp.ballast_type, b_sp.capture_fps, b_sp.shutter_angle_deg, ft_sp.mains_hz, ft_sp.pwm_freq_hz
+            )
+            if (_rec_mode_b and ft_sp.ballast_type in MODE_B_FORBIDDEN_BALLASTS) or cur_fl > hs_max_fl:
+                ft_sp.ballast_type = LightingBallastTypeEnum.DC_FLICKER_FREE_LED
+                ft_sp.pwm_freq_hz = max(ft_sp.pwm_freq_hz, 25000.0)
+            raw_g, ram_s = compute_cinemag_ram_record_sec(
+                b_sp.ram_buffer_gb, b_sp.resolution_w, b_sp.resolution_h, b_sp.bit_depth, b_sp.capture_fps
+            )
+            req_ram_s = b_sp.burst_duration_sec * RAM_BURST_HEADROOM_FACTOR
+            if (b_sp.sustained_stream_gbps <= 0.0 or b_sp.sustained_stream_gbps < raw_g) and ram_s < req_ram_s:
+                b_sp.ram_buffer_gb = round(max(b_sp.ram_buffer_gb, (raw_g * req_ram_s * 1.1) / 8.0), 1)
+            fps_rat = (b_sp.capture_fps / max(float(b_sp.editorial_fps), 1.0)) * (180.0 / max(b_sp.shutter_angle_deg, 1.0))
+            est_loss = max(0.0, math.log2(max(1e-6, fps_rat))) + sc_hs.macro_optics.bellows_light_loss_stops
+            min_lux = BASE_STUDIO_LUX_24FPS * (2.0 ** min(est_loss, 12.0)) * 0.50
+            if ft_sp.required_lux < min_lux:
+                ft_sp.required_lux = round(min_lux * 1.25, 1)
+            per_scene_cap = (min_hs_cap * 0.80 / n_hs) if _rec_mode_b else (ft_sp.max_safe_temp_rise_c * 0.85)
+            _, cur_t = compute_subject_temp_rise_c(ft_sp.required_lux, ft_sp.luminous_efficacy_lm_w, ft_sp.dwell_seconds)
+            if cur_t > per_scene_cap:
+                ft_sp.luminous_efficacy_lm_w = max(ft_sp.luminous_efficacy_lm_w, 110.0)
+                irr2, cur_t2 = compute_subject_temp_rise_c(ft_sp.required_lux, ft_sp.luminous_efficacy_lm_w, ft_sp.dwell_seconds)
+                if cur_t2 > per_scene_cap and irr2 > 0.0:
+                    safe_dwell = (per_scene_cap * 14000.0) / irr2
+                    ft_sp.dwell_seconds = round(max(0.05, min(ft_sp.dwell_seconds, safe_dwell)), 3)
+
+        if _rec_mode_b and hs_scenes:
+            cum_t_rec = sum(
+                compute_subject_temp_rise_c(
+                    s.flicker_thermal.required_lux,
+                    s.flicker_thermal.luminous_efficacy_lm_w,
+                    s.flicker_thermal.dwell_seconds,
+                )[1]
+                for s in hs_scenes
+            )
+            if cum_t_rec > min_hs_cap * 0.90 and cum_t_rec > 0.0:
+                scale_f = (min_hs_cap * 0.80) / cum_t_rec
+                for sc_hs in hs_scenes:
+                    ft_sp = sc_hs.flicker_thermal
+                    ft_sp.luminous_efficacy_lm_w = max(ft_sp.luminous_efficacy_lm_w, 110.0)
+                    ft_sp.dwell_seconds = round(max(0.05, ft_sp.dwell_seconds * scale_f), 3)
+
+        try:
+            hs_new = compile_high_speed_tabletop_manifest(reconciled)
+            reconciled.master_high_speed_tabletop = hs_new
+        except Exception:
+            pass
+
+    # 31. Reconcile VIDEO_VILLAGE_VS_GENLOCK_HDR (PM-FEAT-072)
+    vv_manifest = getattr(reconciled, "master_video_village", None)
+    if vv_manifest is not None:
+        from omni_director.schemas import (
+            CoaxCableTypeEnum,
+            GenlockSyncSourceEnum,
+            MonitorCalibrationGradeEnum,
+            ReferenceMonitorSpec,
+            SignalLinkSpec,
+            VideoTransportProtocolEnum,
+        )
+        from omni_director.tools.video_village_signal import (
+            MODE_A_MAX_FABRIC_UTIL_PCT,
+            MODE_A_MAX_LATENCY_MS,
+            MODE_B_MAX_FABRIC_UTIL_PCT,
+            MODE_B_MAX_LATENCY_MS,
+            SDI_SAFE_LOSS_DB,
+            compile_video_village_manifest,
+            compute_sdi_insertion_loss_db,
+            compute_st2110_bitrate_gbps,
+        )
+
+        vv_max_lat = MODE_B_MAX_LATENCY_MS if _rec_mode_b else MODE_A_MAX_LATENCY_MS
+        vv_max_ut = MODE_B_MAX_FABRIC_UTIL_PCT if _rec_mode_b else MODE_A_MAX_FABRIC_UTIL_PCT
+        needs_rf_ptp = False
+
+        for sc_r in list(getattr(reconciled, "scenes", None) or []):
+            sc_vv = getattr(sc_r, "video_village_spec", None)
+            if sc_vv is None:
+                continue
+            s_num = int(getattr(sc_vv, "scene_index", 1) or 1)
+            if not sc_vv.links:
+                sc_vv.links = [
+                    SignalLinkSpec(
+                        link_id=f"VV-S{s_num:02d}-REC-01",
+                        protocol=VideoTransportProtocolEnum.SDI_12G_ST2082,
+                        cable_type=CoaxCableTypeEnum.BELDEN_4794R_12G,
+                        cable_length_m=35.0,
+                        link_latency_ms=10.0,
+                    )
+                ]
+            if not sc_vv.monitors:
+                sc_vv.monitors = [
+                    ReferenceMonitorSpec(
+                        monitor_id=f"MON-S{s_num:02d}-REC-G1",
+                        grade=MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE,
+                        panel_peak_nits=1000.0,
+                        supports_hdr_pq=True,
+                        calibration_age_days=2,
+                        delta_e_2000=0.65,
+                        whitepoint_duv=0.0012,
+                        ambient_surround_nits=4.0,
+                        lut_box_active=True,
+                    )
+                ]
+            st2110_lks = []
+            for lk in sc_vv.links:
+                if lk.protocol in (
+                    VideoTransportProtocolEnum.SDI_12G_ST2082,
+                    VideoTransportProtocolEnum.SDI_6G_ST2081,
+                    VideoTransportProtocolEnum.SDI_3G_ST424,
+                ):
+                    loss = compute_sdi_insertion_loss_db(lk.cable_type, lk.cable_length_m, lk.protocol)
+                    if loss > min(lk.max_safe_loss_db, SDI_SAFE_LOSS_DB):
+                        lk.protocol = VideoTransportProtocolEnum.SMPTE_311M_FIBER
+                        lk.cable_type = CoaxCableTypeEnum.SINGLE_MODE_OS2_FIBER
+                        lk.fiber_cutover_required = False
+                if lk.protocol == VideoTransportProtocolEnum.PROXY_WIFI_HLS:
+                    lk.protocol = VideoTransportProtocolEnum.WIRELESS_ZERO_DELAY_6G
+                    lk.cable_type = CoaxCableTypeEnum.WIRELESS_RF
+                    lk.link_latency_ms = min(lk.link_latency_ms, 14.0)
+                if lk.link_latency_ms > vv_max_lat:
+                    lk.link_latency_ms = round(min(14.0, vv_max_lat * 0.5), 1)
+                if lk.protocol == VideoTransportProtocolEnum.SMPTE_ST2110_20_IP:
+                    st2110_lks.append(lk)
+            if st2110_lks:
+                needs_rf_ptp = True
+                sc_vv.ptp_st2059_locked = True
+                tot_g = sum(
+                    compute_st2110_bitrate_gbps(l.resolution_w, l.resolution_h, l.fps, l.bit_depth, l.chroma_subsampling)
+                    for l in st2110_lks
+                )
+                req_cap = round((tot_g / max(vv_max_ut * 0.85, 10.0)) * 100.0, 1)
+                for l in st2110_lks:
+                    if l.fabric_capacity_gbps < req_cap:
+                        l.fabric_capacity_gbps = max(25.0, req_cap)
+            for mon in sc_vv.monitors:
+                if mon.grade == MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE:
+                    mon.calibration_age_days = min(mon.calibration_age_days, 5)
+                    mon.delta_e_2000 = min(mon.delta_e_2000, 0.70)
+                    mon.whitepoint_duv = min(mon.whitepoint_duv, 0.0014)
+                    mon.ambient_surround_nits = min(mon.ambient_surround_nits, 4.0)
+                    mon.lut_box_active = True
+                    mon.supports_hdr_pq = True
+                    mon.panel_peak_nits = max(mon.panel_peak_nits, 1000.0)
+                elif mon.grade == MonitorCalibrationGradeEnum.GRADE2_CLIENT_VILLAGE:
+                    mon.calibration_age_days = min(mon.calibration_age_days, 10)
+                    mon.delta_e_2000 = min(mon.delta_e_2000, 1.20)
+                    mon.whitepoint_duv = min(mon.whitepoint_duv, 0.0020)
+                    mon.ambient_surround_nits = min(mon.ambient_surround_nits, 10.0)
+                else:
+                    mon.calibration_age_days = min(mon.calibration_age_days, 15)
+                    mon.delta_e_2000 = min(mon.delta_e_2000, 2.0)
+                    mon.whitepoint_duv = min(mon.whitepoint_duv, 0.0030)
+                    mon.ambient_surround_nits = min(mon.ambient_surround_nits, 35.0)
+
+        # If ST 2110 IP is active and RF spectrum exists, lock RF genlock to PTP ST 2059
+        if needs_rf_ptp and getattr(reconciled, "master_rf_spectrum", None) is not None:
+            try:
+                from omni_director.tools.rf_spectrum_sync import compile_rf_spectrum_manifest
+
+                for sc_r in list(getattr(reconciled, "scenes", None) or []):
+                    sc_rf = getattr(sc_r, "rf_spectrum_spec", None)
+                    if sc_rf is not None and getattr(sc_rf, "genlock", None) is not None:
+                        sc_rf.genlock.sync_source = GenlockSyncSourceEnum.PTP_IEEE1588_ST2059
+                        sc_rf.genlock.st2059_locked = True
+                reconciled.master_rf_spectrum = compile_rf_spectrum_manifest(reconciled)
+            except Exception:
+                pass
+
+        try:
+            vv_new = compile_video_village_manifest(reconciled)
+            reconciled.master_video_village = vv_new
         except Exception:
             pass
 

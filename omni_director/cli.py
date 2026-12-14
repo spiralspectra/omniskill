@@ -309,6 +309,42 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "mocap-brief-md": ("compile_mocap_tech_brief_md", "mocap_stage_tech_brief.md", "mocap_stage_tech_brief_md"),
         },
     },
+    "high-speed-tabletop": {
+        "module": "omni_director.tools.high_speed_tabletop",
+        "label": "High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety",
+        "bundle_fn": "export_high_speed_tabletop_bundle",
+        "manifest_attr": "master_high_speed_tabletop",
+        "manifest_attr_fallbacks": ("high_speed_tabletop_manifest",),
+        "profile_getter": "get_domain_high_speed_tabletop_profile",
+        "compilers": (
+            "compile_high_speed_tabletop_manifest",
+            "synthesize_high_speed_tabletop_manifest",
+        ),
+        "artifacts": {
+            "high-speed-json": ("compile_high_speed_tabletop_json", "high_speed_tabletop_manifest.json", "high_speed_tabletop_manifest_json"),
+            "phantom-ram-csv": ("compile_phantom_ram_trigger_csv", "phantom_ram_trigger_schedule.csv", "phantom_ram_trigger_schedule_csv"),
+            "flicker-thermal-csv": ("compile_flicker_thermal_audit_csv", "flicker_ballast_thermal_audit.csv", "flicker_ballast_thermal_audit_csv"),
+            "high-speed-brief-md": ("compile_high_speed_tabletop_brief_md", "tabletop_high_speed_brief.md", "tabletop_high_speed_brief_md"),
+        },
+    },
+    "video-village": {
+        "module": "omni_director.tools.video_village_signal",
+        "label": "Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Monitor Calibration",
+        "bundle_fn": "export_video_village_bundle",
+        "manifest_attr": "master_video_village",
+        "manifest_attr_fallbacks": ("video_village_manifest",),
+        "profile_getter": "get_domain_video_village_profile",
+        "compilers": (
+            "compile_video_village_manifest",
+            "synthesize_video_village_manifest",
+        ),
+        "artifacts": {
+            "video-village-json": ("compile_video_village_json", "video_village_signal_manifest.json", "video_village_signal_manifest_json"),
+            "sdi-routing-csv": ("compile_sdi_st2110_routing_csv", "sdi_st2110_routing_matrix.csv", "sdi_st2110_routing_matrix_csv"),
+            "monitor-calib-csv": ("compile_monitor_calibration_csv", "monitor_calibration_ledger.csv", "monitor_calibration_ledger_csv"),
+            "dit-topology-md": ("compile_dit_signal_topology_brief_md", "dit_signal_topology_brief.md", "dit_signal_topology_brief_md"),
+        },
+    },
 }
 
 _BASE_EXPORT_FORMATS: tuple[str, ...] = (
@@ -741,7 +777,7 @@ def handle_export(args_list: List[str]) -> int:
         type=str,
         default=None,
         choices=_all_export_format_choices,
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, underwater-marine, meteorological-forecast, rf-spectrum, mocap-volume, etc.)",
+        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, underwater-marine, meteorological-forecast, rf-spectrum, mocap-volume, high-speed-tabletop, video-village, etc.)",
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -836,6 +872,18 @@ def handle_export(args_list: List[str]) -> int:
     mocap_group.add_argument("--skeleton-bvh", action="store_true", help="Export Biovision Hierarchy skeleton retargeting rig BVH (skeleton_retarget_rig.bvh)")
     mocap_group.add_argument("--mocap-calib-csv", action="store_true", help="Export optical marker calibration & residual RMSE CSV (mocap_marker_calibration.csv)")
     mocap_group.add_argument("--mocap-brief-md", action="store_true", help="Export motion capture stage technical brief Markdown (mocap_stage_tech_brief.md)")
+    hs_group = parser.add_argument_group("Export Subsystem: High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety (PM-FEAT-071)")
+    hs_group.add_argument("--high-speed-tabletop", action="store_true", help="Export all PM-FEAT-071 High-speed tabletop cinematography, macro optics & flicker/thermal safety artifacts")
+    hs_group.add_argument("--high-speed-json", action="store_true", help="Export high-speed tabletop manifest JSON (high_speed_tabletop_manifest.json)")
+    hs_group.add_argument("--phantom-ram-csv", action="store_true", help="Export Phantom CineMag RAM burst & trigger schedule CSV (phantom_ram_trigger_schedule.csv)")
+    hs_group.add_argument("--flicker-thermal-csv", action="store_true", help="Export ballast flicker modulation & thermal safety audit CSV (flicker_ballast_thermal_audit.csv)")
+    hs_group.add_argument("--high-speed-brief-md", action="store_true", help="Export tabletop high-speed & macro bellows technical brief Markdown (tabletop_high_speed_brief.md)")
+    vv_group = parser.add_argument_group("Export Subsystem: Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Monitor Calibration (PM-FEAT-072)")
+    vv_group.add_argument("--video-village", action="store_true", help="Export all PM-FEAT-072 Video village 12G-SDI / SMPTE ST 2110 signal routing & reference monitor calibration artifacts")
+    vv_group.add_argument("--video-village-json", action="store_true", help="Export video village signal topology manifest JSON (video_village_signal_manifest.json)")
+    vv_group.add_argument("--sdi-routing-csv", action="store_true", help="Export 12G-SDI & SMPTE ST 2110-20 signal routing matrix CSV (sdi_st2110_routing_matrix.csv)")
+    vv_group.add_argument("--monitor-calib-csv", action="store_true", help="Export Grade-1/Grade-2 reference monitor calibration ledger CSV (monitor_calibration_ledger.csv)")
+    vv_group.add_argument("--dit-topology-md", action="store_true", help="Export DIT video village signal topology & monitor calibration brief Markdown (dit_signal_topology_brief.md)")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")

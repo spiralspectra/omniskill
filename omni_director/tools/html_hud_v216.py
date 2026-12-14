@@ -11,14 +11,48 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import re
 from html import escape as html_escape
 from typing import Any, Dict, List
 
 
+_CSV_LEADING_WS_RE = re.compile(r"^[\s\x00-\x20\u00a0\u2000-\u200f\u2028\u2029\u3000\ufeff]+")
+
+
+def _sanitize_csv_cell(value: Any) -> str:
+    """Leading-whitespace-aware CSV formula injection neutralization (incl. Unicode/control whitespace and leading tab/CR/LF)."""
+    if value is None:
+        return ""
+    raw = str(value)
+    stripped = _CSV_LEADING_WS_RE.sub("", raw.lstrip())
+    if stripped.startswith(("=", "+", "-", "@")) or raw.startswith(("\t", "\r", "\n")):
+        return "'" + raw
+    return raw
+
+
+def _sanitize_json_value(obj: Any) -> Any:
+    """Recursively replaces non-finite floats (NaN/Inf) with finite 0.0."""
+    if isinstance(obj, float):
+        return 0.0 if (math.isnan(obj) or math.isinf(obj)) else obj
+    if isinstance(obj, dict):
+        return {str(k): _sanitize_json_value(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_json_value(v) for v in obj]
+    return obj
+
+
 def _escape_json_for_script(payload: Any) -> str:
-    """Serializes JSON safely for embedding inside HTML <script> tags."""
-    return re.sub(r"</(script)", r"<\/\1", json.dumps(payload), flags=re.IGNORECASE)
+    """Serializes JSON safely for embedding inside HTML <script> tags using single-pass regex."""
+    serialized = json.dumps(_sanitize_json_value(payload), allow_nan=False)
+    subs = {
+        "</": r"<\/",
+        "<!--": r"<\!--",
+        "-->": r"--\>",
+        "\u2028": r"\u2028",
+        "\u2029": r"\u2029",
+    }
+    return re.sub(r"</|<!--|-->|\u2028|\u2029", lambda m: subs[m.group(0)], serialized)
 
 
 def _to_plain(obj: Any) -> Any:
@@ -591,16 +625,16 @@ def _build_prop_continuity_csv(wardrobe_spec: Dict[str, Any]) -> str:
     writer.writerow(["Scene", "Title", "Character", "Look_ID", "Wardrobe_Spec", "Prop", "Prop_State", "Ref_Slots_Used", "Continuity_Break", "Notes"])
     for row in wardrobe_spec.get("scene_entries") or []:
         writer.writerow([
-            row.get("scene_index", 1),
-            row.get("scene_title", ""),
-            row.get("character", ""),
-            row.get("look_id", ""),
-            row.get("wardrobe_spec", ""),
-            row.get("prop_name", ""),
-            row.get("prop_state", "intact"),
-            row.get("reference_slots_used", 1),
-            row.get("continuity_break", False),
-            row.get("continuity_note", ""),
+            _sanitize_csv_cell(row.get("scene_index", 1)),
+            _sanitize_csv_cell(row.get("scene_title", "")),
+            _sanitize_csv_cell(row.get("character", "")),
+            _sanitize_csv_cell(row.get("look_id", "")),
+            _sanitize_csv_cell(row.get("wardrobe_spec", "")),
+            _sanitize_csv_cell(row.get("prop_name", "")),
+            _sanitize_csv_cell(row.get("prop_state", "intact")),
+            _sanitize_csv_cell(row.get("reference_slots_used", 1)),
+            _sanitize_csv_cell(row.get("continuity_break", False)),
+            _sanitize_csv_cell(row.get("continuity_note", "")),
         ])
     return buf.getvalue()
 
@@ -634,13 +668,13 @@ def _build_take_ledger_csv(econ_spec: Dict[str, Any]) -> str:
         sel = sc.get("selected_take", "A")
         t = (sc.get("takes") or {}).get(sel, {})
         writer.writerow([
-            sc.get("scene_index", 1),
-            sc.get("scene_title", ""),
-            sel,
-            t.get("label", ""),
-            t.get("cost_usd", 1.25),
-            t.get("audit_score", 94),
-            t.get("seed", 1001),
+            _sanitize_csv_cell(sc.get("scene_index", 1)),
+            _sanitize_csv_cell(sc.get("scene_title", "")),
+            _sanitize_csv_cell(sel),
+            _sanitize_csv_cell(t.get("label", "")),
+            _sanitize_csv_cell(t.get("cost_usd", 1.25)),
+            _sanitize_csv_cell(t.get("audit_score", 94)),
+            _sanitize_csv_cell(t.get("seed", 1001)),
         ])
     return buf.getvalue()
 
@@ -1248,7 +1282,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'underwatermarine', name: 'Underwater Cinematography & Marine Logistics HUD', dept: 'Safety', key: 'Shift+F5', fn: 'toggleV234UnderwaterMarineHUD' },
       { id: 'meteorologicalforecast', name: 'Meteorological Tracking & Magic-Hour Forecast HUD', dept: 'Lighting', key: 'Shift+F6', fn: 'toggleV234MeteorologicalForecastHUD' },
       { id: 'rfspectrumsync', name: 'RF Spectrum Coordination & Genlock Sync HUD', dept: 'Audio', key: 'Shift+F7', fn: 'toggleV235RfSpectrumHUD' },
-      { id: 'mocapvolume', name: 'Motion Capture Volume & Retargeting QA HUD', dept: 'VFX', key: 'Shift+F8', fn: 'toggleV235MocapVolumeHUD' }
+      { id: 'mocapvolume', name: 'Motion Capture Volume & Retargeting QA HUD', dept: 'VFX', key: 'Shift+F8', fn: 'toggleV235MocapVolumeHUD' },
+      { id: 'highspeedtabletop', name: 'High-Speed Tabletop & Macro Cinematography HUD', dept: 'Camera', key: 'Shift+F3', fn: 'openV236HighSpeedTabletopHUD' },
+      { id: 'videovillagesignal', name: 'DIT Live-Grade Video Village & Signal Routing HUD', dept: 'Color', key: 'Shift+F9', fn: 'openV236VideoVillageSignalHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 
@@ -1571,8 +1607,15 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
     };
 
     function _csvCell(val) {
-      const s = String(val == null ? '' : val);
-      return '"' + s.replace(/"/g, '""') + '"';
+      const raw = String(val == null ? '' : val);
+      const trimmed = raw.replace(/^[\\s\\x00-\\x20\\u00a0\\u2000-\\u200f\\u2028\\u2029\\u3000\\ufeff]+/, '');
+      const needsPrefix =
+        (trimmed.length > 0 && (trimmed[0] === '=' || trimmed[0] === '+' || trimmed[0] === '-' || trimmed[0] === '@')) ||
+        raw.startsWith('\\t') ||
+        raw.startsWith('\\r') ||
+        raw.startsWith('\\n');
+      const safe = needsPrefix ? ("'" + raw) : raw;
+      return '"' + safe.replace(/"/g, '""') + '"';
     }
 
     window.downloadPropContinuityCSV = function() {
@@ -1708,10 +1751,14 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
     };
     """
 
-    scripts = (
-        js_template
-        .replace("__WARDROBE_JSON__", wardrobe_json)
-        .replace("__ECON_JSON__", econ_json)
+    subs = {
+        "__WARDROBE_JSON__": wardrobe_json,
+        "__ECON_JSON__": econ_json,
+    }
+    scripts = re.sub(
+        r"__(?:WARDROBE_JSON|ECON_JSON)__",
+        lambda m: subs[m.group(0)],
+        js_template,
     )
 
     return {

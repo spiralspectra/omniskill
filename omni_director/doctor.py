@@ -41,7 +41,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.35.0"
+    DEFAULT_DOCTOR_VERSION = "2.36.0"
 
 
 class CheckStatus(str, Enum):
@@ -481,6 +481,23 @@ def run_doctor(
             "mocap_max_rmse_mm",
             "mocap_max_foot_skate_mm",
             "mocap_volume_cleared",
+            # PM-FEAT-071
+            "high_speed_token",
+            "high_speed_peak_fps",
+            "high_speed_max_light_loss_stops",
+            "high_speed_max_flicker_pct",
+            "high_speed_max_temp_rise_c",
+            "high_speed_total_offload_gb",
+            "high_speed_cleared",
+            # PM-FEAT-072
+            "video_village_token",
+            "video_village_links_count",
+            "video_village_monitors_count",
+            "video_village_max_sdi_loss_db",
+            "video_village_st2110_util_pct",
+            "video_village_max_latency_ms",
+            "video_village_max_delta_e",
+            "video_village_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -600,6 +617,16 @@ def run_doctor(
             "skeleton_retarget_rig.bvh",
             "mocap_marker_calibration.csv",
             "mocap_stage_tech_brief.md",
+            # PM-FEAT-071
+            "high_speed_tabletop_manifest.json",
+            "phantom_ram_trigger_schedule.csv",
+            "flicker_ballast_thermal_audit.csv",
+            "tabletop_high_speed_brief.md",
+            # PM-FEAT-072
+            "video_village_signal_manifest.json",
+            "sdi_st2110_routing_matrix.csv",
+            "monitor_calibration_ledger.csv",
+            "dit_signal_topology_brief.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -650,6 +677,19 @@ def run_doctor(
             fname for fname in cli_spec_artifacts
             if fname not in KNOWN_PRODUCTION_ARTIFACTS and fname.lower() not in known_lower
         ]
+        count_drift_issues = []
+        if len(KNOWN_PRODUCTION_ARTIFACTS) < 274:
+            count_drift_issues.append(
+                f"KNOWN_PRODUCTION_ARTIFACTS count {len(KNOWN_PRODUCTION_ARTIFACTS)} < expected 274"
+            )
+        if len(SAFE_KEYS) < 265:
+            count_drift_issues.append(
+                f"SAFE_KEYS count {len(SAFE_KEYS)} < expected 265"
+            )
+        if len(cli_spec_artifacts) < 73:
+            count_drift_issues.append(
+                f"CLI spec artifacts count {len(cli_spec_artifacts)} < expected 73"
+            )
         if (
             not missing_safe_keys
             and not missing_recent_artifacts
@@ -657,6 +697,7 @@ def run_doctor(
             and not missing_from_vault
             and not extra_in_vault
             and not missing_cli_spec_artifacts
+            and not count_drift_issues
         ):
             checks.append(DiagnosticCheck(
                 name="artifact_telemetry_parity",
@@ -690,6 +731,8 @@ def run_doctor(
                     f"CLI _OPTIONAL_SUBSYSTEM_SPECS artifacts missing from KNOWN_PRODUCTION_ARTIFACTS: "
                     f"{', '.join(missing_cli_spec_artifacts)}"
                 )
+            if count_drift_issues:
+                issues.extend(count_drift_issues)
             checks.append(DiagnosticCheck(
                 name="artifact_telemetry_parity",
                 status=CheckStatus.FAIL,
@@ -702,6 +745,7 @@ def run_doctor(
                     "missing_from_vault": missing_from_vault,
                     "extra_in_vault": extra_in_vault,
                     "missing_cli_spec_artifacts": missing_cli_spec_artifacts,
+                    "count_drift_issues": count_drift_issues,
                 },
             ))
     except Exception as e:
@@ -726,6 +770,7 @@ def run_doctor(
         from omni_director.tools import html_hud_v233 as _hud_v233_mod
         from omni_director.tools import html_hud_v234 as _hud_v234_mod
         from omni_director.tools import html_hud_v235 as _hud_v235_mod
+        from omni_director.tools import html_hud_v236 as _hud_v236_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -751,12 +796,13 @@ def run_doctor(
             "html_hud_v233_runtime": str(getattr(_hud_v233_mod, "__version__", "") or "").strip(),
             "html_hud_v234_runtime": str(getattr(_hud_v234_mod, "__version__", "") or "").strip(),
             "html_hud_v235_runtime": str(getattr(_hud_v235_mod, "__version__", "") or "").strip(),
+            "html_hud_v236_runtime": str(getattr(_hud_v236_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
 
         stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py", "html_hud_v235.py"):
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py", "html_hud_v235.py", "html_hud_v236.py"):
             _hud_path = pkg_root / "tools" / _hud_filename
             if _hud_path.is_file():
                 _hud_text = _hud_path.read_text(encoding="utf-8")
@@ -840,7 +886,7 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, html_hud_v234.py, and html_hud_v235.py import `__version__` from `omni_director.schemas` "
+                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, html_hud_v234.py, html_hud_v235.py, and html_hud_v236.py import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
@@ -864,7 +910,7 @@ def run_doctor(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
                     "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
                     "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, "
-                    "html_hud_v234.py, html_hud_v235.py, and scripts/run_daily_council.py."
+                    "html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

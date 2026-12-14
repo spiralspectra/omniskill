@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 35,
+      "marker_count": 37,
       "total_frames_24fps": 240
     },
     {
@@ -403,12 +403,36 @@
       "expected_bound": "mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD",
+      "pair": "high_speed_vs_lighting_offload",
+      "status": "pass",
+      "source_spec": "master_high_speed_tabletop (PM-FEAT-071)",
+      "target_spec": "master_power_dmx / master_lighting_rig / master_script_supervisor",
+      "delta_summary": "High-speed tabletop burst, macro bellows optics, flicker-free ballasts & thermal safety aligned",
+      "measured_value": "cleared=True, peak_fps=120, flicker=0.09%, temp=+0.01C, offload=12.7GB",
+      "expected_bound": "high_speed_cleared=True, flicker<=1.0% (Mode B)/3.0% (Mode A), RAM>=1.25x burst or sustained stream, thermal rise <= safe cap (cumulative in Mode B)",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-31-VIDEO-VILLAGE-GENLOCK-HDR",
+      "pair": "video_village_vs_genlock_hdr",
+      "status": "pass",
+      "source_spec": "master_video_village (PM-FEAT-072)",
+      "target_spec": "master_rf_spectrum (PTP ST 2059) / master_hdr_spec / master_lut_spec",
+      "delta_summary": "Video village SDI/ST 2110 routing, PTP ST 2059 lock & Grade-1 HDR reference monitors aligned",
+      "measured_value": "cleared=True, links=6, sdi_loss=20.4dB, st2110=0.0%, lat=20.0ms, dE=1.60",
+      "expected_bound": "video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "6a285d77e5eef81d20bb70295a59fc698973d066f712ee7311601b2dc2ae3e8a",
+  "otio_sha256": "f7d8223b95ace7cddef7ab4cfc4651240ccb080085c8eb916fe35a4ddce47f87",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=6a285d77e5ee][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=f7d8223b95ac][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

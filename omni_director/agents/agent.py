@@ -581,6 +581,8 @@ def synthesize_custom_bible(
         "master_meteorological_forecast",
         "master_rf_spectrum",
         "master_mocap_capture",
+        "master_high_speed_tabletop",
+        "master_video_village",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -620,6 +622,8 @@ def synthesize_custom_bible(
             "meteorological_spec",
             "rf_spectrum_spec",
             "mocap_capture_spec",
+            "high_speed_tabletop_spec",
+            "video_village_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -1979,6 +1983,58 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_mocap_capture, "scene_specs", None))
     )
 
+    # PM-FEAT-071 & PM-FEAT-072: High-Speed Tabletop & Video Village Signal Topology Backfill
+    _hs_pre = getattr(bible, "master_high_speed_tabletop", None)
+    _hs_missing_pre = _hs_pre is None or not getattr(_hs_pre, "scene_specs", None)
+    _vv_pre = getattr(bible, "master_video_village", None)
+    _vv_missing_pre = _vv_pre is None or not getattr(_vv_pre, "scene_specs", None)
+    if _hs_missing_pre or _vv_missing_pre:
+        if _hs_missing_pre:
+            bible.master_high_speed_tabletop = None
+        if _vv_missing_pre:
+            bible.master_video_village = None
+        hydrate_v236_fn = getattr(_presets_mod, "hydrate_high_speed_and_video_village_specs", None)
+        if callable(hydrate_v236_fn):
+            hydrate_v236_fn(bible)
+        else:
+            if _hs_missing_pre:
+                from omni_director.tools.high_speed_tabletop import compile_high_speed_tabletop_manifest
+
+                bible.master_high_speed_tabletop = compile_high_speed_tabletop_manifest(bible)
+            if _vv_missing_pre:
+                from omni_director.tools.video_village_signal import compile_video_village_manifest
+
+                bible.master_video_village = compile_video_village_manifest(bible)
+    _cur_hs = getattr(bible, "master_high_speed_tabletop", None)
+    if _cur_hs is not None:
+        hs_specs = list(getattr(_cur_hs, "scene_specs", None) or [])
+        hs_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in hs_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "high_speed_tabletop_spec", None):
+                matched_hs = hs_by_sc.get(sc_num) or (hs_specs[idx - 1] if len(hs_specs) >= idx else None)
+                if matched_hs is not None:
+                    sc.high_speed_tabletop_spec = matched_hs.model_copy(deep=True)
+    _cur_vv = getattr(bible, "master_video_village", None)
+    if _cur_vv is not None:
+        vv_specs = list(getattr(_cur_vv, "scene_specs", None) or [])
+        vv_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in vv_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "video_village_spec", None):
+                matched_vv = vv_by_sc.get(sc_num) or (vv_specs[idx - 1] if len(vv_specs) >= idx else None)
+                if matched_vv is not None:
+                    sc.video_village_spec = matched_vv.model_copy(deep=True)
+    _hs_or_vv_hydrated = (
+        _hs_missing_pre
+        and getattr(bible, "master_high_speed_tabletop", None) is not None
+        and bool(getattr(bible.master_high_speed_tabletop, "scene_specs", None))
+    ) or (
+        _vv_missing_pre
+        and getattr(bible, "master_video_village", None) is not None
+        and bool(getattr(bible.master_video_village, "scene_specs", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -2018,6 +2074,7 @@ def _backfill_production_specs(
         or _pic_or_vol_hydrated
         or _uw_or_meteo_hydrated
         or _rf_or_mocap_hydrated
+        or _hs_or_vv_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -4792,6 +4849,33 @@ class DirectorPipeline:
             else False
         )
 
+        hs_manifest = getattr(bible, "master_high_speed_tabletop", None)
+        high_speed_token = str(getattr(hs_manifest, "high_speed_token", "") or "").strip() if hs_manifest else ""
+        high_speed_peak_fps, _ok_hs_fps = _tel_finite_float(hs_manifest, "peak_capture_fps", 2, 0.0) if hs_manifest else (0.0, False)
+        high_speed_max_light_loss_stops, _ok_hs_loss = _tel_finite_float(hs_manifest, "max_light_loss_stops", 3, 99.0) if hs_manifest else (0.0, False)
+        high_speed_max_flicker_pct, _ok_hs_fl = _tel_finite_float(hs_manifest, "max_flicker_modulation_pct", 3, 99.0) if hs_manifest else (0.0, False)
+        high_speed_max_temp_rise_c, _ok_hs_tmp = _tel_finite_float(hs_manifest, "max_subject_temp_rise_c", 4, 99.0) if hs_manifest else (0.0, False)
+        high_speed_total_offload_gb, _ok_hs_off = _tel_finite_float(hs_manifest, "total_burst_offload_gb", 3, 0.0) if hs_manifest else (0.0, False)
+        high_speed_cleared = (
+            bool(getattr(hs_manifest, "high_speed_cleared", False)) and _ok_hs_fps and _ok_hs_fl and _ok_hs_tmp
+            if hs_manifest
+            else False
+        )
+
+        vv_manifest = getattr(bible, "master_video_village", None)
+        video_village_token = str(getattr(vv_manifest, "video_village_token", "") or "").strip() if vv_manifest else ""
+        video_village_links_count = _tel_safe_int(vv_manifest, "total_signal_links", 0) if vv_manifest else 0
+        video_village_monitors_count = _tel_safe_int(vv_manifest, "total_reference_monitors", 0) if vv_manifest else 0
+        video_village_max_sdi_loss_db, _ok_vv_sdi = _tel_finite_float(vv_manifest, "max_sdi_loss_db", 3, 99.0) if vv_manifest else (0.0, False)
+        video_village_st2110_util_pct, _ok_vv_ut = _tel_finite_float(vv_manifest, "peak_st2110_utilization_pct", 2, 999.0) if vv_manifest else (0.0, False)
+        video_village_max_latency_ms, _ok_vv_lat = _tel_finite_float(vv_manifest, "max_latency_ms", 2, 999.0) if vv_manifest else (0.0, False)
+        video_village_max_delta_e, _ok_vv_de = _tel_finite_float(vv_manifest, "max_monitor_delta_e", 3, 99.0) if vv_manifest else (0.0, False)
+        video_village_cleared = (
+            bool(getattr(vv_manifest, "video_village_cleared", False)) and _ok_vv_sdi and _ok_vv_lat and _ok_vv_de
+            if vv_manifest
+            else False
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -4987,6 +5071,21 @@ class DirectorPipeline:
             "mocap_max_rmse_mm": mocap_max_rmse_mm,
             "mocap_max_foot_skate_mm": mocap_max_foot_skate_mm,
             "mocap_volume_cleared": mocap_volume_cleared,
+            "high_speed_token": high_speed_token,
+            "high_speed_peak_fps": high_speed_peak_fps,
+            "high_speed_max_light_loss_stops": high_speed_max_light_loss_stops,
+            "high_speed_max_flicker_pct": high_speed_max_flicker_pct,
+            "high_speed_max_temp_rise_c": high_speed_max_temp_rise_c,
+            "high_speed_total_offload_gb": high_speed_total_offload_gb,
+            "high_speed_cleared": high_speed_cleared,
+            "video_village_token": video_village_token,
+            "video_village_links_count": video_village_links_count,
+            "video_village_monitors_count": video_village_monitors_count,
+            "video_village_max_sdi_loss_db": video_village_max_sdi_loss_db,
+            "video_village_st2110_util_pct": video_village_st2110_util_pct,
+            "video_village_max_latency_ms": video_village_max_latency_ms,
+            "video_village_max_delta_e": video_village_max_delta_e,
+            "video_village_cleared": video_village_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

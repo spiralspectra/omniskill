@@ -373,6 +373,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "skeleton_retarget_rig.bvh": VaultDepartmentEnum.COLOR_VFX_HDR,
     "mocap_marker_calibration.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
     "mocap_stage_tech_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-071: High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety
+    "high_speed_tabletop_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "phantom_ram_trigger_schedule.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "flicker_ballast_thermal_audit.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "tabletop_high_speed_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-072: Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Monitor Calibration
+    "video_village_signal_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "sdi_st2110_routing_matrix.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "monitor_calibration_ledger.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "dit_signal_topology_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -420,6 +430,8 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "underwater_", "hydrodynamic_", "meteorological_",
             "solar_ephemeris_", "atmospheric_effects_",
             "genlock_", "mocap_marker_",
+            "high_speed_tabletop", "phantom_ram_", "tabletop_high_speed",
+            "video_village_", "sdi_st2110_", "dit_signal_topology",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -462,6 +474,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "stunt_sfx_", "stunt_coordinator_",
             "picture_car_", "convoy_spacing_", "rolling_roadblock_",
             "diver_safety_", "underwater_housing_", "magic_hour_",
+            "flicker_ballast_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -495,6 +508,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "storyboard_layer", "layer_matte_", "layer_split_",
             "volumetric_scan_", "point_cloud_", "cross_polarized_", "digital_double_",
             "mocap_", "skeleton_retarget_", ".bvh",
+            "monitor_calibration_",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR
@@ -591,10 +605,17 @@ def compile_archive_vault_manifest(
     entries: List[ArchiveVaultEntrySpec] = []
     if output_dir is not None:
         out_path = Path(output_dir)
+        base_dir = out_path.resolve()
         disk_files: List[Tuple[str, Path]] = []
         if out_path.is_dir():
             for p in sorted(out_path.rglob("*"), key=lambda item: item.relative_to(out_path).as_posix()):
-                if not p.is_file():
+                try:
+                    resolved = p.resolve()
+                except OSError:
+                    continue
+                if not resolved.is_relative_to(base_dir):
+                    continue
+                if not resolved.is_file():
                     continue
                 rel = p.relative_to(out_path).as_posix()
                 rel_parts = Path(rel).parts
@@ -603,12 +624,14 @@ def compile_archive_vault_manifest(
                 if p.name.lower() in _BAG_TAG_FILENAMES or ".tmp_" in p.name or p.name.endswith((".tmp", ".bak")):
                     continue
                 if p.suffix.lower() in DISCOVERABLE_ARTIFACT_EXTENSIONS or rel in catalog_names:
-                    disk_files.append((rel, p))
+                    disk_files.append((rel, resolved))
 
         seen_rel: set[str] = set()
-        for rel, p in disk_files:
+        for rel, resolved_p in disk_files:
+            if not resolved_p.is_relative_to(base_dir) or not resolved_p.is_file():
+                continue
             seen_rel.add(rel)
-            raw_bytes = p.read_bytes()
+            raw_bytes = resolved_p.read_bytes()
             entries.append(
                 ArchiveVaultEntrySpec(
                     filename=rel,
@@ -800,32 +823,96 @@ def _stage_bagit_payload_tree(
     bible: Optional[MasterProductionBible] = None,
 ) -> Path:
     """Stages on-disk payload files into output_dir/bagit_payload/data/<dept>/<file> with RFC 8493 manifests."""
+    base_out = out_path.resolve()
     bag_root = out_path / "bagit_payload"
     data_root = bag_root / "data"
-    if bag_root.exists():
+    if bag_root.is_symlink():
+        bag_root.unlink()
+    elif bag_root.exists():
         shutil.rmtree(bag_root)
     data_root.mkdir(parents=True, exist_ok=True)
+    resolved_bag_root = bag_root.resolve()
+    resolved_data_root = data_root.resolve()
 
     staged_lines: List[str] = []
     staged_bytes = 0
     staged_count = 0
 
     for entry in manifest.entries:
-        src_file = (out_path / entry.filename).resolve()
+        if not isinstance(entry.filename, str) or not entry.filename or not entry.filename.strip() or "\x00" in entry.filename:
+            continue
+        entry_rel = Path(entry.filename)
+        stripped_rel = Path(entry.filename.strip())
+        if (
+            entry_rel.is_absolute()
+            or stripped_rel.is_absolute()
+            or ".." in entry_rel.parts
+            or ".." in stripped_rel.parts
+            or not entry_rel.parts
+        ):
+            continue
+
+        raw_src = out_path / entry_rel
+        if raw_src.is_symlink():
+            continue
+        has_symlink_parent = False
+        cur_parent = raw_src.parent
+        while cur_parent != out_path and cur_parent != cur_parent.parent:
+            if cur_parent.is_symlink():
+                has_symlink_parent = True
+                break
+            cur_parent = cur_parent.parent
+        if has_symlink_parent:
+            continue
+
         try:
-            src_file.relative_to(out_path.resolve())
-        except ValueError:
+            src_file = raw_src.resolve()
+        except OSError:
+            continue
+        if not src_file.is_relative_to(base_out):
             continue
         if not src_file.is_file():
             continue
+
         dept_val = (
             entry.vault_department.value
             if hasattr(entry.vault_department, "value")
             else str(entry.vault_department)
         )
-        rel_payload = Path("data") / dept_val / entry.filename
+        dept_path = Path(dept_val)
+        if not dept_val or not dept_val.strip() or dept_path.is_absolute() or ".." in dept_path.parts or not dept_path.parts:
+            continue
+
+        rel_payload = Path("data") / dept_path / entry_rel
         dst_file = bag_root / rel_payload
+        if dst_file.is_symlink():
+            continue
+        try:
+            resolved_dst = dst_file.resolve()
+        except OSError:
+            continue
+        if (
+            resolved_dst == resolved_bag_root
+            or not resolved_dst.is_relative_to(resolved_bag_root)
+            or not resolved_dst.is_relative_to(resolved_data_root)
+            or src_file == resolved_dst
+        ):
+            continue
+
         dst_file.parent.mkdir(parents=True, exist_ok=True)
+        if dst_file.is_symlink():
+            continue
+        try:
+            resolved_dst_post = dst_file.resolve()
+        except OSError:
+            continue
+        if (
+            resolved_dst_post == resolved_bag_root
+            or not resolved_dst_post.is_relative_to(resolved_bag_root)
+            or not resolved_dst_post.is_relative_to(resolved_data_root)
+            or src_file == resolved_dst_post
+        ):
+            continue
         shutil.copy2(src_file, dst_file)
 
         raw_bytes = dst_file.read_bytes()

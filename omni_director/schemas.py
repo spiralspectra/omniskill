@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.35.0"
+__version__ = "2.36.0"
 
 
 class RegimeType(str, Enum):
@@ -3359,6 +3359,8 @@ class CoherenceDomainPairEnum(str, Enum):
     METEOROLOGY_VS_LOCATION_SCOUT_SOLAR = "meteorology_vs_location_scout_solar"
     RF_SPECTRUM_VS_COMMS_GENLOCK = "rf_spectrum_vs_comms_genlock"
     MOCAP_VOLUME_VS_DIGITAL_DOUBLE = "mocap_volume_vs_digital_double"
+    HIGH_SPEED_VS_LIGHTING_OFFLOAD = "high_speed_vs_lighting_offload"
+    VIDEO_VILLAGE_VS_GENLOCK_HDR = "video_village_vs_genlock_hdr"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -6882,6 +6884,378 @@ class MasterMocapCaptureManifest(BaseModel):
     def mocap_volume_cleared(self) -> bool:
         return self.mocap_capture_cleared
 
+
+def _validate_strict_int(v: Any) -> int:
+    """Fail-closed pre-coercion integer validator rejecting bool, None, NaN, +/-Inf, and fractional floats."""
+    if isinstance(v, bool) or v is None:
+        raise ValueError("Integer field must be a valid integer (bool/None prohibited)")
+    if isinstance(v, int):
+        return v
+    try:
+        f = float(v)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Integer field must be a valid integer") from exc
+    if not math.isfinite(f) or abs(f - round(f)) > 1e-6:
+        raise ValueError("Integer field must be a finite whole integer")
+    return int(round(f))
+
+
+# PM-FEAT-071: High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine
+class HighSpeedCameraSystemEnum(str, Enum):
+    PHANTOM_FLEX4K = "phantom_flex4k"
+    PHANTOM_VEO4K = "phantom_veo4k"
+    PHANTOM_TMV_7510 = "phantom_tmv_7510"
+    SONY_VENICE2_HFR = "sony_venice2_hfr"
+    ARRI_ALEXA35_HFR = "arri_alexa35_hfr"
+
+
+class LightingBallastTypeEnum(str, Enum):
+    DC_FLICKER_FREE_LED = "dc_flicker_free_led"
+    HIGH_SPEED_HMI_1000HZ = "high_speed_hmi_1000hz"
+    TUNGSTEN_CONTINUOUS = "tungsten_continuous"
+    AC_MAGNETIC_60HZ = "ac_magnetic_60hz"
+    LOW_FREQ_PWM_LED = "low_freq_pwm_led"
+
+
+class HighSpeedClearanceStatusEnum(str, Enum):
+    CLEARED = "cleared"
+    FLICKER_BANDING_HOLD = "flicker_banding_hold"
+    RAM_BUFFER_OVERFLOW_HOLD = "ram_buffer_overflow_hold"
+    THERMAL_MELT_HOLD = "thermal_melt_hold"
+    LUX_DEFICIT_WARN = "lux_deficit_warn"
+
+
+class MacroOpticsBellowsSpec(BaseModel):
+    nominal_t_stop: float = Field(default=2.8, gt=0.0)
+    magnification_ratio: float = Field(default=0.5, ge=0.0)
+    effective_t_stop: float = Field(default=4.2, gt=0.0)
+    bellows_light_loss_stops: float = Field(default=1.17, ge=0.0)
+    circle_of_confusion_mm: float = Field(default=0.019, gt=0.0)
+    macro_dof_mm: float = Field(default=0.45, ge=0.0)
+    working_distance_mm: float = Field(default=120.0, gt=0.0)
+
+    @field_validator(
+        "nominal_t_stop",
+        "magnification_ratio",
+        "effective_t_stop",
+        "bellows_light_loss_stops",
+        "circle_of_confusion_mm",
+        "macro_dof_mm",
+        "working_distance_mm",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class HighSpeedBurstSpec(BaseModel):
+    camera_system: HighSpeedCameraSystemEnum = HighSpeedCameraSystemEnum.PHANTOM_FLEX4K
+    capture_fps: float = Field(default=1000.0, gt=0.0)
+    editorial_fps: int = Field(default=24, ge=1)
+    shutter_angle_deg: float = Field(default=180.0, gt=0.0, le=360.0)
+    exposure_us: float = Field(default=500.0, gt=0.0)
+    resolution_w: int = Field(default=4096, ge=1)
+    resolution_h: int = Field(default=2160, ge=1)
+    bit_depth: int = Field(default=12, ge=8)
+    ram_buffer_gb: float = Field(default=128.0, gt=0.0)
+    burst_duration_sec: float = Field(default=2.0, gt=0.0)
+    raw_data_rate_gbps: float = Field(default=106.17, ge=0.0)
+    max_ram_record_sec: float = Field(default=9.64, ge=0.0)
+    playback_dilation_x: float = Field(default=41.67, gt=0.0)
+    pre_trigger_pct: float = Field(default=50.0, ge=0.0, le=100.0)
+    sustained_stream_gbps: float = Field(default=0.0, ge=0.0)
+
+    @field_validator(
+        "capture_fps",
+        "shutter_angle_deg",
+        "exposure_us",
+        "ram_buffer_gb",
+        "burst_duration_sec",
+        "raw_data_rate_gbps",
+        "max_ram_record_sec",
+        "playback_dilation_x",
+        "pre_trigger_pct",
+        "sustained_stream_gbps",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("editorial_fps", "resolution_w", "resolution_h", "bit_depth", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class FlickerThermalSafetySpec(BaseModel):
+    ballast_type: LightingBallastTypeEnum = LightingBallastTypeEnum.DC_FLICKER_FREE_LED
+    mains_hz: float = Field(default=60.0, gt=0.0)
+    pwm_freq_hz: float = Field(default=25000.0, gt=0.0)
+    flicker_modulation_pct: float = Field(default=0.1, ge=0.0)
+    flicker_free_ok: bool = True
+    required_lux: float = Field(default=24000.0, ge=0.0)
+    luminous_efficacy_lm_w: float = Field(default=95.0, gt=0.0)
+    radiant_irradiance_w_m2: float = Field(default=252.63, ge=0.0)
+    dwell_seconds: float = Field(default=12.0, ge=0.0)
+    subject_temp_rise_c: float = Field(default=0.22, ge=0.0)
+    max_safe_temp_rise_c: float = Field(default=4.0, gt=0.0)
+    thermal_safe_ok: bool = True
+
+    @field_validator(
+        "mains_hz",
+        "pwm_freq_hz",
+        "flicker_modulation_pct",
+        "required_lux",
+        "luminous_efficacy_lm_w",
+        "radiant_irradiance_w_m2",
+        "dwell_seconds",
+        "subject_temp_rise_c",
+        "max_safe_temp_rise_c",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class SceneHighSpeedTabletopSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    camera_system: HighSpeedCameraSystemEnum = HighSpeedCameraSystemEnum.PHANTOM_FLEX4K
+    burst: HighSpeedBurstSpec = Field(default_factory=HighSpeedBurstSpec)
+    macro_optics: MacroOpticsBellowsSpec = Field(default_factory=MacroOpticsBellowsSpec)
+    flicker_thermal: FlickerThermalSafetySpec = Field(default_factory=FlickerThermalSafetySpec)
+    total_light_loss_stops: float = Field(default=6.55, ge=0.0)
+    clearance_status: HighSpeedClearanceStatusEnum = HighSpeedClearanceStatusEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("total_light_loss_stops", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("scene_index", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class MasterHighSpeedTabletopManifest(BaseModel):
+    high_speed_token: str = "HS-DEFAULT"
+    project_title: str = ""
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    primary_camera_system: HighSpeedCameraSystemEnum = HighSpeedCameraSystemEnum.PHANTOM_FLEX4K
+    peak_capture_fps: float = Field(default=1000.0, gt=0.0)
+    max_light_loss_stops: float = Field(default=6.55, ge=0.0)
+    max_flicker_modulation_pct: float = Field(default=0.1, ge=0.0)
+    max_subject_temp_rise_c: float = Field(default=0.22, ge=0.0)
+    total_burst_offload_gb: float = Field(default=26.54, ge=0.0)
+    all_flicker_free: bool = True
+    all_thermal_safe: bool = True
+    high_speed_cleared: bool = True
+    open_high_speed_holds: int = Field(default=0, ge=0)
+    clearance_status: HighSpeedClearanceStatusEnum = HighSpeedClearanceStatusEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    scene_specs: List[SceneHighSpeedTabletopSpec] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "peak_capture_fps",
+        "max_light_loss_stops",
+        "max_flicker_modulation_pct",
+        "max_subject_temp_rise_c",
+        "total_burst_offload_gb",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("open_high_speed_holds", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+# PM-FEAT-072: Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration
+class VideoTransportProtocolEnum(str, Enum):
+    SDI_12G_ST2082 = "sdi_12g_st2082"
+    SDI_6G_ST2081 = "sdi_6g_st2081"
+    SDI_3G_ST424 = "sdi_3g_st424"
+    SMPTE_ST2110_20_IP = "smpte_st2110_20_ip"
+    SMPTE_311M_FIBER = "smpte_311m_fiber"
+    WIRELESS_ZERO_DELAY_6G = "wireless_zero_delay_6g"
+    PROXY_WIFI_HLS = "proxy_wifi_hls"
+
+
+class CoaxCableTypeEnum(str, Enum):
+    BELDEN_4794R_12G = "belden_4794r_12g"
+    BELDEN_1694A_RG6 = "belden_1694a_rg6"
+    BELDEN_1855A_MINI = "belden_1855a_mini"
+    SINGLE_MODE_OS2_FIBER = "single_mode_os2_fiber"
+    CAT6A_25GBE_DAC = "cat6a_25gbe_dac"
+    WIRELESS_RF = "wireless_rf"
+
+
+class MonitorCalibrationGradeEnum(str, Enum):
+    GRADE1_OLED_REFERENCE = "grade1_oled_reference"
+    GRADE2_CLIENT_VILLAGE = "grade2_client_village"
+    FIELD_FOCUS_7IN = "field_focus_7in"
+    WIRELESS_DIRECTOR_HANDHELD = "wireless_director_handheld"
+
+
+class VideoSignalClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    SDI_ATTENUATION_CLIFF_HOLD = "sdi_attenuation_cliff_hold"
+    ST2110_FABRIC_CONGESTION_HOLD = "st2110_fabric_congestion_hold"
+    LATENCY_BUDGET_HOLD = "latency_budget_hold"
+    MONITOR_CALIBRATION_HOLD = "monitor_calibration_hold"
+    PTP_SYNC_MISSING_HOLD = "ptp_sync_missing_hold"
+
+
+class SignalLinkSpec(BaseModel):
+    link_id: str = "LINK-01"
+    source_device: str = "A-Cam SDI Out"
+    destination_device: str = "DIT Cart Router"
+    protocol: VideoTransportProtocolEnum = VideoTransportProtocolEnum.SDI_12G_ST2082
+    cable_type: CoaxCableTypeEnum = CoaxCableTypeEnum.BELDEN_4794R_12G
+    cable_length_m: float = Field(default=45.0, ge=0.0)
+    resolution_w: int = Field(default=3840, ge=1)
+    resolution_h: int = Field(default=2160, ge=1)
+    fps: float = Field(default=24.0, gt=0.0)
+    bit_depth: int = Field(default=10, ge=8)
+    chroma_subsampling: str = "4:2:2"
+    nyquist_ghz: float = Field(default=6.0, gt=0.0)
+    insertion_loss_db: float = Field(default=0.0, ge=0.0)
+    max_safe_loss_db: float = Field(default=32.0, gt=0.0)
+    fiber_cutover_required: bool = False
+    bitrate_gbps: float = Field(default=0.0, ge=0.0)
+    fabric_capacity_gbps: float = Field(default=25.0, gt=0.0)
+    link_latency_ms: float = Field(default=12.0, ge=0.0)
+    link_cleared: bool = True
+
+    @field_validator(
+        "cable_length_m",
+        "fps",
+        "nyquist_ghz",
+        "insertion_loss_db",
+        "max_safe_loss_db",
+        "bitrate_gbps",
+        "fabric_capacity_gbps",
+        "link_latency_ms",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("resolution_w", "resolution_h", "bit_depth", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class ReferenceMonitorSpec(BaseModel):
+    monitor_id: str = "MON-DIT-01"
+    role_label: str = "DIT Grade-1 Reference OLED"
+    grade: MonitorCalibrationGradeEnum = MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE
+    panel_peak_nits: float = Field(default=1000.0, gt=0.0)
+    supports_hdr_pq: bool = True
+    calibration_age_days: int = Field(default=5, ge=0)
+    delta_e_2000: float = Field(default=0.75, ge=0.0)
+    whitepoint_duv: float = Field(default=0.0012, ge=0.0)
+    ambient_surround_nits: float = Field(default=4.0, ge=0.0)
+    lut_box_active: bool = True
+    calibration_cleared: bool = True
+
+    @field_validator(
+        "panel_peak_nits",
+        "delta_e_2000",
+        "whitepoint_duv",
+        "ambient_surround_nits",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("calibration_age_days", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class SceneVideoVillageSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    links: List[SignalLinkSpec] = Field(default_factory=list)
+    monitors: List[ReferenceMonitorSpec] = Field(default_factory=list)
+    max_insertion_loss_db: float = Field(default=0.0, ge=0.0)
+    total_st2110_bitrate_gbps: float = Field(default=0.0, ge=0.0)
+    fabric_utilization_pct: float = Field(default=0.0, ge=0.0)
+    max_glass_to_glass_ms: float = Field(default=0.0, ge=0.0)
+    max_monitor_delta_e: float = Field(default=0.0, ge=0.0)
+    ptp_st2059_required: bool = False
+    ptp_st2059_locked: bool = True
+    clearance_status: VideoSignalClearanceEnum = VideoSignalClearanceEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "max_insertion_loss_db",
+        "total_st2110_bitrate_gbps",
+        "fabric_utilization_pct",
+        "max_glass_to_glass_ms",
+        "max_monitor_delta_e",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("scene_index", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class MasterVideoVillageManifest(BaseModel):
+    video_village_token: str = "VV-DEFAULT"
+    project_title: str = ""
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    total_signal_links: int = Field(default=0, ge=0)
+    total_reference_monitors: int = Field(default=0, ge=0)
+    max_sdi_loss_db: float = Field(default=0.0, ge=0.0)
+    peak_st2110_utilization_pct: float = Field(default=0.0, ge=0.0)
+    max_latency_ms: float = Field(default=0.0, ge=0.0)
+    max_monitor_delta_e: float = Field(default=0.0, ge=0.0)
+    all_monitors_calibrated: bool = True
+    video_village_cleared: bool = True
+    open_signal_holds: int = Field(default=0, ge=0)
+    clearance_status: VideoSignalClearanceEnum = VideoSignalClearanceEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    scene_specs: List[SceneVideoVillageSpec] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "max_sdi_loss_db",
+        "peak_st2110_utilization_pct",
+        "max_latency_ms",
+        "max_monitor_delta_e",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("total_signal_links", "total_reference_monitors", "open_signal_holds", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -7219,6 +7593,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("mocap_capture_spec", "mocap_capture"),
         description="Scene motion capture volume calibration, skeletal retargeting & HMC ergonomics spec (PM-FEAT-070)"
+    )
+    high_speed_tabletop_spec: Optional[SceneHighSpeedTabletopSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("high_speed_tabletop_spec", "high_speed_spec"),
+        description="Scene high-speed tabletop burst, macro bellows optics & flicker/thermal safety spec (PM-FEAT-071)"
+    )
+    video_village_spec: Optional[SceneVideoVillageSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("video_village_spec", "signal_routing_spec"),
+        description="Scene video village 12G-SDI / ST 2110 routing & reference monitor calibration spec (PM-FEAT-072)"
     )
 
     @model_validator(mode="before")
@@ -7898,6 +8282,22 @@ class ScenePromptSpec(BaseModel):
     def mocap_capture(self, value: Optional[SceneMocapCaptureSpec]) -> None:
         self.mocap_capture_spec = value
 
+    @property
+    def high_speed_spec(self) -> Optional[SceneHighSpeedTabletopSpec]:
+        return self.high_speed_tabletop_spec
+
+    @high_speed_spec.setter
+    def high_speed_spec(self, value: Optional[SceneHighSpeedTabletopSpec]) -> None:
+        self.high_speed_tabletop_spec = value
+
+    @property
+    def signal_routing_spec(self) -> Optional[SceneVideoVillageSpec]:
+        return self.video_village_spec
+
+    @signal_routing_spec.setter
+    def signal_routing_spec(self, value: Optional[SceneVideoVillageSpec]) -> None:
+        self.video_village_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -8018,6 +8418,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "mocap_capture":
             super().__setattr__("mocap_capture_spec", value)
+            return
+        if name == "high_speed_spec":
+            super().__setattr__("high_speed_tabletop_spec", value)
+            return
+        if name == "signal_routing_spec":
+            super().__setattr__("video_village_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -8491,6 +8897,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_mocap_capture", "mocap_capture", "mocap_capture_manifest"),
         description="Master Motion Capture Volume Calibration, Skeletal Retargeting & Facial Rig Manifest (PM-FEAT-070)"
     )
+    master_high_speed_tabletop: Optional[MasterHighSpeedTabletopManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_high_speed_tabletop", "high_speed_tabletop", "high_speed_manifest"),
+        description="Master High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Manifest (PM-FEAT-071)"
+    )
+    master_video_village: Optional[MasterVideoVillageManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_video_village", "video_village", "signal_topology_manifest"),
+        description="Master Video Village Signal Topology, 12G-SDI / ST 2110 IP Routing & Reference Monitor Calibration Manifest (PM-FEAT-072)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -8756,6 +9172,10 @@ class MasterProductionBible(BaseModel):
             "rf_spectrum_manifest": "master_rf_spectrum",
             "mocap_capture": "master_mocap_capture",
             "mocap_capture_manifest": "master_mocap_capture",
+            "high_speed_tabletop": "master_high_speed_tabletop",
+            "high_speed_manifest": "master_high_speed_tabletop",
+            "video_village": "master_video_village",
+            "signal_topology_manifest": "master_video_village",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -9399,6 +9819,38 @@ class MasterProductionBible(BaseModel):
     def mocap_capture_manifest(self, value: Optional[MasterMocapCaptureManifest]) -> None:
         super().__setattr__("master_mocap_capture", value)
 
+    @property
+    def high_speed_tabletop(self) -> Optional[MasterHighSpeedTabletopManifest]:
+        return self.master_high_speed_tabletop
+
+    @high_speed_tabletop.setter
+    def high_speed_tabletop(self, value: Optional[MasterHighSpeedTabletopManifest]) -> None:
+        super().__setattr__("master_high_speed_tabletop", value)
+
+    @property
+    def high_speed_manifest(self) -> Optional[MasterHighSpeedTabletopManifest]:
+        return self.master_high_speed_tabletop
+
+    @high_speed_manifest.setter
+    def high_speed_manifest(self, value: Optional[MasterHighSpeedTabletopManifest]) -> None:
+        super().__setattr__("master_high_speed_tabletop", value)
+
+    @property
+    def video_village(self) -> Optional[MasterVideoVillageManifest]:
+        return self.master_video_village
+
+    @video_village.setter
+    def video_village(self, value: Optional[MasterVideoVillageManifest]) -> None:
+        super().__setattr__("master_video_village", value)
+
+    @property
+    def signal_topology_manifest(self) -> Optional[MasterVideoVillageManifest]:
+        return self.master_video_village
+
+    @signal_topology_manifest.setter
+    def signal_topology_manifest(self, value: Optional[MasterVideoVillageManifest]) -> None:
+        super().__setattr__("master_video_village", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -9476,6 +9928,8 @@ class AuditResult(BaseModel):
     meteorological_forecast_compliant: bool = True
     rf_spectrum_compliant: bool = True
     mocap_volume_compliant: bool = True
+    high_speed_tabletop_compliant: bool = True
+    video_village_compliant: bool = True
     pii_spi_compliant: bool = True
 
     @property
@@ -9513,6 +9967,12 @@ class AuditResult(BaseModel):
             },
             "mocap_volume_compliant": {
                 "passed": self.mocap_volume_compliant,
+            },
+            "high_speed_tabletop_compliant": {
+                "passed": self.high_speed_tabletop_compliant,
+            },
+            "video_village_compliant": {
+                "passed": self.video_village_compliant,
             },
             "pii_spi_compliant": {
                 "passed": self.pii_spi_compliant,
@@ -10221,6 +10681,24 @@ __all__ = [
     "SkeletalRetargetSpec",
     "SceneMocapCaptureSpec",
     "MasterMocapCaptureManifest",
+    # PM-FEAT-071: High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine
+    "HighSpeedCameraSystemEnum",
+    "LightingBallastTypeEnum",
+    "HighSpeedClearanceStatusEnum",
+    "MacroOpticsBellowsSpec",
+    "HighSpeedBurstSpec",
+    "FlickerThermalSafetySpec",
+    "SceneHighSpeedTabletopSpec",
+    "MasterHighSpeedTabletopManifest",
+    # PM-FEAT-072: Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration
+    "VideoTransportProtocolEnum",
+    "CoaxCableTypeEnum",
+    "MonitorCalibrationGradeEnum",
+    "VideoSignalClearanceEnum",
+    "SignalLinkSpec",
+    "ReferenceMonitorSpec",
+    "SceneVideoVillageSpec",
+    "MasterVideoVillageManifest",
     "load_bible_from_json",
 ]
 

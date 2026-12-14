@@ -74,6 +74,8 @@ from omni_director.presets import (
     get_domain_meteorological_profile,
     get_domain_rf_spectrum_profile,
     get_domain_mocap_volume_profile,
+    get_domain_high_speed_tabletop_profile,
+    get_domain_video_village_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
@@ -166,7 +168,7 @@ def _v231_int_or_fail(val: Any, fail_default: int) -> int:
 
 
 def _is_mode_b_str(raw_mode: Any) -> bool:
-    """Exact Mode B parser avoiding substring false positives (e.g. 'hybrid')."""
+    """Exact Mode B parser avoiding substring false positives (e.g. 'hybrid', 'storyboard_mode_a')."""
     if raw_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
         return True
     mode_str = str(getattr(raw_mode, "value", raw_mode) or "A").strip().upper()
@@ -175,7 +177,354 @@ def _is_mode_b_str(raw_mode: Any) -> bool:
         or "MODE B" in mode_str
         or "MODE_B" in mode_str
         or "CONTINUOUS" in mode_str
+        or "EXTENSION" in mode_str
+        or "ONER" in mode_str
     )
+
+
+def _audit_v236_high_speed_invariants(hs_spec: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed invariant audit for PM-FEAT-071 MasterHighSpeedTabletopManifest (recomputes raw physics)."""
+    from omni_director.tools.high_speed_tabletop import (
+        compute_cinemag_ram_record_sec,
+        compute_flicker_modulation_pct,
+        compute_subject_temp_rise_c,
+    )
+
+    issues: List[str] = []
+    hs_scs = list(getattr(hs_spec, "scene_specs", None) or [])
+    hs_clr = bool(getattr(hs_spec, "high_speed_cleared", False))
+    hs_flicker_ok = bool(getattr(hs_spec, "all_flicker_free", False))
+    hs_thermal_ok = bool(getattr(hs_spec, "all_thermal_safe", False))
+    hs_holds = _v231_int_or_fail(getattr(hs_spec, "open_high_speed_holds", None), 99)
+    hs_peak_fps = _v231_float_or_fail(getattr(hs_spec, "peak_capture_fps", None), -1.0)
+    hs_max_flicker = _v231_float_or_fail(getattr(hs_spec, "max_flicker_modulation_pct", None), 99.0)
+    hs_max_temp = _v231_float_or_fail(getattr(hs_spec, "max_subject_temp_rise_c", None), 99.0)
+    hs_max_loss = _v231_float_or_fail(getattr(hs_spec, "max_light_loss_stops", None), -1.0)
+    hs_offload = _v231_float_or_fail(getattr(hs_spec, "total_burst_offload_gb", None), -1.0)
+    flicker_cap = 1.0 if is_mode_b else 3.0
+
+    if not hs_scs:
+        issues.append("scene_specs is empty")
+    if not hs_clr:
+        issues.append("high_speed_cleared=False")
+    if not hs_flicker_ok:
+        issues.append("all_flicker_free=False")
+    if not hs_thermal_ok:
+        issues.append("all_thermal_safe=False")
+    if hs_holds != 0:
+        issues.append(f"open_high_speed_holds={hs_holds}")
+    if hs_peak_fps <= 0.0:
+        issues.append(f"peak_capture_fps={hs_peak_fps:.2f} invalid")
+    if hs_max_flicker < 0.0 or hs_max_flicker > flicker_cap + 1e-6:
+        issues.append(f"max_flicker={hs_max_flicker:.3f}%>{flicker_cap:.1f}%")
+    if hs_max_temp < 0.0 or hs_max_loss < 0.0 or hs_offload < 0.0:
+        issues.append(f"negative/non-finite metrics (temp={hs_max_temp:.3f}, loss={hs_max_loss:.2f}, offload={hs_offload:.2f})")
+
+    cum_temp = 0.0
+    min_safe_cap = 999.0
+    live_max_flicker = 0.0
+    live_max_temp = 0.0
+    for s in hs_scs:
+        s_idx = getattr(s, "scene_index", "?")
+        ft = getattr(s, "flicker_thermal", None)
+        burst = getattr(s, "burst", None)
+        if ft is None or burst is None:
+            issues.append(f"Scene {s_idx} missing burst or flicker_thermal")
+            continue
+        bal = str(getattr(getattr(ft, "ballast_type", None), "value", getattr(ft, "ballast_type", "")) or "").strip().lower()
+        if is_mode_b and bal in ("ac_magnetic_60hz", "low_freq_pwm_led"):
+            issues.append(f"Scene {s_idx} Mode B forbids ballast '{bal}'")
+        live_fl = compute_flicker_modulation_pct(
+            getattr(ft, "ballast_type", None),
+            getattr(burst, "capture_fps", None),
+            getattr(burst, "shutter_angle_deg", None),
+            getattr(ft, "mains_hz", None),
+            getattr(ft, "pwm_freq_hz", None),
+        )
+        cached_fl = _v231_float_or_fail(getattr(ft, "flicker_modulation_pct", None), 99.0)
+        eff_fl = max(live_fl, cached_fl) if cached_fl >= 0.0 else 99.0
+        live_max_flicker = max(live_max_flicker, eff_fl)
+        if eff_fl < 0.0 or eff_fl > flicker_cap + 1e-6 or not bool(getattr(ft, "flicker_free_ok", True)):
+            issues.append(f"Scene {s_idx} flicker={eff_fl:.3f}%>{flicker_cap:.1f}%")
+        _, live_t = compute_subject_temp_rise_c(
+            getattr(ft, "required_lux", None),
+            getattr(ft, "luminous_efficacy_lm_w", None),
+            getattr(ft, "dwell_seconds", None),
+        )
+        cached_t = _v231_float_or_fail(getattr(ft, "subject_temp_rise_c", None), 99.0)
+        eff_t = max(live_t, cached_t) if cached_t >= 0.0 else 99.0
+        live_max_temp = max(live_max_temp, eff_t)
+        s_cap = _v231_float_or_fail(getattr(ft, "max_safe_temp_rise_c", None), 0.0)
+        if s_cap <= 0.0 or eff_t < 0.0 or eff_t > s_cap + 1e-6 or not bool(getattr(ft, "thermal_safe_ok", True)):
+            issues.append(f"Scene {s_idx} temp_rise={eff_t:.3f}C>{s_cap:.2f}C")
+        cum_temp += max(0.0, eff_t)
+        min_safe_cap = min(min_safe_cap, s_cap)
+
+        live_raw_gbps, live_max_ram = compute_cinemag_ram_record_sec(
+            getattr(burst, "ram_buffer_gb", None),
+            getattr(burst, "resolution_w", None),
+            getattr(burst, "resolution_h", None),
+            getattr(burst, "bit_depth", None),
+            getattr(burst, "capture_fps", None),
+        )
+        cached_raw_gbps = _v231_float_or_fail(getattr(burst, "raw_data_rate_gbps", None), 999.0)
+        cached_max_ram = _v231_float_or_fail(getattr(burst, "max_ram_record_sec", None), 0.0)
+        raw_gbps = max(live_raw_gbps, cached_raw_gbps) if cached_raw_gbps >= 0.0 else 999.0
+        max_ram = min(live_max_ram, cached_max_ram) if cached_max_ram >= 0.0 else 0.0
+        sust_gbps = _v231_float_or_fail(getattr(burst, "sustained_stream_gbps", None), -1.0)
+        burst_s = _v231_float_or_fail(getattr(burst, "burst_duration_sec", None), 99.0)
+        w_val = _v231_int_or_fail(getattr(burst, "resolution_w", None), 0)
+        h_val = _v231_int_or_fail(getattr(burst, "resolution_h", None), 0)
+        bd_val = _v231_int_or_fail(getattr(burst, "bit_depth", None), 0)
+        fps_val = _v231_float_or_fail(getattr(burst, "capture_fps", None), 0.0)
+        unrounded_raw = (
+            (float(w_val) * float(h_val) * float(bd_val) * float(fps_val)) / 1e9
+            if (w_val > 0 and h_val > 0 and bd_val > 0 and fps_val > 0.0 and raw_gbps < 999.0)
+            else 999.0
+        )
+        stream_ok = (
+            sust_gbps > 0.0
+            and raw_gbps < 999.0
+            and unrounded_raw > 0.0
+            and sust_gbps >= max(raw_gbps, unrounded_raw) - 1e-6
+        )
+        if not stream_ok and max_ram < burst_s * 1.25 - 1e-6:
+            issues.append(f"Scene {s_idx} CineMag RAM {max_ram:.2f}s<1.25x burst ({burst_s * 1.25:.2f}s)")
+
+    if is_mode_b and hs_scs and (cum_temp > min_safe_cap + 1e-6 or hs_max_temp > min_safe_cap + 1e-6):
+        issues.append(f"Mode B cumulative temp_rise={cum_temp:.3f}C>{min_safe_cap:.2f}C")
+
+    cam_str = str(
+        getattr(
+            getattr(hs_spec, "primary_camera_system", None),
+            "value",
+            getattr(hs_spec, "primary_camera_system", ""),
+        )
+        or ""
+    ).strip().lower()
+    metrics = {
+        "scenes": len(hs_scs),
+        "primary_camera_system": cam_str,
+        "peak_capture_fps": hs_peak_fps,
+        "max_light_loss_stops": hs_max_loss,
+        "max_flicker_modulation_pct": max(hs_max_flicker, live_max_flicker),
+        "flicker_cap": flicker_cap,
+        "max_subject_temp_rise_c": max(hs_max_temp, live_max_temp),
+        "cumulative_temp_rise_c": round(cum_temp, 4),
+        "min_safe_temp_cap_c": min_safe_cap if hs_scs else 0.0,
+        "total_burst_offload_gb": hs_offload,
+        "open_high_speed_holds": hs_holds,
+        "high_speed_cleared": hs_clr,
+    }
+    return issues, metrics
+
+
+def _audit_v236_video_village_invariants(vv_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed invariant audit for PM-FEAT-072 MasterVideoVillageManifest (recomputes raw physics)."""
+    from omni_director.tools.video_village_signal import (
+        _bible_requires_hdr_pq,
+        compute_sdi_insertion_loss_db,
+        compute_st2110_bitrate_gbps,
+    )
+
+    issues: List[str] = []
+    vv_scs = list(getattr(vv_spec, "scene_specs", None) or [])
+    vv_clr = bool(getattr(vv_spec, "video_village_cleared", False))
+    vv_mons_cal = bool(getattr(vv_spec, "all_monitors_calibrated", False))
+    vv_links_cnt = _v231_int_or_fail(getattr(vv_spec, "total_signal_links", None), -1)
+    vv_mons_cnt = _v231_int_or_fail(getattr(vv_spec, "total_reference_monitors", None), -1)
+    vv_holds = _v231_int_or_fail(getattr(vv_spec, "open_signal_holds", None), 99)
+    vv_sdi_loss = _v231_float_or_fail(getattr(vv_spec, "max_sdi_loss_db", None), 99.0)
+    vv_util = _v231_float_or_fail(getattr(vv_spec, "peak_st2110_utilization_pct", None), 999.0)
+    vv_lat = _v231_float_or_fail(getattr(vv_spec, "max_latency_ms", None), 999.0)
+    vv_de = _v231_float_or_fail(getattr(vv_spec, "max_monitor_delta_e", None), 99.0)
+    lat_cap = 41.7 if is_mode_b else 83.3
+    util_cap = 70.0 if is_mode_b else 80.0
+    hdr_pq_req = _bible_requires_hdr_pq(bible) if bible is not None else False
+    wired_protos = (
+        "sdi_12g_st2082",
+        "sdi_6g_st2081",
+        "sdi_3g_st424",
+        "smpte_311m_fiber",
+        "smpte_st2110_20_ip",
+    )
+
+    if not vv_scs:
+        issues.append("scene_specs is empty")
+    if not vv_clr:
+        issues.append("video_village_cleared=False")
+    if not vv_mons_cal:
+        issues.append("all_monitors_calibrated=False")
+    if vv_links_cnt <= 0:
+        issues.append(f"total_signal_links={vv_links_cnt}")
+    if vv_mons_cnt <= 0:
+        issues.append(f"total_reference_monitors={vv_mons_cnt}")
+    if vv_holds != 0:
+        issues.append(f"open_signal_holds={vv_holds}")
+    if vv_sdi_loss < 0.0 or vv_sdi_loss > 32.0 + 1e-6:
+        issues.append(f"max_sdi_loss_db={vv_sdi_loss:.2f}dB>32.0dB")
+    if vv_util < 0.0 or vv_util > util_cap + 1e-6:
+        issues.append(f"peak_st2110_utilization_pct={vv_util:.1f}%>{util_cap:.1f}%")
+    if vv_lat < 0.0 or vv_lat > lat_cap + 1e-6:
+        issues.append(f"max_latency_ms={vv_lat:.1f}ms>{lat_cap:.1f}ms")
+    if vv_de < 0.0:
+        issues.append(f"max_monitor_delta_e={vv_de:.2f} invalid")
+
+    rf_master = getattr(bible, "master_rf_spectrum", None) if bible is not None else None
+    rf_master_sync = (
+        str(getattr(getattr(rf_master, "sync_source", None), "value", getattr(rf_master, "sync_source", "")) or "").strip().lower()
+        if rf_master is not None
+        else ""
+    )
+    live_max_sdi_loss = 0.0
+    live_peak_util = 0.0
+    live_max_lat = 0.0
+    live_max_de = 0.0
+    for s in vv_scs:
+        s_idx = _v231_int_or_fail(getattr(s, "scene_index", None), 0)
+        sc_links = list(getattr(s, "links", None) or [])
+        sc_mons = list(getattr(s, "monitors", None) or [])
+        if not sc_links:
+            issues.append(f"Scene {s_idx} has zero signal links")
+        if not sc_mons:
+            issues.append(f"Scene {s_idx} has zero reference monitors")
+        has_focus = any(
+            str(getattr(getattr(m, "grade", None), "value", getattr(m, "grade", "")) or "").strip().lower() == "field_focus_7in"
+            for m in sc_mons
+        )
+        st2110_lks = []
+        for lk in sc_links:
+            proto = str(getattr(getattr(lk, "protocol", None), "value", getattr(lk, "protocol", "")) or "").strip().lower()
+            live_loss = compute_sdi_insertion_loss_db(
+                getattr(lk, "cable_type", None),
+                getattr(lk, "cable_length_m", None),
+                getattr(lk, "protocol", None),
+            )
+            cached_loss = _v231_float_or_fail(getattr(lk, "insertion_loss_db", None), 99.0)
+            max_safe = min(_v231_float_or_fail(getattr(lk, "max_safe_loss_db", 32.0), 32.0), 32.0)
+            if proto in wired_protos:
+                eff_loss = max(live_loss, cached_loss) if cached_loss >= 0.0 else 99.0
+                live_max_sdi_loss = max(live_max_sdi_loss, eff_loss)
+                if eff_loss < 0.0 or eff_loss > max_safe + 1e-6:
+                    issues.append(f"Scene {s_idx} {getattr(lk, 'link_id', 'link')} wired loss={eff_loss:.2f}dB>{max_safe:.1f}dB")
+            if proto == "smpte_st2110_20_ip":
+                st2110_lks.append(lk)
+            l_lat = _v231_float_or_fail(getattr(lk, "link_latency_ms", None), 999.0)
+            live_max_lat = max(live_max_lat, l_lat)
+            if l_lat < 0.0 or l_lat > lat_cap + 1e-6:
+                issues.append(f"Scene {s_idx} {getattr(lk, 'link_id', 'link')} latency={l_lat:.1f}ms>{lat_cap:.1f}ms")
+            if proto == "proxy_wifi_hls" and (
+                is_mode_b or has_focus or "focus" in str(getattr(lk, "destination_device", "") or "").lower()
+            ):
+                issues.append(f"Scene {s_idx} {getattr(lk, 'link_id', 'link')} forbids proxy_wifi_hls")
+        if st2110_lks:
+            live_tot_gbps = sum(
+                compute_st2110_bitrate_gbps(
+                    getattr(lk, "resolution_w", None),
+                    getattr(lk, "resolution_h", None),
+                    getattr(lk, "fps", None),
+                    getattr(lk, "bit_depth", None),
+                    getattr(lk, "chroma_subsampling", None),
+                )
+                for lk in st2110_lks
+            )
+            min_fab_cap = min(
+                _v231_float_or_fail(getattr(lk, "fabric_capacity_gbps", None), 0.0)
+                for lk in st2110_lks
+            )
+            if min_fab_cap <= 0.0:
+                issues.append(f"Scene {s_idx} ST 2110 invalid fabric_capacity_gbps={min_fab_cap}")
+            else:
+                live_util = (live_tot_gbps / min_fab_cap) * 100.0
+                live_peak_util = max(live_peak_util, live_util)
+                if live_util > util_cap + 1e-6:
+                    issues.append(f"Scene {s_idx} ST 2110 fabric util={live_util:.2f}%>{util_cap:.1f}%")
+        if st2110_lks or bool(getattr(s, "ptp_st2059_required", False)):
+            if not bool(getattr(s, "ptp_st2059_locked", False)):
+                issues.append(f"Scene {s_idx} ST 2110 missing ptp_st2059_locked")
+            elif rf_master is not None:
+                sc_gl = None
+                for b_sc in list(getattr(bible, "scenes", None) or []):
+                    if _v231_int_or_fail(getattr(b_sc, "scene_index", None), -1) == s_idx:
+                        b_rf = getattr(b_sc, "rf_spectrum_spec", None)
+                        if b_rf is not None:
+                            sc_gl = getattr(b_rf, "genlock", None)
+                        break
+                if sc_gl is not None:
+                    sc_sync = str(getattr(getattr(sc_gl, "sync_source", None), "value", getattr(sc_gl, "sync_source", "")) or "").strip().lower()
+                    if sc_sync != "ptp_ieee1588_st2059" or not bool(getattr(sc_gl, "st2059_locked", False)):
+                        issues.append(f"Scene {s_idx} ST 2110 RF genlock parity mismatch ({sc_sync})")
+                elif rf_master_sync != "ptp_ieee1588_st2059":
+                    issues.append(f"Scene {s_idx} ST 2110 master_rf_spectrum sync mismatch ({rf_master_sync})")
+        for mon in sc_mons:
+            mon_id = getattr(mon, "monitor_id", "mon")
+            grade_str = str(getattr(getattr(mon, "grade", None), "value", getattr(mon, "grade", "")) or "").strip().lower()
+            if not bool(getattr(mon, "calibration_cleared", False)):
+                issues.append(f"Scene {s_idx} {mon_id} calibration_cleared=False")
+            if grade_str == "grade1_oled_reference":
+                max_age = 7 if is_mode_b else 14
+                max_de_lim = 1.0
+                max_duv = 0.0020
+                max_amb = 5.0
+                if not bool(getattr(mon, "lut_box_active", False)):
+                    issues.append(f"Scene {s_idx} Grade-1 {mon_id} lut_box_active=False")
+                if hdr_pq_req:
+                    peak_nits = _v231_float_or_fail(getattr(mon, "panel_peak_nits", None), 0.0)
+                    if not bool(getattr(mon, "supports_hdr_pq", False)) or peak_nits < 600.0:
+                        issues.append(f"Scene {s_idx} Grade-1 {mon_id} lacks HDR PQ >= 600 nits ({peak_nits:.0f})")
+            elif grade_str == "grade2_client_village":
+                max_age = 14 if is_mode_b else 30
+                max_de_lim = 1.5 if is_mode_b else 2.0
+                max_duv = 0.0030
+                max_amb = 15.0
+            else:
+                max_age = 30
+                max_de_lim = 3.0
+                max_duv = 0.0040
+                max_amb = 50.0
+            m_age = _v231_int_or_fail(getattr(mon, "calibration_age_days", None), 999)
+            m_de = _v231_float_or_fail(getattr(mon, "delta_e_2000", None), 99.0)
+            m_duv = _v231_float_or_fail(getattr(mon, "whitepoint_duv", None), 99.0)
+            m_amb = _v231_float_or_fail(getattr(mon, "ambient_surround_nits", None), 999.0)
+            live_max_de = max(live_max_de, m_de)
+            if m_age < 0 or m_age > max_age:
+                issues.append(f"Scene {s_idx} {mon_id} calibration_age_days={m_age}>{max_age}")
+            if m_de < 0.0 or m_de > max_de_lim + 1e-6:
+                issues.append(f"Scene {s_idx} {mon_id} delta_e_2000={m_de:.2f}>{max_de_lim:.2f}")
+            if m_duv < 0.0 or m_duv > max_duv + 1e-6:
+                issues.append(f"Scene {s_idx} {mon_id} whitepoint_duv={m_duv:.4f}>{max_duv:.4f}")
+            if m_amb < 0.0 or m_amb > max_amb + 1e-6:
+                issues.append(f"Scene {s_idx} {mon_id} ambient_surround_nits={m_amb:.1f}>{max_amb:.1f}")
+
+    metrics = {
+        "scenes": len(vv_scs),
+        "total_signal_links": vv_links_cnt,
+        "total_reference_monitors": vv_mons_cnt,
+        "max_sdi_loss_db": max(vv_sdi_loss, live_max_sdi_loss),
+        "peak_st2110_utilization_pct": max(vv_util, live_peak_util),
+        "util_cap": util_cap,
+        "max_latency_ms": max(vv_lat, live_max_lat),
+        "lat_cap": lat_cap,
+        "max_monitor_delta_e": max(vv_de, live_max_de),
+        "all_monitors_calibrated": vv_mons_cal,
+        "open_signal_holds": vv_holds,
+        "video_village_cleared": vv_clr,
+    }
+    return issues, metrics
+
+
+_V236_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
+    "CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD": (
+        "Switch high-speed ballasts to DC_FLICKER_FREE_LED or HIGH_SPEED_HMI_1000HZ (banning ac_magnetic_60hz & "
+        "low_freq_pwm_led in Mode B), maintain >=1.25x CineMag RAM headroom (or sustained stream), keep flicker <=1.0% "
+        "(Mode B)/3.0% (Mode A), and enforce cumulative thermal rise <= safe subject cap."
+    ),
+    "CHK-31-VIDEO-VILLAGE-GENLOCK-HDR": (
+        "Cut over >32.0 dB coaxial SDI runs to SMPTE 311M OS2 fiber, align ST 2110-20 fabric utilization <=70% (Mode B)/80% "
+        "(Mode A) with IEEE 1588 PTP (ST 2059) grandmaster parity against master_rf_spectrum, ban proxy_wifi_hls in Mode B, "
+        "and calibrate Grade-1 HDR PQ OLED reference monitors."
+    ),
+}
 
 try:
     from google.adk.agents import BaseAgent
@@ -198,7 +547,7 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.35.0.
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.36.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -297,6 +646,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v235", "animatic_hotkeys_rf_mocap", (
         ("Shift+F7", r"""e\.shiftKey[\s\S]{0,160}toggleV235RfSpectrumHUD""", "RF Spectrum Coordination & Genlock Sync HUD"),
         ("Shift+F8", r"""e\.shiftKey[\s\S]{0,160}toggleV235MocapVolumeHUD""", "Motion Capture Volume & Retargeting QA HUD"),
+    )),
+    ("v236", "animatic_hotkeys_high_speed_video_village", (
+        ("Shift+F3", r"""e\.shiftKey[\s\S]{0,160}toggleV236HighSpeedTabletopHUD""", "High-Speed Tabletop & Macro Bellows HUD"),
+        ("Shift+F9", r"""e\.shiftKey[\s\S]{0,160}toggleV236VideoVillageSignalHUD""", "Video Village Signal Topology & Monitor Cal HUD"),
     )),
 )
 
@@ -2567,6 +2920,86 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v235.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-071",
+                title="High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine",
+                problem_statement=(
+                    f"Tabletop cinematographers, Phantom/HFR technicians, gaffers, and food/beauty stylists{project_ctx} "
+                    "lack a deterministic macro bellows effective T-stop & photometric light-loss calculator, CineMag RAM "
+                    "burst duration & 1.25x headroom/offload verifier, high-speed ballast/PWM flicker modulation analyzer "
+                    "(<=1.0% Mode B / <=3.0% Mode A), and radiometric subject irradiance & cumulative Mode B thermal-melt gate."
+                ),
+                proposed_solution=(
+                    "Implement HighSpeedCameraSystemEnum, LightingBallastTypeEnum, HighSpeedClearanceStatusEnum, "
+                    "MacroOpticsBellowsSpec, HighSpeedBurstSpec, FlickerThermalSafetySpec, SceneHighSpeedTabletopSpec, "
+                    "and MasterHighSpeedTabletopManifest schemas (master_high_speed_tabletop / scene.high_speed_tabletop_spec); "
+                    "omni_director.tools.high_speed_tabletop (compute_macro_bellows_optics, compute_cinemag_ram_record_sec, "
+                    "compute_flicker_modulation_pct, compute_subject_temp_rise_c, evaluate_scene_high_speed_tabletop, "
+                    "compile_high_speed_tabletop_manifest, export_high_speed_tabletop_bundle exporting "
+                    "high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, "
+                    "and tabletop_high_speed_brief.md); 6-domain calibration via get_domain_high_speed_tabletop_profile(); "
+                    "[HIGH_SPEED_TABLETOP: ...] prompt stripping & compliance; OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD; "
+                    "and the Dark-Room Cinema Animatic v2.36.0 High-Speed Tabletop HUD (#modal-high-speed-tabletop, "
+                    "hotkey 'Shift+F3')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/high_speed_tabletop.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v236.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-072",
+                title="Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration Engine",
+                problem_statement=(
+                    f"DITs, video village engineers, 1st ACs, and colorists{project_ctx} lack a deterministic 12G/6G/3G-SDI "
+                    "coaxial insertion-loss & 32/40 dB digital-cliff fiber cutover verifier, SMPTE ST 2110-20 uncompressed IP "
+                    "bitrate & switch-fabric headroom engine, IEEE 1588 PTP (ST 2059) cross-department lock reconciler against "
+                    "RF genlock, Mode A vs Mode B glass-to-glass latency & proxy Wi-Fi gate, and Grade-1/Grade-2 HDR PQ OLED "
+                    "calibration QA ledger."
+                ),
+                proposed_solution=(
+                    "Implement VideoTransportProtocolEnum, CoaxCableTypeEnum, MonitorCalibrationGradeEnum, "
+                    "VideoSignalClearanceEnum, SignalLinkSpec, ReferenceMonitorSpec, SceneVideoVillageSpec, and "
+                    "MasterVideoVillageManifest schemas (master_video_village / scene.video_village_spec); "
+                    "omni_director.tools.video_village_signal (compute_sdi_insertion_loss_db, compute_st2110_bitrate_gbps, "
+                    "evaluate_scene_video_village, compile_video_village_manifest, export_video_village_bundle exporting "
+                    "video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, "
+                    "and dit_signal_topology_brief.md); 6-domain calibration via get_domain_video_village_profile(); "
+                    "[VIDEO_VILLAGE: ...] prompt stripping & compliance; OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR; "
+                    "and the Dark-Room Cinema Animatic v2.36.0 Video Village Signal HUD (#modal-video-village-signal, "
+                    "hotkey 'Shift+F9')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/video_village_signal.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v236.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
                     "omni_director/telemetry.py",
@@ -6712,6 +7145,183 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify High-Speed Tabletop Cinematography & Macro Bellows deliverables (PM-FEAT-071)
+            hs_candidates = [
+                "high_speed_tabletop_manifest.json",
+                "phantom_ram_trigger_schedule.csv",
+                "flicker_ballast_thermal_audit.csv",
+                "tabletop_high_speed_brief.md",
+            ]
+            hs_items = [name for name in hs_candidates if (eval_dir / name).is_file()]
+            if hs_items:
+                missing_hs = [name for name in hs_candidates if name not in hs_items]
+                hs_invalid_reasons: List[str] = []
+                if (eval_dir / "high_speed_tabletop_manifest.json").is_file():
+                    try:
+                        hs_doc = json.loads((eval_dir / "high_speed_tabletop_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(hs_doc, dict) or not hs_doc.get("scene_specs"):
+                            hs_invalid_reasons.append("high_speed_tabletop_manifest.json missing scene_specs.")
+                        else:
+                            hs_mode_b_doc = _is_mode_b_str(hs_doc.get("storytelling_mode", "A"))
+                            hs_fl_cap = 1.0 if hs_mode_b_doc else 3.0
+                            hs_fl_doc = _v231_float_or_fail(hs_doc.get("max_flicker_modulation_pct"), 99.0)
+                            hs_holds_doc = _v231_int_or_fail(hs_doc.get("open_high_speed_holds"), 99)
+                            if not bool(hs_doc.get("high_speed_cleared", False)):
+                                hs_invalid_reasons.append("high_speed_tabletop_manifest.json high_speed_cleared is False.")
+                            if not bool(hs_doc.get("all_flicker_free", False)):
+                                hs_invalid_reasons.append("high_speed_tabletop_manifest.json all_flicker_free is False.")
+                            if not bool(hs_doc.get("all_thermal_safe", False)):
+                                hs_invalid_reasons.append("high_speed_tabletop_manifest.json all_thermal_safe is False.")
+                            if hs_holds_doc != 0:
+                                hs_invalid_reasons.append(f"high_speed_tabletop_manifest.json has open holds ({hs_holds_doc}).")
+                            if hs_fl_doc < 0.0 or hs_fl_doc > hs_fl_cap + 1e-6:
+                                hs_invalid_reasons.append(
+                                    f"high_speed_tabletop_manifest.json max_flicker_modulation_pct={hs_fl_doc:.3f}% exceeds {hs_fl_cap:.1f}%."
+                                )
+                    except Exception as exc:
+                        hs_invalid_reasons.append(f"Invalid JSON in high_speed_tabletop_manifest.json: {exc}")
+                for _csv_name in ("phantom_ram_trigger_schedule.csv", "flicker_ballast_thermal_audit.csv"):
+                    if (eval_dir / _csv_name).is_file():
+                        try:
+                            csv_lines = [ln.strip() for ln in (eval_dir / _csv_name).read_text(encoding="utf-8").splitlines() if ln.strip()]
+                            if len(csv_lines) < 2:
+                                hs_invalid_reasons.append(f"{_csv_name} missing data rows.")
+                        except Exception as exc:
+                            hs_invalid_reasons.append(f"Failed reading {_csv_name}: {exc}")
+                if (eval_dir / "tabletop_high_speed_brief.md").is_file() and not (eval_dir / "tabletop_high_speed_brief.md").read_text(encoding="utf-8").strip():
+                    hs_invalid_reasons.append("tabletop_high_speed_brief.md is empty.")
+                if hs_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="high_speed_tabletop_delivery",
+                        message=" ".join(hs_invalid_reasons),
+                        suggested_fix="Regenerate High-Speed Tabletop deliverables via export_high_speed_tabletop_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_hs and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="high_speed_tabletop_delivery",
+                        message=f"Partial High-Speed Tabletop deliverables on disk ({', '.join(hs_items)}); missing: {', '.join(missing_hs)}.",
+                        suggested_fix="Run export_high_speed_tabletop_bundle() or export_all_nle_artifacts() to export all PM-FEAT-071 artifacts.",
+                        details={"high_speed_artifacts": hs_items, "missing_artifacts": missing_hs},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="high_speed_tabletop_delivery",
+                        message=f"High-Speed Tabletop & Macro Bellows deliverables verified on disk: {', '.join(hs_items)}.",
+                        details={"high_speed_artifacts": hs_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_hs = any(tok in _nle_src for tok in ("export_high_speed_tabletop_bundle", "high_speed_tabletop_manifest.json"))
+                except Exception:
+                    _nle_has_hs = False
+                if _nle_has_hs:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="high_speed_tabletop_delivery",
+                        message="NLE exports present on disk without PM-FEAT-071 High-Speed Tabletop deliverables.",
+                        suggested_fix="Run export_high_speed_tabletop_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": hs_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Video Village Signal Topology & Monitor Calibration deliverables (PM-FEAT-072)
+            vv_candidates = [
+                "video_village_signal_manifest.json",
+                "sdi_st2110_routing_matrix.csv",
+                "monitor_calibration_ledger.csv",
+                "dit_signal_topology_brief.md",
+            ]
+            vv_items = [name for name in vv_candidates if (eval_dir / name).is_file()]
+            if vv_items:
+                missing_vv = [name for name in vv_candidates if name not in vv_items]
+                vv_invalid_reasons: List[str] = []
+                if (eval_dir / "video_village_signal_manifest.json").is_file():
+                    try:
+                        vv_doc = json.loads((eval_dir / "video_village_signal_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(vv_doc, dict) or not vv_doc.get("scene_specs"):
+                            vv_invalid_reasons.append("video_village_signal_manifest.json missing scene_specs.")
+                        else:
+                            vv_mode_b_doc = _is_mode_b_str(vv_doc.get("storytelling_mode", "A"))
+                            vv_lat_cap = 41.7 if vv_mode_b_doc else 83.3
+                            vv_util_cap = 70.0 if vv_mode_b_doc else 80.0
+                            vv_loss_doc = _v231_float_or_fail(vv_doc.get("max_sdi_loss_db"), 99.0)
+                            vv_util_doc = _v231_float_or_fail(vv_doc.get("peak_st2110_utilization_pct"), 999.0)
+                            vv_lat_doc = _v231_float_or_fail(vv_doc.get("max_latency_ms"), 999.0)
+                            vv_holds_doc = _v231_int_or_fail(vv_doc.get("open_signal_holds"), 99)
+                            if not bool(vv_doc.get("video_village_cleared", False)):
+                                vv_invalid_reasons.append("video_village_signal_manifest.json video_village_cleared is False.")
+                            if not bool(vv_doc.get("all_monitors_calibrated", False)):
+                                vv_invalid_reasons.append("video_village_signal_manifest.json all_monitors_calibrated is False.")
+                            if vv_holds_doc != 0:
+                                vv_invalid_reasons.append(f"video_village_signal_manifest.json has open holds ({vv_holds_doc}).")
+                            if vv_loss_doc < 0.0 or vv_loss_doc > 32.0 + 1e-6:
+                                vv_invalid_reasons.append(f"video_village_signal_manifest.json max_sdi_loss_db={vv_loss_doc:.2f}dB > 32.0dB.")
+                            if vv_util_doc < 0.0 or vv_util_doc > vv_util_cap + 1e-6:
+                                vv_invalid_reasons.append(f"video_village_signal_manifest.json peak_st2110_utilization_pct={vv_util_doc:.1f}% > {vv_util_cap:.1f}%.")
+                            if vv_lat_doc < 0.0 or vv_lat_doc > vv_lat_cap + 1e-6:
+                                vv_invalid_reasons.append(f"video_village_signal_manifest.json max_latency_ms={vv_lat_doc:.1f}ms > {vv_lat_cap:.1f}ms.")
+                    except Exception as exc:
+                        vv_invalid_reasons.append(f"Invalid JSON in video_village_signal_manifest.json: {exc}")
+                for _csv_name in ("sdi_st2110_routing_matrix.csv", "monitor_calibration_ledger.csv"):
+                    if (eval_dir / _csv_name).is_file():
+                        try:
+                            csv_lines = [ln.strip() for ln in (eval_dir / _csv_name).read_text(encoding="utf-8").splitlines() if ln.strip()]
+                            if len(csv_lines) < 2:
+                                vv_invalid_reasons.append(f"{_csv_name} missing data rows.")
+                        except Exception as exc:
+                            vv_invalid_reasons.append(f"Failed reading {_csv_name}: {exc}")
+                if (eval_dir / "dit_signal_topology_brief.md").is_file() and not (eval_dir / "dit_signal_topology_brief.md").read_text(encoding="utf-8").strip():
+                    vv_invalid_reasons.append("dit_signal_topology_brief.md is empty.")
+                if vv_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="video_village_delivery",
+                        message=" ".join(vv_invalid_reasons),
+                        suggested_fix="Regenerate Video Village Signal deliverables via export_video_village_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_vv and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="video_village_delivery",
+                        message=f"Partial Video Village Signal deliverables on disk ({', '.join(vv_items)}); missing: {', '.join(missing_vv)}.",
+                        suggested_fix="Run export_video_village_bundle() or export_all_nle_artifacts() to export all PM-FEAT-072 artifacts.",
+                        details={"video_village_artifacts": vv_items, "missing_artifacts": missing_vv},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="video_village_delivery",
+                        message=f"Video Village Signal Topology & Monitor Cal deliverables verified on disk: {', '.join(vv_items)}.",
+                        details={"video_village_artifacts": vv_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_vv = any(tok in _nle_src for tok in ("export_video_village_bundle", "video_village_signal_manifest.json"))
+                except Exception:
+                    _nle_has_vv = False
+                if _nle_has_vv:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="video_village_delivery",
+                        message="NLE exports present on disk without PM-FEAT-072 Video Village Signal deliverables.",
+                        suggested_fix="Run export_video_village_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": vv_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -8637,6 +9247,78 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        hs_spec_fde = getattr(bible, "master_high_speed_tabletop", None)
+        if hs_spec_fde is not None:
+            hs_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            hs_issues_f, hs_m_f = _audit_v236_high_speed_invariants(hs_spec_fde, hs_mode_b_f)
+            hs_notes_f = " ".join(
+                [str(getattr(hs_spec_fde, "notes", "") or "")]
+                + [str(v) for v in list(getattr(hs_spec_fde, "violations", None) or [])]
+            )
+            hs_legacy_f = [pat.search(hs_notes_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(hs_notes_f)]
+            if hs_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{hs_legacy_f[0]}' detected in master_high_speed_tabletop.",
+                    suggested_fix="Purge all legacy model strings from master_high_speed_tabletop per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if hs_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="high_speed_tabletop_schema",
+                    message=f"MasterHighSpeedTabletopManifest failed FDE invariants: {'; '.join(hs_issues_f[:4])}.",
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"],
+                ))
+                score -= 2.0
+            elif not hs_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="high_speed_tabletop_schema",
+                    message=(
+                        f"MasterHighSpeedTabletopManifest verified (cam={hs_m_f['primary_camera_system']}, "
+                        f"fps={hs_m_f['peak_capture_fps']:.0f}, flicker={hs_m_f['max_flicker_modulation_pct']:.3f}%, "
+                        f"temp=+{hs_m_f['max_subject_temp_rise_c']:.3f}C, cleared={hs_m_f['high_speed_cleared']})."
+                    ),
+                ))
+
+        vv_spec_fde = getattr(bible, "master_video_village", None)
+        if vv_spec_fde is not None:
+            vv_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            vv_issues_f, vv_m_f = _audit_v236_video_village_invariants(vv_spec_fde, bible, vv_mode_b_f)
+            vv_notes_f = " ".join(
+                [str(getattr(vv_spec_fde, "notes", "") or "")]
+                + [str(v) for v in list(getattr(vv_spec_fde, "violations", None) or [])]
+            )
+            vv_legacy_f = [pat.search(vv_notes_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(vv_notes_f)]
+            if vv_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{vv_legacy_f[0]}' detected in master_video_village.",
+                    suggested_fix="Purge all legacy model strings from master_video_village per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if vv_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="video_village_schema",
+                    message=f"MasterVideoVillageManifest failed FDE invariants: {'; '.join(vv_issues_f[:4])}.",
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-31-VIDEO-VILLAGE-GENLOCK-HDR"],
+                ))
+                score -= 2.0
+            elif not vv_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="video_village_schema",
+                    message=(
+                        f"MasterVideoVillageManifest verified (links={vv_m_f['total_signal_links']}, "
+                        f"sdi_loss={vv_m_f['max_sdi_loss_db']:.1f}dB, st2110={vv_m_f['peak_st2110_utilization_pct']:.1f}%, "
+                        f"lat={vv_m_f['max_latency_ms']:.1f}ms, cleared={vv_m_f['video_village_cleared']})."
+                    ),
+                ))
+
         if eval_dir and (eval_dir / "telemetry.json").is_file() and (
             layers_spec_fde is not None
             or post_spec_fde is not None
@@ -8646,6 +9328,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or meteo_spec_fde is not None
             or rf_spec_fde is not None
             or mocap_spec_fde is not None
+            or hs_spec_fde is not None
+            or vv_spec_fde is not None
         ):
             try:
                 _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
@@ -8701,6 +9385,18 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "mocap_max_rmse_mm",
                     "mocap_max_foot_skate_mm",
                     "mocap_volume_cleared",
+                    "high_speed_tabletop_token",
+                    "high_speed_peak_fps",
+                    "high_speed_max_flicker_pct",
+                    "high_speed_max_temp_rise_c",
+                    "high_speed_offload_gb",
+                    "high_speed_tabletop_cleared",
+                    "video_village_token",
+                    "video_village_links_count",
+                    "video_village_max_sdi_loss_db",
+                    "video_village_st2110_util_pct",
+                    "video_village_max_latency_ms",
+                    "video_village_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -8710,8 +9406,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="v232_telemetry_safe_keys",
-                        message=f"PM-FEAT-063..070 (v2.32-v2.35) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
-                        suggested_fix="Ensure PM-FEAT-063..070 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
+                        message=f"PM-FEAT-063..072 (v2.32-v2.36) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
+                        suggested_fix="Ensure PM-FEAT-063..072 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -11873,7 +12569,141 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
-        if layers_spec_ae is not None or post_spec_ae is not None or rf_spec_ae is not None or mocap_spec_ae is not None:
+        # Verify PM-FEAT-071 (High-Speed Tabletop & Macro Bellows) & PM-FEAT-072 (Video Village Signal Topology) token stripping & schema compliance
+        v236_strip_failed: List[int] = []
+        for idx, scene in enumerate(getattr(bible, "scenes", []) or [], 1):
+            raw_p = getattr(scene, "omni_prose_prompt", "") or ""
+            clean_p = compile_clean_omni_prompt(raw_p)
+            if any(
+                tok in clean_p
+                for tok in (
+                    "[HIGH_SPEED_TABLETOP:",
+                    "[HIGH_SPEED_TABLETOP_MASTER:",
+                    "[VIDEO_VILLAGE:",
+                    "[VIDEO_VILLAGE_MASTER:",
+                )
+            ):
+                v236_strip_failed.append(idx)
+        synthetic_v236_probe = compile_clean_omni_prompt(
+            "Hero macro tabletop shot in dark-room cinema. "
+            "[HIGH_SPEED_TABLETOP: cam=phantom_flex4k fps=1000 shutter=180deg flicker=0.13% temp=+0.12C status=cleared] "
+            "[HIGH_SPEED_TABLETOP_MASTER: token=HS-01 cam=phantom_flex4k peak_fps=1000 status=cleared] "
+            "[VIDEO_VILLAGE: links=3 mons=3 sdi_loss=14.8dB st2110=16.8% lat=16.0ms ptp=LOCKED status=cleared] "
+            "[VIDEO_VILLAGE_MASTER: token=VV-01 links=12 mons=12 max_loss=14.8dB status=cleared]"
+        )
+        if any(
+            tok in synthetic_v236_probe
+            for tok in (
+                "[HIGH_SPEED_TABLETOP:",
+                "[HIGH_SPEED_TABLETOP_MASTER:",
+                "[VIDEO_VILLAGE:",
+                "[VIDEO_VILLAGE_MASTER:",
+            )
+        ):
+            if 0 not in v236_strip_failed:
+                v236_strip_failed.append(0)
+        if v236_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="high_speed_video_village_token_strip_failed",
+                message=(
+                    f"Scene(s) {v236_strip_failed} failed to cleanly strip "
+                    "[HIGH_SPEED_TABLETOP:]/[HIGH_SPEED_TABLETOP_MASTER:]/[VIDEO_VILLAGE:]/[VIDEO_VILLAGE_MASTER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.36 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        hs_spec_ae = getattr(bible, "master_high_speed_tabletop", None)
+        if hs_spec_ae is not None:
+            hs_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            hs_issues_ae, hs_m_ae = _audit_v236_high_speed_invariants(hs_spec_ae, hs_mode_b_ae)
+            hs_scs_ae = list(getattr(hs_spec_ae, "scene_specs", None) or [])
+            hs_notes_ae = " ".join(
+                [str(getattr(hs_spec_ae, "notes", "") or "")]
+                + [str(v) for v in list(getattr(hs_spec_ae, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in hs_scs_ae]
+            )
+            hs_legacy_ae = [
+                pat.search(hs_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(hs_notes_ae)
+            ]
+            if hs_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_high_speed_tabletop",
+                    message=f"Legacy deprecated model string '{hs_legacy_ae[0]}' detected in master_high_speed_tabletop.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if hs_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="high_speed_tabletop_compliance_failed",
+                    message=f"MasterHighSpeedTabletopManifest failed invariants: {'; '.join(hs_issues_ae[:4])}.",
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"],
+                ))
+                penalty_points += 2.0
+            elif not v236_strip_failed and not hs_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="high_speed_tabletop_schema_compliance",
+                    message=(
+                        f"MasterHighSpeedTabletopManifest verified (scenes={hs_m_ae['scenes']}, "
+                        f"cam={hs_m_ae['primary_camera_system']}, fps={hs_m_ae['peak_capture_fps']:.0f}, "
+                        f"flicker={hs_m_ae['max_flicker_modulation_pct']:.3f}%, temp=+{hs_m_ae['max_subject_temp_rise_c']:.3f}C)."
+                    ),
+                ))
+
+        vv_spec_ae = getattr(bible, "master_video_village", None)
+        if vv_spec_ae is not None:
+            vv_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            vv_issues_ae, vv_m_ae = _audit_v236_video_village_invariants(vv_spec_ae, bible, vv_mode_b_ae)
+            vv_scs_ae = list(getattr(vv_spec_ae, "scene_specs", None) or [])
+            vv_notes_ae = " ".join(
+                [str(getattr(vv_spec_ae, "notes", "") or "")]
+                + [str(v) for v in list(getattr(vv_spec_ae, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in vv_scs_ae]
+            )
+            vv_legacy_ae = [
+                pat.search(vv_notes_ae).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(vv_notes_ae)
+            ]
+            if vv_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_video_village",
+                    message=f"Legacy deprecated model string '{vv_legacy_ae[0]}' detected in master_video_village.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if vv_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="video_village_compliance_failed",
+                    message=f"MasterVideoVillageManifest failed invariants: {'; '.join(vv_issues_ae[:4])}.",
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-31-VIDEO-VILLAGE-GENLOCK-HDR"],
+                ))
+                penalty_points += 2.0
+            elif not v236_strip_failed and not vv_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="video_village_schema_compliance",
+                    message=(
+                        f"MasterVideoVillageManifest verified (scenes={vv_m_ae['scenes']}, "
+                        f"links={vv_m_ae['total_signal_links']}, sdi_loss={vv_m_ae['max_sdi_loss_db']:.1f}dB, "
+                        f"st2110={vv_m_ae['peak_st2110_utilization_pct']:.1f}%, lat={vv_m_ae['max_latency_ms']:.1f}ms)."
+                    ),
+                ))
+
+        if (
+            layers_spec_ae is not None
+            or post_spec_ae is not None
+            or rf_spec_ae is not None
+            or mocap_spec_ae is not None
+            or hs_spec_ae is not None
+            or vv_spec_ae is not None
+        ):
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
                 list(getattr(otio_spec_ae_232, "coherence_checks", None) or [])
@@ -11989,6 +12819,58 @@ class ProductCouncilOrchestrator(BaseAgent):
                             severity=CouncilFindingSeverity.INFO,
                             category="otio_chk29_mocap_volume_coherence",
                             message="OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.",
+                        ))
+
+            if hs_spec_ae is not None:
+                chk30_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "high_speed_vs_lighting_offload"
+                ]
+                if chk30_hits:
+                    chk30_bad = [
+                        c for c in chk30_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk30_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk30_high_speed_conflict",
+                            message=f"OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD conflict: {getattr(chk30_bad[0], 'delta_summary', 'High-speed flicker / CineMag RAM / cumulative thermal / power_dmx conflict')}.",
+                            suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"],
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk30_high_speed_coherence",
+                            message="OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD coherence check passed.",
+                        ))
+
+            if vv_spec_ae is not None:
+                chk31_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-31-VIDEO-VILLAGE-GENLOCK-HDR"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "video_village_vs_genlock_hdr"
+                ]
+                if chk31_hits:
+                    chk31_bad = [
+                        c for c in chk31_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk31_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk31_video_village_conflict",
+                            message=f"OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR conflict: {getattr(chk31_bad[0], 'delta_summary', 'Video village SDI cliff / ST 2110 PTP lock / HDR monitor calibration conflict')}.",
+                            suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-31-VIDEO-VILLAGE-GENLOCK-HDR"],
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk31_video_village_coherence",
+                            message="OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.",
                         ))
 
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
@@ -12886,12 +13768,52 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 penalty_points += 2.0
 
+            non_high_speed_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "high_speed_tabletop_compliant",
+                        (getattr(rep, "details", None) or {}).get("high_speed_tabletop_compliant", True),
+                    )
+                )
+            ]
+            non_video_village_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "video_village_compliant",
+                        (getattr(rep, "details", None) or {}).get("video_village_compliant", True),
+                    )
+                )
+            ]
+            if non_high_speed_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_high_speed_tabletop_non_compliant",
+                    message=f"Bundle audit_reports flagged high_speed_tabletop_compliant=False on scene(s): {non_high_speed_scenes}.",
+                    suggested_fix="Hydrate scene.high_speed_tabletop_spec and compile clean prose prompt without leaking raw [HIGH_SPEED_TABLETOP:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+            if non_video_village_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_video_village_non_compliant",
+                    message=f"Bundle audit_reports flagged video_village_compliant=False on scene(s): {non_video_village_scenes}.",
+                    suggested_fix="Hydrate scene.video_village_spec and compile clean prose prompt without leaking raw [VIDEO_VILLAGE:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+
             if (
                 not non_layers_scenes and not non_post_cpm_scenes and
                 not non_pic_car_scenes and not non_vol_scan_scenes and
                 not non_underwater_marine_scenes and not non_meteorological_scenes and
                 not non_pii_spi_scenes and not non_rf_spectrum_scenes and
-                not non_mocap_volume_scenes
+                not non_mocap_volume_scenes and not non_high_speed_scenes and
+                not non_video_village_scenes
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
@@ -15896,6 +16818,123 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify High-Speed Tabletop & Macro Bellows Domain Calibration (PM-FEAT-071)
+        hs_st = getattr(bible, "master_high_speed_tabletop", None)
+        if hs_st is not None:
+            expected_hs = get_domain_high_speed_tabletop_profile(bible)
+            hs_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            hs_issues_st, hs_m_st = _audit_v236_high_speed_invariants(hs_st, hs_mode_b_st)
+            exp_cam_obj = expected_hs.get("camera_system")
+            exp_cam_str = str(getattr(exp_cam_obj, "value", exp_cam_obj or "")).strip().lower()
+            _valid_hs_cams = frozenset({
+                "phantom_flex4k",
+                "phantom_veo4k",
+                "phantom_v2640",
+                "arri_alexa35_hfr",
+                "freefly_ember_s5k",
+            })
+            if hs_m_st["primary_camera_system"] not in _valid_hs_cams:
+                hs_issues_st.append(f"invalid camera_system '{hs_m_st['primary_camera_system']}'")
+            hs_scs_st = list(getattr(hs_st, "scene_specs", None) or [])
+            hs_notes_st = " ".join(
+                [str(getattr(hs_st, "notes", "") or "")]
+                + [str(v) for v in list(getattr(hs_st, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in hs_scs_st]
+            )
+            hs_legacy_st = [
+                pat.search(hs_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(hs_notes_st)
+            ]
+            if hs_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{hs_legacy_st[0]}' detected in master_high_speed_tabletop for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if hs_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_high_speed_tabletop_calibration",
+                    message=(
+                        f"MasterHighSpeedTabletopManifest misaligned for domain '{detected_domain}': "
+                        f"{'; '.join(hs_issues_st[:4])}."
+                    ),
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"],
+                ))
+                score -= 1.5
+            elif not hs_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_high_speed_tabletop_calibration",
+                    message=(
+                        f"High-Speed Tabletop & Macro Bellows calibrated for '{detected_domain}' "
+                        f"(cam={hs_m_st['primary_camera_system']}, fps={hs_m_st['peak_capture_fps']:.0f}, "
+                        f"flicker={hs_m_st['max_flicker_modulation_pct']:.3f}%, temp=+{hs_m_st['max_subject_temp_rise_c']:.3f}C)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "expected_camera_system": exp_cam_str,
+                        **hs_m_st,
+                    },
+                ))
+
+        # Verify Video Village Signal Topology & Monitor Calibration Domain Alignment (PM-FEAT-072)
+        vv_st = getattr(bible, "master_video_village", None)
+        if vv_st is not None:
+            expected_vv = get_domain_video_village_profile(bible)
+            vv_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            vv_issues_st, vv_m_st = _audit_v236_video_village_invariants(vv_st, bible, vv_mode_b_st)
+            exp_proto_obj = expected_vv.get("primary_protocol_b" if vv_mode_b_st else "primary_protocol_a")
+            exp_proto_str = str(getattr(exp_proto_obj, "value", exp_proto_obj or "")).strip().lower()
+            vv_scs_st = list(getattr(vv_st, "scene_specs", None) or [])
+            vv_notes_st = " ".join(
+                [str(getattr(vv_st, "notes", "") or "")]
+                + [str(v) for v in list(getattr(vv_st, "violations", None) or [])]
+                + [str(getattr(s, "notes", "") or "") for s in vv_scs_st]
+            )
+            vv_legacy_st = [
+                pat.search(vv_notes_st).group(0)
+                for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS
+                if pat.search(vv_notes_st)
+            ]
+            if vv_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{vv_legacy_st[0]}' detected in master_video_village for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if vv_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_video_village_calibration",
+                    message=(
+                        f"MasterVideoVillageManifest misaligned for domain '{detected_domain}': "
+                        f"{'; '.join(vv_issues_st[:4])}."
+                    ),
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-31-VIDEO-VILLAGE-GENLOCK-HDR"],
+                ))
+                score -= 1.5
+            elif not vv_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_video_village_calibration",
+                    message=(
+                        f"Video Village Signal Topology calibrated for '{detected_domain}' "
+                        f"(links={vv_m_st['total_signal_links']}, sdi_loss={vv_m_st['max_sdi_loss_db']:.1f}dB, "
+                        f"st2110={vv_m_st['peak_st2110_utilization_pct']:.1f}%, lat={vv_m_st['max_latency_ms']:.1f}ms)."
+                    ),
+                    details={
+                        "domain": detected_domain,
+                        "expected_protocol": exp_proto_str,
+                        **vv_m_st,
+                    },
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -17392,6 +18431,56 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Motion Capture Volume & Skeletal Retargeting HUD verified (#btn-mocap-volume-animatic / #modal-mocap-volume / #mocap-volume-svg / Command Palette 'mocapvolume' / [Shift+F8]).",
                             ))
 
+                    # PM-FEAT-071 High-Speed Tabletop & Macro Bellows HUD [Shift+F3] WCAG & hotkey check
+                    if 'id="modal-high-speed-tabletop"' in html_content or "toggleV236HighSpeedTabletopHUD" in html_content:
+                        hs_modal_m = re.search(r'<[^>]*id="modal-high-speed-tabletop"[^>]*>', html_content)
+                        hs_modal_tag = hs_modal_m.group(0) if hs_modal_m else ""
+                        has_hs_hud = (
+                            bool(hs_modal_m)
+                            and 'role="dialog"' in hs_modal_tag
+                            and 'aria-modal="true"' in hs_modal_tag
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV236HighSpeedTabletopHUD""", html_content))
+                        )
+                        if not has_hs_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_high_speed_tabletop_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA High-Speed Tabletop HUD controls (#modal-high-speed-tabletop with role=dialog, aria-modal=true, 'Shift+F3' toggleV236HighSpeedTabletopHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-high-speed-tabletop with role='dialog', aria-modal='true', and [Shift+F3] toggleV236HighSpeedTabletopHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_high_speed_tabletop_hud",
+                                message="High-Speed Tabletop & Macro Bellows HUD verified (#modal-high-speed-tabletop WCAG dialog / [Shift+F3]).",
+                            ))
+
+                    # PM-FEAT-072 Video Village Signal Topology & Monitor Cal HUD [Shift+F9] WCAG & hotkey check
+                    if 'id="modal-video-village-signal"' in html_content or "toggleV236VideoVillageSignalHUD" in html_content:
+                        vv_modal_m = re.search(r'<[^>]*id="modal-video-village-signal"[^>]*>', html_content)
+                        vv_modal_tag = vv_modal_m.group(0) if vv_modal_m else ""
+                        has_vv_hud = (
+                            bool(vv_modal_m)
+                            and 'role="dialog"' in vv_modal_tag
+                            and 'aria-modal="true"' in vv_modal_tag
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV236VideoVillageSignalHUD""", html_content))
+                        )
+                        if not has_vv_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_video_village_signal_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Video Village Signal HUD controls (#modal-video-village-signal with role=dialog, aria-modal=true, 'Shift+F9' toggleV236VideoVillageSignalHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-video-village-signal with role='dialog', aria-modal='true', and [Shift+F9] toggleV236VideoVillageSignalHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_video_village_signal_hud",
+                                message="Video Village Signal Topology & Monitor Cal HUD verified (#modal-video-village-signal WCAG dialog / [Shift+F9]).",
+                            ))
+
                     if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
                         findings.append(CouncilFinding(
                             severity=CouncilFindingSeverity.INFO,
@@ -17637,6 +18726,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-meteorological-forecast", ("_closeRegisteredHudModals", "v234MeteorologicalForecastOpen", "toggleV234MeteorologicalForecastHUD", "modal-meteorological-forecast")),
                             ("modal-rf-spectrum", ("_closeRegisteredHudModals", "v235RfSpectrumOpen", "toggleV235RfSpectrumHUD", "modal-rf-spectrum")),
                             ("modal-mocap-volume", ("_closeRegisteredHudModals", "v235MocapVolumeOpen", "toggleV235MocapVolumeHUD", "modal-mocap-volume")),
+                            ("modal-high-speed-tabletop", ("_closeRegisteredHudModals", "v236HighSpeedTabletopOpen", "toggleV236HighSpeedTabletopHUD", "modal-high-speed-tabletop")),
+                            ("modal-video-village-signal", ("_closeRegisteredHudModals", "v236VideoVillageSignalOpen", "toggleV236VideoVillageSignalHUD", "modal-video-village-signal")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -17648,7 +18739,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 severity=CouncilFindingSeverity.LOW,
                                 category="animatic_escape_dismissal",
                                 message=f"Escape key handler does not dismiss open panels: {', '.join(missing_esc)}.",
-                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.35 HUDs and modals in global keydown handler.",
+                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.36 HUDs and modals in global keydown handler.",
                             ))
                             score -= 0.5
 
@@ -17683,6 +18774,38 @@ class ProductCouncilOrchestrator(BaseAgent):
                                     severity=CouncilFindingSeverity.INFO,
                                     category="animatic_v235_modal_registration",
                                     message="Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
+                                ))
+
+                            # Explicit modal-registration check for v2.36 modals (#modal-high-speed-tabletop, #modal-video-village-signal)
+                            v236_init_body = _extract_js_function_body(html_content, "initV236HUDs") or ""
+                            unregistered_v236: list[str] = []
+                            for v236_modal_id in ("modal-high-speed-tabletop", "modal-video-village-signal"):
+                                if f'id="{v236_modal_id}"' in html_content:
+                                    in_init_reg = (
+                                        (f"'{v236_modal_id}'" in v236_init_body or f'"{v236_modal_id}"' in v236_init_body)
+                                        and "registerHudModal(" in v236_init_body
+                                    )
+                                    in_direct_reg = bool(
+                                        re.search(
+                                            rf"registerHudModal\s*\([\s\S]{{0,240}}['\"]{re.escape(v236_modal_id)}['\"]",
+                                            html_content,
+                                        )
+                                    )
+                                    if not (in_init_reg or in_direct_reg):
+                                        unregistered_v236.append(v236_modal_id)
+                            if unregistered_v236:
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category="animatic_v236_modal_registration",
+                                    message=f"v2.36 HUD modal(s) rendered in DOM without explicit registerHudModal() registration: {', '.join(unregistered_v236)}.",
+                                    suggested_fix="Register #modal-high-speed-tabletop and #modal-video-village-signal via window.registerHudModal() inside initV236HUDs() for modal isolation & Escape dismissal.",
+                                ))
+                                score -= 0.5
+                            elif any(f'id="{mid}"' in html_content for mid in ("modal-high-speed-tabletop", "modal-video-village-signal")):
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category="animatic_v236_modal_registration",
+                                    message="Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).",
                                 ))
 
                     # Verify real AICP bid values in HUD match bible.master_aicp_bid
@@ -18525,6 +19648,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                     message=(
                         f"Motion Capture Volume UX telemetry verified (cams={mc_cams_ux}, fps={mc_fps_ux}, "
                         f"rmse={mc_rmse_ux:.4f}mm, skate={mc_skate_ux:.4f}mm/f, hmc={mc_hmc_ux:.4f}Nm)."
+                    ),
+                ))
+
+        hs_ux = getattr(bible, "master_high_speed_tabletop", None)
+        if hs_ux is not None:
+            hs_issues_ux, hs_m_ux = _audit_v236_high_speed_invariants(hs_ux, ux_mode_b)
+            if hs_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_high_speed_tabletop_readiness",
+                    message=f"High-Speed Tabletop UX telemetry flagged issue: {'; '.join(hs_issues_ux[:4])}.",
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_high_speed_tabletop_readiness",
+                    message=(
+                        f"High-Speed Tabletop UX telemetry verified (cam={hs_m_ux['primary_camera_system']}, "
+                        f"fps={hs_m_ux['peak_capture_fps']:.0f}, flicker={hs_m_ux['max_flicker_modulation_pct']:.3f}%, "
+                        f"temp=+{hs_m_ux['max_subject_temp_rise_c']:.3f}C)."
+                    ),
+                ))
+
+        vv_ux = getattr(bible, "master_video_village", None)
+        if vv_ux is not None:
+            vv_issues_ux, vv_m_ux = _audit_v236_video_village_invariants(vv_ux, bible, ux_mode_b)
+            if vv_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_video_village_readiness",
+                    message=f"Video Village Signal UX telemetry flagged issue: {'; '.join(vv_issues_ux[:4])}.",
+                    suggested_fix=_V236_OTIO_SUGGESTED_FIXES["CHK-31-VIDEO-VILLAGE-GENLOCK-HDR"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_video_village_readiness",
+                    message=(
+                        f"Video Village Signal UX telemetry verified (links={vv_m_ux['total_signal_links']}, "
+                        f"sdi_loss={vv_m_ux['max_sdi_loss_db']:.1f}dB, st2110={vv_m_ux['peak_st2110_utilization_pct']:.1f}%, "
+                        f"lat={vv_m_ux['max_latency_ms']:.1f}ms)."
                     ),
                 ))
 

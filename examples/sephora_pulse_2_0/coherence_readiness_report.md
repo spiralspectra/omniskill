@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `1d81b9179228410b4d7f36b93eeb5ed94c670da2125afcac04461ba8d967007e`
+- **OTIO SHA-256**: `fb187248c72050f9d533fdcd0e352c2ace36a7586f216dedb4a362dc7bcbf516`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 4 | 41 | 768 |
+| `V1_Picture_Master` | Video | 4 | 43 | 768 |
 | `V2_VFX_GFX_Overlay` | Video | 4 | 4 | 768 |
 | `A1_Dialogue` | Audio | 0 | 0 | 768 |
 | `A2_Foley_SFX` | Audio | 4 | 0 | 768 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 4 | 3 | 768 |
 | `A5_Audio_Description` | Audio | 4 | 4 | 768 |
 
-## 29-Pair Cross-Department Coherence Matrix
+## 31-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 0.0T | <= 12.0mm / <= 1.5T | None |
@@ -51,3 +51,5 @@
 | `CHK-27-METEOROLOGY-SOLAR-LIGHTING` | `meteorology_vs_location_scout_solar` | `PASS` | go_no_go=GO, cleared=True, max_gust=5.2m/s, lightning=False | meteorological_cleared=True, weather_go_no_go!=HOLD, gust<=15.0m/s, cover_set_standby on precip>40% or lightning | None |
 | `CHK-28-RF-SPECTRUM-COMMS-GENLOCK` | `rf_spectrum_vs_comms_genlock` | `PASS` | cleared=True, imd3=0, fcc=True, margin=29.8dB, drift=0.0691f, walkies=0 | rf_spectrum_cleared=True, imd3=0, fcc_legal=True, margin>=20dB (Mode B)/15dB (Mode A), drift<=0.10f (Mode B)/<0.50f (Mode A), zero +/-0.5MHz walkie overlap, word_clock==sample_rate | None |
 | `CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC` | `mocap_volume_vs_digital_double` | `PASS` | cleared=True, fps=120, rmse=0.1074mm, skate=0.3033mm/f, torque=0.4707Nm, consent=True | mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True | None |
+| `CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD` | `high_speed_vs_lighting_offload` | `PASS` | cleared=True, peak_fps=480, flicker=0.10%, temp=+0.06C, offload=76.4GB | high_speed_cleared=True, flicker<=1.0% (Mode B)/3.0% (Mode A), RAM>=1.25x burst or sustained stream, thermal rise <= safe cap (cumulative in Mode B) | None |
+| `CHK-31-VIDEO-VILLAGE-GENLOCK-HDR` | `video_village_vs_genlock_hdr` | `PASS` | cleared=True, links=12, sdi_loss=14.8dB, st2110=0.0%, lat=16.0ms, dE=1.60 | video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated | None |

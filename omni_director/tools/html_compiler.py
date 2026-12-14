@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.35.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.36.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -7,8 +7,11 @@ and Production Bible JSON export without external CDN script dependencies.
 
 import base64
 import json
+import os
 import re
-from html import escape as _html_escape
+import stat
+import tempfile
+from html import escape as _html_escape, unescape as _html_unescape
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
@@ -349,12 +352,332 @@ def _inject_v235_toolbar_launchers(toolbar_html: str, v235_bundle: Dict[str, Any
     return updated
 
 
-def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") -> str:
-    """Renders plate value into self-contained HTML (inline SVG or base64 img).
+def _inject_v236_toolbar_launchers(toolbar_html: str, v236_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures High-Speed Tabletop [Shift+F3] (Camera) and Video Village Signal [Shift+F9] (Color/DIT) launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="camera",
+        btn_id="btn-high-speed-tabletop-animatic",
+        button_html=str(v236_bundle.get("launcher_high_speed_tabletop", "")),
+        hotkey_label="[Shift+F3] High-Speed",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="color",
+        btn_id="btn-video-village-signal-animatic",
+        button_html=str(v236_bundle.get("launcher_video_village_signal", "")),
+        hotkey_label="[Shift+F9] Video Village",
+    )
+    return updated
 
-    - If plate_value starts with '<svg', returns it directly.
-    - If plate_value is an existing .svg file path on disk, returns the SVG content.
-    - If plate_value is an existing .png/.jpg file path on disk, returns a base64-encoded img tag.
+
+_SVG_DANGEROUS_TAG_GROUP = (
+    r"(?:script|foreignObject|iframe|object|embed|applet|meta|link|base)"
+)
+_SVG_DANGEROUS_LOCAL_TAGS = frozenset(
+    ("script", "foreignobject", "iframe", "object", "embed", "applet", "meta", "link", "base")
+)
+_SVG_SMIL_LOCAL_TAGS = frozenset(("animate", "set", "animatetransform", "animatemotion"))
+_SVG_URI_ATTR_LOCALS = frozenset(("href", "src", "action", "formaction"))
+
+_SVG_PI_RE = re.compile(r"<\?.*?(?:\?>|$)", flags=re.DOTALL)
+_SVG_DOCTYPE_RE = re.compile(
+    r"""<!DOCTYPE\b(?:[^\[\]>'"]|'[^']*'|"[^"]*")*(?:\[(?:[^\]'"]|'[^']*'|"[^"]*")*\])?[^>]*>""",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+_SVG_ENTITY_RE = re.compile(r"<!ENTITY\b[^>]*>", flags=re.IGNORECASE | re.DOTALL)
+_SVG_CDATA_RE = re.compile(r"<!\[CDATA\[.*?(?:\]\]>|$)", flags=re.IGNORECASE | re.DOTALL)
+_SVG_COMMENT_RE = re.compile(r"<!--.*?(?:-->|$)", flags=re.DOTALL)
+
+_SVG_ATTR_CHARS = r"""(?:"[^"]*"|'[^']*'|[^<>'"])*?"""
+_SVG_DANGEROUS_TAG_PATTERNS = (
+    re.compile(
+        r"<(?:[a-zA-Z0-9_.-]+:)?("
+        + _SVG_DANGEROUS_TAG_GROUP
+        + r")\b"
+        + _SVG_ATTR_CHARS
+        + r">.*?</(?:[a-zA-Z0-9_.-]+:)?\1\s*>",
+        flags=re.IGNORECASE | re.DOTALL,
+    ),
+    re.compile(
+        r"</?(?:[a-zA-Z0-9_.-]+:)?" + _SVG_DANGEROUS_TAG_GROUP + r"\b" + _SVG_ATTR_CHARS + r">",
+        flags=re.IGNORECASE | re.DOTALL,
+    ),
+)
+_SVG_STYLE_BLOCK_RE = re.compile(
+    r"(<(?:[a-zA-Z0-9_.-]+:)?style\b" + _SVG_ATTR_CHARS + r">)(.*?)(</(?:[a-zA-Z0-9_.-]+:)?style\s*>)",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+_SVG_TAG_RE = re.compile(
+    r"<([a-zA-Z][a-zA-Z0-9_.:-]*)(" + _SVG_ATTR_CHARS + r")(/?)>",
+    flags=re.DOTALL,
+)
+_SVG_ATTR_RE = re.compile(
+    r"""([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?""",
+    flags=re.DOTALL,
+)
+_SVG_DANGEROUS_SCHEMES = (
+    "javascript:",
+    "vbscript:",
+    "data:text/html",
+    "data:application/xhtml",
+    "data:image/svg+xml",
+    "expression(",
+    "behavior:",
+    "-moz-binding",
+)
+_SVG_SAFE_RASTER_DATA_URI_RE = re.compile(
+    r"^data:image/(?:png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]*$"
+)
+_SVG_SAFE_RASTER_DATA_PREFIX_RE = re.compile(
+    r"""^data:image/(?:png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]*(?:$|[)"';,])"""
+)
+_SVG_CSS_COMMENT_RE = re.compile(r"/\*.*?(?:\*/|$)", flags=re.DOTALL)
+_SVG_CSS_LINE_CONT_RE = re.compile(r"\\(?:\r\n|[\r\n\f])")
+_SVG_CSS_HEX_ESCAPE_RE = re.compile(r"\\([0-9a-fA-F]{1,6})[ \t\r\n\f]?")
+_SVG_CSS_CHAR_ESCAPE_RE = re.compile(r"\\([^\r\n\f0-9a-fA-F])")
+_SVG_MAX_SANITIZE_PASSES = 64
+_SVG_FAILSAFE_EMPTY = '<svg xmlns="http://www.w3.org/2000/svg"></svg>'
+
+_PLATE_FORBIDDEN_ROOTS = (
+    Path("/etc"),
+    Path("/private/etc"),
+    Path("/proc"),
+    Path("/sys"),
+    Path("/dev"),
+    Path("/System"),
+)
+
+
+def _normalize_svg_attr_for_scheme_check(raw_val: str) -> str:
+    """Decodes HTML entities and strips control/whitespace chars to detect obfuscated dangerous URIs."""
+    decoded = _html_unescape(_html_unescape(str(raw_val or "")))
+    return re.sub(r"[\x00-\x20]+", "", decoded).lower()
+
+
+def _decode_css_escapes(css_text: str) -> str:
+    """Decodes CSS backslash hex escapes and single-character escapes for security inspection."""
+    s = _SVG_CSS_LINE_CONT_RE.sub("", css_text)
+
+    def _hex_repl(m: re.Match[str]) -> str:
+        try:
+            cp = int(m.group(1), 16)
+            if 0 < cp <= 0x10FFFF:
+                return chr(cp)
+        except (ValueError, OverflowError):
+            pass
+        return ""
+
+    s = _SVG_CSS_HEX_ESCAPE_RE.sub(_hex_repl, s)
+    s = _SVG_CSS_CHAR_ESCAPE_RE.sub(r"\1", s)
+    return s
+
+
+def _normalize_css_for_security_check(raw_css: str) -> str:
+    """Strips CSS comments and decodes CSS escapes & HTML entities before checking dangerous tokens."""
+    s = _html_unescape(_html_unescape(str(raw_css or "")))
+    for _ in range(8):
+        prev = s
+        s = _SVG_CSS_COMMENT_RE.sub("", s)
+        s = _decode_css_escapes(s)
+        if s == prev:
+            break
+    return re.sub(r"[\x00-\x20]+", "", s).lower()
+
+
+def _has_unsafe_data_uri(norm_val: str, *, strict_whole_uri: bool = False) -> bool:
+    """Blocks all data: URIs except safe base64 raster data:image/(png|jpeg|jpg|webp|gif);base64,..."""
+    if "data:" not in norm_val:
+        return False
+    if strict_whole_uri:
+        return not bool(_SVG_SAFE_RASTER_DATA_URI_RE.match(norm_val))
+    for m in re.finditer(r"data:", norm_val):
+        if not _SVG_SAFE_RASTER_DATA_PREFIX_RE.match(norm_val[m.start():]):
+            return True
+    return False
+
+
+def _sanitize_inline_svg(svg_text: str) -> str:
+    """Deterministically strips XML PIs/DOCTYPE/CDATA, dangerous/namespaced tags, inline events, unsafe CSS, and dangerous URIs."""
+    if not svg_text:
+        return ""
+    cleaned = str(svg_text)
+
+    def _clean_tag(match: re.Match[str]) -> str:
+        tag_name = match.group(1)
+        attr_str = match.group(2) or ""
+        self_close = match.group(3) or ""
+        tag_lower = tag_name.lower()
+        local_tag = tag_lower.rsplit(":", 1)[-1]
+        if local_tag in _SVG_DANGEROUS_LOCAL_TAGS:
+            return ""
+        if not attr_str.strip():
+            return f"<{tag_name}{self_close}>"
+
+        kept_attrs: List[str] = []
+        for am in _SVG_ATTR_RE.finditer(attr_str):
+            attr_name = am.group(1)
+            attr_lower = attr_name.lower()
+            attr_local = attr_lower.rsplit(":", 1)[-1]
+            dq, sq, uq = am.group(2), am.group(3), am.group(4)
+
+            # Drop all on* inline event handlers (including XML-namespaced)
+            if attr_lower.startswith("on") or attr_local.startswith("on"):
+                continue
+
+            if dq is not None:
+                val = dq
+                quote_char = '"'
+            elif sq is not None:
+                val = sq
+                quote_char = "'"
+            elif uq is not None:
+                val = uq
+                quote_char = '"'
+            else:
+                kept_attrs.append(attr_name)
+                continue
+
+            norm_val = _normalize_svg_attr_for_scheme_check(val)
+            # Drop SMIL <animate>/<set>/<animateTransform>/<animateMotion> (incl. namespaced) targeting events or URIs
+            if local_tag in _SVG_SMIL_LOCAL_TAGS and attr_local == "attributename":
+                norm_target_local = norm_val.rsplit(":", 1)[-1]
+                if (
+                    norm_val.startswith("on")
+                    or norm_target_local.startswith("on")
+                    or norm_val in ("href", "xlink:href", "src", "action", "formaction")
+                    or norm_target_local in _SVG_URI_ATTR_LOCALS
+                ):
+                    return ""
+
+            if attr_local == "style":
+                norm_css = _normalize_css_for_security_check(val)
+                if (
+                    "@import" in norm_css
+                    or any(scheme in norm_css for scheme in _SVG_DANGEROUS_SCHEMES)
+                    or _has_unsafe_data_uri(norm_css, strict_whole_uri=False)
+                ):
+                    continue
+            else:
+                is_uri_attr = attr_local in _SVG_URI_ATTR_LOCALS or attr_lower == "xlink:href"
+                if any(scheme in norm_val for scheme in _SVG_DANGEROUS_SCHEMES) or _has_unsafe_data_uri(
+                    norm_val, strict_whole_uri=is_uri_attr
+                ):
+                    continue
+
+            kept_attrs.append(f"{attr_name}={quote_char}{val}{quote_char}")
+
+        attrs_joined = (" " + " ".join(kept_attrs)) if kept_attrs else ""
+        close_sep = " /" if self_close else ""
+        return f"<{tag_name}{attrs_joined}{close_sep}>"
+
+    def _clean_style_block(match: re.Match[str]) -> str:
+        body = match.group(2) or ""
+        norm = _normalize_css_for_security_check(body)
+        if (
+            "@import" in norm
+            or any(scheme in norm for scheme in _SVG_DANGEROUS_SCHEMES)
+            or _has_unsafe_data_uri(norm, strict_whole_uri=False)
+        ):
+            return ""
+        return match.group(0)
+
+    # Bounded fixpoint sanitization loop (fails closed to safe empty SVG if still mutating after max passes)
+    converged = False
+    passes = 0
+    while passes < _SVG_MAX_SANITIZE_PASSES:
+        passes += 1
+        prev = cleaned
+        cleaned = _SVG_PI_RE.sub("", cleaned)
+        cleaned = _SVG_DOCTYPE_RE.sub("", cleaned)
+        cleaned = _SVG_ENTITY_RE.sub("", cleaned)
+        cleaned = _SVG_CDATA_RE.sub("", cleaned)
+        cleaned = _SVG_COMMENT_RE.sub("", cleaned)
+        for pat in _SVG_DANGEROUS_TAG_PATTERNS:
+            cleaned = pat.sub("", cleaned)
+        cleaned = _SVG_TAG_RE.sub(_clean_tag, cleaned)
+        cleaned = _SVG_STYLE_BLOCK_RE.sub(_clean_style_block, cleaned)
+        if cleaned == prev:
+            converged = True
+            break
+
+    if not converged:
+        return _SVG_FAILSAFE_EMPTY
+    return cleaned
+
+
+def _resolve_sandboxed_plate_path(
+    raw_path: str,
+    allowed_base_dir: Optional[Union[Path, str]] = None,
+) -> Optional[Path]:
+    """Resolves a local plate path strictly within sandbox boundaries, rejecting symlinks and escapes."""
+    if not raw_path or "\x00" in raw_path:
+        return None
+    try:
+        p = Path(raw_path)
+        if allowed_base_dir is not None:
+            base_resolved = Path(allowed_base_dir).resolve()
+            if not p.is_absolute():
+                joined = base_resolved / p
+                cand = joined if (joined.exists() or joined.is_symlink()) else p
+            else:
+                cand = p
+            allowed_roots = [base_resolved]
+        else:
+            cand = p
+            allowed_roots = [Path(tempfile.gettempdir()).resolve()]
+            cwd_res = Path.cwd().resolve()
+            if cwd_res != Path("/") and not any(cwd_res.is_relative_to(fp) for fp in _PLATE_FORBIDDEN_ROOTS):
+                allowed_roots.append(cwd_res)
+
+        # Always reject direct symlinks and non-regular files (FIFOs, devices, sockets)
+        if cand.is_symlink():
+            return None
+        st = os.lstat(cand)
+        if not stat.S_ISREG(st.st_mode):
+            return None
+
+        resolved = cand.resolve(strict=True)
+        if resolved.is_symlink() or not resolved.is_file():
+            return None
+
+        # Never read sensitive OS directories unless explicitly targeted by a valid allowed_base_dir
+        if allowed_base_dir is None and any(resolved.is_relative_to(fp) for fp in _PLATE_FORBIDDEN_ROOTS):
+            return None
+
+        matching_root = next((r for r in allowed_roots if resolved.is_relative_to(r)), None)
+        if matching_root is None:
+            return None
+
+        # Reject any symlink directory component below the allowed root
+        if cand.is_absolute():
+            cur = cand.parent
+            while cur != cur.parent:
+                if cur.is_symlink():
+                    try:
+                        if cur.resolve().is_relative_to(matching_root) or str(cur).startswith(str(matching_root)):
+                            return None
+                    except Exception:
+                        return None
+                if cur == matching_root:
+                    break
+                cur = cur.parent
+
+        return resolved
+    except Exception:
+        return None
+
+
+def _render_plate_html(
+    plate_value: Optional[str],
+    alt: str = "Visual Plate",
+    allowed_base_dir: Optional[Union[Path, str]] = None,
+) -> str:
+    """Renders plate value into self-contained HTML (sanitized inline SVG or base64 img).
+
+    - If plate_value starts with '<svg' (or XML/DOCTYPE header containing '<svg'), returns sanitized inline SVG.
+    - If plate_value is a sandboxed non-symlink .svg file path on disk, returns sanitized SVG content.
+    - If plate_value is a sandboxed non-symlink .png/.jpg/.webp file path on disk, returns a base64-encoded img tag.
     - Otherwise returns a clean placeholder.
     """
     alt_esc = _html_escape(str(alt or "Visual Plate"), quote=True)
@@ -362,19 +685,20 @@ def _render_plate_html(plate_value: Optional[str], alt: str = "Visual Plate") ->
         return f'<div class="svg-placeholder">{alt_esc}</div>'
 
     val = str(plate_value).strip()
-    if val.startswith("<svg"):
-        return val
+    val_low = val.lower()
+    if val_low.startswith("<svg") or ((val_low.startswith("<?xml") or val_low.startswith("<!doctype")) and "<svg" in val_low):
+        return _sanitize_inline_svg(val)
 
     try:
-        p = Path(val)
-        if p.exists() and p.is_file():
+        p = _resolve_sandboxed_plate_path(val, allowed_base_dir=allowed_base_dir)
+        if p is not None:
             suffix = p.suffix.lower()
             if suffix == ".svg":
-                return p.read_text(encoding="utf-8")
+                return _sanitize_inline_svg(p.read_text(encoding="utf-8"))
             elif suffix in (".png", ".jpg", ".jpeg", ".webp"):
                 raw_bytes = p.read_bytes()
                 b64 = base64.b64encode(raw_bytes).decode("ascii")
-                mime = "image/png" if suffix == ".png" else "image/jpeg"
+                mime = "image/png" if suffix == ".png" else ("image/webp" if suffix == ".webp" else "image/jpeg")
                 return f'<img src="data:{mime};base64,{b64}" alt="{alt_esc}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />'
     except Exception:
         pass
@@ -444,9 +768,12 @@ def compile_storyboard_html(
         )
 
     return_raw_string = False
+    plate_base_dir: Optional[Path] = None
     if output_dir is None:
         return_raw_string = True
         output_dir = Path("./artifacts")
+    else:
+        plate_base_dir = Path(output_dir).resolve()
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -478,7 +805,7 @@ def compile_storyboard_html(
     bible_cards_html = []
     for asset in bible.nano_banana_assets:
         plate_val = asset.svg_markup or asset.local_path or bundle.visual_plates.get(asset.asset_id, "")
-        svg_preview = _render_plate_html(plate_val, alt=asset.job_description)
+        svg_preview = _render_plate_html(plate_val, alt=asset.job_description, allowed_base_dir=plate_base_dir)
         asset_id_esc = _html_escape(str(asset.asset_id or ""), quote=True)
         asset_job_esc = _html_escape(str(asset.job_description or ""), quote=True)
         asset_excl_esc = _html_escape(str(asset.exclusion_clause or ""), quote=True)
@@ -662,7 +989,7 @@ def compile_storyboard_html(
         if not scene_plate_val and getattr(scene, "scene_keyframe", None):
             scene_plate_val = scene.scene_keyframe.svg_markup or scene.scene_keyframe.image_path
 
-        scene_plate_svg = _render_plate_html(scene_plate_val, alt=f"Scene {s_idx} Keyframe")
+        scene_plate_svg = _render_plate_html(scene_plate_val, alt=f"Scene {s_idx} Keyframe", allowed_base_dir=plate_base_dir)
         if not first_scene_plate_markup:
             first_scene_plate_markup = scene_plate_svg
         escaped_omni_prompt = _html_escape(_escape_js_template_literal(str(scene.omni_prose_prompt or "")), quote=True)
@@ -1670,6 +1997,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v233 import build_v233_hud_assets
     from omni_director.tools.html_hud_v234 import build_v234_hud_assets
     from omni_director.tools.html_hud_v235 import build_v235_hud_assets
+    from omni_director.tools.html_hud_v236 import build_v236_hud_assets
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -1839,6 +2167,12 @@ def compile_storyboard_html(
     v235_css = v235_bundle.get("css", "")
     v235_modals_html = v235_bundle.get("modals_html", "")
     v235_js = v235_bundle.get("js", "")
+
+    v236_bundle = build_v236_hud_assets(bible)
+    v212_toolbar_html = _inject_v236_toolbar_launchers(v212_toolbar_html, v236_bundle)
+    v236_css = v236_bundle.get("css", "")
+    v236_modals_html = v236_bundle.get("modals_html", "")
+    v236_js = v236_bundle.get("js", "")
     
 
     # Serialize bible for client-side export
@@ -5436,6 +5770,7 @@ def compile_storyboard_html(
     {v233_css}
     {v234_css}
     {v235_css}
+    {v236_css}
   </style>
 </head>
 <body>
@@ -7056,6 +7391,7 @@ def compile_storyboard_html(
 {v233_modals_html}
 {v234_modals_html}
 {v235_modals_html}
+{v236_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -9715,23 +10051,42 @@ def compile_storyboard_html(
     {v233_js}
     {v234_js}
     {v235_js}
+    {v236_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
-      if (typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
-      if (typeof closeAllV234HUDs === 'function') closeAllV234HUDs(exceptKey);
-      if (typeof closeAllV235HUDs === 'function') closeAllV235HUDs(exceptKey, false);
-      if (!Array.isArray(window.__omniHudModals)) return false;
       let closedAny = false;
-      for (let i = 0; i < window.__omniHudModals.length; i += 1) {{
-        const m = window.__omniHudModals[i];
-        const isOpen = m && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' ? m.isOpen() : false));
-        if (m && m.id !== exceptKey && isOpen) {{
-          closedAny = true;
-          const closer = typeof m.closeFn === 'function' ? m.closeFn : (typeof m.close === 'function' ? m.close : null);
-          if (closer) {{
-            try {{ closer(); }} catch (_e) {{}}
+      const regIds = new Set();
+      const shouldRestore = !exceptKey;
+      if (Array.isArray(window.__omniHudModals)) {{
+        for (let i = 0; i < window.__omniHudModals.length; i += 1) {{
+          const m = window.__omniHudModals[i];
+          if (!m) continue;
+          if (m.id) regIds.add(m.id);
+          const isOpen = (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' ? m.isOpen() : false));
+          if (m.id !== exceptKey && isOpen) {{
+            closedAny = true;
+            const closer = typeof m.closeFn === 'function' ? m.closeFn : (typeof m.close === 'function' ? m.close : null);
+            if (closer) {{
+              try {{ closer(shouldRestore); }} catch (_e) {{}}
+            }}
           }}
         }}
+      }}
+      if (!regIds.has('modal-picture-car') && !regIds.has('modal-volumetric-scan') && typeof isV233HudOpen === 'function' && isV233HudOpen() && typeof closeV233HUDs === 'function') {{
+        closeV233HUDs(exceptKey, shouldRestore);
+        closedAny = true;
+      }}
+      if (!regIds.has('modal-underwater-marine') && !regIds.has('modal-meteorological-forecast') && typeof isV234HudOpen === 'function' && isV234HudOpen() && typeof closeAllV234HUDs === 'function') {{
+        closeAllV234HUDs(exceptKey, shouldRestore);
+        closedAny = true;
+      }}
+      if (!regIds.has('modal-rf-spectrum') && !regIds.has('modal-mocap-volume') && typeof isV235HudOpen === 'function' && isV235HudOpen() && typeof closeAllV235HUDs === 'function') {{
+        closeAllV235HUDs(exceptKey, shouldRestore);
+        closedAny = true;
+      }}
+      if (!regIds.has('modal-high-speed-tabletop') && !regIds.has('modal-video-village-signal') && typeof isV236HUDOpen === 'function' && isV236HUDOpen() && typeof closeAllV236HUDs === 'function') {{
+        closeAllV236HUDs(exceptKey, shouldRestore);
+        closedAny = true;
       }}
       return closedAny;
     }}
@@ -9788,8 +10143,9 @@ def compile_storyboard_html(
       const v233Open = (typeof isV233HudOpen === 'function') && isV233HudOpen();
       const v234Open = (typeof isV234HudOpen === 'function') && isV234HudOpen();
       const v235Open = (typeof isV235HudOpen === 'function') && isV235HudOpen();
+      const v236Open = (typeof isV236HUDOpen === 'function') && isV236HUDOpen();
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || v236Open || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -9848,9 +10204,6 @@ def compile_storyboard_html(
       if (exceptKey !== 'attentionsaliency' && attentionSaliencyOpen && typeof toggleV231AttentionSaliencyHUD === 'function') toggleV231AttentionSaliencyHUD(false);
       if (exceptKey !== 'storyboardlayers' && storyboardLayersOpen && typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD(false);
       if (exceptKey !== 'postschedulecpm' && postScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD(false);
-      if (v233Open && typeof closeV233HUDs === 'function') closeV233HUDs(exceptKey);
-      if (v234Open && typeof closeAllV234HUDs === 'function') closeAllV234HUDs(exceptKey);
-      if (v235Open && typeof closeAllV235HUDs === 'function') closeAllV235HUDs(exceptKey, false);
       if (_closeRegisteredHudModals(exceptKey)) return true;
       return hadSecondary;
     }}
@@ -9904,6 +10257,7 @@ def compile_storyboard_html(
         || (typeof isV233HudOpen === 'function' && isV233HudOpen())
         || (typeof isV234HudOpen === 'function' && isV234HudOpen())
         || (typeof isV235HudOpen === 'function' && isV235HudOpen())
+        || (typeof isV236HUDOpen === 'function' && isV236HUDOpen())
       );
     }}
     window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
@@ -9912,6 +10266,7 @@ def compile_storyboard_html(
       {{ key: 'F2', shiftKey: false, label: 'Packshot Lookdev', fn: 'toggleV230PackshotLookdevHUD' }},
       {{ key: 'F2', shiftKey: true, label: 'Picture Car / Moto Prep', fn: 'toggleV233PictureCarHUD' }},
       {{ key: 'F3', shiftKey: false, label: 'Storyboard Layer Stack', fn: 'toggleV232StoryboardLayersHUD' }},
+      {{ key: 'F3', shiftKey: true, label: 'High-Speed Tabletop & Macro Cinematography HUD', fn: 'toggleV236HighSpeedTabletopHUD' }},
       {{ key: 'F4', shiftKey: false, label: 'Production Finance / Cost Curve', fn: 'toggleV230ProductionFinanceHUD' }},
       {{ key: 'F4', shiftKey: true, label: 'Volumetric LiDAR / NeRF Stage', fn: 'toggleV233VolumetricScanHUD' }},
       {{ key: 'F5', shiftKey: true, label: 'Underwater Marine Stage / Hydro-Rig', fn: 'toggleV234UnderwaterMarineHUD' }},
@@ -9922,6 +10277,7 @@ def compile_storyboard_html(
       {{ key: 'F8', shiftKey: false, label: 'Temporal Actor Identity Lock', fn: 'toggleV229TemporalIdentityHUD' }},
       {{ key: 'F8', shiftKey: true, label: 'Motion Capture Volume & Retargeting QA HUD', fn: 'toggleV235MocapVolumeHUD' }},
       {{ key: 'F9', shiftKey: false, label: 'Crew Payroll / Union Overtime', fn: 'toggleV229CrewPayrollHUD' }},
+      {{ key: 'F9', shiftKey: true, label: 'DIT Live-Grade Video Village & Signal Routing HUD', fn: 'toggleV236VideoVillageSignalHUD' }},
       {{ key: 'F10', shiftKey: false, label: 'Post-Production CPM Critical Path', fn: 'toggleV232PostScheduleCpmHUD' }}
     ];
 
@@ -9943,7 +10299,7 @@ def compile_storyboard_html(
       if (e.key === 'Tab' && typeof _handleModalTabFocusTrap === 'function' && _handleModalTabFocusTrap(e)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') {{
-        const anyModal = isAnySecondaryHudOpen() || closeSecondaryOpenHUDs();
+        const anyModal = isAnySecondaryHudOpen();
         if (isReframeHUDOpen) toggleReframeHUD();
         if (isQcHUDOpen) toggleQcHUD();
         if (isBlockingHUDOpen) toggleBlockingHUD();
@@ -9989,11 +10345,7 @@ def compile_storyboard_html(
         if (typeof v231AttentionSaliencyOpen !== "undefined" && v231AttentionSaliencyOpen && typeof toggleV231AttentionSaliencyHUD === "function") toggleV231AttentionSaliencyHUD(false);
         if (typeof v232StoryboardLayersOpen !== "undefined" && v232StoryboardLayersOpen && typeof toggleV232StoryboardLayersHUD === "function") toggleV232StoryboardLayersHUD(false);
         if (typeof v232PostScheduleCpmOpen !== "undefined" && v232PostScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === "function") toggleV232PostScheduleCpmHUD(false);
-        if (typeof closeV233HUDs === "function") closeV233HUDs();
-        if (typeof closeAllV234HUDs === "function") closeAllV234HUDs();
-        if (typeof closeAllV235HUDs === "function") closeAllV235HUDs();
-        closeSecondaryOpenHUDs();
-        _closeRegisteredHudModals('');
+        closeSecondaryOpenHUDs('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
         else if (!anyModal && openDeptGroupId) closeAllDeptGroups(true);
@@ -10013,9 +10365,15 @@ def compile_storyboard_html(
           }}
         }}
         return;
-      }} else if (e.key === 'F3' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {{
-        e.preventDefault();
-        if (typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD();
+      }} else if (e.key === 'F3') {{
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV236HighSpeedTabletopHUD === 'function') toggleV236HighSpeedTabletopHUD();
+          }} else {{
+            if (typeof toggleV232StoryboardLayersHUD === 'function') toggleV232StoryboardLayersHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F4') {{
         if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
@@ -10064,8 +10422,14 @@ def compile_storyboard_html(
         }}
         return;
       }} else if (e.key === 'F9') {{
-        e.preventDefault();
-        if (typeof toggleV229CrewPayrollHUD === 'function') toggleV229CrewPayrollHUD();
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV236VideoVillageSignalHUD === 'function') toggleV236VideoVillageSignalHUD();
+          }} else {{
+            if (typeof toggleV229CrewPayrollHUD === 'function') toggleV229CrewPayrollHUD();
+          }}
+        }}
         return;
       }} else if (e.key === 'F10' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {{
         e.preventDefault();
@@ -10081,6 +10445,7 @@ def compile_storyboard_html(
         || (typeof isV233HudOpen === 'function' && isV233HudOpen())
         || (typeof isV234HudOpen === 'function' && isV234HudOpen())
         || (typeof isV235HudOpen === 'function' && isV235HudOpen())
+        || (typeof isV236HUDOpen === 'function' && isV236HUDOpen())
         || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some(function(m) {{ return m && ((typeof m.isOpen === 'function' && m.isOpen()) || (typeof m.isOpenFn === 'function' && m.isOpenFn())); }}))
       );
       if (_activeModalOpen) return;
@@ -10187,6 +10552,7 @@ def compile_storyboard_html(
       if (typeof initV233HUDs === 'function') initV233HUDs();
       if (typeof initV234HUDs === 'function') initV234HUDs();
       if (typeof initV235HUDs === 'function') initV235HUDs();
+      if (typeof initV236HUDs === 'function') initV236HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

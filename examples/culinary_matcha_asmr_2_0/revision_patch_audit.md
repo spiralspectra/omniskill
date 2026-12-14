@@ -1,10 +1,10 @@
 # Brand Safety Guardrails & Client Revision Patch Audit — `rev-01`
 
-- **Manifest Version**: `2.35.0`
+- **Manifest Version**: `2.36.0`
 - **Domain Archetype**: `culinary_asmr`
 - **Brand Safety Score**: `100.0 / 100.0`
 - **Blocking Violations**: `0`
-- **Rollback Snapshot SHA-256**: `a50652f4964537d7eb6b8ac027f8ffee3889a3bddeacb2b44bb10d375055304b`
+- **Rollback Snapshot SHA-256**: `39ffbee58439d06cd4fdf0531d5eded8341b02832f6169906cbffee6e91bc825`
 
 ## Brand Guardrail Rules
 | Rule ID | Category | Primary Brand Hex | Max Delta-E | Min Hero (s) | Min End-Card (s) | Forbidden Terms |

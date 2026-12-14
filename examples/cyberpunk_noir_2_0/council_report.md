@@ -1,6 +1,6 @@
 # Product Council Audit Report: Cyberpunk Neon-Lit High-Speed Electric M
 
-**Version**: 2.35.0 | **Timestamp**: `2026-12-13T13:22:17.739927+00:00`
+**Version**: 2.36.0 | **Timestamp**: `2026-12-14T11:13:03.505656+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 106 | FDE review completed with score 25.0/25.0. 106 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 85 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 64 | Strategist review completed with score 25.0/25.0 (Domain: automotive_robotics). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 119 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 110 | FDE review completed with score 25.0/25.0. 110 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 89 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 66 | Strategist review completed with score 25.0/25.0 (Domain: automotive_robotics). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 125 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -75,6 +75,8 @@
 - [INFO] **meteorological_forecast_delivery**: Meteorological Tracking & Magic-Hour Forecast deliverables verified on disk: meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, magic_hour_schedule.md.
 - [INFO] **rf_spectrum_delivery**: RF Spectrum Coordination & Genlock deliverables verified on disk: rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, rf_coordination_brief.md.
 - [INFO] **mocap_volume_delivery**: Motion Capture Volume & Skeletal Retargeting deliverables verified on disk: mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, mocap_stage_tech_brief.md.
+- [INFO] **high_speed_tabletop_delivery**: High-Speed Tabletop & Macro Bellows deliverables verified on disk: high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, tabletop_high_speed_brief.md.
+- [INFO] **video_village_delivery**: Video Village Signal Topology & Monitor Cal deliverables verified on disk: video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, dit_signal_topology_brief.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (2 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 2 scenes, manifest_signed=True).
@@ -86,14 +88,14 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (2 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=6).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (3 cues, max_wpm=150.0, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=4309053dc24b..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=fdbd55bb89c2..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **video_model_matrix_compliance**: Video model verified as gemini-omni-1.1-flash-preview.
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (2 job(s), 2026 Model Matrix compliant, overall_qa_score=98.1, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-94ed47d894, 10 board(s), domain=automotive_robotics).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-6588ec22b654, assets=12 with 64-char SHA-256 digests, cpls=8).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=2, scene_profiles=2, monotonic_keyframes=8).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-97d129c5, scene_scopes=2, mean_dE2000=0.16).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-e3808792, oxum=926288.266, entries=266 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-51a88c3c, oxum=958140.274, entries=274 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Automotive Robotics Sanctuary, solar_points=15, peak=123.9kW, gen=178.2kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=27, min_clearance=2.55m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=2, rmse_px=0.255, solve_passed=True).
@@ -122,6 +124,8 @@
 - [INFO] **meteorological_forecast_schema**: MasterMeteorologicalManifest verified (scenes=2, gust=7.0m/s, magic_hr=33.0m, cct=6500K).
 - [INFO] **rf_spectrum_schema**: MasterRfSpectrumManifest verified (ch=14, imd3=0, sync=tri_level_bb_master, fade=27.8dB, drift=0.0691f, cleared=True).
 - [INFO] **mocap_volume_schema**: MasterMocapCaptureManifest verified (cams=32, fps=120, rmse=0.1372mm, skate=0.3638mm/f, hmc=0.5668Nm, cleared=True).
+- [INFO] **high_speed_tabletop_schema**: MasterHighSpeedTabletopManifest verified (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C, cleared=True).
+- [INFO] **video_village_schema**: MasterVideoVillageManifest verified (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms, cleared=True).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -148,7 +152,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=250.0 Mbps <= 250.0 Mbps, assets=12, cpls=8).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=2.00, EV jump ceiling=0.55 stops, mean_dE2000=0.16).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-e3808792, oxum=926288.266, artifacts=266).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-51a88c3c, oxum=958140.274, artifacts=274).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Automotive Robotics Sanctuary, solar_points=15, peak=123.9kW, gen=178.2kVA, max_dBA=46.8<=58.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=27, min_clearance=2.55m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=2, rmse_px=0.255, solve_passed=True).
@@ -185,10 +189,14 @@
 - [INFO] **meteorological_forecast_schema_compliance**: MasterMeteorologicalManifest verified (scenes=2, cleared=True, status=GO, gust=7.0m/s).
 - [INFO] **rf_spectrum_schema_compliance**: MasterRfSpectrumManifest verified (scenes=2, ch=14, sync=tri_level_bb_master, fade=27.8dB, imd3=0, drift=0.0691f).
 - [INFO] **mocap_volume_schema_compliance**: MasterMocapCaptureManifest verified (scenes=2, cams=32, fps=120, rmse=0.1372mm, skate=0.3638mm/f, hmc=0.5668Nm).
+- [INFO] **high_speed_tabletop_schema_compliance**: MasterHighSpeedTabletopManifest verified (scenes=2, cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).
+- [INFO] **video_village_schema_compliance**: MasterVideoVillageManifest verified (scenes=2, links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).
 - [INFO] **otio_chk22_storyboard_layers_coherence**: OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.
 - [INFO] **otio_chk23_post_schedule_cpm_coherence**: OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.
 - [INFO] **otio_chk28_rf_spectrum_coherence**: OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK coherence check passed.
 - [INFO] **otio_chk29_mocap_volume_coherence**: OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.
+- [INFO] **otio_chk30_high_speed_coherence**: OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD coherence check passed.
+- [INFO] **otio_chk31_video_village_coherence**: OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 2 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 2 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 2 scene(s).
@@ -274,6 +282,8 @@
 - [INFO] **domain_meteorological_calibration**: Meteorological Forecast calibrated for 'automotive_robotics' (scenes=2, status=GO, gust=7.0m/s, magic_hr=33.0m).
 - [INFO] **domain_rf_spectrum_calibration**: RF Spectrum & Genlock Sync calibrated for 'automotive_robotics' (ch=14, fade=27.8dB, imd3=0, drift=0.0691f, sync=tri_level_bb_master).
 - [INFO] **domain_mocap_volume_calibration**: Motion Capture Volume calibrated for 'automotive_robotics' (modality=optical_active_vicon, cams=32, fps=120, rmse=0.1372mm, skate=0.3638mm/f).
+- [INFO] **domain_high_speed_tabletop_calibration**: High-Speed Tabletop & Macro Bellows calibrated for 'automotive_robotics' (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).
+- [INFO] **domain_video_village_calibration**: Video Village Signal Topology calibrated for 'automotive_robotics' (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'automotive_robotics' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -339,6 +349,8 @@
 - [INFO] **animatic_meteorological_forecast_hud**: Meteorological Tracking & Magic-Hour Forecast HUD verified (#btn-meteorological-animatic / #modal-meteorological-forecast / #solar-ephemeris-svg / Command Palette 'meteorologicalforecast' / [Shift+F6]).
 - [INFO] **animatic_rf_spectrum_hud**: RF Spectrum Coordination & Genlock Sync HUD verified (#btn-rf-spectrum-animatic / #modal-rf-spectrum / #rf-spectrum-imd3-svg / Command Palette 'rfspectrumsync' / [Shift+F7]).
 - [INFO] **animatic_mocap_volume_hud**: Motion Capture Volume & Skeletal Retargeting HUD verified (#btn-mocap-volume-animatic / #modal-mocap-volume / #mocap-volume-svg / Command Palette 'mocapvolume' / [Shift+F8]).
+- [INFO] **animatic_high_speed_tabletop_hud**: High-Speed Tabletop & Macro Bellows HUD verified (#modal-high-speed-tabletop WCAG dialog / [Shift+F3]).
+- [INFO] **animatic_video_village_signal_hud**: Video Village Signal Topology & Monitor Cal HUD verified (#modal-video-village-signal WCAG dialog / [Shift+F9]).
 - [INFO] **animatic_hotkey_registry**: window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.
 - [INFO] **animatic_cross_cutting_badges_palette**: Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.
 - [INFO] **animatic_register_hud_modal**: Cross-cutting registerHudModal registry verified in compiled animatic.
@@ -370,7 +382,9 @@
 - [INFO] **animatic_hotkeys_picture_car_volumetric**: Picture Car Fleet & Rolling Roadblock HUD [Shift+F2], Volumetric LiDAR & Digital Double HUD [Shift+F4] global keyboard hotkeys verified (v233).
 - [INFO] **animatic_hotkeys_underwater_meteorology**: Underwater Cinematography & Marine Logistics HUD [Shift+F5], Meteorological Tracking & Magic-Hour Forecast HUD [Shift+F6] global keyboard hotkeys verified (v234).
 - [INFO] **animatic_hotkeys_rf_mocap**: RF Spectrum Coordination & Genlock Sync HUD [Shift+F7], Motion Capture Volume & Retargeting QA HUD [Shift+F8] global keyboard hotkeys verified (v235).
+- [INFO] **animatic_hotkeys_high_speed_video_village**: High-Speed Tabletop & Macro Bellows HUD [Shift+F3], Video Village Signal Topology & Monitor Cal HUD [Shift+F9] global keyboard hotkeys verified (v236).
 - [INFO] **animatic_v235_modal_registration**: Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).
+- [INFO] **animatic_v236_modal_registration**: Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($390,007.59 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (2/2 >= 30.0px, blocked=0).
 - [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
@@ -396,6 +410,8 @@
 - [INFO] **ux_meteorological_forecast_readiness**: Meteorological Forecast UX telemetry verified (scenes=2, gust=7.0m/s, magic_hr=33.0m, cct=6500K).
 - [INFO] **ux_rf_spectrum_readiness**: RF Spectrum & Genlock UX telemetry verified (ch=14, imd3=0, sync=tri_level_bb_master, fade=27.8dB, drift=0.0691f).
 - [INFO] **ux_mocap_volume_readiness**: Motion Capture Volume UX telemetry verified (cams=32, fps=120, rmse=0.1372mm, skate=0.3638mm/f, hmc=0.5668Nm).
+- [INFO] **ux_high_speed_tabletop_readiness**: High-Speed Tabletop UX telemetry verified (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).
+- [INFO] **ux_video_village_readiness**: Video Village Signal UX telemetry verified (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -473,3 +489,5 @@
 | `PM-FEAT-068` | **P0** | `implemented` | **Meteorological Tracking, Microclimate Telemetry & Magic-Hour Forecast Engine**: Implement AtmosphericConditionEnum, MagicHourPhaseEnum, WeatherCoverActionEnum, MicroclimateReadingSpec, MagicHourWindowSpec, SceneMeteorologicalSpec, and MasterMeteorologicalManifest schemas (master_meteorological_forecast / scene.meteorological_spec); omni_director.tools.meteorological_forecast (compute_solar_ephemeris_angles, compute_magic_hour_window_times, evaluate_weather_go_no_go, compile_meteorological_manifest, export_meteorological_bundle exporting meteorological_forecast_manifest.json, solar_ephemeris_tracking.csv, atmospheric_effects_log.csv, and magic_hour_schedule.md); 6-domain calibration via get_domain_meteorological_profile(); prompt auditor integration; and the Dark-Room Cinema Animatic v2.34.0 Meteorological Tracking HUD (#modal-meteorological-forecast, #btn-meteorological-animatic, #solar-ephemeris-svg, Command Palette 'meteorologicalforecast', hotkey 'Shift+F6'). | `omni_director/schemas.py`, `omni_director/tools/meteorological_forecast.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/html_hud_v234.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/__init__.py` |
 | `PM-FEAT-069` | **P0** | `implemented` | **On-Set RF Spectrum Coordination, IMD3 Collision Analysis & Genlock/PTP Master Clock Sync Engine**: Implement RfBandClassEnum, GenlockSyncSourceEnum, RfClearanceStatusEnum, RfChannelAssignmentSpec, GenlockClockSpec, SceneRfSpectrumSpec, and MasterRfSpectrumManifest schemas (master_rf_spectrum / scene.rf_spectrum_spec); omni_director.tools.rf_spectrum_sync (compute_rf_link_margin_db, detect_imd3_collisions, is_fcc_part74_legal_freq, compute_genlock_drift_frames, compile_rf_spectrum_manifest, export_rf_spectrum_bundle exporting rf_spectrum_manifest.json, rf_frequency_coordination.csv, genlock_sync_topology.csv, and rf_coordination_brief.md); 6-domain calibration via get_domain_rf_spectrum_profile(); [RF_SPECTRUM: ...] prompt stripping & compliance; OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK; and the Dark-Room Cinema Animatic v2.35.0 RF Spectrum & Genlock HUD (#modal-rf-spectrum, #btn-rf-spectrum-animatic, #rf-spectrum-imd3-svg, Command Palette 'rfspectrumsync', hotkey 'Shift+F7'). | `omni_director/schemas.py`, `omni_director/tools/rf_spectrum_sync.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v235.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 | `PM-FEAT-070` | **P0** | `implemented` | **Motion Capture Optical Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline**: Implement MocapModalityEnum, FacialRigStandardEnum, MocapClearanceStatusEnum, MocapVolumeGeometrySpec, SkeletalRetargetSpec, SceneMocapCaptureSpec, and MasterMocapCaptureManifest schemas (master_mocap_capture / scene.mocap_capture_spec); omni_director.tools.mocap_performance_capture (compute_mocap_triangulation_rmse_mm, compute_foot_skate_mm_per_frame, compute_hmc_cervical_torque_nm, evaluate_mocap_sampling_rate, compile_mocap_capture_manifest, export_mocap_capture_bundle exporting mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, and mocap_stage_tech_brief.md); 6-domain calibration via get_domain_mocap_volume_profile(); [MOCAP_VOLUME: ...] prompt stripping & compliance; OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC; and the Dark-Room Cinema Animatic v2.35.0 Motion Capture Volume HUD (#modal-mocap-volume, #btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', hotkey 'Shift+F8'). | `omni_director/schemas.py`, `omni_director/tools/mocap_performance_capture.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v235.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-071` | **P0** | `implemented` | **High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine**: Implement HighSpeedCameraSystemEnum, LightingBallastTypeEnum, HighSpeedClearanceStatusEnum, MacroOpticsBellowsSpec, HighSpeedBurstSpec, FlickerThermalSafetySpec, SceneHighSpeedTabletopSpec, and MasterHighSpeedTabletopManifest schemas (master_high_speed_tabletop / scene.high_speed_tabletop_spec); omni_director.tools.high_speed_tabletop (compute_macro_bellows_optics, compute_cinemag_ram_record_sec, compute_flicker_modulation_pct, compute_subject_temp_rise_c, evaluate_scene_high_speed_tabletop, compile_high_speed_tabletop_manifest, export_high_speed_tabletop_bundle exporting high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, and tabletop_high_speed_brief.md); 6-domain calibration via get_domain_high_speed_tabletop_profile(); [HIGH_SPEED_TABLETOP: ...] prompt stripping & compliance; OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD; and the Dark-Room Cinema Animatic v2.36.0 High-Speed Tabletop HUD (#modal-high-speed-tabletop, hotkey 'Shift+F3'). | `omni_director/schemas.py`, `omni_director/tools/high_speed_tabletop.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v236.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-072` | **P0** | `implemented` | **Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration Engine**: Implement VideoTransportProtocolEnum, CoaxCableTypeEnum, MonitorCalibrationGradeEnum, VideoSignalClearanceEnum, SignalLinkSpec, ReferenceMonitorSpec, SceneVideoVillageSpec, and MasterVideoVillageManifest schemas (master_video_village / scene.video_village_spec); omni_director.tools.video_village_signal (compute_sdi_insertion_loss_db, compute_st2110_bitrate_gbps, evaluate_scene_video_village, compile_video_village_manifest, export_video_village_bundle exporting video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, and dit_signal_topology_brief.md); 6-domain calibration via get_domain_video_village_profile(); [VIDEO_VILLAGE: ...] prompt stripping & compliance; OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR; and the Dark-Room Cinema Animatic v2.36.0 Video Village Signal HUD (#modal-video-village-signal, hotkey 'Shift+F9'). | `omni_director/schemas.py`, `omni_director/tools/video_village_signal.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v236.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |

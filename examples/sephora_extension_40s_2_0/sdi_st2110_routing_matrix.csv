@@ -1,0 +1,13 @@
+Scene Index,Link ID,Source Device,Destination Device,Protocol,Cable Type,Length (m),Resolution,FPS,Bit Depth,Chroma,Nyquist (GHz),Insertion Loss (dB),Max Safe Loss (dB),Fiber Cutover Required,Bitrate (Gbps),Fabric Capacity (Gbps),Latency (ms),Link Cleared,Scene Status
+1,VV-S01-CAM-DIT,A-Cam Main Out,DIT Cart 12G/IP Router,smpte_st2110_20_ip,single_mode_os2_fiber,40.0,3840x2160,24.0,10,4:2:2,6.0,0.016,32.0,False,4.2,25.0,8.0,True,cleared
+1,VV-S01-DIT-VILLAGE,DIT LUT Box Output,Client Village Grade-2 OLED,sdi_12g_st2082,belden_4794r_12g,40.0,3840x2160,24.0,10,4:2:2,6.0,14.8,32.0,False,4.2,25.0,12.0,True,cleared
+1,VV-S01-WL-DIR,A-Cam Zero-Delay TX,Director Handheld & 1st AC Focus,wireless_zero_delay_6g,wireless_rf,0.0,1920x1080,24.0,10,4:2:2,6.0,0.0,32.0,False,1.05,25.0,16.0,True,cleared
+2,VV-S02-CAM-DIT,A-Cam Main Out,DIT Cart 12G/IP Router,smpte_st2110_20_ip,single_mode_os2_fiber,40.0,3840x2160,24.0,10,4:2:2,6.0,0.016,32.0,False,4.2,25.0,8.0,True,cleared
+2,VV-S02-DIT-VILLAGE,DIT LUT Box Output,Client Village Grade-2 OLED,sdi_12g_st2082,belden_4794r_12g,40.0,3840x2160,24.0,10,4:2:2,6.0,14.8,32.0,False,4.2,25.0,12.0,True,cleared
+2,VV-S02-WL-DIR,A-Cam Zero-Delay TX,Director Handheld & 1st AC Focus,wireless_zero_delay_6g,wireless_rf,0.0,1920x1080,24.0,10,4:2:2,6.0,0.0,32.0,False,1.05,25.0,16.0,True,cleared
+3,VV-S03-CAM-DIT,A-Cam Main Out,DIT Cart 12G/IP Router,smpte_st2110_20_ip,single_mode_os2_fiber,40.0,3840x2160,24.0,10,4:2:2,6.0,0.016,32.0,False,4.2,25.0,8.0,True,cleared
+3,VV-S03-DIT-VILLAGE,DIT LUT Box Output,Client Village Grade-2 OLED,sdi_12g_st2082,belden_4794r_12g,40.0,3840x2160,24.0,10,4:2:2,6.0,14.8,32.0,False,4.2,25.0,12.0,True,cleared
+3,VV-S03-WL-DIR,A-Cam Zero-Delay TX,Director Handheld & 1st AC Focus,wireless_zero_delay_6g,wireless_rf,0.0,1920x1080,24.0,10,4:2:2,6.0,0.0,32.0,False,1.05,25.0,16.0,True,cleared
+4,VV-S04-CAM-DIT,A-Cam Main Out,DIT Cart 12G/IP Router,smpte_st2110_20_ip,single_mode_os2_fiber,40.0,3840x2160,24.0,10,4:2:2,6.0,0.016,32.0,False,4.2,25.0,8.0,True,cleared
+4,VV-S04-DIT-VILLAGE,DIT LUT Box Output,Client Village Grade-2 OLED,sdi_12g_st2082,belden_4794r_12g,40.0,3840x2160,24.0,10,4:2:2,6.0,14.8,32.0,False,4.2,25.0,12.0,True,cleared
+4,VV-S04-WL-DIR,A-Cam Zero-Delay TX,Director Handheld & 1st AC Focus,wireless_zero_delay_6g,wireless_rf,0.0,1920x1080,24.0,10,4:2:2,6.0,0.0,32.0,False,1.05,25.0,16.0,True,cleared

@@ -149,12 +149,25 @@ from omni_director.tools.optical_lens import format_optical_prompt_token
 from omni_director.tools.dof_simulator import format_dof_prompt_token
 from omni_director.tools.dit_lut import format_lut_prompt_token
 
-_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b")
+_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}\b")
 _PHONE_RE = re.compile(
-    r"(?<![A-Za-z0-9/-])(?:\+?1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s](?!01\d)(?!555[-.\s]01\d)[2-9]\d{2}[-.\s]\d{4}\b"
+    r"(?<![A-Za-z0-9/-])(?:"
+    r"(?:\+?1[-.\s]?)?(?:\([2-9]\d{2}\)[-.\s]?|[2-9]\d{2}[-.\s])(?!01\d)(?!555[-.\s]01\d)[2-9]\d{2}[-.\s]\d{4}"
+    r"|(?:\+?1)?[2-9](?!11)\d{2}[2-9]\d{6}"
+    r"|\+(?:[2-9]\d{0,2}|1\d{1,2})(?:[-.\s]?\(?\d{1,4}\)?){1,5}[-.\s]?\d{2,8}"
+    r")(?![A-Za-z0-9/-]|\.\d)"
 )
-_SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
-_CARD_RE = re.compile(r"\b(?:4\d{3}|5[1-5]\d{2}|6011|3[47]\d{2})[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b")
+_SSN_RE = re.compile(
+    r"(?<![A-Za-z0-9-])(?!000|666|9\d{2})(\d{3})([- ])(?!00)\d{2}\2(?!0000)\d{4}(?![A-Za-z0-9-])"
+)
+_CARD_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    r"3[47]\d{2}(?:[- ]\d{6}[- ]\d{5}|[- ]\d{4}[- ]\d{4}[- ]\d{3}|\d{11})"
+    r"|(?:4\d{3}|5[1-5]\d{2}|(?:222[1-9]|22[3-9]\d|2[3-6]\d{2}|27[01]\d|2720)|6011|65\d{2}|64[4-9]\d)"
+    r"(?:(?:[- ]\d{4}){3}|\d{12})"
+    r"|4\d{3}(?:[- ]\d{3}[- ]\d{3}[- ]\d{3}|[- ]\d{4}[- ]\d{5}|\d{9})"
+    r")(?![A-Za-z0-9])"
+)
 
 
 def _is_luhn_valid(pan_str: str) -> bool:
@@ -195,38 +208,45 @@ def redact_pii_spi(text: str) -> Tuple[str, List[str]]:
         return text, []
     redactions: List[str] = []
 
-    # 1. Emails
+    # 1. Emails (zero-domain-leak non-echo mask)
     def _sub_email(m: re.Match) -> str:
-        matched = m.group(0)
-        redactions.append(f"[REDACTED_EMAIL]: {matched}")
+        redactions.append("[REDACTED_EMAIL]: ***@***")
         return "[REDACTED_EMAIL]"
 
     result = _EMAIL_RE.sub(_sub_email, text)
 
-    # 2. SSN
-    def _sub_ssn(m: re.Match) -> str:
-        matched = m.group(0)
-        redactions.append(f"[REDACTED_SSN]: {matched}")
-        return "[REDACTED_SSN]"
-
-    result = _SSN_RE.sub(_sub_ssn, result)
-
-    # 3. Payment cards with Luhn verification
+    # 2. Payment cards with Luhn verification (run before SSN/phone to prevent partial matches)
     def _sub_card(m: re.Match) -> str:
         matched = m.group(0)
         if _is_luhn_valid(matched):
-            redactions.append(f"[REDACTED_CARD]: {matched}")
+            digits = re.sub(r"\D", "", matched)
+            last4 = digits[-4:] if len(digits) >= 4 else "XXXX"
+            redactions.append(f"[REDACTED_CARD]: ****-****-****-{last4}")
             return "[REDACTED_CARD]"
         return matched
 
     result = _CARD_RE.sub(_sub_card, result)
 
-    # 4. Phones (excluding Hollywood 555-0100..555-0199)
+    # 3. SSN (hyphen or space separated, non-echo masked)
+    def _sub_ssn(m: re.Match) -> str:
+        matched = m.group(0)
+        digits = re.sub(r"\D", "", matched)
+        last4 = digits[-4:] if len(digits) >= 4 else "XXXX"
+        redactions.append(f"[REDACTED_SSN]: ***-**-{last4}")
+        return "[REDACTED_SSN]"
+
+    result = _SSN_RE.sub(_sub_ssn, result)
+
+    # 4. Phones (excluding Hollywood 555-0100..555-0199, non-echo masked)
     def _sub_phone(m: re.Match) -> str:
         matched = m.group(0)
         if _is_hollywood_phone(matched):
             return matched
-        redactions.append(f"[REDACTED_PHONE]: {matched}")
+        digits = re.sub(r"\D", "", matched)
+        if matched.startswith("+") and not (8 <= len(digits) <= 15):
+            return matched
+        last4 = digits[-4:] if len(digits) >= 4 else "XXXX"
+        redactions.append(f"[REDACTED_PHONE]: ***-***-{last4}")
         return "[REDACTED_PHONE]"
 
     result = _PHONE_RE.sub(_sub_phone, result)
@@ -5135,6 +5155,279 @@ def audit_omni_scene_prompt(
     else:
         details["mocap_volume_compliant"] = True
 
+    # High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety (PM-FEAT-071)
+    hs_scene = (
+        (getattr(scene, "high_speed_tabletop_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("high_speed_tabletop_spec")
+        or kwargs.get("high_speed_spec")
+    )
+    hs_master = (
+        getattr(bible_ctx, "master_high_speed_tabletop", None) if bible_ctx else None
+    ) or kwargs.get("master_high_speed_tabletop")
+    hs_matches = list(re.finditer(r"\[HIGH[-_ ]SPEED[-_ ]TABLETOP(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    hs_errors: List[str] = []
+
+    if hs_scene is not None or hs_master is not None:
+        from omni_director.schemas import HighSpeedClearanceStatusEnum
+        from omni_director.tools.high_speed_tabletop import (
+            MODE_A_MAX_FLICKER_PCT,
+            MODE_B_FORBIDDEN_BALLASTS,
+            MODE_B_MAX_FLICKER_PCT,
+            RAM_BURST_HEADROOM_FACTOR,
+            compute_cinemag_ram_record_sec,
+            compute_flicker_modulation_pct,
+            compute_subject_temp_rise_c,
+        )
+
+        _hs_max_flicker = MODE_B_MAX_FLICKER_PCT if _audit_mode_b else MODE_A_MAX_FLICKER_PCT
+
+        if hs_scene is not None:
+            hs_sc_status = getattr(hs_scene, "clearance_status", HighSpeedClearanceStatusEnum.CLEARED)
+            if getattr(hs_sc_status, "value", str(hs_sc_status)).lower() != "cleared":
+                hs_errors.append(
+                    f"Scene high-speed tabletop clearance status is '{getattr(hs_sc_status, 'value', hs_sc_status)}'."
+                )
+            sc_burst = getattr(hs_scene, "burst", None)
+            sc_ft = getattr(hs_scene, "flicker_thermal", None)
+            if sc_burst is not None:
+                live_gbps, live_ram_s = compute_cinemag_ram_record_sec(
+                    sc_burst.ram_buffer_gb,
+                    sc_burst.resolution_w,
+                    sc_burst.resolution_h,
+                    sc_burst.bit_depth,
+                    sc_burst.capture_fps,
+                )
+                unrounded_gbps = (
+                    (float(sc_burst.resolution_w) * float(sc_burst.resolution_h) * float(sc_burst.bit_depth) * float(sc_burst.capture_fps))
+                    / 1e9
+                    if live_gbps < 999.0
+                    else 999.0
+                )
+                stream_ok = (
+                    sc_burst.sustained_stream_gbps > 0.0
+                    and live_gbps < 999.0
+                    and unrounded_gbps > 0.0
+                    and sc_burst.sustained_stream_gbps >= max(live_gbps, unrounded_gbps) - 1e-9
+                )
+                if not stream_ok and live_ram_s < sc_burst.burst_duration_sec * RAM_BURST_HEADROOM_FACTOR - 1e-9:
+                    hs_errors.append(
+                        f"Scene CineMag RAM capacity ({live_ram_s:.2f}s) below 1.25x burst headroom ({sc_burst.burst_duration_sec * RAM_BURST_HEADROOM_FACTOR:.2f}s)."
+                    )
+            if sc_ft is not None and sc_burst is not None:
+                live_mod = compute_flicker_modulation_pct(
+                    sc_ft.ballast_type,
+                    sc_burst.capture_fps,
+                    sc_burst.shutter_angle_deg,
+                    sc_ft.mains_hz,
+                    sc_ft.pwm_freq_hz,
+                )
+                if _audit_mode_b and sc_ft.ballast_type in MODE_B_FORBIDDEN_BALLASTS:
+                    hs_errors.append(f"Mode B forbids ballast '{sc_ft.ballast_type.value}' on high-speed scene.")
+                if live_mod > _hs_max_flicker + 1e-9 or not bool(getattr(sc_ft, "flicker_free_ok", True)):
+                    hs_errors.append(
+                        f"Scene flicker modulation ({live_mod:.3f}%) exceeds Mode {'B' if _audit_mode_b else 'A'} limit ({_hs_max_flicker:.1f}%)."
+                    )
+                _, live_temp = compute_subject_temp_rise_c(
+                    sc_ft.required_lux, sc_ft.luminous_efficacy_lm_w, sc_ft.dwell_seconds
+                )
+                if live_temp > sc_ft.max_safe_temp_rise_c + 1e-9 or not bool(getattr(sc_ft, "thermal_safe_ok", True)):
+                    hs_errors.append(
+                        f"Scene subject temp rise ({live_temp:.3f} C) exceeds cap ({sc_ft.max_safe_temp_rise_c:.2f} C)."
+                    )
+
+        if hs_master is not None:
+            hs_m_status = getattr(hs_master, "clearance_status", HighSpeedClearanceStatusEnum.CLEARED)
+            hs_holds, ok_hs_holds = _v235_safe_int(getattr(hs_master, "open_high_speed_holds", 0), 99)
+            if (
+                getattr(hs_m_status, "value", str(hs_m_status)).lower() != "cleared"
+                or not bool(getattr(hs_master, "high_speed_cleared", True))
+                or not bool(getattr(hs_master, "all_flicker_free", True))
+                or not bool(getattr(hs_master, "all_thermal_safe", True))
+                or not ok_hs_holds
+                or hs_holds != 0
+            ):
+                hs_errors.append("Master high-speed tabletop manifest has open holds or is not cleared.")
+            m_hs_specs = list(getattr(hs_master, "scene_specs", None) or [])
+            if not m_hs_specs:
+                hs_errors.append("Master high-speed tabletop manifest has empty scene_specs (fail-closed).")
+            elif _audit_mode_b:
+                cum_t = 0.0
+                min_cap = 999.0
+                for sp in m_hs_specs:
+                    sp_ft = getattr(sp, "flicker_thermal", None)
+                    if sp_ft is None:
+                        hs_errors.append("Master high-speed scene missing flicker_thermal (fail-closed).")
+                        continue
+                    _, sp_live_t = compute_subject_temp_rise_c(
+                        sp_ft.required_lux,
+                        sp_ft.luminous_efficacy_lm_w,
+                        sp_ft.dwell_seconds,
+                    )
+                    cum_t += max(sp_live_t, float(getattr(sp_ft, "subject_temp_rise_c", 0.0) or 0.0))
+                    min_cap = min(min_cap, float(sp_ft.max_safe_temp_rise_c))
+                if cum_t > min_cap + 1e-9:
+                    hs_errors.append(f"Mode B cumulative subject temperature rise ({cum_t:.3f} C) exceeds cap ({min_cap:.2f} C).")
+
+    has_leaked_hs = bool(hs_matches)
+    if hs_errors or has_leaked_hs:
+        details["high_speed_tabletop_compliant"] = False
+        if hs_errors:
+            warnings.append(f"High-Speed Tabletop Warning: {' '.join(hs_errors)}")
+        if has_leaked_hs:
+            errors.append("Prompt contains raw leaked [HIGH_SPEED_TABLETOP: ...] telemetry token in prose.")
+    else:
+        details["high_speed_tabletop_compliant"] = True
+
+    # Video Village Signal Topology, 12G-SDI / ST 2110 IP Routing & Reference Monitor Calibration (PM-FEAT-072)
+    vv_scene = (
+        (getattr(scene, "video_village_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("video_village_spec")
+        or kwargs.get("signal_routing_spec")
+    )
+    vv_master = (
+        getattr(bible_ctx, "master_video_village", None) if bible_ctx else None
+    ) or kwargs.get("master_video_village")
+    vv_matches = list(re.finditer(r"\[VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    vv_errors: List[str] = []
+
+    if vv_scene is not None or vv_master is not None:
+        from omni_director.schemas import (
+            MonitorCalibrationGradeEnum,
+            VideoSignalClearanceEnum,
+            VideoTransportProtocolEnum,
+        )
+        from omni_director.tools.video_village_signal import (
+            MODE_A_MAX_FABRIC_UTIL_PCT,
+            MODE_A_MAX_LATENCY_MS,
+            MODE_B_MAX_FABRIC_UTIL_PCT,
+            MODE_B_MAX_LATENCY_MS,
+            SDI_SAFE_LOSS_DB,
+            _bible_requires_hdr_pq,
+            _check_external_ptp_sync_lock,
+            compute_sdi_insertion_loss_db,
+            compute_st2110_bitrate_gbps,
+        )
+
+        _vv_max_lat = MODE_B_MAX_LATENCY_MS if _audit_mode_b else MODE_A_MAX_LATENCY_MS
+        _vv_max_util = MODE_B_MAX_FABRIC_UTIL_PCT if _audit_mode_b else MODE_A_MAX_FABRIC_UTIL_PCT
+        _vv_hdr_pq_req = _bible_requires_hdr_pq(bible_ctx) if bible_ctx is not None else False
+        _vv_wired_protos = (
+            VideoTransportProtocolEnum.SDI_12G_ST2082,
+            VideoTransportProtocolEnum.SDI_6G_ST2081,
+            VideoTransportProtocolEnum.SDI_3G_ST424,
+            VideoTransportProtocolEnum.SMPTE_311M_FIBER,
+            VideoTransportProtocolEnum.SMPTE_ST2110_20_IP,
+        )
+
+        def _audit_vv_scene_raw(sc_vv_obj: Any, sc_idx_val: int) -> None:
+            sc_links = list(getattr(sc_vv_obj, "links", None) or [])
+            sc_mons = list(getattr(sc_vv_obj, "monitors", None) or [])
+            if not sc_links:
+                vv_errors.append(f"Scene {sc_idx_val} video village has zero signal links (fail-closed).")
+            if not sc_mons:
+                vv_errors.append(f"Scene {sc_idx_val} video village has zero reference monitors (fail-closed).")
+            has_focus_mon = any(m.grade == MonitorCalibrationGradeEnum.FIELD_FOCUS_7IN for m in sc_mons)
+            st2110_lks = []
+            for lk in sc_links:
+                live_loss = compute_sdi_insertion_loss_db(lk.cable_type, lk.cable_length_m, lk.protocol)
+                if lk.protocol in _vv_wired_protos:
+                    safe_loss_lim = min(float(getattr(lk, "max_safe_loss_db", SDI_SAFE_LOSS_DB)), SDI_SAFE_LOSS_DB)
+                    if live_loss > safe_loss_lim + 1e-9:
+                        vv_errors.append(f"Link {lk.link_id} wired insertion loss ({live_loss:.2f} dB) > {safe_loss_lim:.1f} dB.")
+                if lk.protocol == VideoTransportProtocolEnum.SMPTE_ST2110_20_IP:
+                    st2110_lks.append(lk)
+                if lk.link_latency_ms > _vv_max_lat + 1e-9:
+                    vv_errors.append(f"Link {lk.link_id} latency ({lk.link_latency_ms:.1f} ms) > {_vv_max_lat:.1f} ms.")
+                if lk.protocol == VideoTransportProtocolEnum.PROXY_WIFI_HLS:
+                    if _audit_mode_b or has_focus_mon or "focus" in lk.destination_device.lower():
+                        vv_errors.append(f"Link {lk.link_id} uses prohibited proxy_wifi_hls transport.")
+            if st2110_lks:
+                tot_gbps = sum(
+                    compute_st2110_bitrate_gbps(lk.resolution_w, lk.resolution_h, lk.fps, lk.bit_depth, lk.chroma_subsampling)
+                    for lk in st2110_lks
+                )
+                min_cap = min(lk.fabric_capacity_gbps for lk in st2110_lks)
+                live_util = (tot_gbps / max(min_cap, 1e-6)) * 100.0
+                if live_util > _vv_max_util + 1e-9:
+                    vv_errors.append(f"Scene {sc_idx_val} ST 2110 fabric utilization ({live_util:.2f}%) > {_vv_max_util:.1f}%.")
+                if not bool(getattr(sc_vv_obj, "ptp_st2059_locked", True)):
+                    vv_errors.append(f"Scene {sc_idx_val} ST 2110 active without PTP ST 2059 lock.")
+                elif bible_ctx is not None:
+                    ext_ptp_ok, ext_ptp_msg = _check_external_ptp_sync_lock(bible_ctx, sc_idx_val)
+                    if not ext_ptp_ok:
+                        vv_errors.append(ext_ptp_msg or "External RF genlock lacks PTP ST 2059 lock.")
+            for mon in sc_mons:
+                if not bool(getattr(mon, "calibration_cleared", True)):
+                    vv_errors.append(f"Monitor {mon.monitor_id} calibration_cleared is False.")
+                if mon.grade == MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE:
+                    max_age = 7 if _audit_mode_b else 14
+                    max_de_lim = 1.0
+                    max_duv = 0.0020
+                    max_amb = 5.0
+                    if not bool(getattr(mon, "lut_box_active", False)):
+                        vv_errors.append(f"Grade-1 monitor {mon.monitor_id} requires active 3D LUT box.")
+                    if _vv_hdr_pq_req and (not bool(getattr(mon, "supports_hdr_pq", False)) or float(mon.panel_peak_nits) < 600.0):
+                        vv_errors.append(f"Grade-1 monitor {mon.monitor_id} lacks HDR PQ >= 600 nits.")
+                elif mon.grade == MonitorCalibrationGradeEnum.GRADE2_CLIENT_VILLAGE:
+                    max_age = 14 if _audit_mode_b else 30
+                    max_de_lim = 1.5 if _audit_mode_b else 2.0
+                    max_duv = 0.0030
+                    max_amb = 15.0
+                else:
+                    max_age = 30
+                    max_de_lim = 3.0
+                    max_duv = 0.0040
+                    max_amb = 50.0
+                if int(mon.calibration_age_days) < 0 or int(mon.calibration_age_days) > max_age:
+                    vv_errors.append(f"Monitor {mon.monitor_id} calibration age ({mon.calibration_age_days}d) > {max_age}d.")
+                if float(mon.delta_e_2000) < 0.0 or float(mon.delta_e_2000) > max_de_lim + 1e-9:
+                    vv_errors.append(f"Monitor {mon.monitor_id} Delta-E ({mon.delta_e_2000:.2f}) > {max_de_lim:.2f}.")
+                if float(mon.whitepoint_duv) < 0.0 or float(mon.whitepoint_duv) > max_duv + 1e-9:
+                    vv_errors.append(f"Monitor {mon.monitor_id} whitepoint Duv ({mon.whitepoint_duv:.4f}) > {max_duv:.4f}.")
+                if float(mon.ambient_surround_nits) < 0.0 or float(mon.ambient_surround_nits) > max_amb + 1e-9:
+                    vv_errors.append(f"Monitor {mon.monitor_id} ambient surround ({mon.ambient_surround_nits:.1f} nits) > {max_amb:.1f} nits.")
+
+        if vv_scene is not None:
+            vv_sc_status = getattr(vv_scene, "clearance_status", VideoSignalClearanceEnum.CLEARED)
+            if getattr(vv_sc_status, "value", str(vv_sc_status)).lower() != "cleared":
+                vv_errors.append(
+                    f"Scene video village clearance status is '{getattr(vv_sc_status, 'value', vv_sc_status)}'."
+                )
+            _audit_vv_scene_raw(vv_scene, effective_scene_index)
+
+        if vv_master is not None:
+            vv_m_status = getattr(vv_master, "clearance_status", VideoSignalClearanceEnum.CLEARED)
+            vv_holds, ok_vv_holds = _v235_safe_int(getattr(vv_master, "open_signal_holds", 0), 99)
+            if (
+                getattr(vv_m_status, "value", str(vv_m_status)).lower() != "cleared"
+                or not bool(getattr(vv_master, "video_village_cleared", True))
+                or not bool(getattr(vv_master, "all_monitors_calibrated", True))
+                or not ok_vv_holds
+                or vv_holds != 0
+            ):
+                vv_errors.append("Master video village manifest has open holds or is not cleared.")
+            m_vv_specs = list(getattr(vv_master, "scene_specs", None) or [])
+            if not m_vv_specs:
+                vv_errors.append("Master video village manifest has empty scene_specs (fail-closed).")
+            else:
+                for m_sc_vv in m_vv_specs:
+                    m_s_idx = int(getattr(m_sc_vv, "scene_index", 1) or 1)
+                    if vv_scene is not None and m_sc_vv is vv_scene:
+                        continue
+                    if vv_scene is not None and m_s_idx == effective_scene_index:
+                        continue
+                    _audit_vv_scene_raw(m_sc_vv, m_s_idx)
+
+    has_leaked_vv = bool(vv_matches)
+    if vv_errors or has_leaked_vv:
+        details["video_village_compliant"] = False
+        if vv_errors:
+            warnings.append(f"Video Village Signal Warning: {' '.join(vv_errors)}")
+        if has_leaked_vv:
+            errors.append("Prompt contains raw leaked [VIDEO_VILLAGE: ...] telemetry token in prose.")
+    else:
+        details["video_village_compliant"] = True
+
     # PII / SPI Redaction Compliance Check
     _, pii_detected = redact_pii_spi(prompt)
     if pii_detected:
@@ -5568,6 +5861,8 @@ def audit_omni_scene_prompt(
         meteorological_forecast_compliant=bool(details.get("meteorological_forecast_compliant", True)),
         rf_spectrum_compliant=bool(details.get("rf_spectrum_compliant", True)),
         mocap_volume_compliant=bool(details.get("mocap_volume_compliant", True)),
+        high_speed_tabletop_compliant=bool(details.get("high_speed_tabletop_compliant", True)),
+        video_village_compliant=bool(details.get("video_village_compliant", True)),
         pii_spi_compliant=bool(details.get("pii_spi_compliant", True)),
     )
 
@@ -6498,6 +6793,8 @@ def heal_omni_scene_prompt(
     needs_meteorological_injection = bool(not getattr(current_audit, "meteorological_forecast_compliant", True))
     needs_rf_spectrum_injection = bool(not getattr(current_audit, "rf_spectrum_compliant", True))
     needs_mocap_volume_injection = bool(not getattr(current_audit, "mocap_volume_compliant", True))
+    needs_high_speed_tabletop_injection = bool(not getattr(current_audit, "high_speed_tabletop_compliant", True))
+    needs_video_village_injection = bool(not getattr(current_audit, "video_village_compliant", True))
     needs_pii_redaction = bool(not getattr(current_audit, "pii_spi_compliant", True))
 
     if (
@@ -6553,6 +6850,8 @@ def heal_omni_scene_prompt(
         and not needs_meteorological_injection
         and not needs_rf_spectrum_injection
         and not needs_mocap_volume_injection
+        and not needs_high_speed_tabletop_injection
+        and not needs_video_village_injection
         and not needs_pii_redaction
     ):
         if current_audit.details is None:
@@ -10962,12 +11261,12 @@ def heal_omni_scene_prompt(
 
         # Strip any raw leaked telemetry tokens before re-auditing
         if re.search(
-            r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST|RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?)[^\]]*\]",
+            r"\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST|RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?|HIGH[-_ ]SPEED[-_ ]TABLETOP(?:[-_ ]MASTER)?|VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?)[^\]]*\]",
             working_prompt,
             re.IGNORECASE,
         ):
             working_prompt = re.sub(
-                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST|RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?)[^\]]*\]\s*",
+                r"\s*\[(?:PICTURE[-_ ]CAR|VOLUMETRIC[-_ ]SCAN|UNDERWATER[-_ ]MARINE|METEOROLOGICAL[-_ ]FORECAST|RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?|HIGH[-_ ]SPEED[-_ ]TABLETOP(?:[-_ ]MASTER)?|VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?)[^\]]*\]\s*",
                 " ",
                 working_prompt,
                 flags=re.IGNORECASE,
@@ -11145,6 +11444,234 @@ def heal_omni_scene_prompt(
                         pass
                 if "healed_mocap_capture_spec" not in applied_patches:
                     applied_patches.append("healed_mocap_capture_spec")
+
+        # Heal PM-FEAT-071 scene high-speed tabletop technical violations (ballast, RAM headroom, efficacy/lux)
+        if is_spec and isinstance(target_to_audit, ScenePromptSpec) and not getattr(current_audit, "high_speed_tabletop_compliant", True):
+            _sc_hs = getattr(target_to_audit, "high_speed_tabletop_spec", None)
+            if _sc_hs is not None:
+                from omni_director.schemas import LightingBallastTypeEnum
+                from omni_director.tools.high_speed_tabletop import (
+                    BASE_STUDIO_LUX_24FPS,
+                    MODE_A_MAX_FLICKER_PCT,
+                    MODE_B_FORBIDDEN_BALLASTS,
+                    MODE_B_MAX_FLICKER_PCT,
+                    RAM_BURST_HEADROOM_FACTOR,
+                    compile_high_speed_tabletop_manifest,
+                    compute_cinemag_ram_record_sec,
+                    compute_flicker_modulation_pct,
+                    compute_subject_temp_rise_c,
+                    evaluate_scene_high_speed_tabletop,
+                )
+
+                _b_ctx_hs = kwargs.get("bible")
+                _heal_mode_b_hs = (
+                    storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                    or (
+                        _b_ctx_hs is not None
+                        and getattr(_b_ctx_hs, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                    )
+                    or bool(
+                        re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                    )
+                )
+                _b_hs = _sc_hs.burst
+                _ft_hs = _sc_hs.flicker_thermal
+                _max_fl = MODE_B_MAX_FLICKER_PCT if _heal_mode_b_hs else MODE_A_MAX_FLICKER_PCT
+                _cur_mod = compute_flicker_modulation_pct(
+                    _ft_hs.ballast_type, _b_hs.capture_fps, _b_hs.shutter_angle_deg, _ft_hs.mains_hz, _ft_hs.pwm_freq_hz
+                )
+                if (_heal_mode_b_hs and _ft_hs.ballast_type in MODE_B_FORBIDDEN_BALLASTS) or _cur_mod > _max_fl:
+                    _ft_hs.ballast_type = LightingBallastTypeEnum.DC_FLICKER_FREE_LED
+                    _ft_hs.pwm_freq_hz = max(_ft_hs.pwm_freq_hz, 25000.0)
+                _raw_g, _ram_s = compute_cinemag_ram_record_sec(
+                    _b_hs.ram_buffer_gb, _b_hs.resolution_w, _b_hs.resolution_h, _b_hs.bit_depth, _b_hs.capture_fps
+                )
+                _req_ram_s = _b_hs.burst_duration_sec * RAM_BURST_HEADROOM_FACTOR
+                if (_b_hs.sustained_stream_gbps <= 0.0 or _b_hs.sustained_stream_gbps < _raw_g) and _ram_s < _req_ram_s:
+                    _b_hs.ram_buffer_gb = round(max(_b_hs.ram_buffer_gb, (_raw_g * _req_ram_s * 1.1) / 8.0), 1)
+                # Ensure photometric minimum lux and cool LED efficacy without violating thermal cap
+                _fps_rat = (_b_hs.capture_fps / max(float(_b_hs.editorial_fps), 1.0)) * (180.0 / max(_b_hs.shutter_angle_deg, 1.0))
+                _est_loss = max(0.0, math.log2(max(1e-6, _fps_rat))) + _sc_hs.macro_optics.bellows_light_loss_stops
+                _min_lux = BASE_STUDIO_LUX_24FPS * (2.0 ** min(_est_loss, 12.0)) * 0.50
+                if _ft_hs.required_lux < _min_lux:
+                    _ft_hs.required_lux = round(_min_lux * 1.25, 1)
+
+                # Collect all Mode B high-speed specs on bible for cumulative thermal budgeting
+                _target_s_idx = int(getattr(target_to_audit, "scene_index", None) or getattr(_sc_hs, "scene_index", 1) or 1)
+                _hs_bible_specs: List[Any] = []
+                if _b_ctx_hs is not None:
+                    for _sc_b in list(getattr(_b_ctx_hs, "scenes", None) or []):
+                        _b_s_idx = int(getattr(_sc_b, "scene_index", 0) or 0)
+                        if _b_s_idx == _target_s_idx:
+                            _sc_b.high_speed_tabletop_spec = _sc_hs
+                        _sp_b = getattr(_sc_b, "high_speed_tabletop_spec", None)
+                        if _sp_b is not None:
+                            _hs_bible_specs.append(_sp_b)
+                if not _hs_bible_specs:
+                    _hs_bible_specs = [_sc_hs]
+                elif all(sp is not _sc_hs for sp in _hs_bible_specs):
+                    _hs_bible_specs.append(_sc_hs)
+
+                _n_hs_heal = max(1, len(_hs_bible_specs))
+                _min_safe_cap_heal = min(
+                    (float(sp.flicker_thermal.max_safe_temp_rise_c) for sp in _hs_bible_specs),
+                    default=float(_ft_hs.max_safe_temp_rise_c),
+                )
+                _per_scene_cap_heal = (
+                    (_min_safe_cap_heal * 0.80 / _n_hs_heal)
+                    if _heal_mode_b_hs
+                    else (float(_ft_hs.max_safe_temp_rise_c) * 0.85)
+                )
+                _, _cur_t = compute_subject_temp_rise_c(_ft_hs.required_lux, _ft_hs.luminous_efficacy_lm_w, _ft_hs.dwell_seconds)
+                if _cur_t > _per_scene_cap_heal:
+                    _ft_hs.luminous_efficacy_lm_w = max(_ft_hs.luminous_efficacy_lm_w, 110.0)
+                    _irr_n, _cur_t2 = compute_subject_temp_rise_c(_ft_hs.required_lux, _ft_hs.luminous_efficacy_lm_w, _ft_hs.dwell_seconds)
+                    if _cur_t2 > _per_scene_cap_heal and _irr_n > 0.0:
+                        _safe_dwell = (_per_scene_cap_heal * 14000.0) / _irr_n
+                        _ft_hs.dwell_seconds = round(max(0.05, min(_ft_hs.dwell_seconds, _safe_dwell)), 3)
+                evaluate_scene_high_speed_tabletop(_sc_hs, is_mode_b=_heal_mode_b_hs)
+
+                if _heal_mode_b_hs and _hs_bible_specs:
+                    _cum_t_heal = sum(
+                        compute_subject_temp_rise_c(
+                            sp.flicker_thermal.required_lux,
+                            sp.flicker_thermal.luminous_efficacy_lm_w,
+                            sp.flicker_thermal.dwell_seconds,
+                        )[1]
+                        for sp in _hs_bible_specs
+                    )
+                    if _cum_t_heal > _min_safe_cap_heal - 1e-6 and _cum_t_heal > 0.0:
+                        _scale_heal = (_min_safe_cap_heal * 0.80) / _cum_t_heal
+                        for _sp_m in _hs_bible_specs:
+                            _ft_m = _sp_m.flicker_thermal
+                            _ft_m.luminous_efficacy_lm_w = max(_ft_m.luminous_efficacy_lm_w, 110.0)
+                            _irr_m, _t_m = compute_subject_temp_rise_c(
+                                _ft_m.required_lux, _ft_m.luminous_efficacy_lm_w, _ft_m.dwell_seconds
+                            )
+                            _target_m = min(_per_scene_cap_heal, _t_m * _scale_heal)
+                            if _t_m > _target_m and _irr_m > 0.0:
+                                _sd_m = (_target_m * 14000.0) / _irr_m
+                                _ft_m.dwell_seconds = round(max(0.05, min(_ft_m.dwell_seconds, _sd_m)), 3)
+                            evaluate_scene_high_speed_tabletop(_sp_m, is_mode_b=True)
+                if _b_ctx_hs is not None:
+                    try:
+                        _b_ctx_hs.master_high_speed_tabletop = compile_high_speed_tabletop_manifest(_b_ctx_hs)
+                    except Exception:
+                        pass
+                if "healed_high_speed_tabletop_spec" not in applied_patches:
+                    applied_patches.append("healed_high_speed_tabletop_spec")
+
+        # Heal PM-FEAT-072 scene video village technical violations (fiber cutover, fabric capacity, latency, monitor cal)
+        # NEVER fabricates external RF PTP ST 2059 grandmaster lock when bible.master_rf_spectrum lacks PTP!
+        if is_spec and isinstance(target_to_audit, ScenePromptSpec) and not getattr(current_audit, "video_village_compliant", True):
+            _sc_vv = getattr(target_to_audit, "video_village_spec", None)
+            if _sc_vv is not None:
+                from omni_director.schemas import (
+                    CoaxCableTypeEnum,
+                    MonitorCalibrationGradeEnum,
+                    ReferenceMonitorSpec,
+                    SignalLinkSpec,
+                    VideoTransportProtocolEnum,
+                )
+                from omni_director.tools.video_village_signal import (
+                    MODE_A_MAX_FABRIC_UTIL_PCT,
+                    MODE_A_MAX_LATENCY_MS,
+                    MODE_B_MAX_FABRIC_UTIL_PCT,
+                    MODE_B_MAX_LATENCY_MS,
+                    SDI_SAFE_LOSS_DB,
+                    compile_video_village_manifest,
+                    compute_sdi_insertion_loss_db,
+                    compute_st2110_bitrate_gbps,
+                    evaluate_scene_video_village,
+                )
+
+                _heal_mode_b_vv = storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN or bool(
+                    re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                )
+                _b_ctx_vv = kwargs.get("bible")
+                _max_lat_v = MODE_B_MAX_LATENCY_MS if _heal_mode_b_vv else MODE_A_MAX_LATENCY_MS
+                _max_ut_v = MODE_B_MAX_FABRIC_UTIL_PCT if _heal_mode_b_vv else MODE_A_MAX_FABRIC_UTIL_PCT
+                _s_num_vv = int(getattr(_sc_vv, "scene_index", 1) or 1)
+                if not _sc_vv.links:
+                    _sc_vv.links = [
+                        SignalLinkSpec(
+                            link_id=f"VV-S{_s_num_vv:02d}-HEAL-01",
+                            protocol=VideoTransportProtocolEnum.SDI_12G_ST2082,
+                            cable_type=CoaxCableTypeEnum.BELDEN_4794R_12G,
+                            cable_length_m=35.0,
+                            link_latency_ms=10.0,
+                        )
+                    ]
+                if not _sc_vv.monitors:
+                    _sc_vv.monitors = [
+                        ReferenceMonitorSpec(
+                            monitor_id=f"MON-S{_s_num_vv:02d}-HEAL-G1",
+                            grade=MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE,
+                            panel_peak_nits=1000.0,
+                            supports_hdr_pq=True,
+                            calibration_age_days=2,
+                            delta_e_2000=0.65,
+                            whitepoint_duv=0.0012,
+                            ambient_surround_nits=4.0,
+                            lut_box_active=True,
+                        )
+                    ]
+                _st2110_lks_h = []
+                for _lk in _sc_vv.links:
+                    if _lk.protocol in (
+                        VideoTransportProtocolEnum.SDI_12G_ST2082,
+                        VideoTransportProtocolEnum.SDI_6G_ST2081,
+                        VideoTransportProtocolEnum.SDI_3G_ST424,
+                    ):
+                        _loss_h = compute_sdi_insertion_loss_db(_lk.cable_type, _lk.cable_length_m, _lk.protocol)
+                        if _loss_h > min(_lk.max_safe_loss_db, SDI_SAFE_LOSS_DB):
+                            _lk.protocol = VideoTransportProtocolEnum.SMPTE_311M_FIBER
+                            _lk.cable_type = CoaxCableTypeEnum.SINGLE_MODE_OS2_FIBER
+                            _lk.fiber_cutover_required = False
+                    if _lk.protocol == VideoTransportProtocolEnum.PROXY_WIFI_HLS:
+                        _lk.protocol = VideoTransportProtocolEnum.WIRELESS_ZERO_DELAY_6G
+                        _lk.cable_type = CoaxCableTypeEnum.WIRELESS_RF
+                        _lk.link_latency_ms = min(_lk.link_latency_ms, 14.0)
+                    if _lk.link_latency_ms > _max_lat_v:
+                        _lk.link_latency_ms = round(min(14.0, _max_lat_v * 0.5), 1)
+                    if _lk.protocol == VideoTransportProtocolEnum.SMPTE_ST2110_20_IP:
+                        _st2110_lks_h.append(_lk)
+                if _st2110_lks_h:
+                    _tot_g = sum(
+                        compute_st2110_bitrate_gbps(_l.resolution_w, _l.resolution_h, _l.fps, _l.bit_depth, _l.chroma_subsampling)
+                        for _l in _st2110_lks_h
+                    )
+                    _req_cap = round((_tot_g / max(_max_ut_v * 0.85, 10.0)) * 100.0, 1)
+                    for _l in _st2110_lks_h:
+                        if _l.fabric_capacity_gbps < _req_cap:
+                            _l.fabric_capacity_gbps = max(25.0, _req_cap)
+                for _mn in _sc_vv.monitors:
+                    if _mn.grade == MonitorCalibrationGradeEnum.GRADE1_OLED_REFERENCE:
+                        _mn.calibration_age_days = min(_mn.calibration_age_days, 5)
+                        _mn.delta_e_2000 = min(_mn.delta_e_2000, 0.70)
+                        _mn.whitepoint_duv = min(_mn.whitepoint_duv, 0.0014)
+                        _mn.ambient_surround_nits = min(_mn.ambient_surround_nits, 4.0)
+                        _mn.lut_box_active = True
+                        _mn.supports_hdr_pq = True
+                        _mn.panel_peak_nits = max(_mn.panel_peak_nits, 1000.0)
+                    elif _mn.grade == MonitorCalibrationGradeEnum.GRADE2_CLIENT_VILLAGE:
+                        _mn.calibration_age_days = min(_mn.calibration_age_days, 10)
+                        _mn.delta_e_2000 = min(_mn.delta_e_2000, 1.20)
+                        _mn.whitepoint_duv = min(_mn.whitepoint_duv, 0.0020)
+                        _mn.ambient_surround_nits = min(_mn.ambient_surround_nits, 10.0)
+                    else:
+                        _mn.calibration_age_days = min(_mn.calibration_age_days, 15)
+                        _mn.delta_e_2000 = min(_mn.delta_e_2000, 2.0)
+                        _mn.whitepoint_duv = min(_mn.whitepoint_duv, 0.0030)
+                        _mn.ambient_surround_nits = min(_mn.ambient_surround_nits, 35.0)
+                evaluate_scene_video_village(_sc_vv, is_mode_b=_heal_mode_b_vv, bible=_b_ctx_vv)
+                if _b_ctx_vv is not None:
+                    try:
+                        _b_ctx_vv.master_video_village = compile_video_village_manifest(_b_ctx_vv)
+                    except Exception:
+                        pass
+                if "healed_video_village_spec" not in applied_patches:
+                    applied_patches.append("healed_video_village_spec")
 
         # Redact any unredacted PII/SPI before re-auditing
         redacted_p, pii_items = redact_pii_spi(working_prompt)
@@ -11443,6 +11970,17 @@ def heal_omni_scene_prompt(
         needs_mocap_volume_still = bool(
             not getattr(current_audit, "mocap_volume_compliant", True) and not _mc_consent_hold_still
         )
+        needs_high_speed_tabletop_still = bool(not getattr(current_audit, "high_speed_tabletop_compliant", True))
+        _vv_ptp_hold_still = bool(
+            is_spec
+            and isinstance(target_to_audit, ScenePromptSpec)
+            and getattr(target_to_audit, "video_village_spec", None) is not None
+            and getattr(target_to_audit.video_village_spec, "ptp_st2059_required", False)
+            and not getattr(target_to_audit.video_village_spec, "ptp_st2059_locked", True)
+        )
+        needs_video_village_still = bool(
+            not getattr(current_audit, "video_village_compliant", True) and not _vv_ptp_hold_still
+        )
         needs_pii_redaction_still = bool(not getattr(current_audit, "pii_spi_compliant", True))
         
         if (
@@ -11501,6 +12039,8 @@ def heal_omni_scene_prompt(
             and not needs_meteorological_still
             and not needs_rf_spectrum_still
             and not needs_mocap_volume_still
+            and not needs_high_speed_tabletop_still
+            and not needs_video_village_still
             and not needs_pii_redaction_still
         ):
             break
@@ -11593,7 +12133,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"UNDERWATER[-_ ]MARINE(?:[-_ ]MASTER)?|"
     r"METEOROLOGICAL[-_ ]FORECAST(?:[-_ ]MASTER)?|"
     r"RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|"
-    r"MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?|"
+    r"HIGH[-_ ]SPEED[-_ ]TABLETOP(?:[-_ ]MASTER)?|"
+    r"VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

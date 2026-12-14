@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.35.0",
+    "version": "2.36.0",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
     "logline": "Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -165,7 +165,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage with damp low-end reverb"
         },
-        "omni_prose_prompt": "Wide establishing tracking shot. Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with Russian Arm 28mm Anamorphic with dynamic low-angle tracking with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous High-torque electric motor whine and Mechanical robotic servo snaps. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=1162514148 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC01 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-e3808792 | SC01 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC01 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+2.12 | attn_eff=98.3 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC01 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12905W | kva=13.58 | imbal=3.5% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-AUTO6668901H-12E4EF | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.09 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-AUTO-01 | zone=silhouette_rim | label_px=45.1px | drift=3.37% | containment=100.0% | shader=anodized_aluminum | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$177,964.63 | po=$106,825.13 | qual=$65,904.27 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]. [ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=94.9 | HALO=0.8% | PARALLAX=6.60%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC01 | TOT=25.3h | BOTTLENECK=atmos_mix_stage | RUSH=NO | on_schedule].",
+        "omni_prose_prompt": "Wide establishing tracking shot. Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with Russian Arm 28mm Anamorphic with dynamic low-angle tracking with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous High-torque electric motor whine and Mechanical robotic servo snaps. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=1162514148 | qa=98.2 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC01 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-51a88c3c | SC01 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC01 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+2.12 | attn_eff=98.3 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC01 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.33s | alloc_hold=4.00s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12905W | kva=13.58 | imbal=3.5% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-AUTO6668901H-12E4EF | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.09 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-AUTO-01 | zone=silhouette_rim | label_px=45.1px | drift=3.37% | containment=100.0% | shader=anodized_aluminum | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$177,964.63 | po=$106,825.13 | qual=$65,904.27 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]. [ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=94.9 | HALO=0.8% | PARALLAX=6.60%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC01 | TOT=25.3h | BOTTLENECK=atmos_mix_stage | RUSH=NO | on_schedule].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -1152,13 +1152,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1171,7 +1171,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1184,7 +1184,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1197,7 +1197,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1564,7 +1564,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-14148",
           "scene_index": 1,
@@ -1796,7 +1796,7 @@
           ],
           "dominant_hex": "#000001"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-e3808792 | SC01 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-51a88c3c | SC01 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]",
         "location_feasibility": {
           "scene_index": 1,
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
@@ -3024,6 +3024,173 @@
           "clearance_status": "cleared",
           "prompt_token": "[MOCAP_VOLUME: modality=optical_active_vicon rmse=0.137mm skate=0.36mm/f fps=120 torque=0.57Nm status=cleared]",
           "violations": []
+        },
+        "high_speed_tabletop_spec": {
+          "scene_index": 1,
+          "camera_system": "phantom_veo4k",
+          "burst": {
+            "camera_system": "phantom_veo4k",
+            "capture_fps": 500.0,
+            "editorial_fps": 24,
+            "shutter_angle_deg": 180.0,
+            "exposure_us": 1000.0,
+            "resolution_w": 4096,
+            "resolution_h": 2160,
+            "bit_depth": 12,
+            "ram_buffer_gb": 72.0,
+            "burst_duration_sec": 2.5,
+            "raw_data_rate_gbps": 53.084,
+            "max_ram_record_sec": 10.851,
+            "playback_dilation_x": 20.833,
+            "pre_trigger_pct": 50.0,
+            "sustained_stream_gbps": 0.0
+          },
+          "macro_optics": {
+            "nominal_t_stop": 2.8,
+            "magnification_ratio": 0.25,
+            "effective_t_stop": 3.5,
+            "bellows_light_loss_stops": 0.644,
+            "circle_of_confusion_mm": 0.019,
+            "macro_dof_mm": 2.128,
+            "working_distance_mm": 220.0
+          },
+          "flicker_thermal": {
+            "ballast_type": "high_speed_hmi_1000hz",
+            "mains_hz": 60.0,
+            "pwm_freq_hz": 25000.0,
+            "flicker_modulation_pct": 0.35,
+            "flicker_free_ok": true,
+            "required_lux": 8138.8,
+            "luminous_efficacy_lm_w": 95.0,
+            "radiant_irradiance_w_m2": 85.67,
+            "dwell_seconds": 12.0,
+            "subject_temp_rise_c": 0.0734,
+            "max_safe_temp_rise_c": 5.0,
+            "thermal_safe_ok": true
+          },
+          "total_light_loss_stops": 5.025,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[HIGH_SPEED_TABLETOP: cam=phantom_veo4k fps=500 shutter=180deg bellows=+0.64stops loss=5.03stops flicker=0.35% temp=+0.07C ram=2.5/10.9s status=cleared]"
+        },
+        "video_village_spec": {
+          "scene_index": 1,
+          "links": [
+            {
+              "link_id": "VV-S01-CAM-DIT",
+              "source_device": "A-Cam Main Out",
+              "destination_device": "DIT Cart 12G/IP Router",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 45.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 16.65,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 8.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S01-DIT-VILLAGE",
+              "source_device": "DIT LUT Box Output",
+              "destination_device": "Client Village Grade-2 OLED",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 40.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 14.8,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 12.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S01-WL-DIR",
+              "source_device": "A-Cam Zero-Delay TX",
+              "destination_device": "Director Handheld & 1st AC Focus",
+              "protocol": "wireless_zero_delay_6g",
+              "cable_type": "wireless_rf",
+              "cable_length_m": 0.0,
+              "resolution_w": 1920,
+              "resolution_h": 1080,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 0.0,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 1.05,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 18.0,
+              "link_cleared": true
+            }
+          ],
+          "monitors": [
+            {
+              "monitor_id": "MON-S01-DIT-G1",
+              "role_label": "DIT Cart Grade-1 Reference OLED",
+              "grade": "grade1_oled_reference",
+              "panel_peak_nits": 1000.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 4,
+              "delta_e_2000": 0.65,
+              "whitepoint_duv": 0.0011,
+              "ambient_surround_nits": 4.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S01-CLIENT-G2",
+              "role_label": "Agency / Client Village OLED",
+              "grade": "grade2_client_village",
+              "panel_peak_nits": 800.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 6,
+              "delta_e_2000": 1.0,
+              "whitepoint_duv": 0.0018,
+              "ambient_surround_nits": 8.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S01-AC-FOCUS",
+              "role_label": "1st AC 7-inch High-Bright Focus Monitor",
+              "grade": "field_focus_7in",
+              "panel_peak_nits": 2200.0,
+              "supports_hdr_pq": false,
+              "calibration_age_days": 9,
+              "delta_e_2000": 1.6,
+              "whitepoint_duv": 0.0024,
+              "ambient_surround_nits": 25.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            }
+          ],
+          "max_insertion_loss_db": 16.65,
+          "total_st2110_bitrate_gbps": 0.0,
+          "fabric_utilization_pct": 0.0,
+          "max_glass_to_glass_ms": 18.0,
+          "max_monitor_delta_e": 1.6,
+          "ptp_st2059_required": false,
+          "ptp_st2059_locked": true,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[VIDEO_VILLAGE: links=3 mons=3 sdi_loss=16.6dB st2110=0.0% lat=18.0ms dE=1.60 ptp=LOCKED status=cleared]"
         }
       },
       {
@@ -3072,7 +3239,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Reflective dynamic spatial acoustics with crisp decay"
         },
-        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Maintaining continuity with keyframe <image_3>. Russian Arm 28mm Anamorphic with dynamic low-angle tracking maneuver at eye-level with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate High-torque electric motor whine and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T3 | seed=1266009331 | qa=98.0 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC02 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC02 | std=bt2020_pq | avg_ire=8.3 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-e3808792 | SC02 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC02 | window=18:00 - 20:00 | noise=46.8dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC02 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+2.03 | attn_eff=95.2 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC02 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12905W | kva=13.58 | imbal=3.5% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-AUTO6668901H-12E4EF | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.09 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-AUTO-02 | zone=silhouette_rim | label_px=38.5px | drift=3.29% | containment=100.0% | shader=carbon_weave | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$212,042.96 | po=$127,281.01 | qual=$78,524.23 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]. [ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=94.9 | HALO=0.8% | PARALLAX=6.20%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC02 | TOT=25.3h | BOTTLENECK=atmos_mix_stage | RUSH=NO | on_schedule].",
+        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Cyberpunk neon-lit high-speed electric motorcycle pursuit through rain-slicked Tokyo alleyways with holographic advertisements, tactile throttle friction, and reflective asphalt puddles.. Maintaining continuity with keyframe <image_3>. Russian Arm 28mm Anamorphic with dynamic low-angle tracking maneuver at eye-level with Cool 6500K high-contrast industrial LED with sharp metallic rim highlights. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate High-torque electric motor whine and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,de-DE,ja-JP,zh-CN,es-419 sync=1.00x wps=2.50 supers=tight_wrap]. [SPOTTING_SYNC: bpm=130 bridge=j_cut jcut=15f lcut=6f beat_offset=-2f]. [S3D-RIG: 65.0mm IO | Conv: 13.25m | +Parallax: 2.40% | fmt=mv_hevc]. [AD-CUE: \"Cyberpunk Neon-Lit High-Speed El\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Lead Test Pilot / Telematics Specialist:LOOK_A(dry_tailored)][PROP-STATE: PROP_KEYFOB_01=weathered@cockpit_console | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=3 | dur=5s | est=$3.88]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T3 | seed=1266009331 | qa=98.0 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Precision Telemetry & Autonomous Engineering | hook=Zero-latency machine craftsmanship meets visceral asphalt vel...]. [IMF-CPL: a16e5303-de6 | SC02 | profile=ST_2067_21_App2E | cpls=8 | reuse=87.5% | DCP: 2K_SCOPE_2048x858 @ 250.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-8.0dB,amb=-4.0dB | VISEME-SYNC: cues=1,pass=100%,snr=9.5dB]. [COLOR-SCOPES: SC02 | std=bt2020_pq | avg_ire=8.3 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]. [ARCHIVE-VAULT: bag=bag-51a88c3c | SC02 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]. [LOCATION-SCOUT: env=exterior_natural | SC02 | window=18:00 - 20:00 | noise=46.8dBA | load=123.9kW | permit=lane_closure_15day]. [USD-STAGE: SC02 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+2.03 | attn_eff=95.2 | conflicts=2 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Clear Flat Optical @ T2 | 3.73GB]. [FOLEY-ME: SC02 | 9 cues | -70.0dBFS bleed clean_isolated | M&E -24.1 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12905W | kva=13.58 | imbal=3.5% | dmx_col=0 | co2e=3.55kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=CG_ASSET_INTEGRATION | pull=1001-1144 (+12/+12) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$2,170]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=AUTO6668901H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-AUTO6668901H-12E4EF | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.09 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=12 | ot=18.4% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-AUTO-02 | zone=silhouette_rim | label_px=38.5px | drift=3.29% | containment=100.0% | shader=carbon_weave | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$212,042.96 | po=$127,281.01 | qual=$78,524.23 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]. [ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=94.9 | HALO=0.8% | PARALLAX=6.20%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC02 | TOT=25.3h | BOTTLENECK=atmos_mix_stage | RUSH=NO | on_schedule].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -4058,13 +4225,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4077,7 +4244,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4090,7 +4257,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4103,7 +4270,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4439,7 +4606,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-09331",
           "scene_index": 2,
@@ -4671,7 +4838,7 @@
           ],
           "dominant_hex": "#010102"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-e3808792 | SC02 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-51a88c3c | SC02 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]",
         "location_feasibility": {
           "scene_index": 2,
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
@@ -5888,6 +6055,173 @@
           "clearance_status": "cleared",
           "prompt_token": "[MOCAP_VOLUME: modality=optical_active_vicon rmse=0.137mm skate=0.36mm/f fps=120 torque=0.57Nm status=cleared]",
           "violations": []
+        },
+        "high_speed_tabletop_spec": {
+          "scene_index": 2,
+          "camera_system": "phantom_veo4k",
+          "burst": {
+            "camera_system": "phantom_veo4k",
+            "capture_fps": 500.0,
+            "editorial_fps": 24,
+            "shutter_angle_deg": 180.0,
+            "exposure_us": 1000.0,
+            "resolution_w": 4096,
+            "resolution_h": 2160,
+            "bit_depth": 12,
+            "ram_buffer_gb": 72.0,
+            "burst_duration_sec": 2.5,
+            "raw_data_rate_gbps": 53.084,
+            "max_ram_record_sec": 10.851,
+            "playback_dilation_x": 20.833,
+            "pre_trigger_pct": 50.0,
+            "sustained_stream_gbps": 0.0
+          },
+          "macro_optics": {
+            "nominal_t_stop": 2.8,
+            "magnification_ratio": 0.25,
+            "effective_t_stop": 3.5,
+            "bellows_light_loss_stops": 0.644,
+            "circle_of_confusion_mm": 0.019,
+            "macro_dof_mm": 2.128,
+            "working_distance_mm": 220.0
+          },
+          "flicker_thermal": {
+            "ballast_type": "high_speed_hmi_1000hz",
+            "mains_hz": 60.0,
+            "pwm_freq_hz": 25000.0,
+            "flicker_modulation_pct": 0.35,
+            "flicker_free_ok": true,
+            "required_lux": 8138.8,
+            "luminous_efficacy_lm_w": 95.0,
+            "radiant_irradiance_w_m2": 85.67,
+            "dwell_seconds": 12.0,
+            "subject_temp_rise_c": 0.0734,
+            "max_safe_temp_rise_c": 5.0,
+            "thermal_safe_ok": true
+          },
+          "total_light_loss_stops": 5.025,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[HIGH_SPEED_TABLETOP: cam=phantom_veo4k fps=500 shutter=180deg bellows=+0.64stops loss=5.03stops flicker=0.35% temp=+0.07C ram=2.5/10.9s status=cleared]"
+        },
+        "video_village_spec": {
+          "scene_index": 2,
+          "links": [
+            {
+              "link_id": "VV-S02-CAM-DIT",
+              "source_device": "A-Cam Main Out",
+              "destination_device": "DIT Cart 12G/IP Router",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 45.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 16.65,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 8.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S02-DIT-VILLAGE",
+              "source_device": "DIT LUT Box Output",
+              "destination_device": "Client Village Grade-2 OLED",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 40.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 14.8,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 12.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S02-WL-DIR",
+              "source_device": "A-Cam Zero-Delay TX",
+              "destination_device": "Director Handheld & 1st AC Focus",
+              "protocol": "wireless_zero_delay_6g",
+              "cable_type": "wireless_rf",
+              "cable_length_m": 0.0,
+              "resolution_w": 1920,
+              "resolution_h": 1080,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 0.0,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 1.05,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 18.0,
+              "link_cleared": true
+            }
+          ],
+          "monitors": [
+            {
+              "monitor_id": "MON-S02-DIT-G1",
+              "role_label": "DIT Cart Grade-1 Reference OLED",
+              "grade": "grade1_oled_reference",
+              "panel_peak_nits": 1000.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 4,
+              "delta_e_2000": 0.65,
+              "whitepoint_duv": 0.0011,
+              "ambient_surround_nits": 4.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S02-CLIENT-G2",
+              "role_label": "Agency / Client Village OLED",
+              "grade": "grade2_client_village",
+              "panel_peak_nits": 800.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 6,
+              "delta_e_2000": 1.0,
+              "whitepoint_duv": 0.0018,
+              "ambient_surround_nits": 8.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S02-AC-FOCUS",
+              "role_label": "1st AC 7-inch High-Bright Focus Monitor",
+              "grade": "field_focus_7in",
+              "panel_peak_nits": 2200.0,
+              "supports_hdr_pq": false,
+              "calibration_age_days": 9,
+              "delta_e_2000": 1.6,
+              "whitepoint_duv": 0.0024,
+              "ambient_surround_nits": 25.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            }
+          ],
+          "max_insertion_loss_db": 16.65,
+          "total_st2110_bitrate_gbps": 0.0,
+          "fabric_utilization_pct": 0.0,
+          "max_glass_to_glass_ms": 18.0,
+          "max_monitor_delta_e": 1.6,
+          "ptp_st2059_required": false,
+          "ptp_st2059_locked": true,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[VIDEO_VILLAGE: links=3 mons=3 sdi_loss=16.6dB st2110=0.0% lat=18.0ms dE=1.60 ptp=LOCKED status=cleared]"
         }
       }
     ],
@@ -6774,7 +7108,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-        "creation_date": "2026-12-13T13:22:16.851050+00:00",
+        "creation_date": "2026-12-14T11:13:02.290989+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -6782,7 +7116,7 @@
             "xxhash64": "da7ed89d863c1524",
             "sha1": "a5d258bf9b9e5ee8eee0c0ab3c4f6983feb1ff86",
             "md5": "f30b3fa2fbaa83b6a72d70e80184ed2d",
-            "hash_timestamp": "2026-12-13T13:22:16.851035+00:00"
+            "hash_timestamp": "2026-12-14T11:13:02.290973+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -6790,7 +7124,7 @@
             "xxhash64": "c576bc3f88b50a70",
             "sha1": "6e3cb39865b6f7895f21a2c0a40f8e22b92f8ce5",
             "md5": "2bf44d76136743e2250de7f19a0284a0",
-            "hash_timestamp": "2026-12-13T13:22:16.851047+00:00"
+            "hash_timestamp": "2026-12-14T11:13:02.290986+00:00"
           }
         ]
       }
@@ -6846,7 +7180,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-        "creation_date": "2026-12-13T13:22:16.851050+00:00",
+        "creation_date": "2026-12-14T11:13:02.290989+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -6854,7 +7188,7 @@
             "xxhash64": "da7ed89d863c1524",
             "sha1": "a5d258bf9b9e5ee8eee0c0ab3c4f6983feb1ff86",
             "md5": "f30b3fa2fbaa83b6a72d70e80184ed2d",
-            "hash_timestamp": "2026-12-13T13:22:16.851035+00:00"
+            "hash_timestamp": "2026-12-14T11:13:02.290973+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -6862,7 +7196,7 @@
             "xxhash64": "c576bc3f88b50a70",
             "sha1": "6e3cb39865b6f7895f21a2c0a40f8e22b92f8ce5",
             "md5": "2bf44d76136743e2250de7f19a0284a0",
-            "hash_timestamp": "2026-12-13T13:22:16.851047+00:00"
+            "hash_timestamp": "2026-12-14T11:13:02.290986+00:00"
           }
         ]
       }
@@ -12225,7 +12559,7 @@
     "master_c2pa_provenance": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.35.0",
+      "claim_generator": "OmniMovieDirector/2.36.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -12234,7 +12568,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12247,7 +12581,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12260,7 +12594,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12273,7 +12607,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12345,13 +12679,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12364,7 +12698,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12377,7 +12711,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12390,7 +12724,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12456,13 +12790,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12475,7 +12809,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12488,7 +12822,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12501,7 +12835,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12563,7 +12897,7 @@
     "c2pa_provenance": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.35.0",
+      "claim_generator": "OmniMovieDirector/2.36.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -12572,7 +12906,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12585,7 +12919,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12598,7 +12932,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12611,7 +12945,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12683,13 +13017,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12702,7 +13036,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12715,7 +13049,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12728,7 +13062,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12794,13 +13128,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12813,7 +13147,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12826,7 +13160,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12839,7 +13173,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12901,7 +13235,7 @@
     "content_credentials": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.35.0",
+      "claim_generator": "OmniMovieDirector/2.36.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -12910,7 +13244,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12923,7 +13257,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12936,7 +13270,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12949,7 +13283,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13021,13 +13355,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13040,7 +13374,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13053,7 +13387,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13066,7 +13400,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13132,13 +13466,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13151,7 +13485,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13164,7 +13498,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13177,7 +13511,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13239,7 +13573,7 @@
     "provenance_manifest": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.35.0",
+      "claim_generator": "OmniMovieDirector/2.36.0",
       "manifest_id": "urn:c2pa:omni-director:2026:9e5be0b14ed5",
       "synthetic_tier": "hybrid_icvfx_assisted",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
@@ -13248,7 +13582,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13261,7 +13595,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13274,7 +13608,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13287,7 +13621,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13359,13 +13693,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Initiation",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13378,7 +13712,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13391,7 +13725,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13404,7 +13738,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13470,13 +13804,13 @@
           "scene_title": "Cyberpunk Neon-Lit High-Speed Electric M - Climax",
           "synthetic_tier": "hybrid_icvfx_assisted",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.35.0",
+          "claim_generator": "OmniMovieDirector/2.36.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13489,7 +13823,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13502,7 +13836,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13515,7 +13849,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.35.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.36.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15410,7 +15744,7 @@
           "track_name": "V1_Picture_Master",
           "kind": "Video",
           "clip_count": 2,
-          "marker_count": 35,
+          "marker_count": 37,
           "total_frames_24fps": 240
         },
         {
@@ -15804,14 +16138,38 @@
           "expected_bound": "mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True",
           "auto_reconcilable": true,
           "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD",
+          "pair": "high_speed_vs_lighting_offload",
+          "status": "pass",
+          "source_spec": "master_high_speed_tabletop (PM-FEAT-071)",
+          "target_spec": "master_power_dmx / master_lighting_rig / master_script_supervisor",
+          "delta_summary": "High-speed tabletop burst, macro bellows optics, flicker-free ballasts & thermal safety aligned",
+          "measured_value": "cleared=True, peak_fps=500, flicker=0.35%, temp=+0.07C, offload=33.2GB",
+          "expected_bound": "high_speed_cleared=True, flicker<=1.0% (Mode B)/3.0% (Mode A), RAM>=1.25x burst or sustained stream, thermal rise <= safe cap (cumulative in Mode B)",
+          "auto_reconcilable": true,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-31-VIDEO-VILLAGE-GENLOCK-HDR",
+          "pair": "video_village_vs_genlock_hdr",
+          "status": "pass",
+          "source_spec": "master_video_village (PM-FEAT-072)",
+          "target_spec": "master_rf_spectrum (PTP ST 2059) / master_hdr_spec / master_lut_spec",
+          "delta_summary": "Video village SDI/ST 2110 routing, PTP ST 2059 lock & Grade-1 HDR reference monitors aligned",
+          "measured_value": "cleared=True, links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms, dE=1.60",
+          "expected_bound": "video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated",
+          "auto_reconcilable": true,
+          "remediation_action": ""
         }
       ],
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "4309053dc24b6a0e861de1daf5559af77f54c9704230835511345cb876af1b3b",
+      "otio_sha256": "fdbd55bb89c256b3ffabe61d9e416a0ad8bfa9dbafec24b51dfd65db8cdbf89b",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-682153ccca",
@@ -16769,14 +17127,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-3ef6f6a1",
+      "bag_id": "bag-e5947fab",
       "bagit_version": "1.0",
-      "payload_oxum": "7027895.263",
+      "payload_oxum": "7216823.271",
       "retention_tier": "studio_lto_perpetual",
-      "total_artifacts": 263,
-      "verified_artifacts": 263,
+      "total_artifacts": 271,
+      "verified_artifacts": 271,
       "missing_artifacts": 0,
-      "total_payload_bytes": 7027895,
+      "total_payload_bytes": 7216823,
       "estimated_media_footprint_gb": 1.807,
       "rights_expiry_iso": "2099-12-31",
       "vault_summaries": [
@@ -16785,21 +17143,21 @@
           "folder_name": "01_Editorial_Timelines",
           "artifact_count": 48,
           "verified_count": 48,
-          "total_bytes": 142961
+          "total_bytes": 144524
         },
         {
           "department": "02_Camera_Optics_VP",
           "folder_name": "02_Camera_Optics_VP",
-          "artifact_count": 59,
-          "verified_count": 59,
-          "total_bytes": 171377
+          "artifact_count": 65,
+          "verified_count": 65,
+          "total_bytes": 188095
         },
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
-          "artifact_count": 54,
-          "verified_count": 54,
-          "total_bytes": 4780140
+          "artifact_count": 55,
+          "verified_count": 55,
+          "total_bytes": 4896769
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -16811,23 +17169,23 @@
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
-          "artifact_count": 60,
-          "verified_count": 60,
-          "total_bytes": 208342
+          "artifact_count": 61,
+          "verified_count": 61,
+          "total_bytes": 210926
         },
         {
           "department": "06_Mastering_IMF_Pitch",
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 20,
           "verified_count": 20,
-          "total_bytes": 1660957
+          "total_bytes": 1712391
         }
       ],
       "entries": [
         {
           "filename": "ASSETMAP.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "961595b9794fc4a77707a9add2284e52275212ac9efedd905645cc60962204e4",
+          "sha256_digest": "37aebccc737a52d96e411989cccf73123edf4200b2102c7d0936429d5266cd42",
           "size_bytes": 7223,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -16835,7 +17193,7 @@
         {
           "filename": "CPL_master.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "1a6de9890d6a51aacb2969e3ac67933caf5df5fe96612be83371b19234650358",
+          "sha256_digest": "93ef13608af7e4f689df022aa04c95e36c8ae40135d8acb5f7feed0ced8da945",
           "size_bytes": 3238,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -16843,7 +17201,7 @@
         {
           "filename": "PKL.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "bfb187b9ce0f343c1396a6d8e4a5da2499856fcd4ce583f0f6529453fbdeb147",
+          "sha256_digest": "8422a426b0fba742f7fb751b8c133a0e3e7299a64f82adecc31c351aa07098bd",
           "size_bytes": 5897,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -16899,7 +17257,7 @@
         {
           "filename": "ai_disclosure_certificate.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "b72f7ab3207779b43b83315241990c553fe0259d45e792d75f81a6a141db2b10",
+          "sha256_digest": "d5057381ee1e68b81b9f16a665f41bc3da3c0e68e37af6600b8996dfd22ae4ed",
           "size_bytes": 2598,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -16947,7 +17305,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "96fa1cfae5a7bcc648990ad4749a55c5f1ed2f47dad092e93e0692dd521e02d7",
+          "sha256_digest": "e48b05351995fb9dd5ed529d76f5778723eb57301e1eb820ed3c4770b3922e76",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -16995,7 +17353,7 @@
         {
           "filename": "bla_clearcast_compliance_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "185a559979ba42cff03cb777bad36df6d42e7044be329cf77842f7908a8979af",
+          "sha256_digest": "e964eb3be7844ef918ae2c632ed8b6e3a62fa75561dd18f82afc2bd50f8c6c26",
           "size_bytes": 828,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17019,7 +17377,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "f4e91b5bb0a4553defa7677f6daba90ac857ca6301c958afe8dee98277a06cf7",
+          "sha256_digest": "c4deb32970bfab44606d73acc65066ac16ee80ad9ef584f152b70654fe299fb2",
           "size_bytes": 3239,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17059,7 +17417,7 @@
         {
           "filename": "c2pa_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "3d159cae07c8655085eb248ae99c06a2a861c7e36532ef88c00b85d4d613ed82",
+          "sha256_digest": "74b1af4f56c343a19ac40564f8b7f0c2f2f0b8022375c57aa5a8b37aec0f8a8f",
           "size_bytes": 15949,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17139,16 +17497,16 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "00af4b2a820f68dd17e4d39563c1cf80b39d41d2aa9d6e99aa95361587a1fef9",
-          "size_bytes": 20155,
+          "sha256_digest": "40d6767a9f8c819a97bf7c117f44c48cce89b24c6c7867fb8c194e37df26235b",
+          "size_bytes": 21668,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "8f78a035733f161ae5a7ffce0ea5cff5214b93337ada33b4910e1e5c6e6ec340",
-          "size_bytes": 7438,
+          "sha256_digest": "a671b9787966c8a14debe2d0c67ea6b4031fc9cb29bd246ea42782aa35ad1a6a",
+          "size_bytes": 8077,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -17195,24 +17553,24 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "a86e8a5d3a246b78b7730474489e07c67095c2a69519a84e063a6ea16d621fd3",
-          "size_bytes": 287697,
+          "sha256_digest": "f5c98081fd885e21e5e0fc7739482779e7283d8d80891c2021359600b9c98a7b",
+          "size_bytes": 299362,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "a86e8a5d3a246b78b7730474489e07c67095c2a69519a84e063a6ea16d621fd3",
-          "size_bytes": 287697,
+          "sha256_digest": "f5c98081fd885e21e5e0fc7739482779e7283d8d80891c2021359600b9c98a7b",
+          "size_bytes": 299362,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "73ac330cdd86afe2d5d20ebd6119fb80567053df45fce3c42425769ca779dc7a",
-          "size_bytes": 144417,
+          "sha256_digest": "6b2b61ba0b31fac2a49756bdbc0cd3df9369146e89e1658758fd50f4441660b2",
+          "size_bytes": 150140,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -17291,7 +17649,7 @@
         {
           "filename": "dailies_c2c_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "2612927c8257e36b5df467b807b545c2773280325bb0bbbffb273c62d4cf7719",
+          "sha256_digest": "e57dcd5c8fa41fe6feb825574cd5def8c78c4d3bce40616db32065830cdf428e",
           "size_bytes": 7380,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17393,6 +17751,14 @@
           "mime_type": "application/json"
         },
         {
+          "filename": "dit_signal_topology_brief.md",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "7812c545b8bfc72215daf6d1cb627ed8756b5583398af52899d41c33a36bb39c",
+          "size_bytes": 912,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
           "filename": "diver_safety_roster.csv",
           "vault_department": "05_Legal_Safety_QC",
           "sha256_digest": "9a3f88ec66223f2f63ce445b23c0f16d1b621d8b80036e9537f211ec54021aed",
@@ -17459,7 +17825,7 @@
         {
           "filename": "editorial_conform_brief.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "9f0a362b69cf13d2dbde148cdac21d9723316a10604c06fed9fb06236fcbf6f2",
+          "sha256_digest": "8dd3397011369567c0430cd82b1d221966e2afb37d0679506914de77ae2dce3a",
           "size_bytes": 2644,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17467,7 +17833,7 @@
         {
           "filename": "editorial_conform_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "15d0cb8eb9ebdeda576ebc8c5bb43f2d640548fa33fcda87617c9a56d01c5a4f",
+          "sha256_digest": "86025fb5e9c6b9ee9f4755ce9691e5df217138e655880a8bfad3483c97a2c146",
           "size_bytes": 6435,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17521,6 +17887,14 @@
           "mime_type": "text/calendar"
         },
         {
+          "filename": "flicker_ballast_thermal_audit.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "4388970fc8b4f67564622d4a240ba47fc6143559c0ca2848e4cf6639895b4107",
+          "size_bytes": 432,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
           "filename": "flight_path.kml",
           "vault_department": "02_Camera_Optics_VP",
           "sha256_digest": "129d6d0062ecabf9f72268110e207d222f7d5d33545730d485b6b6d518671151",
@@ -17531,7 +17905,7 @@
         {
           "filename": "flight_waypoints.gpx",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "ed1b2d7afcfb902878b8f9c15a1acb6e8302041b46193a6116b015314caf0acd",
+          "sha256_digest": "99707e91e5166e75dca463a3f925816a199fdbc859e1e5437418b75268d9de81",
           "size_bytes": 1572,
           "present_on_disk": true,
           "mime_type": "application/gpx+xml"
@@ -17555,7 +17929,7 @@
         {
           "filename": "foley_me_manifest.json",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "57420417cb6e7854a8d8c80ee49cca1ed63c2664c1b643658befde13677654b9",
+          "sha256_digest": "0972ad3d5300d7432fb50ed1312545c1a93c08228eb1c85c1c08fc82430a67b1",
           "size_bytes": 11904,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17587,7 +17961,7 @@
         {
           "filename": "green_production_carbon_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ca3a97bc4e45bf5924486bc375acaa054379d0afd8b1eb964d9b8aa7650551a3",
+          "sha256_digest": "df8f3b7621575d867fdde4392c9a804faa997fbd4f643d1dfc6e8feb2483139d",
           "size_bytes": 1020,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17595,7 +17969,7 @@
         {
           "filename": "guild_fringe_coi_checklist.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ce9d821d09e85db7038ce6bbd88db407c364084fdc88ba4b8e6f230b7bc80a98",
+          "sha256_digest": "4dbf327d49f65c2a0deb76d652f42a3bc27db89604ce43c543f96332fc01dc93",
           "size_bytes": 2740,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17613,6 +17987,14 @@
           "vault_department": "03_Color_VFX_HDR",
           "sha256_digest": "92525a12bb3921cf00116628eafcbcd6f4426c720086cf74e171fa583b554552",
           "size_bytes": 835,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "high_speed_tabletop_manifest.json",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "ddf6caf08f5849492cb285bfa432303a25a310715aa9f6f731e089aa9aba8689",
+          "size_bytes": 4053,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -17659,7 +18041,7 @@
         {
           "filename": "insurance_wrap_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "b65c0b34dec48263a0b7dd5c014867da43c83d746bc939e3b1ab8bd66643ca55",
+          "sha256_digest": "2bd74e49c839862c9a0be659d6aa149058a0fe82cac64cbc6384683fd9cde2fd",
           "size_bytes": 4681,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17755,7 +18137,7 @@
         {
           "filename": "me_international_qc_report.md",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "bf47e67dfbd17d7b19ce71c1a98d87a77d61075fa5683374f715052ce6dbdb85",
+          "sha256_digest": "f1aff2f843e9147a3c99b9b363cbcd7f62c80bd994a5b2c7343973c2585d3f53",
           "size_bytes": 1602,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17849,6 +18231,14 @@
           "mime_type": "text/csv"
         },
         {
+          "filename": "monitor_calibration_ledger.csv",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "26d56497cb658acfe6c4403ff96df87369e5d56b039ecdb6a17b0e28af9de085",
+          "size_bytes": 907,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
           "filename": "motion_graphics_mogrt.json",
           "vault_department": "03_Color_VFX_HDR",
           "sha256_digest": "a79c7c9e882033605c89a34d2478270b4dffa5d2e2200f3ba3bd035c237cfb6a",
@@ -17883,7 +18273,7 @@
         {
           "filename": "nuke_comp_script.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "8169ef7d715f2189a0261fd97349429d4642a4e2d17ac9a92b4237331dc50152",
+          "sha256_digest": "87398654d6691ce3d0222b903db440338ea57a02e750d1782bcc0a2fb29572a3",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -17891,7 +18281,7 @@
         {
           "filename": "nuke_composite.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "8169ef7d715f2189a0261fd97349429d4642a4e2d17ac9a92b4237331dc50152",
+          "sha256_digest": "87398654d6691ce3d0222b903db440338ea57a02e750d1782bcc0a2fb29572a3",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -17899,7 +18289,7 @@
         {
           "filename": "nuke_composite_template.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "8169ef7d715f2189a0261fd97349429d4642a4e2d17ac9a92b4237331dc50152",
+          "sha256_digest": "87398654d6691ce3d0222b903db440338ea57a02e750d1782bcc0a2fb29572a3",
           "size_bytes": 3416,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -17943,6 +18333,14 @@
           "size_bytes": 785,
           "present_on_disk": true,
           "mime_type": "text/plain"
+        },
+        {
+          "filename": "phantom_ram_trigger_schedule.csv",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "a05fb69e4e7d62ffaab3396536ade7d54f556d930484cbab465ab56590204aad",
+          "size_bytes": 627,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
         },
         {
           "filename": "picture_car_manifest.json",
@@ -18003,7 +18401,7 @@
         {
           "filename": "post_schedule_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "71fd2ea14c3cd92bc67d614d38d4ef57205e58e5eebdbdc862f4c419d10805b3",
+          "sha256_digest": "b4df1ba4fd073abbb556741c91e11867c25da468f4107760d1e742d678dadc96",
           "size_bytes": 9836,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18011,7 +18409,7 @@
         {
           "filename": "power_dmx_sustainability.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "45a7a1a467c89bc37f2c3e34ca88fb16096048d0ccdc6a9b63121c7ea96d2fcf",
+          "sha256_digest": "a1600f0903c655b8bf619caa7abdf51ecf8c780576c42b1c83c80f0c9bf37406",
           "size_bytes": 6078,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18059,8 +18457,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "79633b205fd9d01bd7748990addb5ffe315820b54e3b3b3c19d70954879d50dc",
-          "size_bytes": 1077730,
+          "sha256_digest": "d82f1660178564f828aee34e53c47d6613e4268d5ee1f54b701377e27b84db83",
+          "size_bytes": 1111776,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -18099,15 +18497,15 @@
         {
           "filename": "production_timeline.otio",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "4309053dc24b6a0e861de1daf5559af77f54c9704230835511345cb876af1b3b",
-          "size_bytes": 51189,
+          "sha256_digest": "fdbd55bb89c256b3ffabe61d9e416a0ad8bfa9dbafec24b51dfd65db8cdbf89b",
+          "size_bytes": 52752,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "prompt_ab_benchmark.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "1a0282c8c64197e32c1d0f2c5313fa6024c072961219c598cf7fffe7da804b35",
+          "sha256_digest": "b61dd0a33e57b9e86beb27c1524d7ab37b28e6987b368a66d7b9070b4f9958da",
           "size_bytes": 12586,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18115,7 +18513,7 @@
         {
           "filename": "prompt_coherence_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "65549cd613053853809884436a337cef37af94c13519778bdcea9216e08edd56",
+          "sha256_digest": "bc8bcad84c474b6b5a5a354646a108103dbbe5edb73feaff75891fafe86c8ae7",
           "size_bytes": 2127,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18211,7 +18609,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ed74c89178822e1b0c68c09f207a89e5efeb509a20d126f32b4b1a3455d52f93",
+          "sha256_digest": "5507747e68734daf2b313cf7f7e3bc119623280b3bce006f9f852592fb647189",
           "size_bytes": 2355,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18219,7 +18617,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "4af8e9ba69acee643df22de06f532a3baadf638f2c0aea26b9e714c48d7ac84c",
+          "sha256_digest": "f127e535c0d7e36c2c313f9c5e1ba1170b916f45af60192e2cc8ee28200402fc",
           "size_bytes": 1625,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18259,7 +18657,7 @@
         {
           "filename": "rights_claims_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "2d3a53568bf4f36f1d4b7ca938f6dcf4584a75678083fbe0c547043b3de7979e",
+          "sha256_digest": "878fb0a55e3b603696179bd41450b011bd0649c57b86d50647c84b751f3c74b0",
           "size_bytes": 3703,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18339,10 +18737,18 @@
         {
           "filename": "script_supervisor_facing_pages.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "e7b259df98d27f968db29f79a30547488c3baa172ca4cb37978a2a426de6bb70",
+          "sha256_digest": "5b7df0311a781ed171ee29fca0d543a65c9623c94c4ecdac14df482687ba4d6f",
           "size_bytes": 3036,
           "present_on_disk": true,
           "mime_type": "text/markdown"
+        },
+        {
+          "filename": "sdi_st2110_routing_matrix.csv",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "956afbc52bb586728819860c09fea72adc1ee24b20eac4feddf68c5efb379845",
+          "size_bytes": 1312,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
         },
         {
           "filename": "sequence.fcpxml",
@@ -18395,7 +18801,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "1810c473aef6b3f71ab2ce224338a1d5a275e8d4e8d1f2e2aaf362a0994114aa",
+          "sha256_digest": "726b3d95640c79b2c83436f1e3158b404230b92fe21309218229368949eb1656",
           "size_bytes": 2026,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18507,7 +18913,7 @@
         {
           "filename": "storyboard_layer_stack.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "218d7ce799690249d75b2a640dc19aad81a3c7c6517e35b949a70e2a07f416b9",
+          "sha256_digest": "c10e3d53b0be25e5f6f4a5c611e1d54f94e2e2db700ce39baab3b671859477a4",
           "size_bytes": 9472,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18523,8 +18929,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "717f9d22fad86e6b36d2276a2effbaef18dd67cd8c089ce1e530d9fb171f1d57",
-          "size_bytes": 3394207,
+          "sha256_digest": "3859c976ee5809fa75dad89332e14d0fa4536d37c19e2027eda6027523ce2d18",
+          "size_bytes": 3498264,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -18713,6 +19119,14 @@
           "mime_type": "text/vtt"
         },
         {
+          "filename": "tabletop_high_speed_brief.md",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "f9448926a268a6353633888fa8ff7950c3e0e525e6a1de2952aec09fec0b7217",
+          "size_bytes": 950,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
           "filename": "take_qa_scorecard.csv",
           "vault_department": "03_Color_VFX_HDR",
           "sha256_digest": "eed189fb9ceab4d58e4d23b53799143d1828c78b82003d52572cbf90b47361fd",
@@ -18819,7 +19233,7 @@
         {
           "filename": "vast_4_2_ad_tag.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "874a94a7797d6bee35d3cd13bbdd17216c9eb880ddf3e9b4475b6fbaf8daa020",
+          "sha256_digest": "da6a3caaa44a06806f40af373d07f5b1f6b6e818025bbb272354b0b4a312886e",
           "size_bytes": 3105,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -18859,7 +19273,7 @@
         {
           "filename": "vfx_turnover_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "b8f418721047ede315218acca9756b0fd2da0734a5e6c086a4588a8c3f850eb6",
+          "sha256_digest": "fbb868021e538eb51fe0333baa88ce8322a4834ddbb955770dcddbd9168d5ea2",
           "size_bytes": 1518,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18867,8 +19281,16 @@
         {
           "filename": "vfx_turnover_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "6a338f22cc0cbefc2d72f7dc11a8b1d21f7924f0201b8d516cad61b12c660aaa",
+          "sha256_digest": "031b429e2ae7d2834054954e0967fe894822552cc3df375060c1b861de548034",
           "size_bytes": 3078,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "video_village_signal_manifest.json",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "40bef0858655ee6ca73f8efb0056665d2c6558a79aa606633605daebbbaff1a8",
+          "size_bytes": 8864,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -18930,7 +19352,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-3ef6f6a1 | SC01 | tier=studio_lto_perpetual | assets=263 | oxum=7027895.263 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-e5947fab | SC01 | tier=studio_lto_perpetual | assets=271 | oxum=7216823.271 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Automotive Robotics Sanctuary",
@@ -20107,7 +20529,7 @@
     },
     "master_prompt_ab": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "benchmark_version": "2.35.0",
+      "benchmark_version": "2.36.0",
       "total_variants_evaluated": 6,
       "mean_baseline_score": 96.19,
       "mean_winner_score": 98.26,
@@ -20285,7 +20707,7 @@
     },
     "master_script_supervisor": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_archetype": "automotive_robotics",
       "total_script_eighths": 2,
       "total_setups": 4,
@@ -20511,7 +20933,7 @@
     },
     "master_foley_me": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_archetype": "automotive_robotics",
       "total_foley_cues": 18,
       "me_compliant_scenes": 2,
@@ -20852,7 +21274,7 @@
     },
     "master_rights_claims": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_archetype": "automotive_robotics",
       "regulatory_body": "FTC / EPA / NHTSA",
       "total_claims_count": 2,
@@ -20957,7 +21379,7 @@
     },
     "master_power_dmx": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_archetype": "automotive_robotics",
       "primary_power_source": "hvo100_renewable_diesel_gen",
       "recommended_generator_kva": 20.0,
@@ -21149,7 +21571,7 @@
     },
     "master_vfx_turnover": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_key": "automotive_robotics",
       "default_handles_frames": 12,
       "shot_specs": [
@@ -21223,7 +21645,7 @@
     },
     "master_insurance_wrap": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_key": "automotive_robotics",
       "coi_policies": [
         {
@@ -21371,7 +21793,7 @@
       "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]"
     },
     "master_editorial_conform": {
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_key": "automotive_robotics",
       "ad_id_root": "AUTO6668901H",
       "head_slate_tc": "00:59:50:00",
@@ -21523,7 +21945,7 @@
       ]
     },
     "master_brand_revision": {
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "revision_tag": "rev-01",
       "domain_key": "automotive_robotics",
       "brand_safety_score": 100.0,
@@ -21623,7 +22045,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "cff55937c37357364ada0ab0e0c1b420a2abb5ca975f30a4dd813ca8ef931332"
+      "rollback_snapshot_sha256": "7e69c1574b14b3993fadffc35576faff367f06d91065651163a16789cc84427d"
     },
     "master_dco_matrix": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
@@ -23448,7 +23870,7 @@
     },
     "master_storyboard_layers": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_archetype": "automotive_robotics",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "image_model_ref": "gemini-3-pro-image",
@@ -23703,7 +24125,7 @@
     },
     "master_post_schedule_cpm": {
       "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-      "manifest_version": "2.35.0",
+      "manifest_version": "2.36.0",
       "domain_archetype": "automotive_robotics",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "shoot_wrap_iso": "2026-06-01T18:00:00Z",
@@ -24798,6 +25220,381 @@
       ],
       "violations": [],
       "notes": "Mode A automotive_robotics mocap volume calibrated across 2 scene(s): optical_active_vicon, 32 cams @ 120 fps, max RMSE 0.1372 mm, max foot-skate 0.3638 mm/f, max HMC torque 0.5668 Nm."
+    },
+    "master_high_speed_tabletop": {
+      "high_speed_token": "HS-C4B8288D6BC3",
+      "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+      "domain_archetype": "automotive_robotics",
+      "storytelling_mode": "A",
+      "primary_camera_system": "phantom_veo4k",
+      "peak_capture_fps": 500.0,
+      "max_light_loss_stops": 5.025,
+      "max_flicker_modulation_pct": 0.35,
+      "max_subject_temp_rise_c": 0.0734,
+      "total_burst_offload_gb": 33.178,
+      "all_flicker_free": true,
+      "all_thermal_safe": true,
+      "high_speed_cleared": true,
+      "open_high_speed_holds": 0,
+      "clearance_status": "cleared",
+      "violations": [],
+      "scene_specs": [
+        {
+          "scene_index": 1,
+          "camera_system": "phantom_veo4k",
+          "burst": {
+            "camera_system": "phantom_veo4k",
+            "capture_fps": 500.0,
+            "editorial_fps": 24,
+            "shutter_angle_deg": 180.0,
+            "exposure_us": 1000.0,
+            "resolution_w": 4096,
+            "resolution_h": 2160,
+            "bit_depth": 12,
+            "ram_buffer_gb": 72.0,
+            "burst_duration_sec": 2.5,
+            "raw_data_rate_gbps": 53.084,
+            "max_ram_record_sec": 10.851,
+            "playback_dilation_x": 20.833,
+            "pre_trigger_pct": 50.0,
+            "sustained_stream_gbps": 0.0
+          },
+          "macro_optics": {
+            "nominal_t_stop": 2.8,
+            "magnification_ratio": 0.25,
+            "effective_t_stop": 3.5,
+            "bellows_light_loss_stops": 0.644,
+            "circle_of_confusion_mm": 0.019,
+            "macro_dof_mm": 2.128,
+            "working_distance_mm": 220.0
+          },
+          "flicker_thermal": {
+            "ballast_type": "high_speed_hmi_1000hz",
+            "mains_hz": 60.0,
+            "pwm_freq_hz": 25000.0,
+            "flicker_modulation_pct": 0.35,
+            "flicker_free_ok": true,
+            "required_lux": 8138.8,
+            "luminous_efficacy_lm_w": 95.0,
+            "radiant_irradiance_w_m2": 85.67,
+            "dwell_seconds": 12.0,
+            "subject_temp_rise_c": 0.0734,
+            "max_safe_temp_rise_c": 5.0,
+            "thermal_safe_ok": true
+          },
+          "total_light_loss_stops": 5.025,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[HIGH_SPEED_TABLETOP: cam=phantom_veo4k fps=500 shutter=180deg bellows=+0.64stops loss=5.03stops flicker=0.35% temp=+0.07C ram=2.5/10.9s status=cleared]"
+        },
+        {
+          "scene_index": 2,
+          "camera_system": "phantom_veo4k",
+          "burst": {
+            "camera_system": "phantom_veo4k",
+            "capture_fps": 500.0,
+            "editorial_fps": 24,
+            "shutter_angle_deg": 180.0,
+            "exposure_us": 1000.0,
+            "resolution_w": 4096,
+            "resolution_h": 2160,
+            "bit_depth": 12,
+            "ram_buffer_gb": 72.0,
+            "burst_duration_sec": 2.5,
+            "raw_data_rate_gbps": 53.084,
+            "max_ram_record_sec": 10.851,
+            "playback_dilation_x": 20.833,
+            "pre_trigger_pct": 50.0,
+            "sustained_stream_gbps": 0.0
+          },
+          "macro_optics": {
+            "nominal_t_stop": 2.8,
+            "magnification_ratio": 0.25,
+            "effective_t_stop": 3.5,
+            "bellows_light_loss_stops": 0.644,
+            "circle_of_confusion_mm": 0.019,
+            "macro_dof_mm": 2.128,
+            "working_distance_mm": 220.0
+          },
+          "flicker_thermal": {
+            "ballast_type": "high_speed_hmi_1000hz",
+            "mains_hz": 60.0,
+            "pwm_freq_hz": 25000.0,
+            "flicker_modulation_pct": 0.35,
+            "flicker_free_ok": true,
+            "required_lux": 8138.8,
+            "luminous_efficacy_lm_w": 95.0,
+            "radiant_irradiance_w_m2": 85.67,
+            "dwell_seconds": 12.0,
+            "subject_temp_rise_c": 0.0734,
+            "max_safe_temp_rise_c": 5.0,
+            "thermal_safe_ok": true
+          },
+          "total_light_loss_stops": 5.025,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[HIGH_SPEED_TABLETOP: cam=phantom_veo4k fps=500 shutter=180deg bellows=+0.64stops loss=5.03stops flicker=0.35% temp=+0.07C ram=2.5/10.9s status=cleared]"
+        }
+      ],
+      "prompt_token": "[HIGH_SPEED_TABLETOP_MASTER: token=HS-C4B8288D6BC3 cam=phantom_veo4k peak_fps=500 max_loss=5.03stops max_flicker=0.35% max_temp=+0.07C offload=33.2GB status=cleared]"
+    },
+    "master_video_village": {
+      "video_village_token": "VV-01B38B03ED2C",
+      "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+      "domain_archetype": "automotive_robotics",
+      "storytelling_mode": "A",
+      "total_signal_links": 6,
+      "total_reference_monitors": 6,
+      "max_sdi_loss_db": 16.65,
+      "peak_st2110_utilization_pct": 0.0,
+      "max_latency_ms": 18.0,
+      "max_monitor_delta_e": 1.6,
+      "all_monitors_calibrated": true,
+      "video_village_cleared": true,
+      "open_signal_holds": 0,
+      "clearance_status": "cleared",
+      "violations": [],
+      "scene_specs": [
+        {
+          "scene_index": 1,
+          "links": [
+            {
+              "link_id": "VV-S01-CAM-DIT",
+              "source_device": "A-Cam Main Out",
+              "destination_device": "DIT Cart 12G/IP Router",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 45.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 16.65,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 8.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S01-DIT-VILLAGE",
+              "source_device": "DIT LUT Box Output",
+              "destination_device": "Client Village Grade-2 OLED",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 40.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 14.8,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 12.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S01-WL-DIR",
+              "source_device": "A-Cam Zero-Delay TX",
+              "destination_device": "Director Handheld & 1st AC Focus",
+              "protocol": "wireless_zero_delay_6g",
+              "cable_type": "wireless_rf",
+              "cable_length_m": 0.0,
+              "resolution_w": 1920,
+              "resolution_h": 1080,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 0.0,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 1.05,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 18.0,
+              "link_cleared": true
+            }
+          ],
+          "monitors": [
+            {
+              "monitor_id": "MON-S01-DIT-G1",
+              "role_label": "DIT Cart Grade-1 Reference OLED",
+              "grade": "grade1_oled_reference",
+              "panel_peak_nits": 1000.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 4,
+              "delta_e_2000": 0.65,
+              "whitepoint_duv": 0.0011,
+              "ambient_surround_nits": 4.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S01-CLIENT-G2",
+              "role_label": "Agency / Client Village OLED",
+              "grade": "grade2_client_village",
+              "panel_peak_nits": 800.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 6,
+              "delta_e_2000": 1.0,
+              "whitepoint_duv": 0.0018,
+              "ambient_surround_nits": 8.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S01-AC-FOCUS",
+              "role_label": "1st AC 7-inch High-Bright Focus Monitor",
+              "grade": "field_focus_7in",
+              "panel_peak_nits": 2200.0,
+              "supports_hdr_pq": false,
+              "calibration_age_days": 9,
+              "delta_e_2000": 1.6,
+              "whitepoint_duv": 0.0024,
+              "ambient_surround_nits": 25.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            }
+          ],
+          "max_insertion_loss_db": 16.65,
+          "total_st2110_bitrate_gbps": 0.0,
+          "fabric_utilization_pct": 0.0,
+          "max_glass_to_glass_ms": 18.0,
+          "max_monitor_delta_e": 1.6,
+          "ptp_st2059_required": false,
+          "ptp_st2059_locked": true,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[VIDEO_VILLAGE: links=3 mons=3 sdi_loss=16.6dB st2110=0.0% lat=18.0ms dE=1.60 ptp=LOCKED status=cleared]"
+        },
+        {
+          "scene_index": 2,
+          "links": [
+            {
+              "link_id": "VV-S02-CAM-DIT",
+              "source_device": "A-Cam Main Out",
+              "destination_device": "DIT Cart 12G/IP Router",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 45.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 16.65,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 8.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S02-DIT-VILLAGE",
+              "source_device": "DIT LUT Box Output",
+              "destination_device": "Client Village Grade-2 OLED",
+              "protocol": "sdi_12g_st2082",
+              "cable_type": "belden_4794r_12g",
+              "cable_length_m": 40.0,
+              "resolution_w": 3840,
+              "resolution_h": 2160,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 14.8,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 4.2,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 12.0,
+              "link_cleared": true
+            },
+            {
+              "link_id": "VV-S02-WL-DIR",
+              "source_device": "A-Cam Zero-Delay TX",
+              "destination_device": "Director Handheld & 1st AC Focus",
+              "protocol": "wireless_zero_delay_6g",
+              "cable_type": "wireless_rf",
+              "cable_length_m": 0.0,
+              "resolution_w": 1920,
+              "resolution_h": 1080,
+              "fps": 24.0,
+              "bit_depth": 10,
+              "chroma_subsampling": "4:2:2",
+              "nyquist_ghz": 6.0,
+              "insertion_loss_db": 0.0,
+              "max_safe_loss_db": 32.0,
+              "fiber_cutover_required": false,
+              "bitrate_gbps": 1.05,
+              "fabric_capacity_gbps": 25.0,
+              "link_latency_ms": 18.0,
+              "link_cleared": true
+            }
+          ],
+          "monitors": [
+            {
+              "monitor_id": "MON-S02-DIT-G1",
+              "role_label": "DIT Cart Grade-1 Reference OLED",
+              "grade": "grade1_oled_reference",
+              "panel_peak_nits": 1000.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 4,
+              "delta_e_2000": 0.65,
+              "whitepoint_duv": 0.0011,
+              "ambient_surround_nits": 4.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S02-CLIENT-G2",
+              "role_label": "Agency / Client Village OLED",
+              "grade": "grade2_client_village",
+              "panel_peak_nits": 800.0,
+              "supports_hdr_pq": true,
+              "calibration_age_days": 6,
+              "delta_e_2000": 1.0,
+              "whitepoint_duv": 0.0018,
+              "ambient_surround_nits": 8.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            },
+            {
+              "monitor_id": "MON-S02-AC-FOCUS",
+              "role_label": "1st AC 7-inch High-Bright Focus Monitor",
+              "grade": "field_focus_7in",
+              "panel_peak_nits": 2200.0,
+              "supports_hdr_pq": false,
+              "calibration_age_days": 9,
+              "delta_e_2000": 1.6,
+              "whitepoint_duv": 0.0024,
+              "ambient_surround_nits": 25.0,
+              "lut_box_active": true,
+              "calibration_cleared": true
+            }
+          ],
+          "max_insertion_loss_db": 16.65,
+          "total_st2110_bitrate_gbps": 0.0,
+          "fabric_utilization_pct": 0.0,
+          "max_glass_to_glass_ms": 18.0,
+          "max_monitor_delta_e": 1.6,
+          "ptp_st2059_required": false,
+          "ptp_st2059_locked": true,
+          "clearance_status": "cleared",
+          "violations": [],
+          "prompt_token": "[VIDEO_VILLAGE: links=3 mons=3 sdi_loss=16.6dB st2110=0.0% lat=18.0ms dE=1.60 ptp=LOCKED status=cleared]"
+        }
+      ],
+      "prompt_token": "[VIDEO_VILLAGE_MASTER: token=VV-01B38B03ED2C links=6 mons=6 max_loss=16.6dB st2110=0.0% max_lat=18.0ms max_dE=1.60 status=cleared]"
     }
   },
   "storyboard_html_path": "examples/cyberpunk_noir_2_0/storyboard_preview.html",
@@ -24906,7 +25703,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC01 | take=SC01_T1 | seed=1162514148 | qa=98.2 | status=qa_passed]",
@@ -24924,7 +25721,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-e3808792 | SC01 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-51a88c3c | SC01 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
@@ -25000,6 +25797,8 @@
         "meteorological_forecast_compliant": true,
         "rf_spectrum_compliant": true,
         "mocap_volume_compliant": true,
+        "high_speed_tabletop_compliant": true,
+        "video_village_compliant": true,
         "pii_spi_compliant": true,
         "post_schedule_compliant": true,
         "post_schedule_reward": 1.0,
@@ -25064,6 +25863,8 @@
       "meteorological_forecast_compliant": true,
       "rf_spectrum_compliant": true,
       "mocap_volume_compliant": true,
+      "high_speed_tabletop_compliant": true,
+      "video_village_compliant": true,
       "pii_spi_compliant": true
     },
     {
@@ -25148,7 +25949,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Cyberpunk Neon-Lit High-Speed Electric]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4309053dc24b][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=fdbd55bb89c2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC02 | take=SC02_T3 | seed=1266009331 | qa=98.0 | status=qa_passed]",
@@ -25166,7 +25967,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC02 | std=bt2020_pq | avg_ire=8.3 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-e3808792 | SC02 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-51a88c3c | SC02 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=exterior_natural | SC02 | window=18:00 - 20:00 | noise=46.8dBA | load=123.9kW | permit=lane_closure_15day]",
@@ -25242,6 +26043,8 @@
         "meteorological_forecast_compliant": true,
         "rf_spectrum_compliant": true,
         "mocap_volume_compliant": true,
+        "high_speed_tabletop_compliant": true,
+        "video_village_compliant": true,
         "pii_spi_compliant": true,
         "post_schedule_compliant": true,
         "post_schedule_reward": 1.0,
@@ -25305,14 +26108,16 @@
       "meteorological_forecast_compliant": true,
       "rf_spectrum_compliant": true,
       "mocap_volume_compliant": true,
+      "high_speed_tabletop_compliant": true,
+      "video_village_compliant": true,
       "pii_spi_compliant": true
     }
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "ca33bb9a-8d20-423f-b290-845e21cc15ea",
+    "session_id": "4451e977-0884-4060-9a41-a9ef595d6175",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-    "timestamp": "2026-12-13T13:22:16.845654+00:00",
+    "timestamp": "2026-12-14T11:13:02.284157+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -25322,62 +26127,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-13T13:22:16.845684+00:00",
-        "end_time": "2026-12-13T13:22:16.847771+00:00",
-        "duration_ms": 2.09,
+        "start_time": "2026-12-14T11:13:02.284202+00:00",
+        "end_time": "2026-12-14T11:13:02.286530+00:00",
+        "duration_ms": 2.33,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-13T13:22:16.847801+00:00",
-        "end_time": "2026-12-13T13:22:16.898947+00:00",
-        "duration_ms": 51.15,
+        "start_time": "2026-12-14T11:13:02.286576+00:00",
+        "end_time": "2026-12-14T11:13:02.346750+00:00",
+        "duration_ms": 60.17,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-13T13:22:16.899276+00:00",
-        "end_time": "2026-12-13T13:22:16.902180+00:00",
-        "duration_ms": 2.9,
+        "start_time": "2026-12-14T11:13:02.347082+00:00",
+        "end_time": "2026-12-14T11:13:02.349167+00:00",
+        "duration_ms": 2.08,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-13T13:22:16.902207+00:00",
-        "end_time": "2026-12-13T13:22:16.903369+00:00",
-        "duration_ms": 1.16,
+        "start_time": "2026-12-14T11:13:02.349205+00:00",
+        "end_time": "2026-12-14T11:13:02.350525+00:00",
+        "duration_ms": 1.32,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-13T13:22:16.903382+00:00",
-        "end_time": "2026-12-13T13:22:16.917464+00:00",
-        "duration_ms": 14.08,
+        "start_time": "2026-12-14T11:13:02.350552+00:00",
+        "end_time": "2026-12-14T11:13:02.365476+00:00",
+        "duration_ms": 14.92,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-13T13:22:16.917484+00:00",
-        "end_time": "2026-12-13T13:22:16.917489+00:00",
+        "start_time": "2026-12-14T11:13:02.365512+00:00",
+        "end_time": "2026-12-14T11:13:02.365519+00:00",
         "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-13T13:22:16.917496+00:00",
-        "end_time": "2026-12-13T13:22:16.999992+00:00",
-        "duration_ms": 82.49,
+        "start_time": "2026-12-14T11:13:02.365529+00:00",
+        "end_time": "2026-12-14T11:13:02.469792+00:00",
+        "duration_ms": 104.26,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-13T13:22:17.347499+00:00",
-        "end_time": "2026-12-13T13:22:17.747845+00:00",
-        "duration_ms": 400.35,
+        "start_time": "2026-12-14T11:13:03.034425+00:00",
+        "end_time": "2026-12-14T11:13:03.515334+00:00",
+        "duration_ms": 480.91,
         "details": {}
       }
     ],
-    "total_duration_ms": 554.23,
+    "total_duration_ms": 666.0,
     "audit_summary": {
       "estimated_total_compute_usd": 7.7504,
       "render_budget_ceiling_usd": 50.0,
@@ -25403,206 +26208,10 @@
       "mean_delta_e_2000": 0.16,
       "max_exposure_jump_stops": 0.04,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-e3808792 | SC01 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]",
-      "archive_bag_id": "bag-e3808792",
-      "archive_verified_count": 266,
-      "archive_payload_bytes": 926288,
-      "archive_footprint_gb": 1.801,
-      "location_scout_token": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
-      "location_peak_power_kw": 123.93,
-      "location_generator_kva": 178.15,
-      "location_max_noise_dba": 46.8,
-      "location_permit_lead_days": 15,
-      "usd_stage_token": "[USD-STAGE: SC01 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]",
-      "usd_total_prims_count": 27,
-      "usd_min_clearance_m": 2.548,
-      "usd_collision_violations_count": 0,
-      "vfx_matchmove_token": "[VFX-MATCHMOVE: SC01 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]",
-      "matchmove_max_rmse_px": 0.255,
-      "matchmove_mean_overscan_pct": 8.86,
-      "matchmove_flagged_scenes_count": 0,
-      "prompt_ab_benchmark_token": "[PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+2.12 | attn_eff=98.3 | conflicts=2 | risk=optimal]",
-      "prompt_ab_mean_lift_pts": 2.08,
-      "prompt_ab_conflicts_count": 4,
-      "prompt_ab_mean_attention_eff": 96.75,
-      "total_camera_data_gb": 7.453,
-      "completed_eighths": 2,
-      "circled_prints_count": 2,
-      "total_script_eighths": 2,
-      "meal_penalty_risk_count": 0,
-      "total_foley_cues": 18,
-      "max_dialogue_bleed_dbfs": -70.0,
-      "me_gate_passed": true,
-      "me_compliant_scenes": 2,
-      "rights_claims_token": "[RIGHTS_CLAIMS_MASTER: body=FTC / EPA / NHTSA | claims=2/2 | blocked=0 | buyout=$11200]",
-      "rights_claims_total_claims": 2,
-      "rights_claims_blocked_scenes": 0,
-      "rights_claims_buyout_total_usd": 11200.0,
-      "rights_claims_compliant": true,
-      "power_dmx_token": "[POWER_DMX_MASTER: kva=20.00 | kwh=64.52 | co2e=7.10kg | savings=85.9% | tier=ema_gold_seal | dmx_col=0 | safe=True]",
-      "power_dmx_total_kva": 13.584,
-      "power_dmx_phase_imbalance_pct": 3.46,
-      "power_dmx_co2e_kg": 7.098,
-      "power_dmx_dmx_collisions": 0,
-      "power_dmx_compliant": true,
-      "vfx_turnover_token": "[VFX_TURNOVER_MASTER: shots=2 | mandays=2.80 | bid=$4,340 | aicp=$12,350 | delta=-8,010 | budget=PASS | missing_refs=0]",
-      "vfx_total_shots": 2,
-      "vfx_total_mandays": 2.8,
-      "vfx_vendor_bid_usd": 4340.0,
-      "insurance_wrap_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]",
-      "coi_policies_cleared": 5,
-      "wrap_actual_committed_usd": 302949.83,
-      "wrap_variance_pct": -12.37,
-      "wrap_status": "UNDER_BUDGET",
-      "editorial_conform_enabled": true,
-      "conform_drift_frames": 0,
-      "vast_tag_validated": true,
-      "trafficking_channels_count": 5,
-      "ad_id_slate_locked": true,
-      "editorial_conform_token": "[CONFORM_LOCK: ad_id=AUTO6668901H | ffoa=01:00:00:00 | frames=240f | max_drift=0f | channels=5 | status=locked]",
-      "brand_safety_score": 100.0,
-      "brand_violations_count": 0,
-      "revision_patches_applied": 0,
-      "patch_aicp_delta_usd": 0.0,
-      "patch_runtime_delta_sec": 0.0,
-      "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]",
-      "dco_matrix_token": "[DCO_MATRIX: campaign=DCO-AUTO6668901H-12E4EF | ad_id_root=AUTO6668901H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$136.50 | blocked=0]",
-      "dco_variants_count": 12,
-      "dco_dedup_savings_pct": 81.25,
-      "dco_compute_saved_usd": 136.5,
-      "dco_blocked_variants": 0,
-      "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=12 | recon_delta=0f | zero_drift=True]",
-      "audio_aaf_handle_frames": 120,
-      "audio_sample_rate_hz": 48000,
-      "audio_bwf_clips_count": 12,
-      "audio_recon_delta_frames": 0,
-      "audio_zero_drift_verified": true,
-      "equipment_rental_token": "[EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]",
-      "rental_line_items_count": 6,
-      "rental_total_cost_usd": 53850.0,
-      "rental_replacement_value_usd": 1680000.0,
-      "truck_pack_utilization_pct": 27.4,
-      "prep_checkout_cleared": true,
-      "casting_hmu_token": "[CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]",
-      "casting_principals_count": 1,
-      "hmu_max_chair_minutes": 30,
-      "sag_session_residuals_usd": 7400.0,
-      "dco_residual_multiplier_usd": 867.39,
-      "casting_turnaround_ok": true,
-      "temporal_identity_token": "[TEMPORAL_IDENTITY: id=TID-AUTO-C994C74A | sim=0.97 | flicker=0.09 | locked=2/2 | anchors=3 | reserve=$2.40/$50.00 | passed=True]",
-      "temporal_mean_identity_sim": 0.97,
-      "temporal_max_flicker_index": 0.085,
-      "temporal_retake_scenes_count": 0,
-      "temporal_retake_reserve_usd": 2.4,
-      "temporal_qa_passed": true,
-      "crew_comms_token": "[CREW_COMMS: id=CRW-AUTO-E4CEA7D1 | headcount=12 | payroll=$64,018.50/$81,139.50 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]",
-      "crew_headcount": 12,
-      "crew_total_payroll_usd": 64018.5,
-      "crew_overtime_share_pct": 18.37,
-      "crew_turnaround_ok": true,
-      "walkie_channels_assigned": 8,
-      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=38.5px | max_drift=3.37% | ocr_passed=True]",
-      "packshot_sku_count": 2,
-      "packshot_min_label_px": 38.46,
-      "packshot_scale_drift_pct": 3.37,
-      "packshot_pbr_ior": 1.5,
-      "packshot_ocr_passed": true,
-      "production_finance_token": "[FINANCE_LEDGER: aicp=$390,007.59 | po=$234,106.14 | trough=$101,361.34 | rebate_net=$27,385.70 (us_ca_film_credit) | liquidity_ok=True]",
-      "finance_po_committed_usd": 234106.14,
-      "finance_aicp_margin_pct": 39.97,
-      "finance_milestone_trough_usd": 101361.34,
-      "finance_tax_rebate_usd": 27385.7,
-      "finance_liquidity_ok": true,
-      "stunt_sfx_token": "[STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]",
-      "stunt_rig_count": 2,
-      "stunt_min_wll_safety_factor": 15.14,
-      "stunt_max_stopping_dist_m": 44.09,
-      "stunt_haze_mg_m3": 0.8,
-      "stunt_physics_cleared": true,
-      "attention_saliency_token": "[ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]",
-      "attention_hook_3s_score": 93.9,
-      "attention_brand_fixation_pct": 32.5,
-      "attention_max_clutter_idx": 36.7,
-      "attention_abcd_score": 93.13,
-      "attention_pretest_passed": true,
-      "storyboard_layers_token": "[STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=10 | ALPHA=94.9 | HALO=0.8% | PARALLAX=6.60%/s | Z_MONO=OK | layers_locked]",
-      "storyboard_layers_count": 10,
-      "storyboard_min_alpha_integrity": 94.87,
-      "storyboard_max_parallax_pct": 6.597,
-      "storyboard_z_order_valid": true,
-      "storyboard_layers_cleared": true,
-      "post_schedule_token": "[POST_CPM: MAKESPAN=67.0h | WINDOW=168.0h | BUFFER=+101.0h | CRIT=9 | SUITE=$17486 | on_schedule]",
-      "post_makespan_hours": 67.0,
-      "post_critical_path_tasks": 9,
-      "post_air_date_buffer_hours": 101.0,
-      "post_rush_overtime_usd": 0.0,
-      "post_schedule_cleared": true,
-      "picture_car_token": "PICCAR-851EB03B8766",
-      "convoy_max_speed_mps": 17.25,
-      "trailer_payload_kg": 2450.0,
-      "picture_car_braking_dist_m": 32.45,
-      "itc_clearance_passed": true,
-      "picture_car_cleared": true,
-      "volumetric_scan_token": "VOLSCAN-21041D08A1D6",
-      "lidar_mean_density_m2": 232500.0,
-      "photogrammetry_overlap_pct": 78.0,
-      "lidar_max_rmse_mm": 1.4,
-      "digital_doubles_count": 1,
-      "volumetric_scan_cleared": true,
-      "underwater_marine_token": "UM-F7640306C3D8",
-      "underwater_max_depth_m": 0.35,
-      "underwater_attenuation_alpha": 0.06,
-      "underwater_dive_team_count": 0,
-      "underwater_red_comp_stops": 0.03,
-      "underwater_marine_cleared": true,
-      "meteorological_token": "MF-B4FACFE94B6B",
-      "meteo_solar_elevation_deg": 4.5,
-      "meteo_cloud_cover_pct": 31.2,
-      "meteo_magic_hour_min": 33.0,
-      "meteo_max_wind_gust_mps": 7.0,
-      "meteorological_cleared": true,
-      "rf_spectrum_token": "RF-E1D8F97D171E",
-      "rf_channels_count": 14,
-      "rf_imd3_collisions": 0,
-      "rf_min_fade_margin_db": 27.77,
-      "rf_genlock_drift_frames": 0.0691,
-      "rf_spectrum_cleared": true,
-      "mocap_volume_token": "MC-41395529A20B",
-      "mocap_camera_count": 32,
-      "mocap_capture_fps": 120,
-      "mocap_max_rmse_mm": 0.1372,
-      "mocap_max_foot_skate_mm": 0.3638,
-      "mocap_volume_cleared": true
-    },
-    "metadata": {
-      "estimated_total_compute_usd": 7.7504,
-      "render_budget_ceiling_usd": 50.0,
-      "aicp_savings_pct": 99.998,
-      "total_planned_takes": 6,
-      "continuity_breaks_detected": 0,
-      "motion_graphics_cues_count": 3,
-      "otio_coherence_score": 100.0,
-      "otio_conflicts_count": 0,
-      "render_qa_score": 98.1,
-      "promoted_takes_count": 2,
-      "treatment_slides_count": 10,
-      "revision_deltas_count": 0,
-      "imf_package_id": "imf-pkg-6588ec22b654",
-      "imf_cpl_count": 8,
-      "imf_dedup_reuse_pct": 87.5,
-      "dcp_bitrate_mbps": 250.0,
-      "voice_cast_count": 2,
-      "ducking_keyframe_count": 8,
-      "lip_sync_pass_rate_pct": 100.0,
-      "dialogue_bgm_snr_db": 9.5,
-      "color_scopes_token": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]",
-      "mean_delta_e_2000": 0.16,
-      "max_exposure_jump_stops": 0.04,
-      "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-e3808792 | SC01 | tier=studio_lto_perpetual | assets=266 | oxum=926288.266 | ready=true]",
-      "archive_bag_id": "bag-e3808792",
-      "archive_verified_count": 266,
-      "archive_payload_bytes": 926288,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-51a88c3c | SC01 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]",
+      "archive_bag_id": "bag-51a88c3c",
+      "archive_verified_count": 274,
+      "archive_payload_bytes": 958140,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
       "location_peak_power_kw": 123.93,
@@ -25769,14 +26378,240 @@
       "mocap_max_rmse_mm": 0.1372,
       "mocap_max_foot_skate_mm": 0.3638,
       "mocap_volume_cleared": true,
-      "nle_export_exported_count": 264,
+      "high_speed_token": "HS-C4B8288D6BC3",
+      "high_speed_peak_fps": 500.0,
+      "high_speed_max_light_loss_stops": 5.025,
+      "high_speed_max_flicker_pct": 0.35,
+      "high_speed_max_temp_rise_c": 0.0734,
+      "high_speed_total_offload_gb": 33.178,
+      "high_speed_cleared": true,
+      "video_village_token": "VV-01B38B03ED2C",
+      "video_village_links_count": 6,
+      "video_village_monitors_count": 6,
+      "video_village_max_sdi_loss_db": 16.65,
+      "video_village_st2110_util_pct": 0.0,
+      "video_village_max_latency_ms": 18.0,
+      "video_village_max_delta_e": 1.6,
+      "video_village_cleared": true
+    },
+    "metadata": {
+      "estimated_total_compute_usd": 7.7504,
+      "render_budget_ceiling_usd": 50.0,
+      "aicp_savings_pct": 99.998,
+      "total_planned_takes": 6,
+      "continuity_breaks_detected": 0,
+      "motion_graphics_cues_count": 3,
+      "otio_coherence_score": 100.0,
+      "otio_conflicts_count": 0,
+      "render_qa_score": 98.1,
+      "promoted_takes_count": 2,
+      "treatment_slides_count": 10,
+      "revision_deltas_count": 0,
+      "imf_package_id": "imf-pkg-6588ec22b654",
+      "imf_cpl_count": 8,
+      "imf_dedup_reuse_pct": 87.5,
+      "dcp_bitrate_mbps": 250.0,
+      "voice_cast_count": 2,
+      "ducking_keyframe_count": 8,
+      "lip_sync_pass_rate_pct": 100.0,
+      "dialogue_bgm_snr_db": 9.5,
+      "color_scopes_token": "[COLOR-SCOPES: SC01 | std=bt2020_pq | avg_ire=8.1 | dE2000=0.16 | ev_delta=+0.04EV | status=matched]",
+      "mean_delta_e_2000": 0.16,
+      "max_exposure_jump_stops": 0.04,
+      "scopes_cuts_matched": true,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-51a88c3c | SC01 | tier=studio_lto_perpetual | assets=274 | oxum=958140.274 | ready=true]",
+      "archive_bag_id": "bag-51a88c3c",
+      "archive_verified_count": 274,
+      "archive_payload_bytes": 958140,
+      "archive_footprint_gb": 1.801,
+      "location_scout_token": "[LOCATION-SCOUT: env=exterior_natural | SC01 | window=18:00 - 20:00 | noise=46.0dBA | load=123.9kW | permit=lane_closure_15day]",
+      "location_peak_power_kw": 123.93,
+      "location_generator_kva": 178.15,
+      "location_max_noise_dba": 46.8,
+      "location_permit_lead_days": 15,
+      "usd_stage_token": "[USD-STAGE: SC01 | prims=8 | f=28.0mm | min_dist=3.28m | clearance=clear]",
+      "usd_total_prims_count": 27,
+      "usd_min_clearance_m": 2.548,
+      "usd_collision_violations_count": 0,
+      "vfx_matchmove_token": "[VFX-MATCHMOVE: SC01 | 28mm | k1=-0.0574 | overscan=8.9% | rs_skew=0.00px | rmse=0.26px | status=solved_subpixel]",
+      "matchmove_max_rmse_px": 0.255,
+      "matchmove_mean_overscan_pct": 8.86,
+      "matchmove_flagged_scenes_count": 0,
+      "prompt_ab_benchmark_token": "[PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+2.12 | attn_eff=98.3 | conflicts=2 | risk=optimal]",
+      "prompt_ab_mean_lift_pts": 2.08,
+      "prompt_ab_conflicts_count": 4,
+      "prompt_ab_mean_attention_eff": 96.75,
+      "total_camera_data_gb": 7.453,
+      "completed_eighths": 2,
+      "circled_prints_count": 2,
+      "total_script_eighths": 2,
+      "meal_penalty_risk_count": 0,
+      "total_foley_cues": 18,
+      "max_dialogue_bleed_dbfs": -70.0,
+      "me_gate_passed": true,
+      "me_compliant_scenes": 2,
+      "rights_claims_token": "[RIGHTS_CLAIMS_MASTER: body=FTC / EPA / NHTSA | claims=2/2 | blocked=0 | buyout=$11200]",
+      "rights_claims_total_claims": 2,
+      "rights_claims_blocked_scenes": 0,
+      "rights_claims_buyout_total_usd": 11200.0,
+      "rights_claims_compliant": true,
+      "power_dmx_token": "[POWER_DMX_MASTER: kva=20.00 | kwh=64.52 | co2e=7.10kg | savings=85.9% | tier=ema_gold_seal | dmx_col=0 | safe=True]",
+      "power_dmx_total_kva": 13.584,
+      "power_dmx_phase_imbalance_pct": 3.46,
+      "power_dmx_co2e_kg": 7.098,
+      "power_dmx_dmx_collisions": 0,
+      "power_dmx_compliant": true,
+      "vfx_turnover_token": "[VFX_TURNOVER_MASTER: shots=2 | mandays=2.80 | bid=$4,340 | aicp=$12,350 | delta=-8,010 | budget=PASS | missing_refs=0]",
+      "vfx_total_shots": 2,
+      "vfx_total_mandays": 2.8,
+      "vfx_vendor_bid_usd": 4340.0,
+      "insurance_wrap_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$64,791 | actual=$302,950 | var=-12.4% | status=UNDER_BUDGET]",
+      "coi_policies_cleared": 5,
+      "wrap_actual_committed_usd": 302949.83,
+      "wrap_variance_pct": -12.37,
+      "wrap_status": "UNDER_BUDGET",
+      "editorial_conform_enabled": true,
+      "conform_drift_frames": 0,
+      "vast_tag_validated": true,
+      "trafficking_channels_count": 5,
+      "ad_id_slate_locked": true,
+      "editorial_conform_token": "[CONFORM_LOCK: ad_id=AUTO6668901H | ffoa=01:00:00:00 | frames=240f | max_drift=0f | channels=5 | status=locked]",
+      "brand_safety_score": 100.0,
+      "brand_violations_count": 0,
+      "revision_patches_applied": 0,
+      "patch_aicp_delta_usd": 0.0,
+      "patch_runtime_delta_sec": 0.0,
+      "brand_revision_token": "[BRAND_GUARD: rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=3.0 | status=PASS]",
+      "dco_matrix_token": "[DCO_MATRIX: campaign=DCO-AUTO6668901H-12E4EF | ad_id_root=AUTO6668901H | modules=9 | variants=12 | unique=9 | naive=48 | savings=81.2% | saved_usd=$136.50 | blocked=0]",
+      "dco_variants_count": 12,
+      "dco_dedup_savings_pct": 81.25,
+      "dco_compute_saved_usd": 136.5,
+      "dco_blocked_variants": 0,
+      "audio_turnover_token": "[AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=12 | recon_delta=0f | zero_drift=True]",
+      "audio_aaf_handle_frames": 120,
+      "audio_sample_rate_hz": 48000,
+      "audio_bwf_clips_count": 12,
+      "audio_recon_delta_frames": 0,
+      "audio_zero_drift_verified": true,
+      "equipment_rental_token": "[EQUIPMENT_RENTAL: id=EQ-AUTO-B8038E5C | house=Panavision / ARRI Rental Burbank | cost=$53,850/68,913 | coi=$1,680,000/2,000,000 | stalls=7 | wt=8640kg | vignette=True | mags=True | spares=True | status=cleared]",
+      "rental_line_items_count": 6,
+      "rental_total_cost_usd": 53850.0,
+      "rental_replacement_value_usd": 1680000.0,
+      "truck_pack_utilization_pct": 27.4,
+      "prep_checkout_cleared": true,
+      "casting_hmu_token": "[CASTING_HMU: id=CAST-AUTO-8680FEFC | union=SAG_AFTRA_COMMERCIAL | principals=1 | chair_max=30m | dco_variants=12 | cost=$7,400.00/$9,633.00 | turnaround_ok=True | c2pa=True | status=session_cleared]",
+      "casting_principals_count": 1,
+      "hmu_max_chair_minutes": 30,
+      "sag_session_residuals_usd": 7400.0,
+      "dco_residual_multiplier_usd": 867.39,
+      "casting_turnaround_ok": true,
+      "temporal_identity_token": "[TEMPORAL_IDENTITY: id=TID-AUTO-C994C74A | sim=0.97 | flicker=0.09 | locked=2/2 | anchors=3 | reserve=$2.40/$50.00 | passed=True]",
+      "temporal_mean_identity_sim": 0.97,
+      "temporal_max_flicker_index": 0.085,
+      "temporal_retake_scenes_count": 0,
+      "temporal_retake_reserve_usd": 2.4,
+      "temporal_qa_passed": true,
+      "crew_comms_token": "[CREW_COMMS: id=CRW-AUTO-E4CEA7D1 | headcount=12 | payroll=$64,018.50/$81,139.50 | ot=18.4% | ch=8 | union_parity=True | emg_ch=9 | turnaround=ok]",
+      "crew_headcount": 12,
+      "crew_total_payroll_usd": 64018.5,
+      "crew_overtime_share_pct": 18.37,
+      "crew_turnaround_ok": true,
+      "walkie_channels_assigned": 8,
+      "packshot_lookdev_token": "[PACKSHOT_LOCK: skus=2 | shaders=3 | min_px=38.5px | max_drift=3.37% | ocr_passed=True]",
+      "packshot_sku_count": 2,
+      "packshot_min_label_px": 38.46,
+      "packshot_scale_drift_pct": 3.37,
+      "packshot_pbr_ior": 1.5,
+      "packshot_ocr_passed": true,
+      "production_finance_token": "[FINANCE_LEDGER: aicp=$390,007.59 | po=$234,106.14 | trough=$101,361.34 | rebate_net=$27,385.70 (us_ca_film_credit) | liquidity_ok=True]",
+      "finance_po_committed_usd": 234106.14,
+      "finance_aicp_margin_pct": 39.97,
+      "finance_milestone_trough_usd": 101361.34,
+      "finance_tax_rebate_usd": 27385.7,
+      "finance_liquidity_ok": true,
+      "stunt_sfx_token": "[STUNT_SFX: RIG=precision_driving | WLL=15.1x | STOP=44.1m | HAZE=0.80mg/m3 | SYNC=+/-10ms | physics_cleared]",
+      "stunt_rig_count": 2,
+      "stunt_min_wll_safety_factor": 15.14,
+      "stunt_max_stopping_dist_m": 44.09,
+      "stunt_haze_mg_m3": 0.8,
+      "stunt_physics_cleared": true,
+      "attention_saliency_token": "[ATTENTION_QA: HOOK=93.9 | FIX=32.5% | CLUTTER=36.7 | SACCADE=0.00 | ABCD=93.1 | pretest_cleared]",
+      "attention_hook_3s_score": 93.9,
+      "attention_brand_fixation_pct": 32.5,
+      "attention_max_clutter_idx": 36.7,
+      "attention_abcd_score": 93.13,
+      "attention_pretest_passed": true,
+      "storyboard_layers_token": "[STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=10 | ALPHA=94.9 | HALO=0.8% | PARALLAX=6.60%/s | Z_MONO=OK | layers_locked]",
+      "storyboard_layers_count": 10,
+      "storyboard_min_alpha_integrity": 94.87,
+      "storyboard_max_parallax_pct": 6.597,
+      "storyboard_z_order_valid": true,
+      "storyboard_layers_cleared": true,
+      "post_schedule_token": "[POST_CPM: MAKESPAN=67.0h | WINDOW=168.0h | BUFFER=+101.0h | CRIT=9 | SUITE=$17486 | on_schedule]",
+      "post_makespan_hours": 67.0,
+      "post_critical_path_tasks": 9,
+      "post_air_date_buffer_hours": 101.0,
+      "post_rush_overtime_usd": 0.0,
+      "post_schedule_cleared": true,
+      "picture_car_token": "PICCAR-851EB03B8766",
+      "convoy_max_speed_mps": 17.25,
+      "trailer_payload_kg": 2450.0,
+      "picture_car_braking_dist_m": 32.45,
+      "itc_clearance_passed": true,
+      "picture_car_cleared": true,
+      "volumetric_scan_token": "VOLSCAN-21041D08A1D6",
+      "lidar_mean_density_m2": 232500.0,
+      "photogrammetry_overlap_pct": 78.0,
+      "lidar_max_rmse_mm": 1.4,
+      "digital_doubles_count": 1,
+      "volumetric_scan_cleared": true,
+      "underwater_marine_token": "UM-F7640306C3D8",
+      "underwater_max_depth_m": 0.35,
+      "underwater_attenuation_alpha": 0.06,
+      "underwater_dive_team_count": 0,
+      "underwater_red_comp_stops": 0.03,
+      "underwater_marine_cleared": true,
+      "meteorological_token": "MF-B4FACFE94B6B",
+      "meteo_solar_elevation_deg": 4.5,
+      "meteo_cloud_cover_pct": 31.2,
+      "meteo_magic_hour_min": 33.0,
+      "meteo_max_wind_gust_mps": 7.0,
+      "meteorological_cleared": true,
+      "rf_spectrum_token": "RF-E1D8F97D171E",
+      "rf_channels_count": 14,
+      "rf_imd3_collisions": 0,
+      "rf_min_fade_margin_db": 27.77,
+      "rf_genlock_drift_frames": 0.0691,
+      "rf_spectrum_cleared": true,
+      "mocap_volume_token": "MC-41395529A20B",
+      "mocap_camera_count": 32,
+      "mocap_capture_fps": 120,
+      "mocap_max_rmse_mm": 0.1372,
+      "mocap_max_foot_skate_mm": 0.3638,
+      "mocap_volume_cleared": true,
+      "high_speed_token": "HS-C4B8288D6BC3",
+      "high_speed_peak_fps": 500.0,
+      "high_speed_max_light_loss_stops": 5.025,
+      "high_speed_max_flicker_pct": 0.35,
+      "high_speed_max_temp_rise_c": 0.0734,
+      "high_speed_total_offload_gb": 33.178,
+      "high_speed_cleared": true,
+      "video_village_token": "VV-01B38B03ED2C",
+      "video_village_links_count": 6,
+      "video_village_monitors_count": 6,
+      "video_village_max_sdi_loss_db": 16.65,
+      "video_village_st2110_util_pct": 0.0,
+      "video_village_max_latency_ms": 18.0,
+      "video_village_max_delta_e": 1.6,
+      "video_village_cleared": true,
+      "nle_export_exported_count": 272,
       "nle_export_skipped_count": 0
     },
     "artifact_checksums": {
-      "production_bundle.json": "79633b205fd9d01bd7748990addb5ffe315820b54e3b3b3c19d70954879d50dc",
-      "storyboard_preview.html": "717f9d22fad86e6b36d2276a2effbaef18dd67cd8c089ce1e530d9fb171f1d57",
-      "council_report.json": "1deee7a4e34b8505b268b643d83b0ea7206da08ae66e5f868295b94730d88760",
-      "council_report.md": "a40254c52624dd539f6aeb92c67fe1409df0d26990ebce7e588c908e10a22c07",
+      "production_bundle.json": "d82f1660178564f828aee34e53c47d6613e4268d5ee1f54b701377e27b84db83",
+      "storyboard_preview.html": "3859c976ee5809fa75dad89332e14d0fa4536d37c19e2027eda6027523ce2d18",
+      "council_report.json": "a86e8a5d3a246b78b7730474489e07c67095c2a69519a84e063a6ea16d621fd3",
+      "council_report.md": "73ac330cdd86afe2d5d20ebd6119fb80567053df45fce3c42425769ca779dc7a",
       "timeline.edl": "a8b44145a4f25a15bcce822c129a3bec07a4da4d8d46e4244a26a1b803988c2f",
       "sequence.fcpxml": "e3e419eb032e34c6a8e5a795fb94f2d1beb84ce23ecd1ede573c5c6b1689559d",
       "shot_list.csv": "7d182397340499c1564f08a6e54bc901dae0dd6de0e0788f717bac941c9aa11b",
@@ -25814,9 +26649,9 @@
       "openexr_channel_manifest.json": "3f7f6c3629ec42afa3ddbfce8d81a4723d54be7f0951e33e1605413027150622",
       "vfx_compositing_manifest.json": "3f7f6c3629ec42afa3ddbfce8d81a4723d54be7f0951e33e1605413027150622",
       "cryptomatte_manifest.json": "930c1a2299100a87c126f5f9499f396b5f992ed1de662f41113a1c12140d9aff",
-      "nuke_composite.nk": "8169ef7d715f2189a0261fd97349429d4642a4e2d17ac9a92b4237331dc50152",
-      "nuke_composite_template.nk": "8169ef7d715f2189a0261fd97349429d4642a4e2d17ac9a92b4237331dc50152",
-      "nuke_comp_script.nk": "8169ef7d715f2189a0261fd97349429d4642a4e2d17ac9a92b4237331dc50152",
+      "nuke_composite.nk": "87398654d6691ce3d0222b903db440338ea57a02e750d1782bcc0a2fb29572a3",
+      "nuke_composite_template.nk": "87398654d6691ce3d0222b903db440338ea57a02e750d1782bcc0a2fb29572a3",
+      "nuke_comp_script.nk": "87398654d6691ce3d0222b903db440338ea57a02e750d1782bcc0a2fb29572a3",
       "hdr10_metadata.json": "6e21f776ef077736643e0d0eff123a539d70fe7a128ca17ed3732dae4a7e36ba",
       "hlg_broadcast.xml": "03a334477954de39189d1ec818014102deb1945506fd4bf9cb34d16d71f038c1",
       "resolve_hdr_rcm.xml": "4502e0ceb858329c714312b98b747e110973e738cc6d97d4a8862884e854decd",
@@ -25828,12 +26663,12 @@
       "film_emulation_spec.json": "d77ba656c3d6020f1286b3763439ae5f36fe2ab8276fd1379f85363fdd71de91",
       "film_stock_shader.dctl": "2c7f9bb93bc4b6d47533a0f92f25890f4b15ab1b9311082fbecd6fa647d87006",
       "film_stock.ale": "21e00aa9db26f0f2b219c4e05f2242e0085e40e47581a015e4da1a117be69ec2",
-      "slate_manifest.json": "1810c473aef6b3f71ab2ce224338a1d5a275e8d4e8d1f2e2aaf362a0994114aa",
-      "asc_mhl_manifest.xml": "96fa1cfae5a7bcc648990ad4749a55c5f1ed2f47dad092e93e0692dd521e02d7",
+      "slate_manifest.json": "726b3d95640c79b2c83436f1e3158b404230b92fe21309218229368949eb1656",
+      "asc_mhl_manifest.xml": "e48b05351995fb9dd5ed529d76f5778723eb57301e1eb820ed3c4770b3922e76",
       "clapper_slate_log.csv": "90e20bf01978114171962afc849b52ecbff2d016bd8b8b59428afa3a0fd3993b",
       "sound_sync.ale": "b1ac6d2ac2ca3cb6dd5cf6459497cbfc51e6738499db281ae6d2cf35a472a8ea",
       "flight_path.kml": "129d6d0062ecabf9f72268110e207d222f7d5d33545730d485b6b6d518671151",
-      "flight_waypoints.gpx": "ed1b2d7afcfb902878b8f9c15a1acb6e8302041b46193a6116b015314caf0acd",
+      "flight_waypoints.gpx": "99707e91e5166e75dca463a3f925816a199fdbc859e1e5437418b75268d9de81",
       "drone_flight_sheet.csv": "79d85da03f21168fd0ebae24941dc17a74a5ca259b506d341f9a301785ba0779",
       "drone_flight_sheet.md": "7aa169bfd6337f4528ee490edc893cd7580b384d5f5ede02fd480596f258b6af",
       "drone_flight_manifest.json": "f5443eaa0ebb682574d65bbe31d4114e81f55d05292a34e5b5dd7ab2b506a413",
@@ -25856,8 +26691,8 @@
       "review_notes_frameio.json": "e791b728c3b27f0ae769590d83539fb08a2ba9024e69233b84fad8489c491b66",
       "review_notes.csv": "9478be1e1c5f502f930a9957ba0122c9572b1259b005549a844bbaa5a892e081",
       "client_signoff_report.md": "8af9afa41562abc1c6ee6235b4ed8f6888d2034aa85cc6c2e083b0e780c081eb",
-      "c2pa_manifest.json": "3d159cae07c8655085eb248ae99c06a2a861c7e36532ef88c00b85d4d613ed82",
-      "ai_disclosure_certificate.md": "b72f7ab3207779b43b83315241990c553fe0259d45e792d75f81a6a141db2b10",
+      "c2pa_manifest.json": "74b1af4f56c343a19ac40564f8b7f0c2f2f0b8022375c57aa5a8b37aec0f8a8f",
+      "ai_disclosure_certificate.md": "d5057381ee1e68b81b9f16a665f41bc3da3c0e68e37af6600b8996dfd22ae4ed",
       "likeness_consent_ledger.csv": "4f77264526eb933f7ec690d38195a072cec8f45aaa90192d9dcea70adc3aa770",
       "safety_bulletin.md": "2d74ce2070a020079b08f0f7c41f66442fa32454d7ab3f7adebb37a747710a01",
       "safety_jsa_matrix.csv": "84775bd806307bc80ed4db66082252d2577b73d95574564d6314496b9f963731",
@@ -25883,18 +26718,18 @@
       "motion_graphics_mogrt.json": "a79c7c9e882033605c89a34d2478270b4dffa5d2e2200f3ba3bd035c237cfb6a",
       "broadcast_supers.ass": "995c24faca01c7378a8a0163fd8f80c276d38714c67170e19af3b1ee603f953e",
       "brand_endcard_spec.md": "e84254248604677fd85e67790ba428a945fe9e8943c46b20bfb34bf923e5a5d9",
-      "production_timeline.otio": "4309053dc24b6a0e861de1daf5559af77f54c9704230835511345cb876af1b3b",
-      "coherence_matrix.json": "00af4b2a820f68dd17e4d39563c1cf80b39d41d2aa9d6e99aa95361587a1fef9",
-      "coherence_readiness_report.md": "8f78a035733f161ae5a7ffce0ea5cff5214b93337ada33b4910e1e5c6e6ec340",
+      "production_timeline.otio": "fdbd55bb89c256b3ffabe61d9e416a0ad8bfa9dbafec24b51dfd65db8cdbf89b",
+      "coherence_matrix.json": "40d6767a9f8c819a97bf7c117f44c48cce89b24c6c7867fb8c194e37df26235b",
+      "coherence_readiness_report.md": "a671b9787966c8a14debe2d0c67ea6b4031fc9cb29bd246ea42782aa35ad1a6a",
       "render_job_manifest.json": "0126705c2bc632894b998d3dce68198ca28c1ad8c256e062c946e720fc245462",
       "take_qa_scorecard.csv": "eed189fb9ceab4d58e4d23b53799143d1828c78b82003d52572cbf90b47361fd",
       "rough_cut_assembly.sh": "c61aa6672453a6d136f7bbb942c6080d456874295665694d9fcddc04144b8a46",
       "director_treatment_lookbook.html": "d061e7879252b9293eaf3db963651a740ad27d05ff33f658c97b5b2e2c1d404c",
       "director_treatment_brief.md": "deb4a5fc2dd41aab869e1ddc322619cea4d94352942aa325b950a4080a88f899",
       "pitch_treatment_manifest.json": "d5bb7be85afe8eeed8b1bd705b29030e52bd4b1903cd391a720f5d2d83d0197c",
-      "ASSETMAP.xml": "961595b9794fc4a77707a9add2284e52275212ac9efedd905645cc60962204e4",
-      "PKL.xml": "bfb187b9ce0f343c1396a6d8e4a5da2499856fcd4ce583f0f6529453fbdeb147",
-      "CPL_master.xml": "1a6de9890d6a51aacb2969e3ac67933caf5df5fe96612be83371b19234650358",
+      "ASSETMAP.xml": "37aebccc737a52d96e411989cccf73123edf4200b2102c7d0936429d5266cd42",
+      "PKL.xml": "8422a426b0fba742f7fb751b8c133a0e3e7299a64f82adecc31c351aa07098bd",
+      "CPL_master.xml": "93ef13608af7e4f689df022aa04c95e36c8ae40135d8acb5f7feed0ced8da945",
       "imf_dcp_manifest.json": "cab1941fce4639a894158f7352a81251b7ffaf8668a241893d80ab31238aea77",
       "dcp_cpl_spec.md": "c1a43929bd7b27adae38e9012057a79c2c3c8c8314fe557e50deda69482b9699",
       "voice_casting_script.json": "a53dbe59b8a5bf5f490e54f40d799db28febedd636e4077d3de2a8aa52a269cb",
@@ -25903,11 +26738,11 @@
       "color_continuity_scopes.json": "17c5b59c5ba43d56d2094ce2cf801645ce71efa5d51e046cec9652fa49297b3e",
       "shot_match_cdl_deltas.csv": "6ad93193e5c98b3cbcd49259a53c7c1a26be6c93dec72a9991f695470d20ff4d",
       "finishing_scopes_qc.md": "6739113ef8f888a7d306cbe4a4aac181ec75f3962c119b54499d79478a853554",
-      "archive_vault_manifest.json": "815123701b40f1d9975e4c9092291a29a7dc4b8a37f860eab83dd7f3b79a193c",
+      "archive_vault_manifest.json": "73944ca881e73b0360b25bee256e127effe82ade7c080fd2512ed23c4f02a783",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "fd4e1bfcd863829a06769626f499aee3bcfb72674583a1ef48da378669e87a59",
-      "manifest-sha256.txt": "6a949f15109685a20da74f92bd27bc6535ea8e82075fd94a94c77759ce15b67d",
-      "agency_delivery_readme.md": "614a636ffe3bb16e6ceafe253407894c76620ee572d1d6d243328164fded1ff4",
+      "bag-info.txt": "9499e15dbea3bda34e700486b7c3100f6f8f653c61c9871fcd15eed0ed8a10bf",
+      "manifest-sha256.txt": "bbc877adc163ba8ca85b38410537340f17f245fc756f26f4f0415c96b102c95a",
+      "agency_delivery_readme.md": "af86822ae7c3ddf84f8238214a597fd3ab96f89bebc73af43a769cc0808ca775",
       "location_scout_manifest.json": "69473ee22ffc456c6a5ffb34f4bf420381295ea854c5c90de3a81f80dd641a34",
       "solar_shoot_windows.csv": "418583b693585fe2b96fac06d941de8aae8ef6989c7a944575c4fa2f95fe3b79",
       "tech_scout_report.md": "3293c4eb67a057de957960a5b375c20f876fada8b6e794eb66d36fa38e4af949",
@@ -25918,41 +26753,41 @@
       "camera_track_solve.chan": "352ebf161bfc81a4d63a741ca9c534becf0649cade038adccc59071808d774e7",
       "lens_distortion_table.csv": "729e386aa0793ab2817acc577ff906e1a46e82c0e930317ed018284a1cbbb5d4",
       "lens_grid_stmap_report.md": "011faa898a7430904364285d9266bad039d3bf441acb36b05d6d42824711a577",
-      "prompt_ab_benchmark.json": "1a0282c8c64197e32c1d0f2c5313fa6024c072961219c598cf7fffe7da804b35",
+      "prompt_ab_benchmark.json": "b61dd0a33e57b9e86beb27c1524d7ab37b28e6987b368a66d7b9070b4f9958da",
       "prompt_variant_matrix.csv": "9bab6708b8cebd7bb4af516fabc06d40e9d979372a559e432952b8bb5017c3b4",
-      "prompt_coherence_report.md": "65549cd613053853809884436a337cef37af94c13519778bdcea9216e08edd56",
-      "dailies_c2c_manifest.json": "2612927c8257e36b5df467b807b545c2773280325bb0bbbffb273c62d4cf7719",
+      "prompt_coherence_report.md": "bc8bcad84c474b6b5a5a354646a108103dbbe5edb73feaff75891fafe86c8ae7",
+      "dailies_c2c_manifest.json": "e57dcd5c8fa41fe6feb825574cd5def8c78c4d3bce40616db32065830cdf428e",
       "camera_sound_report.csv": "2827ae27f9857b0001579a08fed566716d905e69d95c445b9fdd765101e1420a",
-      "script_supervisor_facing_pages.md": "e7b259df98d27f968db29f79a30547488c3baa172ca4cb37978a2a426de6bb70",
+      "script_supervisor_facing_pages.md": "5b7df0311a781ed171ee29fca0d543a65c9623c94c4ecdac14df482687ba4d6f",
       "daily_progress_report.md": "49b2f1661a3eef71a5da121cd9dbd1a4b78c32e0e88b01648325d636d16abba0",
-      "foley_me_manifest.json": "57420417cb6e7854a8d8c80ee49cca1ed63c2664c1b643658befde13677654b9",
+      "foley_me_manifest.json": "0972ad3d5300d7432fb50ed1312545c1a93c08228eb1c85c1c08fc82430a67b1",
       "foley_cue_sheet.csv": "2b05fe2cb6e3a95068f0f595fe3fda19fc88f42cdcd98f31a19051e833e0dbaf",
       "daw_track_sheet.csv": "31b2bf5eb43d252b57d5916493f5399b10c33ba4aeb4c70a6e9c82209fa0bda0",
-      "me_international_qc_report.md": "bf47e67dfbd17d7b19ce71c1a98d87a77d61075fa5683374f715052ce6dbdb85",
-      "rights_claims_manifest.json": "2d3a53568bf4f36f1d4b7ca938f6dcf4584a75678083fbe0c547043b3de7979e",
+      "me_international_qc_report.md": "f1aff2f843e9147a3c99b9b363cbcd7f62c80bd994a5b2c7343973c2585d3f53",
+      "rights_claims_manifest.json": "878fb0a55e3b603696179bd41450b011bd0649c57b86d50647c84b751f3c74b0",
       "legal_supers_clearance.csv": "bd53fda9028af61a509c6486784e3ed6813811bce9b8289a8718ad0cca49ccb8",
       "music_talent_licensing_schedule.csv": "d24ea4b35a0ce422336170b8c43305f2ca4183566d97af66e40987fd471ac6a6",
-      "bla_clearcast_compliance_report.md": "185a559979ba42cff03cb777bad36df6d42e7044be329cf77842f7908a8979af",
-      "power_dmx_sustainability.json": "45a7a1a467c89bc37f2c3e34ca88fb16096048d0ccdc6a9b63121c7ea96d2fcf",
+      "bla_clearcast_compliance_report.md": "e964eb3be7844ef918ae2c632ed8b6e3a62fa75561dd18f82afc2bd50f8c6c26",
+      "power_dmx_sustainability.json": "a1600f0903c655b8bf619caa7abdf51ecf8c780576c42b1c83c80f0c9bf37406",
       "dmx512_universe_patch.csv": "c252d2276e851ef93bb171ad867b006e756e197d3cfa38749280d184058a4859",
       "power_load_phase_schedule.csv": "6a5436b5eb054a82dfeb5163e8766ed547c20bd81ba1d702e7c1769ea1b7bfcd",
-      "green_production_carbon_audit.md": "ca3a97bc4e45bf5924486bc375acaa054379d0afd8b1eb964d9b8aa7650551a3",
-      "vfx_turnover_manifest.json": "6a338f22cc0cbefc2d72f7dc11a8b1d21f7924f0201b8d516cad61b12c660aaa",
+      "green_production_carbon_audit.md": "df8f3b7621575d867fdde4392c9a804faa997fbd4f643d1dfc6e8feb2483139d",
+      "vfx_turnover_manifest.json": "031b429e2ae7d2834054954e0967fe894822552cc3df375060c1b861de548034",
       "vfx_pull_list.ale": "e6bfb0d11d4d7071ffee597a4bfba8efd85cc90efbc61d7b6d8fb6a3864971ef",
       "vfx_shotgrid_bids.csv": "257bd823af04da5e9d64a32ec9c81cff4c477d61f9eaab7b75c3d2398b07c71a",
-      "vfx_turnover_brief.md": "b8f418721047ede315218acca9756b0fd2da0734a5e6c086a4588a8c3f850eb6",
-      "insurance_wrap_manifest.json": "b65c0b34dec48263a0b7dd5c014867da43c83d746bc939e3b1ab8bd66643ca55",
+      "vfx_turnover_brief.md": "fbb868021e538eb51fe0333baa88ce8322a4834ddbb955770dcddbd9168d5ea2",
+      "insurance_wrap_manifest.json": "2bd74e49c839862c9a0be659d6aa149058a0fe82cac64cbc6384683fd9cde2fd",
       "wrap_actuals_variance.csv": "0658c64cdbe22474a2883919334726ff5c9fb032721204e98f6ca3c1254b9d9b",
-      "guild_fringe_coi_checklist.md": "ce9d821d09e85db7038ce6bbd88db407c364084fdc88ba4b8e6f230b7bc80a98",
-      "editorial_conform_manifest.json": "15d0cb8eb9ebdeda576ebc8c5bb43f2d640548fa33fcda87617c9a56d01c5a4f",
-      "vast_4_2_ad_tag.xml": "874a94a7797d6bee35d3cd13bbdd17216c9eb880ddf3e9b4475b6fbaf8daa020",
+      "guild_fringe_coi_checklist.md": "4dbf327d49f65c2a0deb76d652f42a3bc27db89604ce43c543f96332fc01dc93",
+      "editorial_conform_manifest.json": "86025fb5e9c6b9ee9f4755ce9691e5df217138e655880a8bfad3483c97a2c146",
+      "vast_4_2_ad_tag.xml": "da6a3caaa44a06806f40af373d07f5b1f6b6e818025bbb272354b0b4a312886e",
       "conform_reconciliation_edl.edl": "378ca9f85f48578450af3bbb97daee33e5923a33efdefaf00dd5e9de63a34bb3",
       "channel_trafficking_matrix.csv": "61d053f5c20fe350c6f01038e3c94062a39a595103a950b5d16b2763dc5536e1",
-      "editorial_conform_brief.md": "9f0a362b69cf13d2dbde148cdac21d9723316a10604c06fed9fb06236fcbf6f2",
-      "brand_revision_manifest.json": "f4e91b5bb0a4553defa7677f6daba90ac857ca6301c958afe8dee98277a06cf7",
+      "editorial_conform_brief.md": "8dd3397011369567c0430cd82b1d221966e2afb37d0679506914de77ae2dce3a",
+      "brand_revision_manifest.json": "c4deb32970bfab44606d73acc65066ac16ee80ad9ef584f152b70654fe299fb2",
       "brand_safety_scorecard.csv": "1c379d9bdc314389954c2c92a1277c618b11a57a8bb0a0ecd048ec060649e421",
-      "revision_patch_audit.md": "ed74c89178822e1b0c68c09f207a89e5efeb509a20d126f32b4b1a3455d52f93",
-      "revision_patch_bundle.patch.json": "4af8e9ba69acee643df22de06f532a3baadf638f2c0aea26b9e714c48d7ac84c",
+      "revision_patch_audit.md": "5507747e68734daf2b313cf7f7e3bc119623280b3bce006f9f852592fb647189",
+      "revision_patch_bundle.patch.json": "f127e535c0d7e36c2c313f9c5e1ba1170b916f45af60192e2cc8ee28200402fc",
       "dco_campaign_matrix.json": "becf56c8606ebfc6bb26038ea05e16418cb87d0d4c26fe39358b35defd7e7ad8",
       "dco_trafficking_feed.csv": "f71992df9e2aee39b86e0530c0b5639ee7a0658b951e20cb4b292aeb34ca8516",
       "dco_variant_assembly.fcpxml": "ff6eccf9d695c1e38e968a432fe9f9934676408c92e9725ea0ae35c8521056f0",
@@ -25994,11 +26829,11 @@
       "saliency_fixation_heatmap.csv": "09bb8147d6f1d6a09cac4bfffaac38ebf1a7772181fc645daf4faa0343736a50",
       "abcd_hook_scorecard.csv": "79f43f20d024514829285bf1a8d5c599e89a4425bf2c464a4abf688a0c1ee073",
       "creative_attention_brief.md": "ef217fb6f66a9b525f6329b0d78c956569086dac13ae85424d15c8769dd4094b",
-      "storyboard_layer_stack.json": "218d7ce799690249d75b2a640dc19aad81a3c7c6517e35b949a70e2a07f416b9",
+      "storyboard_layer_stack.json": "c10e3d53b0be25e5f6f4a5c611e1d54f94e2e2db700ce39baab3b671859477a4",
       "layer_matte_inventory.csv": "9280682a9820bdb497ccade78685f63544d873f2cca041a0899ea918371219db",
       "storyboard_layered_plate.svg": "a71d99f6f6db89213ecac206eac548a8eba6eae0d2d01278f4f06bd0b6e4fcc0",
       "layer_split_comp_brief.md": "22a5d01149888c7c5273203d26ff9ba14bd318b21d3cfee38a7878ecf951683b",
-      "post_schedule_manifest.json": "71fd2ea14c3cd92bc67d614d38d4ef57205e58e5eebdbdc862f4c419d10805b3",
+      "post_schedule_manifest.json": "b4df1ba4fd073abbb556741c91e11867c25da468f4107760d1e742d678dadc96",
       "post_critical_path_gantt.csv": "08c65f13ccd604b31bd2e2d5ffa435fd5f7baf6e9e528ead167b8b5b0b7c4765",
       "finishing_suite_bookings.ics": "6ae02cce71cc1f141c725e3cd6e05963f2b7e062c44508a3549245cbedd5be89",
       "post_production_calendar.md": "9f79f22756b91c01bf4203a723c23d3b8b4db3455c7f73fcebd87df9f07a4f74",
@@ -26026,7 +26861,15 @@
       "skeleton_retarget_rig.bvh": "fde23d3c50b3d4e9384d9cd5d714b3db23980cd4d0d3b5ea863c96f2c6c0c111",
       "mocap_marker_calibration.csv": "23a4c5bf6e86a4d44fc0a06b979f3bfd9773458a9e43ff4593de16ead6822137",
       "mocap_stage_tech_brief.md": "04d4f1fc2f8c55ca2fdfa6885ddf0f930809f5715315016366ef52deb3cc54d9",
-      "council_audit_report.json": "1deee7a4e34b8505b268b643d83b0ea7206da08ae66e5f868295b94730d88760",
+      "high_speed_tabletop_manifest.json": "ddf6caf08f5849492cb285bfa432303a25a310715aa9f6f731e089aa9aba8689",
+      "phantom_ram_trigger_schedule.csv": "a05fb69e4e7d62ffaab3396536ade7d54f556d930484cbab465ab56590204aad",
+      "flicker_ballast_thermal_audit.csv": "4388970fc8b4f67564622d4a240ba47fc6143559c0ca2848e4cf6639895b4107",
+      "tabletop_high_speed_brief.md": "f9448926a268a6353633888fa8ff7950c3e0e525e6a1de2952aec09fec0b7217",
+      "video_village_signal_manifest.json": "40bef0858655ee6ca73f8efb0056665d2c6558a79aa606633605daebbbaff1a8",
+      "sdi_st2110_routing_matrix.csv": "956afbc52bb586728819860c09fea72adc1ee24b20eac4feddf68c5efb379845",
+      "monitor_calibration_ledger.csv": "26d56497cb658acfe6c4403ff96df87369e5d56b039ecdb6a17b0e28af9de085",
+      "dit_signal_topology_brief.md": "7812c545b8bfc72215daf6d1cb627ed8756b5583398af52899d41c33a36bb39c",
+      "council_audit_report.json": "a86e8a5d3a246b78b7730474489e07c67095c2a69519a84e063a6ea16d621fd3",
       "storyboards/anchor1_character_turnaround.svg": "6fe05754a2307303f0026fafee912853eb5678a6122250fbdaa7e4d27a3de121",
       "storyboards/anchor2_environment_master.svg": "280a27068876a5cd81b6be8ada54eb57417fadb13b22ec65b1f9565f7dff8972",
       "storyboards/anchor3_scene_1_keyframe.svg": "0d4958438163583ed492d93a00a88392becc547a0144d874b35853cd85620678",
@@ -26045,9 +26888,9 @@
     "events": []
   },
   "council_report": {
-    "version": "2.35.0",
+    "version": "2.36.0",
     "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-    "timestamp": "2026-12-13T13:22:17.739927+00:00",
+    "timestamp": "2026-12-14T11:13:03.505656+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -26918,6 +27761,36 @@
           },
           {
             "severity": "info",
+            "category": "high_speed_tabletop_delivery",
+            "message": "High-Speed Tabletop & Macro Bellows deliverables verified on disk: high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, tabletop_high_speed_brief.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "high_speed_artifacts": [
+                "high_speed_tabletop_manifest.json",
+                "phantom_ram_trigger_schedule.csv",
+                "flicker_ballast_thermal_audit.csv",
+                "tabletop_high_speed_brief.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "video_village_delivery",
+            "message": "Video Village Signal Topology & Monitor Cal deliverables verified on disk: video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, dit_signal_topology_brief.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "video_village_artifacts": [
+                "video_village_signal_manifest.json",
+                "sdi_st2110_routing_matrix.csv",
+                "monitor_calibration_ledger.csv",
+                "dit_signal_topology_brief.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
             "category": "continuity_blocking_schema",
             "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
             "remediation": null,
@@ -27045,13 +27918,13 @@
           {
             "severity": "info",
             "category": "otio_coherence_schema",
-            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=4309053dc24b..., coherence_score=100.0, shoot_day_ready=True).",
+            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=fdbd55bb89c2..., coherence_score=100.0, shoot_day_ready=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "schema_version": "OTIO_0.16_COMPAT",
               "track_count": 7,
-              "otio_sha256_prefix": "4309053dc24b"
+              "otio_sha256_prefix": "fdbd55bb89c2"
             }
           },
           {
@@ -27126,13 +27999,13 @@
           {
             "severity": "info",
             "category": "archive_vault_schema",
-            "message": "MasterArchiveVaultManifest verified (bag_id=bag-e3808792, oxum=926288.266, entries=266 across 6 departments).",
+            "message": "MasterArchiveVaultManifest verified (bag_id=bag-51a88c3c, oxum=958140.274, entries=274 across 6 departments).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
-              "bag_id": "bag-e3808792",
-              "payload_oxum": "926288.266",
-              "entries_count": 266
+              "bag_id": "bag-51a88c3c",
+              "payload_oxum": "958140.274",
+              "entries_count": 274
             }
           },
           {
@@ -27481,9 +28354,25 @@
             "remediation": null,
             "suggested_fix": null,
             "details": null
+          },
+          {
+            "severity": "info",
+            "category": "high_speed_tabletop_schema",
+            "message": "MasterHighSpeedTabletopManifest verified (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "video_village_schema",
+            "message": "MasterVideoVillageManifest verified (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
           }
         ],
-        "summary": "FDE review completed with score 25.0/25.0. 106 findings."
+        "summary": "FDE review completed with score 25.0/25.0. 110 findings."
       },
       {
         "persona": "council-agent-engineer",
@@ -27739,7 +28628,7 @@
           {
             "severity": "info",
             "category": "archive_vault_schema_compliance",
-            "message": "RFC 8493 Archive Vault contract verified (bag=bag-e3808792, oxum=926288.266, artifacts=266).",
+            "message": "RFC 8493 Archive Vault contract verified (bag=bag-51a88c3c, oxum=958140.274, artifacts=274).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -28034,6 +28923,22 @@
           },
           {
             "severity": "info",
+            "category": "high_speed_tabletop_schema_compliance",
+            "message": "MasterHighSpeedTabletopManifest verified (scenes=2, cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "video_village_schema_compliance",
+            "message": "MasterVideoVillageManifest verified (scenes=2, links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "otio_chk22_storyboard_layers_coherence",
             "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
             "remediation": null,
@@ -28060,6 +28965,22 @@
             "severity": "info",
             "category": "otio_chk29_mocap_volume_coherence",
             "message": "OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk30_high_speed_coherence",
+            "message": "OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD coherence check passed.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk31_video_village_coherence",
+            "message": "OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -29098,6 +30019,52 @@
           },
           {
             "severity": "info",
+            "category": "domain_high_speed_tabletop_calibration",
+            "message": "High-Speed Tabletop & Macro Bellows calibrated for 'automotive_robotics' (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "automotive_robotics",
+              "expected_camera_system": "phantom_veo4k",
+              "scenes": 2,
+              "primary_camera_system": "phantom_veo4k",
+              "peak_capture_fps": 500.0,
+              "max_light_loss_stops": 5.025,
+              "max_flicker_modulation_pct": 0.35,
+              "flicker_cap": 3.0,
+              "max_subject_temp_rise_c": 0.0734,
+              "cumulative_temp_rise_c": 0.1468,
+              "min_safe_temp_cap_c": 5.0,
+              "total_burst_offload_gb": 33.178,
+              "open_high_speed_holds": 0,
+              "high_speed_cleared": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_video_village_calibration",
+            "message": "Video Village Signal Topology calibrated for 'automotive_robotics' (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "automotive_robotics",
+              "expected_protocol": "sdi_12g_st2082",
+              "scenes": 2,
+              "total_signal_links": 6,
+              "total_reference_monitors": 6,
+              "max_sdi_loss_db": 16.65,
+              "peak_st2110_utilization_pct": 0.0,
+              "util_cap": 80.0,
+              "max_latency_ms": 18.0,
+              "lat_cap": 83.3,
+              "max_monitor_delta_e": 1.6,
+              "all_monitors_calibrated": true,
+              "open_signal_holds": 0,
+              "video_village_cleared": true
+            }
+          },
+          {
+            "severity": "info",
             "category": "domain_cross_alignment",
             "message": "Domain cross-alignment verified: explicit domain_archetype 'automotive_robotics' matches strategic brief classification.",
             "remediation": null,
@@ -29614,6 +30581,22 @@
           },
           {
             "severity": "info",
+            "category": "animatic_high_speed_tabletop_hud",
+            "message": "High-Speed Tabletop & Macro Bellows HUD verified (#modal-high-speed-tabletop WCAG dialog / [Shift+F3]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_video_village_signal_hud",
+            "message": "Video Village Signal Topology & Monitor Cal HUD verified (#modal-video-village-signal WCAG dialog / [Shift+F9]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_hotkey_registry",
             "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
             "remediation": null,
@@ -29862,8 +30845,24 @@
           },
           {
             "severity": "info",
+            "category": "animatic_hotkeys_high_speed_video_village",
+            "message": "High-Speed Tabletop & Macro Bellows HUD [Shift+F3], Video Village Signal Topology & Monitor Cal HUD [Shift+F9] global keyboard hotkeys verified (v236).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_v235_modal_registration",
             "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_v236_modal_registration",
+            "message": "Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -30064,6 +31063,22 @@
             "severity": "info",
             "category": "ux_mocap_volume_readiness",
             "message": "Motion Capture Volume UX telemetry verified (cams=32, fps=120, rmse=0.1372mm, skate=0.3638mm/f, hmc=0.5668Nm).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_high_speed_tabletop_readiness",
+            "message": "High-Speed Tabletop UX telemetry verified (cam=phantom_veo4k, fps=500, flicker=0.350%, temp=+0.073C).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_video_village_readiness",
+            "message": "Video Village Signal UX telemetry verified (links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -31463,6 +32478,52 @@
           "omni_director/tools/archive_vault.py",
           "omni_director/tools/html_compiler.py",
           "omni_director/tools/html_hud_v235.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-071",
+        "title": "High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine",
+        "problem_statement": "Tabletop cinematographers, Phantom/HFR technicians, gaffers, and food/beauty stylists for 'Cyberpunk Neon-Lit High-Speed Electric M' lack a deterministic macro bellows effective T-stop & photometric light-loss calculator, CineMag RAM burst duration & 1.25x headroom/offload verifier, high-speed ballast/PWM flicker modulation analyzer (<=1.0% Mode B / <=3.0% Mode A), and radiometric subject irradiance & cumulative Mode B thermal-melt gate.",
+        "proposed_solution": "Implement HighSpeedCameraSystemEnum, LightingBallastTypeEnum, HighSpeedClearanceStatusEnum, MacroOpticsBellowsSpec, HighSpeedBurstSpec, FlickerThermalSafetySpec, SceneHighSpeedTabletopSpec, and MasterHighSpeedTabletopManifest schemas (master_high_speed_tabletop / scene.high_speed_tabletop_spec); omni_director.tools.high_speed_tabletop (compute_macro_bellows_optics, compute_cinemag_ram_record_sec, compute_flicker_modulation_pct, compute_subject_temp_rise_c, evaluate_scene_high_speed_tabletop, compile_high_speed_tabletop_manifest, export_high_speed_tabletop_bundle exporting high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, and tabletop_high_speed_brief.md); 6-domain calibration via get_domain_high_speed_tabletop_profile(); [HIGH_SPEED_TABLETOP: ...] prompt stripping & compliance; OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD; and the Dark-Room Cinema Animatic v2.36.0 High-Speed Tabletop HUD (#modal-high-speed-tabletop, hotkey 'Shift+F3').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/high_speed_tabletop.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v236.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-072",
+        "title": "Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration Engine",
+        "problem_statement": "DITs, video village engineers, 1st ACs, and colorists for 'Cyberpunk Neon-Lit High-Speed Electric M' lack a deterministic 12G/6G/3G-SDI coaxial insertion-loss & 32/40 dB digital-cliff fiber cutover verifier, SMPTE ST 2110-20 uncompressed IP bitrate & switch-fabric headroom engine, IEEE 1588 PTP (ST 2059) cross-department lock reconciler against RF genlock, Mode A vs Mode B glass-to-glass latency & proxy Wi-Fi gate, and Grade-1/Grade-2 HDR PQ OLED calibration QA ledger.",
+        "proposed_solution": "Implement VideoTransportProtocolEnum, CoaxCableTypeEnum, MonitorCalibrationGradeEnum, VideoSignalClearanceEnum, SignalLinkSpec, ReferenceMonitorSpec, SceneVideoVillageSpec, and MasterVideoVillageManifest schemas (master_video_village / scene.video_village_spec); omni_director.tools.video_village_signal (compute_sdi_insertion_loss_db, compute_st2110_bitrate_gbps, evaluate_scene_video_village, compile_video_village_manifest, export_video_village_bundle exporting video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, and dit_signal_topology_brief.md); 6-domain calibration via get_domain_video_village_profile(); [VIDEO_VILLAGE: ...] prompt stripping & compliance; OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR; and the Dark-Room Cinema Animatic v2.36.0 Video Village Signal HUD (#modal-video-village-signal, hotkey 'Shift+F9').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/video_village_signal.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v236.py",
           "omni_director/agents/council.py",
           "omni_director/tools/nle_export.py",
           "omni_director/telemetry.py",
