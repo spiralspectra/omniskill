@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 37,
+      "marker_count": 39,
       "total_frames_24fps": 240
     },
     {
@@ -427,12 +427,36 @@
       "expected_bound": "video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-32-GRIP-CRANE-METEO-STAGE",
+      "pair": "grip_crane_vs_meteo_stage_load",
+      "status": "pass",
+      "source_spec": "master_grip_crane (PM-FEAT-073)",
+      "target_spec": "master_meteorological_forecast / master_usd_stage",
+      "delta_summary": "Grip/crane tip-over stability, cribbing bearing, boom sag & head transmissibility aligned with meteorology & USD stage",
+      "measured_value": "cleared=True, tip_sf=4.27x, gnd=8.1kPa, sag=0.82mm, tr=0.070",
+      "expected_bound": "grip_crane_cleared=True, tip_sf>=2.5x(B)/2.0x(A), sag<=8mm(B)/15mm(A), floor<=80%(B)/95%(A), Tr<=0.20(B)/0.35(A), wind<=18.0m/s",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-33-SCENIC-HVAC-POWER-SAFETY",
+      "pair": "set_construction_vs_power_hvac_safety",
+      "status": "pass",
+      "source_spec": "master_set_construction (PM-FEAT-074)",
+      "target_spec": "master_power_dmx / master_location_scout / master_safety_risk",
+      "delta_summary": "Scenic platform/flat loads, NFPA 701 fire clearance & stage HVAC aligned with power/DMX, acoustics & safety JSA",
+      "measured_value": "cleared=True, struct_sf=5.63x, defl=L/3988, hvac=35.0TR, noise=24.5dBA, nfpa701=True",
+      "expected_bound": "set_construction_cleared=True, L/d>=480(B)/360(A), SF>=3.0(B)/2.5(A), NFPA 701 Class-A & lane>=1.22m, HVAC>=1.15x TR, noise<=26dBA(B)/32dBA(A)",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "66fede1b15a2de0eabf0a89cba29a8f23c92874e6055e7866fa477355cabee30",
+  "otio_sha256": "7166d8ad609f6e0c3ed1495f6c2e4c203605312fa9415e0731d4d86adec27f56",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=66fede1b15a2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=7166d8ad609f][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

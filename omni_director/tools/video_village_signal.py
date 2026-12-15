@@ -28,6 +28,7 @@ from omni_director.schemas import (
     StorytellingMode,
     VideoSignalClearanceEnum,
     VideoTransportProtocolEnum,
+    neutralize_csv_cell,
 )
 
 SDI_SAFE_LOSS_DB = 32.0
@@ -145,15 +146,7 @@ def _parse_strict_bool(val: Any, default: bool = False) -> bool:
     return False
 
 
-def _neutralize_csv_cell(value: Any) -> str:
-    """Leading-whitespace-aware CSV formula injection neutralization."""
-    if value is None:
-        return ""
-    raw = str(value)
-    stripped = raw.lstrip()
-    if stripped.startswith(("=", "+", "-", "@")) or raw.startswith(("\t", "\r", "\n")):
-        return f"'{raw}"
-    return raw
+_neutralize_csv_cell = neutralize_csv_cell
 
 
 def _resolve_domain_str(bible: MasterProductionBible) -> str:
@@ -1055,7 +1048,7 @@ def compile_sdi_st2110_routing_csv(
         manifest = getattr(bible, "master_video_village", None) or compile_video_village_manifest(bible)
 
     out = io.StringIO()
-    writer = csv.writer(out)
+    writer = csv.writer(out, lineterminator="\n")
     writer.writerow(
         [
             "Scene Index",
@@ -1117,7 +1110,7 @@ def compile_monitor_calibration_csv(
         manifest = getattr(bible, "master_video_village", None) or compile_video_village_manifest(bible)
 
     out = io.StringIO()
-    writer = csv.writer(out)
+    writer = csv.writer(out, lineterminator="\n")
     writer.writerow(
         [
             "Scene Index",

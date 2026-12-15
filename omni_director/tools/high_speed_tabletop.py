@@ -26,6 +26,7 @@ from omni_director.schemas import (
     MasterProductionBible,
     SceneHighSpeedTabletopSpec,
     StorytellingMode,
+    neutralize_csv_cell,
 )
 
 MODE_A_MAX_FLICKER_PCT = 3.0
@@ -70,15 +71,7 @@ def _safe_int(
     return i, True
 
 
-def _neutralize_csv_cell(value: Any) -> str:
-    """Leading-whitespace-aware CSV formula injection neutralization."""
-    if value is None:
-        return ""
-    raw = str(value)
-    stripped = raw.lstrip()
-    if stripped.startswith(("=", "+", "-", "@")) or raw.startswith(("\t", "\r", "\n")):
-        return f"'{raw}"
-    return raw
+_neutralize_csv_cell = neutralize_csv_cell
 
 
 def _resolve_domain_str(bible: MasterProductionBible) -> str:
@@ -940,7 +933,7 @@ def compile_phantom_ram_trigger_csv(
         manifest = getattr(bible, "master_high_speed_tabletop", None) or compile_high_speed_tabletop_manifest(bible)
 
     out = io.StringIO()
-    writer = csv.writer(out)
+    writer = csv.writer(out, lineterminator="\n")
     writer.writerow(
         [
             "Scene Index",
@@ -1007,7 +1000,7 @@ def compile_flicker_thermal_audit_csv(
         manifest = getattr(bible, "master_high_speed_tabletop", None) or compile_high_speed_tabletop_manifest(bible)
 
     out = io.StringIO()
-    writer = csv.writer(out)
+    writer = csv.writer(out, lineterminator="\n")
     writer.writerow(
         [
             "Scene Index",

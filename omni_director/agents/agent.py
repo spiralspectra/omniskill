@@ -583,6 +583,8 @@ def synthesize_custom_bible(
         "master_mocap_capture",
         "master_high_speed_tabletop",
         "master_video_village",
+        "master_grip_crane",
+        "master_set_construction",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -624,6 +626,8 @@ def synthesize_custom_bible(
             "mocap_capture_spec",
             "high_speed_tabletop_spec",
             "video_village_spec",
+            "grip_crane_spec",
+            "set_construction_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -641,7 +645,7 @@ def _backfill_production_specs(
     arch: str,
     max_render_budget_usd: Optional[float] = None,
 ) -> None:
-    """Backfills missing master & scene production specifications (PM-FEAT-007..058)."""
+    """Backfills missing master & scene production specifications (PM-FEAT-007..074)."""
     if not getattr(bible, "master_color_look", None):
         bible.master_color_look = get_domain_color_look(arch)
     if not getattr(bible, "master_audio_mixer", None):
@@ -2035,7 +2039,59 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_video_village, "scene_specs", None))
     )
 
-    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..058)
+    # PM-FEAT-073 & PM-FEAT-074: Precision Grip/Crane Rigging & Scenic Construction/HVAC Backfill
+    _gc_pre = getattr(bible, "master_grip_crane", None)
+    _gc_missing_pre = _gc_pre is None or not getattr(_gc_pre, "scene_specs", None)
+    _sc_pre = getattr(bible, "master_set_construction", None)
+    _sc_missing_pre = _sc_pre is None or not getattr(_sc_pre, "scene_specs", None)
+    if _gc_missing_pre or _sc_missing_pre:
+        if _gc_missing_pre:
+            bible.master_grip_crane = None
+        if _sc_missing_pre:
+            bible.master_set_construction = None
+        hydrate_v237_fn = getattr(_presets_mod, "hydrate_grip_crane_and_set_construction_specs", None)
+        if callable(hydrate_v237_fn):
+            hydrate_v237_fn(bible)
+        else:
+            if _gc_missing_pre:
+                from omni_director.tools.grip_crane_rigging import compile_grip_crane_manifest
+
+                bible.master_grip_crane = compile_grip_crane_manifest(bible)
+            if _sc_missing_pre:
+                from omni_director.tools.set_construction_scenic import compile_set_construction_manifest
+
+                bible.master_set_construction = compile_set_construction_manifest(bible)
+    _cur_gc = getattr(bible, "master_grip_crane", None)
+    if _cur_gc is not None:
+        gc_specs = list(getattr(_cur_gc, "scene_specs", None) or [])
+        gc_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in gc_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "grip_crane_spec", None):
+                matched_gc = gc_by_sc.get(sc_num) or (gc_specs[idx - 1] if len(gc_specs) >= idx else None)
+                if matched_gc is not None:
+                    sc.grip_crane_spec = matched_gc.model_copy(deep=True)
+    _cur_sc = getattr(bible, "master_set_construction", None)
+    if _cur_sc is not None:
+        sc_specs = list(getattr(_cur_sc, "scene_specs", None) or [])
+        sc_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in sc_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "set_construction_spec", None):
+                matched_sc = sc_by_sc.get(sc_num) or (sc_specs[idx - 1] if len(sc_specs) >= idx else None)
+                if matched_sc is not None:
+                    sc.set_construction_spec = matched_sc.model_copy(deep=True)
+    _grip_or_scenic_hydrated = (
+        _gc_missing_pre
+        and getattr(bible, "master_grip_crane", None) is not None
+        and bool(getattr(bible.master_grip_crane, "scene_specs", None))
+    ) or (
+        _sc_missing_pre
+        and getattr(bible, "master_set_construction", None) is not None
+        and bool(getattr(bible.master_set_construction, "scene_specs", None))
+    )
+
+    # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..074)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
     av_profile = av_prof_fn(arch) if callable(av_prof_fn) else None
@@ -2051,7 +2107,7 @@ def _backfill_production_specs(
                     sc.archive_vault_token = format_archive_vault_token(master_av, sc.scene_index)
 
     # PM-FEAT-034: OpenTimelineIO (OTIO) Multi-Track & Cross-Department Coherence Manifest
-    # Hydrated LAST after PM-FEAT-035..052 so OTIO reconciliation sees every domain manifest.
+    # Hydrated LAST after PM-FEAT-035..074 so OTIO reconciliation sees every domain manifest.
     def _wrap_input_snapshot(b: MasterProductionBible) -> str:
         parts = []
         for attr in ("master_vfx_turnover", "master_rights_claims", "master_power_dmx"):
@@ -2075,6 +2131,7 @@ def _backfill_production_specs(
         or _uw_or_meteo_hydrated
         or _rf_or_mocap_hydrated
         or _hs_or_vv_hydrated
+        or _grip_or_scenic_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -4876,6 +4933,42 @@ class DirectorPipeline:
             else False
         )
 
+        gc_manifest = getattr(bible, "master_grip_crane", None)
+        grip_crane_token = str(getattr(gc_manifest, "grip_crane_token", "") or "").strip() if gc_manifest else ""
+        grip_crane_min_tip_sf, _ok_gc_sf = _tel_finite_float(gc_manifest, "min_tip_over_safety_factor", 3, 0.0) if gc_manifest else (0.0, False)
+        grip_crane_max_ground_kpa, _ok_gc_gnd = _tel_finite_float(gc_manifest, "max_ground_bearing_kpa", 2, 9999.0) if gc_manifest else (0.0, False)
+        grip_crane_max_boom_sag_mm, _ok_gc_sag = _tel_finite_float(gc_manifest, "max_boom_tip_sag_mm", 3, 999.0) if gc_manifest else (0.0, False)
+        grip_crane_max_head_util_pct, _ok_gc_hu = _tel_finite_float(gc_manifest, "max_head_payload_util_pct", 2, 999.0) if gc_manifest else (0.0, False)
+        grip_crane_max_transmissibility, _ok_gc_tr = _tel_finite_float(gc_manifest, "max_vibration_transmissibility", 4, 99.0) if gc_manifest else (0.0, False)
+        grip_crane_cleared = (
+            bool(getattr(gc_manifest, "grip_crane_cleared", False))
+            and _ok_gc_sf
+            and _ok_gc_gnd
+            and _ok_gc_sag
+            and _ok_gc_hu
+            and _ok_gc_tr
+            if gc_manifest
+            else False
+        )
+
+        sc_manifest = getattr(bible, "master_set_construction", None)
+        set_construction_token = str(getattr(sc_manifest, "set_construction_token", "") or "").strip() if sc_manifest else ""
+        scenic_min_struct_sf, _ok_sc_sf = _tel_finite_float(sc_manifest, "min_structural_sf", 3, 0.0) if sc_manifest else (0.0, False)
+        scenic_max_deflection_ratio, _ok_sc_df = _tel_finite_float(sc_manifest, "min_deflection_l_over", 1, 0.0) if sc_manifest else (0.0, False)
+        scenic_total_ballast_kg, _ok_sc_bal = _tel_finite_float(sc_manifest, "total_ballast_kg", 2, 0.0) if sc_manifest else (0.0, False)
+        scenic_hvac_cooling_tons, _ok_sc_tr = _tel_finite_float(sc_manifest, "peak_hvac_cooling_tons", 2, 0.0) if sc_manifest else (0.0, False)
+        scenic_stage_noise_dba, _ok_sc_ns = _tel_finite_float(sc_manifest, "max_stage_noise_dba", 2, 99.0) if sc_manifest else (0.0, False)
+        scenic_nfpa701_cleared = bool(getattr(sc_manifest, "all_nfpa701_cleared", False)) if sc_manifest else False
+        set_construction_cleared = (
+            bool(getattr(sc_manifest, "set_construction_cleared", False))
+            and scenic_nfpa701_cleared
+            and _ok_sc_sf
+            and _ok_sc_df
+            and _ok_sc_ns
+            if sc_manifest
+            else False
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -5086,6 +5179,21 @@ class DirectorPipeline:
             "video_village_max_latency_ms": video_village_max_latency_ms,
             "video_village_max_delta_e": video_village_max_delta_e,
             "video_village_cleared": video_village_cleared,
+            "grip_crane_token": grip_crane_token,
+            "grip_crane_min_tip_sf": grip_crane_min_tip_sf,
+            "grip_crane_max_ground_kpa": grip_crane_max_ground_kpa,
+            "grip_crane_max_boom_sag_mm": grip_crane_max_boom_sag_mm,
+            "grip_crane_max_head_util_pct": grip_crane_max_head_util_pct,
+            "grip_crane_max_transmissibility": grip_crane_max_transmissibility,
+            "grip_crane_cleared": grip_crane_cleared,
+            "set_construction_token": set_construction_token,
+            "scenic_min_struct_sf": scenic_min_struct_sf,
+            "scenic_max_deflection_ratio": scenic_max_deflection_ratio,
+            "scenic_total_ballast_kg": scenic_total_ballast_kg,
+            "scenic_hvac_cooling_tons": scenic_hvac_cooling_tons,
+            "scenic_stage_noise_dba": scenic_stage_noise_dba,
+            "scenic_nfpa701_cleared": scenic_nfpa701_cleared,
+            "set_construction_cleared": set_construction_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

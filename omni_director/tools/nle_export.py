@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple, Union
 from xml.sax.saxutils import escape as xml_escape
 
-from omni_director.schemas import MasterProductionBible, ScenePromptSpec
+from omni_director.schemas import MasterProductionBible, ScenePromptSpec, neutralize_csv_cell
 
 logger = logging.getLogger("omni_director.nle_export")
 
@@ -330,15 +330,7 @@ def export_fcpxml(bible: MasterProductionBible, fps: int = 24) -> str:
     )
 
 
-def _neutralize_csv_cell(value: Any) -> str:
-    """Leading-whitespace-aware CSV formula injection neutralization."""
-    if value is None:
-        return ""
-    raw = str(value)
-    stripped = raw.lstrip()
-    if stripped.startswith(("=", "+", "-", "@")) or raw.startswith(("\t", "\r", "\n")):
-        return f"'{raw}"
-    return raw
+_neutralize_csv_cell = neutralize_csv_cell
 
 
 def export_shot_list_csv(bible: MasterProductionBible, fps: int = 24) -> str:
@@ -671,6 +663,46 @@ def export_all_nle_artifacts(
                 return val
         return default
 
+    def _extract_picture_car_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "picture_car_token": str(_first_attr(manifest, ("picture_car_token",), "") or ""),
+            "convoy_max_speed_mps": float(_first_attr(manifest, ("convoy_max_speed_mps",), 0.0)),
+            "trailer_payload_kg": float(_first_attr(manifest, ("trailer_payload_kg",), 0.0)),
+            "picture_car_braking_dist_m": float(_first_attr(manifest, ("max_braking_distance_m", "picture_car_braking_dist_m"), 0.0)),
+            "itc_clearance_passed": bool(_first_attr(manifest, ("itc_clearance_passed",), False)),
+            "picture_car_cleared": bool(_first_attr(manifest, ("picture_car_cleared", "cleared"), False)),
+        }
+
+    def _extract_volumetric_scan_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "volumetric_scan_token": str(_first_attr(manifest, ("volumetric_scan_token",), "") or ""),
+            "lidar_mean_density_m2": float(_first_attr(manifest, ("lidar_mean_density_m2",), 0.0)),
+            "photogrammetry_overlap_pct": float(_first_attr(manifest, ("photogrammetry_overlap_pct",), 0.0)),
+            "lidar_max_rmse_mm": float(_first_attr(manifest, ("lidar_max_rmse_mm",), 0.0)),
+            "digital_doubles_count": int(_first_attr(manifest, ("digital_doubles_count",), 0)),
+            "volumetric_scan_cleared": bool(_first_attr(manifest, ("volumetric_scan_cleared", "cleared"), False)),
+        }
+
+    def _extract_underwater_marine_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "underwater_marine_token": str(_first_attr(manifest, ("underwater_marine_token",), "") or ""),
+            "underwater_max_depth_m": float(_first_attr(manifest, ("max_depth_m", "underwater_max_depth_m"), 0.0)),
+            "underwater_attenuation_alpha": float(_first_attr(manifest, ("water_attenuation_alpha", "underwater_attenuation_alpha"), 0.0)),
+            "underwater_dive_team_count": int(_first_attr(manifest, ("dive_team_count", "underwater_dive_team_count"), 0)),
+            "underwater_red_comp_stops": float(_first_attr(manifest, ("red_compensation_stops", "underwater_red_comp_stops"), 0.0)),
+            "underwater_marine_cleared": bool(_first_attr(manifest, ("underwater_marine_cleared", "cleared"), False)),
+        }
+
+    def _extract_meteorological_metrics(manifest: Any) -> Dict[str, Any]:
+        return {
+            "meteorological_token": str(_first_attr(manifest, ("meteorological_token",), "") or ""),
+            "meteo_solar_elevation_deg": float(_first_attr(manifest, ("solar_elevation_deg", "meteo_solar_elevation_deg"), 0.0)),
+            "meteo_cloud_cover_pct": float(_first_attr(manifest, ("cloud_cover_pct", "meteo_cloud_cover_pct"), 0.0)),
+            "meteo_magic_hour_min": float(_first_attr(manifest, ("magic_hour_duration_min", "meteo_magic_hour_min"), 0.0)),
+            "meteo_max_wind_gust_mps": float(_first_attr(manifest, ("max_wind_gust_mps", "meteo_max_wind_gust_mps"), 0.0)),
+            "meteorological_cleared": bool(_first_attr(manifest, ("meteorological_cleared", "cleared"), False)),
+        }
+
     def _extract_rf_spectrum_metrics(manifest: Any) -> Dict[str, Any]:
         channels_fallback = getattr(manifest, "channels", None) or getattr(manifest, "rf_channels", None) or getattr(manifest, "frequency_channels", None) or []
         return {
@@ -715,7 +747,68 @@ def export_all_nle_artifacts(
             "video_village_cleared": bool(_first_attr(manifest, ("video_village_cleared", "cleared"), False)),
         }
 
+    def _extract_grip_crane_metrics(manifest: Any) -> Dict[str, Any]:
+        try:
+            from omni_director.tools.grip_crane_rigging import get_grip_crane_telemetry_metrics
+            raw_metrics = get_grip_crane_telemetry_metrics(manifest)
+            if isinstance(raw_metrics, dict) and "grip_crane_token" in raw_metrics:
+                return raw_metrics
+        except Exception:
+            pass
+        return {
+            "grip_crane_token": str(_first_attr(manifest, ("grip_crane_token",), "") or ""),
+            "grip_crane_min_tip_sf": float(_first_attr(manifest, ("min_tip_over_safety_factor", "min_tip_over_sf", "min_tip_sf", "grip_crane_min_tip_sf"), 0.0)),
+            "grip_crane_max_ground_kpa": float(_first_attr(manifest, ("max_ground_bearing_kpa", "max_ground_pressure_kpa", "max_ground_kpa", "grip_crane_max_ground_kpa"), 0.0)),
+            "grip_crane_max_boom_sag_mm": float(_first_attr(manifest, ("max_boom_tip_sag_mm", "max_boom_sag_mm", "grip_crane_max_boom_sag_mm"), 0.0)),
+            "grip_crane_max_head_util_pct": float(_first_attr(manifest, ("max_head_payload_util_pct", "max_head_utilization_pct", "max_head_util_pct", "grip_crane_max_head_util_pct"), 0.0)),
+            "grip_crane_max_transmissibility": float(_first_attr(manifest, ("max_vibration_transmissibility", "max_transmissibility", "grip_crane_max_transmissibility"), 0.0)),
+            "grip_crane_cleared": bool(_first_attr(manifest, ("grip_crane_cleared", "cleared"), False)),
+        }
+
+    def _extract_set_construction_metrics(manifest: Any) -> Dict[str, Any]:
+        try:
+            from omni_director.tools.set_construction_scenic import get_set_construction_telemetry_metrics
+            raw_metrics = get_set_construction_telemetry_metrics(manifest)
+            if isinstance(raw_metrics, dict) and "set_construction_token" in raw_metrics:
+                return raw_metrics
+        except Exception:
+            pass
+        return {
+            "set_construction_token": str(_first_attr(manifest, ("set_construction_token",), "") or ""),
+            "scenic_min_struct_sf": float(_first_attr(manifest, ("min_structural_sf", "min_struct_sf", "scenic_min_struct_sf"), 0.0)),
+            "scenic_max_deflection_ratio": float(_first_attr(manifest, ("min_deflection_l_over", "max_deflection_ratio", "worst_deflection_ratio", "scenic_max_deflection_ratio"), 0.0)),
+            "scenic_total_ballast_kg": float(_first_attr(manifest, ("total_ballast_kg", "total_required_ballast_kg", "scenic_total_ballast_kg"), 0.0)),
+            "scenic_hvac_cooling_tons": float(_first_attr(manifest, ("peak_hvac_cooling_tons", "hvac_cooling_tons", "total_hvac_cooling_tons", "required_hvac_cooling_tons", "scenic_hvac_cooling_tons"), 0.0)),
+            "scenic_stage_noise_dba": float(_first_attr(manifest, ("max_stage_noise_dba", "stage_noise_dba", "scenic_stage_noise_dba"), 0.0)),
+            "scenic_nfpa701_cleared": bool(_first_attr(manifest, ("all_nfpa701_cleared", "nfpa701_cleared", "all_nfpa701_compliant", "scenic_nfpa701_cleared"), False)),
+            "set_construction_cleared": bool(_first_attr(manifest, ("set_construction_cleared", "cleared"), False)),
+        }
+
     _subsystem_telemetry_hooks: Dict[str, Dict[str, Any]] = {
+        "omni_director.tools.picture_car_logistics": {
+            "compiler": "compile_picture_car_manifest",
+            "profile_getter": "get_domain_picture_car_profile",
+            "manifest_attrs": ("master_picture_car", "picture_car_manifest"),
+            "extractor": _extract_picture_car_metrics,
+        },
+        "omni_director.tools.lidar_photogrammetry": {
+            "compiler": "compile_volumetric_scan_manifest",
+            "profile_getter": "get_domain_volumetric_scan_profile",
+            "manifest_attrs": ("master_volumetric_scan", "volumetric_scan_manifest"),
+            "extractor": _extract_volumetric_scan_metrics,
+        },
+        "omni_director.tools.underwater_marine": {
+            "compiler": "compile_underwater_marine_manifest",
+            "profile_getter": "get_domain_underwater_marine_profile",
+            "manifest_attrs": ("master_underwater_marine", "underwater_marine_manifest"),
+            "extractor": _extract_underwater_marine_metrics,
+        },
+        "omni_director.tools.meteorological_forecast": {
+            "compiler": "compile_meteorological_manifest",
+            "profile_getter": "get_domain_meteorological_profile",
+            "manifest_attrs": ("master_meteorological_forecast", "meteorological_forecast_manifest"),
+            "extractor": _extract_meteorological_metrics,
+        },
         "omni_director.tools.rf_spectrum_sync": {
             "compiler": "compile_rf_spectrum_manifest",
             "profile_getter": "get_domain_rf_spectrum_profile",
@@ -739,6 +832,18 @@ def export_all_nle_artifacts(
             "profile_getter": "get_domain_video_village_profile",
             "manifest_attrs": ("master_video_village", "video_village_manifest"),
             "extractor": _extract_video_village_metrics,
+        },
+        "omni_director.tools.grip_crane_rigging": {
+            "compiler": "compile_grip_crane_manifest",
+            "profile_getter": "get_domain_grip_crane_profile",
+            "manifest_attrs": ("master_grip_crane", "grip_crane_manifest"),
+            "extractor": _extract_grip_crane_metrics,
+        },
+        "omni_director.tools.set_construction_scenic": {
+            "compiler": "compile_set_construction_manifest",
+            "profile_getter": "get_domain_set_construction_profile",
+            "manifest_attrs": ("master_set_construction", "set_construction_manifest"),
+            "extractor": _extract_set_construction_metrics,
         },
     }
 
@@ -804,6 +909,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.mocap_performance_capture", "export_mocap_capture_bundle", "Motion capture volume & skeleton retargeting bundle"),
         ("omni_director.tools.high_speed_tabletop", "export_high_speed_tabletop_bundle", "High-speed tabletop cinematography & macro optics bundle"),
         ("omni_director.tools.video_village_signal", "export_video_village_bundle", "Video village 12G-SDI / ST 2110 signal topology & monitor calibration bundle"),
+        ("omni_director.tools.grip_crane_rigging", "export_grip_crane_bundle", "Grip, Technocrane boom stability & stabilized head rigging bundle"),
+        ("omni_director.tools.set_construction_scenic", "export_set_construction_bundle", "Set construction structural loads, NFPA 701 & stage HVAC thermal bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)

@@ -1,4 +1,4 @@
-# Omni Movie Director v2.36.0 (`omni-movie-director`)
+# Omni Movie Director v2.37.0 (`omni-movie-director`)
 
 > **Autonomous ADK 2.0 Multi-Agent Cinematic Production Suite for Gemini Omni 1.1**  
 > *Target Repository*: [https://github.com/spiralspectra/omniskill](https://github.com/spiralspectra/omniskill)  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Executive Overview & v2.36.0 Evolution
+## 1. Executive Overview & v2.37.0 Evolution
 
-**Omni Movie Director v2.36.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 72 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry, VFX turnover, insurance/wrap, editorial conform & VAST 4.2 trafficking, brand-safety revision patch, DCO campaign matrix, Pro Tools AAF audio turnover, G&E equipment rental & truck-pack logistics, casting/HMU & SAG-AFTRA residual ledger, temporal identity lock & drift QA, below-the-line crew payroll & walkie/IFB comms, hero product packshot geometry lock & PBR look-dev, commercial cash-flow 50/25/25 billing & tax-incentive rebate, stunt rigging & practical SFX physics, pre-flight creative attention & visual saliency, multi-layer storyboard decomposition, post-production CPM finishing schedule, picture car fleet & convoy ITC, volumetric LiDAR & photogrammetry digital doubles, underwater cinematography & marine logistics, meteorological tracking & magic-hour forecasting, production RF spectrum coordination & master clock genlock sync, motion capture optical volume calibration & skeletal retargeting, high-speed tabletop & macro cinematography, and DIT live-grade video village & SDI/ST 2110 signal routing deliverables (`PM-FEAT-001` through `PM-FEAT-072`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
+**Omni Movie Director v2.37.0** is an industrial-grade **ADK 2.0 multi-agent cinematic production system** orchestrating the **2026 Gemini Model Matrix**. It synthesizes full-length cinematic treatments, visual continuity bibles, synchronized diegetic audio specifications, 74 specialized pre-production, spatial staging, on-set continuity, post-production, BLA legal clearance, power/DMX & carbon telemetry, VFX turnover, insurance/wrap, editorial conform & VAST 4.2 trafficking, brand-safety revision patch, DCO campaign matrix, Pro Tools AAF audio turnover, G&E equipment rental & truck-pack logistics, casting/HMU & SAG-AFTRA residual ledger, temporal identity lock & drift QA, below-the-line crew payroll & walkie/IFB comms, hero product packshot geometry lock & PBR look-dev, commercial cash-flow 50/25/25 billing & tax-incentive rebate, stunt rigging & practical SFX physics, pre-flight creative attention & visual saliency, multi-layer storyboard decomposition, post-production CPM finishing schedule, picture car fleet & convoy ITC, volumetric LiDAR & photogrammetry digital doubles, underwater cinematography & marine logistics, meteorological tracking & magic-hour forecasting, production RF spectrum coordination & master clock genlock sync, motion capture optical volume calibration & skeletal retargeting, high-speed tabletop & macro cinematography, DIT live-grade video village & SDI/ST 2110 signal routing, precision grip, technocrane, dolly track & stabilized remote head structural physics, and scenic construction, platform/flat engineering, NFPA 701 fire-marshal & stage HVAC thermal-acoustic deliverables (`PM-FEAT-001` through `PM-FEAT-074`), and a **5-Department Dark-Room Cinema Animatic HUD** with SMPTE 24fps accuracy from raw creative briefs.
 
-### Key Architectural Pillars in v2.36.0
+### Key Architectural Pillars in v2.37.0
 - **Single Source of Truth (`MasterProductionBible`)**: Sealed once by the Lead Creative Director (`CreativeDirectorAgent`) and enforced immutably across every downstream agent and exporter.
 - **Autonomous Product Council (`ProductCouncilOrchestrator`)**: Senior Product Manager (`ProductManagerAgent`) plus a four-persona governance board (`council-fde`, `council-agent-engineer`, `council-strategist`, `council-ux-designer`) scoring production bundles against a 100-point rubric (`>= 88.0` pass threshold, `>= 90.0` showcase standard).
 - **FDE Preflight Doctor (`run_doctor`)**: Deep diagnostic validation verifying Python `>=3.11`, package dependencies, strict 2026 Model Matrix compliance, and output directory permissions prior to pipeline execution.
@@ -189,8 +189,8 @@ The compiled `storyboard_preview.html` organizes `.hud-actions` into **5 WCAG 2.
 5. **Delivery, QC & Review (`#dept-group-delivery`)**: Multi-Aspect Social Reframe (`[R]`), Broadcast QC & Clearances (`[Q]`), Client Review & Frame Pin Annotation (`[N]`), C2PA Content Credentials & Provenance HUD (`[Y]`), Multi-Territory Localization, ADR Dubbing & Safe-Supers HUD (`[I]`), Audio Description & Accessibility HUD (`[`, `html_hud_v215.py`), Universal OpenTimelineIO `.otio` Cross-Departmental Coherence Matrix HUD (`[']`, `html_hud_v217.py`), Director's Pitch Treatment & Lookbook Studio (`[-]`, `html_hud_v218.py`), SMPTE ST 2067 IMF & Theatrical DCI DCP Mastering HUD (`[}]`, `html_hud_v219.py`), RFC 8493 Archive Vault & Agency Handoff HUD (`[:]`, `html_hud_v220.py`), and DCO Campaign Matrix HUD (`["]`, `html_hud_v227.py`).
 
 **Core Screening Room Controls & Keyboard Shortcuts**:
-- **Transport & Scrubber**: Play/Pause (`Space`), Loop (`O`), Seek 1s (`ArrowLeft`/`ArrowRight`), Frame Step (`,`/`.`), Rewind (`Home`/`0`), Jump to Scene (`1`–`9`), 24fps SMPTE timecode monitor (`#smpte-timecode`), Unified HUD Command Palette (`/` or `?`).
-- **Departmental HUDs & Overlays**: MoCo (`K`), Gaffer (`G`), DoF (`F`), Blocking (`W`), S3D (`]`), OpenUSD Stage (`~`), 3D LUT (`L`), HDR (`H`), Film (`E`), VFX (`X`), Motion Graphics Studio (`=`), Color Scopes & A/B Wipe (`+`), Temporal Identity (`F8`), Packshot Look-Dev (`F2`), Spatial (`S`), J/L Spotting (`J`), Audio Mixer (`M`), Voice & Ducking (`{`), Audio Turnover (`|`), Stripboard (`B`), Slate (`T`), Drone (`D`), AICP (`A`), Safety JSA (`Z`), Art & Wardrobe (`\`), Compute & Takes (`;`), Render Jobs & QA (`` ` ``), Location Scout (`@`), Equipment Rental (`<`), Casting/HMU (`>`), Crew & Walkie Comms (`F9`), Production Finance & Rebates (`F4`), Reframe (`R`), Broadcast QC (`Q`), Review (`N`), C2PA (`Y`), i18n/ADR (`I`), AD/Accessibility (`[`), OTIO Coherence Matrix (`'`), Pitch Treatment (`-`), IMF/DCP (`}`), Archive Vault (`:`), DCO Matrix (`"`), Captions (`C`), Viewfinder (`V`), VP Stage (`P`), Safe Guides (`U`), Export Production Bible JSON (`#btn-export-bible`), expandable 6-category `.audit-drawer` cards, and non-blocking `.cinema-toast` notifications.
+- **Transport & Scrubber**: Play/Pause (`Space`), Loop (`O`), Seek 1s (`ArrowLeft`/`ArrowRight`), Frame Step (`,`/`.`), Rewind (`Home`/`0`), Jump to Scene (`1`–`9`), 24fps SMPTE timecode monitor (`#smpte-timecode`), Unified HUD Command Palette (`/` or `?`, 71 searchable commands including `'gripcranerigging'` and `'setconstructionscenic'`).
+- **Departmental HUDs & Overlays**: MoCo (`K`), Gaffer (`G`), DoF (`F`), Blocking (`W`), S3D (`]`), OpenUSD Stage (`~`), 3D LUT (`L`), HDR (`H`), Film (`E`), VFX (`X`), Motion Graphics Studio (`=`), Color Scopes & A/B Wipe (`+`), Temporal Identity (`F8`), Packshot Look-Dev (`F2`), Spatial (`S`), J/L Spotting (`J`), Audio Mixer (`M`), Voice & Ducking (`{`), Audio Turnover (`|`), Stripboard (`B`), Slate (`T`), Drone (`D`), AICP (`A`), Safety JSA (`Z`), Art & Wardrobe (`\`), Compute & Takes (`;`), Render Jobs & QA (`` ` ``), Location Scout (`@`), Equipment Rental (`<`), Casting/HMU (`>`), Crew & Walkie Comms (`F9`), Production Finance & Rebates (`F4`), Reframe (`R`), Broadcast QC (`Q`), Review (`N`), C2PA (`Y`), i18n/ADR (`I`), AD/Accessibility (`[`), OTIO Coherence Matrix (`'`), Pitch Treatment (`-`), IMF/DCP (`}`), Archive Vault (`:`), DCO Matrix (`"`), Captions (`C`), Viewfinder (`V`), VP Stage (`P`), Safe Guides (`U`), Grip & Crane Rigging (`Shift+F10`), Scenic Construction & Stage HVAC (`Shift+F1`), Export Production Bible JSON (`#btn-export-bible`), expandable 6-category `.audit-drawer` cards, and non-blocking `.cinema-toast` notifications.
 
 ---
 
@@ -302,7 +302,7 @@ The **Product Council** convenes `ProductManagerAgent` plus 4 expert scoring per
 4. **UX/UI Designer (`council-ux-designer`, 25 pts)**: 5-department Dark-Room Cinema HUD, 24fps SMPTE scrubber, dynamic beats, WCAG 2.2 AA.
 
 ```bash
-# Run the full Pytest verification suite
+# Run the full Pytest verification suite (382 passing tests)
 python3 -m pytest tests/test_director_suite.py -v
 
 # Run the autonomous daily council routine
@@ -316,8 +316,8 @@ python3 scripts/run_daily_council.py
 ```
 omniskill/
 ├── AGENTS.md                       # Constitutional law & 2026 Model Matrix invariants
-├── CHANGELOG.md                    # Release history through v2.36.0
-├── README.md                       # v2.36.0 documentation
+├── CHANGELOG.md                    # Release history through v2.37.0
+├── README.md                       # v2.37.0 documentation
 ├── pyproject.toml                  # Package configuration & dependencies
 ├── .env.example                    # Environment credentials template
 ├── omni_director/                  # Core ADK 2.0 Package

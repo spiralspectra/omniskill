@@ -383,6 +383,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "sdi_st2110_routing_matrix.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
     "monitor_calibration_ledger.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
     "dit_signal_topology_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-073: Grip, Technocrane Boom Stability, Outrigger Ground Bearing & Stabilized Head Rigging
+    "grip_crane_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "crane_boom_stability_physics.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "dolly_stabilizer_head_schedule.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "key_grip_crane_tech_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-074: Set Construction Structural Load, Scenic Flat Ballast, NFPA 701 & Stage HVAC Thermal Safety
+    "set_construction_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "scenic_platform_flat_loads.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "nfpa701_hvac_thermal_audit.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "construction_coordinator_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -432,6 +442,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "genlock_", "mocap_marker_",
             "high_speed_tabletop", "phantom_ram_", "tabletop_high_speed",
             "video_village_", "sdi_st2110_", "dit_signal_topology",
+            "grip_crane_", "dolly_stabilizer_", "key_grip_crane_", "construction_coordinator_",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -475,6 +486,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "picture_car_", "convoy_spacing_", "rolling_roadblock_",
             "diver_safety_", "underwater_housing_", "magic_hour_",
             "flicker_ballast_",
+            "crane_boom_", "set_construction_", "scenic_platform_", "nfpa701_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC

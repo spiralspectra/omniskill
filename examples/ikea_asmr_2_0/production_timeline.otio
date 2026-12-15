@@ -1162,6 +1162,50 @@
               "check_id": "CHK-31-VIDEO-VILLAGE-GENLOCK-HDR",
               "delta": "Video village SDI/ST 2110 routing, PTP ST 2059 lock & Grade-1 HDR reference monitors aligned"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_grip_crane_vs_meteo_stage_load:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-32-GRIP-CRANE-METEO-STAGE",
+              "delta": "Grip/crane tip-over stability, cribbing bearing, boom sag & head transmissibility aligned with meteorology & USD stage"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_set_construction_vs_power_hvac_safety:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-33-SCENIC-HVAC-POWER-SAFETY",
+              "delta": "Scenic platform/flat loads, NFPA 701 fire clearance & stage HVAC aligned with power/DMX, acoustics & safety JSA"
+            }
           }
         ],
         "metadata": {}
@@ -2402,7 +2446,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.36.0",
+      "omni_version": "2.37.0",
       "domain_archetype": "architectural_sanctuary",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 768

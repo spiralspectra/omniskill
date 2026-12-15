@@ -1,11 +1,12 @@
 import json
 import math
+import re
 from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.36.0"
+__version__ = "2.37.0"
 
 
 class RegimeType(str, Enum):
@@ -3361,6 +3362,8 @@ class CoherenceDomainPairEnum(str, Enum):
     MOCAP_VOLUME_VS_DIGITAL_DOUBLE = "mocap_volume_vs_digital_double"
     HIGH_SPEED_VS_LIGHTING_OFFLOAD = "high_speed_vs_lighting_offload"
     VIDEO_VILLAGE_VS_GENLOCK_HDR = "video_village_vs_genlock_hdr"
+    GRIP_CRANE_VS_METEO_STAGE_LOAD = "grip_crane_vs_meteo_stage_load"
+    SET_CONSTRUCTION_VS_POWER_HVAC_SAFETY = "set_construction_vs_power_hvac_safety"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -7256,6 +7259,385 @@ class MasterVideoVillageManifest(BaseModel):
     def _validate_ints(cls, v: Any) -> int:
         return _validate_strict_int(v)
 
+
+_CSV_LEADING_WS_RE = re.compile(r"^[\s\x00-\x20\u00a0\u2000-\u200f\u2028\u2029\u3000\ufeff]+")
+
+
+def neutralize_csv_cell(value: object) -> str:
+    """Neutralizes CSV formula injection across leading ASCII/control bytes, UTF-8 BOM,
+    Unicode whitespace, and leading tab/CR/LF while preserving benign leading spaces.
+    """
+    if value is None:
+        return ""
+    raw = str(value)
+    stripped = _CSV_LEADING_WS_RE.sub("", raw.lstrip())
+    if stripped.startswith(("=", "+", "-", "@")) or raw.startswith(("\t", "\r", "\n")):
+        return f"'{raw}"
+    return raw
+
+
+# PM-FEAT-073: Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine
+class GripSupportSystemEnum(str, Enum):
+    TECHNOCRANE_50FT = "technocrane_50ft"
+    TECHNOCRANE_30FT = "technocrane_30ft"
+    SUPERTECHNO_15FT = "supertechno_15ft"
+    RUSSIAN_ARM_UCRANE = "russian_arm_ucrane"
+    FISHER_11_DOLLY_TRACK = "fisher_11_dolly_track"
+    CHAPMAN_PEEWEE_SLIDER = "chapman_peewee_slider"
+    UNBRACED_PNEUMATIC_DOLLY = "unbraced_pneumatic_dolly"
+
+
+class StabilizedHeadTypeEnum(str, Enum):
+    FLIGHT_HEAD_APEX_GYRO = "flight_head_apex_gyro"
+    LIBRA_3AXIS_STABILIZED = "libra_3axis_stabilized"
+    SCORPIO_STABILIZED_HEAD = "scorpio_stabilized_head"
+    OCONNOR_FLUID_HEAD = "oconnor_fluid_head"
+    NON_STABILIZED_FLUID_HEAD = "non_stabilized_fluid_head"
+
+
+class FloorSurfaceClassEnum(str, Enum):
+    HISTORIC_MARBLE_WOOD_120KPA = "historic_marble_wood_120kpa"
+    SOUNDSTAGE_STEEL_GRID_250KPA = "soundstage_steel_grid_250kpa"
+    ASPHALT_TARMAC_400KPA = "asphalt_tarmac_400kpa"
+    REINFORCED_CONCRETE_600KPA = "reinforced_concrete_600kpa"
+
+
+class GripCraneClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    TIP_OVER_STABILITY_HOLD = "tip_over_stability_hold"
+    FLOOR_BEARING_OVERLOAD_HOLD = "floor_bearing_overload_hold"
+    BOOM_DEFLECTION_HOLD = "boom_deflection_hold"
+    HEAD_RESONANCE_PAYLOAD_HOLD = "head_resonance_payload_hold"
+    WEATHER_WIND_HOLD = "weather_wind_hold"
+
+
+class CraneBoomStabilitySpec(BaseModel):
+    support_system: GripSupportSystemEnum = GripSupportSystemEnum.TECHNOCRANE_30FT
+    boom_extension_m: float = Field(default=7.5, gt=0.0)
+    rear_lever_arm_m: float = Field(default=2.4, gt=0.0)
+    camera_head_mass_kg: float = Field(default=32.0, gt=0.0)
+    boom_mass_kg: float = Field(default=185.0, ge=0.0)
+    counterweight_kg: float = Field(default=620.0, ge=0.0)
+    chassis_mass_kg: float = Field(default=480.0, gt=0.0)
+    outrigger_span_m: float = Field(default=2.8, gt=0.0)
+    outrigger_pad_count: int = Field(default=4, ge=1)
+    outrigger_pad_area_m2: float = Field(default=0.36, gt=0.0)
+    floor_surface: FloorSurfaceClassEnum = FloorSurfaceClassEnum.SOUNDSTAGE_STEEL_GRID_250KPA
+    floor_allowable_kpa: float = Field(default=250.0, gt=0.0)
+    wind_gust_mps: float = Field(default=3.0, ge=0.0)
+    lateral_slew_accel_mps2: float = Field(default=1.5, ge=0.0)
+    boom_ei_nm2: float = Field(default=8.5e6, gt=0.0)
+    overturning_moment_nm: float = Field(default=0.0, ge=0.0)
+    restoring_moment_nm: float = Field(default=0.0, ge=0.0)
+    tip_over_safety_factor: float = Field(default=2.8, ge=0.0)
+    ground_bearing_kpa: float = Field(default=11.2, ge=0.0)
+    floor_utilization_pct: float = Field(default=4.5, ge=0.0)
+    boom_tip_sag_mm: float = Field(default=5.2, ge=0.0)
+    stability_cleared: bool = True
+
+    @field_validator(
+        "boom_extension_m",
+        "rear_lever_arm_m",
+        "camera_head_mass_kg",
+        "boom_mass_kg",
+        "counterweight_kg",
+        "chassis_mass_kg",
+        "outrigger_span_m",
+        "outrigger_pad_area_m2",
+        "floor_allowable_kpa",
+        "wind_gust_mps",
+        "lateral_slew_accel_mps2",
+        "boom_ei_nm2",
+        "overturning_moment_nm",
+        "restoring_moment_nm",
+        "tip_over_safety_factor",
+        "ground_bearing_kpa",
+        "floor_utilization_pct",
+        "boom_tip_sag_mm",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("outrigger_pad_count", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class DollyStabilizedHeadSpec(BaseModel):
+    head_type: StabilizedHeadTypeEnum = StabilizedHeadTypeEnum.LIBRA_3AXIS_STABILIZED
+    head_max_payload_kg: float = Field(default=45.0, gt=0.0)
+    camera_package_mass_kg: float = Field(default=22.0, gt=0.0)
+    head_payload_util_pct: float = Field(default=48.9, ge=0.0)
+    track_length_m: float = Field(default=12.0, ge=0.0)
+    track_level_error_mm_per_m: float = Field(default=0.35, ge=0.0)
+    isolator_natural_freq_hz: float = Field(default=3.0, gt=0.0)
+    excitation_freq_hz: float = Field(default=12.0, gt=0.0)
+    damping_ratio_zeta: float = Field(default=0.18, ge=0.0)
+    vibration_transmissibility: float = Field(default=0.11, ge=0.0)
+    in_resonance_band: bool = False
+    head_acoustic_dba: float = Field(default=24.0, ge=0.0)
+    head_cleared: bool = True
+
+    @field_validator(
+        "head_max_payload_kg",
+        "camera_package_mass_kg",
+        "head_payload_util_pct",
+        "track_length_m",
+        "track_level_error_mm_per_m",
+        "isolator_natural_freq_hz",
+        "excitation_freq_hz",
+        "damping_ratio_zeta",
+        "vibration_transmissibility",
+        "head_acoustic_dba",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class SceneGripCraneSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    support_system: GripSupportSystemEnum = GripSupportSystemEnum.TECHNOCRANE_30FT
+    boom_stability: CraneBoomStabilitySpec = Field(default_factory=CraneBoomStabilitySpec)
+    dolly_head: DollyStabilizedHeadSpec = Field(default_factory=DollyStabilizedHeadSpec)
+    clearance_status: GripCraneClearanceEnum = GripCraneClearanceEnum.CLEARED
+    prompt_token: str = ""
+    violations: List[str] = Field(default_factory=list)
+
+    @field_validator("scene_index", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class MasterGripCraneManifest(BaseModel):
+    grip_crane_token: str = "GC-DEFAULT"
+    project_title: str = ""
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    primary_support_system: GripSupportSystemEnum = GripSupportSystemEnum.TECHNOCRANE_30FT
+    min_tip_over_safety_factor: float = Field(default=2.8, ge=0.0)
+    max_ground_bearing_kpa: float = Field(default=11.2, ge=0.0)
+    max_boom_tip_sag_mm: float = Field(default=5.2, ge=0.0)
+    max_head_payload_util_pct: float = Field(default=48.9, ge=0.0)
+    max_vibration_transmissibility: float = Field(default=0.11, ge=0.0)
+    all_stability_cleared: bool = True
+    all_heads_cleared: bool = True
+    grip_crane_cleared: bool = True
+    open_grip_holds: int = Field(default=0, ge=0)
+    clearance_status: GripCraneClearanceEnum = GripCraneClearanceEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    scene_specs: List[SceneGripCraneSpec] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "min_tip_over_safety_factor",
+        "max_ground_bearing_kpa",
+        "max_boom_tip_sag_mm",
+        "max_head_payload_util_pct",
+        "max_vibration_transmissibility",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("open_grip_holds", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+# PM-FEAT-074: Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Engine
+class ScenicMaterialClassEnum(str, Enum):
+    CLASS_A_TREATED_LAUAN_STEEL = "class_a_treated_lauan_steel"
+    FLAME_RETARDANT_CYCLORAMA_MUSLIN = "flame_retardant_cyclorama_muslin"
+    ALUMINUM_TRUSS_PLYWOOD_DECK = "aluminum_truss_plywood_deck"
+    ARCHITECTURAL_PLASTER_GYPSUM = "architectural_plaster_gypsum"
+    UNTREATED_RAW_FOAM_FABRIC = "untreated_raw_foam_fabric"
+
+
+class StageHvacModeEnum(str, Enum):
+    CONTINUOUS_NC25_ACTIVE = "continuous_nc25_active"
+    PRECHILL_SILENT_FLYWHEEL_NC20 = "prechill_silent_flywheel_nc20"
+    EXTERIOR_NATURAL_VENTILATION = "exterior_natural_ventilation"
+    HIGH_VELOCITY_UNBAFFLED = "high_velocity_unbaffled"
+
+
+class SetConstructionClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    STRUCTURAL_DEFLECTION_HOLD = "structural_deflection_hold"
+    FLAT_BALLAST_TIPPING_HOLD = "flat_ballast_tipping_hold"
+    FIRE_MARSHAL_NFPA701_HOLD = "fire_marshal_nfpa701_hold"
+    HVAC_THERMAL_ACOUSTIC_HOLD = "hvac_thermal_acoustic_hold"
+
+
+class ScenicPlatformLoadSpec(BaseModel):
+    platform_id: str = "PLAT-01"
+    span_m: float = Field(default=3.6, gt=0.0)
+    bay_area_m2: float = Field(default=12.0, gt=0.0)
+    dead_load_kpa: float = Field(default=0.8, ge=0.0)
+    live_load_kpa: float = Field(default=4.0, ge=0.0)
+    concentrated_equip_kg: float = Field(default=250.0, ge=0.0)
+    beam_ei_nm2: float = Field(default=8.5e6, gt=0.0)
+    beam_yield_moment_nm: float = Field(default=38000.0, gt=0.0)
+    total_load_kpa: float = Field(default=5.0, ge=0.0)
+    bending_deflection_mm: float = Field(default=1.29, ge=0.0)
+    deflection_ratio_l_over: float = Field(default=2790.0, ge=0.0)
+    structural_safety_factor: float = Field(default=4.69, ge=0.0)
+    platform_cleared: bool = True
+
+    @field_validator(
+        "span_m",
+        "bay_area_m2",
+        "dead_load_kpa",
+        "live_load_kpa",
+        "concentrated_equip_kg",
+        "beam_ei_nm2",
+        "beam_yield_moment_nm",
+        "total_load_kpa",
+        "bending_deflection_mm",
+        "deflection_ratio_l_over",
+        "structural_safety_factor",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class ScenicFlatFireSpec(BaseModel):
+    flat_id: str = "FLAT-01"
+    material_class: ScenicMaterialClassEnum = ScenicMaterialClassEnum.CLASS_A_TREATED_LAUAN_STEEL
+    height_m: float = Field(default=4.8, gt=0.0)
+    width_m: float = Field(default=3.6, gt=0.0)
+    brace_lever_m: float = Field(default=2.0, gt=0.0)
+    draft_velocity_mps: float = Field(default=3.5, ge=0.0)
+    provided_ballast_kg: float = Field(default=45.0, ge=0.0)
+    required_ballast_kg: float = Field(default=22.0, ge=0.0)
+    brace_safety_factor: float = Field(default=4.1, ge=0.0)
+    nfpa701_certified: bool = True
+    flame_spread_index: int = Field(default=12, ge=0)
+    smoke_developed_index: int = Field(default=95, ge=0)
+    cert_age_days: int = Field(default=45, ge=0)
+    fire_lane_clearance_m: float = Field(default=1.50, ge=0.0)
+    flat_fire_cleared: bool = True
+
+    @field_validator(
+        "height_m",
+        "width_m",
+        "brace_lever_m",
+        "draft_velocity_mps",
+        "provided_ballast_kg",
+        "required_ballast_kg",
+        "brace_safety_factor",
+        "fire_lane_clearance_m",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("flame_spread_index", "smoke_developed_index", "cert_age_days", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class StageHvacThermalSpec(BaseModel):
+    hvac_mode: StageHvacModeEnum = StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20
+    stage_volume_m3: float = Field(default=9000.0, gt=0.0)
+    lighting_heat_kw: float = Field(default=35.0, ge=0.0)
+    led_wall_heat_kw: float = Field(default=25.0, ge=0.0)
+    crew_headcount: int = Field(default=28, ge=0)
+    total_heat_load_kw: float = Field(default=63.36, ge=0.0)
+    required_cooling_tons: float = Field(default=18.02, ge=0.0)
+    installed_cooling_tons: float = Field(default=35.0, ge=0.0)
+    hvac_off_hold_sec: float = Field(default=45.0, ge=0.0)
+    projected_stage_temp_rise_c: float = Field(default=0.26, ge=0.0)
+    stage_noise_dba: float = Field(default=23.5, ge=0.0)
+    hvac_cleared: bool = True
+
+    @field_validator(
+        "stage_volume_m3",
+        "lighting_heat_kw",
+        "led_wall_heat_kw",
+        "total_heat_load_kw",
+        "required_cooling_tons",
+        "installed_cooling_tons",
+        "hvac_off_hold_sec",
+        "projected_stage_temp_rise_c",
+        "stage_noise_dba",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("crew_headcount", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class SceneSetConstructionSpec(BaseModel):
+    scene_index: int = Field(ge=1)
+    platform: ScenicPlatformLoadSpec = Field(default_factory=ScenicPlatformLoadSpec)
+    flats: List[ScenicFlatFireSpec] = Field(default_factory=list)
+    hvac_thermal: StageHvacThermalSpec = Field(default_factory=StageHvacThermalSpec)
+    clearance_status: SetConstructionClearanceEnum = SetConstructionClearanceEnum.CLEARED
+    prompt_token: str = ""
+    violations: List[str] = Field(default_factory=list)
+
+    @field_validator("scene_index", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class MasterSetConstructionManifest(BaseModel):
+    set_construction_token: str = "SC-DEFAULT"
+    project_title: str = ""
+    domain_archetype: str = "general"
+    storytelling_mode: str = "A"
+    total_flats_count: int = Field(default=0, ge=0)
+    min_structural_sf: float = Field(default=4.69, ge=0.0)
+    min_deflection_l_over: float = Field(default=2790.0, ge=0.0)
+    total_ballast_kg: float = Field(default=90.0, ge=0.0)
+    peak_hvac_cooling_tons: float = Field(default=35.0, ge=0.0)
+    max_stage_noise_dba: float = Field(default=23.5, ge=0.0)
+    max_stage_temp_rise_c: float = Field(default=0.26, ge=0.0)
+    all_nfpa701_cleared: bool = True
+    all_hvac_cleared: bool = True
+    set_construction_cleared: bool = True
+    open_construction_holds: int = Field(default=0, ge=0)
+    clearance_status: SetConstructionClearanceEnum = SetConstructionClearanceEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    scene_specs: List[SceneSetConstructionSpec] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "min_structural_sf",
+        "min_deflection_l_over",
+        "total_ballast_kg",
+        "peak_hvac_cooling_tons",
+        "max_stage_noise_dba",
+        "max_stage_temp_rise_c",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("total_flats_count", "open_construction_holds", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -7603,6 +7985,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("video_village_spec", "signal_routing_spec"),
         description="Scene video village 12G-SDI / ST 2110 routing & reference monitor calibration spec (PM-FEAT-072)"
+    )
+    grip_crane_spec: Optional[SceneGripCraneSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("grip_crane_spec", "crane_rigging_spec"),
+        description="Scene precision grip, telescoping crane stability, dolly track & stabilized head spec (PM-FEAT-073)"
+    )
+    set_construction_spec: Optional[SceneSetConstructionSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("set_construction_spec", "scenic_construction_spec"),
+        description="Scene scenic construction platform/flat structural, NFPA 701 fire & stage HVAC thermal-acoustic spec (PM-FEAT-074)"
     )
 
     @model_validator(mode="before")
@@ -8298,6 +8690,22 @@ class ScenePromptSpec(BaseModel):
     def signal_routing_spec(self, value: Optional[SceneVideoVillageSpec]) -> None:
         self.video_village_spec = value
 
+    @property
+    def crane_rigging_spec(self) -> Optional[SceneGripCraneSpec]:
+        return self.grip_crane_spec
+
+    @crane_rigging_spec.setter
+    def crane_rigging_spec(self, value: Optional[SceneGripCraneSpec]) -> None:
+        self.grip_crane_spec = value
+
+    @property
+    def scenic_construction_spec(self) -> Optional[SceneSetConstructionSpec]:
+        return self.set_construction_spec
+
+    @scenic_construction_spec.setter
+    def scenic_construction_spec(self, value: Optional[SceneSetConstructionSpec]) -> None:
+        self.set_construction_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -8424,6 +8832,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "signal_routing_spec":
             super().__setattr__("video_village_spec", value)
+            return
+        if name == "crane_rigging_spec":
+            super().__setattr__("grip_crane_spec", value)
+            return
+        if name == "scenic_construction_spec":
+            super().__setattr__("set_construction_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -8907,6 +9321,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_video_village", "video_village", "signal_topology_manifest"),
         description="Master Video Village Signal Topology, 12G-SDI / ST 2110 IP Routing & Reference Monitor Calibration Manifest (PM-FEAT-072)"
     )
+    master_grip_crane: Optional[MasterGripCraneManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_grip_crane", "grip_crane", "grip_crane_manifest"),
+        description="Master Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Manifest (PM-FEAT-073)"
+    )
+    master_set_construction: Optional[MasterSetConstructionManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_set_construction", "set_construction", "scenic_construction_manifest"),
+        description="Master Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Manifest (PM-FEAT-074)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -9176,6 +9600,10 @@ class MasterProductionBible(BaseModel):
             "high_speed_manifest": "master_high_speed_tabletop",
             "video_village": "master_video_village",
             "signal_topology_manifest": "master_video_village",
+            "grip_crane": "master_grip_crane",
+            "grip_crane_manifest": "master_grip_crane",
+            "set_construction": "master_set_construction",
+            "scenic_construction_manifest": "master_set_construction",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -9851,6 +10279,38 @@ class MasterProductionBible(BaseModel):
     def signal_topology_manifest(self, value: Optional[MasterVideoVillageManifest]) -> None:
         super().__setattr__("master_video_village", value)
 
+    @property
+    def grip_crane(self) -> Optional[MasterGripCraneManifest]:
+        return self.master_grip_crane
+
+    @grip_crane.setter
+    def grip_crane(self, value: Optional[MasterGripCraneManifest]) -> None:
+        super().__setattr__("master_grip_crane", value)
+
+    @property
+    def grip_crane_manifest(self) -> Optional[MasterGripCraneManifest]:
+        return self.master_grip_crane
+
+    @grip_crane_manifest.setter
+    def grip_crane_manifest(self, value: Optional[MasterGripCraneManifest]) -> None:
+        super().__setattr__("master_grip_crane", value)
+
+    @property
+    def set_construction(self) -> Optional[MasterSetConstructionManifest]:
+        return self.master_set_construction
+
+    @set_construction.setter
+    def set_construction(self, value: Optional[MasterSetConstructionManifest]) -> None:
+        super().__setattr__("master_set_construction", value)
+
+    @property
+    def scenic_construction_manifest(self) -> Optional[MasterSetConstructionManifest]:
+        return self.master_set_construction
+
+    @scenic_construction_manifest.setter
+    def scenic_construction_manifest(self, value: Optional[MasterSetConstructionManifest]) -> None:
+        super().__setattr__("master_set_construction", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -9930,6 +10390,8 @@ class AuditResult(BaseModel):
     mocap_volume_compliant: bool = True
     high_speed_tabletop_compliant: bool = True
     video_village_compliant: bool = True
+    grip_crane_compliant: bool = True
+    set_construction_compliant: bool = True
     pii_spi_compliant: bool = True
 
     @property
@@ -9973,6 +10435,12 @@ class AuditResult(BaseModel):
             },
             "video_village_compliant": {
                 "passed": self.video_village_compliant,
+            },
+            "grip_crane_compliant": {
+                "passed": self.grip_crane_compliant,
+            },
+            "set_construction_compliant": {
+                "passed": self.set_construction_compliant,
             },
             "pii_spi_compliant": {
                 "passed": self.pii_spi_compliant,
@@ -10699,6 +11167,26 @@ __all__ = [
     "ReferenceMonitorSpec",
     "SceneVideoVillageSpec",
     "MasterVideoVillageManifest",
+    # Shared CSV formula-injection neutralization utility (v2.37.0)
+    "neutralize_csv_cell",
+    # PM-FEAT-073: Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine
+    "GripSupportSystemEnum",
+    "StabilizedHeadTypeEnum",
+    "FloorSurfaceClassEnum",
+    "GripCraneClearanceEnum",
+    "CraneBoomStabilitySpec",
+    "DollyStabilizedHeadSpec",
+    "SceneGripCraneSpec",
+    "MasterGripCraneManifest",
+    # PM-FEAT-074: Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Engine
+    "ScenicMaterialClassEnum",
+    "StageHvacModeEnum",
+    "SetConstructionClearanceEnum",
+    "ScenicPlatformLoadSpec",
+    "ScenicFlatFireSpec",
+    "StageHvacThermalSpec",
+    "SceneSetConstructionSpec",
+    "MasterSetConstructionManifest",
     "load_bible_from_json",
 ]
 

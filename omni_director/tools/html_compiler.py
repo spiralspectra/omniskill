@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.36.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.37.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -30,6 +30,19 @@ def _escape_js_template_literal(text: str) -> str:
     """Escapes backslashes, backticks, template interpolations, and closing script tags for safe JS template literals."""
     escaped = str(text).replace("\\", "\\\\").replace("`", "\\`").replace("$", "\\$")
     return re.sub(r"</(script)", r"<\/\1", escaped, flags=re.IGNORECASE)
+
+
+def _escape_json_for_script(payload: Any, indent: Optional[int] = None) -> str:
+    """Serializes JSON safely for embedding inside HTML <script> tags using single-pass regex."""
+    serialized = json.dumps(payload, indent=indent)
+    subs = {
+        "</": r"<\/",
+        "<!--": r"<\!--",
+        "-->": r"--\>",
+        "\u2028": r"\u2028",
+        "\u2029": r"\u2029",
+    }
+    return re.sub(r"</|<!--|-->|\u2028|\u2029", lambda m: subs[m.group(0)], serialized)
 
 
 def append_hud_toolbar_launcher(
@@ -367,6 +380,25 @@ def _inject_v236_toolbar_launchers(toolbar_html: str, v236_bundle: Dict[str, Any
         btn_id="btn-video-village-signal-animatic",
         button_html=str(v236_bundle.get("launcher_video_village_signal", "")),
         hotkey_label="[Shift+F9] Video Village",
+    )
+    return updated
+
+
+def _inject_v237_toolbar_launchers(toolbar_html: str, v237_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures Grip/Crane [Shift+F10] (Camera) and Set Build [Shift+F1] (Prep) launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="camera",
+        btn_id="btn-grip-crane-animatic",
+        button_html=str(v237_bundle.get("launcher_grip_crane", "")),
+        hotkey_label="[Shift+F10] Grip/Crane",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="prep",
+        btn_id="btn-set-construction-animatic",
+        button_html=str(v237_bundle.get("launcher_set_construction", "")),
+        hotkey_label="[Shift+F1] Set Build",
     )
     return updated
 
@@ -1200,9 +1232,10 @@ def compile_storyboard_html(
             r = s.speed_ramp
             r_fps = getattr(r, "peak_capture_fps", 120.0)
             r_mode = r.mode.value if hasattr(r.mode, "value") else str(r.mode)
+            r_mode_esc = _html_escape(str(r_mode), quote=True)
             speed_ramp_markers.append(
                 f'<div class="velocity-marker ramp-active" style="left:{pct_left:.1f}%;width:{pct_width:.1f}%;" '
-                f'title="Scene {s.scene_index} Speed Ramp: {r_fps:.0f}fps ({r_mode})">⚡ S{s.scene_index} {r_fps:.0f}fps</div>'
+                f'title="Scene {s.scene_index} Speed Ramp: {r_fps:.0f}fps ({r_mode_esc})">⚡ S{s.scene_index} {r_fps:.0f}fps</div>'
             )
         else:
             speed_ramp_markers.append(
@@ -1214,15 +1247,18 @@ def compile_storyboard_html(
 
     # Master BGM Sonic Card
     bgm = bible.master_bgm
-    bgm_stems_html = "".join([f'<span class="meta-tag">{s}</span>' for s in bgm.instrumentation])
-    escaped_lyria = bgm.lyria_prompt.replace('`', "'")
+    bgm_stems_html = "".join([f'<span class="meta-tag">{_html_escape(str(s), quote=True)}</span>' for s in bgm.instrumentation])
+    escaped_lyria = _html_escape(_escape_js_template_literal(str(bgm.lyria_prompt or "")), quote=True)
 
     # Master Lens & Virtual Production extraction for HUD and Modals (PM-FEAT-007, PM-FEAT-008)
     master_lens = getattr(bible, "master_lens_package", None)
     master_lens_text = "35mm Prime T2.8 · Full Frame 35mm"
     if master_lens:
         s_val = master_lens.sensor_format.value if hasattr(master_lens.sensor_format, "value") else str(master_lens.sensor_format)
-        master_lens_text = f"{master_lens.focal_length_mm}mm T{master_lens.aperture_t_stop} · {s_val} · {master_lens.anamorphic_squeeze}x Squeeze · {master_lens.lens_series}"
+        master_lens_text = _html_escape(
+            f"{master_lens.focal_length_mm}mm T{master_lens.aperture_t_stop} · {s_val} · {master_lens.anamorphic_squeeze}x Squeeze · {master_lens.lens_series}",
+            quote=True,
+        )
 
     master_vp = getattr(bible, "virtual_production", None)
     vp_stage_name = getattr(master_vp, "stage_name", "Artemis Volume Alpha") if master_vp else "Artemis Volume Alpha"
@@ -1237,7 +1273,16 @@ def compile_storyboard_html(
     if master_vp and getattr(master_vp, "dmx_fixtures", None):
         for fix in master_vp.dmx_fixtures:
             k_temp = getattr(fix, "color_temp_kelvin", getattr(fix, "color_temperature_k", 5600))
-            dmx_rows.append(f'<div class="vp-dmx-row"><span class="dmx-id">{fix.fixture_id}</span> <span class="dmx-type">{fix.fixture_type}</span> <span class="dmx-addr">Ch {fix.dmx_universe}.{fix.dmx_channel_start:03d}</span> <span class="dmx-temp">{k_temp}K</span></div>')
+            fix_id_esc = _html_escape(str(fix.fixture_id), quote=True)
+            fix_type_esc = _html_escape(str(fix.fixture_type), quote=True)
+            fix_univ_esc = _html_escape(str(fix.dmx_universe), quote=True)
+            k_temp_esc = _html_escape(str(k_temp), quote=True)
+            dmx_rows.append(
+                f'<div class="vp-dmx-row"><span class="dmx-id">{fix_id_esc}</span> '
+                f'<span class="dmx-type">{fix_type_esc}</span> '
+                f'<span class="dmx-addr">Ch {fix_univ_esc}.{int(fix.dmx_channel_start):03d}</span> '
+                f'<span class="dmx-temp">{k_temp_esc}K</span></div>'
+            )
     vp_dmx_rows_html = "".join(dmx_rows) if dmx_rows else '<div class="vp-dmx-row" style="color: var(--text-dim);">No DMX fixtures mapped.</div>'
 
     vp_schematic_svg = """<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" class="vp-schematic-svg">
@@ -1255,7 +1300,7 @@ def compile_storyboard_html(
     # Master Motion Control (MoCo) Rig Spec (PM-FEAT-009)
     master_moco = getattr(bible, "master_moco_rig", None)
     moco_rig_type = master_moco.rig_type.value if master_moco and hasattr(master_moco.rig_type, "value") else (str(master_moco.rig_type) if master_moco else "bolt_cinebot")
-    moco_rig_name = moco_rig_type.replace("_", " ").title()
+    moco_rig_name = _html_escape(moco_rig_type.replace("_", " ").title(), quote=True)
     moco_max_vel = getattr(master_moco, "max_velocity_mps", 4.5) if master_moco else 4.5
     moco_track_len = getattr(master_moco, "track_length_meters", 6.0) if master_moco else 6.0
     moco_payload = getattr(master_moco, "payload_kg", 15.0) if master_moco else 15.0
@@ -1315,8 +1360,8 @@ def compile_storyboard_html(
     master_lens = getattr(bible, "master_lens_package", None)
     dof_focal_mm = getattr(master_lens, "focal_length_mm", 35) if master_lens else 35
     dof_t_stop = getattr(master_lens, "aperture_t_stop", 2.8) if master_lens else 2.8
-    dof_lens_series = getattr(master_lens, "lens_series", "Cooke S4/i Prime") if master_lens else "Cooke S4/i Prime"
-    dof_bokeh_label = getattr(master_lens, "bokeh_characteristic", "9-blade nonagonal buttery falloff") if master_lens else "9-blade nonagonal buttery falloff"
+    dof_lens_series = _html_escape(str(getattr(master_lens, "lens_series", "Cooke S4/i Prime") if master_lens else "Cooke S4/i Prime"), quote=True)
+    dof_bokeh_label = _html_escape(str(getattr(master_lens, "bokeh_characteristic", "9-blade nonagonal buttery falloff") if master_lens else "9-blade nonagonal buttery falloff"), quote=True)
     dof_subject_dist = 2.5
 
     # Master Color Look & 3D LUT Calibration (PM-FEAT-012)
@@ -1326,18 +1371,18 @@ def compile_storyboard_html(
     lut_film_profile = "Kodak Vision3 5219 / 500T"
     if lut_spec:
         lut_dim_val = lut_spec.grid_dimension.value if hasattr(lut_spec.grid_dimension, "value") else str(lut_spec.grid_dimension)
-        lut_grid_dim = f"{lut_dim_val}x{lut_dim_val}x{lut_dim_val}"
+        lut_grid_dim = _html_escape(f"{lut_dim_val}x{lut_dim_val}x{lut_dim_val}", quote=True)
     if master_color and hasattr(master_color.look_preset, "value"):
         preset_clean = master_color.look_preset.value.replace("_", " ").title()
-        lut_film_profile = f"{preset_clean} Profile"
+        lut_film_profile = _html_escape(f"{preset_clean} Profile", quote=True)
 
     # Master Spatial Audio & Acoustic Simulation (PM-FEAT-013)
     master_spatial = getattr(bible, "master_spatial_audio", None)
     if master_spatial is None:
         from omni_director.tools.spatial_audio import synthesize_default_spatial_audio
         master_spatial = synthesize_default_spatial_audio(bible)
-    spatial_bed_str = master_spatial.bed_format.value if hasattr(master_spatial.bed_format, "value") else str(master_spatial.bed_format)
-    spatial_room_name = master_spatial.acoustic_room.room_name if master_spatial.acoustic_room else "Studio Soundstage"
+    spatial_bed_str = _html_escape(str(master_spatial.bed_format.value if hasattr(master_spatial.bed_format, "value") else master_spatial.bed_format), quote=True)
+    spatial_room_name = _html_escape(str(master_spatial.acoustic_room.room_name if master_spatial.acoustic_room else "Studio Soundstage"), quote=True)
     spatial_rt60_val = f"{master_spatial.acoustic_room.rt60_seconds:.2f}s" if master_spatial.acoustic_room else "0.45s"
     spatial_eyring_val = f"{master_spatial.acoustic_room.eyring_rt60_seconds:.2f}s" if (master_spatial.acoustic_room and master_spatial.acoustic_room.eyring_rt60_seconds) else "0.41s"
 
@@ -1348,7 +1393,7 @@ def compile_storyboard_html(
         master_vfx = synthesize_default_vfx_manifest(bible)
     vfx_pass_count = len(master_vfx.render_passes)
     vfx_crypto_count = len(master_vfx.cryptomatte.matte_entries) if master_vfx.cryptomatte else 0
-    vfx_format_label = f"{master_vfx.channel_format.upper()} ({vfx_pass_count} channels)"
+    vfx_format_label = _html_escape(f"{master_vfx.channel_format.upper()} ({vfx_pass_count} channels)", quote=True)
 
     # Master HDR Metadata Spec (PM-FEAT-015)
     master_hdr = getattr(bible, "master_hdr_spec", None)
@@ -1356,15 +1401,15 @@ def compile_storyboard_html(
         from omni_director.presets import get_domain_hdr_spec
         domain = getattr(bible, "domain_archetype", "kinetic_action")
         master_hdr = get_domain_hdr_spec(domain)
-    hdr_standard = master_hdr.standard.value if hasattr(master_hdr.standard, "value") else str(master_hdr.standard)
-    hdr_color_space = master_hdr.color_space.value if hasattr(master_hdr.color_space, "value") else str(master_hdr.color_space)
-    hdr_transfer_fn = master_hdr.transfer_function.value if hasattr(master_hdr.transfer_function, "value") else str(master_hdr.transfer_function)
+    hdr_standard = _html_escape(str(master_hdr.standard.value if hasattr(master_hdr.standard, "value") else master_hdr.standard), quote=True)
+    hdr_color_space = _html_escape(str(master_hdr.color_space.value if hasattr(master_hdr.color_space, "value") else master_hdr.color_space), quote=True)
+    hdr_transfer_fn = _html_escape(str(master_hdr.transfer_function.value if hasattr(master_hdr.transfer_function, "value") else master_hdr.transfer_function), quote=True)
     hdr_peak_nits = master_hdr.peak_luminance_nits
     hdr_max_cll = master_hdr.max_cll_nits
     hdr_max_fall = master_hdr.max_fall_nits
-    hdr_tone_map = master_hdr.tone_mapping_operator
-    hdr_disp_name = master_hdr.mastering_display.display_name if master_hdr.mastering_display else "Reference Mastering Display"
-    hdr_disp_primaries = master_hdr.mastering_display.color_primaries if master_hdr.mastering_display else "BT.2020"
+    hdr_tone_map = _html_escape(str(master_hdr.tone_mapping_operator), quote=True)
+    hdr_disp_name = _html_escape(str(master_hdr.mastering_display.display_name if master_hdr.mastering_display else "Reference Mastering Display"), quote=True)
+    hdr_disp_primaries = _html_escape(str(master_hdr.mastering_display.color_primaries if master_hdr.mastering_display else "BT.2020"), quote=True)
 
     # Master Stripboard Production Schedule (PM-FEAT-016)
     master_stripboard = getattr(bible, "master_stripboard_schedule", None)
@@ -1402,14 +1447,14 @@ def compile_storyboard_html(
         else:
             color_cls = "strip-yellow"
         eighths_str = f"{s.page_eighths}/8" if s.page_eighths < 8 else f"{s.page_eighths // 8} {s.page_eighths % 8}/8"
-        cast_str = ",".join(str(c) for c in (s.cast_ids or [])) or "-"
+        cast_str = _html_escape(",".join(str(c) for c in (s.cast_ids or [])) or "-", quote=True)
         strips_html_parts.append(
             f'<div class="strip-item {color_cls}">'
-            f'<span>SCENE {s.scene_number}</span>'
-            f'<span>{s.int_ext} / {s.day_night}</span>'
+            f'<span>SCENE {_html_escape(str(s.scene_number), quote=True)}</span>'
+            f'<span>{_html_escape(str(s.int_ext), quote=True)} / {_html_escape(str(s.day_night), quote=True)}</span>'
             f'<span>{eighths_str} pgs</span>'
-            f'<span>{s.location}</span>'
-            f'<span>DAY {s.shoot_day}</span>'
+            f'<span>{_html_escape(str(s.location), quote=True)}</span>'
+            f'<span>DAY {_html_escape(str(s.shoot_day), quote=True)}</span>'
             f'<span>CAST: {cast_str}</span>'
             f'</div>'
         )
@@ -1426,17 +1471,18 @@ def compile_storyboard_html(
     for r in master_stripboard.dood_matrix:
         day_cells = []
         for d in range(1, master_stripboard.total_shoot_days + 1):
-            st = r.daily_status.get(d, "I")
-            st_cls = f"dood-{st.lower()}"
-            day_cells.append(f'<td><span class="dood-status-pill {st_cls}">{st}</span></td>')
+            st = str(r.daily_status.get(d, "I"))
+            st_cls_token = re.sub(r"[^a-z0-9_-]", "", st.lower()) or "i"
+            st_cls = f"dood-{st_cls_token}"
+            day_cells.append(f'<td><span class="dood-status-pill {st_cls}">{_html_escape(st, quote=True)}</span></td>')
         day_cells_html = "".join(day_cells)
         sag_badge = '<span class="sag-compliant-badge">✓ 12h Rest OK</span>' if r.sag_aftra_compliant else '<span class="sag-violation-badge">⚠️ SAG Turnaround Violation</span>'
         dood_rows_parts.append(
             f'<tr>'
-            f'<td><strong>{r.cast_id}</strong></td>'
-            f'<td>{r.character_name} <span style="color: var(--text-dim);">({r.actor_name})</span></td>'
+            f'<td><strong>{_html_escape(str(r.cast_id), quote=True)}</strong></td>'
+            f'<td>{_html_escape(str(r.character_name), quote=True)} <span style="color: var(--text-dim);">({_html_escape(str(r.actor_name), quote=True)})</span></td>'
             f'{day_cells_html}'
-            f'<td>{r.total_work_days} d</td>'
+            f'<td>{_html_escape(str(r.total_work_days), quote=True)} d</td>'
             f'<td>{sag_badge}</td>'
             f'</tr>'
         )
@@ -1465,10 +1511,10 @@ def compile_storyboard_html(
         domain = getattr(bible, "domain_archetype", "kinetic_action")
         master_film = get_domain_film_emulation_spec(domain)
 
-    film_stock_name = master_film.stock_name
-    film_stock_code = master_film.stock_code
-    film_manufacturer = master_film.manufacturer.value if hasattr(master_film.manufacturer, "value") else str(master_film.manufacturer)
-    film_gauge = master_film.gauge.value if hasattr(master_film.gauge, "value") else str(master_film.gauge)
+    film_stock_name = _html_escape(str(master_film.stock_name), quote=True)
+    film_stock_code = _html_escape(str(master_film.stock_code), quote=True)
+    film_manufacturer = _html_escape(str(master_film.manufacturer.value if hasattr(master_film.manufacturer, "value") else master_film.manufacturer), quote=True)
+    film_gauge = _html_escape(str(master_film.gauge.value if hasattr(master_film.gauge, "value") else master_film.gauge), quote=True)
     film_iso = master_film.iso_rating
     film_temp_k = master_film.color_temp_k
     film_push_pull = master_film.push_pull_stops
@@ -1479,7 +1525,7 @@ def compile_storyboard_html(
     film_rem_jet = master_film.halation.rem_jet_opacity
     film_lateral_drift = master_film.gate_weave.lateral_drift_microns
     film_vertical_judder = master_film.gate_weave.vertical_judder_microns
-    film_reg_pin = master_film.gate_weave.registration_pin_type
+    film_reg_pin = _html_escape(str(master_film.gate_weave.registration_pin_type), quote=True)
 
     # Master Clapper Slate Spec (PM-FEAT-018)
     master_slate = getattr(bible, "master_slate_spec", None)
@@ -1493,15 +1539,15 @@ def compile_storyboard_html(
     slate_take_num = slate_first.take_number if slate_first else 1
     slate_scene_default = f"{slate_scene_num:02d}"
     slate_take_default = f"{slate_take_num:02d}"
-    slate_cam_roll = slate_first.camera_roll if slate_first else "A01"
-    slate_snd_roll = slate_first.sound_roll if slate_first else "SR01"
+    slate_cam_roll = _html_escape(str(slate_first.camera_roll if slate_first else "A01"), quote=True)
+    slate_snd_roll = _html_escape(str(slate_first.sound_roll if slate_first else "SR01"), quote=True)
     slate_camera_roll = slate_cam_roll
     slate_sound_roll = slate_snd_roll
     slate_fps = slate_first.fps if slate_first else 24.0
-    slate_day_night = slate_first.day_night if slate_first else "DAY"
-    slate_int_ext = slate_first.int_ext if slate_first else "INT"
-    slate_director = slate_first.director or getattr(master_slate, "director", "Director") or "Director"
-    slate_dp = slate_first.dp or getattr(master_slate, "dp", "Cinematographer") or "Cinematographer"
+    slate_day_night = _html_escape(str(slate_first.day_night if slate_first else "DAY"), quote=True)
+    slate_int_ext = _html_escape(str(slate_first.int_ext if slate_first else "INT"), quote=True)
+    slate_director = _html_escape(str(slate_first.director or getattr(master_slate, "director", "Director") or "Director"), quote=True)
+    slate_dp = _html_escape(str(slate_first.dp or getattr(master_slate, "dp", "Cinematographer") or "Cinematographer"), quote=True)
 
     film_dctl_escaped = _escape_js_template_literal(generate_davinci_dctl_shader(master_film))
     film_ale_escaped = _escape_js_template_literal(generate_film_stock_ale(bible))
@@ -1550,13 +1596,14 @@ def compile_storyboard_html(
         domain = getattr(bible, "domain_archetype", "kinetic_action")
         master_drone = get_domain_drone_spec(domain)
 
-    drone_aircraft = getattr(master_drone, "aircraft_model", "Freefly Alta X / DJI Inspire 3")
-    drone_pic = getattr(master_drone, "pilot_in_command", "FAA Part 107 Remote PIC")
-    drone_faa_reg = getattr(master_drone, "faa_registration", "FA39A84BZ1")
-    drone_rig_type = getattr(master_drone, "drone_rig", "heavy_lift_octocopter")
-    if hasattr(drone_rig_type, "value"):
-        drone_rig_type = drone_rig_type.value
-    drone_pattern = getattr(master_drone, "flight_pattern", "orbital_hyperlapse")
+    drone_aircraft = _html_escape(str(getattr(master_drone, "aircraft_model", "Freefly Alta X / DJI Inspire 3")), quote=True)
+    drone_pic = _html_escape(str(getattr(master_drone, "pilot_in_command", "FAA Part 107 Remote PIC")), quote=True)
+    drone_faa_reg = _html_escape(str(getattr(master_drone, "faa_registration", "FA39A84BZ1")), quote=True)
+    drone_rig_type_raw = getattr(master_drone, "drone_rig", "heavy_lift_octocopter")
+    if hasattr(drone_rig_type_raw, "value"):
+        drone_rig_type_raw = drone_rig_type_raw.value
+    drone_rig_type = _html_escape(str(drone_rig_type_raw), quote=True)
+    drone_pattern = _html_escape(str(getattr(master_drone, "flight_pattern", "orbital_hyperlapse")), quote=True)
     drone_min_alt = float(getattr(master_drone, "min_altitude_agl_m", 15.0))
     drone_max_alt = float(getattr(master_drone, "max_altitude_agl_m", getattr(master_drone, "max_altitude_m_agl", 85.0)))
     drone_distance = float(getattr(master_drone, "total_distance_m", 420.0))
@@ -1566,9 +1613,10 @@ def compile_storyboard_html(
     solar_spec = getattr(master_drone, "solar_ephemeris", None)
     drone_solar_azimuth = float(getattr(solar_spec, "solar_azimuth_deg", 180.0)) if solar_spec else 180.0
     drone_solar_altitude = float(getattr(solar_spec, "solar_altitude_deg", getattr(solar_spec, "solar_elevation_deg", 22.5))) if solar_spec else 22.5
-    drone_solar_phase = getattr(solar_spec, "solar_phase", "golden_hour") if solar_spec else "golden_hour"
-    if hasattr(drone_solar_phase, "value"):
-        drone_solar_phase = drone_solar_phase.value
+    drone_solar_phase_raw = getattr(solar_spec, "solar_phase", "golden_hour") if solar_spec else "golden_hour"
+    if hasattr(drone_solar_phase_raw, "value"):
+        drone_solar_phase_raw = drone_solar_phase_raw.value
+    drone_solar_phase = _html_escape(str(drone_solar_phase_raw), quote=True)
     drone_cct = int(getattr(solar_spec, "color_temperature_kelvin", getattr(solar_spec, "cct_kelvin", 3200))) if solar_spec else 3200
 
     gimbal_spec = getattr(master_drone, "gimbal", None)
@@ -1612,9 +1660,9 @@ def compile_storyboard_html(
         badge_label = "✓ COMPLIANT" if is_comp else "⚠ WAIVER REQ"
         status_badge = f'<span class="drone-compliance-badge {badge_cls}">{badge_label}</span>'
         drone_waypoints_rows.append(
-            f"<tr><td><strong>{w_id}</strong></td><td>{w_lat:.6f}, {w_lon:.6f}</td><td>{w_alt:.1f} m AGL</td><td>{w_speed:.1f} m/s</td><td>{status_badge}</td></tr>"
+            f"<tr><td><strong>{_html_escape(str(w_id), quote=True)}</strong></td><td>{w_lat:.6f}, {w_lon:.6f}</td><td>{w_alt:.1f} m AGL</td><td>{w_speed:.1f} m/s</td><td>{status_badge}</td></tr>"
         )
-    drone_waypoints_json = re.sub(r"</(script)", r"<\/\1", json.dumps(drone_waypoints_data), flags=re.IGNORECASE)
+    drone_waypoints_json = _escape_json_for_script(drone_waypoints_data)
     drone_waypoints_tbody = "".join(drone_waypoints_rows)
 
     # Master AICP Commercial Production Bid Spec (PM-FEAT-020)
@@ -1696,11 +1744,11 @@ def compile_storyboard_html(
                 for item in s_items
             )
             for item in s_items:
-                acct = getattr(item, "account_number", None) or getattr(item, "account_code", f"{s_code}-01")
-                desc = getattr(item, "description", "")
+                acct = _html_escape(str(getattr(item, "account_number", None) or getattr(item, "account_code", f"{s_code}-01")), quote=True)
+                desc = _html_escape(str(getattr(item, "description", "")), quote=True)
                 rate = float(getattr(item, "unit_rate_usd", 0.0) or getattr(item, "rate", 0.0))
                 qty = float(getattr(item, "units_count", 0.0) or getattr(item, "days_or_qty", 1.0))
-                unit = getattr(item, "rate_basis", None) or getattr(item, "unit", "days")
+                unit = _html_escape(str(getattr(item, "rate_basis", None) or getattr(item, "unit", "days")), quote=True)
                 sub = float(getattr(item, "total_cost_usd", 0.0) or getattr(item, "total", 0.0) or getattr(item, "subtotal", rate * qty))
                 s_rows.append(f"<tr><td><code>{acct}</code></td><td>{desc}</td><td>${rate:,.2f}</td><td>{qty:g} {unit}</td><td style=\"text-align:right;\"><strong>${sub:,.2f}</strong></td></tr>")
         elif s_code == "N" and (aicp_production_fee > 0.0 or aicp_contingency > 0.0):
@@ -1718,7 +1766,7 @@ def compile_storyboard_html(
         aicp_accordion_list.append(f"""
         <details class="aicp-sec-details"{is_open}>
           <summary class="aicp-sec-summary">
-            <span><strong>[{s_code}] {s_name}</strong></span>
+            <span><strong>[{_html_escape(str(s_code), quote=True)}] {_html_escape(str(s_name), quote=True)}</strong></span>
             <span class="aicp-sec-total">${s_subtotal:,.2f}</span>
           </summary>
           <div class="aicp-sec-table-wrap">
@@ -1946,7 +1994,7 @@ def compile_storyboard_html(
             "red_flash": bool(pse.red_saturation_flash_detected),
             "verdict": str(v_s),
         })
-    qc_pse_json = re.sub(r"</(script)", r"<\/\1", json.dumps(qc_pse_payload), flags=re.IGNORECASE)
+    qc_pse_json = _escape_json_for_script(qc_pse_payload)
 
     qc_clearance_rows: List[str] = []
     for rec in getattr(master_qc, "clearance_records", []):
@@ -1998,6 +2046,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v234 import build_v234_hud_assets
     from omni_director.tools.html_hud_v235 import build_v235_hud_assets
     from omni_director.tools.html_hud_v236 import build_v236_hud_assets
+    from omni_director.tools.html_hud_v237 import build_v237_hud_assets
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -2173,10 +2222,15 @@ def compile_storyboard_html(
     v236_css = v236_bundle.get("css", "")
     v236_modals_html = v236_bundle.get("modals_html", "")
     v236_js = v236_bundle.get("js", "")
-    
+
+    v237_bundle = build_v237_hud_assets(bible)
+    v212_toolbar_html = _inject_v237_toolbar_launchers(v212_toolbar_html, v237_bundle)
+    v237_css = v237_bundle.get("css", "")
+    v237_modals_html = v237_bundle.get("modals_html", "")
+    v237_js = v237_bundle.get("js", "")
 
     # Serialize bible for client-side export
-    bible_json_escaped = re.sub(r"</(script)", r"<\/\1", json.dumps(bible.model_dump(), indent=2), flags=re.IGNORECASE)
+    bible_json_escaped = _escape_json_for_script(bible.model_dump(), indent=2)
     project_title_esc = _html_escape(str(bible.project_title))
     project_download_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(bible.project_title).lower()).strip("_") or "omni_production"
 
@@ -5771,6 +5825,7 @@ def compile_storyboard_html(
     {v234_css}
     {v235_css}
     {v236_css}
+    {v237_css}
   </style>
 </head>
 <body>
@@ -7392,6 +7447,7 @@ def compile_storyboard_html(
 {v234_modals_html}
 {v235_modals_html}
 {v236_modals_html}
+{v237_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -7406,10 +7462,10 @@ def compile_storyboard_html(
       <section class="sonic-card" role="region" aria-label="Master BGM Sonic Blueprint">
         <div class="col-heading">MASTER BGM BLUEPRINT</div>
         <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 6px;">
-          {bgm.track_title}
+          {_html_escape(str(bgm.track_title), quote=True)}
         </div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan-telemetry); margin-bottom: 12px;">
-          {bgm.tempo_bpm} BPM | {bgm.key_signature} | {bgm.genre_style}
+          {_html_escape(str(bgm.tempo_bpm), quote=True)} BPM | {_html_escape(str(bgm.key_signature), quote=True)} | {_html_escape(str(bgm.genre_style), quote=True)}
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
           {bgm_stems_html}
@@ -10052,6 +10108,7 @@ def compile_storyboard_html(
     {v234_js}
     {v235_js}
     {v236_js}
+    {v237_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       let closedAny = false;
@@ -10086,6 +10143,10 @@ def compile_storyboard_html(
       }}
       if (!regIds.has('modal-high-speed-tabletop') && !regIds.has('modal-video-village-signal') && typeof isV236HUDOpen === 'function' && isV236HUDOpen() && typeof closeAllV236HUDs === 'function') {{
         closeAllV236HUDs(exceptKey, shouldRestore);
+        closedAny = true;
+      }}
+      if (!regIds.has('modal-grip-crane-rigging') && !regIds.has('modal-set-construction-scenic') && typeof isV237HUDOpen === 'function' && isV237HUDOpen() && typeof closeAllV237HUDs === 'function') {{
+        closeAllV237HUDs(exceptKey, shouldRestore);
         closedAny = true;
       }}
       return closedAny;
@@ -10144,8 +10205,9 @@ def compile_storyboard_html(
       const v234Open = (typeof isV234HudOpen === 'function') && isV234HudOpen();
       const v235Open = (typeof isV235HudOpen === 'function') && isV235HudOpen();
       const v236Open = (typeof isV236HUDOpen === 'function') && isV236HUDOpen();
+      const v237Open = (typeof isV237HUDOpen === 'function') && isV237HUDOpen();
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || v236Open || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || v236Open || v237Open || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -10258,11 +10320,13 @@ def compile_storyboard_html(
         || (typeof isV234HudOpen === 'function' && isV234HudOpen())
         || (typeof isV235HudOpen === 'function' && isV235HudOpen())
         || (typeof isV236HUDOpen === 'function' && isV236HUDOpen())
+        || (typeof isV237HUDOpen === 'function' && isV237HUDOpen())
       );
     }}
     window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
 
     window.__OMNI_HOTKEY_REGISTRY__ = window.__OMNI_HOTKEY_REGISTRY__ || [
+      {{ key: 'F1', shiftKey: true, label: 'Set Construction, Stage Build & Scenic Rigging HUD', fn: 'toggleV237SetConstructionHUD' }},
       {{ key: 'F2', shiftKey: false, label: 'Packshot Lookdev', fn: 'toggleV230PackshotLookdevHUD' }},
       {{ key: 'F2', shiftKey: true, label: 'Picture Car / Moto Prep', fn: 'toggleV233PictureCarHUD' }},
       {{ key: 'F3', shiftKey: false, label: 'Storyboard Layer Stack', fn: 'toggleV232StoryboardLayersHUD' }},
@@ -10278,7 +10342,8 @@ def compile_storyboard_html(
       {{ key: 'F8', shiftKey: true, label: 'Motion Capture Volume & Retargeting QA HUD', fn: 'toggleV235MocapVolumeHUD' }},
       {{ key: 'F9', shiftKey: false, label: 'Crew Payroll / Union Overtime', fn: 'toggleV229CrewPayrollHUD' }},
       {{ key: 'F9', shiftKey: true, label: 'DIT Live-Grade Video Village & Signal Routing HUD', fn: 'toggleV236VideoVillageSignalHUD' }},
-      {{ key: 'F10', shiftKey: false, label: 'Post-Production CPM Critical Path', fn: 'toggleV232PostScheduleCpmHUD' }}
+      {{ key: 'F10', shiftKey: false, label: 'Post-Production CPM Critical Path', fn: 'toggleV232PostScheduleCpmHUD' }},
+      {{ key: 'F10', shiftKey: true, label: 'Grip Rigging, Camera Crane & Technocrane Load HUD', fn: 'toggleV237GripCraneHUD' }}
     ];
 
     window.registerHudHotkey = function(entry) {{
@@ -10355,7 +10420,13 @@ def compile_storyboard_html(
       const tag = activeEl && activeEl.tagName ? activeEl.tagName.toLowerCase() : '';
       const activeRole = activeEl && activeEl.getAttribute ? (activeEl.getAttribute('role') || '').toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (activeEl && activeEl.isContentEditable)) return;
-      if (e.key === 'F2') {{
+      if (e.key === 'F1') {{
+        if (!e.ctrlKey && !e.altKey && !e.metaKey && e.shiftKey) {{
+          e.preventDefault();
+          if (typeof toggleV237SetConstructionHUD === 'function') toggleV237SetConstructionHUD();
+        }}
+        return;
+      }} else if (e.key === 'F2') {{
         if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
           e.preventDefault();
           if (e.shiftKey) {{
@@ -10431,9 +10502,15 @@ def compile_storyboard_html(
           }}
         }}
         return;
-      }} else if (e.key === 'F10' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {{
-        e.preventDefault();
-        if (typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD();
+      }} else if (e.key === 'F10') {{
+        if (!e.ctrlKey && !e.altKey && !e.metaKey) {{
+          e.preventDefault();
+          if (e.shiftKey) {{
+            if (typeof toggleV237GripCraneHUD === 'function') toggleV237GripCraneHUD();
+          }} else {{
+            if (typeof toggleV232PostScheduleCpmHUD === 'function') toggleV232PostScheduleCpmHUD();
+          }}
+        }}
         return;
       }}
       const _activeModalOpen = Boolean(
@@ -10446,6 +10523,7 @@ def compile_storyboard_html(
         || (typeof isV234HudOpen === 'function' && isV234HudOpen())
         || (typeof isV235HudOpen === 'function' && isV235HudOpen())
         || (typeof isV236HUDOpen === 'function' && isV236HUDOpen())
+        || (typeof isV237HUDOpen === 'function' && isV237HUDOpen())
         || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some(function(m) {{ return m && ((typeof m.isOpen === 'function' && m.isOpen()) || (typeof m.isOpenFn === 'function' && m.isOpenFn())); }}))
       );
       if (_activeModalOpen) return;
@@ -10553,6 +10631,7 @@ def compile_storyboard_html(
       if (typeof initV234HUDs === 'function') initV234HUDs();
       if (typeof initV235HUDs === 'function') initV235HUDs();
       if (typeof initV236HUDs === 'function') initV236HUDs();
+      if (typeof initV237HUDs === 'function') initV237HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

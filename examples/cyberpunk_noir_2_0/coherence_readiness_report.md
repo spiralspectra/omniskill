@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `fdbd55bb89c256b3ffabe61d9e416a0ad8bfa9dbafec24b51dfd65db8cdbf89b`
+- **OTIO SHA-256**: `bf00e81a2f56c5cf3ddf540ac6cc65cd085c1e2f379c0f20a96b48b6eaff623a`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 37 | 240 |
+| `V1_Picture_Master` | Video | 2 | 39 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 3 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 31-Pair Cross-Department Coherence Matrix
+## 33-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 4.0mm / 0.0T | <= 8.0mm / <= 1.4T | None |
@@ -53,3 +53,5 @@
 | `CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC` | `mocap_volume_vs_digital_double` | `PASS` | cleared=True, fps=120, rmse=0.1372mm, skate=0.3638mm/f, torque=0.5668Nm, consent=True | mocap_capture_cleared=True, fps%24==0 (>=120 Mode B), rmse<=0.35mm (Mode B)/0.50mm (Mode A), skate<=1.0mm/f (Mode B)/2.0mm/f (Mode A), hmc_torque<=1.25Nm, all_biometric_consents_verified=True | None |
 | `CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD` | `high_speed_vs_lighting_offload` | `PASS` | cleared=True, peak_fps=500, flicker=0.35%, temp=+0.07C, offload=33.2GB | high_speed_cleared=True, flicker<=1.0% (Mode B)/3.0% (Mode A), RAM>=1.25x burst or sustained stream, thermal rise <= safe cap (cumulative in Mode B) | None |
 | `CHK-31-VIDEO-VILLAGE-GENLOCK-HDR` | `video_village_vs_genlock_hdr` | `PASS` | cleared=True, links=6, sdi_loss=16.6dB, st2110=0.0%, lat=18.0ms, dE=1.60 | video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated | None |
+| `CHK-32-GRIP-CRANE-METEO-STAGE` | `grip_crane_vs_meteo_stage_load` | `PASS` | cleared=True, tip_sf=4.68x, gnd=22.3kPa, sag=2.69mm, tr=0.078 | grip_crane_cleared=True, tip_sf>=2.5x(B)/2.0x(A), sag<=8mm(B)/15mm(A), floor<=80%(B)/95%(A), Tr<=0.20(B)/0.35(A), wind<=18.0m/s | None |
+| `CHK-33-SCENIC-HVAC-POWER-SAFETY` | `set_construction_vs_power_hvac_safety` | `PASS` | cleared=True, struct_sf=3.77x, defl=L/2261, hvac=45.0TR, noise=23.0dBA, nfpa701=True | set_construction_cleared=True, L/d>=480(B)/360(A), SF>=3.0(B)/2.5(A), NFPA 701 Class-A & lane>=1.22m, HVAC>=1.15x TR, noise<=26dBA(B)/32dBA(A) | None |

@@ -33,6 +33,8 @@ coherence gate evaluating 31 production contract pairs without external runtime 
 29. Motion Capture Volume Calibration & Skeletal Retargeting vs Volumetric Digital Double & C2PA Consent (`mocap_volume_vs_digital_double`)
 30. High-Speed Tabletop Cinematography & Macro Bellows Optics vs Lighting Power/DMX & DIT Offload (`high_speed_vs_lighting_offload`)
 31. Video Village Signal Topology & Reference Monitor Calibration vs RF Genlock/PTP & HDR Mastering (`video_village_vs_genlock_hdr`)
+32. Precision Grip, Telescoping Crane & Stabilized Head vs Meteorological Wind & OpenUSD Stage Clearance (`grip_crane_vs_meteo_stage_load`)
+33. Scenic Construction, Platform/Flat Loads, NFPA 701 Fire & Stage HVAC vs Power/DMX, Location Acoustics & Safety JSA (`set_construction_vs_power_hvac_safety`)
 """
 
 from __future__ import annotations
@@ -98,8 +100,11 @@ from omni_director.tools.rights_claims_clearance import (
 from omni_director.tools.vfx_turnover import format_vfx_turnover_token
 
 
+_MODE_B_ONER_RE = re.compile(r"\bONER\b")
+
+
 def _is_mode_b(bible_or_mode: Any) -> bool:
-    """Strict Mode B detector avoiding substring false positives (e.g. 'hybrid', 'storyboard_mode_a')."""
+    """Strict Mode B detector avoiding substring false positives (e.g. 'hybrid', 'OWNER', 'TONER')."""
     mode = getattr(bible_or_mode, "storytelling_mode", bible_or_mode)
     if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
         return True
@@ -110,8 +115,61 @@ def _is_mode_b(bible_or_mode: Any) -> bool:
         or "MODE_B" in mode_str
         or "CONTINUOUS" in mode_str
         or "EXTENSION" in mode_str
-        or "ONER" in mode_str
+        or bool(_MODE_B_ONER_RE.search(mode_str))
     )
+
+
+def _v237_safe_float(val: Any, default: float = 0.0) -> Tuple[float, bool]:
+    """Fail-closed finite float parser rejecting None, bool, NaN, +/-Inf, and non-numeric strings."""
+    if val is None or isinstance(val, bool):
+        return default, False
+    try:
+        f = float(val)
+    except (TypeError, ValueError):
+        return default, False
+    if not math.isfinite(f):
+        return default, False
+    return f, True
+
+
+def _v237_safe_int(val: Any, default: int = 0) -> Tuple[int, bool]:
+    """Fail-closed whole integer parser rejecting None, bool, NaN, +/-Inf, and fractional floats."""
+    f, ok = _v237_safe_float(val, float(default))
+    if not ok or abs(f - round(f)) > 1e-6:
+        return default, False
+    return int(round(f)), True
+
+
+def _extract_max_meteo_wind_gust(bible: Any) -> float:
+    """Extracts peak wind gust (m/s) across master_meteorological_forecast and all scene meteorological specs."""
+    peak = 0.0
+    met_m = getattr(bible, "master_meteorological_forecast", None)
+    if met_m is not None:
+        v, ok = _v237_safe_float(getattr(met_m, "max_wind_gust_mps", None), 0.0)
+        if ok and v > peak:
+            peak = v
+        for m_sc in list(getattr(met_m, "scene_specs", None) or []):
+            mc = getattr(m_sc, "microclimate", None)
+            for src in (m_sc, mc):
+                if src is None:
+                    continue
+                for attr in ("wind_gust_mps", "max_wind_gust_mps", "wind_speed_mps"):
+                    vv, ok_v = _v237_safe_float(getattr(src, attr, None), 0.0)
+                    if ok_v and vv > peak:
+                        peak = vv
+    for sc in list(getattr(bible, "scenes", None) or []):
+        sc_met = getattr(sc, "meteorological_spec", None)
+        if sc_met is None:
+            continue
+        mc = getattr(sc_met, "microclimate", None)
+        for src in (sc_met, mc):
+            if src is None:
+                continue
+            for attr in ("wind_gust_mps", "max_wind_gust_mps", "wind_speed_mps"):
+                vv, ok_v = _v237_safe_float(getattr(src, attr, None), 0.0)
+                if ok_v and vv > peak:
+                    peak = vv
+    return peak
 
 
 OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
@@ -153,6 +211,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_mocap_capture",
     "master_high_speed_tabletop",
     "master_video_village",
+    "master_grip_crane",
+    "master_set_construction",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -184,6 +244,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "mocap_capture_spec",
     "high_speed_tabletop_spec",
     "video_village_spec",
+    "grip_crane_spec",
+    "set_construction_spec",
     "otio_sync_token",
 )
 
@@ -429,7 +491,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 31 cross-department coherence pairs (`CHK-01` through `CHK-31`) and returns structured check findings."""
+    """Evaluates all 33 cross-department coherence pairs (`CHK-01` through `CHK-33`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -3185,6 +3247,295 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 32. GRIP_CRANE_VS_METEO_STAGE_LOAD (CHK-32-GRIP-CRANE-METEO-STAGE)
+    gc_m = getattr(bible, "master_grip_crane", None)
+    gc_issues: List[str] = []
+    gc_measured = "not_configured"
+    gc_non_healable_wind = False
+    if gc_m is not None:
+        from omni_director.tools.grip_crane_rigging import (
+            MAX_SAFE_WIND_GUST_MPS,
+            audit_grip_crane_scene,
+        )
+
+        gc_mode_b = _is_mode_b(bible)
+        gc_cleared = bool(getattr(gc_m, "grip_crane_cleared", True))
+        if not gc_cleared:
+            gc_issues.append("master_grip_crane.grip_crane_cleared is False")
+        if not bool(getattr(gc_m, "all_stability_cleared", True)):
+            gc_issues.append("master_grip_crane.all_stability_cleared is False")
+        if not bool(getattr(gc_m, "all_heads_cleared", True)):
+            gc_issues.append("master_grip_crane.all_heads_cleared is False")
+        gc_holds, ok_gc_holds = _v237_safe_int(getattr(gc_m, "open_grip_holds", 0), 99)
+        if not ok_gc_holds or gc_holds != 0:
+            gc_issues.append(f"master_grip_crane.open_grip_holds={gc_holds if ok_gc_holds else 'invalid'}")
+
+        # Inspect BOTH master.scene_specs AND bible.scenes[*].grip_crane_spec (never mask master-only tampering)
+        gc_entries: List[Tuple[int, Any]] = []
+        seen_gc_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(gc_m, "scene_specs", None) or []), 1):
+            if sp is not None and id(sp) not in seen_gc_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_index", idx), idx)
+                gc_entries.append((s_num if ok_sn else idx, sp))
+                seen_gc_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_gc = getattr(sc, "grip_crane_spec", None)
+            if sc_gc is not None and id(sc_gc) not in seen_gc_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                gc_entries.append((s_num if ok_sn else idx, sc_gc))
+                seen_gc_ids.add(id(sc_gc))
+
+        met_m = getattr(bible, "master_meteorological_forecast", None)
+        met_max_gust = _extract_max_meteo_wind_gust(bible)
+        usd_m = getattr(bible, "master_usd_stage", None)
+        usd_col, ok_usd_col = _v237_safe_int(getattr(usd_m, "collision_violations_count", 0), 0) if usd_m is not None else (0, True)
+        if usd_m is not None and (
+            not bool(getattr(usd_m, "spatial_gate_passed", True))
+            or not ok_usd_col
+            or usd_col > 0
+        ):
+            gc_issues.append("master_usd_stage spatial collision gate failed for crane/dolly sweep envelope")
+
+        if not gc_entries:
+            gc_issues.append("master_grip_crane has zero scene_specs (fail-closed)")
+        else:
+            for s_idx, sp in gc_entries:
+                sp_copy = sp.model_copy(deep=True)
+                sp_ok, sp_viols = audit_grip_crane_scene(sp_copy, is_mode_b=gc_mode_b, bible=bible)
+                if not sp_ok:
+                    for v_msg in sp_viols:
+                        if v_msg not in gc_issues:
+                            gc_issues.append(v_msg)
+                b_wind, ok_bw = _v237_safe_float(getattr(getattr(sp, "boom_stability", None), "wind_gust_mps", None), 0.0)
+                if not ok_bw:
+                    gc_issues.append(f"Scene {s_idx} crane wind_gust_mps is invalid/non-finite")
+                    gc_non_healable_wind = True
+                else:
+                    if max(b_wind, met_max_gust) > MAX_SAFE_WIND_GUST_MPS:
+                        gc_non_healable_wind = True
+                    if met_m is not None and met_max_gust > b_wind + 1.0:
+                        gc_issues.append(
+                            f"Scene {s_idx} crane wind_gust_mps ({b_wind:.1f} m/s) under-reports "
+                            f"master_meteorological_forecast ({met_max_gust:.1f} m/s)"
+                        )
+
+        m_tip_sf, _ = _v237_safe_float(getattr(gc_m, "min_tip_over_safety_factor", 0.0), 0.0)
+        m_gnd, _ = _v237_safe_float(getattr(gc_m, "max_ground_bearing_kpa", 0.0), 0.0)
+        m_sag, _ = _v237_safe_float(getattr(gc_m, "max_boom_tip_sag_mm", 0.0), 0.0)
+        m_tr, _ = _v237_safe_float(getattr(gc_m, "max_vibration_transmissibility", 0.0), 0.0)
+        gc_measured = (
+            f"cleared={gc_cleared}, tip_sf={m_tip_sf:.2f}x, "
+            f"gnd={m_gnd:.1f}kPa, sag={m_sag:.2f}mm, tr={m_tr:.3f}"
+        )
+
+    gc_conflict = bool(gc_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-32-GRIP-CRANE-METEO-STAGE",
+            pair=CoherenceDomainPairEnum.GRIP_CRANE_VS_METEO_STAGE_LOAD,
+            status=CoherenceCheckStatusEnum.CONFLICT if gc_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_grip_crane (PM-FEAT-073)",
+            target_spec="master_meteorological_forecast / master_usd_stage",
+            delta_summary=(
+                "; ".join(gc_issues)
+                if gc_issues
+                else (
+                    "Grip/crane tip-over stability, cribbing bearing, boom sag & head transmissibility aligned with meteorology & USD stage"
+                    if gc_m
+                    else "No grip/crane manifest"
+                )
+            ),
+            measured_value=gc_measured,
+            expected_bound=(
+                "grip_crane_cleared=True, tip_sf>=2.5x(B)/2.0x(A), sag<=8mm(B)/15mm(A), "
+                "floor<=80%(B)/95%(A), Tr<=0.20(B)/0.35(A), wind<=18.0m/s"
+            ),
+            auto_reconcilable=not gc_non_healable_wind,
+            remediation_action=(
+                "Hold crane exterior ops until wind gusts drop <= 18.0 m/s (WEATHER_WIND_HOLD)"
+                if gc_non_healable_wind
+                else (
+                    "Sync live wind gusts, increase crane counterweight/cribbing pad area, stiffen boom EI, "
+                    "and retune gyro isolator outside [0.75, 1.35] resonance band"
+                    if gc_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
+    # 33. SET_CONSTRUCTION_VS_POWER_HVAC_SAFETY (CHK-33-SCENIC-HVAC-POWER-SAFETY)
+    sc_m = getattr(bible, "master_set_construction", None)
+    sc_issues: List[str] = []
+    sc_measured = "not_configured"
+    sc_non_healable_fire = False
+    if sc_m is not None:
+        from omni_director.schemas import ScenicMaterialClassEnum
+        from omni_director.tools.set_construction_scenic import (
+            MAX_NFPA701_CERT_AGE_DAYS,
+            MAX_NFPA701_FSI,
+            MAX_NFPA701_SDI,
+            MIN_HVAC_TR_MARGIN_RATIO,
+            _parse_strict_bool,
+            audit_set_construction_scene,
+            compute_stage_hvac_thermal_physics,
+        )
+
+        sc_mode_b = _is_mode_b(bible)
+        sc_cleared = bool(getattr(sc_m, "set_construction_cleared", True))
+        if not sc_cleared:
+            sc_issues.append("master_set_construction.set_construction_cleared is False")
+        if not bool(getattr(sc_m, "all_nfpa701_cleared", True)):
+            sc_issues.append("master_set_construction.all_nfpa701_cleared is False (FIRE_MARSHAL_NFPA701_HOLD)")
+        if not bool(getattr(sc_m, "all_hvac_cleared", True)):
+            sc_issues.append("master_set_construction.all_hvac_cleared is False")
+        sc_holds, ok_sc_holds = _v237_safe_int(getattr(sc_m, "open_construction_holds", 0), 99)
+        if not ok_sc_holds or sc_holds != 0:
+            sc_issues.append(f"master_set_construction.open_construction_holds={sc_holds if ok_sc_holds else 'invalid'}")
+
+        # Inspect BOTH master.scene_specs AND bible.scenes[*].set_construction_spec (never mask master-only tampering)
+        sc_entries: List[Tuple[int, Any]] = []
+        seen_sc_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(sc_m, "scene_specs", None) or []), 1):
+            if sp is not None and id(sp) not in seen_sc_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_index", idx), idx)
+                sc_entries.append((s_num if ok_sn else idx, sp))
+                seen_sc_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_set = getattr(sc, "set_construction_spec", None)
+            if sc_set is not None and id(sc_set) not in seen_sc_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                sc_entries.append((s_num if ok_sn else idx, sc_set))
+                seen_sc_ids.add(id(sc_set))
+
+        pwr_m = getattr(bible, "master_power_dmx", None)
+        pwr_by_sc: Dict[int, Any] = {}
+        if pwr_m is not None:
+            for i, ps in enumerate(list(getattr(pwr_m, "scene_specs", None) or []), 1):
+                p_idx, ok_pi = _v237_safe_int(getattr(ps, "scene_index", i), i)
+                pwr_by_sc[p_idx if ok_pi else i] = ps
+        loc_m = getattr(bible, "master_location_scout", None)
+        loc_ceiling_dba, ok_loc_c = _v237_safe_float(getattr(loc_m, "acoustic_ceiling_dba", 0.0), 0.0) if loc_m is not None else (0.0, False)
+        if not ok_loc_c:
+            loc_ceiling_dba = 0.0
+        saf_m = getattr(bible, "master_safety_risk", None)
+
+        if not sc_entries:
+            sc_issues.append("master_set_construction has zero scene_specs (fail-closed)")
+            sc_non_healable_fire = True
+        else:
+            for s_idx, sp in sc_entries:
+                sp_ok, sp_viols = audit_set_construction_scene(sp, is_mode_b=sc_mode_b, bible=bible)
+                if not sp_ok:
+                    for v_msg in sp_viols:
+                        if v_msg not in sc_issues:
+                            sc_issues.append(v_msg)
+                sp_flats = list(getattr(sp, "flats", None) or [])
+                if not sp_flats:
+                    sc_non_healable_fire = True
+                for fl in sp_flats:
+                    fl_cert = _parse_strict_bool(getattr(fl, "nfpa701_certified", False), default=False)
+                    fl_mat = getattr(fl, "material_class", None)
+                    fl_fsi, ok_fsi = _v237_safe_int(getattr(fl, "flame_spread_index", None), -1)
+                    fl_sdi, ok_sdi = _v237_safe_int(getattr(fl, "smoke_developed_index", None), -1)
+                    fl_age, ok_age = _v237_safe_int(getattr(fl, "cert_age_days", None), -1)
+                    if (
+                        not fl_cert
+                        or fl_mat is None
+                        or fl_mat == ScenicMaterialClassEnum.UNTREATED_RAW_FOAM_FABRIC
+                        or not ok_fsi
+                        or fl_fsi < 0
+                        or fl_fsi > MAX_NFPA701_FSI
+                        or not ok_sdi
+                        or fl_sdi < 0
+                        or fl_sdi > MAX_NFPA701_SDI
+                        or not ok_age
+                        or fl_age < 0
+                        or fl_age > MAX_NFPA701_CERT_AGE_DAYS
+                    ):
+                        sc_non_healable_fire = True
+                hv = getattr(sp, "hvac_thermal", None)
+                if hv is not None:
+                    hv_light, ok_hl = _v237_safe_float(getattr(hv, "lighting_heat_kw", None), 0.0)
+                    hv_tons, ok_ht = _v237_safe_float(getattr(hv, "installed_cooling_tons", None), 0.0)
+                    hv_noise, ok_hn = _v237_safe_float(getattr(hv, "stage_noise_dba", None), 99.0)
+                    ps = pwr_by_sc.get(s_idx)
+                    if ps is not None and ok_hl and ok_ht:
+                        raw_lw = getattr(ps, "lighting_watts", None)
+                        if raw_lw is not None:
+                            live_w, ok_lw = _v237_safe_float(raw_lw, 0.0)
+                        else:
+                            live_w, ok_lw = _v237_safe_float(getattr(ps, "total_watts", None), 0.0)
+                        live_kw = (live_w / 1000.0) if ok_lw and live_w > 0.0 else 0.0
+                        if live_kw > 0.0:
+                            _, req_tr_live, _ = compute_stage_hvac_thermal_physics(
+                                getattr(hv, "stage_volume_m3", None),
+                                max(hv_light, live_kw),
+                                getattr(hv, "led_wall_heat_kw", None),
+                                getattr(hv, "crew_headcount", None),
+                                getattr(hv, "hvac_off_hold_sec", None),
+                            )
+                            if hv_tons < (req_tr_live * MIN_HVAC_TR_MARGIN_RATIO):
+                                sc_issues.append(
+                                    f"Scene {s_idx} HVAC ({hv_tons:.1f} TR) undersized for "
+                                    f"master_power_dmx lighting load ({live_kw:.1f} kW -> {req_tr_live * MIN_HVAC_TR_MARGIN_RATIO:.1f} TR)"
+                                )
+                    if loc_ceiling_dba > 0.0 and ok_hn and hv_noise > loc_ceiling_dba:
+                        sc_issues.append(
+                            f"Scene {s_idx} stage HVAC noise ({hv_noise:.1f} dBA) exceeds "
+                            f"master_location_scout acoustic ceiling ({loc_ceiling_dba:.1f} dBA)"
+                        )
+            if sc_non_healable_fire and saf_m is not None:
+                saf_status = str(getattr(getattr(saf_m, "signoff_status", ""), "value", getattr(saf_m, "signoff_status", ""))).lower()
+                if saf_status == "cleared":
+                    sc_issues.append("NFPA 701 fire-marshal hold conflicts with master_safety_risk signoff_status=cleared")
+
+        m_sf, _ = _v237_safe_float(getattr(sc_m, "min_structural_sf", 0.0), 0.0)
+        m_df, _ = _v237_safe_float(getattr(sc_m, "min_deflection_l_over", 0.0), 0.0)
+        m_tr_s, _ = _v237_safe_float(getattr(sc_m, "peak_hvac_cooling_tons", 0.0), 0.0)
+        m_ns_s, _ = _v237_safe_float(getattr(sc_m, "max_stage_noise_dba", 0.0), 0.0)
+        sc_measured = (
+            f"cleared={sc_cleared}, struct_sf={m_sf:.2f}x, "
+            f"defl=L/{m_df:.0f}, hvac={m_tr_s:.1f}TR, "
+            f"noise={m_ns_s:.1f}dBA, nfpa701={bool(getattr(sc_m, 'all_nfpa701_cleared', False))}"
+        )
+
+    sc_conflict = bool(sc_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-33-SCENIC-HVAC-POWER-SAFETY",
+            pair=CoherenceDomainPairEnum.SET_CONSTRUCTION_VS_POWER_HVAC_SAFETY,
+            status=CoherenceCheckStatusEnum.CONFLICT if sc_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_set_construction (PM-FEAT-074)",
+            target_spec="master_power_dmx / master_location_scout / master_safety_risk",
+            delta_summary=(
+                "; ".join(sc_issues)
+                if sc_issues
+                else (
+                    "Scenic platform/flat loads, NFPA 701 fire clearance & stage HVAC aligned with power/DMX, acoustics & safety JSA"
+                    if sc_m
+                    else "No set construction manifest"
+                )
+            ),
+            measured_value=sc_measured,
+            expected_bound=(
+                "set_construction_cleared=True, L/d>=480(B)/360(A), SF>=3.0(B)/2.5(A), "
+                "NFPA 701 Class-A & lane>=1.22m, HVAC>=1.15x TR, noise<=26dBA(B)/32dBA(A)"
+            ),
+            auto_reconcilable=not sc_non_healable_fire,
+            remediation_action=(
+                "Replace untreated materials and obtain genuine AHJ NFPA 701 / ASTM E84 Class-A certification (FIRE_MARSHAL_NFPA701_HOLD)"
+                if sc_non_healable_fire
+                else (
+                    "Upgrade platform beam EI, add 15kg sandbag ballast, widen NFPA 140 fire lanes >=1.5m, "
+                    "and size NC-20 silent flywheel HVAC for live power/DMX heat load"
+                    if sc_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
     return checks
 
 
@@ -3199,6 +3550,9 @@ def reconcile_cross_department_conflicts(
     """
     tol = _merge_tolerances(tolerances)
     reconciled = bible.model_copy(deep=True)
+    # Capture pre-reconciliation peak meteorological wind gust BEFORE Step 27 clamps meteorology
+    # so Step 32 NEVER auto-heals away a genuine severe wind > 18.0 m/s WEATHER_WIND_HOLD!
+    _pre_rec_max_wind_gust_mps = _extract_max_meteo_wind_gust(bible)
 
     # 1. Align Optics vs DoF
     master_lens = getattr(reconciled, "master_lens_package", None)
@@ -5061,6 +5415,108 @@ def reconcile_cross_department_conflicts(
         try:
             vv_new = compile_video_village_manifest(reconciled)
             reconciled.master_video_village = vv_new
+        except Exception:
+            pass
+
+    # 32. Reconcile GRIP_CRANE_VS_METEO_STAGE_LOAD (PM-FEAT-073)
+    # NEVER overrides severe wind gusts > 18.0 m/s (WEATHER_WIND_HOLD stays fail-closed, even if Step 27 clamped meteo)!
+    gc_manifest = getattr(reconciled, "master_grip_crane", None)
+    if gc_manifest is not None:
+        from omni_director.tools.grip_crane_rigging import (
+            MAX_SAFE_WIND_GUST_MPS,
+            compile_grip_crane_manifest,
+            evaluate_scene_grip_crane,
+            heal_grip_crane_spec,
+        )
+
+        met_rec_gust = _extract_max_meteo_wind_gust(reconciled)
+        effective_met_gust = max(
+            met_rec_gust,
+            _pre_rec_max_wind_gust_mps if _pre_rec_max_wind_gust_mps > MAX_SAFE_WIND_GUST_MPS else 0.0,
+        )
+        # Preserve master-only scene_specs onto reconciled.scenes when a scene lacks grip_crane_spec
+        gc_master_by_idx: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(list(getattr(gc_manifest, "scene_specs", None) or []), 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_index", idx), idx)
+            gc_master_by_idx[s_num if ok_sn else idx] = m_sp
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_num, ok_sn = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_num if ok_sn else idx
+            sc_gc = getattr(sc_r, "grip_crane_spec", None) or gc_master_by_idx.get(sc_key)
+            if sc_gc is None:
+                continue
+            b_w, ok_bw = _v237_safe_float(getattr(getattr(sc_gc, "boom_stability", None), "wind_gust_mps", None), 0.0)
+            m_sp_ref = gc_master_by_idx.get(sc_key)
+            if m_sp_ref is not None and m_sp_ref is not sc_gc:
+                mw, ok_mw = _v237_safe_float(getattr(getattr(m_sp_ref, "boom_stability", None), "wind_gust_mps", None), 0.0)
+                if ok_mw and mw > MAX_SAFE_WIND_GUST_MPS and mw > b_w:
+                    b_w = mw
+            if effective_met_gust > b_w:
+                b_w = effective_met_gust
+            if ok_bw and b_w > sc_gc.boom_stability.wind_gust_mps:
+                sc_gc.boom_stability.wind_gust_mps = round(b_w, 2)
+            healed_gc = heal_grip_crane_spec(sc_gc, is_mode_b=_rec_mode_b)
+            evaluate_scene_grip_crane(healed_gc, is_mode_b=_rec_mode_b, bible=reconciled)
+            sc_r.grip_crane_spec = healed_gc
+        try:
+            reconciled.master_grip_crane = compile_grip_crane_manifest(reconciled)
+        except Exception:
+            pass
+
+    # 33. Reconcile SET_CONSTRUCTION_VS_POWER_HVAC_SAFETY (PM-FEAT-074)
+    # NEVER fabricates nfpa701_certified=True or flats, or overrides raw foam / FSI>25 / SDI>450 / cert_age>365!
+    sc_manifest = getattr(reconciled, "master_set_construction", None)
+    if sc_manifest is not None:
+        from omni_director.tools.set_construction_scenic import (
+            compile_set_construction_manifest,
+            evaluate_scene_set_construction,
+            heal_set_construction_spec,
+        )
+
+        pwr_rec = getattr(reconciled, "master_power_dmx", None)
+        pwr_rec_map: Dict[int, Any] = {}
+        if pwr_rec is not None:
+            for i, ps in enumerate(list(getattr(pwr_rec, "scene_specs", None) or []), 1):
+                p_idx, ok_pi = _v237_safe_int(getattr(ps, "scene_index", i), i)
+                pwr_rec_map[p_idx if ok_pi else i] = ps
+        loc_rec = getattr(reconciled, "master_location_scout", None)
+        loc_ceil, ok_lc = _v237_safe_float(getattr(loc_rec, "acoustic_ceiling_dba", 0.0), 0.0) if loc_rec is not None else (0.0, False)
+        if not ok_lc:
+            loc_ceil = 0.0
+
+        sc_master_by_idx: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(list(getattr(sc_manifest, "scene_specs", None) or []), 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_index", idx), idx)
+            sc_master_by_idx[s_num if ok_sn else idx] = m_sp
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_set = getattr(sc_r, "set_construction_spec", None) or sc_master_by_idx.get(sc_key)
+            m_sc_ref = sc_master_by_idx.get(sc_key)
+            if sc_set is not None and m_sc_ref is not None and m_sc_ref is not sc_set:
+                from omni_director.tools.set_construction_scenic import _is_flat_nfpa701_clean
+                m_flats = list(getattr(m_sc_ref, "flats", None) or [])
+                if not m_flats or any(not _is_flat_nfpa701_clean(f) for f in m_flats):
+                    sc_set = m_sc_ref.model_copy(deep=True)
+            if sc_set is None:
+                continue
+            ps = pwr_rec_map.get(sc_key)
+            if ps is not None:
+                raw_lw = getattr(ps, "lighting_watts", None)
+                if raw_lw is not None:
+                    live_w, ok_lw = _v237_safe_float(raw_lw, 0.0)
+                else:
+                    live_w, ok_lw = _v237_safe_float(getattr(ps, "total_watts", None), 0.0)
+                if ok_lw and live_w > 0.0 and (live_w / 1000.0) > sc_set.hvac_thermal.lighting_heat_kw:
+                    sc_set.hvac_thermal.lighting_heat_kw = round(live_w / 1000.0, 3)
+            if loc_ceil > 0.0 and sc_set.hvac_thermal.stage_noise_dba > loc_ceil:
+                sc_set.hvac_thermal.stage_noise_dba = round(max(18.0, loc_ceil - 1.5), 1)
+            heal_set_construction_spec(sc_set, is_mode_b=_rec_mode_b)
+            evaluate_scene_set_construction(sc_set, is_mode_b=_rec_mode_b, bible=reconciled)
+            sc_r.set_construction_spec = sc_set
+        try:
+            reconciled.master_set_construction = compile_set_construction_manifest(reconciled)
         except Exception:
             pass
 

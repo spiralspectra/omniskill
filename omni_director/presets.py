@@ -9565,8 +9565,10 @@ def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
     """Content-hash snapshot of upstream master/scene specs excluding OTIO coherence.
 
     Automatically covers all Optional (default=None) master and scene manifests including
-    ``master_high_speed_tabletop`` / ``scene.high_speed_tabletop_spec`` (PM-FEAT-071) and
-    ``master_video_village`` / ``scene.video_village_spec`` (PM-FEAT-072).
+    ``master_high_speed_tabletop`` / ``scene.high_speed_tabletop_spec`` (PM-FEAT-071),
+    ``master_video_village`` / ``scene.video_village_spec`` (PM-FEAT-072),
+    ``master_grip_crane`` / ``scene.grip_crane_spec`` (PM-FEAT-073), and
+    ``master_set_construction`` / ``scene.set_construction_spec`` (PM-FEAT-074).
     """
     _otio_fields = {"master_otio_coherence", "otio_coherence_manifest", "otio_manifest"}
 
@@ -10006,6 +10008,304 @@ def hydrate_high_speed_and_video_village_specs(
     return bible
 
 
+def get_domain_grip_crane_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-073 Grip, Crane Rigging & Stabilized Head Physics."""
+    from omni_director.tools.grip_crane_rigging import _DEFAULT_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "luxury_fashion"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    return dict(_DEFAULT_DOMAIN_PROFILES.get(resolved, _DEFAULT_DOMAIN_PROFILES["luxury_fashion"]))
+
+
+def get_domain_set_construction_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-074 Set Construction, NFPA 701 & Stage HVAC Physics."""
+    from omni_director.schemas import ScenicMaterialClassEnum, StageHvacModeEnum
+
+    _profiles: Dict[str, Dict[str, Any]] = {
+        "automotive_robotics": {
+            "platform_id": "PLAT-AUTO-TURNTABLE",
+            "span_m": 4.0,
+            "bay_area_m2": 16.0,
+            "dead_load_kpa": 1.0,
+            "live_load_kpa": 5.0,
+            "concentrated_equip_kg": 600.0,
+            "beam_ei_nm2": 1.2e7,
+            "beam_yield_moment_nm": 48000.0,
+            "material_class": ScenicMaterialClassEnum.CLASS_A_TREATED_LAUAN_STEEL,
+            "flat_height_m": 5.4,
+            "flat_width_m": 4.0,
+            "brace_lever_m": 2.2,
+            "draft_velocity_mps": 3.5,
+            "provided_ballast_kg": 90.0,
+            "flame_spread_index": 10,
+            "smoke_developed_index": 85,
+            "cert_age_days": 30,
+            "fire_lane_clearance_m": 1.60,
+            "hvac_mode": StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20,
+            "stage_volume_m3": 18000.0,
+            "lighting_heat_kw": 55.0,
+            "led_wall_heat_kw": 40.0,
+            "crew_headcount": 42,
+            "installed_cooling_tons": 45.0,
+            "hvac_off_hold_sec": 45.0,
+            "stage_noise_dba": 23.0,
+            "flat_count": 2,
+        },
+        "culinary_asmr": {
+            "platform_id": "PLAT-CULINARY-ISLAND",
+            "span_m": 3.0,
+            "bay_area_m2": 10.0,
+            "dead_load_kpa": 0.9,
+            "live_load_kpa": 3.5,
+            "concentrated_equip_kg": 180.0,
+            "beam_ei_nm2": 6.5e6,
+            "beam_yield_moment_nm": 32000.0,
+            "material_class": ScenicMaterialClassEnum.CLASS_A_TREATED_LAUAN_STEEL,
+            "flat_height_m": 4.2,
+            "flat_width_m": 3.6,
+            "brace_lever_m": 2.0,
+            "draft_velocity_mps": 2.5,
+            "provided_ballast_kg": 45.0,
+            "flame_spread_index": 8,
+            "smoke_developed_index": 65,
+            "cert_age_days": 25,
+            "fire_lane_clearance_m": 1.50,
+            "hvac_mode": StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20,
+            "stage_volume_m3": 4500.0,
+            "lighting_heat_kw": 22.0,
+            "led_wall_heat_kw": 8.0,
+            "crew_headcount": 18,
+            "installed_cooling_tons": 20.0,
+            "hvac_off_hold_sec": 45.0,
+            "stage_noise_dba": 21.5,
+            "flat_count": 2,
+        },
+        "luxury_fashion": {
+            "platform_id": "PLAT-RUNWAY-CATWALK",
+            "span_m": 3.6,
+            "bay_area_m2": 14.0,
+            "dead_load_kpa": 0.8,
+            "live_load_kpa": 4.0,
+            "concentrated_equip_kg": 220.0,
+            "beam_ei_nm2": 9.0e6,
+            "beam_yield_moment_nm": 36000.0,
+            "material_class": ScenicMaterialClassEnum.FLAME_RETARDANT_CYCLORAMA_MUSLIN,
+            "flat_height_m": 4.8,
+            "flat_width_m": 4.0,
+            "brace_lever_m": 2.0,
+            "draft_velocity_mps": 3.0,
+            "provided_ballast_kg": 60.0,
+            "flame_spread_index": 10,
+            "smoke_developed_index": 85,
+            "cert_age_days": 35,
+            "fire_lane_clearance_m": 1.60,
+            "hvac_mode": StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20,
+            "stage_volume_m3": 11000.0,
+            "lighting_heat_kw": 38.0,
+            "led_wall_heat_kw": 18.0,
+            "crew_headcount": 32,
+            "installed_cooling_tons": 32.0,
+            "hvac_off_hold_sec": 45.0,
+            "stage_noise_dba": 23.5,
+            "flat_count": 2,
+        },
+        "kinetic_action": {
+            "platform_id": "PLAT-STUNT-JUMPDECK",
+            "span_m": 3.6,
+            "bay_area_m2": 14.0,
+            "dead_load_kpa": 1.1,
+            "live_load_kpa": 5.5,
+            "concentrated_equip_kg": 450.0,
+            "beam_ei_nm2": 1.4e7,
+            "beam_yield_moment_nm": 52000.0,
+            "material_class": ScenicMaterialClassEnum.ALUMINUM_TRUSS_PLYWOOD_DECK,
+            "flat_height_m": 5.0,
+            "flat_width_m": 4.0,
+            "brace_lever_m": 2.2,
+            "draft_velocity_mps": 3.8,
+            "provided_ballast_kg": 90.0,
+            "flame_spread_index": 14,
+            "smoke_developed_index": 120,
+            "cert_age_days": 40,
+            "fire_lane_clearance_m": 1.65,
+            "hvac_mode": StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20,
+            "stage_volume_m3": 16000.0,
+            "lighting_heat_kw": 60.0,
+            "led_wall_heat_kw": 35.0,
+            "crew_headcount": 45,
+            "installed_cooling_tons": 50.0,
+            "hvac_off_hold_sec": 45.0,
+            "stage_noise_dba": 24.0,
+            "flat_count": 2,
+        },
+        "tech_hardware": {
+            "platform_id": "PLAT-CLEANROOM-DECK",
+            "span_m": 3.2,
+            "bay_area_m2": 12.0,
+            "dead_load_kpa": 0.8,
+            "live_load_kpa": 4.0,
+            "concentrated_equip_kg": 240.0,
+            "beam_ei_nm2": 8.5e6,
+            "beam_yield_moment_nm": 36000.0,
+            "material_class": ScenicMaterialClassEnum.FLAME_RETARDANT_CYCLORAMA_MUSLIN,
+            "flat_height_m": 4.5,
+            "flat_width_m": 3.6,
+            "brace_lever_m": 2.0,
+            "draft_velocity_mps": 3.0,
+            "provided_ballast_kg": 60.0,
+            "flame_spread_index": 10,
+            "smoke_developed_index": 90,
+            "cert_age_days": 30,
+            "fire_lane_clearance_m": 1.55,
+            "hvac_mode": StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20,
+            "stage_volume_m3": 9500.0,
+            "lighting_heat_kw": 32.0,
+            "led_wall_heat_kw": 30.0,
+            "crew_headcount": 26,
+            "installed_cooling_tons": 35.0,
+            "hvac_off_hold_sec": 45.0,
+            "stage_noise_dba": 24.5,
+            "flat_count": 2,
+        },
+        "architectural_sanctuary": {
+            "platform_id": "PLAT-SILENT-TRACKING",
+            "span_m": 3.4,
+            "bay_area_m2": 12.0,
+            "dead_load_kpa": 0.9,
+            "live_load_kpa": 3.8,
+            "concentrated_equip_kg": 200.0,
+            "beam_ei_nm2": 9.5e6,
+            "beam_yield_moment_nm": 38000.0,
+            "material_class": ScenicMaterialClassEnum.ARCHITECTURAL_PLASTER_GYPSUM,
+            "flat_height_m": 4.8,
+            "flat_width_m": 3.8,
+            "brace_lever_m": 2.0,
+            "draft_velocity_mps": 2.8,
+            "provided_ballast_kg": 60.0,
+            "flame_spread_index": 5,
+            "smoke_developed_index": 40,
+            "cert_age_days": 20,
+            "fire_lane_clearance_m": 1.60,
+            "hvac_mode": StageHvacModeEnum.PRECHILL_SILENT_FLYWHEEL_NC20,
+            "stage_volume_m3": 10500.0,
+            "lighting_heat_kw": 30.0,
+            "led_wall_heat_kw": 15.0,
+            "crew_headcount": 24,
+            "installed_cooling_tons": 28.0,
+            "hvac_off_hold_sec": 45.0,
+            "stage_noise_dba": 23.0,
+            "flat_count": 2,
+        },
+    }
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    return dict(_profiles.get(resolved, _profiles["tech_hardware"]))
+
+
+def hydrate_grip_crane_and_set_construction_specs(
+    bible: Any,
+    domain: Optional[str] = None,
+    force: bool = False,
+    grip_crane_profile: Any = None,
+    set_construction_profile: Any = None,
+) -> Any:
+    """Hydrate PM-FEAT-073 (master_grip_crane / scene.grip_crane_spec) and
+    PM-FEAT-074 (master_set_construction / scene.set_construction_spec) on a MasterProductionBible.
+    """
+    try:
+        from omni_director.tools.grip_crane_rigging import compile_grip_crane_manifest
+    except ImportError:
+        compile_grip_crane_manifest = None
+    try:
+        from omni_director.tools.set_construction_scenic import compile_set_construction_manifest
+    except ImportError:
+        compile_set_construction_manifest = None
+
+    domain_key = domain if domain is not None else bible
+    scenes = list(getattr(bible, "scenes", None) or [])
+
+    resolved_gc = (
+        grip_crane_profile
+        if grip_crane_profile is not None
+        else get_domain_grip_crane_profile(domain_key)
+    )
+    resolved_sc = (
+        set_construction_profile
+        if set_construction_profile is not None
+        else get_domain_set_construction_profile(domain_key)
+    )
+
+    if not getattr(bible, "master_grip_crane", None) or force:
+        try:
+            has_existing_gc_scenes = any(
+                getattr(sc, "grip_crane_spec", None) is not None for sc in scenes
+            )
+            gc_prof_arg = (
+                None
+                if (grip_crane_profile is None and not force and has_existing_gc_scenes)
+                else resolved_gc
+            )
+            bible.master_grip_crane = (
+                compile_grip_crane_manifest(bible, domain_profile=gc_prof_arg)
+                if compile_grip_crane_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_gc = getattr(bible, "master_grip_crane", None)
+    gc_scenes = list(getattr(master_gc, "scene_specs", None) or []) if master_gc is not None else []
+    gc_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in gc_scenes}
+
+    if not getattr(bible, "master_set_construction", None) or force:
+        try:
+            has_existing_sc_scenes = any(
+                getattr(sc, "set_construction_spec", None) is not None for sc in scenes
+            )
+            sc_prof_arg = (
+                None
+                if (set_construction_profile is None and not force and has_existing_sc_scenes)
+                else resolved_sc
+            )
+            bible.master_set_construction = (
+                compile_set_construction_manifest(bible, domain_profile=sc_prof_arg)
+                if compile_set_construction_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_sc = getattr(bible, "master_set_construction", None)
+    sc_scenes = list(getattr(master_sc, "scene_specs", None) or []) if master_sc is not None else []
+    sc_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in sc_scenes}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "grip_crane_spec", None)) and master_gc is not None:
+            matched_gc = gc_by_num.get(sc_idx)
+            if matched_gc is None and len(gc_scenes) >= idx:
+                matched_gc = gc_scenes[idx - 1]
+            if matched_gc is not None:
+                scene.grip_crane_spec = (
+                    matched_gc.model_copy(deep=True) if hasattr(matched_gc, "model_copy") else matched_gc
+                )
+        if (force or not getattr(scene, "set_construction_spec", None)) and master_sc is not None:
+            matched_sc = sc_by_num.get(sc_idx)
+            if matched_sc is None and len(sc_scenes) >= idx:
+                matched_sc = sc_scenes[idx - 1]
+            if matched_sc is not None:
+                scene.set_construction_spec = (
+                    matched_sc.model_copy(deep=True) if hasattr(matched_sc, "model_copy") else matched_sc
+                )
+
+    return bible
+
+
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
     _before_upstream_snap = _upstream_manifest_snapshot(bible)
@@ -10403,6 +10703,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     hydrate_underwater_marine_and_meteorological_specs(bible)
     hydrate_rf_spectrum_and_mocap_specs(bible)
     hydrate_high_speed_and_video_village_specs(bible)
+    hydrate_grip_crane_and_set_construction_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)

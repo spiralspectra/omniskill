@@ -1283,8 +1283,10 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'meteorologicalforecast', name: 'Meteorological Tracking & Magic-Hour Forecast HUD', dept: 'Lighting', key: 'Shift+F6', fn: 'toggleV234MeteorologicalForecastHUD' },
       { id: 'rfspectrumsync', name: 'RF Spectrum Coordination & Genlock Sync HUD', dept: 'Audio', key: 'Shift+F7', fn: 'toggleV235RfSpectrumHUD' },
       { id: 'mocapvolume', name: 'Motion Capture Volume & Retargeting QA HUD', dept: 'VFX', key: 'Shift+F8', fn: 'toggleV235MocapVolumeHUD' },
-      { id: 'highspeedtabletop', name: 'High-Speed Tabletop & Macro Cinematography HUD', dept: 'Camera', key: 'Shift+F3', fn: 'openV236HighSpeedTabletopHUD' },
-      { id: 'videovillagesignal', name: 'DIT Live-Grade Video Village & Signal Routing HUD', dept: 'Color', key: 'Shift+F9', fn: 'openV236VideoVillageSignalHUD' }
+      { id: 'highspeedtabletop', name: 'High-Speed Tabletop & Macro Cinematography HUD', dept: 'Camera', key: 'Shift+F3', fn: 'toggleV236HighSpeedTabletopHUD' },
+      { id: 'videovillagesignal', name: 'DIT Live-Grade Video Village & Signal Routing HUD', dept: 'Color', key: 'Shift+F9', fn: 'toggleV236VideoVillageSignalHUD' },
+      { id: 'gripcranerigging', name: 'Grip Rigging, Camera Crane & Technocrane Load HUD', dept: 'Camera', key: 'Shift+F10', fn: 'toggleV237GripCraneHUD' },
+      { id: 'setconstructionscenic', name: 'Set Construction, Stage Build & Scenic Rigging HUD', dept: 'Prep', key: 'Shift+F1', fn: 'toggleV237SetConstructionHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

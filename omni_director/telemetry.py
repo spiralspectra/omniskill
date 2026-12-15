@@ -301,6 +301,23 @@ SAFE_KEYS = {
     "video_village_max_latency_ms",
     "video_village_max_delta_e",
     "video_village_cleared",
+    # PM-FEAT-073: Grip, Technocrane Boom Stability, Outrigger Ground Bearing & Stabilized Head Rigging
+    "grip_crane_token",
+    "grip_crane_min_tip_sf",
+    "grip_crane_max_ground_kpa",
+    "grip_crane_max_boom_sag_mm",
+    "grip_crane_max_head_util_pct",
+    "grip_crane_max_transmissibility",
+    "grip_crane_cleared",
+    # PM-FEAT-074: Set Construction Structural Load, Scenic Flat Ballast, NFPA 701 & Stage HVAC Thermal Safety
+    "set_construction_token",
+    "scenic_min_struct_sf",
+    "scenic_max_deflection_ratio",
+    "scenic_total_ballast_kg",
+    "scenic_hvac_cooling_tons",
+    "scenic_stage_noise_dba",
+    "scenic_nfpa701_cleared",
+    "set_construction_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -697,6 +714,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "sdi_st2110_routing_matrix.csv",
     "monitor_calibration_ledger.csv",
     "dit_signal_topology_brief.md",
+    # PM-FEAT-073: Grip, Technocrane Boom Stability, Outrigger Ground Bearing & Stabilized Head Rigging
+    "grip_crane_manifest.json",
+    "crane_boom_stability_physics.csv",
+    "dolly_stabilizer_head_schedule.csv",
+    "key_grip_crane_tech_brief.md",
+    # PM-FEAT-074: Set Construction Structural Load, Scenic Flat Ballast, NFPA 701 & Stage HVAC Thermal Safety
+    "set_construction_manifest.json",
+    "scenic_platform_flat_loads.csv",
+    "nfpa701_hvac_thermal_audit.csv",
+    "construction_coordinator_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

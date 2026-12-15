@@ -894,7 +894,13 @@ def build_v232_hud_js(
 
     function _v232CsvCell(val) {
       const raw = val == null ? '' : String(val);
-      const safe = (/^[\\t\\r]/.test(raw) || /^[=+\\-@]/.test(raw.replace(/^[\\s]+/, ''))) ? "'" + raw : raw;
+      const trimmed = raw.replace(/^[\\s\\x00-\\x20\\u00a0\\u2000-\\u200f\\u2028\\u2029\\u3000\\ufeff]+/, '');
+      const needsPrefix =
+        (trimmed.length > 0 && (trimmed[0] === '=' || trimmed[0] === '+' || trimmed[0] === '-' || trimmed[0] === '@')) ||
+        raw.startsWith('\\t') ||
+        raw.startsWith('\\r') ||
+        raw.startsWith('\\n');
+      const safe = needsPrefix ? ("'" + raw) : raw;
       return '"' + safe.replace(/"/g, '""') + '"';
     }
 

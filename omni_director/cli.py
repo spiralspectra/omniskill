@@ -214,6 +214,8 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
         "label": "Picture Car, Convoy & Rolling Roadblock ITC",
         "bundle_fn": "export_picture_car_bundle",
         "manifest_attr": "master_picture_car",
+        "manifest_attr_fallbacks": ("picture_car_manifest",),
+        "profile_getter": "get_domain_picture_car_profile",
         "compilers": (
             "compile_picture_car_manifest",
             "synthesize_picture_car_manifest",
@@ -230,6 +232,8 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
         "label": "Volumetric Scanning, LiDAR & Photogrammetry",
         "bundle_fn": "export_volumetric_scan_bundle",
         "manifest_attr": "master_volumetric_scan",
+        "manifest_attr_fallbacks": ("volumetric_scan_manifest",),
+        "profile_getter": "get_domain_volumetric_scan_profile",
         "compilers": (
             "compile_volumetric_scan_manifest",
             "synthesize_volumetric_scan_manifest",
@@ -246,6 +250,8 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
         "label": "Underwater Cinematography & Marine Logistics",
         "bundle_fn": "export_underwater_marine_bundle",
         "manifest_attr": "master_underwater_marine",
+        "manifest_attr_fallbacks": ("underwater_marine_manifest",),
+        "profile_getter": "get_domain_underwater_marine_profile",
         "compilers": (
             "compile_underwater_marine_manifest",
             "synthesize_underwater_marine_manifest",
@@ -262,6 +268,8 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
         "label": "Meteorological Tracking & Atmospheric Magic-Hour Forecasting",
         "bundle_fn": "export_meteorological_forecast_bundle",
         "manifest_attr": "master_meteorological_forecast",
+        "manifest_attr_fallbacks": ("meteorological_forecast_manifest",),
+        "profile_getter": "get_domain_meteorological_profile",
         "compilers": (
             "compile_meteorological_manifest",
             "synthesize_meteorological_manifest",
@@ -343,6 +351,42 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "sdi-routing-csv": ("compile_sdi_st2110_routing_csv", "sdi_st2110_routing_matrix.csv", "sdi_st2110_routing_matrix_csv"),
             "monitor-calib-csv": ("compile_monitor_calibration_csv", "monitor_calibration_ledger.csv", "monitor_calibration_ledger_csv"),
             "dit-topology-md": ("compile_dit_signal_topology_brief_md", "dit_signal_topology_brief.md", "dit_signal_topology_brief_md"),
+        },
+    },
+    "grip-crane": {
+        "module": "omni_director.tools.grip_crane_rigging",
+        "label": "Grip, Technocrane Boom Stability, Outrigger Ground Bearing & Stabilized Head Rigging",
+        "bundle_fn": "export_grip_crane_bundle",
+        "manifest_attr": "master_grip_crane",
+        "manifest_attr_fallbacks": ("grip_crane_manifest",),
+        "profile_getter": "get_domain_grip_crane_profile",
+        "compilers": (
+            "compile_grip_crane_manifest",
+            "synthesize_grip_crane_manifest",
+        ),
+        "artifacts": {
+            "grip-crane-json": ("compile_grip_crane_json", "grip_crane_manifest.json", "grip_crane_manifest_json"),
+            "crane-physics-csv": ("compile_crane_boom_stability_csv", "crane_boom_stability_physics.csv", "crane_boom_stability_physics_csv"),
+            "dolly-head-csv": ("compile_dolly_stabilizer_head_csv", "dolly_stabilizer_head_schedule.csv", "dolly_stabilizer_head_schedule_csv"),
+            "key-grip-brief-md": ("compile_key_grip_crane_brief_md", "key_grip_crane_tech_brief.md", "key_grip_crane_tech_brief_md"),
+        },
+    },
+    "set-construction": {
+        "module": "omni_director.tools.set_construction_scenic",
+        "label": "Set Construction Structural Load, Scenic Flat Ballast, NFPA 701 & Stage HVAC Thermal Safety",
+        "bundle_fn": "export_set_construction_bundle",
+        "manifest_attr": "master_set_construction",
+        "manifest_attr_fallbacks": ("set_construction_manifest",),
+        "profile_getter": "get_domain_set_construction_profile",
+        "compilers": (
+            "compile_set_construction_manifest",
+            "synthesize_set_construction_manifest",
+        ),
+        "artifacts": {
+            "set-construction-json": ("compile_set_construction_json", "set_construction_manifest.json", "set_construction_manifest_json"),
+            "scenic-structural-csv": ("compile_scenic_platform_flat_loads_csv", "scenic_platform_flat_loads.csv", "scenic_platform_flat_loads_csv"),
+            "nfpa-hvac-csv": ("compile_nfpa701_hvac_thermal_csv", "nfpa701_hvac_thermal_audit.csv", "nfpa701_hvac_thermal_audit_csv"),
+            "construction-brief-md": ("compile_construction_coordinator_brief_md", "construction_coordinator_brief.md", "construction_coordinator_brief_md"),
         },
     },
 }
@@ -759,7 +803,37 @@ def handle_export(args_list: List[str]) -> int:
         generate_review_notes_csv,
     )
 
-    parser = argparse.ArgumentParser(prog="omni export", description="Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs (motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages (archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages (usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses (prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC (foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles (brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking (dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), Camera/G&E equipment rental & truck pack load sheets (equipment-rental), talent casting, HMU chair-time & SAG-AFTRA session residuals (casting-hmu), temporal identity lock, anchor lineage & retake triage (temporal-identity), crew payroll, union deal memos & walkie/IFB comms plans (crew-payroll), product packshot SKU scale, OCR legibility & PBR look-dev (packshot-lookdev), production finance PO encumbrance, 50/25/25 cashflow & tax-incentive rebates (production-finance), stunt rigging physics & practical SFX trigger cues (stunt-sfx), creative attention saliency & ABCD hook-retention QA (attention-saliency), multi-layer storyboard decomposition & alpha matte parallax (storyboard-layers), and post-production CPM finishing schedules & suite bookings (post-schedule)")
+    _dynamic_optional_desc = ", ".join(
+        f"{_cfg['label']} ({_key})" for _key, _cfg in _OPTIONAL_SUBSYSTEM_SPECS.items()
+    )
+    parser = argparse.ArgumentParser(
+        prog="omni export",
+        description=(
+            "Export NLE timelines (EDL/FCPXML/OTIO), shot lists, call sheets, subtitles, CDL color grades, "
+            "audio stem manifests, lens packages, virtual production stage manifests, MoCo kinematics tracks, "
+            "lighting plots, optical DoF charts, DIT 3D LUT suites, spatial audio packages, VFX compositing manifests, "
+            "HDR broadcast color volume packages, 1st AD stripboard production schedules, film stock emulation bundles, "
+            "clapper slate packages, drone flight paths (KML/GPX), AICP commercial production bids, multi-aspect social "
+            "reframe cutdowns, Broadcast QC / PSE / Rights clearance packages, 180-degree continuity blocking floorplans, "
+            "client review marker/signoff packages, C2PA Content Credentials / AI disclosure / likeness consent packages, "
+            "on-set safety JSA / risk manifests, multi-territory localization / ADR / IMSC1 TTML packages, editorial "
+            "J-Cut / L-Cut spotting & beat-grid split-edit bundles, stereoscopic 3D (s3d / MV-HEVC) spatial manifests, "
+            "audio description (ad / ad-vtt) accessibility tracks, wardrobe & prop art department (art-dept) continuity "
+            "bibles, Gemini compute render economics (economics), Motion Graphics MOGRT/ASS/end-card specs "
+            "(motion-graphics), OpenTimelineIO 7-track & cross-department coherence matrices (coherence), digital "
+            "colorimetry scopes & shot-match CDL continuity (color-scopes), RFC 8493 BagIt archive vault packages "
+            "(archive-vault), location tech scout & solar ephemeris (location-scout), OpenUSD 3D pre-vis stages "
+            "(usd-stage), VFX camera matchmove & ST-Map distortion (matchmove-bundle), prompt A/B benchmark harnesses "
+            "(prompt-ab-bundle), script supervisor dailies & DPRs (script-supervisor), foley cue sheets & M&E stem QC "
+            "(foley-me), BLA legal supers & talent/music clearance (rights-claims), 3-phase power/DMX512 & carbon "
+            "telemetry (power-dmx), VFX shot turnover & ShotGrid vendor bids (vfx-turnover), production insurance COI, "
+            "guild fringe & wrap actuals variance (insurance-wrap), editorial conform / VAST 4.2 ad tags & multi-channel "
+            "trafficking (editorial-conform / conform), brand safety guardrails & client revision patch bundles "
+            "(brand-revision / brand-guardrail / revision-patch), DCO campaign matrices & variant trafficking "
+            "(dco-matrix), Pro Tools AAF audio turnover & picture-lock re-conform changelists (audio-turnover), "
+            f"and registered optional subsystems: {_dynamic_optional_desc}."
+        ),
+    )
     parser.add_argument("--preset", type=str, default=None, choices=list(PRESETS.keys()), help="Preset name to export")
     parser.add_argument("--bible-file", "-b", type=str, default=None, help="Path to MasterProductionBible or ProductionBundle JSON")
     parser.add_argument("--baseline-bible", type=str, default=None, help="Path to baseline MasterProductionBible or ProductionBundle JSON for revision diff or picture-lock audio recon generation")
@@ -771,13 +845,20 @@ def handle_export(args_list: List[str]) -> int:
     _all_export_format_choices: List[str] = list(_BASE_EXPORT_FORMATS) + [
         _choice for _choice in _optional_export_formats if _choice not in _BASE_EXPORT_FORMATS
     ]
+    _optional_subsystem_keys_help = ", ".join(_OPTIONAL_SUBSYSTEM_SPECS.keys())
     parser.add_argument(
         "--format",
         "-f",
         type=str,
         default=None,
         choices=_all_export_format_choices,
-        help="Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, equipment-rental, casting-hmu, temporal-identity, crew-payroll, packshot-lookdev, production-finance, stunt-sfx, attention-saliency, storyboard-layers, post-schedule, picture-car, volumetric-scan, underwater-marine, meteorological-forecast, rf-spectrum, mocap-volume, high-speed-tabletop, video-village, etc.)",
+        help=(
+            "Artifact format to export (default: all; includes render-jobs, rough-cut, treatment, imf-dcp, "
+            "voice-ducking, color-scopes, archive-vault, location-scout, usd-stage, matchmove-bundle, "
+            "prompt-ab-bundle, script-supervisor, foley-me, rights-claims, power-dmx, vfx-turnover, "
+            "insurance-wrap, conform, editorial-conform, brand-revision, dco-matrix, audio-turnover, "
+            f"{_optional_subsystem_keys_help}, etc.)"
+        ),
     )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
@@ -884,6 +965,18 @@ def handle_export(args_list: List[str]) -> int:
     vv_group.add_argument("--sdi-routing-csv", action="store_true", help="Export 12G-SDI & SMPTE ST 2110-20 signal routing matrix CSV (sdi_st2110_routing_matrix.csv)")
     vv_group.add_argument("--monitor-calib-csv", action="store_true", help="Export Grade-1/Grade-2 reference monitor calibration ledger CSV (monitor_calibration_ledger.csv)")
     vv_group.add_argument("--dit-topology-md", action="store_true", help="Export DIT video village signal topology & monitor calibration brief Markdown (dit_signal_topology_brief.md)")
+    gc_group = parser.add_argument_group("Export Subsystem: Grip, Technocrane Boom Stability, Outrigger Ground Bearing & Stabilized Head Rigging (PM-FEAT-073)")
+    gc_group.add_argument("--grip-crane", action="store_true", help="Export all PM-FEAT-073 Grip, Technocrane boom stability, outrigger ground bearing & stabilized head artifacts")
+    gc_group.add_argument("--grip-crane-json", action="store_true", help="Export grip & Technocrane stability manifest JSON (grip_crane_manifest.json)")
+    gc_group.add_argument("--crane-physics-csv", action="store_true", help="Export Technocrane boom stability, tipping safety factor & ground bearing CSV (crane_boom_stability_physics.csv)")
+    gc_group.add_argument("--dolly-head-csv", action="store_true", help="Export dolly track & stabilized remote head utilization schedule CSV (dolly_stabilizer_head_schedule.csv)")
+    gc_group.add_argument("--key-grip-brief-md", action="store_true", help="Export Key Grip crane rigging & vibration isolation technical brief Markdown (key_grip_crane_tech_brief.md)")
+    sc_group = parser.add_argument_group("Export Subsystem: Set Construction Structural Load, Scenic Flat Ballast, NFPA 701 & Stage HVAC Thermal Safety (PM-FEAT-074)")
+    sc_group.add_argument("--set-construction", action="store_true", help="Export all PM-FEAT-074 Set construction structural load, scenic flat ballast, NFPA 701 & stage HVAC thermal artifacts")
+    sc_group.add_argument("--set-construction-json", action="store_true", help="Export set construction & scenic engineering manifest JSON (set_construction_manifest.json)")
+    sc_group.add_argument("--scenic-structural-csv", action="store_true", help="Export scenic platform beam deflection & flat brace ballast loads CSV (scenic_platform_flat_loads.csv)")
+    sc_group.add_argument("--nfpa-hvac-csv", action="store_true", help="Export NFPA 701 fire retardancy & stage HVAC thermal/acoustic audit CSV (nfpa701_hvac_thermal_audit.csv)")
+    sc_group.add_argument("--construction-brief-md", action="store_true", help="Export Construction Coordinator scenic structural & HVAC brief Markdown (construction_coordinator_brief.md)")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")
@@ -1885,10 +1978,28 @@ def handle_export(args_list: List[str]) -> int:
         export_fn = getattr(mod, cfg_spec["bundle_fn"])
         sig_params = inspect.signature(export_fn).parameters
         kwargs: Dict[str, Any] = {"fps": int(args.fps)} if "fps" in sig_params else {}
-        if "domain_profile" in sig_params:
-            _prof = _resolve_optional_domain_profile(cfg_spec)
-            if _prof is not None:
-                kwargs["domain_profile"] = _prof
+        _prof = _resolve_optional_domain_profile(cfg_spec)
+        if "domain_profile" in sig_params and _prof is not None:
+            kwargs["domain_profile"] = _prof
+        if "manifest" in sig_params:
+            manifest = getattr(bible, cfg_spec["manifest_attr"], None)
+            if manifest is None:
+                for _alt_attr in cfg_spec.get("manifest_attr_fallbacks", ()):
+                    manifest = getattr(bible, _alt_attr, None)
+                    if manifest is not None:
+                        break
+            if manifest is None:
+                for comp_name in cfg_spec.get("compilers", ()):
+                    comp_fn = getattr(mod, comp_name, None)
+                    if comp_fn is not None:
+                        c_sig = inspect.signature(comp_fn).parameters
+                        c_kwargs: Dict[str, Any] = {"fps": int(args.fps)} if "fps" in c_sig else {}
+                        if "domain_profile" in c_sig and _prof is not None:
+                            c_kwargs["domain_profile"] = _prof
+                        manifest = comp_fn(bible, **c_kwargs)
+                        break
+            if manifest is not None:
+                kwargs["manifest"] = manifest
         files = export_fn(bible, out_dir, **kwargs)
         exported_files.update({k: str(Path(v).resolve()) for k, v in files.items()})
         return True

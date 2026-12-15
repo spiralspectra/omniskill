@@ -76,6 +76,8 @@ from omni_director.presets import (
     get_domain_mocap_volume_profile,
     get_domain_high_speed_tabletop_profile,
     get_domain_video_village_profile,
+    get_domain_grip_crane_profile,
+    get_domain_set_construction_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
@@ -167,8 +169,11 @@ def _v231_int_or_fail(val: Any, fail_default: int) -> int:
     return int(num)
 
 
+_COUNCIL_MODE_B_ONER_RE = re.compile(r"\bONER\b")
+
+
 def _is_mode_b_str(raw_mode: Any) -> bool:
-    """Exact Mode B parser avoiding substring false positives (e.g. 'hybrid', 'storyboard_mode_a')."""
+    """Exact Mode B parser avoiding substring false positives (e.g. 'hybrid', 'OWNER', 'TONER')."""
     if raw_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
         return True
     mode_str = str(getattr(raw_mode, "value", raw_mode) or "A").strip().upper()
@@ -178,7 +183,7 @@ def _is_mode_b_str(raw_mode: Any) -> bool:
         or "MODE_B" in mode_str
         or "CONTINUOUS" in mode_str
         or "EXTENSION" in mode_str
-        or "ONER" in mode_str
+        or bool(_COUNCIL_MODE_B_ONER_RE.search(mode_str))
     )
 
 
@@ -526,6 +531,242 @@ _V236_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
     ),
 }
 
+
+def _audit_v237_grip_crane_invariants(gc_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed invariant audit for PM-FEAT-073 MasterGripCraneManifest (recomputes raw physics & cross-checks summaries)."""
+    from omni_director.tools.grip_crane_rigging import (
+        MODE_A_MAX_BOOM_SAG_MM,
+        MODE_A_MAX_FLOOR_UTIL_PCT,
+        MODE_A_MAX_HEAD_UTIL_PCT,
+        MODE_A_MAX_TRANSMISSIBILITY,
+        MODE_A_MIN_TIP_OVER_SF,
+        MODE_B_MAX_BOOM_SAG_MM,
+        MODE_B_MAX_FLOOR_UTIL_PCT,
+        MODE_B_MAX_HEAD_UTIL_PCT,
+        MODE_B_MAX_TRANSMISSIBILITY,
+        MODE_B_MIN_TIP_OVER_SF,
+        audit_grip_crane_scene,
+    )
+
+    issues: List[str] = []
+    gc_clr = bool(getattr(gc_spec, "grip_crane_cleared", False))
+    all_stab = bool(getattr(gc_spec, "all_stability_cleared", False))
+    all_head = bool(getattr(gc_spec, "all_heads_cleared", False))
+    gc_holds = _v231_int_or_fail(getattr(gc_spec, "open_grip_holds", None), 99)
+    gc_status = str(getattr(getattr(gc_spec, "clearance_status", ""), "value", getattr(gc_spec, "clearance_status", ""))).lower()
+    min_sf = _v231_float_or_fail(getattr(gc_spec, "min_tip_over_safety_factor", None), -1.0)
+    max_gnd = _v231_float_or_fail(getattr(gc_spec, "max_ground_bearing_kpa", None), -1.0)
+    max_sag = _v231_float_or_fail(getattr(gc_spec, "max_boom_tip_sag_mm", None), -1.0)
+    max_hu = _v231_float_or_fail(getattr(gc_spec, "max_head_payload_util_pct", None), -1.0)
+    max_tr = _v231_float_or_fail(getattr(gc_spec, "max_vibration_transmissibility", None), -1.0)
+
+    min_sf_req = MODE_B_MIN_TIP_OVER_SF if is_mode_b else MODE_A_MIN_TIP_OVER_SF
+    max_floor_util_lim = MODE_B_MAX_FLOOR_UTIL_PCT if is_mode_b else MODE_A_MAX_FLOOR_UTIL_PCT
+    max_sag_lim = MODE_B_MAX_BOOM_SAG_MM if is_mode_b else MODE_A_MAX_BOOM_SAG_MM
+    max_hu_lim = MODE_B_MAX_HEAD_UTIL_PCT if is_mode_b else MODE_A_MAX_HEAD_UTIL_PCT
+    max_tr_lim = MODE_B_MAX_TRANSMISSIBILITY if is_mode_b else MODE_A_MAX_TRANSMISSIBILITY
+
+    if min_sf < 0.0 or max_gnd < 0.0 or max_sag < 0.0 or max_hu < 0.0 or max_tr < 0.0:
+        issues.append("non-finite or negative grip/crane manifest metrics")
+    if min_sf < min_sf_req:
+        issues.append(f"min_tip_over_safety_factor={min_sf:.3f}x < {min_sf_req:.1f}x")
+    if max_sag > max_sag_lim:
+        issues.append(f"max_boom_tip_sag_mm={max_sag:.2f}mm > {max_sag_lim:.1f}mm")
+    if max_hu > max_hu_lim:
+        issues.append(f"max_head_payload_util_pct={max_hu:.1f}% > {max_hu_lim:.1f}%")
+    if max_tr > max_tr_lim:
+        issues.append(f"max_vibration_transmissibility={max_tr:.4f} > {max_tr_lim:.2f}")
+    if not gc_clr:
+        issues.append("grip_crane_cleared=False")
+    if not all_stab:
+        issues.append("all_stability_cleared=False")
+    if not all_head:
+        issues.append("all_heads_cleared=False")
+    if gc_holds != 0:
+        issues.append(f"open_grip_holds={gc_holds}")
+    if gc_status != "cleared":
+        issues.append(f"clearance_status={gc_status}")
+
+    sc_specs = list(getattr(gc_spec, "scene_specs", None) or [])
+    if not sc_specs:
+        issues.append("empty scene_specs (fail-closed)")
+    else:
+        rec_sfs: List[float] = []
+        rec_gnds: List[float] = []
+        rec_sags: List[float] = []
+        rec_hus: List[float] = []
+        rec_trs: List[float] = []
+        max_allow_kpa = 0.0
+        for sp in sc_specs:
+            sp_copy = sp.model_copy(deep=True)
+            sp_ok, sp_viols = audit_grip_crane_scene(sp_copy, is_mode_b=is_mode_b, bible=bible)
+            if not sp_ok:
+                for v_msg in sp_viols:
+                    if v_msg not in issues:
+                        issues.append(v_msg)
+            rec_sfs.append(float(sp_copy.boom_stability.tip_over_safety_factor))
+            rec_gnds.append(float(sp_copy.boom_stability.ground_bearing_kpa))
+            rec_sags.append(float(sp_copy.boom_stability.boom_tip_sag_mm))
+            rec_hus.append(float(sp_copy.dolly_head.head_payload_util_pct))
+            rec_trs.append(float(sp_copy.dolly_head.vibration_transmissibility))
+            from omni_director.tools.grip_crane_rigging import FLOOR_SURFACE_ALLOWABLE_KPA
+            allow_kpa = _v231_float_or_fail(getattr(sp_copy.boom_stability, "floor_allowable_kpa", None), 0.0)
+            fs_raw = getattr(sp_copy.boom_stability, "floor_surface", None)
+            surf_cap = FLOOR_SURFACE_ALLOWABLE_KPA.get(fs_raw)
+            if surf_cap is None and isinstance(fs_raw, str):
+                for _fk, _fv in FLOOR_SURFACE_ALLOWABLE_KPA.items():
+                    if getattr(_fk, "value", str(_fk)) == fs_raw:
+                        surf_cap = _fv
+                        break
+            if surf_cap is not None and (allow_kpa <= 0.0 or allow_kpa > surf_cap):
+                allow_kpa = surf_cap
+            if allow_kpa > max_allow_kpa:
+                max_allow_kpa = allow_kpa
+        if max_allow_kpa > 0.0 and max_gnd > max_allow_kpa * (max_floor_util_lim / 100.0):
+            issues.append(
+                f"max_ground_bearing_kpa={max_gnd:.2f}kPa exceeds allowable floor cap ({max_allow_kpa * (max_floor_util_lim / 100.0):.1f}kPa)"
+            )
+        if rec_sfs and min_sf > min(rec_sfs) + 0.05:
+            issues.append(f"min_tip_over_safety_factor summary ({min_sf:.3f}x) disagrees with recomputed scene min ({min(rec_sfs):.3f}x)")
+        if rec_gnds and max_gnd + 0.2 < max(rec_gnds):
+            issues.append(f"max_ground_bearing_kpa summary ({max_gnd:.2f}) under-reports recomputed scene max ({max(rec_gnds):.2f})")
+        if rec_sags and max_sag + 0.05 < max(rec_sags):
+            issues.append(f"max_boom_tip_sag_mm summary ({max_sag:.2f}) under-reports recomputed scene max ({max(rec_sags):.2f})")
+        if rec_hus and max_hu + 0.2 < max(rec_hus):
+            issues.append(f"max_head_payload_util_pct summary ({max_hu:.1f}%) under-reports recomputed scene max ({max(rec_hus):.1f}%)")
+        if rec_trs and max_tr + 0.005 < max(rec_trs):
+            issues.append(f"max_vibration_transmissibility summary ({max_tr:.4f}) under-reports recomputed scene max ({max(rec_trs):.4f})")
+
+    return issues, {
+        "scenes": len(sc_specs),
+        "primary_support_system": str(getattr(getattr(gc_spec, "primary_support_system", ""), "value", getattr(gc_spec, "primary_support_system", ""))),
+        "min_tip_over_safety_factor": min_sf,
+        "max_ground_bearing_kpa": max_gnd,
+        "max_boom_tip_sag_mm": max_sag,
+        "max_head_payload_util_pct": max_hu,
+        "max_vibration_transmissibility": max_tr,
+        "open_grip_holds": gc_holds,
+        "grip_crane_cleared": gc_clr,
+    }
+
+
+def _audit_v237_set_construction_invariants(sc_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed invariant audit for PM-FEAT-074 MasterSetConstructionManifest (recomputes raw physics & cross-checks summaries)."""
+    from omni_director.tools.set_construction_scenic import (
+        MODE_A_MAX_STAGE_NOISE_DBA,
+        MODE_A_MAX_STAGE_TEMP_RISE_C,
+        MODE_A_MIN_DEFLECTION_L_OVER,
+        MODE_A_MIN_STRUCT_SF,
+        MODE_B_MAX_STAGE_NOISE_DBA,
+        MODE_B_MAX_STAGE_TEMP_RISE_C,
+        MODE_B_MIN_DEFLECTION_L_OVER,
+        MODE_B_MIN_STRUCT_SF,
+        audit_set_construction_scene,
+        evaluate_scene_set_construction,
+    )
+
+    issues: List[str] = []
+    sc_clr = bool(getattr(sc_spec, "set_construction_cleared", False))
+    all_nfpa = bool(getattr(sc_spec, "all_nfpa701_cleared", False))
+    all_hvac = bool(getattr(sc_spec, "all_hvac_cleared", False))
+    sc_holds = _v231_int_or_fail(getattr(sc_spec, "open_construction_holds", None), 99)
+    total_flats = _v231_int_or_fail(getattr(sc_spec, "total_flats_count", None), 0)
+    sc_status = str(getattr(getattr(sc_spec, "clearance_status", ""), "value", getattr(sc_spec, "clearance_status", ""))).lower()
+    min_sf = _v231_float_or_fail(getattr(sc_spec, "min_structural_sf", None), -1.0)
+    min_defl = _v231_float_or_fail(getattr(sc_spec, "min_deflection_l_over", None), -1.0)
+    tot_bal = _v231_float_or_fail(getattr(sc_spec, "total_ballast_kg", None), -1.0)
+    peak_tr = _v231_float_or_fail(getattr(sc_spec, "peak_hvac_cooling_tons", None), -1.0)
+    max_noise = _v231_float_or_fail(getattr(sc_spec, "max_stage_noise_dba", None), -1.0)
+    max_temp = _v231_float_or_fail(getattr(sc_spec, "max_stage_temp_rise_c", None), -1.0)
+
+    min_sf_req = MODE_B_MIN_STRUCT_SF if is_mode_b else MODE_A_MIN_STRUCT_SF
+    min_defl_req = MODE_B_MIN_DEFLECTION_L_OVER if is_mode_b else MODE_A_MIN_DEFLECTION_L_OVER
+    max_noise_lim = MODE_B_MAX_STAGE_NOISE_DBA if is_mode_b else MODE_A_MAX_STAGE_NOISE_DBA
+    max_temp_lim = MODE_B_MAX_STAGE_TEMP_RISE_C if is_mode_b else MODE_A_MAX_STAGE_TEMP_RISE_C
+
+    if min_sf < 0.0 or min_defl < 0.0 or tot_bal < 0.0 or peak_tr < 0.0 or max_noise < 0.0 or max_temp < 0.0:
+        issues.append("non-finite or negative set construction manifest metrics")
+    if total_flats <= 0:
+        issues.append(f"total_flats_count={total_flats} <= 0 (fail-closed)")
+    if min_sf < min_sf_req:
+        issues.append(f"min_structural_sf={min_sf:.3f}x < {min_sf_req:.1f}x")
+    if min_defl < min_defl_req:
+        issues.append(f"min_deflection_l_over=L/{min_defl:.1f} < L/{min_defl_req:.0f}")
+    if max_noise > max_noise_lim:
+        issues.append(f"max_stage_noise_dba={max_noise:.2f}dBA > {max_noise_lim:.1f}dBA")
+    if max_temp > max_temp_lim:
+        issues.append(f"max_stage_temp_rise_c=+{max_temp:.4f}C > +{max_temp_lim:.1f}C")
+    if not sc_clr:
+        issues.append("set_construction_cleared=False")
+    if not all_nfpa:
+        issues.append("all_nfpa701_cleared=False")
+    if not all_hvac:
+        issues.append("all_hvac_cleared=False")
+    if sc_holds != 0:
+        issues.append(f"open_construction_holds={sc_holds}")
+    if sc_status != "cleared":
+        issues.append(f"clearance_status={sc_status}")
+
+    sc_specs = list(getattr(sc_spec, "scene_specs", None) or [])
+    if not sc_specs:
+        issues.append("empty scene_specs (fail-closed)")
+    else:
+        rec_sfs: List[float] = []
+        rec_defls: List[float] = []
+        rec_noises: List[float] = []
+        rec_temps: List[float] = []
+        rec_flats_count = 0
+        for sp in sc_specs:
+            sp_ok, sp_viols = audit_set_construction_scene(sp, is_mode_b=is_mode_b, bible=bible)
+            if not sp_ok:
+                for v_msg in sp_viols:
+                    if v_msg not in issues:
+                        issues.append(v_msg)
+            sp_copy = evaluate_scene_set_construction(sp.model_copy(deep=True), is_mode_b=is_mode_b, bible=bible)
+            rec_flats_count += len(sp_copy.flats)
+            rec_sfs.append(float(sp_copy.platform.structural_safety_factor))
+            rec_defls.append(float(sp_copy.platform.deflection_ratio_l_over))
+            rec_noises.append(float(sp_copy.hvac_thermal.stage_noise_dba))
+            rec_temps.append(float(sp_copy.hvac_thermal.projected_stage_temp_rise_c))
+        if total_flats != rec_flats_count:
+            issues.append(f"total_flats_count summary ({total_flats}) disagrees with scene flats ({rec_flats_count})")
+        if rec_sfs and min_sf > min(rec_sfs) + 0.05:
+            issues.append(f"min_structural_sf summary ({min_sf:.3f}x) disagrees with recomputed scene min ({min(rec_sfs):.3f}x)")
+        if rec_defls and min_defl > min(rec_defls) + 1.0:
+            issues.append(f"min_deflection_l_over summary (L/{min_defl:.1f}) disagrees with recomputed scene min (L/{min(rec_defls):.1f})")
+        if rec_noises and max_noise + 0.1 < max(rec_noises):
+            issues.append(f"max_stage_noise_dba summary ({max_noise:.2f}) under-reports recomputed scene max ({max(rec_noises):.2f})")
+        if rec_temps and max_temp + 0.01 < max(rec_temps):
+            issues.append(f"max_stage_temp_rise_c summary (+{max_temp:.4f}) under-reports recomputed scene max (+{max(rec_temps):.4f})")
+
+    return issues, {
+        "scenes": len(sc_specs),
+        "total_flats_count": total_flats,
+        "min_structural_sf": min_sf,
+        "min_deflection_l_over": min_defl,
+        "total_ballast_kg": tot_bal,
+        "peak_hvac_cooling_tons": peak_tr,
+        "max_stage_noise_dba": max_noise,
+        "max_stage_temp_rise_c": max_temp,
+        "all_nfpa701_cleared": all_nfpa,
+        "open_construction_holds": sc_holds,
+        "set_construction_cleared": sc_clr,
+    }
+
+
+_V237_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
+    "CHK-32-GRIP-CRANE-METEO-STAGE": (
+        "Maintain Technocrane tip-over SF >= 2.5x (Mode B)/2.0x (Mode A), cribbing ground-bearing <= 80% (Mode B)/95% (Mode A), "
+        "Euler-Bernoulli boom sag <= 8.0mm (Mode B)/15.0mm (Mode A), stabilized head transmissibility <= 0.20 (Mode B)/0.35 (Mode A) "
+        "outside [0.75, 1.35] resonance band, and enforce fail-closed WEATHER_WIND_HOLD above 18.0 m/s."
+    ),
+    "CHK-33-SCENIC-HVAC-POWER-SAFETY": (
+        "Enforce scenic platform L/480 (Mode B)/L/360 (Mode A) stiffness & SF >= 3.0x/2.5x, sandbag flat ballast SF >= 2.5x/2.0x, "
+        "strict NFPA 701 / ASTM E84 Class-A certification + >= 1.22m NFPA 140 fire lanes, and >= 1.15x HVAC cooling tons with "
+        "NC-20 <= 26.0 dBA / 40s flywheel delta-T <= 1.5C in Mode B."
+    ),
+}
+
 try:
     from google.adk.agents import BaseAgent
 except ImportError:
@@ -650,6 +891,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v236", "animatic_hotkeys_high_speed_video_village", (
         ("Shift+F3", r"""e\.shiftKey[\s\S]{0,160}toggleV236HighSpeedTabletopHUD""", "High-Speed Tabletop & Macro Bellows HUD"),
         ("Shift+F9", r"""e\.shiftKey[\s\S]{0,160}toggleV236VideoVillageSignalHUD""", "Video Village Signal Topology & Monitor Cal HUD"),
+    )),
+    ("v237", "animatic_hotkeys_grip_crane_set_construction", (
+        ("Shift+F10", r"""e\.shiftKey[\s\S]{0,160}toggleV237GripCraneHUD""", "Precision Grip, Technocrane & Stabilized Head HUD"),
+        ("Shift+F1", r"""e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD""", "Scenic Construction, NFPA 701 & Stage HVAC HUD"),
     )),
 )
 
@@ -3000,6 +3245,84 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v236.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-073",
+                title="Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine",
+                problem_statement=(
+                    f"Key Grips, Crane Techs, and Dolly Grips{project_ctx} lack deterministic structural engineering for "
+                    "telescoping Technocrane tip-over stability under wind gusts and lateral slewing, outrigger cribbing "
+                    "ground-bearing pressure on marble/soundstage floors, Euler-Bernoulli cantilever boom sag, and "
+                    "1-DOF gyro-stabilized remote-head vibration transmissibility & resonance-band enforcement."
+                ),
+                proposed_solution=(
+                    "Implement GripSupportSystemEnum, StabilizedHeadTypeEnum, FloorSurfaceClassEnum, GripCraneClearanceEnum, "
+                    "CraneBoomStabilitySpec, DollyStabilizedHeadSpec, SceneGripCraneSpec, and MasterGripCraneManifest schemas "
+                    "(master_grip_crane / scene.grip_crane_spec); omni_director.tools.grip_crane_rigging "
+                    "(compute_crane_tip_stability, compute_outrigger_ground_pressure_kpa, compute_boom_tip_sag_mm, "
+                    "compute_vibration_transmissibility, evaluate_scene_grip_crane, compile_grip_crane_manifest, "
+                    "export_grip_crane_bundle exporting grip_crane_manifest.json, crane_boom_stability_physics.csv, "
+                    "dolly_stabilizer_head_schedule.csv, and key_grip_crane_tech_brief.md); 6-domain calibration via "
+                    "get_domain_grip_crane_profile(); [GRIP_CRANE: ...] prompt stripping & fail-closed severe-wind hold; "
+                    "OTIO CHK-32-GRIP-CRANE-METEO-STAGE; and the Dark-Room Cinema Animatic v2.37.0 Grip & Crane HUD "
+                    "(#modal-grip-crane-rigging, hotkey 'Shift+F10')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/grip_crane_rigging.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v237.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-074",
+                title="Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Engine",
+                problem_statement=(
+                    f"Construction Coordinators, Scenic Structural Engineers, Fire Marshals (AHJ), and Soundstage HVAC leads{project_ctx} "
+                    "lack deterministic verification of simply-supported platform deflection (L/360 vs zero-creak Mode B L/480) "
+                    "and yield safety factors, aerodynamic draft sandbag stage-brace ballast, NFPA 701 / ASTM E84 Class-A & "
+                    "NFPA 140 1.22 m fire-lane certification, and soundstage HVAC cooling tonnage + Mode B 40s silent thermal-flywheel acoustics."
+                ),
+                proposed_solution=(
+                    "Implement ScenicMaterialClassEnum, StageHvacModeEnum, SetConstructionClearanceEnum, ScenicPlatformLoadSpec, "
+                    "ScenicFlatFireSpec, StageHvacThermalSpec, SceneSetConstructionSpec, and MasterSetConstructionManifest schemas "
+                    "(master_set_construction / scene.set_construction_spec); omni_director.tools.set_construction_scenic "
+                    "(compute_platform_beam_physics, compute_flat_brace_ballast_kg, evaluate_flat_fire_compliance, "
+                    "compute_stage_hvac_thermal_physics, evaluate_scene_set_construction, compile_set_construction_manifest, "
+                    "export_set_construction_bundle exporting set_construction_manifest.json, scenic_platform_flat_loads.csv, "
+                    "nfpa701_hvac_thermal_audit.csv, and construction_coordinator_brief.md); 6-domain calibration via "
+                    "get_domain_set_construction_profile(); [SET_CONSTRUCTION: ...] prompt stripping & non-healable NFPA 701 hold; "
+                    "OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY; and the Dark-Room Cinema Animatic v2.37.0 Set Construction & HVAC HUD "
+                    "(#modal-set-construction-scenic, hotkey 'Shift+F1')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/set_construction_scenic.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v237.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
                     "omni_director/telemetry.py",
@@ -7322,6 +7645,166 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Precision Grip, Technocrane, Dolly Track & Stabilized Remote Head deliverables (PM-FEAT-073)
+            gc_candidates = [
+                "grip_crane_manifest.json",
+                "crane_boom_stability_physics.csv",
+                "dolly_stabilizer_head_schedule.csv",
+                "key_grip_crane_tech_brief.md",
+            ]
+            gc_items = [name for name in gc_candidates if (eval_dir / name).is_file()]
+            missing_gc = [name for name in gc_candidates if name not in gc_items]
+            if gc_items:
+                gc_invalid_reasons: List[str] = []
+                if (eval_dir / "grip_crane_manifest.json").is_file():
+                    try:
+                        from omni_director.schemas import MasterGripCraneManifest
+                        gc_doc = json.loads((eval_dir / "grip_crane_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(gc_doc, dict) or not gc_doc.get("scene_specs"):
+                            gc_invalid_reasons.append("grip_crane_manifest.json missing scene_specs.")
+                        else:
+                            bible_gc_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_gc_mode_b = _is_mode_b_str(gc_doc.get("storytelling_mode", "")) if gc_doc.get("storytelling_mode") else bible_gc_mode_b
+                            if bible_gc_mode_b and not doc_gc_mode_b:
+                                gc_invalid_reasons.append(
+                                    "grip_crane_manifest.json storytelling_mode downgraded from Mode B to Mode A."
+                                )
+                            gc_doc_mode_b = bible_gc_mode_b or doc_gc_mode_b
+                            gc_parsed = MasterGripCraneManifest.model_validate(gc_doc)
+                            gc_disk_issues, _ = _audit_v237_grip_crane_invariants(gc_parsed, bible, gc_doc_mode_b)
+                            for d_iss in gc_disk_issues[:5]:
+                                gc_invalid_reasons.append(f"grip_crane_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        gc_invalid_reasons.append(f"Invalid JSON/schema in grip_crane_manifest.json: {exc}")
+                for csv_name in ("crane_boom_stability_physics.csv", "dolly_stabilizer_head_schedule.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        csv_txt = (eval_dir / csv_name).read_text(encoding="utf-8").strip()
+                        if len(csv_txt.splitlines()) < 2:
+                            gc_invalid_reasons.append(f"{csv_name} has no data rows.")
+                if (eval_dir / "key_grip_crane_tech_brief.md").is_file() and not (eval_dir / "key_grip_crane_tech_brief.md").read_text(encoding="utf-8").strip():
+                    gc_invalid_reasons.append("key_grip_crane_tech_brief.md is empty.")
+                if gc_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="grip_crane_delivery",
+                        message=" ".join(gc_invalid_reasons),
+                        suggested_fix="Regenerate Grip & Crane Rigging deliverables via export_grip_crane_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_gc and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="grip_crane_delivery",
+                        message=f"Partial Grip & Crane Rigging deliverables on disk ({', '.join(gc_items)}); missing: {', '.join(missing_gc)}.",
+                        suggested_fix="Run export_grip_crane_bundle() or export_all_nle_artifacts() to export all PM-FEAT-073 artifacts.",
+                        details={"grip_crane_artifacts": gc_items, "missing_artifacts": missing_gc},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="grip_crane_delivery",
+                        message=f"Precision Grip & Crane Rigging deliverables verified on disk: {', '.join(gc_items)}.",
+                        details={"grip_crane_artifacts": gc_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_gc = any(tok in _nle_src for tok in ("export_grip_crane_bundle", "grip_crane_manifest.json"))
+                except Exception:
+                    _nle_has_gc = False
+                if _nle_has_gc:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="grip_crane_delivery",
+                        message="NLE exports present on disk without PM-FEAT-073 Grip & Crane Rigging deliverables.",
+                        suggested_fix="Run export_grip_crane_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": gc_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Scenic Construction, Platform/Flat Loads, NFPA 701 & Stage HVAC deliverables (PM-FEAT-074)
+            sc_candidates = [
+                "set_construction_manifest.json",
+                "scenic_platform_flat_loads.csv",
+                "nfpa701_hvac_thermal_audit.csv",
+                "construction_coordinator_brief.md",
+            ]
+            sc_items = [name for name in sc_candidates if (eval_dir / name).is_file()]
+            missing_sc = [name for name in sc_candidates if name not in sc_items]
+            if sc_items:
+                sc_invalid_reasons: List[str] = []
+                if (eval_dir / "set_construction_manifest.json").is_file():
+                    try:
+                        from omni_director.schemas import MasterSetConstructionManifest
+                        sc_doc = json.loads((eval_dir / "set_construction_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(sc_doc, dict) or not sc_doc.get("scene_specs"):
+                            sc_invalid_reasons.append("set_construction_manifest.json missing scene_specs.")
+                        else:
+                            bible_sc_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_sc_mode_b = _is_mode_b_str(sc_doc.get("storytelling_mode", "")) if sc_doc.get("storytelling_mode") else bible_sc_mode_b
+                            if bible_sc_mode_b and not doc_sc_mode_b:
+                                sc_invalid_reasons.append(
+                                    "set_construction_manifest.json storytelling_mode downgraded from Mode B to Mode A."
+                                )
+                            sc_doc_mode_b = bible_sc_mode_b or doc_sc_mode_b
+                            sc_parsed = MasterSetConstructionManifest.model_validate(sc_doc)
+                            sc_disk_issues, _ = _audit_v237_set_construction_invariants(sc_parsed, bible, sc_doc_mode_b)
+                            for d_iss in sc_disk_issues[:5]:
+                                sc_invalid_reasons.append(f"set_construction_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        sc_invalid_reasons.append(f"Invalid JSON/schema in set_construction_manifest.json: {exc}")
+                for csv_name in ("scenic_platform_flat_loads.csv", "nfpa701_hvac_thermal_audit.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        csv_txt = (eval_dir / csv_name).read_text(encoding="utf-8").strip()
+                        if len(csv_txt.splitlines()) < 2:
+                            sc_invalid_reasons.append(f"{csv_name} has no data rows.")
+                if (eval_dir / "construction_coordinator_brief.md").is_file() and not (eval_dir / "construction_coordinator_brief.md").read_text(encoding="utf-8").strip():
+                    sc_invalid_reasons.append("construction_coordinator_brief.md is empty.")
+                if sc_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="set_construction_delivery",
+                        message=" ".join(sc_invalid_reasons),
+                        suggested_fix="Regenerate Scenic Construction & HVAC deliverables via export_set_construction_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_sc and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="set_construction_delivery",
+                        message=f"Partial Scenic Construction & HVAC deliverables on disk ({', '.join(sc_items)}); missing: {', '.join(missing_sc)}.",
+                        suggested_fix="Run export_set_construction_bundle() or export_all_nle_artifacts() to export all PM-FEAT-074 artifacts.",
+                        details={"set_construction_artifacts": sc_items, "missing_artifacts": missing_sc},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="set_construction_delivery",
+                        message=f"Scenic Construction, NFPA 701 & Stage HVAC deliverables verified on disk: {', '.join(sc_items)}.",
+                        details={"set_construction_artifacts": sc_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_sc = any(tok in _nle_src for tok in ("export_set_construction_bundle", "set_construction_manifest.json"))
+                except Exception:
+                    _nle_has_sc = False
+                if _nle_has_sc:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="set_construction_delivery",
+                        message="NLE exports present on disk without PM-FEAT-074 Scenic Construction & HVAC deliverables.",
+                        suggested_fix="Run export_set_construction_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": sc_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -9319,6 +9802,73 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        gc_spec_fde = getattr(bible, "master_grip_crane", None)
+        if gc_spec_fde is not None:
+            gc_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            gc_issues_f, gc_m_f = _audit_v237_grip_crane_invariants(gc_spec_fde, bible, gc_mode_b_f)
+            gc_text_f = " ".join([str(v) for v in list(getattr(gc_spec_fde, "violations", None) or [])])
+            gc_legacy_f = [pat.search(gc_text_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(gc_text_f)]
+            if gc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{gc_legacy_f[0]}' detected in master_grip_crane.",
+                    suggested_fix="Purge all legacy model strings from master_grip_crane per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if gc_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="grip_crane_schema",
+                    message=f"MasterGripCraneManifest failed physics invariants: {'; '.join(gc_issues_f[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-32-GRIP-CRANE-METEO-STAGE"],
+                ))
+                score -= 2.0
+            elif not gc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="grip_crane_schema",
+                    message=(
+                        f"MasterGripCraneManifest verified (rig={gc_m_f['primary_support_system']}, "
+                        f"tip_sf={gc_m_f['min_tip_over_safety_factor']:.2f}x, sag={gc_m_f['max_boom_tip_sag_mm']:.2f}mm, "
+                        f"tr={gc_m_f['max_vibration_transmissibility']:.3f}, cleared={gc_m_f['grip_crane_cleared']})."
+                    ),
+                ))
+
+        sc_spec_fde = getattr(bible, "master_set_construction", None)
+        if sc_spec_fde is not None:
+            sc_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            sc_issues_f, sc_m_f = _audit_v237_set_construction_invariants(sc_spec_fde, bible, sc_mode_b_f)
+            sc_text_f = " ".join([str(v) for v in list(getattr(sc_spec_fde, "violations", None) or [])])
+            sc_legacy_f = [pat.search(sc_text_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(sc_text_f)]
+            if sc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{sc_legacy_f[0]}' detected in master_set_construction.",
+                    suggested_fix="Purge all legacy model strings from master_set_construction per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if sc_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="set_construction_schema",
+                    message=f"MasterSetConstructionManifest failed invariants: {'; '.join(sc_issues_f[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-33-SCENIC-HVAC-POWER-SAFETY"],
+                ))
+                score -= 2.0
+            elif not sc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="set_construction_schema",
+                    message=(
+                        f"MasterSetConstructionManifest verified (flats={sc_m_f['total_flats_count']}, "
+                        f"sf={sc_m_f['min_structural_sf']:.2f}x, defl=L/{sc_m_f['min_deflection_l_over']:.0f}, "
+                        f"hvac={sc_m_f['peak_hvac_cooling_tons']:.1f}TR, noise={sc_m_f['max_stage_noise_dba']:.1f}dBA, "
+                        f"cleared={sc_m_f['set_construction_cleared']})."
+                    ),
+                ))
+
         if eval_dir and (eval_dir / "telemetry.json").is_file() and (
             layers_spec_fde is not None
             or post_spec_fde is not None
@@ -9330,6 +9880,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or mocap_spec_fde is not None
             or hs_spec_fde is not None
             or vv_spec_fde is not None
+            or gc_spec_fde is not None
+            or sc_spec_fde is not None
         ):
             try:
                 _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
@@ -9397,6 +9949,21 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "video_village_st2110_util_pct",
                     "video_village_max_latency_ms",
                     "video_village_cleared",
+                    "grip_crane_token",
+                    "grip_crane_min_tip_sf",
+                    "grip_crane_max_ground_kpa",
+                    "grip_crane_max_boom_sag_mm",
+                    "grip_crane_max_head_util_pct",
+                    "grip_crane_max_transmissibility",
+                    "grip_crane_cleared",
+                    "set_construction_token",
+                    "scenic_min_struct_sf",
+                    "scenic_max_deflection_ratio",
+                    "scenic_total_ballast_kg",
+                    "scenic_hvac_cooling_tons",
+                    "scenic_stage_noise_dba",
+                    "scenic_nfpa701_cleared",
+                    "set_construction_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -9406,8 +9973,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="v232_telemetry_safe_keys",
-                        message=f"PM-FEAT-063..072 (v2.32-v2.36) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
-                        suggested_fix="Ensure PM-FEAT-063..072 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
+                        message=f"PM-FEAT-063..074 (v2.32-v2.37) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
+                        suggested_fix="Ensure PM-FEAT-063..074 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -12696,6 +13263,115 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # PM-FEAT-073 & PM-FEAT-074 token strip & schema invariant checks
+        v237_strip_failed: List[int] = []
+        for idx, sc in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+            p_raw = str(getattr(sc, "omni_prose_prompt", "") or "")
+            p_clean = compile_clean_omni_prompt(p_raw)
+            if any(
+                tok in p_clean
+                for tok in (
+                    "[GRIP_CRANE:",
+                    "[GRIP_CRANE_MASTER:",
+                    "[SET_CONSTRUCTION:",
+                    "[SET_CONSTRUCTION_MASTER:",
+                )
+            ):
+                v237_strip_failed.append(idx)
+        synthetic_v237_probe = compile_clean_omni_prompt(
+            "Hero telescoping crane shot on soundstage. "
+            "[GRIP_CRANE: rig=technocrane_30ft reach=7.5m tip_sf=2.8x sag=5.2mm gnd=11.2kPa head=48.9% tr=0.11 status=cleared] "
+            "[GRIP_CRANE_MASTER: token=GC-01 rig=technocrane_30ft tip_sf=2.8x status=cleared] "
+            "[SET_CONSTRUCTION: stage=PLAT-01 struct_sf=4.69x defl=L/2790 ballast=90.0kg hvac=35.0TR noise=23.5dBA nfpa701=pass status=cleared] "
+            "[SET_CONSTRUCTION_MASTER: token=SC-01 flats=2 min_sf=4.69x status=cleared]"
+        )
+        if any(
+            tok in synthetic_v237_probe
+            for tok in (
+                "[GRIP_CRANE:",
+                "[GRIP_CRANE_MASTER:",
+                "[SET_CONSTRUCTION:",
+                "[SET_CONSTRUCTION_MASTER:",
+            )
+        ):
+            if 0 not in v237_strip_failed:
+                v237_strip_failed.append(0)
+        if v237_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="grip_crane_set_construction_token_strip_failed",
+                message=(
+                    f"Scene(s) {v237_strip_failed} failed to cleanly strip "
+                    "[GRIP_CRANE:]/[GRIP_CRANE_MASTER:]/[SET_CONSTRUCTION:]/[SET_CONSTRUCTION_MASTER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.37 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        gc_spec_ae = getattr(bible, "master_grip_crane", None)
+        if gc_spec_ae is not None:
+            gc_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            gc_issues_ae, gc_m_ae = _audit_v237_grip_crane_invariants(gc_spec_ae, bible, gc_mode_b_ae)
+            gc_notes_ae = " ".join([str(v) for v in list(getattr(gc_spec_ae, "violations", None) or [])])
+            gc_legacy_ae = [pat.search(gc_notes_ae).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(gc_notes_ae)]
+            if gc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_grip_crane",
+                    message=f"Legacy deprecated model string '{gc_legacy_ae[0]}' detected in master_grip_crane.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if gc_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="grip_crane_compliance_failed",
+                    message=f"MasterGripCraneManifest failed invariants: {'; '.join(gc_issues_ae[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-32-GRIP-CRANE-METEO-STAGE"],
+                ))
+                penalty_points += 2.0
+            elif not v237_strip_failed and not gc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="grip_crane_schema_compliance",
+                    message=(
+                        f"MasterGripCraneManifest verified (scenes={gc_m_ae['scenes']}, "
+                        f"rig={gc_m_ae['primary_support_system']}, tip_sf={gc_m_ae['min_tip_over_safety_factor']:.2f}x, "
+                        f"sag={gc_m_ae['max_boom_tip_sag_mm']:.2f}mm, tr={gc_m_ae['max_vibration_transmissibility']:.3f})."
+                    ),
+                ))
+
+        sc_spec_ae = getattr(bible, "master_set_construction", None)
+        if sc_spec_ae is not None:
+            sc_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            sc_issues_ae, sc_m_ae = _audit_v237_set_construction_invariants(sc_spec_ae, bible, sc_mode_b_ae)
+            sc_notes_ae = " ".join([str(v) for v in list(getattr(sc_spec_ae, "violations", None) or [])])
+            sc_legacy_ae = [pat.search(sc_notes_ae).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(sc_notes_ae)]
+            if sc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_set_construction",
+                    message=f"Legacy deprecated model string '{sc_legacy_ae[0]}' detected in master_set_construction.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if sc_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="set_construction_compliance_failed",
+                    message=f"MasterSetConstructionManifest failed invariants: {'; '.join(sc_issues_ae[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-33-SCENIC-HVAC-POWER-SAFETY"],
+                ))
+                penalty_points += 2.0
+            elif not v237_strip_failed and not sc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="set_construction_schema_compliance",
+                    message=(
+                        f"MasterSetConstructionManifest verified (scenes={sc_m_ae['scenes']}, "
+                        f"flats={sc_m_ae['total_flats_count']}, sf={sc_m_ae['min_structural_sf']:.2f}x, "
+                        f"defl=L/{sc_m_ae['min_deflection_l_over']:.0f}, hvac={sc_m_ae['peak_hvac_cooling_tons']:.1f}TR)."
+                    ),
+                ))
+
         if (
             layers_spec_ae is not None
             or post_spec_ae is not None
@@ -12703,6 +13379,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or mocap_spec_ae is not None
             or hs_spec_ae is not None
             or vv_spec_ae is not None
+            or gc_spec_ae is not None
+            or sc_spec_ae is not None
         ):
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
@@ -12871,6 +13549,58 @@ class ProductCouncilOrchestrator(BaseAgent):
                             severity=CouncilFindingSeverity.INFO,
                             category="otio_chk31_video_village_coherence",
                             message="OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.",
+                        ))
+
+            if gc_spec_ae is not None:
+                chk32_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-32-GRIP-CRANE-METEO-STAGE"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "grip_crane_vs_meteo_stage_load"
+                ]
+                if chk32_hits:
+                    chk32_bad = [
+                        c for c in chk32_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk32_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk32_grip_crane_conflict",
+                            message=f"OTIO CHK-32-GRIP-CRANE-METEO-STAGE conflict: {getattr(chk32_bad[0], 'delta_summary', 'Grip/crane stability, wind or USD stage conflict')}.",
+                            suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-32-GRIP-CRANE-METEO-STAGE"],
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk32_grip_crane_coherence",
+                            message="OTIO CHK-32-GRIP-CRANE-METEO-STAGE coherence check passed.",
+                        ))
+
+            if sc_spec_ae is not None:
+                chk33_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-33-SCENIC-HVAC-POWER-SAFETY"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "set_construction_vs_power_hvac_safety"
+                ]
+                if chk33_hits:
+                    chk33_bad = [
+                        c for c in chk33_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk33_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk33_set_construction_conflict",
+                            message=f"OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY conflict: {getattr(chk33_bad[0], 'delta_summary', 'Scenic platform/NFPA 701/HVAC power or acoustic conflict')}.",
+                            suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-33-SCENIC-HVAC-POWER-SAFETY"],
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk33_set_construction_coherence",
+                            message="OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY coherence check passed.",
                         ))
 
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
@@ -13807,13 +14537,53 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 penalty_points += 2.0
 
+            non_grip_crane_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "grip_crane_compliant",
+                        (getattr(rep, "details", None) or {}).get("grip_crane_compliant", True),
+                    )
+                )
+            ]
+            non_set_construction_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "set_construction_compliant",
+                        (getattr(rep, "details", None) or {}).get("set_construction_compliant", True),
+                    )
+                )
+            ]
+            if non_grip_crane_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_grip_crane_non_compliant",
+                    message=f"Bundle audit_reports flagged grip_crane_compliant=False on scene(s): {non_grip_crane_scenes}.",
+                    suggested_fix="Hydrate scene.grip_crane_spec and compile clean prose prompt without leaking raw [GRIP_CRANE:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+            if non_set_construction_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_set_construction_non_compliant",
+                    message=f"Bundle audit_reports flagged set_construction_compliant=False on scene(s): {non_set_construction_scenes}.",
+                    suggested_fix="Hydrate scene.set_construction_spec and compile clean prose prompt without leaking raw [SET_CONSTRUCTION:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+
             if (
                 not non_layers_scenes and not non_post_cpm_scenes and
                 not non_pic_car_scenes and not non_vol_scan_scenes and
                 not non_underwater_marine_scenes and not non_meteorological_scenes and
                 not non_pii_spi_scenes and not non_rf_spectrum_scenes and
                 not non_mocap_volume_scenes and not non_high_speed_scenes and
-                not non_video_village_scenes
+                not non_video_village_scenes and not non_grip_crane_scenes and
+                not non_set_construction_scenes
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
@@ -16935,6 +17705,82 @@ class ProductCouncilOrchestrator(BaseAgent):
                     },
                 ))
 
+        # Verify Precision Grip & Crane Rigging Domain Alignment (PM-FEAT-073)
+        gc_st = getattr(bible, "master_grip_crane", None)
+        if gc_st is not None:
+            expected_gc = get_domain_grip_crane_profile(bible)
+            gc_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            gc_issues_st, gc_m_st = _audit_v237_grip_crane_invariants(gc_st, bible, gc_mode_b_st)
+            exp_rig_obj = expected_gc.get("support_system")
+            exp_rig_str = str(getattr(exp_rig_obj, "value", exp_rig_obj or "")).strip().lower()
+            gc_notes_st = " ".join([str(v) for v in list(getattr(gc_st, "violations", None) or [])])
+            gc_legacy_st = [pat.search(gc_notes_st).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(gc_notes_st)]
+            if gc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{gc_legacy_st[0]}' detected in master_grip_crane for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if gc_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_grip_crane_calibration",
+                    message=f"MasterGripCraneManifest misaligned for domain '{detected_domain}': {'; '.join(gc_issues_st[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-32-GRIP-CRANE-METEO-STAGE"],
+                ))
+                score -= 1.5
+            elif not gc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_grip_crane_calibration",
+                    message=(
+                        f"Precision Grip & Crane Rigging calibrated for '{detected_domain}' "
+                        f"(rig={gc_m_st['primary_support_system']}, tip_sf={gc_m_st['min_tip_over_safety_factor']:.2f}x, "
+                        f"sag={gc_m_st['max_boom_tip_sag_mm']:.2f}mm, tr={gc_m_st['max_vibration_transmissibility']:.3f})."
+                    ),
+                    details={"domain": detected_domain, "expected_rig": exp_rig_str, **gc_m_st},
+                ))
+
+        # Verify Scenic Construction, NFPA 701 & Stage HVAC Domain Alignment (PM-FEAT-074)
+        sc_st = getattr(bible, "master_set_construction", None)
+        if sc_st is not None:
+            expected_sc = get_domain_set_construction_profile(bible)
+            sc_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            sc_issues_st, sc_m_st = _audit_v237_set_construction_invariants(sc_st, bible, sc_mode_b_st)
+            exp_mat_obj = expected_sc.get("material_class")
+            exp_mat_str = str(getattr(exp_mat_obj, "value", exp_mat_obj or "")).strip().lower()
+            sc_notes_st = " ".join([str(v) for v in list(getattr(sc_st, "violations", None) or [])])
+            sc_legacy_st = [pat.search(sc_notes_st).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(sc_notes_st)]
+            if sc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{sc_legacy_st[0]}' detected in master_set_construction for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if sc_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_set_construction_calibration",
+                    message=f"MasterSetConstructionManifest misaligned for domain '{detected_domain}': {'; '.join(sc_issues_st[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-33-SCENIC-HVAC-POWER-SAFETY"],
+                ))
+                score -= 1.5
+            elif not sc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_set_construction_calibration",
+                    message=(
+                        f"Scenic Construction, NFPA 701 & Stage HVAC calibrated for '{detected_domain}' "
+                        f"(flats={sc_m_st['total_flats_count']}, sf={sc_m_st['min_structural_sf']:.2f}x, "
+                        f"defl=L/{sc_m_st['min_deflection_l_over']:.0f}, hvac={sc_m_st['peak_hvac_cooling_tons']:.1f}TR)."
+                    ),
+                    details={"domain": detected_domain, "expected_material": exp_mat_str, **sc_m_st},
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -18481,6 +19327,60 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Video Village Signal Topology & Monitor Cal HUD verified (#modal-video-village-signal WCAG dialog / [Shift+F9]).",
                             ))
 
+                    # PM-FEAT-073 Precision Grip & Crane Rigging HUD [Shift+F10] WCAG, SVG & hotkey check
+                    if 'id="modal-grip-crane-rigging"' in html_content or "toggleV237GripCraneHUD" in html_content:
+                        gc_modal_m = re.search(r'<[^>]*id="modal-grip-crane-rigging"[^>]*>', html_content)
+                        gc_modal_tag = gc_modal_m.group(0) if gc_modal_m else ""
+                        has_gc_hud = (
+                            bool(gc_modal_m)
+                            and 'role="dialog"' in gc_modal_tag
+                            and 'aria-modal="true"' in gc_modal_tag
+                            and 'id="grip-crane-stability-svg"' in html_content
+                            and 'id="btn-grip-crane-animatic"' in html_content
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV237GripCraneHUD""", html_content))
+                        )
+                        if not has_gc_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_grip_crane_rigging_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Grip & Crane Rigging HUD controls (#modal-grip-crane-rigging, #grip-crane-stability-svg, #btn-grip-crane-animatic, 'Shift+F10' toggleV237GripCraneHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-grip-crane-rigging with role='dialog', aria-modal='true', #grip-crane-stability-svg, #btn-grip-crane-animatic, and [Shift+F10] toggleV237GripCraneHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_grip_crane_rigging_hud",
+                                message="Precision Grip & Crane Rigging HUD verified (#modal-grip-crane-rigging WCAG dialog / #grip-crane-stability-svg / [Shift+F10]).",
+                            ))
+
+                    # PM-FEAT-074 Scenic Construction, NFPA 701 & Stage HVAC HUD [Shift+F1] WCAG, SVG & hotkey check
+                    if 'id="modal-set-construction-scenic"' in html_content or "toggleV237SetConstructionHUD" in html_content:
+                        sc_modal_m = re.search(r'<[^>]*id="modal-set-construction-scenic"[^>]*>', html_content)
+                        sc_modal_tag = sc_modal_m.group(0) if sc_modal_m else ""
+                        has_sc_hud = (
+                            bool(sc_modal_m)
+                            and 'role="dialog"' in sc_modal_tag
+                            and 'aria-modal="true"' in sc_modal_tag
+                            and 'id="set-construction-hvac-svg"' in html_content
+                            and 'id="btn-set-construction-animatic"' in html_content
+                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD""", html_content))
+                        )
+                        if not has_sc_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_set_construction_scenic_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Set Construction & HVAC HUD controls (#modal-set-construction-scenic, #set-construction-hvac-svg, #btn-set-construction-animatic, 'Shift+F1' toggleV237SetConstructionHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-set-construction-scenic with role='dialog', aria-modal='true', #set-construction-hvac-svg, #btn-set-construction-animatic, and [Shift+F1] toggleV237SetConstructionHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_set_construction_scenic_hud",
+                                message="Scenic Construction, NFPA 701 & Stage HVAC HUD verified (#modal-set-construction-scenic WCAG dialog / #set-construction-hvac-svg / [Shift+F1]).",
+                            ))
+
                     if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
                         findings.append(CouncilFinding(
                             severity=CouncilFindingSeverity.INFO,
@@ -18728,6 +19628,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-mocap-volume", ("_closeRegisteredHudModals", "v235MocapVolumeOpen", "toggleV235MocapVolumeHUD", "modal-mocap-volume")),
                             ("modal-high-speed-tabletop", ("_closeRegisteredHudModals", "v236HighSpeedTabletopOpen", "toggleV236HighSpeedTabletopHUD", "modal-high-speed-tabletop")),
                             ("modal-video-village-signal", ("_closeRegisteredHudModals", "v236VideoVillageSignalOpen", "toggleV236VideoVillageSignalHUD", "modal-video-village-signal")),
+                            ("modal-grip-crane-rigging", ("_closeRegisteredHudModals", "v237GripCraneOpen", "toggleV237GripCraneHUD", "modal-grip-crane-rigging")),
+                            ("modal-set-construction-scenic", ("_closeRegisteredHudModals", "v237SetConstructionOpen", "toggleV237SetConstructionHUD", "modal-set-construction-scenic")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -18806,6 +19708,38 @@ class ProductCouncilOrchestrator(BaseAgent):
                                     severity=CouncilFindingSeverity.INFO,
                                     category="animatic_v236_modal_registration",
                                     message="Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).",
+                                ))
+
+                            # Explicit modal-registration check for v2.37 modals (#modal-grip-crane-rigging, #modal-set-construction-scenic)
+                            v237_init_body = _extract_js_function_body(html_content, "initV237HUDs") or ""
+                            unregistered_v237: list[str] = []
+                            for v237_modal_id in ("modal-grip-crane-rigging", "modal-set-construction-scenic"):
+                                if f'id="{v237_modal_id}"' in html_content:
+                                    in_init_reg = (
+                                        (f"'{v237_modal_id}'" in v237_init_body or f'"{v237_modal_id}"' in v237_init_body)
+                                        and "registerHudModal(" in v237_init_body
+                                    )
+                                    in_direct_reg = bool(
+                                        re.search(
+                                            rf"registerHudModal\s*\([\s\S]{{0,240}}['\"]{re.escape(v237_modal_id)}['\"]",
+                                            html_content,
+                                        )
+                                    )
+                                    if not (in_init_reg or in_direct_reg):
+                                        unregistered_v237.append(v237_modal_id)
+                            if unregistered_v237:
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category="animatic_v237_modal_registration",
+                                    message=f"v2.37 HUD modal(s) rendered in DOM without explicit registerHudModal() registration: {', '.join(unregistered_v237)}.",
+                                    suggested_fix="Register #modal-grip-crane-rigging and #modal-set-construction-scenic via window.registerHudModal() inside initV237HUDs() for modal isolation & Escape dismissal.",
+                                ))
+                                score -= 0.5
+                            elif any(f'id="{mid}"' in html_content for mid in ("modal-grip-crane-rigging", "modal-set-construction-scenic")):
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category="animatic_v237_modal_registration",
+                                    message="Explicit registerHudModal() isolation verified for v2.37 HUD modals (#modal-grip-crane-rigging, #modal-set-construction-scenic).",
                                 ))
 
                     # Verify real AICP bid values in HUD match bible.master_aicp_bid
@@ -19692,6 +20626,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                         f"Video Village Signal UX telemetry verified (links={vv_m_ux['total_signal_links']}, "
                         f"sdi_loss={vv_m_ux['max_sdi_loss_db']:.1f}dB, st2110={vv_m_ux['peak_st2110_utilization_pct']:.1f}%, "
                         f"lat={vv_m_ux['max_latency_ms']:.1f}ms)."
+                    ),
+                ))
+
+        gc_ux = getattr(bible, "master_grip_crane", None)
+        if gc_ux is not None:
+            gc_issues_ux, gc_m_ux = _audit_v237_grip_crane_invariants(gc_ux, bible, ux_mode_b)
+            if gc_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_grip_crane_readiness",
+                    message=f"Grip & Crane Rigging UX telemetry flagged issue: {'; '.join(gc_issues_ux[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-32-GRIP-CRANE-METEO-STAGE"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_grip_crane_readiness",
+                    message=(
+                        f"Grip & Crane Rigging UX telemetry verified (rig={gc_m_ux['primary_support_system']}, "
+                        f"tip_sf={gc_m_ux['min_tip_over_safety_factor']:.2f}x, sag={gc_m_ux['max_boom_tip_sag_mm']:.2f}mm, "
+                        f"tr={gc_m_ux['max_vibration_transmissibility']:.3f})."
+                    ),
+                ))
+
+        sc_ux = getattr(bible, "master_set_construction", None)
+        if sc_ux is not None:
+            sc_issues_ux, sc_m_ux = _audit_v237_set_construction_invariants(sc_ux, bible, ux_mode_b)
+            if sc_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_set_construction_readiness",
+                    message=f"Scenic Construction & HVAC UX telemetry flagged issue: {'; '.join(sc_issues_ux[:4])}.",
+                    suggested_fix=_V237_OTIO_SUGGESTED_FIXES["CHK-33-SCENIC-HVAC-POWER-SAFETY"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_set_construction_readiness",
+                    message=(
+                        f"Scenic Construction & HVAC UX telemetry verified (flats={sc_m_ux['total_flats_count']}, "
+                        f"sf={sc_m_ux['min_structural_sf']:.2f}x, defl=L/{sc_m_ux['min_deflection_l_over']:.0f}, "
+                        f"hvac={sc_m_ux['peak_hvac_cooling_tons']:.1f}TR, noise={sc_m_ux['max_stage_noise_dba']:.1f}dBA)."
                     ),
                 ))
 

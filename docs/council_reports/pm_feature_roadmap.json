@@ -1,6 +1,6 @@
 {
-  "version": "2.36.0",
-  "timestamp": "2026-12-14T11:12:53.529617+00:00",
+  "version": "2.37.0",
+  "timestamp": "2026-12-15T11:44:48.294149+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1438,6 +1438,52 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v236.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-073",
+      "title": "Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine",
+      "problem_statement": "Key Grips, Crane Techs, and Dolly Grips lack deterministic structural engineering for telescoping Technocrane tip-over stability under wind gusts and lateral slewing, outrigger cribbing ground-bearing pressure on marble/soundstage floors, Euler-Bernoulli cantilever boom sag, and 1-DOF gyro-stabilized remote-head vibration transmissibility & resonance-band enforcement.",
+      "proposed_solution": "Implement GripSupportSystemEnum, StabilizedHeadTypeEnum, FloorSurfaceClassEnum, GripCraneClearanceEnum, CraneBoomStabilitySpec, DollyStabilizedHeadSpec, SceneGripCraneSpec, and MasterGripCraneManifest schemas (master_grip_crane / scene.grip_crane_spec); omni_director.tools.grip_crane_rigging (compute_crane_tip_stability, compute_outrigger_ground_pressure_kpa, compute_boom_tip_sag_mm, compute_vibration_transmissibility, evaluate_scene_grip_crane, compile_grip_crane_manifest, export_grip_crane_bundle exporting grip_crane_manifest.json, crane_boom_stability_physics.csv, dolly_stabilizer_head_schedule.csv, and key_grip_crane_tech_brief.md); 6-domain calibration via get_domain_grip_crane_profile(); [GRIP_CRANE: ...] prompt stripping & fail-closed severe-wind hold; OTIO CHK-32-GRIP-CRANE-METEO-STAGE; and the Dark-Room Cinema Animatic v2.37.0 Grip & Crane HUD (#modal-grip-crane-rigging, hotkey 'Shift+F10').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/grip_crane_rigging.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v237.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-074",
+      "title": "Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Engine",
+      "problem_statement": "Construction Coordinators, Scenic Structural Engineers, Fire Marshals (AHJ), and Soundstage HVAC leads lack deterministic verification of simply-supported platform deflection (L/360 vs zero-creak Mode B L/480) and yield safety factors, aerodynamic draft sandbag stage-brace ballast, NFPA 701 / ASTM E84 Class-A & NFPA 140 1.22 m fire-lane certification, and soundstage HVAC cooling tonnage + Mode B 40s silent thermal-flywheel acoustics.",
+      "proposed_solution": "Implement ScenicMaterialClassEnum, StageHvacModeEnum, SetConstructionClearanceEnum, ScenicPlatformLoadSpec, ScenicFlatFireSpec, StageHvacThermalSpec, SceneSetConstructionSpec, and MasterSetConstructionManifest schemas (master_set_construction / scene.set_construction_spec); omni_director.tools.set_construction_scenic (compute_platform_beam_physics, compute_flat_brace_ballast_kg, evaluate_flat_fire_compliance, compute_stage_hvac_thermal_physics, evaluate_scene_set_construction, compile_set_construction_manifest, export_set_construction_bundle exporting set_construction_manifest.json, scenic_platform_flat_loads.csv, nfpa701_hvac_thermal_audit.csv, and construction_coordinator_brief.md); 6-domain calibration via get_domain_set_construction_profile(); [SET_CONSTRUCTION: ...] prompt stripping & non-healable NFPA 701 hold; OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY; and the Dark-Room Cinema Animatic v2.37.0 Set Construction & HVAC HUD (#modal-set-construction-scenic, hotkey 'Shift+F1').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/set_construction_scenic.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v237.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",

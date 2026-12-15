@@ -5428,6 +5428,209 @@ def audit_omni_scene_prompt(
     else:
         details["video_village_compliant"] = True
 
+    # Precision Grip, Telescoping Crane, Dolly Track & Stabilized Remote Head (PM-FEAT-073)
+    gc_scene = (
+        (getattr(scene, "grip_crane_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("grip_crane_spec")
+        or kwargs.get("crane_rigging_spec")
+    )
+    gc_master = (
+        getattr(bible_ctx, "master_grip_crane", None) if bible_ctx else None
+    ) or kwargs.get("master_grip_crane")
+    gc_matches = list(re.finditer(r"\[GRIP[-_ ]CRANE(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    gc_errors: List[str] = []
+
+    if gc_scene is not None or gc_master is not None:
+        from omni_director.schemas import GripCraneClearanceEnum
+        from omni_director.tools.grip_crane_rigging import (
+            MODE_A_MAX_BOOM_SAG_MM,
+            MODE_A_MAX_HEAD_UTIL_PCT,
+            MODE_A_MAX_TRANSMISSIBILITY,
+            MODE_A_MIN_TIP_OVER_SF,
+            MODE_B_MAX_BOOM_SAG_MM,
+            MODE_B_MAX_HEAD_UTIL_PCT,
+            MODE_B_MAX_TRANSMISSIBILITY,
+            MODE_B_MIN_TIP_OVER_SF,
+            audit_grip_crane_scene,
+        )
+
+        if gc_scene is not None:
+            gc_sc_status = getattr(gc_scene, "clearance_status", GripCraneClearanceEnum.CLEARED)
+            if getattr(gc_sc_status, "value", str(gc_sc_status)).lower() != "cleared":
+                gc_errors.append(
+                    f"Scene grip/crane clearance status is '{getattr(gc_sc_status, 'value', gc_sc_status)}'."
+                )
+            gc_ok, gc_viols = audit_grip_crane_scene(
+                gc_scene.model_copy(deep=True), is_mode_b=_audit_mode_b, bible=bible_ctx
+            )
+            if not gc_ok:
+                for v_msg in gc_viols:
+                    if v_msg not in gc_errors:
+                        gc_errors.append(v_msg)
+
+        if gc_master is not None:
+            gc_m_status = getattr(gc_master, "clearance_status", GripCraneClearanceEnum.CLEARED)
+            gc_holds, ok_gc_holds = _v235_safe_int(getattr(gc_master, "open_grip_holds", 0), 99)
+            if (
+                getattr(gc_m_status, "value", str(gc_m_status)).lower() != "cleared"
+                or not bool(getattr(gc_master, "grip_crane_cleared", True))
+                or not bool(getattr(gc_master, "all_stability_cleared", True))
+                or not bool(getattr(gc_master, "all_heads_cleared", True))
+                or not ok_gc_holds
+                or gc_holds != 0
+            ):
+                gc_errors.append("Master grip/crane manifest has open holds or is not cleared.")
+            gc_min_sf_req = MODE_B_MIN_TIP_OVER_SF if _audit_mode_b else MODE_A_MIN_TIP_OVER_SF
+            gc_max_sag_lim = MODE_B_MAX_BOOM_SAG_MM if _audit_mode_b else MODE_A_MAX_BOOM_SAG_MM
+            gc_max_hu_lim = MODE_B_MAX_HEAD_UTIL_PCT if _audit_mode_b else MODE_A_MAX_HEAD_UTIL_PCT
+            gc_max_tr_lim = MODE_B_MAX_TRANSMISSIBILITY if _audit_mode_b else MODE_A_MAX_TRANSMISSIBILITY
+            m_gc_sf, ok_msf = _v235_safe_float(getattr(gc_master, "min_tip_over_safety_factor", None), 0.0)
+            m_gc_gnd, ok_mgnd = _v235_safe_float(getattr(gc_master, "max_ground_bearing_kpa", None), -1.0)
+            m_gc_sag, ok_msag = _v235_safe_float(getattr(gc_master, "max_boom_tip_sag_mm", None), 999.0)
+            m_gc_hu, ok_mhu = _v235_safe_float(getattr(gc_master, "max_head_payload_util_pct", None), 999.0)
+            m_gc_tr, ok_mtr = _v235_safe_float(getattr(gc_master, "max_vibration_transmissibility", None), 99.0)
+            if not ok_msf or m_gc_sf < gc_min_sf_req:
+                gc_errors.append(
+                    f"Master grip/crane min_tip_over_safety_factor ({m_gc_sf:.3f}x) below {gc_min_sf_req:.1f}x."
+                )
+            if not ok_mgnd or m_gc_gnd < 0.0:
+                gc_errors.append("Master grip/crane max_ground_bearing_kpa is invalid/negative.")
+            if not ok_msag or m_gc_sag < 0.0 or m_gc_sag > gc_max_sag_lim:
+                gc_errors.append(
+                    f"Master grip/crane max_boom_tip_sag_mm ({m_gc_sag:.2f}mm) exceeds {gc_max_sag_lim:.1f}mm."
+                )
+            if not ok_mhu or m_gc_hu < 0.0 or m_gc_hu > gc_max_hu_lim:
+                gc_errors.append(
+                    f"Master grip/crane max_head_payload_util_pct ({m_gc_hu:.1f}%) exceeds {gc_max_hu_lim:.1f}%."
+                )
+            if not ok_mtr or m_gc_tr < 0.0 or m_gc_tr > gc_max_tr_lim:
+                gc_errors.append(
+                    f"Master grip/crane max_vibration_transmissibility ({m_gc_tr:.4f}) exceeds {gc_max_tr_lim:.2f}."
+                )
+            m_gc_specs = list(getattr(gc_master, "scene_specs", None) or [])
+            if not m_gc_specs:
+                gc_errors.append("Master grip/crane manifest has empty scene_specs (fail-closed).")
+            else:
+                for m_sc_gc in m_gc_specs:
+                    if gc_scene is not None and m_sc_gc is gc_scene:
+                        continue
+                    m_ok, m_viols = audit_grip_crane_scene(
+                        m_sc_gc.model_copy(deep=True), is_mode_b=_audit_mode_b, bible=bible_ctx
+                    )
+                    if not m_ok:
+                        for v_msg in m_viols:
+                            if v_msg not in gc_errors:
+                                gc_errors.append(v_msg)
+
+    has_leaked_gc = bool(gc_matches)
+    if gc_errors or has_leaked_gc:
+        details["grip_crane_compliant"] = False
+        if gc_errors:
+            warnings.append(f"Grip/Crane Rigging Warning: {' '.join(gc_errors)}")
+        if has_leaked_gc:
+            errors.append("Prompt contains raw leaked [GRIP_CRANE: ...] telemetry token in prose.")
+    else:
+        details["grip_crane_compliant"] = True
+
+    # Scenic Construction, Platform/Flat Structural, NFPA 701 Fire-Marshal & Stage HVAC (PM-FEAT-074)
+    sc_scene = (
+        (getattr(scene, "set_construction_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("set_construction_spec")
+        or kwargs.get("scenic_construction_spec")
+    )
+    sc_master = (
+        getattr(bible_ctx, "master_set_construction", None) if bible_ctx else None
+    ) or kwargs.get("master_set_construction")
+    sc_matches = list(re.finditer(r"\[SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    sc_errors: List[str] = []
+
+    if sc_scene is not None or sc_master is not None:
+        from omni_director.schemas import SetConstructionClearanceEnum
+        from omni_director.tools.set_construction_scenic import (
+            MODE_A_MAX_STAGE_NOISE_DBA,
+            MODE_A_MAX_STAGE_TEMP_RISE_C,
+            MODE_A_MIN_DEFLECTION_L_OVER,
+            MODE_A_MIN_STRUCT_SF,
+            MODE_B_MAX_STAGE_NOISE_DBA,
+            MODE_B_MAX_STAGE_TEMP_RISE_C,
+            MODE_B_MIN_DEFLECTION_L_OVER,
+            MODE_B_MIN_STRUCT_SF,
+            audit_set_construction_scene,
+        )
+
+        if sc_scene is not None:
+            sc_ok, sc_viols = audit_set_construction_scene(
+                sc_scene, is_mode_b=_audit_mode_b, bible=bible_ctx
+            )
+            if not sc_ok:
+                for v_msg in sc_viols:
+                    if v_msg not in sc_errors:
+                        sc_errors.append(v_msg)
+
+        if sc_master is not None:
+            sc_m_status = getattr(sc_master, "clearance_status", SetConstructionClearanceEnum.CLEARED)
+            sc_holds, ok_sc_holds = _v235_safe_int(getattr(sc_master, "open_construction_holds", 0), 99)
+            if (
+                getattr(sc_m_status, "value", str(sc_m_status)).lower() != "cleared"
+                or not bool(getattr(sc_master, "set_construction_cleared", True))
+                or not bool(getattr(sc_master, "all_nfpa701_cleared", True))
+                or not bool(getattr(sc_master, "all_hvac_cleared", True))
+                or not ok_sc_holds
+                or sc_holds != 0
+            ):
+                sc_errors.append("Master set construction manifest has open holds or is not cleared.")
+            sc_min_sf_req = MODE_B_MIN_STRUCT_SF if _audit_mode_b else MODE_A_MIN_STRUCT_SF
+            sc_min_defl_req = MODE_B_MIN_DEFLECTION_L_OVER if _audit_mode_b else MODE_A_MIN_DEFLECTION_L_OVER
+            sc_max_noise_lim = MODE_B_MAX_STAGE_NOISE_DBA if _audit_mode_b else MODE_A_MAX_STAGE_NOISE_DBA
+            sc_max_temp_lim = MODE_B_MAX_STAGE_TEMP_RISE_C if _audit_mode_b else MODE_A_MAX_STAGE_TEMP_RISE_C
+            m_sc_flats, ok_mflats = _v235_safe_int(getattr(sc_master, "total_flats_count", None), 0)
+            m_sc_sf, ok_mscsf = _v235_safe_float(getattr(sc_master, "min_structural_sf", None), 0.0)
+            m_sc_defl, ok_mscdf = _v235_safe_float(getattr(sc_master, "min_deflection_l_over", None), 0.0)
+            m_sc_noise, ok_mscns = _v235_safe_float(getattr(sc_master, "max_stage_noise_dba", None), 99.0)
+            m_sc_temp, ok_msctm = _v235_safe_float(getattr(sc_master, "max_stage_temp_rise_c", None), 99.0)
+            if not ok_mflats or m_sc_flats <= 0:
+                sc_errors.append("Master set construction total_flats_count <= 0 (fail-closed).")
+            if not ok_mscsf or m_sc_sf < sc_min_sf_req:
+                sc_errors.append(
+                    f"Master set construction min_structural_sf ({m_sc_sf:.3f}x) below {sc_min_sf_req:.1f}x."
+                )
+            if not ok_mscdf or m_sc_defl < sc_min_defl_req:
+                sc_errors.append(
+                    f"Master set construction min_deflection_l_over (L/{m_sc_defl:.1f}) below L/{sc_min_defl_req:.0f}."
+                )
+            if not ok_mscns or m_sc_noise < 0.0 or m_sc_noise > sc_max_noise_lim:
+                sc_errors.append(
+                    f"Master set construction max_stage_noise_dba ({m_sc_noise:.2f} dBA) exceeds {sc_max_noise_lim:.1f} dBA."
+                )
+            if not ok_msctm or m_sc_temp < 0.0 or m_sc_temp > sc_max_temp_lim:
+                sc_errors.append(
+                    f"Master set construction max_stage_temp_rise_c (+{m_sc_temp:.4f} C) exceeds +{sc_max_temp_lim:.1f} C."
+                )
+            m_sc_specs = list(getattr(sc_master, "scene_specs", None) or [])
+            if not m_sc_specs:
+                sc_errors.append("Master set construction manifest has empty scene_specs (fail-closed).")
+            else:
+                for m_sc_item in m_sc_specs:
+                    if sc_scene is not None and m_sc_item is sc_scene:
+                        continue
+                    m_ok, m_viols = audit_set_construction_scene(
+                        m_sc_item, is_mode_b=_audit_mode_b, bible=bible_ctx
+                    )
+                    if not m_ok:
+                        for v_msg in m_viols:
+                            if v_msg not in sc_errors:
+                                sc_errors.append(v_msg)
+
+    has_leaked_sc = bool(sc_matches)
+    if sc_errors or has_leaked_sc:
+        details["set_construction_compliant"] = False
+        if sc_errors:
+            warnings.append(f"Set Construction/HVAC Warning: {' '.join(sc_errors)}")
+        if has_leaked_sc:
+            errors.append("Prompt contains raw leaked [SET_CONSTRUCTION: ...] telemetry token in prose.")
+    else:
+        details["set_construction_compliant"] = True
+
     # PII / SPI Redaction Compliance Check
     _, pii_detected = redact_pii_spi(prompt)
     if pii_detected:
@@ -5863,6 +6066,8 @@ def audit_omni_scene_prompt(
         mocap_volume_compliant=bool(details.get("mocap_volume_compliant", True)),
         high_speed_tabletop_compliant=bool(details.get("high_speed_tabletop_compliant", True)),
         video_village_compliant=bool(details.get("video_village_compliant", True)),
+        grip_crane_compliant=bool(details.get("grip_crane_compliant", True)),
+        set_construction_compliant=bool(details.get("set_construction_compliant", True)),
         pii_spi_compliant=bool(details.get("pii_spi_compliant", True)),
     )
 
@@ -6795,6 +7000,8 @@ def heal_omni_scene_prompt(
     needs_mocap_volume_injection = bool(not getattr(current_audit, "mocap_volume_compliant", True))
     needs_high_speed_tabletop_injection = bool(not getattr(current_audit, "high_speed_tabletop_compliant", True))
     needs_video_village_injection = bool(not getattr(current_audit, "video_village_compliant", True))
+    needs_grip_crane_injection = bool(not getattr(current_audit, "grip_crane_compliant", True))
+    needs_set_construction_injection = bool(not getattr(current_audit, "set_construction_compliant", True))
     needs_pii_redaction = bool(not getattr(current_audit, "pii_spi_compliant", True))
 
     if (
@@ -6852,6 +7059,8 @@ def heal_omni_scene_prompt(
         and not needs_mocap_volume_injection
         and not needs_high_speed_tabletop_injection
         and not needs_video_village_injection
+        and not needs_grip_crane_injection
+        and not needs_set_construction_injection
         and not needs_pii_redaction
     ):
         if current_audit.details is None:
@@ -11585,10 +11794,17 @@ def heal_omni_scene_prompt(
                     evaluate_scene_video_village,
                 )
 
-                _heal_mode_b_vv = storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN or bool(
-                    re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
-                )
                 _b_ctx_vv = kwargs.get("bible")
+                _heal_mode_b_vv = (
+                    storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                    or (
+                        _b_ctx_vv is not None
+                        and getattr(_b_ctx_vv, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                    )
+                    or bool(
+                        re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                    )
+                )
                 _max_lat_v = MODE_B_MAX_LATENCY_MS if _heal_mode_b_vv else MODE_A_MAX_LATENCY_MS
                 _max_ut_v = MODE_B_MAX_FABRIC_UTIL_PCT if _heal_mode_b_vv else MODE_A_MAX_FABRIC_UTIL_PCT
                 _s_num_vv = int(getattr(_sc_vv, "scene_index", 1) or 1)
@@ -11672,6 +11888,101 @@ def heal_omni_scene_prompt(
                         pass
                 if "healed_video_village_spec" not in applied_patches:
                     applied_patches.append("healed_video_village_spec")
+
+        # Heal PM-FEAT-073 scene grip/crane physics violations (counterweight, cribbing, EI, isolator, Mode B head)
+        # NEVER overrides severe wind_gust_mps > 18.0 m/s (WEATHER_WIND_HOLD stays fail-closed)!
+        if not getattr(current_audit, "grip_crane_compliant", True):
+            if re.search(r"\[GRIP[-_ ]CRANE(?:[-_ ]MASTER)?[^\]]*\]", working_prompt, re.IGNORECASE):
+                working_prompt = re.sub(
+                    r"\s*\[GRIP[-_ ]CRANE(?:[-_ ]MASTER)?[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+                ).strip()
+                if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                    target_to_audit.omni_prose_prompt = working_prompt
+                else:
+                    target_to_audit = working_prompt
+                if "stripped_leaked_grip_crane_token" not in applied_patches:
+                    applied_patches.append("stripped_leaked_grip_crane_token")
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                _sc_gc = getattr(target_to_audit, "grip_crane_spec", None)
+                if _sc_gc is not None:
+                    from omni_director.tools.grip_crane_rigging import (
+                        compile_grip_crane_manifest,
+                        evaluate_scene_grip_crane,
+                        heal_grip_crane_spec,
+                    )
+
+                    _b_ctx_gc = kwargs.get("bible")
+                    _heal_mode_b_gc = (
+                        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        or (
+                            _b_ctx_gc is not None
+                            and getattr(_b_ctx_gc, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        )
+                        or bool(
+                            re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                        )
+                    )
+                    _healed_gc = heal_grip_crane_spec(_sc_gc, is_mode_b=_heal_mode_b_gc)
+                    evaluate_scene_grip_crane(_healed_gc, is_mode_b=_heal_mode_b_gc, bible=_b_ctx_gc)
+                    target_to_audit.grip_crane_spec = _healed_gc
+                    if _b_ctx_gc is not None:
+                        try:
+                            _t_gc_idx = int(getattr(target_to_audit, "scene_index", None) or _healed_gc.scene_index or 1)
+                            for _b_sc_g in list(getattr(_b_ctx_gc, "scenes", None) or []):
+                                if int(getattr(_b_sc_g, "scene_index", 0) or 0) == _t_gc_idx:
+                                    _b_sc_g.grip_crane_spec = _healed_gc
+                            _b_ctx_gc.master_grip_crane = compile_grip_crane_manifest(_b_ctx_gc)
+                        except Exception:
+                            pass
+                    if "healed_grip_crane_spec" not in applied_patches:
+                        applied_patches.append("healed_grip_crane_spec")
+
+        # Heal PM-FEAT-074 scene scenic construction / HVAC violations (platform EI, sandbag ballast, fire lane, HVAC)
+        # NEVER fabricates nfpa701_certified=True or overrides raw foam / FSI>25 / SDI>450 / cert_age>365!
+        if not getattr(current_audit, "set_construction_compliant", True):
+            if re.search(r"\[SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?[^\]]*\]", working_prompt, re.IGNORECASE):
+                working_prompt = re.sub(
+                    r"\s*\[SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+                ).strip()
+                if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                    target_to_audit.omni_prose_prompt = working_prompt
+                else:
+                    target_to_audit = working_prompt
+                if "stripped_leaked_set_construction_token" not in applied_patches:
+                    applied_patches.append("stripped_leaked_set_construction_token")
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                _sc_set = getattr(target_to_audit, "set_construction_spec", None)
+                if _sc_set is not None:
+                    from omni_director.tools.set_construction_scenic import (
+                        compile_set_construction_manifest,
+                        evaluate_scene_set_construction,
+                        heal_set_construction_spec,
+                    )
+
+                    _b_ctx_sc = kwargs.get("bible")
+                    _heal_mode_b_sc = (
+                        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        or (
+                            _b_ctx_sc is not None
+                            and getattr(_b_ctx_sc, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        )
+                        or bool(
+                            re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                        )
+                    )
+                    heal_set_construction_spec(_sc_set, is_mode_b=_heal_mode_b_sc)
+                    evaluate_scene_set_construction(_sc_set, is_mode_b=_heal_mode_b_sc, bible=_b_ctx_sc)
+                    if _b_ctx_sc is not None:
+                        try:
+                            _t_sc_idx = int(getattr(target_to_audit, "scene_index", None) or _sc_set.scene_index or 1)
+                            for _b_sc_s in list(getattr(_b_ctx_sc, "scenes", None) or []):
+                                if int(getattr(_b_sc_s, "scene_index", 0) or 0) == _t_sc_idx:
+                                    _b_sc_s.set_construction_spec = _sc_set
+                            _b_ctx_sc.master_set_construction = compile_set_construction_manifest(_b_ctx_sc)
+                        except Exception:
+                            pass
+                    if "healed_set_construction_spec" not in applied_patches:
+                        applied_patches.append("healed_set_construction_spec")
 
         # Redact any unredacted PII/SPI before re-auditing
         redacted_p, pii_items = redact_pii_spi(working_prompt)
@@ -11981,6 +12292,26 @@ def heal_omni_scene_prompt(
         needs_video_village_still = bool(
             not getattr(current_audit, "video_village_compliant", True) and not _vv_ptp_hold_still
         )
+        _gc_wind_hold_still = bool(
+            is_spec
+            and isinstance(target_to_audit, ScenePromptSpec)
+            and getattr(target_to_audit, "grip_crane_spec", None) is not None
+            and str(getattr(getattr(target_to_audit.grip_crane_spec, "clearance_status", None), "value", "")).lower()
+            == "weather_wind_hold"
+        )
+        needs_grip_crane_still = bool(
+            not getattr(current_audit, "grip_crane_compliant", True) and not _gc_wind_hold_still
+        )
+        _sc_nfpa_hold_still = bool(
+            is_spec
+            and isinstance(target_to_audit, ScenePromptSpec)
+            and getattr(target_to_audit, "set_construction_spec", None) is not None
+            and str(getattr(getattr(target_to_audit.set_construction_spec, "clearance_status", None), "value", "")).lower()
+            == "fire_marshal_nfpa701_hold"
+        )
+        needs_set_construction_still = bool(
+            not getattr(current_audit, "set_construction_compliant", True) and not _sc_nfpa_hold_still
+        )
         needs_pii_redaction_still = bool(not getattr(current_audit, "pii_spi_compliant", True))
         
         if (
@@ -12041,6 +12372,8 @@ def heal_omni_scene_prompt(
             and not needs_mocap_volume_still
             and not needs_high_speed_tabletop_still
             and not needs_video_village_still
+            and not needs_grip_crane_still
+            and not needs_set_construction_still
             and not needs_pii_redaction_still
         ):
             break
@@ -12135,7 +12468,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"RF[-_ ]SPECTRUM(?:[-_ ]MASTER)?|"
     r"MOCAP[-_ ]VOLUME(?:[-_ ]MASTER)?|"
     r"HIGH[-_ ]SPEED[-_ ]TABLETOP(?:[-_ ]MASTER)?|"
-    r"VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?|"
+    r"GRIP[-_ ]CRANE(?:[-_ ]MASTER)?|"
+    r"SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 

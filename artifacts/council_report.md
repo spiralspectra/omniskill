@@ -1,17 +1,17 @@
 # Product Council Audit Report: IKEA: The Living Room Unfolds
 
-**Version**: 2.36.0 | **Timestamp**: `2026-12-14T11:12:10.922245+00:00`
-**Overall Score**: **`95.5 / 100.0`** | **Status**: **PASSED**
+**Version**: 2.37.0 | **Timestamp**: `2026-12-15T11:43:49.227232+00:00`
+**Overall Score**: **`95.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
 ## Persona Scorecard
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 50 | FDE review completed with score 25.0/25.0. 50 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **21.0** | 89 | Agent Engineer review completed with score 21.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 66 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **24.5** | 122 | UX Designer review completed with score 24.5/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 52 | FDE review completed with score 25.0/25.0. 52 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **21.0** | 93 | Agent Engineer review completed with score 21.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 68 | Strategist review completed with score 25.0/25.0 (Domain: architectural_sanctuary). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **24.0** | 125 | UX Designer review completed with score 24.0/25.0. |
 
 ## Findings & Action Items
 
@@ -28,14 +28,14 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (4 scenes, looks=1, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=8).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (4 cues, max_wpm=107.1, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=48278c48e1d6..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=ec78fc47105e..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **video_model_matrix_compliance**: Video model verified as gemini-omni-1.1-flash-preview.
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (4 job(s), 2026 Model Matrix compliant, overall_qa_score=94.1, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-aed170c10d, 12 board(s), domain=architectural_sanctuary).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-c2672eb6fb58, assets=12 with 64-char SHA-256 digests, cpls=9).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=1, scene_profiles=4, monotonic_keyframes=16).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-d1f81522, scene_scopes=4, mean_dE2000=1.48).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-f36579a7, oxum=958140.274, entries=274 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-e3d3994e, oxum=985805.282, entries=282 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=45, min_clearance=1.79m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.292, solve_passed=True).
@@ -66,6 +66,8 @@
 - [INFO] **mocap_volume_schema**: MasterMocapCaptureManifest verified (cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f, hmc=0.0000Nm, cleared=True).
 - [INFO] **high_speed_tabletop_schema**: MasterHighSpeedTabletopManifest verified (cam=arri_alexa35_hfr, fps=120, flicker=0.086%, temp=+0.014C, cleared=True).
 - [INFO] **video_village_schema**: MasterVideoVillageManifest verified (links=12, sdi_loss=20.4dB, st2110=0.0%, lat=20.0ms, cleared=True).
+- [INFO] **grip_crane_schema**: MasterGripCraneManifest verified (rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092, cleared=True).
+- [INFO] **set_construction_schema**: MasterSetConstructionManifest verified (flats=8, sf=5.41x, defl=L/3817, hvac=28.0TR, noise=23.0dBA, cleared=True).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -91,7 +93,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=220.0 Mbps <= 250.0 Mbps, assets=12, cpls=9).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=3.00, EV jump ceiling=0.70 stops, mean_dE2000=1.48).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-f36579a7, oxum=958140.274, artifacts=274).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-e3d3994e, oxum=985805.282, artifacts=282).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Minimalist Stockholm Loft, solar_points=15, peak=117.9kW, gen=169.5kVA, max_dBA=30.6<=36.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=45, min_clearance=1.79m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=4, rmse_px=0.292, solve_passed=True).
@@ -130,12 +132,16 @@
 - [INFO] **mocap_volume_schema_compliance**: MasterMocapCaptureManifest verified (scenes=4, cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f, hmc=0.0000Nm).
 - [INFO] **high_speed_tabletop_schema_compliance**: MasterHighSpeedTabletopManifest verified (scenes=4, cam=arri_alexa35_hfr, fps=120, flicker=0.086%, temp=+0.014C).
 - [INFO] **video_village_schema_compliance**: MasterVideoVillageManifest verified (scenes=4, links=12, sdi_loss=20.4dB, st2110=0.0%, lat=20.0ms).
+- [INFO] **grip_crane_schema_compliance**: MasterGripCraneManifest verified (scenes=4, rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092).
+- [INFO] **set_construction_schema_compliance**: MasterSetConstructionManifest verified (scenes=4, flats=8, sf=5.41x, defl=L/3817, hvac=28.0TR).
 - [INFO] **otio_chk22_storyboard_layers_coherence**: OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.
 - [INFO] **otio_chk23_post_schedule_cpm_coherence**: OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.
 - [INFO] **otio_chk28_rf_spectrum_coherence**: OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK coherence check passed.
 - [INFO] **otio_chk29_mocap_volume_coherence**: OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC coherence check passed.
 - [INFO] **otio_chk30_high_speed_coherence**: OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD coherence check passed.
 - [INFO] **otio_chk31_video_village_coherence**: OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.
+- [INFO] **otio_chk32_grip_crane_coherence**: OTIO CHK-32-GRIP-CRANE-METEO-STAGE coherence check passed.
+- [INFO] **otio_chk33_set_construction_coherence**: OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY coherence check passed.
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 1 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 1 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 1 scene(s).
@@ -195,7 +201,7 @@
 - [INFO] **domain_imf_dcp_calibration**: SMPTE IMF & DCI DCP calibrated for 'architectural_sanctuary' (profile=ST_2067_21_App2E, cpls=9, deduplicated_picture_reuse_pct=88.9%).
 - [INFO] **domain_voice_ducking_calibration**: Voice Casting & Sidechain Ducking calibrated for 'architectural_sanctuary' (register=BASS, music_duck=-7.5 dB, ad_ducking_kfs=16).
 - [INFO] **domain_color_scopes_calibration**: Colorist Finishing Scopes calibrated for 'architectural_sanctuary' (std=rec709_24, dE2000<=3.00, EV<=0.70).
-- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-13).
+- [INFO] **domain_archive_vault_calibration**: RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-14).
 - [INFO] **domain_location_scout_calibration**: Location Scout calibrated for 'architectural_sanctuary' (env=interior_practical, permit=standard_municipal_5day, ceiling=36.0dBA).
 - [INFO] **domain_usd_stage_calibration**: OpenUSD 3D Stage calibrated for 'architectural_sanctuary' (up_axis=Y, min_stage_clearance_m=1.79m >= 1.00m).
 - [INFO] **domain_matchmove_calibration**: VFX Matchmove calibrated for 'architectural_sanctuary' (shutter=standard_cmos_7ms, rmse=0.292px <= 0.65px).
@@ -226,6 +232,8 @@
 - [INFO] **domain_mocap_volume_calibration**: Motion Capture Volume calibrated for 'architectural_sanctuary' (modality=inertial_imu_xsens, cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f).
 - [INFO] **domain_high_speed_tabletop_calibration**: High-Speed Tabletop & Macro Bellows calibrated for 'architectural_sanctuary' (cam=arri_alexa35_hfr, fps=120, flicker=0.086%, temp=+0.014C).
 - [INFO] **domain_video_village_calibration**: Video Village Signal Topology calibrated for 'architectural_sanctuary' (links=12, sdi_loss=20.4dB, st2110=0.0%, lat=20.0ms).
+- [INFO] **domain_grip_crane_calibration**: Precision Grip & Crane Rigging calibrated for 'architectural_sanctuary' (rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092).
+- [INFO] **domain_set_construction_calibration**: Scenic Construction, NFPA 701 & Stage HVAC calibrated for 'architectural_sanctuary' (flats=8, sf=5.41x, defl=L/3817, hvac=28.0TR).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'architectural_sanctuary' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -324,6 +332,8 @@
 - [INFO] **animatic_hotkeys_rf_mocap**: RF Spectrum Coordination & Genlock Sync HUD [Shift+F7], Motion Capture Volume & Retargeting QA HUD [Shift+F8] global keyboard hotkeys verified (v235).
 - [INFO] **animatic_hotkeys_high_speed_video_village**: Global keydown handler (v236) missing required hotkey binding(s): Shift+F3, Shift+F9.
   - *Suggested Fix*: Bind Shift+F3 (High-Speed Tabletop & Macro Bellows HUD), Shift+F9 (Video Village Signal Topology & Monitor Cal HUD) in global keydown listener.
+- [INFO] **animatic_hotkeys_grip_crane_set_construction**: Global keydown handler (v237) missing required hotkey binding(s): Shift+F10, Shift+F1.
+  - *Suggested Fix*: Bind Shift+F10 (Precision Grip, Technocrane & Stabilized Head HUD), Shift+F1 (Scenic Construction, NFPA 701 & Stage HVAC HUD) in global keydown listener.
 - [INFO] **animatic_v235_modal_registration**: Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($203,145.74 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (4/4 >= 30.0px, blocked=0).
@@ -352,6 +362,8 @@
 - [INFO] **ux_mocap_volume_readiness**: Motion Capture Volume UX telemetry verified (cams=16, fps=120, rmse=0.1302mm, skate=0.2360mm/f, hmc=0.0000Nm).
 - [INFO] **ux_high_speed_tabletop_readiness**: High-Speed Tabletop UX telemetry verified (cam=arri_alexa35_hfr, fps=120, flicker=0.086%, temp=+0.014C).
 - [INFO] **ux_video_village_readiness**: Video Village Signal UX telemetry verified (links=12, sdi_loss=20.4dB, st2110=0.0%, lat=20.0ms).
+- [INFO] **ux_grip_crane_readiness**: Grip & Crane Rigging UX telemetry verified (rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092).
+- [INFO] **ux_set_construction_readiness**: Scenic Construction & HVAC UX telemetry verified (flats=8, sf=5.41x, defl=L/3817, hvac=28.0TR, noise=23.0dBA).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -431,9 +443,12 @@
 | `PM-FEAT-070` | **P0** | `implemented` | **Motion Capture Optical Volume Calibration, Skeletal Retargeting & Facial Rig Pipeline**: Implement MocapModalityEnum, FacialRigStandardEnum, MocapClearanceStatusEnum, MocapVolumeGeometrySpec, SkeletalRetargetSpec, SceneMocapCaptureSpec, and MasterMocapCaptureManifest schemas (master_mocap_capture / scene.mocap_capture_spec); omni_director.tools.mocap_performance_capture (compute_mocap_triangulation_rmse_mm, compute_foot_skate_mm_per_frame, compute_hmc_cervical_torque_nm, evaluate_mocap_sampling_rate, compile_mocap_capture_manifest, export_mocap_capture_bundle exporting mocap_volume_manifest.json, skeleton_retarget_rig.bvh, mocap_marker_calibration.csv, and mocap_stage_tech_brief.md); 6-domain calibration via get_domain_mocap_volume_profile(); [MOCAP_VOLUME: ...] prompt stripping & compliance; OTIO CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC; and the Dark-Room Cinema Animatic v2.35.0 Motion Capture Volume HUD (#modal-mocap-volume, #btn-mocap-volume-animatic, #mocap-volume-svg, Command Palette 'mocapvolume', hotkey 'Shift+F8'). | `omni_director/schemas.py`, `omni_director/tools/mocap_performance_capture.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v235.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 | `PM-FEAT-071` | **P0** | `implemented` | **High-Speed Tabletop Cinematography, Macro Bellows Optics & Flicker/Thermal Safety Engine**: Implement HighSpeedCameraSystemEnum, LightingBallastTypeEnum, HighSpeedClearanceStatusEnum, MacroOpticsBellowsSpec, HighSpeedBurstSpec, FlickerThermalSafetySpec, SceneHighSpeedTabletopSpec, and MasterHighSpeedTabletopManifest schemas (master_high_speed_tabletop / scene.high_speed_tabletop_spec); omni_director.tools.high_speed_tabletop (compute_macro_bellows_optics, compute_cinemag_ram_record_sec, compute_flicker_modulation_pct, compute_subject_temp_rise_c, evaluate_scene_high_speed_tabletop, compile_high_speed_tabletop_manifest, export_high_speed_tabletop_bundle exporting high_speed_tabletop_manifest.json, phantom_ram_trigger_schedule.csv, flicker_ballast_thermal_audit.csv, and tabletop_high_speed_brief.md); 6-domain calibration via get_domain_high_speed_tabletop_profile(); [HIGH_SPEED_TABLETOP: ...] prompt stripping & compliance; OTIO CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD; and the Dark-Room Cinema Animatic v2.36.0 High-Speed Tabletop HUD (#modal-high-speed-tabletop, hotkey 'Shift+F3'). | `omni_director/schemas.py`, `omni_director/tools/high_speed_tabletop.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v236.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 | `PM-FEAT-072` | **P0** | `implemented` | **Video Village Signal Topology, 12G-SDI / SMPTE ST 2110 IP Routing & Reference Monitor Calibration Engine**: Implement VideoTransportProtocolEnum, CoaxCableTypeEnum, MonitorCalibrationGradeEnum, VideoSignalClearanceEnum, SignalLinkSpec, ReferenceMonitorSpec, SceneVideoVillageSpec, and MasterVideoVillageManifest schemas (master_video_village / scene.video_village_spec); omni_director.tools.video_village_signal (compute_sdi_insertion_loss_db, compute_st2110_bitrate_gbps, evaluate_scene_video_village, compile_video_village_manifest, export_video_village_bundle exporting video_village_signal_manifest.json, sdi_st2110_routing_matrix.csv, monitor_calibration_ledger.csv, and dit_signal_topology_brief.md); 6-domain calibration via get_domain_video_village_profile(); [VIDEO_VILLAGE: ...] prompt stripping & compliance; OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR; and the Dark-Room Cinema Animatic v2.36.0 Video Village Signal HUD (#modal-video-village-signal, hotkey 'Shift+F9'). | `omni_director/schemas.py`, `omni_director/tools/video_village_signal.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v236.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-073` | **P0** | `implemented` | **Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine**: Implement GripSupportSystemEnum, StabilizedHeadTypeEnum, FloorSurfaceClassEnum, GripCraneClearanceEnum, CraneBoomStabilitySpec, DollyStabilizedHeadSpec, SceneGripCraneSpec, and MasterGripCraneManifest schemas (master_grip_crane / scene.grip_crane_spec); omni_director.tools.grip_crane_rigging (compute_crane_tip_stability, compute_outrigger_ground_pressure_kpa, compute_boom_tip_sag_mm, compute_vibration_transmissibility, evaluate_scene_grip_crane, compile_grip_crane_manifest, export_grip_crane_bundle exporting grip_crane_manifest.json, crane_boom_stability_physics.csv, dolly_stabilizer_head_schedule.csv, and key_grip_crane_tech_brief.md); 6-domain calibration via get_domain_grip_crane_profile(); [GRIP_CRANE: ...] prompt stripping & fail-closed severe-wind hold; OTIO CHK-32-GRIP-CRANE-METEO-STAGE; and the Dark-Room Cinema Animatic v2.37.0 Grip & Crane HUD (#modal-grip-crane-rigging, hotkey 'Shift+F10'). | `omni_director/schemas.py`, `omni_director/tools/grip_crane_rigging.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v237.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-074` | **P0** | `implemented` | **Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Engine**: Implement ScenicMaterialClassEnum, StageHvacModeEnum, SetConstructionClearanceEnum, ScenicPlatformLoadSpec, ScenicFlatFireSpec, StageHvacThermalSpec, SceneSetConstructionSpec, and MasterSetConstructionManifest schemas (master_set_construction / scene.set_construction_spec); omni_director.tools.set_construction_scenic (compute_platform_beam_physics, compute_flat_brace_ballast_kg, evaluate_flat_fire_compliance, compute_stage_hvac_thermal_physics, evaluate_scene_set_construction, compile_set_construction_manifest, export_set_construction_bundle exporting set_construction_manifest.json, scenic_platform_flat_loads.csv, nfpa701_hvac_thermal_audit.csv, and construction_coordinator_brief.md); 6-domain calibration via get_domain_set_construction_profile(); [SET_CONSTRUCTION: ...] prompt stripping & non-healable NFPA 701 hold; OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY; and the Dark-Room Cinema Animatic v2.37.0 Set Construction & HVAC HUD (#modal-set-construction-scenic, hotkey 'Shift+F1'). | `omni_director/schemas.py`, `omni_director/tools/set_construction_scenic.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v237.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 
 ## Recommendations
 
 1. Attach [STORYBOARD_LAYERS:] telemetry token and resolve Z-plane monotonicity / alpha / halo / parallax / anchor holds on flagged scenes.
 1. Attach [POST_CPM:] telemetry token and resolve air-date buffer / rush shift / AICP budget holds on flagged scenes.
 1. Bind Shift+F3 (High-Speed Tabletop & Macro Bellows HUD), Shift+F9 (Video Village Signal Topology & Monitor Cal HUD) in global keydown listener.
+1. Bind Shift+F10 (Precision Grip, Technocrane & Stabilized Head HUD), Shift+F1 (Scenic Construction, NFPA 701 & Stage HVAC HUD) in global keydown listener.

@@ -1,7 +1,7 @@
 {
-  "version": "2.36.0",
+  "version": "2.37.0",
   "project_title": "Solarpunk Architectural Sanctuary Featur",
-  "timestamp": "2026-12-14T11:13:04.882555+00:00",
+  "timestamp": "2026-12-15T11:45:01.214256+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -902,6 +902,36 @@
         },
         {
           "severity": "info",
+          "category": "grip_crane_delivery",
+          "message": "Precision Grip & Crane Rigging deliverables verified on disk: grip_crane_manifest.json, crane_boom_stability_physics.csv, dolly_stabilizer_head_schedule.csv, key_grip_crane_tech_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "grip_crane_artifacts": [
+              "grip_crane_manifest.json",
+              "crane_boom_stability_physics.csv",
+              "dolly_stabilizer_head_schedule.csv",
+              "key_grip_crane_tech_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "set_construction_delivery",
+          "message": "Scenic Construction, NFPA 701 & Stage HVAC deliverables verified on disk: set_construction_manifest.json, scenic_platform_flat_loads.csv, nfpa701_hvac_thermal_audit.csv, construction_coordinator_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "set_construction_artifacts": [
+              "set_construction_manifest.json",
+              "scenic_platform_flat_loads.csv",
+              "nfpa701_hvac_thermal_audit.csv",
+              "construction_coordinator_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -1029,13 +1059,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=f7d8223b95ac..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=cc094f5129be..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "f7d8223b95ac"
+            "otio_sha256_prefix": "cc094f5129be"
           }
         },
         {
@@ -1110,13 +1140,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-f8052633, oxum=958140.274, entries=274 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-670df65a, oxum=985805.282, entries=282 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-f8052633",
-            "payload_oxum": "958140.274",
-            "entries_count": 274
+            "bag_id": "bag-670df65a",
+            "payload_oxum": "985805.282",
+            "entries_count": 282
           }
         },
         {
@@ -1481,9 +1511,25 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "grip_crane_schema",
+          "message": "MasterGripCraneManifest verified (rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "set_construction_schema",
+          "message": "MasterSetConstructionManifest verified (flats=4, sf=5.41x, defl=L/3817, hvac=28.0TR, noise=23.0dBA, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 110 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 114 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1749,7 +1795,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-f8052633, oxum=958140.274, artifacts=274).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-670df65a, oxum=985805.282, artifacts=282).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2060,6 +2106,22 @@
         },
         {
           "severity": "info",
+          "category": "grip_crane_schema_compliance",
+          "message": "MasterGripCraneManifest verified (scenes=2, rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "set_construction_schema_compliance",
+          "message": "MasterSetConstructionManifest verified (scenes=2, flats=4, sf=5.41x, defl=L/3817, hvac=28.0TR).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "otio_chk22_storyboard_layers_coherence",
           "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
           "remediation": null,
@@ -2102,6 +2164,22 @@
           "severity": "info",
           "category": "otio_chk31_video_village_coherence",
           "message": "OTIO CHK-31-VIDEO-VILLAGE-GENLOCK-HDR coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk32_grip_crane_coherence",
+          "message": "OTIO CHK-32-GRIP-CRANE-METEO-STAGE coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk33_set_construction_coherence",
+          "message": "OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY coherence check passed.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2719,13 +2797,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-13).",
+          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-14).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "architectural_sanctuary",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-13"
+            "rights_expiry_iso": "2028-12-14"
           }
         },
         {
@@ -3182,6 +3260,48 @@
             "all_monitors_calibrated": true,
             "open_signal_holds": 0,
             "video_village_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_grip_crane_calibration",
+          "message": "Precision Grip & Crane Rigging calibrated for 'architectural_sanctuary' (rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "expected_rig": "fisher_11_dolly_track",
+            "scenes": 2,
+            "primary_support_system": "fisher_11_dolly_track",
+            "min_tip_over_safety_factor": 4.269,
+            "max_ground_bearing_kpa": 6.12,
+            "max_boom_tip_sag_mm": 0.673,
+            "max_head_payload_util_pct": 44.44,
+            "max_vibration_transmissibility": 0.0919,
+            "open_grip_holds": 0,
+            "grip_crane_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_set_construction_calibration",
+          "message": "Scenic Construction, NFPA 701 & Stage HVAC calibrated for 'architectural_sanctuary' (flats=4, sf=5.41x, defl=L/3817, hvac=28.0TR).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "expected_material": "architectural_plaster_gypsum",
+            "scenes": 2,
+            "total_flats_count": 4,
+            "min_structural_sf": 5.407,
+            "min_deflection_l_over": 3816.8,
+            "total_ballast_kg": 240.0,
+            "peak_hvac_cooling_tons": 28.0,
+            "max_stage_noise_dba": 23.0,
+            "max_stage_temp_rise_c": 0.1696,
+            "all_nfpa701_cleared": true,
+            "open_construction_holds": 0,
+            "set_construction_cleared": true
           }
         },
         {
@@ -3718,6 +3838,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_grip_crane_rigging_hud",
+          "message": "Precision Grip & Crane Rigging HUD verified (#modal-grip-crane-rigging WCAG dialog / #grip-crane-stability-svg / [Shift+F10]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_set_construction_scenic_hud",
+          "message": "Scenic Construction, NFPA 701 & Stage HVAC HUD verified (#modal-set-construction-scenic WCAG dialog / #set-construction-hvac-svg / [Shift+F1]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_hotkey_registry",
           "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
           "remediation": null,
@@ -3767,7 +3903,7 @@
         {
           "severity": "info",
           "category": "animatic_hotkey_collision",
-          "message": "Zero duplicate JS keydown hotkey bindings verified across 95 key checks.",
+          "message": "Zero duplicate JS keydown hotkey bindings verified across 96 key checks.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3974,6 +4110,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_grip_crane_set_construction",
+          "message": "Precision Grip, Technocrane & Stabilized Head HUD [Shift+F10], Scenic Construction, NFPA 701 & Stage HVAC HUD [Shift+F1] global keyboard hotkeys verified (v237).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_v235_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
           "remediation": null,
@@ -3984,6 +4128,14 @@
           "severity": "info",
           "category": "animatic_v236_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_v237_modal_registration",
+          "message": "Explicit registerHudModal() isolation verified for v2.37 HUD modals (#modal-grip-crane-rigging, #modal-set-construction-scenic).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4200,6 +4352,22 @@
           "severity": "info",
           "category": "ux_video_village_readiness",
           "message": "Video Village Signal UX telemetry verified (links=6, sdi_loss=20.4dB, st2110=0.0%, lat=20.0ms).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_grip_crane_readiness",
+          "message": "Grip & Crane Rigging UX telemetry verified (rig=fisher_11_dolly_track, tip_sf=4.27x, sag=0.67mm, tr=0.092).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_set_construction_readiness",
+          "message": "Scenic Construction & HVAC UX telemetry verified (flats=4, sf=5.41x, defl=L/3817, hvac=28.0TR, noise=23.0dBA).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -5645,6 +5813,52 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v236.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-073",
+      "title": "Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine",
+      "problem_statement": "Key Grips, Crane Techs, and Dolly Grips for 'Solarpunk Architectural Sanctuary Featur' lack deterministic structural engineering for telescoping Technocrane tip-over stability under wind gusts and lateral slewing, outrigger cribbing ground-bearing pressure on marble/soundstage floors, Euler-Bernoulli cantilever boom sag, and 1-DOF gyro-stabilized remote-head vibration transmissibility & resonance-band enforcement.",
+      "proposed_solution": "Implement GripSupportSystemEnum, StabilizedHeadTypeEnum, FloorSurfaceClassEnum, GripCraneClearanceEnum, CraneBoomStabilitySpec, DollyStabilizedHeadSpec, SceneGripCraneSpec, and MasterGripCraneManifest schemas (master_grip_crane / scene.grip_crane_spec); omni_director.tools.grip_crane_rigging (compute_crane_tip_stability, compute_outrigger_ground_pressure_kpa, compute_boom_tip_sag_mm, compute_vibration_transmissibility, evaluate_scene_grip_crane, compile_grip_crane_manifest, export_grip_crane_bundle exporting grip_crane_manifest.json, crane_boom_stability_physics.csv, dolly_stabilizer_head_schedule.csv, and key_grip_crane_tech_brief.md); 6-domain calibration via get_domain_grip_crane_profile(); [GRIP_CRANE: ...] prompt stripping & fail-closed severe-wind hold; OTIO CHK-32-GRIP-CRANE-METEO-STAGE; and the Dark-Room Cinema Animatic v2.37.0 Grip & Crane HUD (#modal-grip-crane-rigging, hotkey 'Shift+F10').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/grip_crane_rigging.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v237.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-074",
+      "title": "Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Engine",
+      "problem_statement": "Construction Coordinators, Scenic Structural Engineers, Fire Marshals (AHJ), and Soundstage HVAC leads for 'Solarpunk Architectural Sanctuary Featur' lack deterministic verification of simply-supported platform deflection (L/360 vs zero-creak Mode B L/480) and yield safety factors, aerodynamic draft sandbag stage-brace ballast, NFPA 701 / ASTM E84 Class-A & NFPA 140 1.22 m fire-lane certification, and soundstage HVAC cooling tonnage + Mode B 40s silent thermal-flywheel acoustics.",
+      "proposed_solution": "Implement ScenicMaterialClassEnum, StageHvacModeEnum, SetConstructionClearanceEnum, ScenicPlatformLoadSpec, ScenicFlatFireSpec, StageHvacThermalSpec, SceneSetConstructionSpec, and MasterSetConstructionManifest schemas (master_set_construction / scene.set_construction_spec); omni_director.tools.set_construction_scenic (compute_platform_beam_physics, compute_flat_brace_ballast_kg, evaluate_flat_fire_compliance, compute_stage_hvac_thermal_physics, evaluate_scene_set_construction, compile_set_construction_manifest, export_set_construction_bundle exporting set_construction_manifest.json, scenic_platform_flat_loads.csv, nfpa701_hvac_thermal_audit.csv, and construction_coordinator_brief.md); 6-domain calibration via get_domain_set_construction_profile(); [SET_CONSTRUCTION: ...] prompt stripping & non-healable NFPA 701 hold; OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY; and the Dark-Room Cinema Animatic v2.37.0 Set Construction & HVAC HUD (#modal-set-construction-scenic, hotkey 'Shift+F1').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/set_construction_scenic.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v237.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",
