@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.37.0).
+"""Autonomous Daily Product Council & PM Feature Release Runner for Omni Movie Director (v2.38.0).
 
 Executes the automated daily product management, feature verification, quality assurance, and release routine:
 1. Preflight environment & 2026 Model Matrix health diagnostics (run_doctor).
@@ -136,7 +136,7 @@ CANONICAL_SHOWCASES = [
 
 def bump_project_version(bump_type: str) -> str:
     """Bumps semantic version across pyproject.toml, omni_director/__init__.py, doctor.py, schemas.py, html_compiler.py, and CHANGELOG.md using targeted regexes."""
-    current = getattr(omni_director, "__version__", "2.37.0")
+    current = getattr(omni_director, "__version__", "2.38.0")
     parts = [int(x) for x in current.split(".")[:3]]
     while len(parts) < 3:
         parts.append(0)
@@ -183,14 +183,23 @@ def bump_project_version(bump_type: str) -> str:
             (re.compile(rf'(Release history through v){escaped_cur}\b'), rf"\g<1>{new_ver}"),
             (re.compile(rf'(#\s*v){escaped_cur}(\s+documentation)'), rf"\g<1>{new_ver}\g<2>"),
         ],
-        REPO_ROOT / "skills" / "omni-product-council" / "SKILL.md": [
-            (re.compile(rf"(`v){escaped_cur}(`)"), rf"\g<1>{new_ver}\g<2>"),
-        ],
         REPO_ROOT / "scripts" / "run_daily_council.py": [
             (re.compile(rf'(Omni Movie Director \(v){escaped_cur}(\))'), rf"\g<1>{new_ver}\g<2>"),
             (re.compile(rf'(getattr\(omni_director,\s*"__version__",\s*"){escaped_cur}("\))'), rf"\g<1>{new_ver}\g<2>"),
         ],
     }
+
+    # Dynamically include and sync all markdown files under skills/
+    skills_dir = REPO_ROOT / "skills"
+    if skills_dir.is_dir():
+        for md_path in skills_dir.rglob("*.md"):
+            if md_path not in file_patterns:
+                file_patterns[md_path] = []
+            file_patterns[md_path].extend([
+                (re.compile(rf"(`v){escaped_cur}(`)"), rf"\g<1>{new_ver}\g<2>"),
+                (re.compile(rf"(\(v){escaped_cur}(\))"), rf"\g<1>{new_ver}\g<2>"),
+                (re.compile(rf"(\bv){escaped_cur}\b"), rf"\g<1>{new_ver}"),
+            ])
     for vf, rules in file_patterns.items():
         if vf.is_file():
             content = vf.read_text(encoding="utf-8")
@@ -230,7 +239,7 @@ def run_daily_council(
         active_version = bump_project_version(bump_version)
         print(f"🔖 Bumped project version to v{active_version}")
     else:
-        active_version = getattr(omni_director, "__version__", "2.37.0")
+        active_version = getattr(omni_director, "__version__", "2.38.0")
 
     start_time = datetime.datetime.now(datetime.timezone.utc)
     print("=" * 70)

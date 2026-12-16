@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 31 production contract pairs without external runtime dependencies:
+coherence gate evaluating 35 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -35,6 +35,8 @@ coherence gate evaluating 31 production contract pairs without external runtime 
 31. Video Village Signal Topology & Reference Monitor Calibration vs RF Genlock/PTP & HDR Mastering (`video_village_vs_genlock_hdr`)
 32. Precision Grip, Telescoping Crane & Stabilized Head vs Meteorological Wind & OpenUSD Stage Clearance (`grip_crane_vs_meteo_stage_load`)
 33. Scenic Construction, Platform/Flat Loads, NFPA 701 Fire & Stage HVAC vs Power/DMX, Location Acoustics & Safety JSA (`set_construction_vs_power_hvac_safety`)
+34. Production Sound & On-Set Acoustics vs Stage HVAC, Wireless RF & Audio Turnover (`production_sound_vs_acoustics_hvac_rf`)
+35. MPA TPN Content Security & Watermarking vs Crew Access, Video Village & C2PA Provenance (`content_security_vs_tpn_crew_video_c2pa`)
 """
 
 from __future__ import annotations
@@ -172,6 +174,27 @@ def _extract_max_meteo_wind_gust(bible: Any) -> float:
     return peak
 
 
+def _extract_has_proxy_wifi_hls(bible: Any) -> bool:
+    """Returns True if any video village spec or link in the bible specifies unencrypted PROXY_WIFI_HLS."""
+    if bible is None:
+        return False
+    vv_m = getattr(bible, "master_video_village", None)
+    if vv_m is not None:
+        for m_sc in list(getattr(vv_m, "scene_specs", None) or []):
+            for lk in list(getattr(m_sc, "links", None) or []):
+                p_val = str(getattr(getattr(lk, "protocol", None), "value", getattr(lk, "protocol", "")) or "").lower()
+                if "proxy_wifi_hls" in p_val or "wifi_hls" in p_val or "hls" in p_val:
+                    return True
+    for sc in list(getattr(bible, "scenes", None) or []):
+        sc_vv = getattr(sc, "video_village_spec", None)
+        if sc_vv is not None:
+            for lk in list(getattr(sc_vv, "links", None) or []):
+                p_val = str(getattr(getattr(lk, "protocol", None), "value", getattr(lk, "protocol", "")) or "").lower()
+                if "proxy_wifi_hls" in p_val or "wifi_hls" in p_val or "hls" in p_val:
+                    return True
+    return False
+
+
 OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_dof_spec",
     "dof_spec",
@@ -213,6 +236,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_video_village",
     "master_grip_crane",
     "master_set_construction",
+    "master_production_sound",
+    "master_content_security",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -246,6 +271,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "video_village_spec",
     "grip_crane_spec",
     "set_construction_spec",
+    "production_sound_spec",
+    "content_security_spec",
     "otio_sync_token",
 )
 
@@ -491,7 +518,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 33 cross-department coherence pairs (`CHK-01` through `CHK-33`) and returns structured check findings."""
+    """Evaluates all 35 cross-department coherence pairs (`CHK-01` through `CHK-35`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -3536,6 +3563,300 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 34. PRODUCTION_SOUND_VS_ACOUSTICS_HVAC_RF (CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF)
+    snd_m = getattr(bible, "master_production_sound", None)
+    snd_issues: List[str] = []
+    snd_measured = "not_configured"
+    snd_non_healable_adr = False
+    if snd_m is not None:
+        from omni_director.schemas import ProductionSoundClearanceEnum
+        from omni_director.tools.production_sound_acoustics import (
+            MANDATORY_ADR_NOISE_CEILING_DBA,
+            _parse_strict_bool,
+            audit_production_sound_scene,
+        )
+
+        snd_mode_b = _is_mode_b(bible)
+        snd_cleared = _parse_strict_bool(getattr(snd_m, "production_sound_cleared", True), default=True)
+        if not snd_cleared:
+            snd_issues.append("master_production_sound.production_sound_cleared is False")
+        if not _parse_strict_bool(getattr(snd_m, "all_rt60_cleared", True), default=True):
+            snd_issues.append("master_production_sound.all_rt60_cleared is False")
+        if not _parse_strict_bool(getattr(snd_m, "all_snr_cleared", True), default=True):
+            snd_issues.append("master_production_sound.all_snr_cleared is False")
+        if not _parse_strict_bool(getattr(snd_m, "all_phase_cleared", True), default=True):
+            snd_issues.append("master_production_sound.all_phase_cleared is False")
+        snd_holds, ok_snd_holds = _v237_safe_int(getattr(snd_m, "open_sound_holds", 0), 99)
+        if not ok_snd_holds or snd_holds != 0:
+            snd_issues.append(f"master_production_sound.open_sound_holds={snd_holds if ok_snd_holds else 'invalid'}")
+
+        # Inspect BOTH master.scene_specs AND bible.scenes[*].production_sound_spec (never mask master-only tampering)
+        snd_entries: List[Tuple[int, Any]] = []
+        seen_snd_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(snd_m, "scene_specs", None) or []), 1):
+            if sp is not None and id(sp) not in seen_snd_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_index", idx), idx)
+                snd_entries.append((s_num if ok_sn else idx, sp))
+                seen_snd_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_snd = getattr(sc, "production_sound_spec", None)
+            if sc_snd is not None and id(sc_snd) not in seen_snd_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                snd_entries.append((s_num if ok_sn else idx, sc_snd))
+                seen_snd_ids.add(id(sc_snd))
+
+        sc_const_m = getattr(bible, "master_set_construction", None)
+        rf_m = getattr(bible, "master_rf_spectrum", None)
+        at_m = getattr(bible, "master_audio_turnover", None)
+
+        if not snd_entries:
+            snd_issues.append("master_production_sound has zero scene_specs (fail-closed)")
+        else:
+            for s_idx, sp in snd_entries:
+                sp_copy = sp.model_copy(deep=True)
+                sp_ok, sp_viols, sp_status = audit_production_sound_scene(sp_copy, is_mode_b=snd_mode_b, bible=bible)
+                if not sp_ok:
+                    for v_msg in sp_viols:
+                        if v_msg not in snd_issues:
+                            snd_issues.append(v_msg)
+                if sp_status == ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD:
+                    snd_non_healable_adr = True
+
+                ra = getattr(sp, "room_acoustics", None)
+                if ra is not None:
+                    c_noise, ok_cn = _v237_safe_float(getattr(ra, "composite_noise_floor_dba", None), 0.0)
+                    dlg_act = _parse_strict_bool(getattr(ra, "dialogue_active", True), default=True)
+                    adr_sign = _parse_strict_bool(getattr(ra, "adr_fallback_signed_off", False), default=False)
+                    if dlg_act and ok_cn and c_noise > MANDATORY_ADR_NOISE_CEILING_DBA and not adr_sign:
+                        snd_non_healable_adr = True
+
+                    # Cross-check HVAC noise against master_set_construction
+                    if sc_const_m is not None:
+                        hvac_n, ok_hn = _v237_safe_float(getattr(ra, "hvac_noise_dba", None), 0.0)
+                        stage_n, ok_stn = _v237_safe_float(getattr(sc_const_m, "max_stage_noise_dba", None), 0.0)
+                        if ok_hn and ok_stn and stage_n > hvac_n + 1.0:
+                            snd_issues.append(
+                                f"Scene {s_idx} production sound HVAC noise ({hvac_n:.1f} dBA) under-reports "
+                                f"master_set_construction stage noise ({stage_n:.1f} dBA)"
+                            )
+
+                # Cross-check sample rate against master_audio_turnover
+                sr_spec = getattr(sp, "sound_roll", None)
+                if at_m is not None and sr_spec is not None:
+                    at_sr = getattr(at_m, "sample_rate_hz", None)
+                    sp_sr = getattr(sr_spec, "sample_rate_hz", None)
+                    if at_sr is not None and sp_sr is not None and at_sr != sp_sr:
+                        snd_issues.append(
+                            f"Scene {s_idx} BWF sample rate ({sp_sr} Hz) mismatches "
+                            f"master_audio_turnover sample rate ({at_sr} Hz)"
+                        )
+
+            # Cross-check RF spectrum cleared
+            if rf_m is not None:
+                rf_clr = _parse_strict_bool(getattr(rf_m, "rf_spectrum_cleared", True), default=True)
+                rf_hld, ok_rf_h = _v237_safe_int(getattr(rf_m, "open_rf_holds", 0), 0)
+                if not rf_clr or (ok_rf_h and rf_hld > 0):
+                    snd_issues.append("master_rf_spectrum has open RF holds impacting wireless boom/lav channels")
+
+            # Tamper detection
+            if snd_cleared and (snd_issues or snd_non_healable_adr):
+                snd_issues.append("master_production_sound.production_sound_cleared=True while failing scene or open holds exist")
+
+        m_rt60, _ = _v237_safe_float(getattr(snd_m, "max_rt60_sec", 0.0), 0.0)
+        m_snr, _ = _v237_safe_float(getattr(snd_m, "min_dialogue_snr_db", 0.0), 0.0)
+        m_nf, _ = _v237_safe_float(getattr(snd_m, "max_noise_floor_dba", 0.0), 0.0)
+        m_ph, _ = _v237_safe_float(getattr(snd_m, "max_phase_delay_ms", 0.0), 0.0)
+        snd_measured = (
+            f"cleared={snd_cleared}, rt60={m_rt60:.3f}s, "
+            f"snr={m_snr:.1f}dB, noise={m_nf:.1f}dBA, phase={m_ph:.3f}ms"
+        )
+
+    snd_conflict = bool(snd_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF",
+            pair=CoherenceDomainPairEnum.PRODUCTION_SOUND_VS_ACOUSTICS_HVAC_RF,
+            status=CoherenceCheckStatusEnum.CONFLICT if snd_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_production_sound (PM-FEAT-075)",
+            target_spec="master_set_construction / master_rf_spectrum / master_audio_turnover",
+            delta_summary=(
+                "; ".join(snd_issues)
+                if snd_issues
+                else (
+                    "Production sound acoustics, RT60, dialogue SNR, composite noise floor & boom/lav phase aligned with HVAC, RF & audio turnover"
+                    if snd_m
+                    else "No production sound manifest"
+                )
+            ),
+            measured_value=snd_measured,
+            expected_bound=(
+                "production_sound_cleared=True, "
+                "Mode A (RT60<=0.85s, D/R>=0.0dB, Noise<=38.0dBA, SNR>=24.0dB, Phase<=1.50ms) / "
+                "Mode B (RT60<=0.65s, D/R>=3.0dB, Noise<=34.0dBA, SNR>=28.0dB, Phase<=0.50ms), ADR<=52.0dBA"
+            ),
+            auto_reconcilable=not snd_non_healable_adr,
+            remediation_action=(
+                "Mandatory ADR session signoff required: composite noise floor > 52.0 dBA with active dialogue (ACOUSTIC_ADR_MANDATORY_HOLD)"
+                if snd_non_healable_adr
+                else (
+                    "Tune acoustic absorption panels, calibrate boom/lav phase delay, match HVAC noise floor, "
+                    "and align BWF sample rate with audio turnover"
+                    if snd_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
+    # 35. CONTENT_SECURITY_VS_TPN_CREW_VIDEO_C2PA (CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA)
+    sec_m = getattr(bible, "master_content_security", None)
+    sec_issues: List[str] = []
+    sec_measured = "not_configured"
+    sec_non_healable_tpn = False
+    if sec_m is not None:
+        from omni_director.schemas import TpnClearanceStatusEnum
+        from omni_director.tools.content_security_tpn import (
+            HIGH_EMBARGO_TIERS,
+            _parse_strict_bool,
+            audit_content_security_scene,
+        )
+
+        sec_mode_b = _is_mode_b(bible)
+        sec_cleared = _parse_strict_bool(getattr(sec_m, "content_security_cleared", True), default=True)
+        if not sec_cleared:
+            sec_issues.append("master_content_security.content_security_cleared is False")
+        if not _parse_strict_bool(getattr(sec_m, "all_sightlines_cleared", True), default=True):
+            sec_issues.append("master_content_security.all_sightlines_cleared is False")
+        if not _parse_strict_bool(getattr(sec_m, "all_watermarks_cleared", True), default=True):
+            sec_issues.append("master_content_security.all_watermarks_cleared is False")
+        if not _parse_strict_bool(getattr(sec_m, "all_access_controls_cleared", True), default=True):
+            sec_issues.append("master_content_security.all_access_controls_cleared is False")
+        sec_holds, ok_sec_holds = _v237_safe_int(getattr(sec_m, "open_security_holds", 0), 99)
+        if not ok_sec_holds or sec_holds != 0:
+            sec_issues.append(f"master_content_security.open_security_holds={sec_holds if ok_sec_holds else 'invalid'}")
+
+        # Inspect BOTH master.scene_specs AND bible.scenes[*].content_security_spec (never mask master-only tampering)
+        sec_entries: List[Tuple[int, Any]] = []
+        seen_sec_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(sec_m, "scene_specs", None) or []), 1):
+            if sp is not None and id(sp) not in seen_sec_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_index", idx), idx)
+                sec_entries.append((s_num if ok_sn else idx, sp))
+                seen_sec_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_sec = getattr(sc, "content_security_spec", None)
+            if sc_sec is not None and id(sc_sec) not in seen_sec_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                sec_entries.append((s_num if ok_sn else idx, sc_sec))
+                seen_sec_ids.add(id(sc_sec))
+
+        crew_m = getattr(bible, "master_crew_payroll_comms", None)
+        vv_m = getattr(bible, "master_video_village", None)
+        c2pa_m = getattr(bible, "master_c2pa_provenance", None)
+
+        if not sec_entries:
+            sec_issues.append("master_content_security has zero scene_specs (fail-closed)")
+        else:
+            for s_idx, sp in sec_entries:
+                sp_copy = sp.model_copy(deep=True)
+                sp_ok, sp_viols, sp_status = audit_content_security_scene(sp_copy, is_mode_b=sec_mode_b, bible=bible)
+                if not sp_ok:
+                    for v_msg in sp_viols:
+                        if v_msg not in sec_issues:
+                            sec_issues.append(v_msg)
+                if sp_status in (
+                    TpnClearanceStatusEnum.TPN_UNENCRYPTED_PROXY_HOLD,
+                    TpnClearanceStatusEnum.EMBARGO_NDA_COVERAGE_HOLD,
+                    TpnClearanceStatusEnum.TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD,
+                ):
+                    sec_non_healable_tpn = True
+
+                acc = getattr(sp, "access_control", None)
+                if acc is not None:
+                    tier = getattr(acc, "embargo_tier", None)
+                    if tier in HIGH_EMBARGO_TIERS:
+                        # Check crew headcount coverage
+                        if crew_m is not None:
+                            c_hc, ok_chc = _v237_safe_int(getattr(crew_m, "headcount", None), 0)
+                            if ok_chc and c_hc > 0:
+                                nda_cnt, ok_nda = _v237_safe_int(getattr(acc, "nda_signed_count", None), 0)
+                                if ok_nda and nda_cnt < c_hc:
+                                    sec_non_healable_tpn = True
+                                    sec_issues.append(
+                                        f"Scene {s_idx} NDA signed count ({nda_cnt}) does not cover full crew headcount ({c_hc})"
+                                    )
+
+                        # Check unencrypted proxies in video village on high embargo
+                        if vv_m is not None:
+                            for vv_sp in list(getattr(vv_m, "scene_specs", None) or []):
+                                for lnk in list(getattr(vv_sp, "links", None) or []):
+                                    proto = getattr(lnk, "protocol", None)
+                                    proto_str = str(getattr(proto, "value", proto) or "").lower()
+                                    if "proxy_wifi_hls" in proto_str:
+                                        sec_non_healable_tpn = True
+                                        sec_issues.append(
+                                            f"Scene {s_idx} high-embargo tier strictly prohibits unencrypted proxy_wifi_hls in video village"
+                                        )
+                                        break
+
+            # Cross-check C2PA provenance alignment
+            if c2pa_m is not None:
+                signed = _parse_strict_bool(getattr(c2pa_m, "manifest_signed", False), default=False)
+                likeness = _parse_strict_bool(getattr(c2pa_m, "all_likeness_consents_verified", False), default=False)
+                if sec_cleared and (not signed or not likeness):
+                    sec_issues.append("master_c2pa_provenance must be signed with all likeness consents verified")
+
+            # Tamper detection
+            if sec_cleared and (sec_issues or sec_non_healable_tpn):
+                sec_issues.append("master_content_security.content_security_cleared=True while failing scene or open holds exist")
+
+        m_tpn, _ = _v237_safe_float(getattr(sec_m, "min_tpn_compliance_score", 0.0), 0.0)
+        m_gsd, _ = _v237_safe_float(getattr(sec_m, "min_sightline_gsd_mm", 0.0), 0.0)
+        m_wm, _ = _v237_safe_float(getattr(sec_m, "max_wm_extract_sec", 0.0), 0.0)
+        m_nda, _ = _v237_safe_float(getattr(sec_m, "min_nda_seal_coverage_pct", 0.0), 0.0)
+        sec_measured = (
+            f"cleared={sec_cleared}, tpn={m_tpn:.1f}, "
+            f"gsd={m_gsd:.2f}mm, wm={m_wm:.2f}s, nda={m_nda:.1f}%"
+        )
+
+    sec_conflict = bool(sec_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA",
+            pair=CoherenceDomainPairEnum.CONTENT_SECURITY_VS_TPN_CREW_VIDEO_C2PA,
+            status=CoherenceCheckStatusEnum.CONFLICT if sec_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_content_security (PM-FEAT-076)",
+            target_spec="master_crew_payroll_comms / master_video_village / master_c2pa_provenance",
+            delta_summary=(
+                "; ".join(sec_issues)
+                if sec_issues
+                else (
+                    "MPA TPN content security, optical sightlines, forensic watermarking & access custody aligned with crew, video village & C2PA"
+                    if sec_m
+                    else "No content security manifest"
+                )
+            ),
+            measured_value=sec_measured,
+            expected_bound=(
+                "content_security_cleared=True, "
+                "Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / "
+                "Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), "
+                "WM<=3.0s, NDA=100.0%, no unencrypted proxies"
+            ),
+            auto_reconcilable=not sec_non_healable_tpn,
+            remediation_action=(
+                "Halt production until TPN security breach resolved: encrypt proxies AES-256, secure 100% NDA/Faraday coverage, or raise perimeter hoarding"
+                if sec_non_healable_tpn
+                else (
+                    "Sync headcount with crew payroll, eliminate unencrypted Wi-Fi HLS video links, "
+                    "align C2PA manifest signature, and heal watermark embedding"
+                    if sec_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
     return checks
 
 
@@ -3553,6 +3874,9 @@ def reconcile_cross_department_conflicts(
     # Capture pre-reconciliation peak meteorological wind gust BEFORE Step 27 clamps meteorology
     # so Step 32 NEVER auto-heals away a genuine severe wind > 18.0 m/s WEATHER_WIND_HOLD!
     _pre_rec_max_wind_gust_mps = _extract_max_meteo_wind_gust(bible)
+    # Capture pre-reconciliation proxy_wifi_hls BEFORE Step 31 auto-heals video village links
+    # so Step 35 NEVER erases a high-embargo TPN_UNENCRYPTED_PROXY_HOLD!
+    _pre_recon_had_proxy_wifi_hls = _extract_has_proxy_wifi_hls(bible)
 
     # 1. Align Optics vs DoF
     master_lens = getattr(reconciled, "master_lens_package", None)
@@ -5517,6 +5841,181 @@ def reconcile_cross_department_conflicts(
             sc_r.set_construction_spec = sc_set
         try:
             reconciled.master_set_construction = compile_set_construction_manifest(reconciled)
+        except Exception:
+            pass
+
+    # 34. Reconcile PRODUCTION_SOUND_VS_ACOUSTICS_HVAC_RF (PM-FEAT-075)
+    # NEVER overrides ACOUSTIC_ADR_MANDATORY_HOLD (fail-closed when composite noise > 52.0 dBA with dialogue and no ADR signoff)!
+    snd_manifest = getattr(reconciled, "master_production_sound", None)
+    if snd_manifest is not None:
+        from omni_director.schemas import ProductionSoundClearanceEnum
+        from omni_director.tools.production_sound_acoustics import (
+            audit_production_sound_scene,
+            compile_production_sound_manifest,
+            evaluate_scene_production_sound,
+            heal_production_sound_spec,
+        )
+
+        sc_rec = getattr(reconciled, "master_set_construction", None)
+        sc_hvac_noise = 0.0
+        if sc_rec is not None:
+            v, ok_v = _v237_safe_float(getattr(sc_rec, "max_stage_noise_dba", None), 0.0)
+            if ok_v and v > 0.0:
+                sc_hvac_noise = v
+        at_rec = getattr(reconciled, "master_audio_turnover", None)
+        at_sr = getattr(at_rec, "sample_rate_hz", None) if at_rec is not None else None
+        at_bd = getattr(at_rec, "bit_depth", None) if at_rec is not None else None
+
+        snd_master_by_idx: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(list(getattr(snd_manifest, "scene_specs", None) or []), 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_index", idx), idx)
+            snd_master_by_idx[s_num if ok_sn else idx] = m_sp
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_snd = getattr(sc_r, "production_sound_spec", None) or snd_master_by_idx.get(sc_key)
+            m_snd_ref = snd_master_by_idx.get(sc_key)
+
+            # Recompute raw physics to detect true holds even if cached clearance_status was tampered
+            m_adr_hold = False
+            if m_snd_ref is not None:
+                _, _, m_status = audit_production_sound_scene(
+                    m_snd_ref.model_copy(deep=True), is_mode_b=_rec_mode_b, bible=reconciled
+                )
+                if m_status == ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD:
+                    m_adr_hold = True
+                    sc_snd = m_snd_ref.model_copy(deep=True)
+            if sc_snd is not None and not m_adr_hold:
+                _, _, sc_status = audit_production_sound_scene(
+                    sc_snd.model_copy(deep=True), is_mode_b=_rec_mode_b, bible=reconciled
+                )
+                if sc_status == ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD:
+                    m_adr_hold = True
+
+            if sc_snd is None:
+                continue
+            if sc_hvac_noise > 0.0 and getattr(getattr(sc_snd, "room_acoustics", None), "hvac_noise_dba", 0.0) < sc_hvac_noise:
+                sc_snd.room_acoustics.hvac_noise_dba = round(sc_hvac_noise, 1)
+            if at_sr and getattr(getattr(sc_snd, "sound_roll", None), "sample_rate_hz", None) != at_sr:
+                sc_snd.sound_roll.sample_rate_hz = at_sr
+            if at_bd and getattr(getattr(sc_snd, "sound_roll", None), "bit_depth", None) != at_bd:
+                sc_snd.sound_roll.bit_depth = at_bd
+            heal_production_sound_spec(sc_snd, is_mode_b=_rec_mode_b)
+            evaluate_scene_production_sound(sc_snd, is_mode_b=_rec_mode_b, bible=reconciled)
+            if m_adr_hold:
+                sc_snd.clearance_status = ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD
+                sc_snd.sound_cleared = False
+            sc_r.production_sound_spec = sc_snd
+        try:
+            reconciled.master_production_sound = compile_production_sound_manifest(reconciled)
+            if reconciled.master_production_sound is not None:
+                for idx, sc_sp in enumerate(list(getattr(reconciled.master_production_sound, "scene_specs", None) or [])):
+                    if idx < len(reconciled.scenes):
+                        reconciled.scenes[idx].production_sound_spec = sc_sp
+        except Exception:
+            pass
+
+    # 35. Reconcile CONTENT_SECURITY_VS_TPN_CREW_VIDEO_C2PA (PM-FEAT-076)
+    # NEVER overrides TPN_UNENCRYPTED_PROXY_HOLD, EMBARGO_NDA_COVERAGE_HOLD, or TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD!
+    sec_manifest = getattr(reconciled, "master_content_security", None)
+    if sec_manifest is not None:
+        from omni_director.schemas import TpnClearanceStatusEnum
+        from omni_director.tools.content_security_tpn import (
+            HIGH_EMBARGO_TIERS,
+            audit_content_security_scene,
+            compile_content_security_manifest,
+            evaluate_scene_content_security,
+            heal_content_security_spec,
+        )
+
+        crew_rec = getattr(reconciled, "master_crew_payroll_comms", None)
+        crew_hc = getattr(crew_rec, "headcount", None) if crew_rec is not None else None
+        hc_val, ok_hc = _v237_safe_int(crew_hc, 0)
+
+        vv_rec = getattr(reconciled, "master_video_village", None)
+        vv_has_unencrypted_hls = False
+        if vv_rec is not None:
+            for vv_sp in list(getattr(vv_rec, "scene_specs", None) or []):
+                for lnk in list(getattr(vv_sp, "links", None) or []):
+                    proto = getattr(lnk, "protocol", None)
+                    proto_str = str(getattr(proto, "value", proto) or "").lower()
+                    if "proxy_wifi_hls" in proto_str:
+                        vv_has_unencrypted_hls = True
+                        break
+
+        m_tier = getattr(sec_manifest, "embargo_tier", None)
+        m_tier_str = str(getattr(m_tier, "value", m_tier) or "").lower()
+        manifest_high_embargo = any(t.value in m_tier_str for t in HIGH_EMBARGO_TIERS if hasattr(t, "value"))
+
+        sec_master_by_idx: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(list(getattr(sec_manifest, "scene_specs", None) or []), 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_index", idx), idx)
+            sec_master_by_idx[s_num if ok_sn else idx] = m_sp
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_sec = getattr(sc_r, "content_security_spec", None) or sec_master_by_idx.get(sc_key)
+            m_sec_ref = sec_master_by_idx.get(sc_key)
+
+            # Recompute raw physics to detect true non-healable holds even if cached clearance_status was tampered
+            m_hold_status = None
+            if m_sec_ref is not None:
+                _, _, m_status = audit_content_security_scene(
+                    m_sec_ref.model_copy(deep=True), is_mode_b=_rec_mode_b, bible=reconciled
+                )
+                if m_status in (
+                    TpnClearanceStatusEnum.TPN_UNENCRYPTED_PROXY_HOLD,
+                    TpnClearanceStatusEnum.EMBARGO_NDA_COVERAGE_HOLD,
+                    TpnClearanceStatusEnum.TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD,
+                ):
+                    m_hold_status = m_status
+                    sc_sec = m_sec_ref.model_copy(deep=True)
+            if sc_sec is not None and m_hold_status is None:
+                _, _, sc_status = audit_content_security_scene(
+                    sc_sec.model_copy(deep=True), is_mode_b=_rec_mode_b, bible=reconciled
+                )
+                if sc_status in (
+                    TpnClearanceStatusEnum.TPN_UNENCRYPTED_PROXY_HOLD,
+                    TpnClearanceStatusEnum.EMBARGO_NDA_COVERAGE_HOLD,
+                    TpnClearanceStatusEnum.TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD,
+                ):
+                    m_hold_status = sc_status
+
+            if sc_sec is None:
+                continue
+
+            acc = getattr(sc_sec, "access_control", None)
+            if acc is not None:
+                acc_tier = getattr(acc, "embargo_tier", None)
+                acc_tier_str = str(getattr(acc_tier, "value", acc_tier) or "").lower()
+                is_sc_high_embargo = manifest_high_embargo or any(
+                    t.value in acc_tier_str for t in HIGH_EMBARGO_TIERS if hasattr(t, "value")
+                )
+
+                if ok_hc and hc_val > 0 and acc.total_onset_headcount != hc_val:
+                    acc.total_onset_headcount = hc_val
+                    if not is_sc_high_embargo or (acc.nda_signed_count >= hc_val and acc.faraday_sealed_count >= hc_val):
+                        acc.nda_signed_count = hc_val
+                        acc.faraday_sealed_count = hc_val
+
+                if vv_has_unencrypted_hls and is_sc_high_embargo:
+                    acc.unauthenticated_public_link = True
+
+            sc_sec = heal_content_security_spec(sc_sec, is_mode_b=_rec_mode_b, bible=reconciled)
+            evaluate_scene_content_security(sc_sec, is_mode_b=_rec_mode_b, bible=reconciled)
+            if m_hold_status is not None:
+                sc_sec.clearance_status = m_hold_status
+                sc_sec.security_cleared = False
+            sc_r.content_security_spec = sc_sec
+
+        try:
+            reconciled.master_content_security = compile_content_security_manifest(reconciled)
+            if reconciled.master_content_security is not None:
+                for idx, sc_sp in enumerate(list(getattr(reconciled.master_content_security, "scene_specs", None) or [])):
+                    if idx < len(reconciled.scenes):
+                        reconciled.scenes[idx].content_security_spec = sc_sp
         except Exception:
             pass
 

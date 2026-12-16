@@ -974,6 +974,50 @@
               "check_id": "CHK-33-SCENIC-HVAC-POWER-SAFETY",
               "delta": "Scenic platform/flat loads, NFPA 701 fire clearance & stage HVAC aligned with power/DMX, acoustics & safety JSA"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_production_sound_vs_acoustics_hvac_rf:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF",
+              "delta": "Production sound acoustics, RT60, dialogue SNR, composite noise floor & boom/lav phase aligned with HVAC, RF & audio turnover"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_content_security_vs_tpn_crew_video_c2pa:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA",
+              "delta": "MPA TPN content security, optical sightlines, forensic watermarking & access custody aligned with crew, video village & C2PA"
+            }
           }
         ],
         "metadata": {}
@@ -1622,7 +1666,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.37.0",
+      "omni_version": "2.38.0",
       "domain_archetype": "culinary_asmr",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 240

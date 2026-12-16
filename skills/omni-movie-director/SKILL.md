@@ -1,9 +1,9 @@
 ---
 name: omni-movie-director
-description: Complete commercial and film director suite (v2.32.0) orchestrating 2026 multi-agent pipelines with Gemini 4 Argon, Gemini 3.8 Flash, Nano Banana (gemini-3-pro-image) layered pre-vis, and Gemini Omni 1.1 video/audio synthesis.
+description: Complete commercial and film director suite (v2.38.0) orchestrating 2026 multi-agent pipelines with Gemini 4 Argon, Gemini 3.8 Flash, Nano Banana (gemini-3-pro-image) layered pre-vis, and Gemini Omni 1.1 video/audio synthesis.
 ---
 
-# Omni Movie Director Suite (`v2.32.0` — Industrial Edition)
+# Omni Movie Director Suite (`v2.38.0` — Industrial Edition)
 
 The `omni-movie-director` skill equips any AI agent, creative engineer, or automated studio system to operate as a world-class commercial and narrative film director. Built on **Google ADK 2.0 (`google.adk`)** and **Google DeepMind's 2026 model matrix**, it pairs LLM creative synthesis with deterministic physical, legal, financial, and attention-saliency verification engines.
 
@@ -12,23 +12,23 @@ The `omni-movie-director` skill equips any AI agent, creative engineer, or autom
 ## 1. Architect & Creative Director Design Principles
 
 ### 1.1 Solving Context Rot Through Separation of Planes
-Monolithic "God-Prompts" fail via context rot, cross-scene character drift, prompt interference, serial bottlenecks, and format non-determinism. Omni Movie Director (`v2.32.0`) solves this across **three strict architectural planes**:
+Monolithic "God-Prompts" fail via context rot, cross-scene character drift, prompt interference, serial bottlenecks, and format non-determinism. Omni Movie Director (`v2.38.0`) solves this across **three strict architectural planes**:
 
 1. **Creative Synthesis Plane (LLM — `gemini-4-argon` / `gemini-3.8-flash`)**: Narrative arc, dialogue, emotional beat pacing, CRAFT camera choreography, and diegetic sonic storytelling.
-2. **Deterministic Engineering Plane (Python Tools — 64 Shipped PM Capabilities)**: Never ask an LLM to eyeball Newtonian wet-tarmac braking distance (`v*t_r + v^2/(2μg)`), ANSI/ESTA E1.6 rigging WLL (`>= 10.0x`), Mode B cumulative OSHA atmospheric haze (`<= 5.0 mg/m³`), CIELAB ΔE brand color locks, 50/25/25 cash-flow & tax-incentive rebates, First-3s Hook / cognitive clutter (`<= 68.0`) / YouTube ABCD saliency math, 5-plane Z-depth alpha-cutout parallax (`PM-FEAT-063`), post-production CPM critical-path scheduling (`PM-FEAT-064`), or RFC 8493 BagIt SHA-256 checksums. Every domain manifest is deterministically hydrated, audited, and cross-checked across **23 OTIO coherence pairs (`CHK-01`..`CHK-23`)**.
+2. **Deterministic Engineering Plane (Python Tools — 76 Shipped PM Capabilities)**: Never ask an LLM to eyeball Newtonian wet-tarmac braking distance (`v*t_r + v^2/(2μg)`), ANSI/ESTA E1.6 rigging WLL (`>= 10.0x`), Mode B cumulative OSHA atmospheric haze (`<= 5.0 mg/m³`), CIELAB ΔE brand color locks, 50/25/25 cash-flow & tax-incentive rebates, First-3s Hook / cognitive clutter (`<= 68.0`) / YouTube ABCD saliency math, 5-plane Z-depth alpha-cutout parallax (`PM-FEAT-063`), post-production CPM critical-path scheduling (`PM-FEAT-064`), Sabine/Eyring room acoustics RT60 & boom/lav phase alignment (`PM-FEAT-075`), MPA TPN v5.1 content security & telephoto sightline GSD (`PM-FEAT-076`), or RFC 8493 BagIt SHA-256 checksums. Every domain manifest is deterministically hydrated, audited, and cross-checked across **35 OTIO coherence checks (`CHK-01`..`CHK-35`)**.
 3. **Audit-Plane vs. Inference-Plane Isolation**: Structured telemetry tags (`[STORYBOARD_LAYERS: ...]`, `[POST_CPM: ...]`, `[STUNT_SFX: ...]`, `[ATTENTION_QA: ...]`, `[PACKSHOT_LOCK: ...]`, `[BRAND_GUARD: ...]`, `[RIGHTS_CLAIMS: ...]`, etc.) live on the audit plane for automated 7-Point Prompt Auditor scoring (`>= 90/100`) and self-healing, and MUST be stripped completely via `compile_clean_omni_prompt()` before inference so `gemini-omni-1.1-flash-preview` receives pure natural-language cinema prose.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│               OMNI MOVIE DIRECTOR v2.32.0 MULTI-PLANE ARCHITECTURE              │
+│               OMNI MOVIE DIRECTOR v2.38.0 MULTI-PLANE ARCHITECTURE              │
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │  STAGE 1: Intake & 6-Archetype Domain Classification (IntakeAndResearchAgent)   │
 │           5-Question Rubric · Commercial Archetype Lock · Smart Defaults        │
 │                                      │                                          │
 │  STAGE 2: Master Production Bible SSOT & Deterministic Hydration                │
-│           CreativeDirectorAgent (gemini-4-argon) + 64 Domain Engines            │
-│           Stunt/SFX Physics · Attention/ABCD QA · Layer-Split · Post CPM        │
-│           C2PA/SynthID Provenance · 23-Pair OTIO Coherence & Auto-Reconcile     │
+│           CreativeDirectorAgent (gemini-4-argon) + 76 Domain Engines            │
+│           Sound/Acoustics · TPN Security · Grip/Scenic · Stunt/SFX · Post CPM   │
+│           C2PA/SynthID Provenance · 35-Check OTIO Coherence & Auto-Reconcile    │
 │                                      │                                          │
 │  STAGE 3: Two-Tier Visual Pre-Vis Funnel (Zero-Video-Before-Storyboard)         │
 │           Look-Dev (up to 14 refs, gemini-3-pro-image Layer Split, HEX, SVG)    │
@@ -41,9 +41,9 @@ Monolithic "God-Prompts" fail via context rot, cross-scene character drift, prom
 │           ParallelScenePromptAgent (gemini-3.8-flash) -> PromptAuditorAgent     │
 │           Gate: >= 90/100 per scene -> compile_clean_omni_prompt() strip        │
 │                                      │                                          │
-│  STAGE 6: Dark-Room Cinema HTML5 Animatic, 242-Artifact BagIt Vault & Council   │
-│           storyboard_preview.html (SMPTE 24fps, F1-F10 HUDs, 61 Commands, WCAG) │
-│           NLE Suite (EDL/FCPXML/OTIO/AAF/IMF/BagIt) · 214 Zero-Leak Telemetry   │
+│  STAGE 6: Dark-Room Cinema HTML5 Animatic, 290-Artifact BagIt Vault & Council   │
+│           storyboard_preview.html (SMPTE 24fps, F1-F10 HUDs, 73 Commands, WCAG) │
+│           NLE Suite (EDL/FCPXML/OTIO/AAF/IMF/BagIt) · 296 Zero-Leak Telemetry   │
 │           4-Persona Product Council Gate (>= 90/100, --council-strict exit 2)   │
 │           Optional Live Video Render (--render-video only, off by default)      │
 └─────────────────────────────────────────────────────────────────────────────────┘
@@ -52,7 +52,7 @@ Monolithic "God-Prompts" fail via context rot, cross-scene character drift, prom
 ### 1.2 Constitutional 2026 Model Matrix & Nano Banana Layered Pre-Vis Alignment
 Active runtime execution is strictly governed by `AGENTS.md` and verified by `omni doctor` (`model_matrix_compliance`). Legacy model generations and unapproved model strings are prohibited across all code, prompts, tests, and documentation.
 
-| Pipeline Role | Enforced Runtime Model (`AGENTS.md`) | Config Key | Production Capabilities (`v2.32.0`) |
+| Pipeline Role | Enforced Runtime Model (`AGENTS.md`) | Config Key | Production Capabilities (`v2.38.0`) |
 | :--- | :--- | :--- | :--- |
 | **Lead Creative Director** | `gemini-4-argon` | `DIRECTOR_MODEL` | Narrative SSOT reasoning, Pydantic v2 contract synthesis, spatial continuity. |
 | **Parallel Prompt & Sonic Specialists** | `gemini-3.8-flash` | `FAST_MODEL` | Sub-second fan-out scene synthesis, self-healing, rule verification. |
@@ -171,18 +171,18 @@ Every video prompt sent to `gemini-omni-1.1-flash-preview` binds **at most 3 dis
 ### 6.1 Dark-Room Cinema HTML5 Animatic (`storyboard_preview.html`)
 Zero-dependency dark-room workstation (`#08090D` canvas, WCAG 2.2 AA, zero blocking `alert()`/`confirm()`/`prompt()`, single-pass XSS-safe script injection):
 - **24fps SMPTE Timecode Scrubber & Multi-Cam Selector**: Live playhead sync via `window.__omniPlayheadListeners`, beat timeline rows, Closed Captions (`CC`), and per-scene `.audit-drawer`.
-- **Modular Specialist HUDs & 61-Command Palette (`/` or `Cmd/Ctrl+K`)**:
-  - `F1`–`F10` non-colliding modal suite including **`[F3]` Multi-Layer Storyboard Decomposition & Alpha-Cutout Parallax HUD** (`#modal-storyboard-layers`, 5-plane Z-depth visualizer & editable-SVG inspector), **`[F6]` Stunt & Practical SFX Physics HUD** (`#modal-stunt-sfx`, live Dry/Wet `μ` stopping-distance simulator, ANSI E1.6 WLL & OSHA haze gauges), **`[F7]` Creative Attention, Saliency & ABCD Hook HUD** (`#modal-attention-saliency`, 16:9/9:16 foveal heatmap, saccade arrows, First-3s Hook & clutter curves), and **`[F10]` Post-Production CPM Finishing Schedule HUD** (`#modal-post-schedule-cpm`, 12-milestone critical-path Gantt & air-date buffer simulator).
+- **Modular Specialist HUDs & 73-Command Palette (`/` or `Cmd/Ctrl+K`)**:
+  - `F1`–`F10`, `Shift+F1`–`Shift+F10`, and `Alt+Shift+F1`–`Alt+Shift+F10` non-colliding modal suite including **`[Alt+Shift+F1]` Production Sound Mixing & Room Acoustics HUD** (`#modal-production-sound`, Sabine/Eyring $RT_{60}$ & boom/lav comb-filter phase analyzer), **`[Alt+Shift+F2]` MPA TPN Content Security & Sightline HUD** (`#modal-content-security-tpn`, TPN v5.1 compliance, telephoto GSD & perimeter hoarding calculator), **`[Shift+F10]` Precision Grip & Crane Rigging HUD** (`#modal-grip-crane-rigging`), **`[Shift+F1]` Scenic Construction & Stage HVAC HUD** (`#modal-set-construction-scenic`), **`[F3]` Multi-Layer Storyboard Decomposition & Alpha-Cutout Parallax HUD** (`#modal-storyboard-layers`), **`[F6]` Stunt & Practical SFX Physics HUD** (`#modal-stunt-sfx`), **`[F7]` Creative Attention, Saliency & ABCD Hook HUD** (`#modal-attention-saliency`), and **`[F10]` Post-Production CPM Finishing Schedule HUD** (`#modal-post-schedule-cpm`).
   - Client-side JSON/CSV/Markdown exports with leading-whitespace CSV formula neutralization and non-blocking `.cinema-toast` feedback.
 
 ### 6.2 Production Vault, Telemetry & CLI Ergonomics
-- **242 Registered Production Artifacts**: Full NLE suite (EDL, FCPXML, OTIO, ALE, AAF, SRT/VTT, IMF/DCP, Packshot/Finance/Stunt/Attention/Storyboard-Layers/Post-CPM packs) routed across RFC 8493 BagIt departments and sealed in `manifest-sha256.txt` + `telemetry.json` (**214 zero-leak `SAFE_KEYS`** with strict secret redaction).
+- **290 Registered Production Artifacts**: Full NLE suite (EDL, FCPXML, OTIO, ALE, AAF, SRT/VTT, IMF/DCP, Sound-Mixer/TPN-Security/Grip/Scenic/High-Speed/Video-Village/RF/MoCap/Underwater/Meteorological/Picture-Car/LiDAR/Packshot/Finance/Stunt/Attention/Storyboard-Layers/Post-CPM packs) routed across RFC 8493 BagIt departments and sealed in `manifest-sha256.txt` + `telemetry.json` (**296 zero-leak `SAFE_KEYS`** with strict secret redaction).
 - **Essential CLI Commands**:
   ```bash
-  omni doctor                                              # Preflight health, model matrix, 242/214 parity
+  omni doctor                                              # Preflight health, model matrix, 290/296 parity
   omni --preset ikea-asmr -o outputs/ikea --council-strict # Dry-run pipeline + strict Council gate (exit 2 on fail)
-  omni export --preset ikea-asmr --stunt-sfx -o out/stunt  # Targeted standalone export (no full-bundle dump)
-  omni export --preset ikea-asmr --attention-saliency -o out/attn
+  omni export --preset ikea-asmr --production-sound -o out/sound # Targeted standalone export
+  omni export --preset ikea-asmr --content-security -o out/sec
   omni verify-bundle outputs/ikea                          # RFC 8493 BagIt SHA-256 tamper verification
   ```
 - **Quality Gates (`AGENTS.md`)**: Composite Council score `>= 90.0/100.0`, `critical_findings_count == 0`, all scenes `>= 90/100`, `python3 -m pytest tests/test_director_suite.py -v` and `python3 scripts/run_daily_council.py` exiting `0`.
@@ -191,7 +191,7 @@ Zero-dependency dark-room workstation (`#08090D` canvas, WCAG 2.2 AA, zero block
 
 ## 7. Reference Documentation Index
 
-1. [references/nano-banana-storyboard-system.md](references/nano-banana-storyboard-system.md): **Nano Banana (`gemini-3-pro-image`)** Two-Tier Reference Funnel, Layer Splitting, Alpha Cutouts, Layered Editable SVG, Exact HEX/Named-Font templates, 4K/8K upscaling, and Dark-Room Cinema Animatic v2.32 HUD specs (`F1-F10`, 61 commands).
-2. [references/director-intake-and-bible.md](references/director-intake-and-bible.md): 5-question intake rubric, 6 commercial archetypes, Pydantic v2 `MasterProductionBible` SSOT & v2.32 manifest contracts (`PM-FEAT-059`..`064`).
+1. [references/nano-banana-storyboard-system.md](references/nano-banana-storyboard-system.md): **Nano Banana (`gemini-3-pro-image`)** Two-Tier Reference Funnel, Layer Splitting, Alpha Cutouts, Layered Editable SVG, Exact HEX/Named-Font templates, 4K/8K upscaling, and Dark-Room Cinema Animatic v2.38 HUD specs (`F1-F10`, `Shift+F1-F10`, `Alt+Shift+F1-F10`, 73 commands).
+2. [references/director-intake-and-bible.md](references/director-intake-and-bible.md): 5-question intake rubric, 6 commercial archetypes, Pydantic v2 `MasterProductionBible` SSOT & v2.38 manifest contracts (`PM-FEAT-001`..`076`).
 3. [references/adk-2-architecture.md](references/adk-2-architecture.md): Google ADK 2.0 multi-agent topology (`IntakeAndResearchAgent`, `CreativeDirectorAgent`, `VisualStoryboardAgent`, `ParallelScenePromptAgent`, `BGMComposerAgent`, `PromptAuditorAgent`, `ProductManagerAgent`, `ProductCouncilOrchestrator`).
 4. [references/golden-demos.md](references/golden-demos.md): Showcase production bibles across all 10 canonical bundles (IKEA ASMR, SEPHORA London Pulse Mode A & Mode B 40s, Automotive/Robotics, Culinary Matcha, Quantum Silicon, Minimalist Luxury, Cyberpunk Noir, Solarpunk Utopia, Kinetic Fabric).

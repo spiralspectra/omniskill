@@ -585,6 +585,8 @@ def synthesize_custom_bible(
         "master_video_village",
         "master_grip_crane",
         "master_set_construction",
+        "master_production_sound",
+        "master_content_security",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -628,6 +630,8 @@ def synthesize_custom_bible(
             "video_village_spec",
             "grip_crane_spec",
             "set_construction_spec",
+            "production_sound_spec",
+            "content_security_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -2091,6 +2095,66 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_set_construction, "scene_specs", None))
     )
 
+    # PM-FEAT-075 & PM-FEAT-076: Production Sound & Acoustics & MPA TPN Content Security Backfill
+    _ps_pre = getattr(bible, "master_production_sound", None)
+    _ps_missing_pre = (
+        _ps_pre is None
+        or not getattr(_ps_pre, "scene_specs", None)
+        or any(getattr(sc, "production_sound_spec", None) is None for sc in (getattr(bible, "scenes", None) or []))
+    )
+    _cs_pre = getattr(bible, "master_content_security", None)
+    _cs_missing_pre = (
+        _cs_pre is None
+        or not getattr(_cs_pre, "scene_specs", None)
+        or any(getattr(sc, "content_security_spec", None) is None for sc in (getattr(bible, "scenes", None) or []))
+    )
+    if _ps_missing_pre or _cs_missing_pre:
+        if _ps_pre is None or not getattr(_ps_pre, "scene_specs", None):
+            bible.master_production_sound = None
+        if _cs_pre is None or not getattr(_cs_pre, "scene_specs", None):
+            bible.master_content_security = None
+        hydrate_v238_fn = getattr(_presets_mod, "hydrate_production_sound_and_content_security_specs", None)
+        if callable(hydrate_v238_fn):
+            hydrate_v238_fn(bible)
+        else:
+            if _ps_missing_pre:
+                from omni_director.tools.production_sound_acoustics import compile_production_sound_manifest
+
+                bible.master_production_sound = compile_production_sound_manifest(bible)
+            if _cs_missing_pre:
+                from omni_director.tools.content_security_tpn import compile_content_security_manifest
+
+                bible.master_content_security = compile_content_security_manifest(bible)
+    _cur_ps = getattr(bible, "master_production_sound", None)
+    if _cur_ps is not None:
+        ps_specs = list(getattr(_cur_ps, "scene_specs", None) or [])
+        ps_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in ps_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "production_sound_spec", None):
+                matched_ps = ps_by_sc.get(sc_num) or (ps_specs[idx - 1] if len(ps_specs) >= idx else None)
+                if matched_ps is not None:
+                    sc.production_sound_spec = matched_ps.model_copy(deep=True)
+    _cur_cs = getattr(bible, "master_content_security", None)
+    if _cur_cs is not None:
+        cs_specs = list(getattr(_cur_cs, "scene_specs", None) or [])
+        cs_by_sc = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in cs_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "content_security_spec", None):
+                matched_cs = cs_by_sc.get(sc_num) or (cs_specs[idx - 1] if len(cs_specs) >= idx else None)
+                if matched_cs is not None:
+                    sc.content_security_spec = matched_cs.model_copy(deep=True)
+    _sound_or_security_hydrated = (
+        _ps_missing_pre
+        and getattr(bible, "master_production_sound", None) is not None
+        and bool(getattr(bible.master_production_sound, "scene_specs", None))
+    ) or (
+        _cs_missing_pre
+        and getattr(bible, "master_content_security", None) is not None
+        and bool(getattr(bible.master_content_security, "scene_specs", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..074)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -2132,6 +2196,7 @@ def _backfill_production_specs(
         or _rf_or_mocap_hydrated
         or _hs_or_vv_hydrated
         or _grip_or_scenic_hydrated
+        or _sound_or_security_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -4969,6 +5034,62 @@ class DirectorPipeline:
             else False
         )
 
+        # PM-FEAT-075: Production Sound & Acoustics Telemetry Metrics
+        ps_manifest = getattr(bible, "master_production_sound", None)
+        ps_tel: Dict[str, Any] = {}
+        if ps_manifest is not None:
+            try:
+                from omni_director.tools.production_sound_acoustics import get_production_sound_telemetry_metrics
+                ps_tel = get_production_sound_telemetry_metrics(ps_manifest) or {}
+            except Exception:
+                pass
+        production_sound_token = str(ps_tel.get("production_sound_token") or getattr(ps_manifest, "production_sound_token", "") or "").strip() if ps_manifest else ""
+        sound_max_rt60_sec, _ok_ps_rt = _tel_finite_float(ps_manifest, "max_rt60_sec", 3, 99.0) if ps_manifest else (float(ps_tel.get("sound_max_rt60_sec", 99.0)), False)
+        sound_min_dr_ratio_db, _ok_ps_dr = _tel_finite_float(ps_manifest, "min_dr_ratio_db", 2, -99.0) if ps_manifest else (float(ps_tel.get("sound_min_dr_ratio_db", -99.0)), False)
+        sound_max_noise_floor_dba, _ok_ps_nf = _tel_finite_float(ps_manifest, "max_noise_floor_dba", 2, 99.0) if ps_manifest else (float(ps_tel.get("sound_max_noise_floor_dba", 99.0)), False)
+        sound_min_dialogue_snr_db, _ok_ps_snr = _tel_finite_float(ps_manifest, "min_dialogue_snr_db", 2, -99.0) if ps_manifest else (float(ps_tel.get("sound_min_dialogue_snr_db", -99.0)), False)
+        sound_max_phase_delay_ms, _ok_ps_pd = _tel_finite_float(ps_manifest, "max_phase_delay_ms", 3, 99.0) if ps_manifest else (float(ps_tel.get("sound_max_phase_delay_ms", 99.0)), False)
+        sound_total_storage_gb, _ok_ps_st = _tel_finite_float(ps_manifest, "total_storage_gb", 3, 0.0) if ps_manifest else (float(ps_tel.get("sound_total_storage_gb", 0.0)), False)
+        production_sound_cleared = (
+            bool(getattr(ps_manifest, "production_sound_cleared", False))
+            and _ok_ps_rt
+            and _ok_ps_dr
+            and _ok_ps_nf
+            and _ok_ps_snr
+            and _ok_ps_pd
+            and _ok_ps_st
+            if ps_manifest
+            else bool(ps_tel.get("production_sound_cleared", False))
+        )
+
+        # PM-FEAT-076: MPA TPN Content Security Telemetry Metrics
+        cs_manifest = getattr(bible, "master_content_security", None)
+        cs_tel: Dict[str, Any] = {}
+        if cs_manifest is not None:
+            try:
+                from omni_director.tools.content_security_tpn import get_content_security_telemetry_metrics
+                cs_tel = get_content_security_telemetry_metrics(cs_manifest) or {}
+            except Exception:
+                pass
+        content_security_token = str(cs_tel.get("content_security_token") or getattr(cs_manifest, "content_security_token", "") or "").strip() if cs_manifest else ""
+        tpn_compliance_score, _ok_cs_sc = _tel_finite_float(cs_manifest, "min_tpn_compliance_score", 2, 0.0) if cs_manifest else (float(cs_tel.get("tpn_compliance_score", 0.0)), False)
+        _cs_tier = getattr(cs_manifest, "embargo_tier", cs_tel.get("tpn_embargo_tier", "TIER_1_STANDARD")) if cs_manifest else "TIER_1_STANDARD"
+        tpn_embargo_tier = str(getattr(_cs_tier, "value", _cs_tier) or "TIER_1_STANDARD")
+        tpn_min_sightline_gsd_mm, _ok_cs_gsd = _tel_finite_float(cs_manifest, "min_sightline_gsd_mm", 2, 0.0) if cs_manifest else (float(cs_tel.get("tpn_min_sightline_gsd_mm", 0.0)), False)
+        tpn_max_wm_extract_sec, _ok_cs_wm = _tel_finite_float(cs_manifest, "max_wm_extract_sec", 2, 0.0) if cs_manifest else (float(cs_tel.get("tpn_max_wm_extract_sec", 0.0)), False)
+        tpn_max_vmaf_delta, _ok_cs_vmaf = _tel_finite_float(cs_manifest, "max_vmaf_delta", 3, 0.0) if cs_manifest else (float(cs_tel.get("tpn_max_vmaf_delta", 0.0)), False)
+        tpn_nda_seal_coverage_pct, _ok_cs_nda = _tel_finite_float(cs_manifest, "min_nda_seal_coverage_pct", 2, 0.0) if cs_manifest else (float(cs_tel.get("tpn_nda_seal_coverage_pct", 0.0)), False)
+        content_security_cleared = (
+            bool(getattr(cs_manifest, "content_security_cleared", False))
+            and _ok_cs_sc
+            and _ok_cs_gsd
+            and _ok_cs_wm
+            and _ok_cs_vmaf
+            and _ok_cs_nda
+            if cs_manifest
+            else bool(cs_tel.get("content_security_cleared", False))
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -5194,6 +5315,22 @@ class DirectorPipeline:
             "scenic_stage_noise_dba": scenic_stage_noise_dba,
             "scenic_nfpa701_cleared": scenic_nfpa701_cleared,
             "set_construction_cleared": set_construction_cleared,
+            "production_sound_token": production_sound_token,
+            "sound_max_rt60_sec": sound_max_rt60_sec,
+            "sound_min_dr_ratio_db": sound_min_dr_ratio_db,
+            "sound_max_noise_floor_dba": sound_max_noise_floor_dba,
+            "sound_min_dialogue_snr_db": sound_min_dialogue_snr_db,
+            "sound_max_phase_delay_ms": sound_max_phase_delay_ms,
+            "sound_total_storage_gb": sound_total_storage_gb,
+            "production_sound_cleared": production_sound_cleared,
+            "content_security_token": content_security_token,
+            "tpn_compliance_score": tpn_compliance_score,
+            "tpn_embargo_tier": tpn_embargo_tier,
+            "tpn_min_sightline_gsd_mm": tpn_min_sightline_gsd_mm,
+            "tpn_max_wm_extract_sec": tpn_max_wm_extract_sec,
+            "tpn_max_vmaf_delta": tpn_max_vmaf_delta,
+            "tpn_nda_seal_coverage_pct": tpn_nda_seal_coverage_pct,
+            "content_security_cleared": content_security_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

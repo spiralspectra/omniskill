@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `699d475f3c895bbaa5c92e385942e1afda100d69d2430e5f78812fb6e7e03771`
+- **OTIO SHA-256**: `74685232186cc08d348116915c08747b68d0c8a668e4ddb78eefc8f321f44efd`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 39 | 240 |
+| `V1_Picture_Master` | Video | 2 | 41 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 2 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 33-Pair Cross-Department Coherence Matrix
+## 35-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 0.0T | <= 12.0mm / <= 1.5T | None |
@@ -55,3 +55,5 @@
 | `CHK-31-VIDEO-VILLAGE-GENLOCK-HDR` | `video_village_vs_genlock_hdr` | `PASS` | cleared=True, links=6, sdi_loss=14.8dB, st2110=0.0%, lat=16.0ms, dE=1.60 | video_village_cleared=True, SDI loss<=32.0dB, ST2110 util<=70%(B)/80%(A), PTP ST2059 locked when ST2110 active, lat<=41.7ms(B)/83.3ms(A), monitors calibrated | None |
 | `CHK-32-GRIP-CRANE-METEO-STAGE` | `grip_crane_vs_meteo_stage_load` | `PASS` | cleared=True, tip_sf=3.20x, gnd=10.4kPa, sag=4.36mm, tr=0.091 | grip_crane_cleared=True, tip_sf>=2.5x(B)/2.0x(A), sag<=8mm(B)/15mm(A), floor<=80%(B)/95%(A), Tr<=0.20(B)/0.35(A), wind<=18.0m/s | None |
 | `CHK-33-SCENIC-HVAC-POWER-SAFETY` | `set_construction_vs_power_hvac_safety` | `PASS` | cleared=True, struct_sf=4.49x, defl=L/2990, hvac=32.0TR, noise=23.5dBA, nfpa701=True | set_construction_cleared=True, L/d>=480(B)/360(A), SF>=3.0(B)/2.5(A), NFPA 701 Class-A & lane>=1.22m, HVAC>=1.15x TR, noise<=26dBA(B)/32dBA(A) | None |
+| `CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF` | `production_sound_vs_acoustics_hvac_rf` | `PASS` | cleared=True, rt60=0.498s, snr=40.9dB, noise=25.5dBA, phase=0.000ms | production_sound_cleared=True, Mode A (RT60<=0.85s, D/R>=0.0dB, Noise<=38.0dBA, SNR>=24.0dB, Phase<=1.50ms) / Mode B (RT60<=0.65s, D/R>=3.0dB, Noise<=34.0dBA, SNR>=28.0dB, Phase<=0.50ms), ADR<=52.0dBA | None |
+| `CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA` | `content_security_vs_tpn_crew_video_c2pa` | `PASS` | cleared=True, tpn=100.0, gsd=2.82mm, wm=1.33s, nda=100.0% | content_security_cleared=True, Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), WM<=3.0s, NDA=100.0%, no unencrypted proxies | None |

@@ -78,6 +78,8 @@ from omni_director.presets import (
     get_domain_video_village_profile,
     get_domain_grip_crane_profile,
     get_domain_set_construction_profile,
+    get_domain_production_sound_profile,
+    get_domain_content_security_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
@@ -93,9 +95,13 @@ from omni_director.schemas import (
     CouncilPersona,
     MasterLocationScoutManifest,
     MasterProductionBible,
+    MasterProductionSoundManifest,
+    MasterContentSecurityManifest,
     MasterUsdStageManifest,
     PersonaReviewResult,
     PrepCheckoutStatusEnum,
+    ProductionSoundClearanceEnum,
+    TpnClearanceStatusEnum,
     ProductCouncilReport,
     ProductFeatureProposal,
     ProductionBundle,
@@ -767,6 +773,299 @@ _V237_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
     ),
 }
 
+
+def _audit_v238_production_sound_invariants(ps_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed invariant audit for PM-FEAT-075 MasterProductionSoundManifest (recomputes raw physics & cross-checks summaries)."""
+    from omni_director.tools.production_sound_acoustics import (
+        ALLOWED_SAMPLE_RATES_HZ,
+        MODE_A_MAX_NOISE_FLOOR_DBA,
+        MODE_A_MAX_PHASE_DELAY_MS,
+        MODE_A_MAX_RT60_SEC,
+        MODE_A_MIN_DIALOGUE_SNR_DB,
+        MODE_A_MIN_DR_RATIO_DB,
+        MODE_B_MAX_NOISE_FLOOR_DBA,
+        MODE_B_MAX_PHASE_DELAY_MS,
+        MODE_B_MAX_RT60_SEC,
+        MODE_B_MIN_DIALOGUE_SNR_DB,
+        MODE_B_MIN_DR_RATIO_DB,
+        audit_production_sound_scene,
+        evaluate_scene_production_sound,
+    )
+
+    issues: List[str] = []
+    ps_clr = bool(getattr(ps_spec, "production_sound_cleared", False))
+    all_rt60 = bool(getattr(ps_spec, "all_rt60_cleared", False))
+    all_snr = bool(getattr(ps_spec, "all_snr_cleared", False))
+    all_phase = bool(getattr(ps_spec, "all_phase_cleared", False))
+    ps_holds = _v231_int_or_fail(getattr(ps_spec, "open_sound_holds", None), 99)
+    sample_rate = _v231_int_or_fail(getattr(ps_spec, "sample_rate_hz", None), 0)
+    ps_status = str(getattr(getattr(ps_spec, "clearance_status", ""), "value", getattr(ps_spec, "clearance_status", ""))).lower()
+
+    max_rt60 = _v231_float_or_fail(getattr(ps_spec, "max_rt60_sec", None), -1.0)
+    min_dr = _v231_float_or_fail(getattr(ps_spec, "min_dr_ratio_db", None), -99.0)
+    max_noise = _v231_float_or_fail(getattr(ps_spec, "max_noise_floor_dba", None), -1.0)
+    min_snr = _v231_float_or_fail(getattr(ps_spec, "min_dialogue_snr_db", None), -99.0)
+    max_phase = _v231_float_or_fail(getattr(ps_spec, "max_phase_delay_ms", None), -1.0)
+    tot_storage = _v231_float_or_fail(getattr(ps_spec, "total_storage_gb", None), -1.0)
+
+    # Storytelling Mode downgrade tampering detection
+    manifest_mode = str(getattr(ps_spec, "storytelling_mode", "") or "")
+    if is_mode_b and "mode a" in manifest_mode.lower() and "mode b" not in manifest_mode.lower():
+        issues.append("storytelling_mode downgraded from Mode B to Mode A")
+
+    max_rt60_lim = MODE_B_MAX_RT60_SEC if is_mode_b else MODE_A_MAX_RT60_SEC
+    min_dr_lim = MODE_B_MIN_DR_RATIO_DB if is_mode_b else MODE_A_MIN_DR_RATIO_DB
+    max_noise_lim = MODE_B_MAX_NOISE_FLOOR_DBA if is_mode_b else MODE_A_MAX_NOISE_FLOOR_DBA
+    min_snr_lim = MODE_B_MIN_DIALOGUE_SNR_DB if is_mode_b else MODE_A_MIN_DIALOGUE_SNR_DB
+    max_phase_lim = MODE_B_MAX_PHASE_DELAY_MS if is_mode_b else MODE_A_MAX_PHASE_DELAY_MS
+
+    if max_rt60 < 0.0 or max_noise < 0.0 or max_phase < 0.0 or tot_storage < 0.0:
+        issues.append("non-finite or negative production sound manifest metrics")
+    if sample_rate not in ALLOWED_SAMPLE_RATES_HZ:
+        issues.append(f"sample_rate_hz={sample_rate} not in {sorted(list(ALLOWED_SAMPLE_RATES_HZ))}")
+    if max_rt60 > max_rt60_lim + 1e-6:
+        issues.append(f"max_rt60_sec={max_rt60:.3f}s > {max_rt60_lim:.2f}s")
+    if min_dr < min_dr_lim - 1e-6:
+        issues.append(f"min_dr_ratio_db={min_dr:.2f}dB < {min_dr_lim:.1f}dB")
+    if max_noise > max_noise_lim + 1e-6:
+        issues.append(f"max_noise_floor_dba={max_noise:.2f}dBA > {max_noise_lim:.1f}dBA")
+    if min_snr < min_snr_lim - 1e-6:
+        issues.append(f"min_dialogue_snr_db={min_snr:.2f}dB < {min_snr_lim:.1f}dB")
+    if max_phase > max_phase_lim + 1e-6:
+        issues.append(f"max_phase_delay_ms={max_phase:.3f}ms > {max_phase_lim:.2f}ms")
+    if not ps_clr:
+        issues.append("production_sound_cleared=False")
+    if not all_rt60:
+        issues.append("all_rt60_cleared=False")
+    if not all_snr:
+        issues.append("all_snr_cleared=False")
+    if not all_phase:
+        issues.append("all_phase_cleared=False")
+    if ps_holds != 0:
+        issues.append(f"open_sound_holds={ps_holds}")
+    if ps_status != "cleared":
+        issues.append(f"clearance_status={ps_status}")
+
+    sc_specs = list(getattr(ps_spec, "scene_specs", None) or [])
+    if not sc_specs:
+        issues.append("empty scene_specs (fail-closed)")
+    else:
+        rec_rt60s: List[float] = []
+        rec_drs: List[float] = []
+        rec_noises: List[float] = []
+        rec_snrs: List[float] = []
+        rec_phases: List[float] = []
+        recomputed_holds = 0
+        for sp in sc_specs:
+            sp_copy = sp.model_copy(deep=True)
+            sp_ok, sp_viols, sp_clr_enum = audit_production_sound_scene(sp_copy, is_mode_b=is_mode_b, bible=bible)
+            if not sp_ok:
+                recomputed_holds += 1
+                for v_msg in sp_viols:
+                    if v_msg not in issues:
+                        issues.append(v_msg)
+            if sp_clr_enum == ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD:
+                issues.append(f"Non-healable ACOUSTIC_ADR_MANDATORY_HOLD in scene {getattr(sp, 'scene_index', '?')}")
+
+            evaluated = evaluate_scene_production_sound(sp_copy, is_mode_b=is_mode_b, bible=bible)
+            rt60_val = float(getattr(getattr(evaluated, "room_acoustics", None), "sabine_eyring_rt60_sec", 0.0) or 0.0)
+            dr_val = float(getattr(getattr(evaluated, "boom_lav_phase", None), "direct_to_reverb_ratio_db", 0.0) or 0.0)
+            noise_val = float(getattr(getattr(evaluated, "room_acoustics", None), "composite_noise_floor_dba", 0.0) or 0.0)
+            snr_val = float(getattr(getattr(evaluated, "boom_lav_phase", None), "dialogue_snr_db", 0.0) or 0.0)
+            phase_val = float(getattr(getattr(evaluated, "boom_lav_phase", None), "residual_phase_delay_ms", 0.0) or 0.0)
+
+            rec_rt60s.append(rt60_val)
+            rec_drs.append(dr_val)
+            rec_noises.append(noise_val)
+            rec_snrs.append(snr_val)
+            rec_phases.append(phase_val)
+
+        if recomputed_holds > 0 and ps_clr:
+            issues.append(f"Tampered summary: production_sound_cleared=True while {recomputed_holds} scene(s) have open holds")
+        if ps_holds != recomputed_holds:
+            issues.append(f"Tampered summary: open_sound_holds ({ps_holds}) != recomputed holds ({recomputed_holds})")
+        if rec_rt60s and max_rt60 + 0.01 < max(rec_rt60s):
+            issues.append(f"max_rt60_sec summary ({max_rt60:.3f}s) under-reports recomputed scene max ({max(rec_rt60s):.3f}s)")
+        if rec_drs and min_dr > min(rec_drs) + 0.1:
+            issues.append(f"min_dr_ratio_db summary ({min_dr:.2f}dB) over-reports recomputed scene min ({min(rec_drs):.2f}dB)")
+        if rec_noises and max_noise + 0.1 < max(rec_noises):
+            issues.append(f"max_noise_floor_dba summary ({max_noise:.2f}dBA) under-reports recomputed scene max ({max(rec_noises):.2f}dBA)")
+        if rec_snrs and min_snr > min(rec_snrs) + 0.1:
+            issues.append(f"min_dialogue_snr_db summary ({min_snr:.2f}dB) over-reports recomputed scene min ({min(rec_snrs):.2f}dB)")
+        if rec_phases and max_phase + 0.01 < max(rec_phases):
+            issues.append(f"max_phase_delay_ms summary ({max_phase:.3f}ms) under-reports recomputed scene max ({max(rec_phases):.3f}ms)")
+
+    return issues, {
+        "scenes": len(sc_specs),
+        "max_rt60_sec": max_rt60,
+        "min_dr_ratio_db": min_dr,
+        "max_noise_floor_dba": max_noise,
+        "min_dialogue_snr_db": min_snr,
+        "max_phase_delay_ms": max_phase,
+        "total_storage_gb": tot_storage,
+        "sample_rate_hz": sample_rate,
+        "all_rt60_cleared": all_rt60,
+        "all_snr_cleared": all_snr,
+        "all_phase_cleared": all_phase,
+        "open_sound_holds": ps_holds,
+        "production_sound_cleared": ps_clr,
+    }
+
+
+def _audit_v238_content_security_invariants(cs_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed invariant audit for PM-FEAT-076 MasterContentSecurityManifest (recomputes raw physics & cross-checks summaries)."""
+    from omni_director.tools.content_security_tpn import (
+        HIGH_EMBARGO_TIERS,
+        MAX_WM_EXTRACT_WINDOW_SEC,
+        MODE_A_MAX_VMAF_DELTA,
+        MODE_A_MIN_SIGHTLINE_GSD_MM,
+        MODE_A_MIN_TPN_SCORE,
+        MODE_B_MAX_VMAF_DELTA,
+        MODE_B_MIN_SIGHTLINE_GSD_MM,
+        MODE_B_MIN_TPN_SCORE,
+        audit_content_security_scene,
+        evaluate_scene_content_security,
+    )
+
+    issues: List[str] = []
+    cs_clr = bool(getattr(cs_spec, "content_security_cleared", False))
+    all_sl = bool(getattr(cs_spec, "all_sightlines_cleared", False))
+    all_wm = bool(getattr(cs_spec, "all_watermarks_cleared", False))
+    all_ac = bool(getattr(cs_spec, "all_access_controls_cleared", False))
+    cs_holds = _v231_int_or_fail(getattr(cs_spec, "open_security_holds", None), 99)
+    cs_status = str(getattr(getattr(cs_spec, "clearance_status", ""), "value", getattr(cs_spec, "clearance_status", ""))).lower()
+
+    min_tpn = _v231_float_or_fail(getattr(cs_spec, "min_tpn_compliance_score", None), -1.0)
+    min_gsd = _v231_float_or_fail(getattr(cs_spec, "min_sightline_gsd_mm", None), -1.0)
+    max_wm = _v231_float_or_fail(getattr(cs_spec, "max_wm_extract_sec", None), -1.0)
+    max_vmaf = _v231_float_or_fail(getattr(cs_spec, "max_vmaf_delta", None), -1.0)
+    min_nda = _v231_float_or_fail(getattr(cs_spec, "min_nda_seal_coverage_pct", None), -1.0)
+
+    # Storytelling Mode downgrade tampering detection
+    manifest_mode = str(getattr(cs_spec, "storytelling_mode", "") or "")
+    if is_mode_b and "mode a" in manifest_mode.lower() and "mode b" not in manifest_mode.lower():
+        issues.append("storytelling_mode downgraded from Mode B to Mode A")
+
+    min_tpn_lim = MODE_B_MIN_TPN_SCORE if is_mode_b else MODE_A_MIN_TPN_SCORE
+    min_gsd_lim = MODE_B_MIN_SIGHTLINE_GSD_MM if is_mode_b else MODE_A_MIN_SIGHTLINE_GSD_MM
+    max_vmaf_lim = MODE_B_MAX_VMAF_DELTA if is_mode_b else MODE_A_MAX_VMAF_DELTA
+
+    sc_specs = list(getattr(cs_spec, "scene_specs", None) or [])
+    has_outdoor = any(not bool(getattr(getattr(s, "sightline_spec", None), "indoor_blackout_stage", True)) for s in sc_specs)
+
+    if min_tpn < 0.0 or min_gsd < 0.0 or max_wm < 0.0 or max_vmaf < 0.0 or min_nda < 0.0:
+        issues.append("non-finite or negative content security manifest metrics")
+    if min_tpn < min_tpn_lim - 1e-6:
+        issues.append(f"min_tpn_compliance_score={min_tpn:.2f} < {min_tpn_lim:.1f}")
+    if has_outdoor and min_gsd < min_gsd_lim - 1e-6:
+        issues.append(f"min_sightline_gsd_mm={min_gsd:.2f}mm < {min_gsd_lim:.2f}mm")
+    if max_wm > MAX_WM_EXTRACT_WINDOW_SEC + 1e-6:
+        issues.append(f"max_wm_extract_sec={max_wm:.2f}s > {MAX_WM_EXTRACT_WINDOW_SEC:.1f}s")
+    if max_vmaf > max_vmaf_lim + 1e-6:
+        issues.append(f"max_vmaf_delta={max_vmaf:.3f} > {max_vmaf_lim:.2f}")
+    embargo_tier = getattr(cs_spec, "embargo_tier", None)
+    tier_val = getattr(embargo_tier, "value", embargo_tier)
+    is_high_embargo = (
+        embargo_tier in HIGH_EMBARGO_TIERS
+        or str(tier_val) in {"tier_3_prototype_vault", "tier_4_black_site_embargo"}
+    )
+    if is_high_embargo and min_nda < 100.0 - 1e-6:
+        issues.append(f"min_nda_seal_coverage_pct={min_nda:.1f}% < 100.0%")
+    if not cs_clr:
+        issues.append("content_security_cleared=False")
+    if not all_sl:
+        issues.append("all_sightlines_cleared=False")
+    if not all_wm:
+        issues.append("all_watermarks_cleared=False")
+    if not all_ac:
+        issues.append("all_access_controls_cleared=False")
+    if cs_holds != 0:
+        issues.append(f"open_security_holds={cs_holds}")
+    if cs_status != "cleared":
+        issues.append(f"clearance_status={cs_status}")
+
+    sc_specs = list(getattr(cs_spec, "scene_specs", None) or [])
+    if not sc_specs:
+        issues.append("empty scene_specs (fail-closed)")
+    else:
+        rec_tpns: List[float] = []
+        rec_gsds: List[float] = []
+        rec_wms: List[float] = []
+        rec_vmafs: List[float] = []
+        rec_ndas: List[float] = []
+        recomputed_holds = 0
+        non_healable_holds = {
+            TpnClearanceStatusEnum.TPN_UNENCRYPTED_PROXY_HOLD,
+            TpnClearanceStatusEnum.EMBARGO_NDA_COVERAGE_HOLD,
+            TpnClearanceStatusEnum.TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD,
+        }
+        for sp in sc_specs:
+            sp_copy = sp.model_copy(deep=True)
+            sp_ok, sp_viols, sp_clr_enum = audit_content_security_scene(sp_copy, is_mode_b=is_mode_b, bible=bible)
+            if not sp_ok:
+                recomputed_holds += 1
+                for v_msg in sp_viols:
+                    if v_msg not in issues:
+                        issues.append(v_msg)
+            if sp_clr_enum in non_healable_holds:
+                issues.append(f"Non-healable {sp_clr_enum.value} in scene {getattr(sp, 'scene_index', '?')}")
+
+            evaluated = evaluate_scene_content_security(sp_copy, is_mode_b=is_mode_b, bible=bible)
+            tpn_val = float(getattr(getattr(evaluated, "access_control", None), "tpn_compliance_score", 0.0) or 0.0)
+            gsd_val = float(getattr(getattr(evaluated, "sightline_spec", None), "hostile_gsd_mm_per_px", 0.0) or 0.0)
+            wm_val = float(getattr(getattr(evaluated, "watermark_spec", None), "extraction_window_sec", 0.0) or 0.0)
+            vmaf_val = float(getattr(getattr(evaluated, "watermark_spec", None), "perceptual_vmaf_delta", 0.0) or 0.0)
+            nda_val = float(getattr(getattr(evaluated, "access_control", None), "nda_seal_coverage_pct", 0.0) or 0.0)
+
+            rec_tpns.append(tpn_val)
+            rec_gsds.append(gsd_val)
+            rec_wms.append(wm_val)
+            rec_vmafs.append(vmaf_val)
+            rec_ndas.append(nda_val)
+
+        if recomputed_holds > 0 and cs_clr:
+            issues.append(f"Tampered summary: content_security_cleared=True while {recomputed_holds} scene(s) have open holds")
+        if cs_holds != recomputed_holds:
+            issues.append(f"Tampered summary: open_security_holds ({cs_holds}) != recomputed holds ({recomputed_holds})")
+        if rec_tpns and min_tpn > min(rec_tpns) + 0.1:
+            issues.append(f"min_tpn_compliance_score summary ({min_tpn:.2f}) over-reports recomputed scene min ({min(rec_tpns):.2f})")
+        if rec_gsds and min_gsd > min(rec_gsds) + 0.05:
+            issues.append(f"min_sightline_gsd_mm summary ({min_gsd:.2f}mm) over-reports recomputed scene min ({min(rec_gsds):.2f}mm)")
+        if rec_wms and max_wm + 0.05 < max(rec_wms):
+            issues.append(f"max_wm_extract_sec summary ({max_wm:.2f}s) under-reports recomputed scene max ({max(rec_wms):.2f}s)")
+        if rec_vmafs and max_vmaf + 0.01 < max(rec_vmafs):
+            issues.append(f"max_vmaf_delta summary ({max_vmaf:.3f}) under-reports recomputed scene max ({max(rec_vmafs):.3f})")
+        if rec_ndas and min_nda > min(rec_ndas) + 0.1:
+            issues.append(f"min_nda_seal_coverage_pct summary ({min_nda:.1f}%) over-reports recomputed scene min ({min(rec_ndas):.1f}%)")
+
+    return issues, {
+        "scenes": len(sc_specs),
+        "min_tpn_compliance_score": min_tpn,
+        "min_sightline_gsd_mm": min_gsd,
+        "max_wm_extract_sec": max_wm,
+        "max_vmaf_delta": max_vmaf,
+        "min_nda_seal_coverage_pct": min_nda,
+        "all_sightlines_cleared": all_sl,
+        "all_watermarks_cleared": all_wm,
+        "all_access_controls_cleared": all_ac,
+        "open_security_holds": cs_holds,
+        "content_security_cleared": cs_clr,
+    }
+
+
+_V238_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
+    "CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF": (
+        "Maintain Sabine/Eyring RT60 <= 0.65s (Mode B) / <= 0.85s (Mode A), D/R ratio >= 3.0dB (Mode B) / >= 0dB (Mode A), "
+        "HVAC noise floor <= 34.0dBA (Mode B) / <= 38.0dBA (Mode A) avoiding > 52dBA mandatory ADR hold, dialogue SNR >= 28dB (Mode B) / >= 24dB (Mode A), "
+        "residual boom-to-lav phase delay <= 0.50ms (Mode B) / <= 1.50ms (Mode A), boom frame clearance >= 0.15m & elevation >= 35 deg, and BWF 24/32-bit."
+    ),
+    "CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA": (
+        "Enforce MPA TPN compliance score >= 92.0 (Mode B) / >= 88.0 (Mode A), perimeter hoarding telephoto GSD >= 3.50mm (Mode B) / >= 2.00mm (Mode A) "
+        "with 0.30m safety margin, invisible DWT/DCT watermark extract <= 6.0s & VMAF delta <= 0.25 (Mode B) / <= 0.50 (Mode A), 100% crew biometric NDA & "
+        "tamper-evident seal coverage, and AES-256 encrypted proxy streaming with ephemeral <= 120s TTL tokens."
+    ),
+}
+
 try:
     from google.adk.agents import BaseAgent
 except ImportError:
@@ -895,6 +1194,10 @@ REQUIRED_HUD_HOTKEYS = (
     ("v237", "animatic_hotkeys_grip_crane_set_construction", (
         ("Shift+F10", r"""e\.shiftKey[\s\S]{0,160}toggleV237GripCraneHUD""", "Precision Grip, Technocrane & Stabilized Head HUD"),
         ("Shift+F1", r"""e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD""", "Scenic Construction, NFPA 701 & Stage HVAC HUD"),
+    )),
+    ("v238", "animatic_hotkeys_sound_security", (
+        ("Alt+Shift+F1", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD""", "Production Sound Mixing & Room Acoustics HUD"),
+        ("Alt+Shift+F2", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F2['"]|\b113\b)[\s\S]{0,250}toggleV238ContentSecurityHUD""", "MPA TPN Content Security & Sightline HUD"),
     )),
 )
 
@@ -3323,6 +3626,85 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v237.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-075",
+                title="Production Sound Mixing, Room Acoustics (RT60 Sabine/Eyring), BWF / iXML Metadata & DPA 4060 Lav / Schoeps CMIT 5U Boom Matrix",
+                problem_statement=(
+                    f"Production Sound Mixers, Boom Operators, Dialogue Editors, Post-Production Sound Supervisors, and Acoustic Engineers{project_ctx} "
+                    "lack deterministic verification of Sabine/Eyring room reverberation time (RT60 <= 0.65s Mode B / <= 0.85s Mode A), "
+                    "direct-to-reverberant (D/R) ratio, dialogue signal-to-noise ratio (SNR >= 28dB Mode B / >= 24dB Mode A), "
+                    "residual boom-to-lav phase delay alignment (<= 0.50ms Mode B / <= 1.50ms Mode A), BWF / iXML sound report metadata, "
+                    "and Mode B zero-ADR acoustic holds (mandatory ADR hold when HVAC/room noise floor > 52.0 dBA)."
+                ),
+                proposed_solution=(
+                    "Implement MicrophonePolarPatternEnum, TimecodeDropFrameEnum, ProductionSoundClearanceEnum, RoomAcousticsSpec, "
+                    "BoomLavPairSpec, BwfIxmlMetadataSpec, SceneProductionSoundSpec, and MasterProductionSoundManifest schemas "
+                    "(master_production_sound / scene.production_sound_spec); omni_director.tools.production_sound_acoustics "
+                    "(compute_sabine_eyring_rt60, compute_dialogue_snr_db, compute_mic_phase_delay_ms, evaluate_scene_production_sound, "
+                    "compile_production_sound_manifest, export_production_sound_bundle exporting production_sound_manifest.json, "
+                    "boom_lav_acoustic_matrix.csv, bwf_ixml_sound_report.xml, and production_sound_mixer_brief.md); 6-domain calibration via "
+                    "get_domain_production_sound_profile(); [PRODUCTION_SOUND: ...] prompt stripping & non-healable ACOUSTIC_ADR_MANDATORY_HOLD; "
+                    "OTIO CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF; and the Dark-Room Cinema Animatic v2.38.0 Production Sound & Room Acoustics HUD "
+                    "(#modal-production-sound, #production-sound-acoustics-svg, #btn-production-sound-animatic, hotkey 'Alt+Shift+F1')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/production_sound_acoustics.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v238.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-076",
+                title="MPA Trusted Partner Network (TPN) v5.1 App/Cloud/Physical Content Security, C2PA Manifest Seals & Sightline Telephoto Shielding",
+                problem_statement=(
+                    f"Information Security Officers, TPN Assessors, Production Security Leads, and Legal/IP Guardians{project_ctx} "
+                    "lack deterministic verification of MPA TPN v5.1 content security across production soundstages and cloud post pipelines, "
+                    "including AES-256 encrypted proxy distribution with <= 120s TTL tokens, C2PA cryptographic manifest sealing, "
+                    "physical perimeter sightline telephoto surveillance shielding (ground sample distance GSD >= 3.50mm Mode B / >= 2.00mm Mode A), "
+                    "crew biometric NDA & tamper-evident seal coverage, and Mode B zero-trust content clearance."
+                ),
+                proposed_solution=(
+                    "Implement TpnSecurityTierEnum, WatermarkPayloadTypeEnum, TpnClearanceStatusEnum, TpnPhysicalSecuritySpec, "
+                    "ForensicWatermarkSpec, C2paManifestSealSpec, SceneContentSecuritySpec, and MasterContentSecurityManifest schemas "
+                    "(master_content_security / scene.content_security_spec); omni_director.tools.content_security_tpn "
+                    "(compute_telephoto_sightline_risk, verify_c2pa_manifest_seal, compute_tpn_compliance_score, evaluate_scene_content_security, "
+                    "compile_content_security_manifest, export_content_security_bundle exporting content_security_tpn_manifest.json, "
+                    "tpn_access_nda_seal_ledger.csv, forensic_watermark_sightline_audit.csv, and mpa_tpn_security_brief.md); 6-domain calibration via "
+                    "get_domain_content_security_profile(); [CONTENT_SECURITY: ...] prompt stripping & non-healable TPN_UNENCRYPTED_PROXY_HOLD, "
+                    "EMBARGO_NDA_COVERAGE_HOLD, and TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD; OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA; and the "
+                    "Dark-Room Cinema Animatic v2.38.0 MPA TPN Content Security & Sightline HUD (#modal-content-security-tpn, #content-security-tpn-svg, "
+                    "#btn-content-security-animatic, hotkey 'Alt+Shift+F2')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/content_security_tpn.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v238.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
                     "omni_director/telemetry.py",
@@ -7805,6 +8187,171 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Production Sound, Boom/Lav Directivity & Room Acoustics deliverables (PM-FEAT-075)
+            ps_candidates = [
+                "production_sound_manifest.json",
+                "boom_lav_acoustic_matrix.csv",
+                "bwf_ixml_sound_report.xml",
+                "production_sound_mixer_brief.md",
+            ]
+            ps_items = [name for name in ps_candidates if (eval_dir / name).is_file()]
+            missing_ps = [name for name in ps_candidates if name not in ps_items]
+            if ps_items:
+                ps_invalid_reasons: List[str] = []
+                if (eval_dir / "production_sound_manifest.json").is_file():
+                    try:
+                        ps_doc = json.loads((eval_dir / "production_sound_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(ps_doc, dict) or not ps_doc.get("scene_specs"):
+                            ps_invalid_reasons.append("production_sound_manifest.json missing scene_specs.")
+                        else:
+                            bible_ps_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_ps_mode_b = _is_mode_b_str(ps_doc.get("storytelling_mode", "")) if ps_doc.get("storytelling_mode") else bible_ps_mode_b
+                            if bible_ps_mode_b and not doc_ps_mode_b:
+                                ps_invalid_reasons.append(
+                                    "production_sound_manifest.json storytelling_mode downgraded from Mode B to Mode A."
+                                )
+                            ps_doc_mode_b = bible_ps_mode_b or doc_ps_mode_b
+                            ps_parsed = MasterProductionSoundManifest.model_validate(ps_doc)
+                            ps_disk_issues, _ = _audit_v238_production_sound_invariants(ps_parsed, bible, ps_doc_mode_b)
+                            for d_iss in ps_disk_issues[:5]:
+                                ps_invalid_reasons.append(f"production_sound_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        ps_invalid_reasons.append(f"Invalid JSON/schema in production_sound_manifest.json: {exc}")
+                if (eval_dir / "boom_lav_acoustic_matrix.csv").is_file():
+                    csv_txt = (eval_dir / "boom_lav_acoustic_matrix.csv").read_text(encoding="utf-8").strip()
+                    if len(csv_txt.splitlines()) < 2:
+                        ps_invalid_reasons.append("boom_lav_acoustic_matrix.csv has no data rows.")
+                if (eval_dir / "bwf_ixml_sound_report.xml").is_file():
+                    xml_txt = (eval_dir / "bwf_ixml_sound_report.xml").read_text(encoding="utf-8").strip()
+                    try:
+                        root = ET.fromstring(xml_txt)
+                        if root.tag != "BWFXML":
+                            ps_invalid_reasons.append(f"bwf_ixml_sound_report.xml root tag is '{root.tag}', expected 'BWFXML'.")
+                    except Exception as xml_exc:
+                        ps_invalid_reasons.append(f"bwf_ixml_sound_report.xml failed XML parsing: {xml_exc}.")
+                if (eval_dir / "production_sound_mixer_brief.md").is_file() and not (eval_dir / "production_sound_mixer_brief.md").read_text(encoding="utf-8").strip():
+                    ps_invalid_reasons.append("production_sound_mixer_brief.md is empty.")
+                if ps_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="production_sound_delivery",
+                        message=" ".join(ps_invalid_reasons),
+                        suggested_fix="Regenerate Production Sound deliverables via export_production_sound_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_ps and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="production_sound_delivery",
+                        message=f"Partial Production Sound deliverables on disk ({', '.join(ps_items)}); missing: {', '.join(missing_ps)}.",
+                        suggested_fix="Run export_production_sound_bundle() or export_all_nle_artifacts() to export all PM-FEAT-075 artifacts.",
+                        details={"production_sound_artifacts": ps_items, "missing_artifacts": missing_ps},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="production_sound_delivery",
+                        message=f"Production Sound & Room Acoustics deliverables verified on disk: {', '.join(ps_items)}.",
+                        details={"production_sound_artifacts": ps_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_ps = any(tok in _nle_src for tok in ("export_production_sound_bundle", "production_sound_manifest.json"))
+                except Exception:
+                    _nle_has_ps = False
+                if _nle_has_ps:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="production_sound_delivery",
+                        message="NLE exports present on disk without PM-FEAT-075 Production Sound deliverables.",
+                        suggested_fix="Run export_production_sound_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": ps_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify MPA TPN Content Security & Sightline deliverables (PM-FEAT-076)
+            cs_candidates = [
+                "content_security_tpn_manifest.json",
+                "tpn_access_nda_seal_ledger.csv",
+                "forensic_watermark_sightline_audit.csv",
+                "mpa_tpn_security_brief.md",
+            ]
+            cs_items = [name for name in cs_candidates if (eval_dir / name).is_file()]
+            missing_cs = [name for name in cs_candidates if name not in cs_items]
+            if cs_items:
+                cs_invalid_reasons: List[str] = []
+                if (eval_dir / "content_security_tpn_manifest.json").is_file():
+                    try:
+                        cs_doc = json.loads((eval_dir / "content_security_tpn_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(cs_doc, dict) or not cs_doc.get("scene_specs"):
+                            cs_invalid_reasons.append("content_security_tpn_manifest.json missing scene_specs.")
+                        else:
+                            bible_cs_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_cs_mode_b = _is_mode_b_str(cs_doc.get("storytelling_mode", "")) if cs_doc.get("storytelling_mode") else bible_cs_mode_b
+                            if bible_cs_mode_b and not doc_cs_mode_b:
+                                cs_invalid_reasons.append(
+                                    "content_security_tpn_manifest.json storytelling_mode downgraded from Mode B to Mode A."
+                                )
+                            cs_doc_mode_b = bible_cs_mode_b or doc_cs_mode_b
+                            cs_parsed = MasterContentSecurityManifest.model_validate(cs_doc)
+                            cs_disk_issues, _ = _audit_v238_content_security_invariants(cs_parsed, bible, cs_doc_mode_b)
+                            for d_iss in cs_disk_issues[:5]:
+                                cs_invalid_reasons.append(f"content_security_tpn_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        cs_invalid_reasons.append(f"Invalid JSON/schema in content_security_tpn_manifest.json: {exc}")
+                for csv_name in ("tpn_access_nda_seal_ledger.csv", "forensic_watermark_sightline_audit.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        csv_txt = (eval_dir / csv_name).read_text(encoding="utf-8").strip()
+                        if len(csv_txt.splitlines()) < 2:
+                            cs_invalid_reasons.append(f"{csv_name} has no data rows.")
+                if (eval_dir / "mpa_tpn_security_brief.md").is_file() and not (eval_dir / "mpa_tpn_security_brief.md").read_text(encoding="utf-8").strip():
+                    cs_invalid_reasons.append("mpa_tpn_security_brief.md is empty.")
+                if cs_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="content_security_delivery",
+                        message=" ".join(cs_invalid_reasons),
+                        suggested_fix="Regenerate MPA TPN Content Security deliverables via export_content_security_bundle().",
+                    ))
+                    score -= 2.0
+                elif missing_cs and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="content_security_delivery",
+                        message=f"Partial MPA TPN Content Security deliverables on disk ({', '.join(cs_items)}); missing: {', '.join(missing_cs)}.",
+                        suggested_fix="Run export_content_security_bundle() or export_all_nle_artifacts() to export all PM-FEAT-076 artifacts.",
+                        details={"content_security_artifacts": cs_items, "missing_artifacts": missing_cs},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="content_security_delivery",
+                        message=f"MPA TPN Content Security & Sightline deliverables verified on disk: {', '.join(cs_items)}.",
+                        details={"content_security_artifacts": cs_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_cs = any(tok in _nle_src for tok in ("export_content_security_bundle", "content_security_tpn_manifest.json"))
+                except Exception:
+                    _nle_has_cs = False
+                if _nle_has_cs:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="content_security_delivery",
+                        message="NLE exports present on disk without PM-FEAT-076 MPA TPN Content Security deliverables.",
+                        suggested_fix="Run export_content_security_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": cs_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -9869,6 +10416,72 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        ps_spec_fde = getattr(bible, "master_production_sound", None)
+        if ps_spec_fde is not None:
+            ps_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            ps_issues_f, ps_m_f = _audit_v238_production_sound_invariants(ps_spec_fde, bible, ps_mode_b_f)
+            ps_text_f = " ".join([str(v) for v in list(getattr(ps_spec_fde, "violations", None) or [])])
+            ps_legacy_f = [pat.search(ps_text_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(ps_text_f)]
+            if ps_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{ps_legacy_f[0]}' detected in master_production_sound.",
+                    suggested_fix="Purge all legacy model strings from master_production_sound per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if ps_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="production_sound_schema",
+                    message=f"MasterProductionSoundManifest failed invariants: {'; '.join(ps_issues_f[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF"],
+                ))
+                score -= 2.0
+            elif not ps_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="production_sound_schema",
+                    message=(
+                        f"MasterProductionSoundManifest verified (rt60={ps_m_f['max_rt60_sec']:.2f}s, "
+                        f"snr={ps_m_f['min_dialogue_snr_db']:.1f}dB, dr={ps_m_f['min_dr_ratio_db']:.1f}dB, "
+                        f"phase={ps_m_f['max_phase_delay_ms']:.2f}ms, cleared={ps_m_f['production_sound_cleared']})."
+                    ),
+                ))
+
+        cs_spec_fde = getattr(bible, "master_content_security", None)
+        if cs_spec_fde is not None:
+            cs_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            cs_issues_f, cs_m_f = _audit_v238_content_security_invariants(cs_spec_fde, bible, cs_mode_b_f)
+            cs_text_f = " ".join([str(v) for v in list(getattr(cs_spec_fde, "violations", None) or [])])
+            cs_legacy_f = [pat.search(cs_text_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(cs_text_f)]
+            if cs_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{cs_legacy_f[0]}' detected in master_content_security.",
+                    suggested_fix="Purge all legacy model strings from master_content_security per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if cs_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="content_security_schema",
+                    message=f"MasterContentSecurityManifest failed invariants: {'; '.join(cs_issues_f[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA"],
+                ))
+                score -= 2.0
+            elif not cs_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="content_security_schema",
+                    message=(
+                        f"MasterContentSecurityManifest verified (score={cs_m_f['min_tpn_compliance_score']:.1f}%, "
+                        f"gsd={cs_m_f['min_sightline_gsd_mm']:.1f}mm, wm={cs_m_f['max_wm_extract_sec']:.2f}s, "
+                        f"nda={cs_m_f['min_nda_seal_coverage_pct']:.1f}%, cleared={cs_m_f['content_security_cleared']})."
+                    ),
+                ))
+
         if eval_dir and (eval_dir / "telemetry.json").is_file() and (
             layers_spec_fde is not None
             or post_spec_fde is not None
@@ -9882,6 +10495,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or vv_spec_fde is not None
             or gc_spec_fde is not None
             or sc_spec_fde is not None
+            or ps_spec_fde is not None
+            or cs_spec_fde is not None
         ):
             try:
                 _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
@@ -9964,6 +10579,20 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "scenic_stage_noise_dba",
                     "scenic_nfpa701_cleared",
                     "set_construction_cleared",
+                    "production_sound_token",
+                    "sound_max_rt60_sec",
+                    "sound_min_dr_ratio_db",
+                    "sound_max_noise_floor_dba",
+                    "sound_min_dialogue_snr_db",
+                    "sound_max_phase_delay_ms",
+                    "sound_total_storage_gb",
+                    "production_sound_cleared",
+                    "content_security_token",
+                    "tpn_compliance_score",
+                    "tpn_embargo_tier",
+                    "tpn_min_sightline_gsd_mm",
+                    "tpn_c2pa_sealed",
+                    "content_security_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -9973,8 +10602,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="v232_telemetry_safe_keys",
-                        message=f"PM-FEAT-063..074 (v2.32-v2.37) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
-                        suggested_fix="Ensure PM-FEAT-063..074 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
+                        message=f"PM-FEAT-063..076 (v2.32-v2.38) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
+                        suggested_fix="Ensure PM-FEAT-063..076 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -13372,6 +14001,115 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # PM-FEAT-075 & PM-FEAT-076 token strip & schema invariant checks
+        v238_strip_failed: List[int] = []
+        for idx, sc in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+            p_raw = str(getattr(sc, "omni_prose_prompt", "") or "")
+            p_clean = compile_clean_omni_prompt(p_raw)
+            if any(
+                tok in p_clean
+                for tok in (
+                    "[PRODUCTION_SOUND:",
+                    "[PRODUCTION_SOUND_MASTER:",
+                    "[CONTENT_SECURITY:",
+                    "[CONTENT_SECURITY_MASTER:",
+                )
+            ):
+                v238_strip_failed.append(idx)
+        synthetic_v238_probe = compile_clean_omni_prompt(
+            "Hero dialogue and sightline sequence. "
+            "[PRODUCTION_SOUND: rt60=0.32s snr=38.2dB dr=12.4dB phase=0.8ms noise=22.5dBA status=cleared] "
+            "[PRODUCTION_SOUND_MASTER: token=PS-01 rt60=0.32s status=cleared] "
+            "[CONTENT_SECURITY: score=98.5 tier=tier_3_red_alert gsd=22.5mm c2pa=pass status=cleared] "
+            "[CONTENT_SECURITY_MASTER: token=TPN-01 score=98.5 status=cleared]"
+        )
+        if any(
+            tok in synthetic_v238_probe
+            for tok in (
+                "[PRODUCTION_SOUND:",
+                "[PRODUCTION_SOUND_MASTER:",
+                "[CONTENT_SECURITY:",
+                "[CONTENT_SECURITY_MASTER:",
+            )
+        ):
+            if 0 not in v238_strip_failed:
+                v238_strip_failed.append(0)
+        if v238_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="production_sound_content_security_token_strip_failed",
+                message=(
+                    f"Scene(s) {v238_strip_failed} failed to cleanly strip "
+                    "[PRODUCTION_SOUND:]/[PRODUCTION_SOUND_MASTER:]/[CONTENT_SECURITY:]/[CONTENT_SECURITY_MASTER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.38 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        ps_spec_ae = getattr(bible, "master_production_sound", None)
+        if ps_spec_ae is not None:
+            ps_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            ps_issues_ae, ps_m_ae = _audit_v238_production_sound_invariants(ps_spec_ae, bible, ps_mode_b_ae)
+            ps_notes_ae = " ".join([str(v) for v in list(getattr(ps_spec_ae, "violations", None) or [])])
+            ps_legacy_ae = [pat.search(ps_notes_ae).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(ps_notes_ae)]
+            if ps_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_production_sound",
+                    message=f"Legacy deprecated model string '{ps_legacy_ae[0]}' detected in master_production_sound.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if ps_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="production_sound_compliance_failed",
+                    message=f"MasterProductionSoundManifest failed invariants: {'; '.join(ps_issues_ae[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF"],
+                ))
+                penalty_points += 2.0
+            elif not v238_strip_failed and not ps_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="production_sound_schema_compliance",
+                    message=(
+                        f"MasterProductionSoundManifest verified (scenes={ps_m_ae['scenes']}, "
+                        f"rt60={ps_m_ae['max_rt60_sec']:.2f}s, snr={ps_m_ae['min_dialogue_snr_db']:.1f}dB, "
+                        f"dr={ps_m_ae['min_dr_ratio_db']:.1f}dB, phase={ps_m_ae['max_phase_delay_ms']:.2f}ms)."
+                    ),
+                ))
+
+        cs_spec_ae = getattr(bible, "master_content_security", None)
+        if cs_spec_ae is not None:
+            cs_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            cs_issues_ae, cs_m_ae = _audit_v238_content_security_invariants(cs_spec_ae, bible, cs_mode_b_ae)
+            cs_notes_ae = " ".join([str(v) for v in list(getattr(cs_spec_ae, "violations", None) or [])])
+            cs_legacy_ae = [pat.search(cs_notes_ae).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(cs_notes_ae)]
+            if cs_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_content_security",
+                    message=f"Legacy deprecated model string '{cs_legacy_ae[0]}' detected in master_content_security.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if cs_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="content_security_compliance_failed",
+                    message=f"MasterContentSecurityManifest failed invariants: {'; '.join(cs_issues_ae[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA"],
+                ))
+                penalty_points += 2.0
+            elif not v238_strip_failed and not cs_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="content_security_schema_compliance",
+                    message=(
+                        f"MasterContentSecurityManifest verified (scenes={cs_m_ae['scenes']}, "
+                        f"score={cs_m_ae['min_tpn_compliance_score']:.1f}%, gsd={cs_m_ae['min_sightline_gsd_mm']:.1f}mm, "
+                        f"wm={cs_m_ae['max_wm_extract_sec']:.2f}s, nda={cs_m_ae['min_nda_seal_coverage_pct']:.1f}%)."
+                    ),
+                ))
+
         if (
             layers_spec_ae is not None
             or post_spec_ae is not None
@@ -13381,6 +14119,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or vv_spec_ae is not None
             or gc_spec_ae is not None
             or sc_spec_ae is not None
+            or ps_spec_ae is not None
+            or cs_spec_ae is not None
         ):
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
@@ -13601,6 +14341,58 @@ class ProductCouncilOrchestrator(BaseAgent):
                             severity=CouncilFindingSeverity.INFO,
                             category="otio_chk33_set_construction_coherence",
                             message="OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY coherence check passed.",
+                        ))
+
+            if ps_spec_ae is not None:
+                chk34_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "production_sound_vs_acoustics_hvac_rf"
+                ]
+                if chk34_hits:
+                    chk34_bad = [
+                        c for c in chk34_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk34_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk34_production_sound_conflict",
+                            message=f"OTIO CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF conflict: {getattr(chk34_bad[0], 'delta_summary', 'Production sound RT60 / SNR / HVAC noise or RF conflict')}.",
+                            suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF"],
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk34_production_sound_coherence",
+                            message="OTIO CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF coherence check passed.",
+                        ))
+
+            if cs_spec_ae is not None:
+                chk35_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "content_security_vs_tpn_crew_video_c2pa"
+                ]
+                if chk35_hits:
+                    chk35_bad = [
+                        c for c in chk35_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk35_bad:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.HIGH,
+                            category="otio_chk35_content_security_conflict",
+                            message=f"OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA conflict: {getattr(chk35_bad[0], 'delta_summary', 'Content security TPN score / sightline GSD / watermark or proxy conflict')}.",
+                            suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA"],
+                        ))
+                        penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk35_content_security_coherence",
+                            message="OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA coherence check passed.",
                         ))
 
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
@@ -14576,6 +15368,45 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 penalty_points += 2.0
 
+            non_production_sound_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "production_sound_compliant",
+                        (getattr(rep, "details", None) or {}).get("production_sound_compliant", True),
+                    )
+                )
+            ]
+            non_content_security_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "content_security_compliant",
+                        (getattr(rep, "details", None) or {}).get("content_security_compliant", True),
+                    )
+                )
+            ]
+            if non_production_sound_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_production_sound_non_compliant",
+                    message=f"Bundle audit_reports flagged production_sound_compliant=False on scene(s): {non_production_sound_scenes}.",
+                    suggested_fix="Hydrate scene.production_sound_spec and compile clean prose prompt without leaking raw [PRODUCTION_SOUND:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+            if non_content_security_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_content_security_non_compliant",
+                    message=f"Bundle audit_reports flagged content_security_compliant=False on scene(s): {non_content_security_scenes}.",
+                    suggested_fix="Hydrate scene.content_security_spec and compile clean prose prompt without leaking raw [CONTENT_SECURITY:] bracket tokens.",
+                ))
+                penalty_points += 2.0
+
             if (
                 not non_layers_scenes and not non_post_cpm_scenes and
                 not non_pic_car_scenes and not non_vol_scan_scenes and
@@ -14583,7 +15414,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                 not non_pii_spi_scenes and not non_rf_spectrum_scenes and
                 not non_mocap_volume_scenes and not non_high_speed_scenes and
                 not non_video_village_scenes and not non_grip_crane_scenes and
-                not non_set_construction_scenes
+                not non_set_construction_scenes and not non_production_sound_scenes and
+                not non_content_security_scenes
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
@@ -17781,6 +18613,84 @@ class ProductCouncilOrchestrator(BaseAgent):
                     details={"domain": detected_domain, "expected_material": exp_mat_str, **sc_m_st},
                 ))
 
+        # Verify Production Sound Mixing & Room Acoustics Domain Alignment (PM-FEAT-075)
+        ps_st = getattr(bible, "master_production_sound", None)
+        if ps_st is not None:
+            expected_ps = get_domain_production_sound_profile(bible)
+            ps_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            ps_issues_st, ps_m_st = _audit_v238_production_sound_invariants(ps_st, bible, ps_mode_b_st)
+            exp_polar_obj = expected_ps.get("mic_polar_pattern")
+            exp_polar_str = str(getattr(exp_polar_obj, "value", exp_polar_obj or "")).strip().lower()
+            ps_notes_st = " ".join([str(v) for v in list(getattr(ps_st, "violations", None) or [])])
+            ps_legacy_st = [pat.search(ps_notes_st).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(ps_notes_st)]
+            if ps_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{ps_legacy_st[0]}' detected in master_production_sound for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if ps_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_production_sound_calibration",
+                    message=f"MasterProductionSoundManifest misaligned for domain '{detected_domain}': {'; '.join(ps_issues_st[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF"],
+                ))
+                score -= 1.5
+            elif not ps_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_production_sound_calibration",
+                    message=(
+                        f"Production Sound & Room Acoustics calibrated for '{detected_domain}' "
+                        f"(rt60={ps_m_st['max_rt60_sec']:.2f}s, snr={ps_m_st['min_dialogue_snr_db']:.1f}dB, "
+                        f"dr={ps_m_st['min_dr_ratio_db']:.1f}dB, phase={ps_m_st['max_phase_delay_ms']:.2f}ms, "
+                        f"cleared={ps_m_st['production_sound_cleared']})."
+                    ),
+                    details={"domain": detected_domain, "expected_polar": exp_polar_str, **ps_m_st},
+                ))
+
+        # Verify MPA TPN Content Security & Sightline Domain Alignment (PM-FEAT-076)
+        cs_st = getattr(bible, "master_content_security", None)
+        if cs_st is not None:
+            expected_cs = get_domain_content_security_profile(bible)
+            cs_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            cs_issues_st, cs_m_st = _audit_v238_content_security_invariants(cs_st, bible, cs_mode_b_st)
+            exp_tier_obj = expected_cs.get("embargo_tier")
+            exp_tier_str = str(getattr(exp_tier_obj, "value", exp_tier_obj or "")).strip().lower()
+            cs_notes_st = " ".join([str(v) for v in list(getattr(cs_st, "violations", None) or [])])
+            cs_legacy_st = [pat.search(cs_notes_st).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(cs_notes_st)]
+            if cs_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{cs_legacy_st[0]}' detected in master_content_security for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if cs_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="domain_content_security_calibration",
+                    message=f"MasterContentSecurityManifest misaligned for domain '{detected_domain}': {'; '.join(cs_issues_st[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA"],
+                ))
+                score -= 1.5
+            elif not cs_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_content_security_calibration",
+                    message=(
+                        f"MPA TPN Content Security & Sightline calibrated for '{detected_domain}' "
+                        f"(score={cs_m_st['min_tpn_compliance_score']:.1f}%, gsd={cs_m_st['min_sightline_gsd_mm']:.1f}mm, "
+                        f"wm={cs_m_st['max_wm_extract_sec']:.2f}s, nda={cs_m_st['min_nda_seal_coverage_pct']:.1f}%, "
+                        f"cleared={cs_m_st['content_security_cleared']})."
+                    ),
+                    details={"domain": detected_domain, "expected_tier": exp_tier_str, **cs_m_st},
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -19381,6 +20291,62 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 message="Scenic Construction, NFPA 701 & Stage HVAC HUD verified (#modal-set-construction-scenic WCAG dialog / #set-construction-hvac-svg / [Shift+F1]).",
                             ))
 
+                    # PM-FEAT-075 Production Sound Mixing & Room Acoustics HUD [Alt+Shift+F1] WCAG, SVG & hotkey check
+                    if 'id="modal-production-sound"' in html_content or "toggleV238ProductionSoundHUD" in html_content:
+                        ps_modal_m = re.search(r'<[^>]*id="modal-production-sound"[^>]*>', html_content)
+                        ps_modal_tag = ps_modal_m.group(0) if ps_modal_m else ""
+                        has_ps_hud = (
+                            bool(ps_modal_m)
+                            and 'role="dialog"' in ps_modal_tag
+                            and 'aria-modal="true"' in ps_modal_tag
+                            and 'id="production-sound-acoustics-svg"' in html_content
+                            and 'id="btn-production-sound-animatic"' in html_content
+                            and ("Alt+Shift+F1" in html_content or "{ key: 'F1', shiftKey: true, altKey: true" in html_content)
+                            and bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD""", html_content))
+                        )
+                        if not has_ps_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_production_sound_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Production Sound HUD controls (#modal-production-sound, #production-sound-acoustics-svg, #btn-production-sound-animatic, 'Alt+Shift+F1' toggleV238ProductionSoundHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-production-sound with role='dialog', aria-modal='true', #production-sound-acoustics-svg, #btn-production-sound-animatic, and [Alt+Shift+F1] toggleV238ProductionSoundHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_production_sound_hud",
+                                message="Production Sound Mixing & Room Acoustics HUD verified (#modal-production-sound WCAG dialog / #production-sound-acoustics-svg / [Alt+Shift+F1]).",
+                            ))
+
+                    # PM-FEAT-076 MPA TPN Content Security & Sightline HUD [Alt+Shift+F2] WCAG, SVG & hotkey check
+                    if 'id="modal-content-security-tpn"' in html_content or "toggleV238ContentSecurityHUD" in html_content:
+                        cs_modal_m = re.search(r'<[^>]*id="modal-content-security-tpn"[^>]*>', html_content)
+                        cs_modal_tag = cs_modal_m.group(0) if cs_modal_m else ""
+                        has_cs_hud = (
+                            bool(cs_modal_m)
+                            and 'role="dialog"' in cs_modal_tag
+                            and 'aria-modal="true"' in cs_modal_tag
+                            and 'id="content-security-tpn-svg"' in html_content
+                            and 'id="btn-content-security-animatic"' in html_content
+                            and ("Alt+Shift+F2" in html_content or "{ key: 'F2', shiftKey: true, altKey: true" in html_content)
+                            and bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F2['"]|\b113\b)[\s\S]{0,250}toggleV238ContentSecurityHUD""", html_content))
+                        )
+                        if not has_cs_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_content_security_tpn_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA MPA TPN Content Security HUD controls (#modal-content-security-tpn, #content-security-tpn-svg, #btn-content-security-animatic, 'Alt+Shift+F2' toggleV238ContentSecurityHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-content-security-tpn with role='dialog', aria-modal='true', #content-security-tpn-svg, #btn-content-security-animatic, and [Alt+Shift+F2] toggleV238ContentSecurityHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_content_security_tpn_hud",
+                                message="MPA TPN Content Security & Sightline HUD verified (#modal-content-security-tpn WCAG dialog / #content-security-tpn-svg / [Alt+Shift+F2]).",
+                            ))
+
                     if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
                         findings.append(CouncilFinding(
                             severity=CouncilFindingSeverity.INFO,
@@ -19630,6 +20596,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-video-village-signal", ("_closeRegisteredHudModals", "v236VideoVillageSignalOpen", "toggleV236VideoVillageSignalHUD", "modal-video-village-signal")),
                             ("modal-grip-crane-rigging", ("_closeRegisteredHudModals", "v237GripCraneOpen", "toggleV237GripCraneHUD", "modal-grip-crane-rigging")),
                             ("modal-set-construction-scenic", ("_closeRegisteredHudModals", "v237SetConstructionOpen", "toggleV237SetConstructionHUD", "modal-set-construction-scenic")),
+                            ("modal-production-sound", ("_closeRegisteredHudModals", "v238ProductionSoundOpen", "toggleV238ProductionSoundHUD", "modal-production-sound")),
+                            ("modal-content-security-tpn", ("_closeRegisteredHudModals", "v238ContentSecurityOpen", "toggleV238ContentSecurityHUD", "modal-content-security-tpn")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -19641,7 +20609,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 severity=CouncilFindingSeverity.LOW,
                                 category="animatic_escape_dismissal",
                                 message=f"Escape key handler does not dismiss open panels: {', '.join(missing_esc)}.",
-                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.36 HUDs and modals in global keydown handler.",
+                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.38 HUDs and modals in global keydown handler.",
                             ))
                             score -= 0.5
 
@@ -19740,6 +20708,38 @@ class ProductCouncilOrchestrator(BaseAgent):
                                     severity=CouncilFindingSeverity.INFO,
                                     category="animatic_v237_modal_registration",
                                     message="Explicit registerHudModal() isolation verified for v2.37 HUD modals (#modal-grip-crane-rigging, #modal-set-construction-scenic).",
+                                ))
+
+                            # Explicit modal-registration check for v2.38 modals (#modal-production-sound, #modal-content-security-tpn)
+                            v238_init_body = _extract_js_function_body(html_content, "initV238HUDs") or ""
+                            unregistered_v238: list[str] = []
+                            for v238_modal_id in ("modal-production-sound", "modal-content-security-tpn"):
+                                if f'id="{v238_modal_id}"' in html_content:
+                                    in_init_reg = (
+                                        (f"'{v238_modal_id}'" in v238_init_body or f'"{v238_modal_id}"' in v238_init_body)
+                                        and "registerHudModal(" in v238_init_body
+                                    )
+                                    in_direct_reg = bool(
+                                        re.search(
+                                            rf"registerHudModal\s*\([\s\S]{{0,240}}['\"]{re.escape(v238_modal_id)}['\"]",
+                                            html_content,
+                                        )
+                                    )
+                                    if not (in_init_reg or in_direct_reg):
+                                        unregistered_v238.append(v238_modal_id)
+                            if unregistered_v238:
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category="animatic_v238_modal_registration",
+                                    message=f"v2.38 HUD modal(s) rendered in DOM without explicit registerHudModal() registration: {', '.join(unregistered_v238)}.",
+                                    suggested_fix="Register #modal-production-sound and #modal-content-security-tpn via window.registerHudModal() inside initV238HUDs() for modal isolation & Escape dismissal.",
+                                ))
+                                score -= 0.5
+                            elif any(f'id="{mid}"' in html_content for mid in ("modal-production-sound", "modal-content-security-tpn")):
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category="animatic_v238_modal_registration",
+                                    message="Explicit registerHudModal() isolation verified for v2.38 HUD modals (#modal-production-sound, #modal-content-security-tpn).",
                                 ))
 
                     # Verify real AICP bid values in HUD match bible.master_aicp_bid
@@ -20670,6 +21670,50 @@ class ProductCouncilOrchestrator(BaseAgent):
                         f"Scenic Construction & HVAC UX telemetry verified (flats={sc_m_ux['total_flats_count']}, "
                         f"sf={sc_m_ux['min_structural_sf']:.2f}x, defl=L/{sc_m_ux['min_deflection_l_over']:.0f}, "
                         f"hvac={sc_m_ux['peak_hvac_cooling_tons']:.1f}TR, noise={sc_m_ux['max_stage_noise_dba']:.1f}dBA)."
+                    ),
+                ))
+
+        ps_ux = getattr(bible, "master_production_sound", None)
+        if ps_ux is not None:
+            ps_issues_ux, ps_m_ux = _audit_v238_production_sound_invariants(ps_ux, bible, ux_mode_b)
+            if ps_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_production_sound_readiness",
+                    message=f"Production Sound & Room Acoustics UX telemetry flagged issue: {'; '.join(ps_issues_ux[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_production_sound_readiness",
+                    message=(
+                        f"Production Sound & Room Acoustics UX telemetry verified (rt60={ps_m_ux['max_rt60_sec']:.2f}s, "
+                        f"snr={ps_m_ux['min_dialogue_snr_db']:.1f}dB, dr={ps_m_ux['min_dr_ratio_db']:.1f}dB, "
+                        f"phase={ps_m_ux['max_phase_delay_ms']:.2f}ms, cleared={ps_m_ux['production_sound_cleared']})."
+                    ),
+                ))
+
+        cs_ux = getattr(bible, "master_content_security", None)
+        if cs_ux is not None:
+            cs_issues_ux, cs_m_ux = _audit_v238_content_security_invariants(cs_ux, bible, ux_mode_b)
+            if cs_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_content_security_readiness",
+                    message=f"MPA TPN Content Security UX telemetry flagged issue: {'; '.join(cs_issues_ux[:4])}.",
+                    suggested_fix=_V238_OTIO_SUGGESTED_FIXES["CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_content_security_readiness",
+                    message=(
+                        f"MPA TPN Content Security UX telemetry verified (score={cs_m_ux['min_tpn_compliance_score']:.1f}%, "
+                        f"gsd={cs_m_ux['min_sightline_gsd_mm']:.1f}mm, wm={cs_m_ux['max_wm_extract_sec']:.2f}s, "
+                        f"nda={cs_m_ux['min_nda_seal_coverage_pct']:.1f}%, cleared={cs_m_ux['content_security_cleared']})."
                     ),
                 ))
 

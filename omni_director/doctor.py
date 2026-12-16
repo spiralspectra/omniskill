@@ -41,7 +41,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.37.0"
+    DEFAULT_DOCTOR_VERSION = "2.38.0"
 
 
 class CheckStatus(str, Enum):
@@ -515,6 +515,24 @@ def run_doctor(
             "scenic_stage_noise_dba",
             "scenic_nfpa701_cleared",
             "set_construction_cleared",
+            # PM-FEAT-075
+            "production_sound_token",
+            "sound_max_rt60_sec",
+            "sound_min_dr_ratio_db",
+            "sound_max_noise_floor_dba",
+            "sound_min_dialogue_snr_db",
+            "sound_max_phase_delay_ms",
+            "sound_total_storage_gb",
+            "production_sound_cleared",
+            # PM-FEAT-076
+            "content_security_token",
+            "tpn_compliance_score",
+            "tpn_embargo_tier",
+            "tpn_min_sightline_gsd_mm",
+            "tpn_max_wm_extract_sec",
+            "tpn_max_vmaf_delta",
+            "tpn_nda_seal_coverage_pct",
+            "content_security_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -654,6 +672,16 @@ def run_doctor(
             "scenic_platform_flat_loads.csv",
             "nfpa701_hvac_thermal_audit.csv",
             "construction_coordinator_brief.md",
+            # PM-FEAT-075
+            "production_sound_manifest.json",
+            "boom_lav_acoustic_matrix.csv",
+            "bwf_ixml_sound_report.xml",
+            "production_sound_mixer_brief.md",
+            # PM-FEAT-076
+            "content_security_tpn_manifest.json",
+            "tpn_access_nda_seal_ledger.csv",
+            "forensic_watermark_sightline_audit.csv",
+            "mpa_tpn_security_brief.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -711,17 +739,17 @@ def run_doctor(
             count_drift_issues.append(
                 f"duplicate entries in KNOWN_PRODUCTION_ARTIFACTS: {', '.join(_dup_arts)}"
             )
-        if len(KNOWN_PRODUCTION_ARTIFACTS) < 282:
+        if len(KNOWN_PRODUCTION_ARTIFACTS) < 290:
             count_drift_issues.append(
-                f"KNOWN_PRODUCTION_ARTIFACTS count {len(KNOWN_PRODUCTION_ARTIFACTS)} < expected 282"
+                f"KNOWN_PRODUCTION_ARTIFACTS count {len(KNOWN_PRODUCTION_ARTIFACTS)} < expected 290"
             )
-        if len(SAFE_KEYS) < 280:
+        if len(SAFE_KEYS) < 296:
             count_drift_issues.append(
-                f"SAFE_KEYS count {len(SAFE_KEYS)} < expected 280"
+                f"SAFE_KEYS count {len(SAFE_KEYS)} < expected 296"
             )
-        if len(cli_spec_artifacts) < 81:
+        if len(cli_spec_artifacts) < 89:
             count_drift_issues.append(
-                f"CLI spec artifacts count {len(cli_spec_artifacts)} < expected 81"
+                f"CLI spec artifacts count {len(cli_spec_artifacts)} < expected 89"
             )
         if (
             not missing_safe_keys
@@ -805,6 +833,7 @@ def run_doctor(
         from omni_director.tools import html_hud_v235 as _hud_v235_mod
         from omni_director.tools import html_hud_v236 as _hud_v236_mod
         from omni_director.tools import html_hud_v237 as _hud_v237_mod
+        from omni_director.tools import html_hud_v238 as _hud_v238_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -832,12 +861,13 @@ def run_doctor(
             "html_hud_v235_runtime": str(getattr(_hud_v235_mod, "__version__", "") or "").strip(),
             "html_hud_v236_runtime": str(getattr(_hud_v236_mod, "__version__", "") or "").strip(),
             "html_hud_v237_runtime": str(getattr(_hud_v237_mod, "__version__", "") or "").strip(),
+            "html_hud_v238_runtime": str(getattr(_hud_v238_mod, "__version__", "") or "").strip(),
         }
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
 
         stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py", "html_hud_v235.py", "html_hud_v236.py", "html_hud_v237.py"):
+        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py", "html_hud_v235.py", "html_hud_v236.py", "html_hud_v237.py", "html_hud_v238.py"):
             _hud_path = pkg_root / "tools" / _hud_filename
             if _hud_path.is_file():
                 _hud_text = _hud_path.read_text(encoding="utf-8")
@@ -921,7 +951,7 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, and html_hud_v237.py import `__version__` from `omni_director.schemas` "
+                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, html_hud_v237.py, and html_hud_v238.py import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
@@ -945,7 +975,8 @@ def run_doctor(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
                     "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
                     "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, "
-                    "html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, html_hud_v237.py, and scripts/run_daily_council.py."
+                    "html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, html_hud_v237.py, "
+                    "html_hud_v238.py, and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

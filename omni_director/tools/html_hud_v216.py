@@ -1286,7 +1286,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'highspeedtabletop', name: 'High-Speed Tabletop & Macro Cinematography HUD', dept: 'Camera', key: 'Shift+F3', fn: 'toggleV236HighSpeedTabletopHUD' },
       { id: 'videovillagesignal', name: 'DIT Live-Grade Video Village & Signal Routing HUD', dept: 'Color', key: 'Shift+F9', fn: 'toggleV236VideoVillageSignalHUD' },
       { id: 'gripcranerigging', name: 'Grip Rigging, Camera Crane & Technocrane Load HUD', dept: 'Camera', key: 'Shift+F10', fn: 'toggleV237GripCraneHUD' },
-      { id: 'setconstructionscenic', name: 'Set Construction, Stage Build & Scenic Rigging HUD', dept: 'Prep', key: 'Shift+F1', fn: 'toggleV237SetConstructionHUD' }
+      { id: 'setconstructionscenic', name: 'Set Construction, Stage Build & Scenic Rigging HUD', dept: 'Prep', key: 'Shift+F1', fn: 'toggleV237SetConstructionHUD' },
+      { id: 'productionsound', name: 'Production Sound & Room Acoustics HUD', dept: 'Audio', key: 'Alt+Shift+F1', fn: 'toggleV238ProductionSoundHUD' },
+      { id: 'contentsecuritytpn', name: 'MPA TPN Content Security & Sightline HUD', dept: 'Delivery', key: 'Alt+Shift+F2', fn: 'toggleV238ContentSecurityHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

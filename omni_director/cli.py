@@ -389,6 +389,42 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "construction-brief-md": ("compile_construction_coordinator_brief_md", "construction_coordinator_brief.md", "construction_coordinator_brief_md"),
         },
     },
+    "production-sound": {
+        "module": "omni_director.tools.production_sound_acoustics",
+        "label": "Production Sound, Boom/Lav Directivity, Room Acoustics & BWF iXML",
+        "bundle_fn": "export_production_sound_bundle",
+        "manifest_attr": "master_production_sound",
+        "manifest_attr_fallbacks": ("production_sound_manifest", "production_sound"),
+        "profile_getter": "get_domain_production_sound_profile",
+        "compilers": (
+            "compile_production_sound_manifest",
+            "synthesize_production_sound_manifest",
+        ),
+        "artifacts": {
+            "sound-json": ("compile_production_sound_json", "production_sound_manifest.json", "production_sound_manifest_json"),
+            "acoustic-matrix-csv": ("compile_boom_lav_acoustic_matrix_csv", "boom_lav_acoustic_matrix.csv", "boom_lav_acoustic_matrix_csv"),
+            "bwf-ixml-xml": ("compile_bwf_ixml_sound_report_xml", "bwf_ixml_sound_report.xml", "bwf_ixml_sound_report_xml"),
+            "sound-brief-md": ("compile_production_sound_mixer_brief_md", "production_sound_mixer_brief.md", "production_sound_mixer_brief_md"),
+        },
+    },
+    "content-security": {
+        "module": "omni_director.tools.content_security_tpn",
+        "label": "MPA TPN Content Security, Forensic Watermarking & Optical Sightline Audit",
+        "bundle_fn": "export_content_security_bundle",
+        "manifest_attr": "master_content_security",
+        "manifest_attr_fallbacks": ("content_security_manifest", "content_security", "mpa_tpn_manifest"),
+        "profile_getter": "get_domain_content_security_profile",
+        "compilers": (
+            "compile_content_security_manifest",
+            "synthesize_content_security_manifest",
+        ),
+        "artifacts": {
+            "tpn-json": ("compile_content_security_json", "content_security_tpn_manifest.json", "content_security_tpn_manifest_json"),
+            "nda-seal-csv": ("compile_tpn_access_nda_seal_ledger_csv", "tpn_access_nda_seal_ledger.csv", "tpn_access_nda_seal_ledger_csv"),
+            "watermark-sightline-csv": ("compile_forensic_watermark_sightline_audit_csv", "forensic_watermark_sightline_audit.csv", "forensic_watermark_sightline_audit_csv"),
+            "tpn-brief-md": ("compile_mpa_tpn_security_brief_md", "mpa_tpn_security_brief.md", "mpa_tpn_security_brief_md"),
+        },
+    },
 }
 
 _BASE_EXPORT_FORMATS: tuple[str, ...] = (
@@ -977,6 +1013,18 @@ def handle_export(args_list: List[str]) -> int:
     sc_group.add_argument("--scenic-structural-csv", action="store_true", help="Export scenic platform beam deflection & flat brace ballast loads CSV (scenic_platform_flat_loads.csv)")
     sc_group.add_argument("--nfpa-hvac-csv", action="store_true", help="Export NFPA 701 fire retardancy & stage HVAC thermal/acoustic audit CSV (nfpa701_hvac_thermal_audit.csv)")
     sc_group.add_argument("--construction-brief-md", action="store_true", help="Export Construction Coordinator scenic structural & HVAC brief Markdown (construction_coordinator_brief.md)")
+    ps_group = parser.add_argument_group("Export Subsystem: Production Sound, Boom/Lav Directivity, Room Acoustics & BWF iXML (PM-FEAT-075)")
+    ps_group.add_argument("--production-sound", action="store_true", help="Export all PM-FEAT-075 Production sound, boom/lav directivity, room acoustics & BWF iXML artifacts")
+    ps_group.add_argument("--sound-json", action="store_true", help="Export production sound manifest JSON (production_sound_manifest.json)")
+    ps_group.add_argument("--acoustic-matrix-csv", action="store_true", help="Export boom/lav directivity, RT60 & SNR acoustic matrix CSV (boom_lav_acoustic_matrix.csv)")
+    ps_group.add_argument("--bwf-ixml-xml", action="store_true", help="Export Broadcast Wave Format (BWF) iXML metadata report XML (bwf_ixml_sound_report.xml)")
+    ps_group.add_argument("--sound-brief-md", action="store_true", help="Export Production Sound Mixer & Boom Operator brief Markdown (production_sound_mixer_brief.md)")
+    cs_group = parser.add_argument_group("Export Subsystem: MPA TPN Content Security, Forensic Watermarking & Optical Sightline Audit (PM-FEAT-076)")
+    cs_group.add_argument("--content-security", action="store_true", help="Export all PM-FEAT-076 MPA TPN content security, forensic watermarking & sightline audit artifacts")
+    cs_group.add_argument("--tpn-json", action="store_true", help="Export MPA TPN content security manifest JSON (content_security_tpn_manifest.json)")
+    cs_group.add_argument("--nda-seal-csv", action="store_true", help="Export TPN physical/digital access control & NDA seal ledger CSV (tpn_access_nda_seal_ledger.csv)")
+    cs_group.add_argument("--watermark-sightline-csv", action="store_true", help="Export forensic watermark robustness & perimeter optical sightline audit CSV (forensic_watermark_sightline_audit.csv)")
+    cs_group.add_argument("--tpn-brief-md", action="store_true", help="Export MPA TPN Content Security Officer brief Markdown (mpa_tpn_security_brief.md)")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")

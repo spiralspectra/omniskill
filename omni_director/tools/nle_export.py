@@ -784,6 +784,47 @@ def export_all_nle_artifacts(
             "set_construction_cleared": bool(_first_attr(manifest, ("set_construction_cleared", "cleared"), False)),
         }
 
+    def _extract_production_sound_metrics(manifest: Any) -> Dict[str, Any]:
+        try:
+            from omni_director.tools.production_sound_acoustics import get_production_sound_telemetry_metrics
+            raw_metrics = get_production_sound_telemetry_metrics(manifest)
+            if isinstance(raw_metrics, dict) and "production_sound_token" in raw_metrics:
+                return raw_metrics
+        except Exception:
+            pass
+        return {
+            "production_sound_token": str(_first_attr(manifest, ("production_sound_token",), "") or ""),
+            "sound_max_rt60_sec": float(_first_attr(manifest, ("max_rt60_sec", "sound_max_rt60_sec"), 0.0)),
+            "sound_min_dr_ratio_db": float(_first_attr(manifest, ("min_dr_ratio_db", "sound_min_dr_ratio_db"), 0.0)),
+            "sound_max_noise_floor_dba": float(_first_attr(manifest, ("max_noise_floor_dba", "sound_max_noise_floor_dba"), 0.0)),
+            "sound_min_dialogue_snr_db": float(_first_attr(manifest, ("min_dialogue_snr_db", "sound_min_dialogue_snr_db"), 0.0)),
+            "sound_max_phase_delay_ms": float(_first_attr(manifest, ("max_phase_delay_ms", "sound_max_phase_delay_ms"), 0.0)),
+            "sound_total_storage_gb": float(_first_attr(manifest, ("total_storage_gb", "sound_total_storage_gb"), 0.0)),
+            "production_sound_cleared": bool(_first_attr(manifest, ("production_sound_cleared", "cleared"), False)),
+        }
+
+    def _extract_content_security_metrics(manifest: Any) -> Dict[str, Any]:
+        try:
+            from omni_director.tools.content_security_tpn import get_content_security_telemetry_metrics
+            raw_metrics = get_content_security_telemetry_metrics(manifest)
+            if isinstance(raw_metrics, dict) and "content_security_token" in raw_metrics:
+                return raw_metrics
+        except Exception:
+            pass
+        tier_val = _first_attr(manifest, ("embargo_tier", "tpn_embargo_tier"), "TIER_1_STANDARD")
+        if hasattr(tier_val, "value"):
+            tier_val = tier_val.value
+        return {
+            "content_security_token": str(_first_attr(manifest, ("content_security_token",), "") or ""),
+            "tpn_compliance_score": float(_first_attr(manifest, ("min_tpn_compliance_score", "tpn_compliance_score"), 0.0)),
+            "tpn_embargo_tier": str(tier_val),
+            "tpn_min_sightline_gsd_mm": float(_first_attr(manifest, ("min_sightline_gsd_mm", "tpn_min_sightline_gsd_mm"), 0.0)),
+            "tpn_max_wm_extract_sec": float(_first_attr(manifest, ("max_wm_extract_sec", "tpn_max_wm_extract_sec"), 0.0)),
+            "tpn_max_vmaf_delta": float(_first_attr(manifest, ("max_vmaf_delta", "tpn_max_vmaf_delta"), 0.0)),
+            "tpn_nda_seal_coverage_pct": float(_first_attr(manifest, ("min_nda_seal_coverage_pct", "tpn_nda_seal_coverage_pct"), 0.0)),
+            "content_security_cleared": bool(_first_attr(manifest, ("content_security_cleared", "cleared"), False)),
+        }
+
     _subsystem_telemetry_hooks: Dict[str, Dict[str, Any]] = {
         "omni_director.tools.picture_car_logistics": {
             "compiler": "compile_picture_car_manifest",
@@ -844,6 +885,18 @@ def export_all_nle_artifacts(
             "profile_getter": "get_domain_set_construction_profile",
             "manifest_attrs": ("master_set_construction", "set_construction_manifest"),
             "extractor": _extract_set_construction_metrics,
+        },
+        "omni_director.tools.production_sound_acoustics": {
+            "compiler": "compile_production_sound_manifest",
+            "profile_getter": "get_domain_production_sound_profile",
+            "manifest_attrs": ("master_production_sound", "production_sound_manifest", "production_sound"),
+            "extractor": _extract_production_sound_metrics,
+        },
+        "omni_director.tools.content_security_tpn": {
+            "compiler": "compile_content_security_manifest",
+            "profile_getter": "get_domain_content_security_profile",
+            "manifest_attrs": ("master_content_security", "content_security_manifest", "content_security", "mpa_tpn_manifest"),
+            "extractor": _extract_content_security_metrics,
         },
     }
 
@@ -911,6 +964,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.video_village_signal", "export_video_village_bundle", "Video village 12G-SDI / ST 2110 signal topology & monitor calibration bundle"),
         ("omni_director.tools.grip_crane_rigging", "export_grip_crane_bundle", "Grip, Technocrane boom stability & stabilized head rigging bundle"),
         ("omni_director.tools.set_construction_scenic", "export_set_construction_bundle", "Set construction structural loads, NFPA 701 & stage HVAC thermal bundle"),
+        ("omni_director.tools.production_sound_acoustics", "export_production_sound_bundle", "Production sound, boom/lav directivity, room acoustics & BWF iXML bundle"),
+        ("omni_director.tools.content_security_tpn", "export_content_security_bundle", "MPA TPN content security, forensic watermarking & sightline audit bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)

@@ -10306,6 +10306,127 @@ def hydrate_grip_crane_and_set_construction_specs(
     return bible
 
 
+def get_domain_production_sound_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-075 Production Sound, Acoustics & Phase Coherence."""
+    from omni_director.tools.production_sound_acoustics import _DEFAULT_DOMAIN_SOUND_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    return dict(_DEFAULT_DOMAIN_SOUND_PROFILES.get(resolved, _DEFAULT_DOMAIN_SOUND_PROFILES["tech_hardware"]))
+
+
+def get_domain_content_security_profile(domain_or_bible: Any = "general") -> Dict[str, Any]:
+    """Return 6-domain calibration profile for PM-FEAT-076 MPA TPN Content Security & Forensic Watermarking."""
+    from omni_director.tools.content_security_tpn import _LOCAL_DOMAIN_PROFILES
+
+    if isinstance(domain_or_bible, str) and domain_or_bible.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(domain_or_bible if domain_or_bible is not None else "architectural_sanctuary")
+    return dict(_LOCAL_DOMAIN_PROFILES.get(resolved, _LOCAL_DOMAIN_PROFILES["tech_hardware"]))
+
+
+def hydrate_production_sound_and_content_security_specs(
+    bible: Any,
+    domain: Optional[str] = None,
+    force: bool = False,
+    production_sound_profile: Any = None,
+    content_security_profile: Any = None,
+) -> Any:
+    """Hydrate PM-FEAT-075 (master_production_sound / scene.production_sound_spec) and
+    PM-FEAT-076 (master_content_security / scene.content_security_spec) on a MasterProductionBible.
+    """
+    try:
+        from omni_director.tools.production_sound_acoustics import compile_production_sound_manifest
+    except ImportError:
+        compile_production_sound_manifest = None
+    try:
+        from omni_director.tools.content_security_tpn import compile_content_security_manifest
+    except ImportError:
+        compile_content_security_manifest = None
+
+    domain_key = domain if domain is not None else bible
+    scenes = list(getattr(bible, "scenes", None) or [])
+
+    resolved_ps = (
+        production_sound_profile
+        if production_sound_profile is not None
+        else get_domain_production_sound_profile(domain_key)
+    )
+    resolved_cs = (
+        content_security_profile
+        if content_security_profile is not None
+        else get_domain_content_security_profile(domain_key)
+    )
+
+    if not getattr(bible, "master_production_sound", None) or force:
+        try:
+            has_existing_ps_scenes = any(
+                getattr(sc, "production_sound_spec", None) is not None for sc in scenes
+            )
+            ps_prof_arg = (
+                None
+                if (production_sound_profile is None and not force and has_existing_ps_scenes)
+                else resolved_ps
+            )
+            bible.master_production_sound = (
+                compile_production_sound_manifest(bible, domain_profile=ps_prof_arg)
+                if compile_production_sound_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_ps = getattr(bible, "master_production_sound", None)
+    ps_scenes = list(getattr(master_ps, "scene_specs", None) or []) if master_ps is not None else []
+    ps_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in ps_scenes}
+
+    if not getattr(bible, "master_content_security", None) or force:
+        try:
+            has_existing_cs_scenes = any(
+                getattr(sc, "content_security_spec", None) is not None for sc in scenes
+            )
+            cs_prof_arg = (
+                None
+                if (content_security_profile is None and not force and has_existing_cs_scenes)
+                else resolved_cs
+            )
+            bible.master_content_security = (
+                compile_content_security_manifest(bible, domain_profile=cs_prof_arg)
+                if compile_content_security_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_cs = getattr(bible, "master_content_security", None)
+    cs_scenes = list(getattr(master_cs, "scene_specs", None) or []) if master_cs is not None else []
+    cs_by_num = {int(getattr(sp, "scene_index", 0) or 0): sp for sp in cs_scenes}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "production_sound_spec", None)) and master_ps is not None:
+            matched_ps = ps_by_num.get(sc_idx)
+            if matched_ps is None and len(ps_scenes) >= idx:
+                matched_ps = ps_scenes[idx - 1]
+            if matched_ps is not None:
+                scene.production_sound_spec = (
+                    matched_ps.model_copy(deep=True) if hasattr(matched_ps, "model_copy") else matched_ps
+                )
+        if (force or not getattr(scene, "content_security_spec", None)) and master_cs is not None:
+            matched_cs = cs_by_num.get(sc_idx)
+            if matched_cs is None and len(cs_scenes) >= idx:
+                matched_cs = cs_scenes[idx - 1]
+            if matched_cs is not None:
+                scene.content_security_spec = (
+                    matched_cs.model_copy(deep=True) if hasattr(matched_cs, "model_copy") else matched_cs
+                )
+
+    return bible
+
+
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
     _before_upstream_snap = _upstream_manifest_snapshot(bible)
@@ -10704,6 +10825,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     hydrate_rf_spectrum_and_mocap_specs(bible)
     hydrate_high_speed_and_video_village_specs(bible)
     hydrate_grip_crane_and_set_construction_specs(bible)
+    hydrate_production_sound_and_content_security_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)

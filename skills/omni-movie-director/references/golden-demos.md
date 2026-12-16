@@ -1,9 +1,9 @@
-# Golden Production Bibles & Prompt Suites (2026 Edition — `v2.32.0`)
+# Golden Production Bibles & Prompt Suites (2026 Edition — `v2.38.0`)
 
 This reference contains the complete, battle-tested production bibles, prompt suites, sonic blueprints, extension chains, and canonical showcase matrices for commercial and narrative productions:
 1. **IKEA ASMR 2.0: "The Living Room Unfolds"** (Mode A Parallel Multi-Scene Cut)
 2. **SEPHORA London Pulse 2.0: "Midnight Velvet"** (Mode A Parallel Montage & Mode B 40-Second Continuous Extension Chain)
-3. **The 10 Canonical Showcase Bundles Matrix (`v2.32.0`)** (Audited daily by `scripts/run_daily_council.py`)
+3. **The 10 Canonical Showcase Bundles Matrix (`v2.38.0`)** (Audited daily by `scripts/run_daily_council.py`)
 4. **Nano Banana (`gemini-3-pro-image`) Layer-Splitting & Layered Editable SVG for Multi-Market DCO (`PM-FEAT-063`)**
 
 ---
@@ -208,7 +208,7 @@ The camera executes a smooth 50-centimeter punch-in toward the SEPHORA bag, lock
 
 ---
 
-## 3. The 10 Canonical Showcase Bundles Matrix (`v2.32.0`)
+## 3. The 10 Canonical Showcase Bundles Matrix (`v2.38.0`)
 
 All 10 canonical showcase bundles are audited daily by `scripts/run_daily_council.py` to verify that every commercial archetype, storytelling mode, aspect ratio, and NLE department meets the $\ge 90.0/100$ council quality gate:
 

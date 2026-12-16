@@ -632,6 +632,11 @@ def build_v212_hud_bundle(
       top: calc(100% + 6px);
       left: 0;
       min-width: 220px;
+      max-height: 60vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.28) rgba(15, 23, 42, 0.55);
       background: rgba(14, 16, 23, 0.98);
       border: 1px solid var(--border-focus);
       border-radius: 8px;
@@ -641,6 +646,20 @@ def build_v212_hud_bundle(
       gap: 6px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
       z-index: 250;
+    }
+    .dept-tray::-webkit-scrollbar {
+      width: 6px;
+    }
+    .dept-tray::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 3px;
+    }
+    .dept-tray::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 3px;
+    }
+    .dept-tray::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
     }
     .dept-tray[hidden] {
       display: none !important;

@@ -1,0 +1,112 @@
+{
+  "content_security_token": "TPN-0E65D8AB0A",
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "Mode A (Multi-Camera Coverage)",
+  "embargo_tier": "tier_4_black_site_embargo",
+  "min_tpn_compliance_score": 100.0,
+  "min_sightline_gsd_mm": 4.5,
+  "max_wm_extract_sec": 1.3333,
+  "max_vmaf_delta": 0.12,
+  "min_nda_seal_coverage_pct": 100.0,
+  "all_sightlines_cleared": true,
+  "all_watermarks_cleared": true,
+  "all_access_controls_cleared": true,
+  "content_security_cleared": true,
+  "open_security_holds": 0,
+  "clearance_status": "cleared",
+  "violations": [],
+  "scene_specs": [
+    {
+      "scene_index": 1,
+      "sightline_spec": {
+        "indoor_blackout_stage": true,
+        "standoff_distance_m": 600.0,
+        "threat_focal_length_mm": 600.0,
+        "sensor_pixel_pitch_um": 4.5,
+        "hostile_gsd_mm_per_px": 4.5,
+        "vantage_height_m": 6.0,
+        "hero_asset_height_m": 1.8,
+        "barrier_offset_m": 25.0,
+        "required_hoarding_height_m": 2.275,
+        "provided_hoarding_height_m": 4.5,
+        "sightline_cleared": true
+      },
+      "watermark_spec": {
+        "watermark_method": "dual_forensic_and_burnin",
+        "payload_bits": 64,
+        "spread_factor": 1.0,
+        "frame_rate_fps": 24.0,
+        "bits_per_frame": 2.0,
+        "extraction_window_sec": 1.3333,
+        "scene_duration_sec": 8.0,
+        "perceptual_vmaf_delta": 0.12,
+        "watermark_cleared": true
+      },
+      "access_control": {
+        "embargo_tier": "tier_4_black_site_embargo",
+        "asset_codename": "PROJECT-AEGIS-FLAGSHIP",
+        "prototype_custody_tag": "AEGIS-HW-VAULT-991",
+        "air_gapped_vlan": true,
+        "aes256_gcm_enabled": true,
+        "fips_140_3_validated": true,
+        "unauthenticated_public_link": false,
+        "total_onset_headcount": 8,
+        "nda_signed_count": 8,
+        "faraday_sealed_count": 8,
+        "nda_seal_coverage_pct": 100.0,
+        "tpn_compliance_score": 100.0
+      },
+      "clearance_status": "cleared",
+      "security_cleared": true,
+      "violations": [],
+      "prompt_token": "[CONTENT_SECURITY: S01 | Tier=tier_4_black_site_embargo | TPN=100.0 | GSD=4.50mm | WM=1.33s | NDA=100.0% | CLEARED]"
+    },
+    {
+      "scene_index": 2,
+      "sightline_spec": {
+        "indoor_blackout_stage": true,
+        "standoff_distance_m": 600.0,
+        "threat_focal_length_mm": 600.0,
+        "sensor_pixel_pitch_um": 4.5,
+        "hostile_gsd_mm_per_px": 4.5,
+        "vantage_height_m": 6.0,
+        "hero_asset_height_m": 1.8,
+        "barrier_offset_m": 25.0,
+        "required_hoarding_height_m": 2.275,
+        "provided_hoarding_height_m": 4.5,
+        "sightline_cleared": true
+      },
+      "watermark_spec": {
+        "watermark_method": "dual_forensic_and_burnin",
+        "payload_bits": 64,
+        "spread_factor": 1.0,
+        "frame_rate_fps": 24.0,
+        "bits_per_frame": 2.0,
+        "extraction_window_sec": 1.3333,
+        "scene_duration_sec": 8.0,
+        "perceptual_vmaf_delta": 0.12,
+        "watermark_cleared": true
+      },
+      "access_control": {
+        "embargo_tier": "tier_4_black_site_embargo",
+        "asset_codename": "PROJECT-AEGIS-FLAGSHIP",
+        "prototype_custody_tag": "AEGIS-HW-VAULT-991",
+        "air_gapped_vlan": true,
+        "aes256_gcm_enabled": true,
+        "fips_140_3_validated": true,
+        "unauthenticated_public_link": false,
+        "total_onset_headcount": 8,
+        "nda_signed_count": 8,
+        "faraday_sealed_count": 8,
+        "nda_seal_coverage_pct": 100.0,
+        "tpn_compliance_score": 100.0
+      },
+      "clearance_status": "cleared",
+      "security_cleared": true,
+      "violations": [],
+      "prompt_token": "[CONTENT_SECURITY: S02 | Tier=tier_4_black_site_embargo | TPN=100.0 | GSD=4.50mm | WM=1.33s | NDA=100.0% | CLEARED]"
+    }
+  ],
+  "prompt_token": "[CONTENT_SECURITY_MASTER: token=TPN-0E65D8AB0A scenes=2 tier=tier_4_black_site_embargo min_tpn=100.0 min_gsd=4.50mm max_wm=1.33s max_vmaf=0.120 nda=100.0% status=cleared]"
+}

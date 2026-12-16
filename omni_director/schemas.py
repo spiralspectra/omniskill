@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.37.0"
+__version__ = "2.38.0"
 
 
 class RegimeType(str, Enum):
@@ -2491,6 +2491,8 @@ class C2paIngredientSpec(BaseModel):
 
 class C2paAssertionActionSpec(BaseModel):
     """C2PA v2.1 c2pa.actions assertion entry (PM-FEAT-025)."""
+    model_config = ConfigDict(protected_namespaces=())
+
     action_id: str = Field(default="ACT-001")
     action: C2paActionType = Field(default=C2paActionType.CREATED)
     digital_source_type: str = Field(
@@ -3179,6 +3181,8 @@ class MasterWardrobePropBible(BaseModel):
 
 class ModelTierRateSpec(BaseModel):
     """2026 Model Matrix unit pricing rate card."""
+    model_config = ConfigDict(protected_namespaces=())
+
     model_id: str
     role_label: str
     input_per_1m_usd: float
@@ -3222,6 +3226,8 @@ class RenderBudgetGuardrailSpec(BaseModel):
 
 class MasterRenderEconomicsManifest(BaseModel):
     """Master AI Compute, Take-Budget & Render Economics Manifest (PM-FEAT-032)."""
+    model_config = ConfigDict(protected_namespaces=())
+
     manifest_id: str
     archetype: str
     model_rates: List[ModelTierRateSpec] = Field(default_factory=list)
@@ -3364,6 +3370,8 @@ class CoherenceDomainPairEnum(str, Enum):
     VIDEO_VILLAGE_VS_GENLOCK_HDR = "video_village_vs_genlock_hdr"
     GRIP_CRANE_VS_METEO_STAGE_LOAD = "grip_crane_vs_meteo_stage_load"
     SET_CONSTRUCTION_VS_POWER_HVAC_SAFETY = "set_construction_vs_power_hvac_safety"
+    PRODUCTION_SOUND_VS_ACOUSTICS_HVAC_RF = "production_sound_vs_acoustics_hvac_rf"
+    CONTENT_SECURITY_VS_TPN_CREW_VIDEO_C2PA = "content_security_vs_tpn_crew_video_c2pa"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -3457,6 +3465,8 @@ class FrameAnchorHandoffSpec(BaseModel):
 
 class SceneRenderJobSpec(BaseModel):
     """Per-scene render job orchestration, multi-take QA, and retry state (PM-FEAT-035)."""
+    model_config = ConfigDict(protected_namespaces=())
+
     job_id: str
     scene_index: int
     status: RenderJobStatusEnum = RenderJobStatusEnum.QA_PASSED
@@ -5848,7 +5858,7 @@ class AbcdScorecardSpec(BaseModel):
 class SceneAttentionSaliencySpec(BaseModel):
     """Per-scene 3-second hook retention, brand fixation, clutter index & saccade continuity spec (PM-FEAT-062)."""
     scene_number: int = Field(..., ge=1)
-    platform_benchmark: AttentionPlatformBenchmarkEnum
+    platform_benchmark: Union[AttentionPlatformBenchmarkEnum, str]
     hook_3s_score: float
     brand_fixation_pct: float
     cognitive_clutter_idx: float
@@ -5881,7 +5891,7 @@ class MasterAttentionSaliencyManifest(BaseModel):
     project_title: str
     commercial_domain: str
     storytelling_mode: str
-    platform_benchmark: AttentionPlatformBenchmarkEnum
+    platform_benchmark: Union[AttentionPlatformBenchmarkEnum, str]
     attention_saliency_token: str
     hook_3s_score: float
     mean_brand_fixation_pct: float
@@ -7638,6 +7648,373 @@ class MasterSetConstructionManifest(BaseModel):
     def _validate_ints(cls, v: Any) -> int:
         return _validate_strict_int(v)
 
+
+# PM-FEAT-075: Production Sound, Sabine-Eyring Room Acoustics, Boom-to-Lav Phase Delay & Multi-Track BWF Engine
+class MicPolarPatternEnum(str, Enum):
+    OMNI_LAV = "omni_lav"
+    CARDIOID = "cardioid"
+    HYPERCARDIOID = "hypercardioid"
+    SHORT_SHOTGUN = "short_shotgun"
+    LONG_SHOTGUN = "long_shotgun"
+    CONTACT_PIEZO = "contact_piezo"
+
+
+class SoundRecorderFormatEnum(str, Enum):
+    BWF_48K_24BIT = "bwf_48k_24bit"
+    BWF_48K_32BIT_FLOAT = "bwf_48k_32bit_float"
+    BWF_96K_24BIT = "bwf_96k_24bit"
+    BWF_96K_32BIT_FLOAT = "bwf_96k_32bit_float"
+
+
+class ProductionSoundClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    TREATMENT_REQUIRED = "treatment_required"
+    ACOUSTIC_ADR_MANDATORY_HOLD = "acoustic_adr_mandatory_hold"
+    PHASE_CONFLICT_HOLD = "phase_conflict_hold"
+
+
+class RoomAcousticsSpec(BaseModel):
+    room_name: str = "Soundstage A"
+    room_volume_m3: float = 450.0
+    surface_area_m2: float = 360.0
+    avg_absorption_coeff: float = 0.42
+    sabine_eyring_rt60_sec: float = 0.37
+    critical_distance_m: float = 4.0
+    hvac_noise_dba: float = 22.0
+    location_noise_dba: float = 24.0
+    rig_motor_noise_dba: float = 21.0
+    camera_fan_noise_dba: float = 19.0
+    composite_noise_floor_dba: float = 27.9
+    dialogue_active: bool = True
+    adr_fallback_signed_off: bool = False
+
+    @field_validator(
+        "room_volume_m3",
+        "surface_area_m2",
+        "avg_absorption_coeff",
+        "sabine_eyring_rt60_sec",
+        "critical_distance_m",
+        "hvac_noise_dba",
+        "location_noise_dba",
+        "rig_motor_noise_dba",
+        "camera_fan_noise_dba",
+        "composite_noise_floor_dba",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class BoomLavPhaseSpec(BaseModel):
+    mic_polar_pattern: MicPolarPatternEnum = MicPolarPatternEnum.HYPERCARDIOID
+    primary_boom_mic: str = "Schoeps Colette MK41"
+    lav_mic_model: str = "DPA 6060 Core"
+    directivity_factor_q: float = 4.0
+    boom_distance_m: float = 0.55
+    lav_distance_m: float = 0.20
+    talent_spacing_m: float = 1.20
+    dialogue_spl_1m_dba: float = 65.0
+    direct_to_reverb_ratio_db: float = 15.0
+    dialogue_snr_db: float = 40.0
+    raw_phase_delay_ms: float = 1.02
+    delay_compensation_ms: float = 1.02
+    residual_phase_delay_ms: float = 0.0
+    first_comb_notch_hz: float = 490.3
+    automix_isolated: bool = False
+    frame_top_m: float = 2.05
+    boom_tip_height_m: float = 2.30
+    key_light_elevation_deg: float = 48.0
+    boom_shadow_cleared: bool = True
+    three_to_one_rule_passed: bool = True
+
+    @field_validator(
+        "directivity_factor_q",
+        "boom_distance_m",
+        "lav_distance_m",
+        "talent_spacing_m",
+        "dialogue_spl_1m_dba",
+        "direct_to_reverb_ratio_db",
+        "dialogue_snr_db",
+        "raw_phase_delay_ms",
+        "delay_compensation_ms",
+        "residual_phase_delay_ms",
+        "first_comb_notch_hz",
+        "frame_top_m",
+        "boom_tip_height_m",
+        "key_light_elevation_deg",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class SoundRollBwfSpec(BaseModel):
+    sound_roll_id: str = "SR-001"
+    recorder_format: SoundRecorderFormatEnum = SoundRecorderFormatEnum.BWF_48K_24BIT
+    sample_rate_hz: int = 48000
+    bit_depth: int = 24
+    iso_track_count: int = 6
+    wireless_lav_channels: int = 3
+    scene_duration_sec: float = 10.0
+    room_tone_duration_sec: float = 60.0
+    storage_rate_mb_per_min: float = 49.44
+    estimated_roll_storage_gb: float = 0.08
+    timecode_fps: float = 24.0
+
+    @field_validator(
+        "scene_duration_sec",
+        "room_tone_duration_sec",
+        "storage_rate_mb_per_min",
+        "estimated_roll_storage_gb",
+        "timecode_fps",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator(
+        "sample_rate_hz",
+        "bit_depth",
+        "iso_track_count",
+        "wireless_lav_channels",
+        mode="before",
+    )
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class SceneProductionSoundSpec(BaseModel):
+    scene_index: int = Field(default=1, ge=1)
+    room_acoustics: RoomAcousticsSpec = Field(default_factory=RoomAcousticsSpec)
+    boom_lav_phase: BoomLavPhaseSpec = Field(default_factory=BoomLavPhaseSpec)
+    sound_roll: SoundRollBwfSpec = Field(default_factory=SoundRollBwfSpec)
+    clearance_status: ProductionSoundClearanceEnum = ProductionSoundClearanceEnum.CLEARED
+    sound_cleared: bool = True
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("scene_index", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class MasterProductionSoundManifest(BaseModel):
+    production_sound_token: str = ""
+    project_title: str = ""
+    domain_archetype: str = "tech_hardware"
+    storytelling_mode: str = "Mode A"
+    max_rt60_sec: float = 0.37
+    min_dr_ratio_db: float = 15.0
+    max_noise_floor_dba: float = 27.9
+    min_dialogue_snr_db: float = 40.0
+    max_phase_delay_ms: float = 0.0
+    total_storage_gb: float = 0.24
+    sample_rate_hz: int = 48000
+    all_rt60_cleared: bool = True
+    all_snr_cleared: bool = True
+    all_phase_cleared: bool = True
+    production_sound_cleared: bool = True
+    open_sound_holds: int = 0
+    clearance_status: ProductionSoundClearanceEnum = ProductionSoundClearanceEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    scene_specs: List[SceneProductionSoundSpec] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "max_rt60_sec",
+        "min_dr_ratio_db",
+        "max_noise_floor_dba",
+        "min_dialogue_snr_db",
+        "max_phase_delay_ms",
+        "total_storage_gb",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("sample_rate_hz", "open_sound_holds", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+# PM-FEAT-076: Content Security & MPA TPN Production Security, Forensic Steganography & Telephoto Standoff Hoarding Engine
+class EmbargoSecurityTierEnum(str, Enum):
+    TIER_1_STANDARD = "tier_1_standard"
+    TIER_2_CREW_NDA = "tier_2_crew_nda"
+    TIER_3_PROTOTYPE_VAULT = "tier_3_prototype_vault"
+    TIER_4_BLACK_SITE_EMBARGO = "tier_4_black_site_embargo"
+
+
+class WatermarkMethodEnum(str, Enum):
+    SESSION_AB_FORENSIC = "session_ab_forensic"
+    VISIBLE_BURNIN_PROXY = "visible_burnin_proxy"
+    DUAL_FORENSIC_AND_BURNIN = "dual_forensic_and_burnin"
+    NONE = "none"
+
+
+class TpnClearanceStatusEnum(str, Enum):
+    CLEARED = "cleared"
+    REMEDIATION_REQUIRED = "remediation_required"
+    TPN_UNENCRYPTED_PROXY_HOLD = "tpn_unencrypted_proxy_hold"
+    EMBARGO_NDA_COVERAGE_HOLD = "embargo_nda_coverage_hold"
+    TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD = "telephoto_sightline_exposure_hold"
+
+
+class OpticalSightlineSpec(BaseModel):
+    indoor_blackout_stage: bool = True
+    standoff_distance_m: float = 500.0
+    threat_focal_length_mm: float = 600.0
+    sensor_pixel_pitch_um: float = 4.5
+    hostile_gsd_mm_per_px: float = 3.75
+    vantage_height_m: float = 6.0
+    hero_asset_height_m: float = 1.8
+    barrier_offset_m: float = 25.0
+    required_hoarding_height_m: float = 2.31
+    provided_hoarding_height_m: float = 4.20
+    sightline_cleared: bool = True
+
+    @field_validator(
+        "standoff_distance_m",
+        "threat_focal_length_mm",
+        "sensor_pixel_pitch_um",
+        "hostile_gsd_mm_per_px",
+        "vantage_height_m",
+        "hero_asset_height_m",
+        "barrier_offset_m",
+        "required_hoarding_height_m",
+        "provided_hoarding_height_m",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class ForensicWatermarkSpec(BaseModel):
+    watermark_method: WatermarkMethodEnum = WatermarkMethodEnum.DUAL_FORENSIC_AND_BURNIN
+    payload_bits: int = 64
+    spread_factor: float = 2.0
+    frame_rate_fps: float = 24.0
+    bits_per_frame: float = 2.0
+    extraction_window_sec: float = 2.67
+    scene_duration_sec: float = 10.0
+    perceptual_vmaf_delta: float = 0.15
+    watermark_cleared: bool = True
+
+    @field_validator(
+        "spread_factor",
+        "frame_rate_fps",
+        "bits_per_frame",
+        "extraction_window_sec",
+        "scene_duration_sec",
+        "perceptual_vmaf_delta",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("payload_bits", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class TpnAccessControlSpec(BaseModel):
+    embargo_tier: EmbargoSecurityTierEnum = EmbargoSecurityTierEnum.TIER_4_BLACK_SITE_EMBARGO
+    asset_codename: str = "PROJECT-AEGIS"
+    prototype_custody_tag: str = "TPN-TAG-001"
+    air_gapped_vlan: bool = True
+    aes256_gcm_enabled: bool = True
+    fips_140_3_validated: bool = True
+    unauthenticated_public_link: bool = False
+    total_onset_headcount: int = 26
+    nda_signed_count: int = 26
+    faraday_sealed_count: int = 26
+    nda_seal_coverage_pct: float = 100.0
+    tpn_compliance_score: float = 100.0
+
+    @field_validator(
+        "nda_seal_coverage_pct",
+        "tpn_compliance_score",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator(
+        "total_onset_headcount",
+        "nda_signed_count",
+        "faraday_sealed_count",
+        mode="before",
+    )
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class SceneContentSecuritySpec(BaseModel):
+    scene_index: int = Field(default=1, ge=1)
+    sightline_spec: OpticalSightlineSpec = Field(default_factory=OpticalSightlineSpec)
+    watermark_spec: ForensicWatermarkSpec = Field(default_factory=ForensicWatermarkSpec)
+    access_control: TpnAccessControlSpec = Field(default_factory=TpnAccessControlSpec)
+    clearance_status: TpnClearanceStatusEnum = TpnClearanceStatusEnum.CLEARED
+    security_cleared: bool = True
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("scene_index", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class MasterContentSecurityManifest(BaseModel):
+    content_security_token: str = ""
+    project_title: str = ""
+    domain_archetype: str = "tech_hardware"
+    storytelling_mode: str = "Mode A"
+    embargo_tier: EmbargoSecurityTierEnum = EmbargoSecurityTierEnum.TIER_4_BLACK_SITE_EMBARGO
+    min_tpn_compliance_score: float = 100.0
+    min_sightline_gsd_mm: float = 3.75
+    max_wm_extract_sec: float = 2.67
+    max_vmaf_delta: float = 0.15
+    min_nda_seal_coverage_pct: float = 100.0
+    all_sightlines_cleared: bool = True
+    all_watermarks_cleared: bool = True
+    all_access_controls_cleared: bool = True
+    content_security_cleared: bool = True
+    open_security_holds: int = 0
+    clearance_status: TpnClearanceStatusEnum = TpnClearanceStatusEnum.CLEARED
+    violations: List[str] = Field(default_factory=list)
+    scene_specs: List[SceneContentSecuritySpec] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator(
+        "min_tpn_compliance_score",
+        "min_sightline_gsd_mm",
+        "max_wm_extract_sec",
+        "max_vmaf_delta",
+        "min_nda_seal_coverage_pct",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("open_security_holds", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -7995,6 +8372,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("set_construction_spec", "scenic_construction_spec"),
         description="Scene scenic construction platform/flat structural, NFPA 701 fire & stage HVAC thermal-acoustic spec (PM-FEAT-074)"
+    )
+    production_sound_spec: Optional[SceneProductionSoundSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("production_sound_spec", "sound_acoustics_spec"),
+        description="Scene production sound, Sabine-Eyring acoustics, boom-lav phase & BWF roll spec (PM-FEAT-075)"
+    )
+    content_security_spec: Optional[SceneContentSecuritySpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("content_security_spec", "tpn_security_spec"),
+        description="Scene content security, MPA TPN access control, sightline hoarding & forensic watermark spec (PM-FEAT-076)"
     )
 
     @model_validator(mode="before")
@@ -8706,6 +9093,22 @@ class ScenePromptSpec(BaseModel):
     def scenic_construction_spec(self, value: Optional[SceneSetConstructionSpec]) -> None:
         self.set_construction_spec = value
 
+    @property
+    def sound_acoustics_spec(self) -> Optional[SceneProductionSoundSpec]:
+        return self.production_sound_spec
+
+    @sound_acoustics_spec.setter
+    def sound_acoustics_spec(self, value: Optional[SceneProductionSoundSpec]) -> None:
+        self.production_sound_spec = value
+
+    @property
+    def tpn_security_spec(self) -> Optional[SceneContentSecuritySpec]:
+        return self.content_security_spec
+
+    @tpn_security_spec.setter
+    def tpn_security_spec(self, value: Optional[SceneContentSecuritySpec]) -> None:
+        self.content_security_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -8838,6 +9241,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "scenic_construction_spec":
             super().__setattr__("set_construction_spec", value)
+            return
+        if name == "sound_acoustics_spec":
+            super().__setattr__("production_sound_spec", value)
+            return
+        if name == "tpn_security_spec":
+            super().__setattr__("content_security_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -9331,6 +9740,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_set_construction", "set_construction", "scenic_construction_manifest"),
         description="Master Scenic Construction, Structural Platform/Flat Engineering, NFPA 701 Fire-Marshal & Stage HVAC Thermal-Acoustic Manifest (PM-FEAT-074)"
     )
+    master_production_sound: Optional[MasterProductionSoundManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_production_sound", "production_sound", "production_sound_manifest"),
+        description="Master Production Sound, Sabine-Eyring Room Acoustics, Boom-to-Lav Phase Delay & Multi-Track BWF Manifest (PM-FEAT-075)"
+    )
+    master_content_security: Optional[MasterContentSecurityManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_content_security", "content_security", "content_security_manifest", "mpa_tpn_manifest"),
+        description="Master Content Security & MPA TPN Production Security, Forensic Steganography & Telephoto Standoff Hoarding Manifest (PM-FEAT-076)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -9604,6 +10023,11 @@ class MasterProductionBible(BaseModel):
             "grip_crane_manifest": "master_grip_crane",
             "set_construction": "master_set_construction",
             "scenic_construction_manifest": "master_set_construction",
+            "production_sound": "master_production_sound",
+            "production_sound_manifest": "master_production_sound",
+            "content_security": "master_content_security",
+            "content_security_manifest": "master_content_security",
+            "mpa_tpn_manifest": "master_content_security",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -10311,6 +10735,46 @@ class MasterProductionBible(BaseModel):
     def scenic_construction_manifest(self, value: Optional[MasterSetConstructionManifest]) -> None:
         super().__setattr__("master_set_construction", value)
 
+    @property
+    def production_sound(self) -> Optional[MasterProductionSoundManifest]:
+        return self.master_production_sound
+
+    @production_sound.setter
+    def production_sound(self, value: Optional[MasterProductionSoundManifest]) -> None:
+        super().__setattr__("master_production_sound", value)
+
+    @property
+    def production_sound_manifest(self) -> Optional[MasterProductionSoundManifest]:
+        return self.master_production_sound
+
+    @production_sound_manifest.setter
+    def production_sound_manifest(self, value: Optional[MasterProductionSoundManifest]) -> None:
+        super().__setattr__("master_production_sound", value)
+
+    @property
+    def content_security(self) -> Optional[MasterContentSecurityManifest]:
+        return self.master_content_security
+
+    @content_security.setter
+    def content_security(self, value: Optional[MasterContentSecurityManifest]) -> None:
+        super().__setattr__("master_content_security", value)
+
+    @property
+    def content_security_manifest(self) -> Optional[MasterContentSecurityManifest]:
+        return self.master_content_security
+
+    @content_security_manifest.setter
+    def content_security_manifest(self, value: Optional[MasterContentSecurityManifest]) -> None:
+        super().__setattr__("master_content_security", value)
+
+    @property
+    def mpa_tpn_manifest(self) -> Optional[MasterContentSecurityManifest]:
+        return self.master_content_security
+
+    @mpa_tpn_manifest.setter
+    def mpa_tpn_manifest(self, value: Optional[MasterContentSecurityManifest]) -> None:
+        super().__setattr__("master_content_security", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -10392,6 +10856,8 @@ class AuditResult(BaseModel):
     video_village_compliant: bool = True
     grip_crane_compliant: bool = True
     set_construction_compliant: bool = True
+    production_sound_compliant: bool = True
+    content_security_compliant: bool = True
     pii_spi_compliant: bool = True
 
     @property
@@ -10441,6 +10907,12 @@ class AuditResult(BaseModel):
             },
             "set_construction_compliant": {
                 "passed": self.set_construction_compliant,
+            },
+            "production_sound_compliant": {
+                "passed": self.production_sound_compliant,
+            },
+            "content_security_compliant": {
+                "passed": self.content_security_compliant,
             },
             "pii_spi_compliant": {
                 "passed": self.pii_spi_compliant,
@@ -11167,7 +11639,7 @@ __all__ = [
     "ReferenceMonitorSpec",
     "SceneVideoVillageSpec",
     "MasterVideoVillageManifest",
-    # Shared CSV formula-injection neutralization utility (v2.37.0)
+    # Shared CSV formula-injection neutralization utility (v2.38.0)
     "neutralize_csv_cell",
     # PM-FEAT-073: Precision Grip, Telescoping Crane (Technocrane), Dolly Track & Stabilized Remote Head Structural Physics Engine
     "GripSupportSystemEnum",
@@ -11187,6 +11659,24 @@ __all__ = [
     "StageHvacThermalSpec",
     "SceneSetConstructionSpec",
     "MasterSetConstructionManifest",
+    # PM-FEAT-075: Production Sound, Sabine-Eyring Room Acoustics, Boom-to-Lav Phase Delay & Multi-Track BWF Engine
+    "MicPolarPatternEnum",
+    "SoundRecorderFormatEnum",
+    "ProductionSoundClearanceEnum",
+    "RoomAcousticsSpec",
+    "BoomLavPhaseSpec",
+    "SoundRollBwfSpec",
+    "SceneProductionSoundSpec",
+    "MasterProductionSoundManifest",
+    # PM-FEAT-076: Content Security & MPA TPN Production Security, Forensic Steganography & Telephoto Standoff Hoarding Engine
+    "EmbargoSecurityTierEnum",
+    "WatermarkMethodEnum",
+    "TpnClearanceStatusEnum",
+    "OpticalSightlineSpec",
+    "ForensicWatermarkSpec",
+    "TpnAccessControlSpec",
+    "SceneContentSecuritySpec",
+    "MasterContentSecurityManifest",
     "load_bible_from_json",
 ]
 

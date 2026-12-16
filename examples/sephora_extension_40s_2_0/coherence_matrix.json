@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 45,
+      "marker_count": 47,
       "total_frames_24fps": 960
     },
     {
@@ -451,12 +451,36 @@
       "expected_bound": "set_construction_cleared=True, L/d>=480(B)/360(A), SF>=3.0(B)/2.5(A), NFPA 701 Class-A & lane>=1.22m, HVAC>=1.15x TR, noise<=26dBA(B)/32dBA(A)",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF",
+      "pair": "production_sound_vs_acoustics_hvac_rf",
+      "status": "pass",
+      "source_spec": "master_production_sound (PM-FEAT-075)",
+      "target_spec": "master_set_construction / master_rf_spectrum / master_audio_turnover",
+      "delta_summary": "Production sound acoustics, RT60, dialogue SNR, composite noise floor & boom/lav phase aligned with HVAC, RF & audio turnover",
+      "measured_value": "cleared=True, rt60=0.498s, snr=40.9dB, noise=25.5dBA, phase=0.000ms",
+      "expected_bound": "production_sound_cleared=True, Mode A (RT60<=0.85s, D/R>=0.0dB, Noise<=38.0dBA, SNR>=24.0dB, Phase<=1.50ms) / Mode B (RT60<=0.65s, D/R>=3.0dB, Noise<=34.0dBA, SNR>=28.0dB, Phase<=0.50ms), ADR<=52.0dBA",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA",
+      "pair": "content_security_vs_tpn_crew_video_c2pa",
+      "status": "pass",
+      "source_spec": "master_content_security (PM-FEAT-076)",
+      "target_spec": "master_crew_payroll_comms / master_video_village / master_c2pa_provenance",
+      "delta_summary": "MPA TPN content security, optical sightlines, forensic watermarking & access custody aligned with crew, video village & C2PA",
+      "measured_value": "cleared=True, tpn=100.0, gsd=2.82mm, wm=1.33s, nda=100.0%",
+      "expected_bound": "content_security_cleared=True, Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), WM<=3.0s, NDA=100.0%, no unencrypted proxies",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "929d04234c0dc790261bf31473fa8463e0ccede08ae26f5eeca93ff5d3277249",
+  "otio_sha256": "58a220b3d83ac21adb2f87f11ceabb234e2ac6e0dfa32707e7f0e1c649895dba",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=929d04234c0d][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=58a220b3d83a][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

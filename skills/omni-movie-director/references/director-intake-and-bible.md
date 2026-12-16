@@ -1,4 +1,4 @@
-# Director's Intake Protocol & Master Production Bible Specification (`v2.32.0`)
+# Director's Intake Protocol & Master Production Bible Specification (`v2.38.0`)
 
 This reference contains the complete Intake Rubric, conversational heuristics, commercial archetypes, department manifest contracts, Pydantic v2 schemas, and JSON serialization format for the **Master Production Bible SSOT (Single Source of Truth)**.
 
@@ -34,7 +34,7 @@ When initiating a project from a user prompt, script excerpt, brand PDF, or URL,
 
 ## 2. The 6 Calibrated Commercial Domain Archetypes
 
-In `v2.32.0`, intake classification deterministically maps creative briefs into one of six calibrated commercial domain archetypes (`CommercialDomain` / `DomainArchetype`):
+In `v2.38.0`, intake classification deterministically maps creative briefs into one of six calibrated commercial domain archetypes (`CommercialDomain` / `DomainArchetype`):
 
 | Domain Archetype | Visual & Lighting Signature | Physical / Camera Behavior | Auditory Style |
 | :--- | :--- | :--- | :--- |
@@ -47,9 +47,9 @@ In `v2.32.0`, intake classification deterministically maps creative briefs into 
 
 ---
 
-## 3. Department Manifest Contracts (`MasterProductionBible` v2.32.0)
+## 3. Department Manifest Contracts (`MasterProductionBible` v2.38.0)
 
-In addition to core character, environment, camera, and sonic blueprints, `MasterProductionBible` orchestrates specialized modern department manifest contracts across **64 shipped PM capabilities**:
+In addition to core character, environment, camera, and sonic blueprints, `MasterProductionBible` orchestrates specialized modern department manifest contracts across **76 shipped PM capabilities** (`PM-FEAT-001` through `PM-FEAT-076`):
 
 ### 3.1 Modern Department Manifest Summary
 
@@ -59,8 +59,10 @@ In addition to core character, environment, camera, and sonic blueprints, `Maste
 - **`master_attention_saliency` (`MasterAttentionSaliencyManifest`)**: Creative attention heatmaps, First-3s Hook (`00:00:00:00–00:00:03:00`) & YouTube ABCD retention metrics, foveal gaze 9:16 safe-zone locks (`x ∈ [0.28, 0.72]`, `y ∈ [0.14, 0.76]`), Mode A ($\le 0.45$) / Mode B ($\le 0.25$) saccade caps, and cognitive clutter index ($\le 68.0$).
 - **`master_product_packshot` (`MasterProductPackshotManifest`)**: Hero SKU CAD millimeter scale, label OCR legibility constraints, PBR dielectric/specular shader parameters, and multi-angle orthographic packaging.
 - **`master_production_finance` (`MasterProductionFinanceManifest`)**: Commercial 50/25/25 cashflow milestone billings, PO line-item encumbrances, qualified regional film tax-incentive rebates, and union fringe calculations.
-- **`master_otio_coherence` (`MasterOtioCoherenceManifest`)**: OpenTimelineIO 7-track timeline model with 23 cross-department mathematical and spatial reconciliation checks (`CHK-01` through `CHK-23`).
-- **`master_archive_vault` (`MasterArchiveVaultManifest`)**: RFC 8493 BagIt archive packaging with 242 registered production artifacts, SHA-256 manifests, 214 zero-leak telemetry `SAFE_KEYS`, and agency delivery handoff protocols.
+- **`master_production_sound` (`MasterProductionSoundManifest`, `PM-FEAT-075`)**: Production sound mixing, room acoustics ($RT_{60}$, critical distance $D_c$), boom vs. lav comb-filter phase cancellation physics, and BWF iXML sound-roll metadata engine.
+- **`master_content_security_tpn` (`MasterContentSecurityTpnManifest`, `PM-FEAT-076`)**: MPA Trusted Partner Network (TPN) perimeter security, forensic invisible watermarking, prototype physical embargo chain of custody, and optical sightline audit engine.
+- **`master_otio_coherence` (`MasterOtioCoherenceManifest`)**: OpenTimelineIO 7-track timeline model with 35 cross-department mathematical and spatial reconciliation checks (`CHK-01` through `CHK-35`).
+- **`master_archive_vault` (`MasterArchiveVaultManifest`)**: RFC 8493 BagIt archive packaging with 290 registered production artifacts, SHA-256 manifests, 296 zero-leak telemetry `SAFE_KEYS`, and agency delivery handoff protocols.
 - **`master_c2pa_provenance` & `master_rights_claims`**: Cryptographic C2PA Content Credentials v2.1, AI generation disclosures, talent likeness consent forms, and legal disclaimer supers.
 - **`master_dco_matrix` (`MasterDcoCampaignMatrixManifest`)**: Dynamic Creative Optimization multi-variant campaign matrices with compute deduplication across aspect ratios and localized territories.
 - **`master_brand_revision` (`MasterBrandRevisionManifest`)**: Brand safety guardrails, CIELAB $\Delta E < 2.0$ color fidelity locks, and non-destructive client revision patch pipelines.
@@ -77,7 +79,7 @@ To prevent numerical corruption across financial, optical, and physics calculati
 
 ## 4. Audit-Plane vs. Inference-Plane Token Separation (`compile_clean_omni_prompt()`)
 
-A core innovation in `v2.32.0` is the strict architectural separation between **Audit-Plane Metadata** and **Inference-Plane Natural Language**:
+A core innovation in `v2.38.0` is the strict architectural separation between **Audit-Plane Metadata** and **Inference-Plane Natural Language**:
 
 ```
 [Master Production Bible & Department Manifests]
@@ -113,7 +115,7 @@ The function `compile_clean_omni_prompt(prose: str) -> str` guarantees that whil
 
 ```python
 """
-Master Production Bible (SSOT v2.32.0) Core Data Contracts.
+Master Production Bible (SSOT v2.38.0) Core Data Contracts.
 Built with Pydantic v2.10+.
 """
 

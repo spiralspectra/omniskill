@@ -5631,6 +5631,254 @@ def audit_omni_scene_prompt(
     else:
         details["set_construction_compliant"] = True
 
+    # Production Sound, Room Acoustics & Boom/Lav Phase (PM-FEAT-075)
+    ps_scene = (
+        (getattr(scene, "production_sound_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("production_sound_spec")
+        or kwargs.get("sound_spec")
+    )
+    ps_master = (
+        getattr(bible_ctx, "master_production_sound", None) if bible_ctx else None
+    ) or kwargs.get("master_production_sound")
+    ps_matches = list(re.finditer(r"\[PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    ps_errors: List[str] = []
+
+    if ps_scene is not None or ps_master is not None:
+        from omni_director.schemas import ProductionSoundClearanceEnum
+        from omni_director.tools.production_sound_acoustics import (
+            MODE_A_MAX_NOISE_FLOOR_DBA,
+            MODE_A_MAX_PHASE_DELAY_MS,
+            MODE_A_MAX_RT60_SEC,
+            MODE_A_MIN_DIALOGUE_SNR_DB,
+            MODE_A_MIN_DR_RATIO_DB,
+            MODE_B_MAX_NOISE_FLOOR_DBA,
+            MODE_B_MAX_PHASE_DELAY_MS,
+            MODE_B_MAX_RT60_SEC,
+            MODE_B_MIN_DIALOGUE_SNR_DB,
+            MODE_B_MIN_DR_RATIO_DB,
+            audit_production_sound_scene,
+        )
+
+        if ps_scene is not None:
+            ps_sc_status = getattr(ps_scene, "clearance_status", ProductionSoundClearanceEnum.CLEARED)
+            if getattr(ps_sc_status, "value", str(ps_sc_status)).lower() != "cleared":
+                ps_errors.append(
+                    f"Scene production sound clearance status is '{getattr(ps_sc_status, 'value', ps_sc_status)}'."
+                )
+            ps_ok, ps_viols, ps_status = audit_production_sound_scene(
+                ps_scene.model_copy(deep=True), is_mode_b=_audit_mode_b, bible=bible_ctx
+            )
+            if not ps_ok:
+                for v_msg in ps_viols:
+                    if v_msg not in ps_errors:
+                        ps_errors.append(v_msg)
+            if ps_status == ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD or "ACOUSTIC_ADR_MANDATORY_HOLD" in str(getattr(ps_sc_status, "value", ps_sc_status)):
+                if "Non-healable ACOUSTIC_ADR_MANDATORY_HOLD: composite noise floor exceeds 52.0 dBA without ADR signoff." not in ps_errors:
+                    ps_errors.append("Non-healable ACOUSTIC_ADR_MANDATORY_HOLD: composite noise floor exceeds 52.0 dBA without ADR signoff.")
+
+        if ps_master is not None:
+            ps_m_status = getattr(ps_master, "clearance_status", ProductionSoundClearanceEnum.CLEARED)
+            ps_holds, ok_ps_holds = _v235_safe_int(getattr(ps_master, "open_sound_holds", 0), 99)
+            if (
+                getattr(ps_m_status, "value", str(ps_m_status)).lower() != "cleared"
+                or not bool(getattr(ps_master, "production_sound_cleared", True))
+                or not bool(getattr(ps_master, "all_rt60_cleared", True))
+                or not bool(getattr(ps_master, "all_snr_cleared", True))
+                or not bool(getattr(ps_master, "all_phase_cleared", True))
+                or not ok_ps_holds
+                or ps_holds != 0
+            ):
+                ps_errors.append("Master production sound manifest has open holds or is not cleared.")
+
+            ps_max_rt60_lim = MODE_B_MAX_RT60_SEC if _audit_mode_b else MODE_A_MAX_RT60_SEC
+            ps_min_dr_lim = MODE_B_MIN_DR_RATIO_DB if _audit_mode_b else MODE_A_MIN_DR_RATIO_DB
+            ps_max_noise_lim = MODE_B_MAX_NOISE_FLOOR_DBA if _audit_mode_b else MODE_A_MAX_NOISE_FLOOR_DBA
+            ps_min_snr_lim = MODE_B_MIN_DIALOGUE_SNR_DB if _audit_mode_b else MODE_A_MIN_DIALOGUE_SNR_DB
+            ps_max_phase_lim = MODE_B_MAX_PHASE_DELAY_MS if _audit_mode_b else MODE_A_MAX_PHASE_DELAY_MS
+
+            m_rt60, ok_rt60 = _v235_safe_float(getattr(ps_master, "max_rt60_sec", None), 99.0)
+            m_dr, ok_dr = _v235_safe_float(getattr(ps_master, "min_dr_ratio_db", None), -99.0)
+            m_noise, ok_noise = _v235_safe_float(getattr(ps_master, "max_noise_floor_dba", None), 99.0)
+            m_snr, ok_snr = _v235_safe_float(getattr(ps_master, "min_dialogue_snr_db", None), -99.0)
+            m_phase, ok_phase = _v235_safe_float(getattr(ps_master, "max_phase_delay_ms", None), 99.0)
+
+            if not ok_rt60 or m_rt60 > ps_max_rt60_lim:
+                ps_errors.append(f"Master production sound max_rt60_sec ({m_rt60:.3f}s) exceeds {ps_max_rt60_lim:.2f}s.")
+            if not ok_dr or m_dr < ps_min_dr_lim:
+                ps_errors.append(f"Master production sound min_dr_ratio_db ({m_dr:.2f}dB) below {ps_min_dr_lim:.1f}dB.")
+            if not ok_noise or m_noise > ps_max_noise_lim:
+                ps_errors.append(f"Master production sound max_noise_floor_dba ({m_noise:.2f}dBA) exceeds {ps_max_noise_lim:.1f}dBA.")
+            if not ok_snr or m_snr < ps_min_snr_lim:
+                ps_errors.append(f"Master production sound min_dialogue_snr_db ({m_snr:.2f}dB) below {ps_min_snr_lim:.1f}dB.")
+            if not ok_phase or m_phase > ps_max_phase_lim:
+                ps_errors.append(f"Master production sound max_phase_delay_ms ({m_phase:.3f}ms) exceeds {ps_max_phase_lim:.2f}ms.")
+
+            m_ps_specs = list(getattr(ps_master, "scene_specs", None) or [])
+            if not m_ps_specs:
+                ps_errors.append("Master production sound manifest has empty scene_specs (fail-closed).")
+                errors.append("Master production sound manifest has empty scene_specs (fail-closed).")
+            else:
+                for m_ps_item in m_ps_specs:
+                    if ps_scene is not None and m_ps_item is ps_scene:
+                        continue
+                    m_ok, m_viols, m_status = audit_production_sound_scene(
+                        m_ps_item.model_copy(deep=True), is_mode_b=_audit_mode_b, bible=bible_ctx
+                    )
+                    if not m_ok:
+                        for v_msg in m_viols:
+                            if v_msg not in ps_errors:
+                                ps_errors.append(v_msg)
+                    if m_status == ProductionSoundClearanceEnum.ACOUSTIC_ADR_MANDATORY_HOLD:
+                        if "Non-healable ACOUSTIC_ADR_MANDATORY_HOLD in master scene_specs." not in ps_errors:
+                            ps_errors.append("Non-healable ACOUSTIC_ADR_MANDATORY_HOLD in master scene_specs.")
+
+    has_leaked_ps = bool(ps_matches)
+    if ps_errors or has_leaked_ps:
+        details["production_sound_compliant"] = False
+        if ps_errors:
+            warnings.append(f"Production Sound Warning: {' '.join(ps_errors)}")
+        if has_leaked_ps:
+            errors.append("Prompt contains raw leaked [PRODUCTION_SOUND: ...] telemetry token in prose.")
+    else:
+        details["production_sound_compliant"] = True
+
+    # MPA TPN Content Security, Forensic Watermarking & Optical Sightlines (PM-FEAT-076)
+    cs_scene = (
+        (getattr(scene, "content_security_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("content_security_spec")
+        or kwargs.get("security_spec")
+    )
+    cs_master = (
+        getattr(bible_ctx, "master_content_security", None) if bible_ctx else None
+    ) or kwargs.get("master_content_security")
+    cs_matches = list(re.finditer(r"\[CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?[^\]]*\]", prompt, re.IGNORECASE))
+    cs_errors: List[str] = []
+
+    if cs_scene is not None or cs_master is not None:
+        from omni_director.schemas import TpnClearanceStatusEnum
+        from omni_director.tools.content_security_tpn import (
+            HIGH_EMBARGO_TIERS,
+            MAX_WM_EXTRACT_WINDOW_SEC,
+            MODE_A_MAX_VMAF_DELTA,
+            MODE_A_MIN_SIGHTLINE_GSD_MM,
+            MODE_A_MIN_TPN_SCORE,
+            MODE_B_MAX_VMAF_DELTA,
+            MODE_B_MIN_SIGHTLINE_GSD_MM,
+            MODE_B_MIN_TPN_SCORE,
+            _parse_strict_bool,
+            audit_content_security_scene,
+        )
+
+        if cs_scene is not None:
+            cs_sc_status = getattr(cs_scene, "clearance_status", TpnClearanceStatusEnum.CLEARED)
+            if getattr(cs_sc_status, "value", str(cs_sc_status)).lower() != "cleared":
+                cs_errors.append(
+                    f"Scene content security clearance status is '{getattr(cs_sc_status, 'value', cs_sc_status)}'."
+                )
+            cs_ok, cs_viols, cs_status = audit_content_security_scene(
+                cs_scene.model_copy(deep=True), is_mode_b=_audit_mode_b, bible=bible_ctx
+            )
+            if not cs_ok:
+                for v_msg in cs_viols:
+                    if v_msg not in cs_errors:
+                        cs_errors.append(v_msg)
+            if cs_status in (
+                TpnClearanceStatusEnum.TPN_UNENCRYPTED_PROXY_HOLD,
+                TpnClearanceStatusEnum.EMBARGO_NDA_COVERAGE_HOLD,
+                TpnClearanceStatusEnum.TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD,
+            ):
+                cs_errors.append(f"Non-healable content security hold: {getattr(cs_status, 'value', cs_status)}")
+
+        if cs_master is not None:
+            cs_m_status = getattr(cs_master, "clearance_status", TpnClearanceStatusEnum.CLEARED)
+            cs_holds, ok_cs_holds = _v235_safe_int(getattr(cs_master, "open_security_holds", 0), 99)
+            if (
+                getattr(cs_m_status, "value", str(cs_m_status)).lower() != "cleared"
+                or not bool(getattr(cs_master, "content_security_cleared", True))
+                or not bool(getattr(cs_master, "all_sightlines_cleared", True))
+                or not bool(getattr(cs_master, "all_watermarks_cleared", True))
+                or not bool(getattr(cs_master, "all_access_controls_cleared", True))
+                or not ok_cs_holds
+                or cs_holds != 0
+            ):
+                cs_errors.append("Master content security manifest has open holds or is not cleared.")
+
+            cs_min_tpn_lim = MODE_B_MIN_TPN_SCORE if _audit_mode_b else MODE_A_MIN_TPN_SCORE
+            cs_min_gsd_lim = MODE_B_MIN_SIGHTLINE_GSD_MM if _audit_mode_b else MODE_A_MIN_SIGHTLINE_GSD_MM
+            cs_max_vmaf_lim = MODE_B_MAX_VMAF_DELTA if _audit_mode_b else MODE_A_MAX_VMAF_DELTA
+
+            m_tpn, ok_tpn = _v235_safe_float(getattr(cs_master, "min_tpn_compliance_score", None), 0.0)
+            m_gsd, ok_gsd = _v235_safe_float(getattr(cs_master, "min_sightline_gsd_mm", None), 0.0)
+            m_vmaf, ok_vmaf = _v235_safe_float(getattr(cs_master, "max_vmaf_delta", None), 99.0)
+            m_wm_ext, ok_wm_ext = _v235_safe_float(getattr(cs_master, "max_wm_extract_sec", None), 99.0)
+            m_nda, ok_nda = _v235_safe_float(getattr(cs_master, "min_nda_seal_coverage_pct", None), 0.0)
+
+            m_cs_specs = list(getattr(cs_master, "scene_specs", None) or [])
+            m_tier = getattr(cs_master, "embargo_tier", None)
+            m_is_high = (
+                m_tier in HIGH_EMBARGO_TIERS
+                or str(getattr(m_tier, "value", m_tier)).lower() in {"tier_3_prototype_vault", "tier_4_black_site_embargo"}
+                or any(
+                    getattr(getattr(s, "access_control", None), "embargo_tier", None) in HIGH_EMBARGO_TIERS
+                    or str(getattr(getattr(getattr(s, "access_control", None), "embargo_tier", None), "value", "")).lower() in {"tier_3_prototype_vault", "tier_4_black_site_embargo"}
+                    for s in m_cs_specs
+                )
+                or (
+                    cs_scene is not None and (
+                        getattr(getattr(cs_scene, "access_control", None), "embargo_tier", None) in HIGH_EMBARGO_TIERS
+                        or str(getattr(getattr(getattr(cs_scene, "access_control", None), "embargo_tier", None), "value", "")).lower() in {"tier_3_prototype_vault", "tier_4_black_site_embargo"}
+                    )
+                )
+            )
+            has_outdoor = any(
+                not _parse_strict_bool(getattr(getattr(s, "sightline_spec", None) or getattr(s, "optical_sightlines", None), "indoor_blackout_stage", True), default=True)
+                for s in m_cs_specs
+            ) or (
+                cs_scene is not None and not _parse_strict_bool(getattr(getattr(cs_scene, "sightline_spec", None) or getattr(cs_scene, "optical_sightlines", None), "indoor_blackout_stage", True), default=True)
+            )
+
+            if not ok_tpn or m_tpn < cs_min_tpn_lim:
+                cs_errors.append(f"Master content security min_tpn_compliance_score ({m_tpn:.1f}) below {cs_min_tpn_lim:.1f}.")
+            if m_is_high and has_outdoor and (not ok_gsd or m_gsd < cs_min_gsd_lim):
+                cs_errors.append(f"Master content security min_sightline_gsd_mm ({m_gsd:.2f}mm/px) below {cs_min_gsd_lim:.1f}mm/px.")
+            if not ok_vmaf or m_vmaf > cs_max_vmaf_lim:
+                cs_errors.append(f"Master content security max_vmaf_delta ({m_vmaf:.2f}) exceeds {cs_max_vmaf_lim:.2f}.")
+            if not ok_wm_ext or m_wm_ext > MAX_WM_EXTRACT_WINDOW_SEC:
+                cs_errors.append(f"Master content security max_wm_extract_sec ({m_wm_ext:.2f}s) exceeds {MAX_WM_EXTRACT_WINDOW_SEC:.1f}s.")
+            if m_is_high and (not ok_nda or m_nda < 100.0):
+                cs_errors.append(f"Master content security min_nda_seal_coverage_pct ({m_nda:.1f}%) below 100.0%.")
+
+            if not m_cs_specs:
+                cs_errors.append("Master content security manifest has empty scene_specs (fail-closed).")
+                errors.append("Master content security manifest has empty scene_specs (fail-closed).")
+            else:
+                for m_cs_item in m_cs_specs:
+                    if cs_scene is not None and m_cs_item is cs_scene:
+                        continue
+                    m_ok, m_viols, m_status = audit_content_security_scene(
+                        m_cs_item.model_copy(deep=True), is_mode_b=_audit_mode_b, bible=bible_ctx
+                    )
+                    if not m_ok:
+                        for v_msg in m_viols:
+                            if v_msg not in cs_errors:
+                                cs_errors.append(v_msg)
+                    if m_status in (
+                        TpnClearanceStatusEnum.TPN_UNENCRYPTED_PROXY_HOLD,
+                        TpnClearanceStatusEnum.EMBARGO_NDA_COVERAGE_HOLD,
+                        TpnClearanceStatusEnum.TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD,
+                    ):
+                        cs_errors.append(f"Non-healable content security hold in master scene_specs: {getattr(m_status, 'value', m_status)}")
+
+    has_leaked_cs = bool(cs_matches)
+    if cs_errors or has_leaked_cs:
+        details["content_security_compliant"] = False
+        if cs_errors:
+            warnings.append(f"Content Security Warning: {' '.join(cs_errors)}")
+        if has_leaked_cs:
+            errors.append("Prompt contains raw leaked [CONTENT_SECURITY: ...] telemetry token in prose.")
+    else:
+        details["content_security_compliant"] = True
+
     # PII / SPI Redaction Compliance Check
     _, pii_detected = redact_pii_spi(prompt)
     if pii_detected:
@@ -6068,6 +6316,8 @@ def audit_omni_scene_prompt(
         video_village_compliant=bool(details.get("video_village_compliant", True)),
         grip_crane_compliant=bool(details.get("grip_crane_compliant", True)),
         set_construction_compliant=bool(details.get("set_construction_compliant", True)),
+        production_sound_compliant=bool(details.get("production_sound_compliant", True)),
+        content_security_compliant=bool(details.get("content_security_compliant", True)),
         pii_spi_compliant=bool(details.get("pii_spi_compliant", True)),
     )
 
@@ -7002,6 +7252,8 @@ def heal_omni_scene_prompt(
     needs_video_village_injection = bool(not getattr(current_audit, "video_village_compliant", True))
     needs_grip_crane_injection = bool(not getattr(current_audit, "grip_crane_compliant", True))
     needs_set_construction_injection = bool(not getattr(current_audit, "set_construction_compliant", True))
+    needs_production_sound_injection = bool(not getattr(current_audit, "production_sound_compliant", True))
+    needs_content_security_injection = bool(not getattr(current_audit, "content_security_compliant", True))
     needs_pii_redaction = bool(not getattr(current_audit, "pii_spi_compliant", True))
 
     if (
@@ -7061,6 +7313,8 @@ def heal_omni_scene_prompt(
         and not needs_video_village_injection
         and not needs_grip_crane_injection
         and not needs_set_construction_injection
+        and not needs_production_sound_injection
+        and not needs_content_security_injection
         and not needs_pii_redaction
     ):
         if current_audit.details is None:
@@ -11984,6 +12238,102 @@ def heal_omni_scene_prompt(
                     if "healed_set_construction_spec" not in applied_patches:
                         applied_patches.append("healed_set_construction_spec")
 
+        # Heal PM-FEAT-075 scene production sound & acoustics
+        # NEVER fabricates adr_fallback_signed_off=True or overrides noise > 52 dBA (ACOUSTIC_ADR_MANDATORY_HOLD stays fail-closed)!
+        if not getattr(current_audit, "production_sound_compliant", True):
+            if re.search(r"\[PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?[^\]]*\]", working_prompt, re.IGNORECASE):
+                working_prompt = re.sub(
+                    r"\s*\[PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+                ).strip()
+                if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                    target_to_audit.omni_prose_prompt = working_prompt
+                else:
+                    target_to_audit = working_prompt
+                if "stripped_leaked_production_sound_token" not in applied_patches:
+                    applied_patches.append("stripped_leaked_production_sound_token")
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                _sc_ps = getattr(target_to_audit, "production_sound_spec", None)
+                if _sc_ps is not None:
+                    from omni_director.tools.production_sound_acoustics import (
+                        compile_production_sound_manifest,
+                        evaluate_scene_production_sound,
+                        heal_production_sound_spec,
+                    )
+
+                    _b_ctx_ps = kwargs.get("bible")
+                    _heal_mode_b_ps = (
+                        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        or (
+                            _b_ctx_ps is not None
+                            and getattr(_b_ctx_ps, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        )
+                        or bool(
+                            re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                        )
+                    )
+                    _healed_ps = heal_production_sound_spec(_sc_ps, is_mode_b=_heal_mode_b_ps)
+                    evaluate_scene_production_sound(_healed_ps, is_mode_b=_heal_mode_b_ps, bible=_b_ctx_ps)
+                    target_to_audit.production_sound_spec = _healed_ps
+                    if _b_ctx_ps is not None:
+                        try:
+                            _t_ps_idx = int(getattr(target_to_audit, "scene_index", None) or _healed_ps.scene_index or 1)
+                            for _b_sc_p in list(getattr(_b_ctx_ps, "scenes", None) or []):
+                                if int(getattr(_b_sc_p, "scene_index", 0) or 0) == _t_ps_idx:
+                                    _b_sc_p.production_sound_spec = _healed_ps
+                            _b_ctx_ps.master_production_sound = compile_production_sound_manifest(_b_ctx_ps)
+                        except Exception:
+                            pass
+                    if "healed_production_sound_spec" not in applied_patches:
+                        applied_patches.append("healed_production_sound_spec")
+
+        # Heal PM-FEAT-076 scene MPA TPN content security
+        # NEVER overrides any of the 3 non-healable TPN holds: TPN_UNENCRYPTED_PROXY_HOLD, EMBARGO_NDA_COVERAGE_HOLD, TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD!
+        if not getattr(current_audit, "content_security_compliant", True):
+            if re.search(r"\[CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?[^\]]*\]", working_prompt, re.IGNORECASE):
+                working_prompt = re.sub(
+                    r"\s*\[CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?[^\]]*\]\.?", "", working_prompt, flags=re.IGNORECASE
+                ).strip()
+                if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                    target_to_audit.omni_prose_prompt = working_prompt
+                else:
+                    target_to_audit = working_prompt
+                if "stripped_leaked_content_security_token" not in applied_patches:
+                    applied_patches.append("stripped_leaked_content_security_token")
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                _sc_cs = getattr(target_to_audit, "content_security_spec", None)
+                if _sc_cs is not None:
+                    from omni_director.tools.content_security_tpn import (
+                        compile_content_security_manifest,
+                        evaluate_scene_content_security,
+                        heal_content_security_spec,
+                    )
+
+                    _b_ctx_cs = kwargs.get("bible")
+                    _heal_mode_b_cs = (
+                        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        or (
+                            _b_ctx_cs is not None
+                            and getattr(_b_ctx_cs, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        )
+                        or bool(
+                            re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                        )
+                    )
+                    _healed_cs = heal_content_security_spec(_sc_cs, is_mode_b=_heal_mode_b_cs, bible=_b_ctx_cs)
+                    evaluate_scene_content_security(_healed_cs, is_mode_b=_heal_mode_b_cs, bible=_b_ctx_cs)
+                    target_to_audit.content_security_spec = _healed_cs
+                    if _b_ctx_cs is not None:
+                        try:
+                            _t_cs_idx = int(getattr(target_to_audit, "scene_index", None) or _healed_cs.scene_index or 1)
+                            for _b_sc_c in list(getattr(_b_ctx_cs, "scenes", None) or []):
+                                if int(getattr(_b_sc_c, "scene_index", 0) or 0) == _t_cs_idx:
+                                    _b_sc_c.content_security_spec = _healed_cs
+                            _b_ctx_cs.master_content_security = compile_content_security_manifest(_b_ctx_cs)
+                        except Exception:
+                            pass
+                    if "healed_content_security_spec" not in applied_patches:
+                        applied_patches.append("healed_content_security_spec")
+
         # Redact any unredacted PII/SPI before re-auditing
         redacted_p, pii_items = redact_pii_spi(working_prompt)
         if pii_items:
@@ -12312,6 +12662,26 @@ def heal_omni_scene_prompt(
         needs_set_construction_still = bool(
             not getattr(current_audit, "set_construction_compliant", True) and not _sc_nfpa_hold_still
         )
+        _ps_adr_hold_still = bool(
+            is_spec
+            and isinstance(target_to_audit, ScenePromptSpec)
+            and getattr(target_to_audit, "production_sound_spec", None) is not None
+            and str(getattr(getattr(target_to_audit.production_sound_spec, "clearance_status", None), "value", "")).lower()
+            == "acoustic_adr_mandatory_hold"
+        )
+        needs_production_sound_still = bool(
+            not getattr(current_audit, "production_sound_compliant", True) and not _ps_adr_hold_still
+        )
+        _cs_tpn_hold_still = bool(
+            is_spec
+            and isinstance(target_to_audit, ScenePromptSpec)
+            and getattr(target_to_audit, "content_security_spec", None) is not None
+            and str(getattr(getattr(target_to_audit.content_security_spec, "clearance_status", None), "value", "")).lower()
+            in ("tpn_unencrypted_proxy_hold", "embargo_nda_coverage_hold", "telephoto_sightline_exposure_hold")
+        )
+        needs_content_security_still = bool(
+            not getattr(current_audit, "content_security_compliant", True) and not _cs_tpn_hold_still
+        )
         needs_pii_redaction_still = bool(not getattr(current_audit, "pii_spi_compliant", True))
         
         if (
@@ -12374,6 +12744,8 @@ def heal_omni_scene_prompt(
             and not needs_video_village_still
             and not needs_grip_crane_still
             and not needs_set_construction_still
+            and not needs_production_sound_still
+            and not needs_content_security_still
             and not needs_pii_redaction_still
         ):
             break
@@ -12470,7 +12842,19 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"HIGH[-_ ]SPEED[-_ ]TABLETOP(?:[-_ ]MASTER)?|"
     r"VIDEO[-_ ]VILLAGE(?:[-_ ]MASTER)?|"
     r"GRIP[-_ ]CRANE(?:[-_ ]MASTER)?|"
-    r"SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?|"
+    r"PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?|"
+    r"CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    re.IGNORECASE,
+)
+
+_LEAKED_DOMAIN_TOKEN_RE = re.compile(
+    r"\s*\[(?:"
+    r"PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?|"
+    r"CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?|"
+    r"GRIP[-_ ]CRANE(?:[-_ ]MASTER)?|"
+    r"SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?"
+    r")[^\]]*\]\.?",
     re.IGNORECASE,
 )
 
@@ -12480,8 +12864,10 @@ def compile_clean_omni_prompt(prose: str) -> str:
     if not prose:
         return ""
     cleaned = _MACHINE_TELEMETRY_TOKEN_RE.sub("", prose)
+    cleaned = _LEAKED_DOMAIN_TOKEN_RE.sub("", cleaned)
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
     return cleaned
 
 
 audit_omni_prompt = audit_omni_scene_prompt
+heal_omni_prompt = heal_omni_scene_prompt

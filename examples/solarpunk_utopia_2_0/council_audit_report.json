@@ -1,7 +1,7 @@
 {
-  "version": "2.37.0",
+  "version": "2.38.0",
   "project_title": "Solarpunk Architectural Sanctuary Featur",
-  "timestamp": "2026-12-15T11:45:01.214256+00:00",
+  "timestamp": "2026-12-16T12:43:57.470492+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -932,6 +932,36 @@
         },
         {
           "severity": "info",
+          "category": "production_sound_delivery",
+          "message": "Production Sound & Room Acoustics deliverables verified on disk: production_sound_manifest.json, boom_lav_acoustic_matrix.csv, bwf_ixml_sound_report.xml, production_sound_mixer_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "production_sound_artifacts": [
+              "production_sound_manifest.json",
+              "boom_lav_acoustic_matrix.csv",
+              "bwf_ixml_sound_report.xml",
+              "production_sound_mixer_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "content_security_delivery",
+          "message": "MPA TPN Content Security & Sightline deliverables verified on disk: content_security_tpn_manifest.json, tpn_access_nda_seal_ledger.csv, forensic_watermark_sightline_audit.csv, mpa_tpn_security_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "content_security_artifacts": [
+              "content_security_tpn_manifest.json",
+              "tpn_access_nda_seal_ledger.csv",
+              "forensic_watermark_sightline_audit.csv",
+              "mpa_tpn_security_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -1059,13 +1089,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=cc094f5129be..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=38f5b3d1fc4f..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "cc094f5129be"
+            "otio_sha256_prefix": "38f5b3d1fc4f"
           }
         },
         {
@@ -1140,13 +1170,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-670df65a, oxum=985805.282, entries=282 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-1ad17625, oxum=1012122.290, entries=290 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-670df65a",
-            "payload_oxum": "985805.282",
-            "entries_count": 282
+            "bag_id": "bag-1ad17625",
+            "payload_oxum": "1012122.290",
+            "entries_count": 290
           }
         },
         {
@@ -1527,9 +1557,25 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "production_sound_schema",
+          "message": "MasterProductionSoundManifest verified (rt60=0.52s, snr=38.4dB, dr=22.3dB, phase=0.00ms, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "content_security_schema",
+          "message": "MasterContentSecurityManifest verified (score=100.0%, gsd=3.5mm, wm=1.33s, nda=100.0%, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 114 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 118 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1795,7 +1841,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-670df65a, oxum=985805.282, artifacts=282).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-1ad17625, oxum=1012122.290, artifacts=290).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2122,6 +2168,22 @@
         },
         {
           "severity": "info",
+          "category": "production_sound_schema_compliance",
+          "message": "MasterProductionSoundManifest verified (scenes=2, rt60=0.52s, snr=38.4dB, dr=22.3dB, phase=0.00ms).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "content_security_schema_compliance",
+          "message": "MasterContentSecurityManifest verified (scenes=2, score=100.0%, gsd=3.5mm, wm=1.33s, nda=100.0%).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "otio_chk22_storyboard_layers_coherence",
           "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
           "remediation": null,
@@ -2180,6 +2242,22 @@
           "severity": "info",
           "category": "otio_chk33_set_construction_coherence",
           "message": "OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk34_production_sound_coherence",
+          "message": "OTIO CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk35_content_security_coherence",
+          "message": "OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA coherence check passed.",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2797,13 +2875,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-14).",
+          "message": "RFC 8493 Archive Vault calibrated for 'architectural_sanctuary' (retention_tier=campaign_2_year, rights_expiry=2028-12-15).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "architectural_sanctuary",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-14"
+            "rights_expiry_iso": "2028-12-15"
           }
         },
         {
@@ -3302,6 +3380,52 @@
             "all_nfpa701_cleared": true,
             "open_construction_holds": 0,
             "set_construction_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_production_sound_calibration",
+          "message": "Production Sound & Room Acoustics calibrated for 'architectural_sanctuary' (rt60=0.52s, snr=38.4dB, dr=22.3dB, phase=0.00ms, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "expected_polar": "long_shotgun",
+            "scenes": 2,
+            "max_rt60_sec": 0.516,
+            "min_dr_ratio_db": 22.32,
+            "max_noise_floor_dba": 25.04,
+            "min_dialogue_snr_db": 38.37,
+            "max_phase_delay_ms": 0.0,
+            "total_storage_gb": 0.3218,
+            "sample_rate_hz": 48000,
+            "all_rt60_cleared": true,
+            "all_snr_cleared": true,
+            "all_phase_cleared": true,
+            "open_sound_holds": 0,
+            "production_sound_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_content_security_calibration",
+          "message": "MPA TPN Content Security & Sightline calibrated for 'architectural_sanctuary' (score=100.0%, gsd=3.5mm, wm=1.33s, nda=100.0%, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "architectural_sanctuary",
+            "expected_tier": "tier_2_crew_nda",
+            "scenes": 2,
+            "min_tpn_compliance_score": 100.0,
+            "min_sightline_gsd_mm": 3.5,
+            "max_wm_extract_sec": 1.3333,
+            "max_vmaf_delta": 0.15,
+            "min_nda_seal_coverage_pct": 100.0,
+            "all_sightlines_cleared": true,
+            "all_watermarks_cleared": true,
+            "all_access_controls_cleared": true,
+            "open_security_holds": 0,
+            "content_security_cleared": true
           }
         },
         {
@@ -3854,6 +3978,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_production_sound_hud",
+          "message": "Production Sound Mixing & Room Acoustics HUD verified (#modal-production-sound WCAG dialog / #production-sound-acoustics-svg / [Alt+Shift+F1]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_content_security_tpn_hud",
+          "message": "MPA TPN Content Security & Sightline HUD verified (#modal-content-security-tpn WCAG dialog / #content-security-tpn-svg / [Alt+Shift+F2]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_hotkey_registry",
           "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
           "remediation": null,
@@ -4118,6 +4258,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_sound_security",
+          "message": "Production Sound Mixing & Room Acoustics HUD [Alt+Shift+F1], MPA TPN Content Security & Sightline HUD [Alt+Shift+F2] global keyboard hotkeys verified (v238).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_v235_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
           "remediation": null,
@@ -4136,6 +4284,14 @@
           "severity": "info",
           "category": "animatic_v237_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.37 HUD modals (#modal-grip-crane-rigging, #modal-set-construction-scenic).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_v238_modal_registration",
+          "message": "Explicit registerHudModal() isolation verified for v2.38 HUD modals (#modal-production-sound, #modal-content-security-tpn).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4368,6 +4524,22 @@
           "severity": "info",
           "category": "ux_set_construction_readiness",
           "message": "Scenic Construction & HVAC UX telemetry verified (flats=4, sf=5.41x, defl=L/3817, hvac=28.0TR, noise=23.0dBA).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_production_sound_readiness",
+          "message": "Production Sound & Room Acoustics UX telemetry verified (rt60=0.52s, snr=38.4dB, dr=22.3dB, phase=0.00ms, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_content_security_readiness",
+          "message": "MPA TPN Content Security UX telemetry verified (score=100.0%, gsd=3.5mm, wm=1.33s, nda=100.0%, cleared=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -5859,6 +6031,52 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v237.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-075",
+      "title": "Production Sound Mixing, Room Acoustics (RT60 Sabine/Eyring), BWF / iXML Metadata & DPA 4060 Lav / Schoeps CMIT 5U Boom Matrix",
+      "problem_statement": "Production Sound Mixers, Boom Operators, Dialogue Editors, Post-Production Sound Supervisors, and Acoustic Engineers for 'Solarpunk Architectural Sanctuary Featur' lack deterministic verification of Sabine/Eyring room reverberation time (RT60 <= 0.65s Mode B / <= 0.85s Mode A), direct-to-reverberant (D/R) ratio, dialogue signal-to-noise ratio (SNR >= 28dB Mode B / >= 24dB Mode A), residual boom-to-lav phase delay alignment (<= 0.50ms Mode B / <= 1.50ms Mode A), BWF / iXML sound report metadata, and Mode B zero-ADR acoustic holds (mandatory ADR hold when HVAC/room noise floor > 52.0 dBA).",
+      "proposed_solution": "Implement MicrophonePolarPatternEnum, TimecodeDropFrameEnum, ProductionSoundClearanceEnum, RoomAcousticsSpec, BoomLavPairSpec, BwfIxmlMetadataSpec, SceneProductionSoundSpec, and MasterProductionSoundManifest schemas (master_production_sound / scene.production_sound_spec); omni_director.tools.production_sound_acoustics (compute_sabine_eyring_rt60, compute_dialogue_snr_db, compute_mic_phase_delay_ms, evaluate_scene_production_sound, compile_production_sound_manifest, export_production_sound_bundle exporting production_sound_manifest.json, boom_lav_acoustic_matrix.csv, bwf_ixml_sound_report.xml, and production_sound_mixer_brief.md); 6-domain calibration via get_domain_production_sound_profile(); [PRODUCTION_SOUND: ...] prompt stripping & non-healable ACOUSTIC_ADR_MANDATORY_HOLD; OTIO CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF; and the Dark-Room Cinema Animatic v2.38.0 Production Sound & Room Acoustics HUD (#modal-production-sound, #production-sound-acoustics-svg, #btn-production-sound-animatic, hotkey 'Alt+Shift+F1').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/production_sound_acoustics.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v238.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-076",
+      "title": "MPA Trusted Partner Network (TPN) v5.1 App/Cloud/Physical Content Security, C2PA Manifest Seals & Sightline Telephoto Shielding",
+      "problem_statement": "Information Security Officers, TPN Assessors, Production Security Leads, and Legal/IP Guardians for 'Solarpunk Architectural Sanctuary Featur' lack deterministic verification of MPA TPN v5.1 content security across production soundstages and cloud post pipelines, including AES-256 encrypted proxy distribution with <= 120s TTL tokens, C2PA cryptographic manifest sealing, physical perimeter sightline telephoto surveillance shielding (ground sample distance GSD >= 3.50mm Mode B / >= 2.00mm Mode A), crew biometric NDA & tamper-evident seal coverage, and Mode B zero-trust content clearance.",
+      "proposed_solution": "Implement TpnSecurityTierEnum, WatermarkPayloadTypeEnum, TpnClearanceStatusEnum, TpnPhysicalSecuritySpec, ForensicWatermarkSpec, C2paManifestSealSpec, SceneContentSecuritySpec, and MasterContentSecurityManifest schemas (master_content_security / scene.content_security_spec); omni_director.tools.content_security_tpn (compute_telephoto_sightline_risk, verify_c2pa_manifest_seal, compute_tpn_compliance_score, evaluate_scene_content_security, compile_content_security_manifest, export_content_security_bundle exporting content_security_tpn_manifest.json, tpn_access_nda_seal_ledger.csv, forensic_watermark_sightline_audit.csv, and mpa_tpn_security_brief.md); 6-domain calibration via get_domain_content_security_profile(); [CONTENT_SECURITY: ...] prompt stripping & non-healable TPN_UNENCRYPTED_PROXY_HOLD, EMBARGO_NDA_COVERAGE_HOLD, and TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD; OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA; and the Dark-Room Cinema Animatic v2.38.0 MPA TPN Content Security & Sightline HUD (#modal-content-security-tpn, #content-security-tpn-svg, #btn-content-security-animatic, hotkey 'Alt+Shift+F2').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/content_security_tpn.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v238.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",

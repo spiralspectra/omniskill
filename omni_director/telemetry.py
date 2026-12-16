@@ -318,6 +318,24 @@ SAFE_KEYS = {
     "scenic_stage_noise_dba",
     "scenic_nfpa701_cleared",
     "set_construction_cleared",
+    # PM-FEAT-075: Production Sound & Acoustics
+    "production_sound_token",
+    "sound_max_rt60_sec",
+    "sound_min_dr_ratio_db",
+    "sound_max_noise_floor_dba",
+    "sound_min_dialogue_snr_db",
+    "sound_max_phase_delay_ms",
+    "sound_total_storage_gb",
+    "production_sound_cleared",
+    # PM-FEAT-076: MPA TPN Content Security
+    "content_security_token",
+    "tpn_compliance_score",
+    "tpn_embargo_tier",
+    "tpn_min_sightline_gsd_mm",
+    "tpn_max_wm_extract_sec",
+    "tpn_max_vmaf_delta",
+    "tpn_nda_seal_coverage_pct",
+    "content_security_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -724,6 +742,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "scenic_platform_flat_loads.csv",
     "nfpa701_hvac_thermal_audit.csv",
     "construction_coordinator_brief.md",
+    # PM-FEAT-075: Production Sound, Boom/Lav Directivity, Room Acoustics & BWF iXML
+    "production_sound_manifest.json",
+    "boom_lav_acoustic_matrix.csv",
+    "bwf_ixml_sound_report.xml",
+    "production_sound_mixer_brief.md",
+    # PM-FEAT-076: MPA TPN Content Security, Forensic Watermarking & Optical Sightline Audit
+    "content_security_tpn_manifest.json",
+    "tpn_access_nda_seal_ledger.csv",
+    "forensic_watermark_sightline_audit.csv",
+    "mpa_tpn_security_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({

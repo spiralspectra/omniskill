@@ -1,10 +1,10 @@
-# ADK 2.0 Technical Architecture & Multi-Agent DAG Reference (`v2.32.0`)
+# ADK 2.0 Technical Architecture & Multi-Agent DAG Reference (`v2.38.0`)
 
 This reference details the production implementation of the `omni-movie-director` multi-agent pipeline using **Google Agent Development Kit 2.0 (`google-adk>=2.13.0`)**, the **Unified Gen AI SDK (`google-genai>=2.33.0`)**, and the 2026 DeepMind model matrix.
 
 ---
 
-## 1. System Topology Overview (`v2.32.0`)
+## 1. System Topology Overview (`v2.38.0`)
 
 The architecture decomposes cinematic production into specialized autonomous agents executing as a composite agent tree (`SequentialAgent` + `ParallelAgent`) and declarative workflow graph (`google.adk.workflow.Workflow`), governed end-to-end by the autonomous Product Council:
 
@@ -66,7 +66,7 @@ The architecture decomposes cinematic production into specialized autonomous age
   ═════════════════════════════════════════════════════════════════════
 ```
 
-### 1.1 Complete Agent Roster (`v2.32.0`)
+### 1.1 Complete Agent Roster (`v2.38.0`)
 
 | Agent Class | Pipeline Role | Primary Model | Responsibilities |
 | :--- | :--- | :--- | :--- |
@@ -101,7 +101,7 @@ In accordance with DeepMind 2026 architectural directives, legacy models are str
 
 ```python
 """
-Composite Agent Tree Topology using ADK 2.0 SequentialAgent and ParallelAgent (v2.32.0).
+Composite Agent Tree Topology using ADK 2.0 SequentialAgent and ParallelAgent (v2.38.0).
 """
 
 from google.adk.agents import SequentialAgent, ParallelAgent
@@ -123,7 +123,7 @@ from omni_director.agents import (
 settings = get_settings()
 
 def build_omni_director_agent(target_scenes: int = 4, render_video: bool = False) -> SequentialAgent:
-    """Constructs the complete v2.32.0 multi-agent production tree."""
+    """Constructs the complete v2.38.0 multi-agent production tree."""
     
     # 1. Parallel Scene Prompt Fan-Out Sub-Agents
     prompt_subagents = [
@@ -166,17 +166,17 @@ def build_omni_director_agent(target_scenes: int = 4, render_video: bool = False
     return SequentialAgent(
         name="omni_movie_director_root",
         agents=pipeline_steps,
-        description="End-to-end v2.32.0 multi-agent AI commercial and film production pipeline."
+        description="End-to-end v2.38.0 multi-agent AI commercial and film production pipeline."
     )
 ```
 
 ---
 
-## 4. Deterministic Hydration & 23-Pair OTIO Reconciliation Backbone
+## 4. Deterministic Hydration & 35-Pair OTIO Reconciliation Backbone
 
-In `v2.32.0`, cross-department synchronization is enforced deterministically by the **23-Pair OTIO Reconciliation Engine** (`omni_director/tools/otio_coherence.py`), verifying bidirectional mathematical and spatial coherence across all production manifests:
+In `v2.38.0`, cross-department synchronization is enforced deterministically by the **35-Pair OTIO Reconciliation Engine** (`omni_director/tools/otio_coherence.py`), verifying bidirectional mathematical and spatial coherence across all production manifests:
 
-### 4.1 The 23 Coherence Check Pairs (`CHK-01` .. `CHK-23`)
+### 4.1 The 35 Coherence Check Pairs (`CHK-01` .. `CHK-35`)
 
 | Check ID | Department Pair | Invariant Enforced |
 | :--- | :--- | :--- |
@@ -203,11 +203,23 @@ In `v2.32.0`, cross-department synchronization is enforced deterministically by 
 | `CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME` | Attention Saliency vs. Packshot Reframe | ABCD 5-second hook retention, foveal gaze heatmap, and 9:16 safe-zone center-lock. |
 | `CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT` | Storyboard Layers vs. VFX & Packshot | Monotonic 5-plane Z-depth parallax, alpha matte integrity ($\ge 85.0$), halo ($\le 2.5\%$), and `<= 3` video anchor distillation. |
 | `CHK-23-POST-CPM-FINISHING-AIRDATE` | Post-Production CPM vs. Finishing & Air-Date | 12-milestone acyclic finishing DAG, 0-slack critical path, $\ge 24\text{h}$ air-date buffer, and AICP post budget ceiling. |
+| `CHK-24-PICTURE-CAR-STUNT-SPACING` | Picture Car vs. Stunt Spacing | Precision vehicle braking distance, minimum stunt buffer, and speed locks. |
+| `CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE` | Volumetric Scan vs. VFX Matchmove | Lidar registration error ($\le 1.5\text{mm}$), NeRF bounding box, and tracking markers. |
+| `CHK-26-UNDERWATER-MARINE-SAFETY` | Underwater Marine vs. Safety Logistics | ISO 24801 dive plan, nitrox deco limits, water turbidity, and safety divers. |
+| `CHK-27-METEOROLOGY-SOLAR-LIGHTING` | Meteorology vs. Location Scout Solar | Solar azimuth/elevation, wet-bulb temp, lightning standoff, and golden hour windows. |
+| `CHK-28-RF-SPECTRUM-COMMS-GENLOCK` | RF Spectrum vs. Comms & Genlock | 470-698 MHz UHF intermod-free frequencies, SMPTE 2059-2 PTP sync, and IFB isolation. |
+| `CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC` | MoCap Volume vs. Digital Double Sync | Optical tracking residual ($\le 0.5\text{mm}$), skeleton latency ($\le 8\text{ms}$), and genlock phase. |
+| `CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD` | High-Speed Phantom vs. Lighting Offload | Flicker-free ballast frequency ($\ge 100\text{kHz}$), RAW NVMe offload rate, and buffer clearance. |
+| `CHK-31-VIDEO-VILLAGE-GENLOCK-HDR` | Video Village vs. Genlock HDR | Calibrated HDR reference monitor nit target, 12G-SDI loop-through, and SMPTE ST 2084 EOTF. |
+| `CHK-32-GRIP-CRANE-METEO-STAGE` | Grip Crane vs. Meteo & Stage Load | Dynamic point load rating, wind-speed derating ($\le 20\text{mph}$), and counterweight margins. |
+| `CHK-33-SCENIC-HVAC-POWER-SAFETY` | Scenic Construction vs. Power HVAC Safety | Structural flame cert, generator load balance ($\le 80\%$), HVAC NC-25 noise criteria, and fire-lane clearance. |
+| `CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF` | Production Sound vs. Acoustics HVAC RF | Room acoustics ($RT_{60} \le 0.35\text{s}$), critical distance ($D_c$), boom/lav comb-filter phase, and BWF iXML sound reports. |
+| `CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA` | Content Security vs. TPN Crew Video C2PA | MPA TPN physical/digital perimeter, forensic watermarking, prototype embargo lock, and C2PA provenance audit. |
 
-### 4.2 242 BagIt-Sealed Artifacts & 214 Zero-Leak Telemetry Keys
+### 4.2 290 BagIt-Sealed Artifacts & 296 Zero-Leak Telemetry Keys
 
-- **242 Registered Production Artifacts**: Every production run packages the complete NLE, grading, audio, VFX, storyboard-layer, post-CPM, and legal suite into an **RFC 8493 BagIt Archive Vault** (`data/`, `manifest-sha256.txt`, `tagmanifest-sha256.txt`, `bag-info.txt`).
-- **214 Zero-Leak Telemetry Keys**: Runtime telemetry tracks 214 strictly sanitized `SAFE_KEYS` with automated secret-redaction filters (`AIzaSy...`, `ghp_...`, Bearer tokens), guaranteeing zero credential leakage in telemetry manifests, CI logs, or daily council reports.
+- **290 Registered Production Artifacts**: Every production run packages the complete NLE, grading, audio, VFX, storyboard-layer, post-CPM, and legal suite into an **RFC 8493 BagIt Archive Vault** (`data/`, `manifest-sha256.txt`, `tagmanifest-sha256.txt`, `bag-info.txt`).
+- **296 Zero-Leak Telemetry Keys**: Runtime telemetry tracks 296 strictly sanitized `SAFE_KEYS` with automated secret-redaction filters (`AIzaSy...`, `ghp_...`, Bearer tokens), guaranteeing zero credential leakage in telemetry manifests, CI logs, or daily council reports.
 
 ---
 

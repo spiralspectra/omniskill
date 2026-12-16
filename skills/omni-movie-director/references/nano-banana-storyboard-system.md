@@ -1,4 +1,4 @@
-# Nano Banana Layered Storyboard Pre-Visualization System (`v2.32.0`)
+# Nano Banana Layered Storyboard Pre-Visualization System (`v2.38.0`)
 
 This reference defines the pre-visualization architecture, **Nano Banana (`gemini-3-pro-image`)** multi-layer decomposition creative workflows (`PM-FEAT-063`), Two-Tier Reference Funnel (`<= 14` look-dev refs $\to$ `<= 3` video anchors), prompt templates, and Dark-Room Cinema HTML5 Animatic specification.
 
@@ -12,7 +12,7 @@ In generative cinema, generating video directly from text without visual anchors
 > **A complete visual storyboard MUST be rendered deterministically BEFORE generating final Gemini Omni video prompts and triggering live video renders.**
 
 - **Constitutional Runtime Baseline (`AGENTS.md` Enforced)**: `IMAGE_MODEL = "gemini-3-pro-image"` (**Nano Banana Pro**) is strictly enforced by `AGENTS.md` Section 2 and `omni_director/doctor.py` (`model_matrix_compliance`) across all runtime pre-vis and shipped multi-layer storyboard decomposition workflows (`PM-FEAT-063`).
-- **Multi-Layer Pre-Vis & Decomposition Engine (`PM-FEAT-063`, `v2.32.0`)**: Powered by `gemini-3-pro-image`, the Nano Banana Storyboard Layer Decomposition Engine introduces deterministic 5-plane Z-depth separation, occluded-pixel inpainting for clean environment plates, native alpha-transparent matte cutouts (`alpha >= 85.0`, `halo <= 2.5%`), layered editable SVG outputs, exact HEX recoloring, named-font restyling, 4K/8K upscaling, and built-in SynthID + C2PA Content Credentials.
+- **Multi-Layer Pre-Vis & Decomposition Engine (`PM-FEAT-063`, `v2.38.0`)**: Powered by `gemini-3-pro-image`, the Nano Banana Storyboard Layer Decomposition Engine introduces deterministic 5-plane Z-depth separation, occluded-pixel inpainting for clean environment plates, native alpha-transparent matte cutouts (`alpha >= 85.0`, `halo <= 2.5%`), layered editable SVG outputs, exact HEX recoloring, named-font restyling, 4K/8K upscaling, and built-in SynthID + C2PA Content Credentials.
 
 ---
 
@@ -148,7 +148,7 @@ NANO_BANANA_LAYERED_PREVIS_CAPABILITIES = {
 
 ---
 
-## 5. Dark-Room Cinema HTML5 Animatic UI Specification (`v2.32.0`)
+## 5. Dark-Room Cinema HTML5 Animatic UI Specification (`v2.38.0`)
 
 Compiled by `omni_director/tools/html_compiler.py` and modular HUD plugins (`html_hud_v212.py` through `html_hud_v232.py`):
 - **Design Tokens**: Canvas `#08090D`, Surface `#0F111A`, Border `#23283B`, Director Cyan `#00F0FF`, Cinema Amber `#FFB703`, Speed Lock Emerald `#10B981`, Identity Violet `#A855F7`.

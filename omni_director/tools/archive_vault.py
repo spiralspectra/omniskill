@@ -393,6 +393,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "scenic_platform_flat_loads.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "nfpa701_hvac_thermal_audit.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "construction_coordinator_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    # PM-FEAT-075: Production Sound, Boom/Lav Directivity, Room Acoustics & BWF iXML
+    "production_sound_manifest.json": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "boom_lav_acoustic_matrix.csv": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "bwf_ixml_sound_report.xml": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    "production_sound_mixer_brief.md": VaultDepartmentEnum.AUDIO_VOICE_MUSIC,
+    # PM-FEAT-076: MPA TPN Content Security, Forensic Watermarking & Optical Sightline Audit
+    "content_security_tpn_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "tpn_access_nda_seal_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "forensic_watermark_sightline_audit.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "mpa_tpn_security_brief.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -460,6 +470,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "me_international_qc_report",
             "audio_aaf_", "pro_tools_", "audio_turnover_",
             "rf_spectrum_", "rf_frequency_", "rf_coordination_",
+            "production_sound_", "boom_lav_", "bwf_ixml_",
         )
     ) and "invoice" not in name:
         return VaultDepartmentEnum.AUDIO_VOICE_MUSIC
@@ -487,6 +498,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "diver_safety_", "underwater_housing_", "magic_hour_",
             "flicker_ballast_",
             "crane_boom_", "set_construction_", "scenic_platform_", "nfpa701_",
+            "content_security_", "tpn_access_", "forensic_watermark_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -500,7 +512,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "council_report",
             "vast_", "channel_trafficking_", "dco_",
             "attention_saliency_", "abcd_hook_", "creative_attention_",
-            "post_production_calendar",
+            "post_production_calendar", "mpa_tpn_",
         )
     ):
         return VaultDepartmentEnum.MASTERING_IMF_PITCH

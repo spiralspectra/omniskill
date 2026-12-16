@@ -354,9 +354,9 @@ Before emitting any prompt to Gemini Omni 1.1, audit against this checklist:
 
 ---
 
-## 8. Programmatic Audit Plane, Telemetry Token Stripping & Nano Banana Anchor Handoff (`v2.32.0`)
+## 8. Programmatic Audit Plane, Telemetry Token Stripping & Nano Banana Anchor Handoff (`v2.38.0`)
 
-In the Omni Movie Director `v2.32.0` automated pipeline (`omni_director/tools/prompt_auditor.py`), scene prompts travel through two distinct representations:
+In the Omni Movie Director `v2.38.0` automated pipeline (`omni_director/tools/prompt_auditor.py`), scene prompts travel through two distinct representations:
 
 1. **Audit-Plane Annotated Prompt**: Carries machine-verifiable bracketed telemetry tokens such as `[STORYBOARD_LAYERS: ...]`, `[POST_CPM: ...]`, `[STUNT_SFX: ...]`, `[ATTENTION_QA: ...]`, `[PACKSHOT_LOCK: ...]`, `[BRAND_GUARD: ...]`, and `[RIGHTS_CLAIMS: ...]`. `audit_omni_scene_prompt()` scores every scene on a 100-point rubric (`>= 90/100` gate), checking 5-plane Z-depth alpha matte integrity (`alpha >= 85.0`, `halo <= 2.5%`), CPM air-date buffer (`>= 24h`), WLL `>= 10.0x`, OSHA haze `<= 5.0 mg/m³`, sync `<= 20.0ms`, First-3s Hook `>= 72.0`, clutter `<= 68.0`, Mode A (`<= 0.45`) / Mode B (`<= 0.25`) saccade smoothness, and 9:16 safe-zone focal placement; `heal_omni_scene_prompt()` repairs non-compliant prompts deterministically.
 2. **Inference-Plane Clean Prose (`compile_clean_omni_prompt()`)**: Before any prompt reaches `gemini-omni-1.1-flash-preview`, `compile_clean_omni_prompt()` strips **100%** of bracketed audit tags so the video model never attempts to render machine telemetry text on screen.
