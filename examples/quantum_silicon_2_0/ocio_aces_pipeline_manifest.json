@@ -1,0 +1,140 @@
+{
+  "ocio_aces_token": "OCIO-DE7B215257",
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "A",
+  "ocio_profile_version": "2.4",
+  "aces_version": "2.0",
+  "working_space": "ACEScg",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "acescg_exr_16f",
+        "matrix_3x3": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "determinant": 1.0,
+        "condition_number": 1.0,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5500.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 92.0,
+        "tlci_base": 97.0,
+        "ssi_effective": 91.75,
+        "tlci_effective": 96.75
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.84,
+          0.7,
+          0.6
+        ],
+        "ap1_gamut_excursion_ratio": 0.226,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 16,
+        "is_half_float_exr": true,
+        "dynamic_range_stops": 16.0,
+        "cv_per_stop": 1024.0,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=acescg_exr_16f | Cond=1.00 | SSI=91.8 | TLCI=96.8 | RGC=ON | CV/Stop=1024.0 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "acescg_exr_16f",
+        "matrix_3x3": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "determinant": 1.0,
+        "condition_number": 1.0,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5500.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 92.0,
+        "tlci_base": 97.0,
+        "ssi_effective": 91.75,
+        "tlci_effective": 96.75
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.84,
+          0.7,
+          0.6
+        ],
+        "ap1_gamut_excursion_ratio": 0.226,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 16,
+        "is_half_float_exr": true,
+        "dynamic_range_stops": 16.0,
+        "cv_per_stop": 1024.0,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=acescg_exr_16f | Cond=1.00 | SSI=91.8 | TLCI=96.8 | RGC=ON | CV/Stop=1024.0 | Status=CLEARED]"
+    }
+  ],
+  "min_ssi_effective": 91.75,
+  "min_tlci_effective": 96.75,
+  "max_idt_condition_number": 1.0,
+  "max_ap1_gamut_excursion": 0.226,
+  "min_cv_per_stop": 1024.0,
+  "cleared": true,
+  "clearance_status": "cleared",
+  "non_healable_holds": [],
+  "violations": [],
+  "prompt_token": "[OCIO_ACES: IDT=ACES2.0 | Cond=1.00 | SSI=91.8 | TLCI=96.8 | RGC=ON | CV/Stop=1024.0 | Status=CLEARED]",
+  "summary": "OCIO v2.4 / ACES 2.0 (A): 2 scenes | Min SSI=91.8 | Min TLCI=96.8 | Max Cond=1.00 | Max AP1 Exc=0.226 | Min CV/Stop=1024.0 | Status=CLEARED"
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.38.0"
+__version__ = "2.39.0"
 
 
 class RegimeType(str, Enum):
@@ -3372,6 +3372,8 @@ class CoherenceDomainPairEnum(str, Enum):
     SET_CONSTRUCTION_VS_POWER_HVAC_SAFETY = "set_construction_vs_power_hvac_safety"
     PRODUCTION_SOUND_VS_ACOUSTICS_HVAC_RF = "production_sound_vs_acoustics_hvac_rf"
     CONTENT_SECURITY_VS_TPN_CREW_VIDEO_C2PA = "content_security_vs_tpn_crew_video_c2pa"
+    SET_MEDIC_VS_METEO_STAGE_CREW_EMS = "set_medic_vs_meteo_stage_crew_ems"
+    OCIO_ACES_VS_LIGHTING_VFX_HDR_VILLAGE = "ocio_aces_vs_lighting_vfx_hdr_village"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -8015,6 +8017,368 @@ class MasterContentSecurityManifest(BaseModel):
     def _validate_ints(cls, v: Any) -> int:
         return _validate_strict_int(v)
 
+
+# ---------------------------------------------------------------------------
+# PM-FEAT-077: Set Medic & Occupational Physiology (WBGT, Wind Chill, NIOSH Noise & EMS Trauma)
+# ---------------------------------------------------------------------------
+
+class MedicTierEnum(str, Enum):
+    EMT_BASIC = "emt_basic"
+    ALS_PARAMEDIC = "als_paramedic"
+    ALS_AMBULANCE_UNIT = "als_ambulance_unit"
+
+
+class ClothingThermalClassEnum(str, Enum):
+    COTTON_STANDARD = "cotton_standard"
+    FR_NOMEX_STUNT = "fr_nomex_stunt"
+    CLEANROOM_TYVEK = "cleanroom_tyvek"
+    DRYSUIT_MARINE = "drysuit_marine"
+
+
+class SetMedicClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    HEAT_STROKE_STOP_WORK_HOLD = "heat_stroke_stop_work_hold"
+    HYPOTHERMIA_FROSTBITE_HOLD = "hypothermia_frostbite_hold"
+    ACOUSTIC_TRAUMA_IMPULSE_HOLD = "acoustic_trauma_impulse_hold"
+    EMS_TRAUMA_STANDBY_HOLD = "ems_trauma_standby_hold"
+    REMEDIATION_REQUIRED = "remediation_required"
+
+
+class ThermalPhysiologySpec(BaseModel):
+    ambient_temp_c: float = 22.0
+    globe_temp_c: float = 24.0
+    relative_humidity_pct: float = 48.0
+    wind_speed_kmh: float = 8.0
+    is_outdoor: bool = True
+    clothing_class: ClothingThermalClassEnum = ClothingThermalClassEnum.COTTON_STANDARD
+    clothing_adjustment_c: float = 0.0
+    metabolic_load_w: float = 300.0
+    wbgt_raw_c: float = 20.0
+    wbgt_effective_c: float = 20.0
+    wind_chill_c: float = 20.0
+    work_rest_ratio_label: str = "Continuous (100% work)"
+    hydration_liters_per_hr: float = 0.5
+    active_cooling_or_cover_set: bool = False
+
+    @field_validator(
+        "ambient_temp_c",
+        "globe_temp_c",
+        "relative_humidity_pct",
+        "wind_speed_kmh",
+        "clothing_adjustment_c",
+        "metabolic_load_w",
+        "wbgt_raw_c",
+        "wbgt_effective_c",
+        "wind_chill_c",
+        "hydration_liters_per_hr",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class NoiseDosimetrySpec(BaseModel):
+    ambient_spl_dba: float = 75.0
+    peak_impulse_dbc: float = 95.0
+    exposure_hours: float = 8.0
+    hearing_protection_nrr_db: float = 0.0
+    double_protection_active: bool = False
+    effective_spl_dba: float = 75.0
+    allowable_hours: float = 80.0
+    niosh_noise_dose_pct: float = 10.0
+
+    @field_validator(
+        "ambient_spl_dba",
+        "peak_impulse_dbc",
+        "exposure_hours",
+        "hearing_protection_nrr_db",
+        "effective_spl_dba",
+        "allowable_hours",
+        "niosh_noise_dose_pct",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class EmsTraumaReadinessSpec(BaseModel):
+    crew_headcount: int = 35
+    assigned_medic_count: int = 1
+    medic_tier: MedicTierEnum = MedicTierEnum.EMT_BASIC
+    als_ambulance_on_site: bool = False
+    high_risk_activity: bool = False
+    nearest_level1_trauma_center: str = "Metro Level-1 Trauma Center"
+    trauma_eta_min: float = 10.0
+    aed_walk_distance_m: float = 45.0
+    trauma_kit_class: str = "ALS Trauma + Burn + AED"
+
+    @field_validator("trauma_eta_min", "aed_walk_distance_m", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("crew_headcount", "assigned_medic_count", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class SceneSetMedicSpec(BaseModel):
+    scene_number: int = Field(
+        default=1,
+        ge=1,
+        validation_alias=AliasChoices("scene_number", "scene_index"),
+    )
+    scene_title: str = ""
+    storytelling_mode: str = "A"
+    thermal: ThermalPhysiologySpec = Field(default_factory=ThermalPhysiologySpec)
+    noise: NoiseDosimetrySpec = Field(default_factory=NoiseDosimetrySpec)
+    ems: EmsTraumaReadinessSpec = Field(default_factory=EmsTraumaReadinessSpec)
+    clearance_status: SetMedicClearanceEnum = SetMedicClearanceEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    remediation_notes: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("scene_number", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+    @property
+    def scene_index(self) -> int:
+        return self.scene_number
+
+
+class MasterSetMedicManifest(BaseModel):
+    set_medic_token: str = ""
+    project_title: str = ""
+    domain_archetype: str = "tech_hardware"
+    storytelling_mode: str = "A"
+    scenes: List[SceneSetMedicSpec] = Field(default_factory=list)
+    max_wbgt_effective_c: float = 0.0
+    min_wind_chill_c: float = 20.0
+    max_niosh_noise_dose_pct: float = 0.0
+    max_peak_impulse_dbc: float = 0.0
+    max_trauma_eta_min: float = 0.0
+    total_hydration_liters_hr: float = 0.0
+    cleared: bool = True
+    clearance_status: SetMedicClearanceEnum = SetMedicClearanceEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+    summary: str = ""
+
+    @field_validator(
+        "max_wbgt_effective_c",
+        "min_wind_chill_c",
+        "max_niosh_noise_dose_pct",
+        "max_peak_impulse_dbc",
+        "max_trauma_eta_min",
+        "total_hydration_liters_hr",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def scene_specs(self) -> List[SceneSetMedicSpec]:
+        return self.scenes
+
+    @property
+    def set_medic_cleared(self) -> bool:
+        return self.cleared
+
+
+# ---------------------------------------------------------------------------
+# PM-FEAT-078: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & Gamut Compression
+# ---------------------------------------------------------------------------
+
+class CameraIdtSpaceEnum(str, Enum):
+    ARRI_LOGC4_AWG4 = "arri_logc4_awg4"
+    SONY_SLOG3_SGAMUT3CINE = "sony_slog3_sgamut3cine"
+    RED_LOG3G10_RWG = "red_log3g10_rwg"
+    ACESCCT_AP1 = "acescct_ap1"
+    ACESCG_EXR_16F = "acescg_exr_16f"
+
+
+class OdtDisplayTargetEnum(str, Enum):
+    REC709_100NIT = "rec709_100nit"
+    DCI_P3_D65_48NIT = "dci_p3_d65_48nit"
+    REC2020_PQ_1000NIT = "rec2020_pq_1000nit"
+    REC2020_HLG_1000NIT = "rec2020_hlg_1000nit"
+
+
+class OcioClearanceStatusEnum(str, Enum):
+    CLEARED = "cleared"
+    OCIO_SINGULAR_IDT_MATRIX_HOLD = "ocio_singular_idt_matrix_hold"
+    SPECTRAL_METAMERISM_HOLD = "spectral_metamerism_hold"
+    AP1_GAMUT_CLIP_HOLD = "ap1_gamut_clip_hold"
+    BIT_DEPTH_QUANTIZATION_HOLD = "bit_depth_quantization_hold"
+    REMEDIATION_REQUIRED = "remediation_required"
+
+
+class IdtMatrixSpec(BaseModel):
+    camera_space: CameraIdtSpaceEnum = CameraIdtSpaceEnum.ARRI_LOGC4_AWG4
+    matrix_3x3: List[List[float]] = Field(
+        default_factory=lambda: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    )
+    determinant: float = 1.0
+    condition_number: float = 1.0
+    white_point_neutrality_err: float = 0.0
+    working_space: str = "ACEScg"
+
+    @field_validator(
+        "determinant",
+        "condition_number",
+        "white_point_neutrality_err",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("matrix_3x3", mode="before")
+    @classmethod
+    def _validate_matrix_3x3(cls, v: Any) -> List[List[float]]:
+        if not isinstance(v, (list, tuple)):
+            raise ValueError("matrix_3x3 must be a list of lists of finite floats.")
+        out: List[List[float]] = []
+        for row in v:
+            if not isinstance(row, (list, tuple)):
+                raise ValueError("Each row of matrix_3x3 must be a list of finite floats.")
+            out.append([_validate_strict_finite_float(cell) for cell in row])
+        return out
+
+
+class SpectralMetamerismSpec(BaseModel):
+    key_cct_k: float = 5600.0
+    fill_cct_k: float = 5600.0
+    mixed_camera_vendors: bool = False
+    matched_idt_lut_applied: bool = True
+    ssi_base: float = 88.0
+    tlci_base: float = 95.0
+    ssi_effective: float = 88.0
+    tlci_effective: float = 95.0
+
+    @field_validator(
+        "key_cct_k",
+        "fill_cct_k",
+        "ssi_base",
+        "tlci_base",
+        "ssi_effective",
+        "tlci_effective",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class GamutQuantizationSpec(BaseModel):
+    peak_ap1_rgb: List[float] = Field(default_factory=lambda: [0.85, 0.65, 0.45])
+    ap1_gamut_excursion_ratio: float = 0.40
+    has_negative_ap1_channel: bool = False
+    rgc_enabled: bool = True
+    raw_passthrough_locked: bool = False
+    codec_bit_depth: int = 12
+    is_half_float_exr: bool = False
+    dynamic_range_stops: float = 15.0
+    cv_per_stop: float = 196.6
+    odt_display_target: OdtDisplayTargetEnum = OdtDisplayTargetEnum.REC2020_PQ_1000NIT
+
+    @field_validator(
+        "ap1_gamut_excursion_ratio",
+        "dynamic_range_stops",
+        "cv_per_stop",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("peak_ap1_rgb", mode="before")
+    @classmethod
+    def _validate_peak_rgb(cls, v: Any) -> List[float]:
+        if not isinstance(v, (list, tuple)):
+            raise ValueError("peak_ap1_rgb must be a list of finite floats.")
+        return [_validate_strict_finite_float(c) for c in v]
+
+    @field_validator("codec_bit_depth", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class SceneOcioAcesSpec(BaseModel):
+    scene_number: int = Field(
+        default=1,
+        ge=1,
+        validation_alias=AliasChoices("scene_number", "scene_index"),
+    )
+    scene_title: str = ""
+    storytelling_mode: str = "A"
+    idt: IdtMatrixSpec = Field(default_factory=IdtMatrixSpec)
+    spectral: SpectralMetamerismSpec = Field(default_factory=SpectralMetamerismSpec)
+    gamut: GamutQuantizationSpec = Field(default_factory=GamutQuantizationSpec)
+    clearance_status: OcioClearanceStatusEnum = OcioClearanceStatusEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    remediation_notes: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("scene_number", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+    @property
+    def scene_index(self) -> int:
+        return self.scene_number
+
+
+class MasterOcioAcesManifest(BaseModel):
+    ocio_aces_token: str = ""
+    project_title: str = ""
+    domain_archetype: str = "tech_hardware"
+    storytelling_mode: str = "A"
+    ocio_profile_version: str = "2.4"
+    aces_version: str = "2.0"
+    working_space: str = "ACEScg"
+    scenes: List[SceneOcioAcesSpec] = Field(default_factory=list)
+    min_ssi_effective: float = 100.0
+    min_tlci_effective: float = 100.0
+    max_idt_condition_number: float = 1.0
+    max_ap1_gamut_excursion: float = 0.0
+    min_cv_per_stop: float = 1024.0
+    cleared: bool = True
+    clearance_status: OcioClearanceStatusEnum = OcioClearanceStatusEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+    summary: str = ""
+
+    @field_validator(
+        "min_ssi_effective",
+        "min_tlci_effective",
+        "max_idt_condition_number",
+        "max_ap1_gamut_excursion",
+        "min_cv_per_stop",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def scene_specs(self) -> List[SceneOcioAcesSpec]:
+        return self.scenes
+
+    @property
+    def ocio_aces_cleared(self) -> bool:
+        return self.cleared
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -8382,6 +8746,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("content_security_spec", "tpn_security_spec"),
         description="Scene content security, MPA TPN access control, sightline hoarding & forensic watermark spec (PM-FEAT-076)"
+    )
+    set_medic_spec: Optional[SceneSetMedicSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("set_medic_spec", "medic_health_spec"),
+        description="Scene Set Medic & occupational physiology WBGT, wind chill, NIOSH noise dosimetry & EMS trauma spec (PM-FEAT-077)"
+    )
+    ocio_aces_spec: Optional[SceneOcioAcesSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("ocio_aces_spec", "ocio_pipeline_spec"),
+        description="Scene OpenColorIO OCIO v2.4 ACES 2.0 IDT matrix, spectral metamerism & AP1 gamut quantization spec (PM-FEAT-078)"
     )
 
     @model_validator(mode="before")
@@ -9109,6 +9483,22 @@ class ScenePromptSpec(BaseModel):
     def tpn_security_spec(self, value: Optional[SceneContentSecuritySpec]) -> None:
         self.content_security_spec = value
 
+    @property
+    def medic_health_spec(self) -> Optional[SceneSetMedicSpec]:
+        return self.set_medic_spec
+
+    @medic_health_spec.setter
+    def medic_health_spec(self, value: Optional[SceneSetMedicSpec]) -> None:
+        self.set_medic_spec = value
+
+    @property
+    def ocio_pipeline_spec(self) -> Optional[SceneOcioAcesSpec]:
+        return self.ocio_aces_spec
+
+    @ocio_pipeline_spec.setter
+    def ocio_pipeline_spec(self, value: Optional[SceneOcioAcesSpec]) -> None:
+        self.ocio_aces_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -9247,6 +9637,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "tpn_security_spec":
             super().__setattr__("content_security_spec", value)
+            return
+        if name == "medic_health_spec":
+            super().__setattr__("set_medic_spec", value)
+            return
+        if name == "ocio_pipeline_spec":
+            super().__setattr__("ocio_aces_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -9750,6 +10146,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_content_security", "content_security", "content_security_manifest", "mpa_tpn_manifest"),
         description="Master Content Security & MPA TPN Production Security, Forensic Steganography & Telephoto Standoff Hoarding Manifest (PM-FEAT-076)"
     )
+    master_set_medic: Optional[MasterSetMedicManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_set_medic", "set_medic_manifest", "set_medic"),
+        description="Master Set Medic & Occupational Physiology WBGT, Wind Chill, NIOSH Noise Dosimetry & EMS Trauma Readiness Manifest (PM-FEAT-077)"
+    )
+    master_ocio_aces: Optional[MasterOcioAcesManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_ocio_aces", "ocio_aces_manifest", "ocio_pipeline", "ocio_aces"),
+        description="Master OpenColorIO OCIO v2.4 ACES 2.0 Color Pipeline, IDT Matrix, Spectral Metamerism & AP1 Gamut Manifest (PM-FEAT-078)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -10028,6 +10434,11 @@ class MasterProductionBible(BaseModel):
             "content_security": "master_content_security",
             "content_security_manifest": "master_content_security",
             "mpa_tpn_manifest": "master_content_security",
+            "set_medic_manifest": "master_set_medic",
+            "set_medic": "master_set_medic",
+            "ocio_aces_manifest": "master_ocio_aces",
+            "ocio_pipeline": "master_ocio_aces",
+            "ocio_aces": "master_ocio_aces",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -10775,6 +11186,46 @@ class MasterProductionBible(BaseModel):
     def mpa_tpn_manifest(self, value: Optional[MasterContentSecurityManifest]) -> None:
         super().__setattr__("master_content_security", value)
 
+    @property
+    def set_medic_manifest(self) -> Optional[MasterSetMedicManifest]:
+        return self.master_set_medic
+
+    @set_medic_manifest.setter
+    def set_medic_manifest(self, value: Optional[MasterSetMedicManifest]) -> None:
+        super().__setattr__("master_set_medic", value)
+
+    @property
+    def set_medic(self) -> Optional[MasterSetMedicManifest]:
+        return self.master_set_medic
+
+    @set_medic.setter
+    def set_medic(self, value: Optional[MasterSetMedicManifest]) -> None:
+        super().__setattr__("master_set_medic", value)
+
+    @property
+    def ocio_aces_manifest(self) -> Optional[MasterOcioAcesManifest]:
+        return self.master_ocio_aces
+
+    @ocio_aces_manifest.setter
+    def ocio_aces_manifest(self, value: Optional[MasterOcioAcesManifest]) -> None:
+        super().__setattr__("master_ocio_aces", value)
+
+    @property
+    def ocio_pipeline(self) -> Optional[MasterOcioAcesManifest]:
+        return self.master_ocio_aces
+
+    @ocio_pipeline.setter
+    def ocio_pipeline(self, value: Optional[MasterOcioAcesManifest]) -> None:
+        super().__setattr__("master_ocio_aces", value)
+
+    @property
+    def ocio_aces(self) -> Optional[MasterOcioAcesManifest]:
+        return self.master_ocio_aces
+
+    @ocio_aces.setter
+    def ocio_aces(self, value: Optional[MasterOcioAcesManifest]) -> None:
+        super().__setattr__("master_ocio_aces", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -10858,6 +11309,8 @@ class AuditResult(BaseModel):
     set_construction_compliant: bool = True
     production_sound_compliant: bool = True
     content_security_compliant: bool = True
+    set_medic_compliant: bool = True
+    ocio_aces_compliant: bool = True
     pii_spi_compliant: bool = True
 
     @property
@@ -10913,6 +11366,12 @@ class AuditResult(BaseModel):
             },
             "content_security_compliant": {
                 "passed": self.content_security_compliant,
+            },
+            "set_medic_compliant": {
+                "passed": self.set_medic_compliant,
+            },
+            "ocio_aces_compliant": {
+                "passed": self.ocio_aces_compliant,
             },
             "pii_spi_compliant": {
                 "passed": self.pii_spi_compliant,
@@ -11677,6 +12136,24 @@ __all__ = [
     "TpnAccessControlSpec",
     "SceneContentSecuritySpec",
     "MasterContentSecurityManifest",
+    # PM-FEAT-077: Set Medic & Occupational Physiology (WBGT, Wind Chill, NIOSH Noise & EMS Trauma)
+    "MedicTierEnum",
+    "ClothingThermalClassEnum",
+    "SetMedicClearanceEnum",
+    "ThermalPhysiologySpec",
+    "NoiseDosimetrySpec",
+    "EmsTraumaReadinessSpec",
+    "SceneSetMedicSpec",
+    "MasterSetMedicManifest",
+    # PM-FEAT-078: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & Gamut Compression
+    "CameraIdtSpaceEnum",
+    "OdtDisplayTargetEnum",
+    "OcioClearanceStatusEnum",
+    "IdtMatrixSpec",
+    "SpectralMetamerismSpec",
+    "GamutQuantizationSpec",
+    "SceneOcioAcesSpec",
+    "MasterOcioAcesManifest",
     "load_bible_from_json",
 ]
 

@@ -1,0 +1,121 @@
+ocio_profile_version: 2.4
+
+environment: {}
+search_path: luts
+strictparsing: true
+luma: [0.2722287168, 0.6740817658, 0.0536895174]
+name: "OmniDirector_ACES_2_0_architectural_sanctuary"
+description: "ACES 2.0 OCIO v2.4 Pipeline for Solarpunk Architectural Sanctuary Featur token OCIO-7576C65276"
+
+roles:
+  color_picking: ACEScct
+  color_timing: ACEScct
+  compositing_linear: ACEScg
+  compositing_log: ACEScct
+  data: Raw
+  default: ACEScg
+  matte_paint: ACEScg
+  reference: ACEScg
+  rendering: ACEScg
+  scene_linear: ACEScg
+  texture_paint: ACEScg
+
+displays:
+  Rec2020_PQ_1000nit:
+    - !<View> {name: ACES 2.0 HDR 1000nit, colorspace: ODT_Rec2020_PQ_1000nit, looks: +ACES_RGC}
+    - !<View> {name: Raw, colorspace: Raw}
+  Rec2020_HLG_1000nit:
+    - !<View> {name: ACES 2.0 HLG 1000nit, colorspace: ODT_Rec2020_HLG_1000nit, looks: +ACES_RGC}
+  DCI_P3_D65_48nit:
+    - !<View> {name: ACES 2.0 Theatrical P3, colorspace: ODT_DCI_P3_D65_48nit, looks: +ACES_RGC}
+  Rec709_100nit:
+    - !<View> {name: ACES 2.0 SDR Rec709, colorspace: ODT_Rec709_100nit, looks: +ACES_RGC}
+
+active_displays: [Rec2020_PQ_1000nit, Rec2020_HLG_1000nit, DCI_P3_D65_48nit, Rec709_100nit]
+active_views: [ACES 2.0 HDR 1000nit, ACES 2.0 HLG 1000nit, ACES 2.0 Theatrical P3, ACES 2.0 SDR Rec709, Raw]
+
+looks:
+  - !<Look>
+    name: ACES_RGC
+    process_space: ACEScg
+    description: "ACES Reference Gamut Compression LMT (limits 1.147 1.164 1.264)"
+    transform: !<BuiltinTransform> {style: ACES-LMT_-_ACES_1.3_Reference_Gamut_Compression}
+
+colorspaces:
+  - !<ColorSpace>
+    name: ACEScg
+    family: ACES
+    equalitygroup: ""
+    bitdepth: 16f
+    description: "ACES 2.0 AP1 scene-linear working space"
+    isdata: false
+    allocation: lg2
+    allocationvars: [-8, 5, 0.00390625]
+
+  - !<ColorSpace>
+    name: ACEScct
+    family: ACES
+    equalitygroup: ""
+    bitdepth: 32f
+    description: "ACEScct AP1 logarithmic grading space"
+    isdata: false
+    allocation: uniform
+    allocationvars: [0, 1]
+    to_scene_reference: !<BuiltinTransform> {style: ACEScct_to_ACEScg}
+
+  - !<ColorSpace>
+    name: Raw
+    family: Utility
+    equalitygroup: ""
+    bitdepth: 32f
+    description: "Non-color utility data space"
+    isdata: true
+
+  - !<ColorSpace>
+    name: "IDT_arri_logc4_awg4"
+    family: Input/Camera
+    equalitygroup: ""
+    bitdepth: 16f
+    description: "Camera IDT arri_logc4_awg4 to ACEScg AP1"
+    isdata: false
+    to_scene_reference: !<MatrixTransform> {matrix: [0.858900, 0.107200, 0.033900, 0.000000, 0.047400, 0.903800, 0.048800, 0.000000, 0.014900, 0.072100, 0.913000, 0.000000, 0.000000, 0.000000, 0.000000, 1.000000]}
+
+  - !<ColorSpace>
+    name: ODT_Rec2020_PQ_1000nit
+    family: Output/Display
+    equalitygroup: ""
+    bitdepth: 16f
+    description: "Rec.2020 ST2084 PQ 1000-nit HDR display ODT"
+    isdata: false
+    from_scene_reference: !<MatrixTransform> {matrix: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]}
+
+  - !<ColorSpace>
+    name: ODT_Rec2020_HLG_1000nit
+    family: Output/Display
+    equalitygroup: ""
+    bitdepth: 16f
+    description: "Rec.2020 HLG 1000-nit Broadcast HDR display ODT"
+    isdata: false
+    from_scene_reference: !<MatrixTransform> {matrix: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]}
+
+  - !<ColorSpace>
+    name: ODT_DCI_P3_D65_48nit
+    family: Output/Display
+    equalitygroup: ""
+    bitdepth: 16f
+    description: "DCI-P3 D65 48-nit Theatrical projection ODT"
+    isdata: false
+    from_scene_reference: !<MatrixTransform> {matrix: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]}
+
+  - !<ColorSpace>
+    name: ODT_Rec709_100nit
+    family: Output/Display
+    equalitygroup: ""
+    bitdepth: 16f
+    description: "Rec.709 100-nit SDR broadcast display ODT"
+    isdata: false
+    from_scene_reference: !<MatrixTransform> {matrix: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]}
+
+# Scene IDT Bindings:
+# - S01 Solarpunk Architectural Sanctuary Featur - Initiation (arri_logc4_awg4)
+# - S02 Solarpunk Architectural Sanctuary Featur - Climax (arri_logc4_awg4)

@@ -5879,6 +5879,198 @@ def audit_omni_scene_prompt(
     else:
         details["content_security_compliant"] = True
 
+    # Set Medic & Occupational Physiology (PM-FEAT-077)
+    sm_scene = (
+        (getattr(scene, "set_medic_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("set_medic_spec")
+        or kwargs.get("medic_health_spec")
+    )
+    sm_master = (
+        getattr(bible_ctx, "master_set_medic", None) if bible_ctx else None
+    ) or kwargs.get("master_set_medic")
+    sm_matches = _find_balanced_bracket_tokens(prompt, _SET_MEDIC_TOKEN_HEAD_RE)
+    sm_errors: List[str] = []
+    sm_hard_holds: List[str] = []
+
+    if sm_scene is not None or sm_master is not None:
+        from omni_director.schemas import SetMedicClearanceEnum
+        from omni_director.tools.set_medic_health import (
+            NON_HEALABLE_HOLD_CODES as _SM_HOLD_CODES,
+            evaluate_scene_set_medic,
+            validate_set_medic_manifest,
+        )
+
+        _sm_mode_arg = "B" if _audit_mode_b else "A"
+        if sm_scene is not None:
+            sm_cached_st = getattr(sm_scene, "clearance_status", SetMedicClearanceEnum.CLEARED)
+            sm_cached_val = str(getattr(sm_cached_st, "value", sm_cached_st) or "").upper()
+            if sm_cached_val in _SM_HOLD_CODES and sm_cached_val not in sm_hard_holds:
+                sm_hard_holds.append(sm_cached_val)
+            elif sm_cached_val and sm_cached_val != "CLEARED":
+                sm_errors.append(f"Scene set medic clearance status is '{sm_cached_val}'.")
+            for ch in list(getattr(sm_scene, "non_healable_holds", None) or []):
+                ch_u = str(ch).strip().upper()
+                if ch_u in _SM_HOLD_CODES and ch_u not in sm_hard_holds:
+                    sm_hard_holds.append(ch_u)
+
+            sm_rep = evaluate_scene_set_medic(
+                sm_scene.model_copy(deep=True), storytelling_mode=_sm_mode_arg
+            )
+            for h_code in list(sm_rep.get("non_healable_holds") or []):
+                if h_code not in sm_hard_holds:
+                    sm_hard_holds.append(h_code)
+            if not sm_rep.get("compliant", False):
+                for v_msg in list(sm_rep.get("issues") or []):
+                    if v_msg not in sm_errors:
+                        sm_errors.append(v_msg)
+
+        if sm_master is not None:
+            sm_m_cached_cleared = bool(getattr(sm_master, "cleared", True))
+            sm_m_cached_st = str(
+                getattr(getattr(sm_master, "clearance_status", None), "value", getattr(sm_master, "clearance_status", "cleared"))
+                or ""
+            ).upper()
+            if sm_m_cached_st in _SM_HOLD_CODES and sm_m_cached_st not in sm_hard_holds:
+                sm_hard_holds.append(sm_m_cached_st)
+            for ch in list(getattr(sm_master, "non_healable_holds", None) or []):
+                ch_u = str(ch).strip().upper()
+                if ch_u in _SM_HOLD_CODES and ch_u not in sm_hard_holds:
+                    sm_hard_holds.append(ch_u)
+
+            sm_m_scenes = list(getattr(sm_master, "scenes", None) or [])
+            if not sm_m_scenes:
+                sm_errors.append("Master set medic manifest has empty scenes (fail-closed).")
+                errors.append("Master set medic manifest has empty scenes (fail-closed).")
+            else:
+                sm_m_rep = validate_set_medic_manifest(
+                    sm_master.model_copy(deep=True), storytelling_mode=_sm_mode_arg
+                )
+                for h_code in list(sm_m_rep.get("non_healable_holds") or []):
+                    if h_code not in sm_hard_holds:
+                        sm_hard_holds.append(h_code)
+                if not sm_m_rep.get("compliant", False):
+                    for v_msg in list(sm_m_rep.get("issues") or []):
+                        if v_msg not in sm_errors:
+                            sm_errors.append(v_msg)
+                if sm_m_cached_cleared and (not sm_m_rep.get("cleared", False) or sm_hard_holds):
+                    sm_errors.append("Tampered master_set_medic.cleared=True while raw physiology failed or holds exist.")
+                elif not sm_m_cached_cleared and not sm_errors and not sm_hard_holds:
+                    sm_errors.append("Master set medic manifest cleared=False.")
+
+    has_leaked_sm = bool(sm_matches)
+    if sm_hard_holds:
+        details["set_medic_non_healable_holds"] = list(sm_hard_holds)
+        details["set_medic_compliant"] = False
+        errors.append(
+            f"Non-healable Set Medic physiological hold(s): {', '.join(sm_hard_holds)}. {' '.join(sm_errors[:2])}".strip()
+        )
+        if has_leaked_sm:
+            errors.append("Prompt contains raw leaked [SET_MEDIC: ...] telemetry token in prose.")
+    elif sm_errors or has_leaked_sm:
+        details["set_medic_compliant"] = False
+        if sm_errors:
+            warnings.append(f"Set Medic Warning: {' '.join(sm_errors)}")
+        if has_leaked_sm:
+            errors.append("Prompt contains raw leaked [SET_MEDIC: ...] telemetry token in prose.")
+    else:
+        details["set_medic_compliant"] = True
+
+    # OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & Spectral Metamerism (PM-FEAT-078)
+    ocio_scene = (
+        (getattr(scene, "ocio_aces_spec", None) if isinstance(scene, ScenePromptSpec) else None)
+        or kwargs.get("ocio_aces_spec")
+        or kwargs.get("ocio_pipeline_spec")
+    )
+    ocio_master = (
+        getattr(bible_ctx, "master_ocio_aces", None) if bible_ctx else None
+    ) or kwargs.get("master_ocio_aces")
+    ocio_matches = _find_balanced_bracket_tokens(prompt, _OCIO_ACES_TOKEN_HEAD_RE)
+    ocio_errors: List[str] = []
+    ocio_hard_holds: List[str] = []
+
+    if ocio_scene is not None or ocio_master is not None:
+        from omni_director.schemas import OcioClearanceStatusEnum
+        from omni_director.tools.ocio_aces_pipeline import (
+            NON_HEALABLE_HOLD_CODES as _OCIO_HOLD_CODES,
+            evaluate_scene_ocio_aces,
+            validate_ocio_aces_manifest,
+        )
+
+        _ocio_mode_arg = "B" if _audit_mode_b else "A"
+        if ocio_scene is not None:
+            ocio_cached_st = getattr(ocio_scene, "clearance_status", OcioClearanceStatusEnum.CLEARED)
+            ocio_cached_val = str(getattr(ocio_cached_st, "value", ocio_cached_st) or "").upper()
+            if ocio_cached_val in _OCIO_HOLD_CODES and ocio_cached_val not in ocio_hard_holds:
+                ocio_hard_holds.append(ocio_cached_val)
+            elif ocio_cached_val and ocio_cached_val != "CLEARED":
+                ocio_errors.append(f"Scene OCIO ACES clearance status is '{ocio_cached_val}'.")
+            for ch in list(getattr(ocio_scene, "non_healable_holds", None) or []):
+                ch_u = str(ch).strip().upper()
+                if ch_u in _OCIO_HOLD_CODES and ch_u not in ocio_hard_holds:
+                    ocio_hard_holds.append(ch_u)
+
+            ocio_rep = evaluate_scene_ocio_aces(
+                ocio_scene.model_copy(deep=True), storytelling_mode=_ocio_mode_arg
+            )
+            for h_code in list(ocio_rep.get("non_healable_holds") or []):
+                if h_code not in ocio_hard_holds:
+                    ocio_hard_holds.append(h_code)
+            if not ocio_rep.get("compliant", False):
+                for v_msg in list(ocio_rep.get("issues") or []):
+                    if v_msg not in ocio_errors:
+                        ocio_errors.append(v_msg)
+
+        if ocio_master is not None:
+            ocio_m_cached_cleared = bool(getattr(ocio_master, "cleared", True))
+            ocio_m_cached_st = str(
+                getattr(getattr(ocio_master, "clearance_status", None), "value", getattr(ocio_master, "clearance_status", "cleared"))
+                or ""
+            ).upper()
+            if ocio_m_cached_st in _OCIO_HOLD_CODES and ocio_m_cached_st not in ocio_hard_holds:
+                ocio_hard_holds.append(ocio_m_cached_st)
+            for ch in list(getattr(ocio_master, "non_healable_holds", None) or []):
+                ch_u = str(ch).strip().upper()
+                if ch_u in _OCIO_HOLD_CODES and ch_u not in ocio_hard_holds:
+                    ocio_hard_holds.append(ch_u)
+
+            ocio_m_scenes = list(getattr(ocio_master, "scenes", None) or [])
+            if not ocio_m_scenes:
+                ocio_errors.append("Master OCIO ACES manifest has empty scenes (fail-closed).")
+                errors.append("Master OCIO ACES manifest has empty scenes (fail-closed).")
+            else:
+                ocio_m_rep = validate_ocio_aces_manifest(
+                    ocio_master.model_copy(deep=True), storytelling_mode=_ocio_mode_arg
+                )
+                for h_code in list(ocio_m_rep.get("non_healable_holds") or []):
+                    if h_code not in ocio_hard_holds:
+                        ocio_hard_holds.append(h_code)
+                if not ocio_m_rep.get("compliant", False):
+                    for v_msg in list(ocio_m_rep.get("issues") or []):
+                        if v_msg not in ocio_errors:
+                            ocio_errors.append(v_msg)
+                if ocio_m_cached_cleared and (not ocio_m_rep.get("cleared", False) or ocio_hard_holds):
+                    ocio_errors.append("Tampered master_ocio_aces.cleared=True while raw OCIO/ACES math failed or holds exist.")
+                elif not ocio_m_cached_cleared and not ocio_errors and not ocio_hard_holds:
+                    ocio_errors.append("Master OCIO ACES manifest cleared=False.")
+
+    has_leaked_ocio = bool(ocio_matches)
+    if ocio_hard_holds:
+        details["ocio_aces_non_healable_holds"] = list(ocio_hard_holds)
+        details["ocio_aces_compliant"] = False
+        errors.append(
+            f"Non-healable OCIO v2.4 ACES 2.0 hold(s): {', '.join(ocio_hard_holds)}. {' '.join(ocio_errors[:2])}".strip()
+        )
+        if has_leaked_ocio:
+            errors.append("Prompt contains raw leaked [OCIO_ACES: ...] telemetry token in prose.")
+    elif ocio_errors or has_leaked_ocio:
+        details["ocio_aces_compliant"] = False
+        if ocio_errors:
+            warnings.append(f"OCIO ACES Warning: {' '.join(ocio_errors)}")
+        if has_leaked_ocio:
+            errors.append("Prompt contains raw leaked [OCIO_ACES: ...] telemetry token in prose.")
+    else:
+        details["ocio_aces_compliant"] = True
+
     # PII / SPI Redaction Compliance Check
     _, pii_detected = redact_pii_spi(prompt)
     if pii_detected:
@@ -6318,6 +6510,8 @@ def audit_omni_scene_prompt(
         set_construction_compliant=bool(details.get("set_construction_compliant", True)),
         production_sound_compliant=bool(details.get("production_sound_compliant", True)),
         content_security_compliant=bool(details.get("content_security_compliant", True)),
+        set_medic_compliant=bool(details.get("set_medic_compliant", True)),
+        ocio_aces_compliant=bool(details.get("ocio_aces_compliant", True)),
         pii_spi_compliant=bool(details.get("pii_spi_compliant", True)),
     )
 
@@ -7254,6 +7448,8 @@ def heal_omni_scene_prompt(
     needs_set_construction_injection = bool(not getattr(current_audit, "set_construction_compliant", True))
     needs_production_sound_injection = bool(not getattr(current_audit, "production_sound_compliant", True))
     needs_content_security_injection = bool(not getattr(current_audit, "content_security_compliant", True))
+    needs_set_medic_injection = bool(not getattr(current_audit, "set_medic_compliant", True))
+    needs_ocio_aces_injection = bool(not getattr(current_audit, "ocio_aces_compliant", True))
     needs_pii_redaction = bool(not getattr(current_audit, "pii_spi_compliant", True))
 
     if (
@@ -7315,6 +7511,8 @@ def heal_omni_scene_prompt(
         and not needs_set_construction_injection
         and not needs_production_sound_injection
         and not needs_content_security_injection
+        and not needs_set_medic_injection
+        and not needs_ocio_aces_injection
         and not needs_pii_redaction
     ):
         if current_audit.details is None:
@@ -12334,6 +12532,194 @@ def heal_omni_scene_prompt(
                     if "healed_content_security_spec" not in applied_patches:
                         applied_patches.append("healed_content_security_spec")
 
+        # Heal PM-FEAT-077 scene Set Medic & Occupational Physiology
+        # NEVER overrides any of the 4 non-healable holds: HEAT_STROKE_STOP_WORK_HOLD, HYPOTHERMIA_FROSTBITE_HOLD, ACOUSTIC_TRAUMA_IMPULSE_HOLD, EMS_TRAUMA_STANDBY_HOLD!
+        if not getattr(current_audit, "set_medic_compliant", True):
+            if _find_balanced_bracket_tokens(working_prompt, _SET_MEDIC_TOKEN_HEAD_RE):
+                working_prompt = _strip_balanced_bracket_tokens(working_prompt, _SET_MEDIC_TOKEN_HEAD_RE)
+                if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                    target_to_audit.omni_prose_prompt = working_prompt
+                else:
+                    target_to_audit = working_prompt
+                if "stripped_leaked_set_medic_token" not in applied_patches:
+                    applied_patches.append("stripped_leaked_set_medic_token")
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                _sc_sm = getattr(target_to_audit, "set_medic_spec", None)
+                if _sc_sm is not None:
+                    from omni_director.schemas import MasterSetMedicManifest, SetMedicClearanceEnum
+                    from omni_director.tools.set_medic_health import (
+                        NON_HEALABLE_HOLD_CODES as _SM_HEAL_HOLDS,
+                        evaluate_scene_set_medic,
+                        heal_set_medic_manifest,
+                        validate_set_medic_manifest,
+                    )
+
+                    _b_ctx_sm = kwargs.get("bible")
+                    _heal_mode_b_sm = (
+                        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        or (
+                            _b_ctx_sm is not None
+                            and getattr(_b_ctx_sm, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        )
+                        or bool(
+                            re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                        )
+                    )
+                    _sm_mode_s = "B" if _heal_mode_b_sm else "A"
+                    _tmp_sm_manifest = MasterSetMedicManifest(
+                        project_title=str(getattr(_b_ctx_sm, "project_title", "") or "Commercial Production"),
+                        domain_archetype=str(getattr(_b_ctx_sm, "domain_archetype", "tech_hardware") or "tech_hardware"),
+                        storytelling_mode=_sm_mode_s,
+                        scenes=[_sc_sm.model_copy(deep=True)],
+                    )
+                    _healed_sm_m = heal_set_medic_manifest(_tmp_sm_manifest, storytelling_mode=_sm_mode_s)
+                    if _healed_sm_m.scenes:
+                        _healed_sm = _healed_sm_m.scenes[0]
+                        evaluate_scene_set_medic(_healed_sm, storytelling_mode=_sm_mode_s)
+                        target_to_audit.set_medic_spec = _healed_sm
+                        if _b_ctx_sm is not None:
+                            try:
+                                _t_sm_idx = int(getattr(target_to_audit, "scene_index", None) or _healed_sm.scene_number or 1)
+                                _sib_holds_sm: Dict[int, List[str]] = {}
+                                for _b_sc_m in list(getattr(_b_ctx_sm, "scenes", None) or []):
+                                    _b_sc_num = int(getattr(_b_sc_m, "scene_index", 0) or 0)
+                                    _existing_sib = getattr(_b_sc_m, "set_medic_spec", None)
+                                    if _existing_sib is not None:
+                                        _srep = evaluate_scene_set_medic(_existing_sib.model_copy(deep=True), storytelling_mode=_sm_mode_s)
+                                        _sh = [h for h in list(_srep.get("non_healable_holds") or []) if h in _SM_HEAL_HOLDS]
+                                        for _ch in list(getattr(_existing_sib, "non_healable_holds", None) or []):
+                                            if str(_ch).upper() in _SM_HEAL_HOLDS and str(_ch).upper() not in _sh:
+                                                _sh.append(str(_ch).upper())
+                                        if _sh:
+                                            _sib_holds_sm[_b_sc_num] = _sh
+                                    if _b_sc_num == _t_sm_idx:
+                                        _b_sc_m.set_medic_spec = _healed_sm
+                                _bm_sm = getattr(_b_ctx_sm, "master_set_medic", None)
+                                if _bm_sm is not None and getattr(_bm_sm, "scenes", None):
+                                    for _i_m, _m_sp in enumerate(_bm_sm.scenes):
+                                        if int(getattr(_m_sp, "scene_number", 0) or 0) == _t_sm_idx:
+                                            _bm_sm.scenes[_i_m] = _healed_sm.model_copy(deep=True)
+                                    _bm_sm = heal_set_medic_manifest(_bm_sm, storytelling_mode=_sm_mode_s)
+                                    validate_set_medic_manifest(_bm_sm, storytelling_mode=_sm_mode_s)
+                                    _bm_by_num = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in _bm_sm.scenes}
+                                    # Sync healed master scenes back to ALL matching sibling scenes while preserving sibling holds
+                                    for _b_sc_m in list(getattr(_b_ctx_sm, "scenes", None) or []):
+                                        _b_sc_num = int(getattr(_b_sc_m, "scene_index", 0) or 0)
+                                        _synced_sp = _bm_by_num.get(_b_sc_num)
+                                        if _synced_sp is not None:
+                                            _sp_out = _synced_sp.model_copy(deep=True)
+                                            for _h_sib in _sib_holds_sm.get(_b_sc_num, []):
+                                                if _h_sib not in _sp_out.non_healable_holds:
+                                                    _sp_out.non_healable_holds.append(_h_sib)
+                                                if _h_sib not in _bm_sm.non_healable_holds:
+                                                    _bm_sm.non_healable_holds.append(_h_sib)
+                                                if _sp_out.clearance_status == SetMedicClearanceEnum.CLEARED:
+                                                    _sp_out.clearance_status = SetMedicClearanceEnum(_h_sib.lower())
+                                            _b_sc_m.set_medic_spec = _sp_out
+                                    if _bm_sm.non_healable_holds:
+                                        _bm_sm.cleared = False
+                                        if _bm_sm.clearance_status == SetMedicClearanceEnum.CLEARED:
+                                            _bm_sm.clearance_status = SetMedicClearanceEnum(_bm_sm.non_healable_holds[0].lower())
+                                    _b_ctx_sm.master_set_medic = _bm_sm
+                            except Exception:
+                                pass
+                    if "healed_set_medic_spec" not in applied_patches:
+                        applied_patches.append("healed_set_medic_spec")
+
+        # Heal PM-FEAT-078 scene OpenColorIO OCIO v2.4 ACES 2.0 Pipeline
+        # NEVER overrides any of the 4 non-healable holds: OCIO_SINGULAR_IDT_MATRIX_HOLD, SPECTRAL_METAMERISM_HOLD, AP1_GAMUT_CLIP_HOLD, BIT_DEPTH_QUANTIZATION_HOLD!
+        if not getattr(current_audit, "ocio_aces_compliant", True):
+            if _find_balanced_bracket_tokens(working_prompt, _OCIO_ACES_TOKEN_HEAD_RE):
+                working_prompt = _strip_balanced_bracket_tokens(working_prompt, _OCIO_ACES_TOKEN_HEAD_RE)
+                if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                    target_to_audit.omni_prose_prompt = working_prompt
+                else:
+                    target_to_audit = working_prompt
+                if "stripped_leaked_ocio_aces_token" not in applied_patches:
+                    applied_patches.append("stripped_leaked_ocio_aces_token")
+            if is_spec and isinstance(target_to_audit, ScenePromptSpec):
+                _sc_ocio = getattr(target_to_audit, "ocio_aces_spec", None)
+                if _sc_ocio is not None:
+                    from omni_director.schemas import MasterOcioAcesManifest, OcioClearanceStatusEnum
+                    from omni_director.tools.ocio_aces_pipeline import (
+                        NON_HEALABLE_HOLD_CODES as _OCIO_HEAL_HOLDS,
+                        evaluate_scene_ocio_aces,
+                        heal_ocio_aces_manifest,
+                        validate_ocio_aces_manifest,
+                    )
+
+                    _b_ctx_oc = kwargs.get("bible")
+                    _heal_mode_b_oc = (
+                        storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        or (
+                            _b_ctx_oc is not None
+                            and getattr(_b_ctx_oc, "storytelling_mode", None) == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+                        )
+                        or bool(
+                            re.search(r"\+10s|extension", getattr(target_to_audit, "timestamp_range", "") or "", re.IGNORECASE)
+                        )
+                    )
+                    _oc_mode_s = "B" if _heal_mode_b_oc else "A"
+                    _tmp_oc_manifest = MasterOcioAcesManifest(
+                        project_title=str(getattr(_b_ctx_oc, "project_title", "") or "Commercial Production"),
+                        domain_archetype=str(getattr(_b_ctx_oc, "domain_archetype", "tech_hardware") or "tech_hardware"),
+                        storytelling_mode=_oc_mode_s,
+                        scenes=[_sc_ocio.model_copy(deep=True)],
+                    )
+                    _healed_oc_m = heal_ocio_aces_manifest(_tmp_oc_manifest, storytelling_mode=_oc_mode_s)
+                    if _healed_oc_m.scenes:
+                        _healed_oc = _healed_oc_m.scenes[0]
+                        evaluate_scene_ocio_aces(_healed_oc, storytelling_mode=_oc_mode_s)
+                        target_to_audit.ocio_aces_spec = _healed_oc
+                        if _b_ctx_oc is not None:
+                            try:
+                                _t_oc_idx = int(getattr(target_to_audit, "scene_index", None) or _healed_oc.scene_number or 1)
+                                _sib_holds_oc: Dict[int, List[str]] = {}
+                                for _b_sc_o in list(getattr(_b_ctx_oc, "scenes", None) or []):
+                                    _b_sc_num = int(getattr(_b_sc_o, "scene_index", 0) or 0)
+                                    _existing_sib = getattr(_b_sc_o, "ocio_aces_spec", None)
+                                    if _existing_sib is not None:
+                                        _srep = evaluate_scene_ocio_aces(_existing_sib.model_copy(deep=True), storytelling_mode=_oc_mode_s)
+                                        _sh = [h for h in list(_srep.get("non_healable_holds") or []) if h in _OCIO_HEAL_HOLDS]
+                                        for _ch in list(getattr(_existing_sib, "non_healable_holds", None) or []):
+                                            if str(_ch).upper() in _OCIO_HEAL_HOLDS and str(_ch).upper() not in _sh:
+                                                _sh.append(str(_ch).upper())
+                                        if _sh:
+                                            _sib_holds_oc[_b_sc_num] = _sh
+                                    if _b_sc_num == _t_oc_idx:
+                                        _b_sc_o.ocio_aces_spec = _healed_oc
+                                _bm_oc = getattr(_b_ctx_oc, "master_ocio_aces", None)
+                                if _bm_oc is not None and getattr(_bm_oc, "scenes", None):
+                                    for _i_o, _m_sp in enumerate(_bm_oc.scenes):
+                                        if int(getattr(_m_sp, "scene_number", 0) or 0) == _t_oc_idx:
+                                            _bm_oc.scenes[_i_o] = _healed_oc.model_copy(deep=True)
+                                    _bm_oc = heal_ocio_aces_manifest(_bm_oc, storytelling_mode=_oc_mode_s)
+                                    validate_ocio_aces_manifest(_bm_oc, storytelling_mode=_oc_mode_s)
+                                    _bm_by_num = {int(getattr(sp, "scene_number", 0) or 0): sp for sp in _bm_oc.scenes}
+                                    # Sync healed master scenes back to ALL matching sibling scenes while preserving sibling holds
+                                    for _b_sc_o in list(getattr(_b_ctx_oc, "scenes", None) or []):
+                                        _b_sc_num = int(getattr(_b_sc_o, "scene_index", 0) or 0)
+                                        _synced_sp = _bm_by_num.get(_b_sc_num)
+                                        if _synced_sp is not None:
+                                            _sp_out = _synced_sp.model_copy(deep=True)
+                                            for _h_sib in _sib_holds_oc.get(_b_sc_num, []):
+                                                if _h_sib not in _sp_out.non_healable_holds:
+                                                    _sp_out.non_healable_holds.append(_h_sib)
+                                                if _h_sib not in _bm_oc.non_healable_holds:
+                                                    _bm_oc.non_healable_holds.append(_h_sib)
+                                                if _sp_out.clearance_status == OcioClearanceStatusEnum.CLEARED:
+                                                    _sp_out.clearance_status = OcioClearanceStatusEnum(_h_sib.lower())
+                                            _b_sc_o.ocio_aces_spec = _sp_out
+                                    if _bm_oc.non_healable_holds:
+                                        _bm_oc.cleared = False
+                                        if _bm_oc.clearance_status == OcioClearanceStatusEnum.CLEARED:
+                                            _bm_oc.clearance_status = OcioClearanceStatusEnum(_bm_oc.non_healable_holds[0].lower())
+                                    _b_ctx_oc.master_ocio_aces = _bm_oc
+                            except Exception:
+                                pass
+                    if "healed_ocio_aces_spec" not in applied_patches:
+                        applied_patches.append("healed_ocio_aces_spec")
+
         # Redact any unredacted PII/SPI before re-auditing
         redacted_p, pii_items = redact_pii_spi(working_prompt)
         if pii_items:
@@ -12682,6 +13068,48 @@ def heal_omni_scene_prompt(
         needs_content_security_still = bool(
             not getattr(current_audit, "content_security_compliant", True) and not _cs_tpn_hold_still
         )
+        _sm_hold_still = bool(
+            (current_audit.details or {}).get("set_medic_non_healable_holds")
+            or (
+                is_spec
+                and isinstance(target_to_audit, ScenePromptSpec)
+                and getattr(target_to_audit, "set_medic_spec", None) is not None
+                and (
+                    bool(getattr(target_to_audit.set_medic_spec, "non_healable_holds", None))
+                    or str(getattr(getattr(target_to_audit.set_medic_spec, "clearance_status", None), "value", "")).lower()
+                    in (
+                        "heat_stroke_stop_work_hold",
+                        "hypothermia_frostbite_hold",
+                        "acoustic_trauma_impulse_hold",
+                        "ems_trauma_standby_hold",
+                    )
+                )
+            )
+        )
+        needs_set_medic_still = bool(
+            not getattr(current_audit, "set_medic_compliant", True) and not _sm_hold_still
+        )
+        _ocio_hold_still = bool(
+            (current_audit.details or {}).get("ocio_aces_non_healable_holds")
+            or (
+                is_spec
+                and isinstance(target_to_audit, ScenePromptSpec)
+                and getattr(target_to_audit, "ocio_aces_spec", None) is not None
+                and (
+                    bool(getattr(target_to_audit.ocio_aces_spec, "non_healable_holds", None))
+                    or str(getattr(getattr(target_to_audit.ocio_aces_spec, "clearance_status", None), "value", "")).lower()
+                    in (
+                        "ocio_singular_idt_matrix_hold",
+                        "spectral_metamerism_hold",
+                        "ap1_gamut_clip_hold",
+                        "bit_depth_quantization_hold",
+                    )
+                )
+            )
+        )
+        needs_ocio_aces_still = bool(
+            not getattr(current_audit, "ocio_aces_compliant", True) and not _ocio_hold_still
+        )
         needs_pii_redaction_still = bool(not getattr(current_audit, "pii_spi_compliant", True))
         
         if (
@@ -12746,6 +13174,8 @@ def heal_omni_scene_prompt(
             and not needs_set_construction_still
             and not needs_production_sound_still
             and not needs_content_security_still
+            and not needs_set_medic_still
+            and not needs_ocio_aces_still
             and not needs_pii_redaction_still
         ):
             break
@@ -12844,7 +13274,9 @@ _MACHINE_TELEMETRY_TOKEN_RE = re.compile(
     r"GRIP[-_ ]CRANE(?:[-_ ]MASTER)?|"
     r"SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?|"
     r"PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?|"
-    r"CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
+    r"CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?|"
+    r"SET[-_ ]MEDIC(?:[-_ ]MASTER)?|"
+    r"OCIO[-_ ]ACES(?:[-_ ]MASTER)?)\s*:[^\]]*\]\.?",
     re.IGNORECASE,
 )
 
@@ -12852,6 +13284,8 @@ _LEAKED_DOMAIN_TOKEN_RE = re.compile(
     r"\s*\[(?:"
     r"PRODUCTION[-_ ]SOUND(?:[-_ ]MASTER)?|"
     r"CONTENT[-_ ]SECURITY(?:[-_ ]MASTER)?|"
+    r"SET[-_ ]MEDIC(?:[-_ ]MASTER)?|"
+    r"OCIO[-_ ]ACES(?:[-_ ]MASTER)?|"
     r"GRIP[-_ ]CRANE(?:[-_ ]MASTER)?|"
     r"SET[-_ ]CONSTRUCTION(?:[-_ ]MASTER)?"
     r")[^\]]*\]\.?",
@@ -12859,11 +13293,98 @@ _LEAKED_DOMAIN_TOKEN_RE = re.compile(
 )
 
 
+_SET_MEDIC_TOKEN_HEAD_RE = re.compile(r"\[SET[-_ ]MEDIC(?:[-_ ]MASTER)?(?:\s*:|\s|\])", re.IGNORECASE)
+_OCIO_ACES_TOKEN_HEAD_RE = re.compile(r"\[OCIO[-_ ]ACES(?:[-_ ]MASTER)?(?:\s*:|\s|\])", re.IGNORECASE)
+_V239_NESTED_TOKEN_HEAD_RE = re.compile(
+    r"\[(?:SET[-_ ]MEDIC|OCIO[-_ ]ACES)(?:[-_ ]MASTER)?(?:\s*:|\s|\])",
+    re.IGNORECASE,
+)
+
+
+def _find_balanced_bracket_tokens(text: str, head_re: re.Pattern) -> List[str]:
+    """Finds telemetry bracket tokens matching ``head_re`` including arbitrarily nested inner brackets."""
+    if not text:
+        return []
+    matches: List[str] = []
+    pos = 0
+    n = len(text)
+    while pos < n:
+        m = head_re.search(text, pos)
+        if not m:
+            break
+        start = m.start()
+        depth = 0
+        i = start
+        end = -1
+        while i < n:
+            if text[i] == "[":
+                depth += 1
+            elif text[i] == "]":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+            i += 1
+        if end == -1:
+            # Unclosed trailing token: consume through end of string fail-closed
+            end = n
+        matches.append(text[start:end])
+        pos = end
+    return matches
+
+
+def _strip_balanced_bracket_tokens(text: str, head_re: re.Pattern) -> str:
+    """Strips telemetry bracket tokens matching ``head_re`` including arbitrarily nested brackets (e.g. [SET_MEDIC: Unit [A] WBGT=35C])."""
+    if not text:
+        return ""
+    result = text
+    # Iteratively strip to handle any multi-level nested/adjacent occurrences cleanly
+    for _ in range(8):
+        out_parts: List[str] = []
+        pos = 0
+        n = len(result)
+        changed = False
+        while pos < n:
+            m = head_re.search(result, pos)
+            if not m:
+                out_parts.append(result[pos:])
+                break
+            start = m.start()
+            # Trim preceding whitespace only if it immediately precedes the token
+            trim_start = start
+            while trim_start > pos and result[trim_start - 1] in (" ", "\t"):
+                trim_start -= 1
+            out_parts.append(result[pos:trim_start])
+            depth = 0
+            i = start
+            end = -1
+            while i < n:
+                if result[i] == "[":
+                    depth += 1
+                elif result[i] == "]":
+                    depth -= 1
+                    if depth == 0:
+                        end = i + 1
+                        break
+                i += 1
+            if end == -1:
+                end = n
+            if end < n and result[end] == ".":
+                end += 1
+            changed = True
+            pos = end
+        result = "".join(out_parts)
+        if not changed:
+            break
+    return re.sub(r"\s{2,}", " ", result).strip()
+
+
 def compile_clean_omni_prompt(prose: str) -> str:
     """Strips machine-only bracketed telemetry tokens while preserving natural cinematography prose and audio cues."""
     if not prose:
         return ""
-    cleaned = _MACHINE_TELEMETRY_TOKEN_RE.sub("", prose)
+    cleaned = _strip_balanced_bracket_tokens(prose, _V239_NESTED_TOKEN_HEAD_RE)
+    cleaned = _MACHINE_TELEMETRY_TOKEN_RE.sub("", cleaned)
     cleaned = _LEAKED_DOMAIN_TOKEN_RE.sub("", cleaned)
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
     return cleaned

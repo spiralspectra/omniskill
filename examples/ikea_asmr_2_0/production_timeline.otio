@@ -1250,6 +1250,50 @@
               "check_id": "CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA",
               "delta": "MPA TPN content security, optical sightlines, forensic watermarking & access custody aligned with crew, video village & C2PA"
             }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_set_medic_vs_meteo_stage_crew_ems:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-36-SET-MEDIC-WBGT-NOISE-EMS",
+              "delta": "Set Medic WBGT thermal physiology, NIOSH 3-dB noise dosimetry, 1:50 medic staffing & ALS EMS readiness aligned across meteorology, stage, crew & stunt/marine/car"
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "name": "COHERENCE_ocio_aces_vs_lighting_vfx_hdr_village:PASS",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              },
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            },
+            "metadata": {
+              "check_id": "CHK-37-OCIO-ACES-METAMERISM-VFX-HDR",
+              "delta": "OpenColorIO v2.4 ACES 2.0 IDT conditioning, spectral SSI/TLCI, AP1 RGC & CV/stop aligned with lighting CCT, VFX ACEScg EXR, HDR ODT & video village monitors"
+            }
           }
         ],
         "metadata": {}
@@ -2490,7 +2534,7 @@
   "metadata": {
     "omni_director": {
       "schema_version": "OTIO_0.16_COMPAT",
-      "omni_version": "2.38.0",
+      "omni_version": "2.39.0",
       "domain_archetype": "architectural_sanctuary",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "total_frames": 768

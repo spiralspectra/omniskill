@@ -1288,7 +1288,9 @@ def build_v216_hud_bundle(bible: Any) -> Dict[str, str]:
       { id: 'gripcranerigging', name: 'Grip Rigging, Camera Crane & Technocrane Load HUD', dept: 'Camera', key: 'Shift+F10', fn: 'toggleV237GripCraneHUD' },
       { id: 'setconstructionscenic', name: 'Set Construction, Stage Build & Scenic Rigging HUD', dept: 'Prep', key: 'Shift+F1', fn: 'toggleV237SetConstructionHUD' },
       { id: 'productionsound', name: 'Production Sound & Room Acoustics HUD', dept: 'Audio', key: 'Alt+Shift+F1', fn: 'toggleV238ProductionSoundHUD' },
-      { id: 'contentsecuritytpn', name: 'MPA TPN Content Security & Sightline HUD', dept: 'Delivery', key: 'Alt+Shift+F2', fn: 'toggleV238ContentSecurityHUD' }
+      { id: 'contentsecuritytpn', name: 'MPA TPN Content Security & Sightline HUD', dept: 'Delivery', key: 'Alt+Shift+F2', fn: 'toggleV238ContentSecurityHUD' },
+      { id: 'setmedichealth', name: 'Set Medic, WBGT Thermal, 3-dB Noise Dosimetry & EMS Trauma HUD', dept: 'Prep', key: 'Alt+Shift+F3', fn: 'toggleV239SetMedicHUD' },
+      { id: 'ocioacespipeline', name: 'OpenColorIO v2.4 ACES 2.0 Pipeline, SSI/TLCI & AP1 Gamut HUD', dept: 'Color', key: 'Alt+Shift+F4', fn: 'toggleV239OcioAcesHUD' }
     ];
     window.V216_HUD_COMMANDS = V216_HUD_COMMANDS;
 

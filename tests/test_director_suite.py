@@ -1946,7 +1946,7 @@ class TestV22ProductManagerFeatures:
         )
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert __version__ in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert "world-class senior product manager that recently joined this project from a top software company" in SENIOR_PM_PERSONA_PROMPT
 
         pm_agent = ProductManagerAgent()
@@ -1958,7 +1958,7 @@ class TestV22ProductManagerFeatures:
 
         orchestrator = ProductCouncilOrchestrator()
         report = orchestrator.audit(IKEA_ASMR_BIBLE)
-        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert report.version in ("2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert report.pm_persona_prompt == SENIOR_PM_PERSONA_PROMPT
         assert len(report.pm_recommendations) >= 3
         md = orchestrator.generate_markdown_report(report)
@@ -2857,7 +2857,7 @@ class TestOpticalLensAndVirtualProduction:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert report.version in ("2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0", "2.13.0", "2.14.0", "2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5359,7 +5359,7 @@ class TestPMFeat019And020DroneFlightAndAicpBudget:
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=tmp_path)
 
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -5401,7 +5401,7 @@ class TestV211RegressionAndFdeUxFixes:
         from omni_director.doctor import run_doctor
         from omni_director.presets import IKEA_ASMR_BIBLE
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         report = run_doctor()
         assert report.version == omni_director.__version__
         assert report.passed is True
@@ -5838,7 +5838,7 @@ class TestV211ProductCouncilIntegration:
             )
             compile_storyboard_html(bundle, out_dir)
             report = council.convene_council(bible=preset_bible, bundle=bundle, output_dir=out_dir)
-            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert report.passed is True
             assert report.critical_findings_count == 0
             assert report.overall_score >= 90.0
@@ -6451,7 +6451,7 @@ class TestV212PMFeat023And024ContinuityAndClientReview:
 
         council = ProductCouncilOrchestrator()
         report = council.convene_council(bible=IKEA_ASMR_BIBLE, bundle=bundle, output_dir=out_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7131,7 +7131,7 @@ class TestV213C2paProvenanceAndOnSetSafetyJsa:
         export_c2pa_bundle(IKEA_ASMR_BIBLE, council_dir)
         export_safety_bundle(IKEA_ASMR_BIBLE, council_dir)
         report = orchestrator.convene_council(bible=IKEA_ASMR_BIBLE, bundle=council_bundle, output_dir=council_dir)
-        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -7717,7 +7717,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
         # Fix 3: c2pa_provenance.py and html_compiler.py report current __version__ dynamically
         c2pa_manifest = synthesize_default_c2pa_provenance(IKEA_ASMR_BIBLE)
         assert c2pa_manifest.claim_generator == f"OmniMovieDirector/{omni_director.__version__}"
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert all(omni_director.__version__ in act.software_agent for act in c2pa_manifest.scene_provenances[0].actions)
         assert f'version: "{omni_director.__version__}"' in html
         assert f"Created by Omni Movie Director v{omni_director.__version__}" in html
@@ -7839,7 +7839,7 @@ class TestV214LocalizationSpottingAndCrossCuttingFixes:
             bundle=ProductionBundle(bible=IKEA_ASMR_BIBLE, storyboard_html_path="", bundle_json_path="", visual_plates={}, audit_reports=[]),
             output_dir=html_out,
         )
-        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert council_report.version in ("2.15.0", "2.16.0", "2.17.0", "2.18.0", "2.19.0", "2.20.0", "2.21.0", "2.22.0", "2.23.0", "2.24.0", "2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert council_report.passed is True
         assert council_report.critical_findings_count == 0
         assert council_report.overall_score >= 90.0
@@ -8463,7 +8463,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         )
 
         # 1. Schemas, package exports & __version__
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         expected_033_exports = (
             "get_domain_motion_graphics_spec",
             "GraphicLayerRoleEnum",
@@ -8816,7 +8816,7 @@ class TestV217MotionGraphicsAndOtioCoherenceFeatures:
         pipe_dir = tmp_path / "pipeline_council_v217"
         run_bundle = DirectorPipeline().run(preset_name="ikea-asmr", output_dir=str(pipe_dir), dry_run=True, render_video=False)
         report = ProductCouncilOrchestrator().convene_council(bible=run_bundle.bible, bundle=run_bundle, output_dir=pipe_dir)
-        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert report.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert report.passed is True
         assert report.critical_findings_count == 0
         assert report.overall_score >= 90.0
@@ -9008,7 +9008,7 @@ class TestV218RenderJobsAndPitchTreatment:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         expected_035 = (
             "get_domain_render_job_spec",
             "RenderJobStatusEnum",
@@ -9494,7 +9494,7 @@ class TestV219ImfDcpAndVoiceDucking:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         import omni_director.presets as presets_mod
         assert hasattr(presets_mod, "get_domain_imf_dcp_profile")
         expected_037 = (
@@ -9888,14 +9888,14 @@ class TestV219ImfDcpAndVoiceDucking:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -9932,7 +9932,7 @@ class TestV220ColorScopesAndArchiveVault:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert hasattr(presets_mod, "get_domain_color_scopes_profile")
         expected_039 = (
             "ScopeSignalStandardEnum",
@@ -10323,14 +10323,14 @@ class TestV220ColorScopesAndArchiveVault:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() v2.20.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10369,7 +10369,7 @@ class TestV221LocationScoutAndUsdStage:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert hasattr(presets_mod, "get_domain_location_scout_profile")
         expected_041 = (
             "LocationEnvironmentClassEnum",
@@ -10885,14 +10885,14 @@ class TestV221LocationScoutAndUsdStage:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 6. run_doctor() v2.21.0 compliance
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -10934,7 +10934,7 @@ class TestV222VfxMatchmoveAndPromptAB:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert hasattr(presets_mod, "get_domain_matchmove_profile")
         expected_043 = (
             "LensDistortionModelEnum",
@@ -11262,13 +11262,13 @@ class TestV222VfxMatchmoveAndPromptAB:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -11313,7 +11313,7 @@ class TestV223ScriptSupervisorAndFoleyMe:
         )
 
         # 1. Package & schema exports
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert hasattr(presets_mod, "get_domain_script_supervisor_profile")
         assert hasattr(presets_mod, "hydrate_script_supervisor_and_foley_me_specs")
         expected_045 = (
@@ -11840,13 +11840,13 @@ class TestV223ScriptSupervisorAndFoleyMe:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
 
@@ -12145,7 +12145,7 @@ class TestV224RightsClaimsAndPowerDmx:
         from omni_director.telemetry import KNOWN_PRODUCTION_ARTIFACTS, SAFE_KEYS, SECRET_PATTERN
         from omni_director.tools.archive_vault import EXACT_ARTIFACT_DEPARTMENT_MAP, classify_artifact_department
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
 
         # 1. P1/P2 Exact BagIt Vault parity & telemetry SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12247,14 +12247,14 @@ class TestV224RightsClaimsAndPowerDmx:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.24.0/v2.26.0
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -12686,7 +12686,7 @@ class TestV225VfxTurnoverAndInsuranceWrap:
         from omni_director.tools.html_hud_v224 import build_v224_hud_bundle
         from omni_director.tools.html_hud_v225 import build_v225_hud_bundle
 
-        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
 
         # 1. EXACT_ARTIFACT_DEPARTMENT_MAP vs KNOWN_PRODUCTION_ARTIFACTS 100% parity, .ale extension, & SAFE_KEYS
         assert set(KNOWN_PRODUCTION_ARTIFACTS) == set(EXACT_ARTIFACT_DEPARTMENT_MAP.keys())
@@ -12832,13 +12832,13 @@ class TestV225VfxTurnoverAndInsuranceWrap:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         doc = run_doctor()
-        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.25.0", "2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -13387,15 +13387,15 @@ class TestV226EditorialConformAndBrandRevision:
             compile_storyboard_html(p_bundle, p_dir)
             export_all_nle_artifacts(p_bible, p_dir, fps=24)
             rep = orchestrator.audit(p_bundle, output_dir=p_dir, auto_heal=True)
-            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+            assert rep.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
             assert rep.passed is True
             assert rep.critical_findings_count == 0
             assert rep.overall_score >= 90.0
 
         # 5. run_doctor() passes at v2.26.0
-        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert omni_director.__version__ in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         doc = run_doctor()
-        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+        assert doc.version in ("2.26.0", "2.27.0", "2.28.0", "2.29.0", "2.30.0", "2.31.0", "2.32.0", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
         assert doc.passed is True
         assert doc.exit_code == 0
         check_names = {c.name for c in doc.checks}
@@ -14572,7 +14572,7 @@ class TestV229Suite:
         otio_ok = compile_otio_coherence_manifest(seph40)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.TEMPORAL_IDENTITY_VS_RENDER_ECONOMICS in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) in (33, 35)
+        assert len(pairs) == len(CoherenceDomainPairEnum) in (33, 35, 37)
 
         b_bad = seph40.model_copy(deep=True)
         b_bad.master_temporal_identity.temporal_qa_passed = False
@@ -15032,7 +15032,7 @@ class TestV230PackshotLookdevAndProductionFinanceFeatures:
         otio_ok = compile_otio_coherence_manifest(ikea)
         pairs = {c.pair for c in otio_ok.coherence_checks}
         assert CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME in pairs
-        assert len(pairs) == len(CoherenceDomainPairEnum) in (33, 35)
+        assert len(pairs) == len(CoherenceDomainPairEnum) in (33, 35, 37)
         chk18_ok = [c for c in otio_ok.coherence_checks if c.pair == CoherenceDomainPairEnum.PACKSHOT_VS_BRAND_USD_REFRAME]
         assert chk18_ok and chk18_ok[0].status == CoherenceCheckStatusEnum.PASS
 
@@ -16828,7 +16828,7 @@ class TestV231StuntSfxAndAttentionSaliencyFeatures:
 
         # OTIO Coherence Checks CHK-20 and CHK-21 evaluation
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) in (33, 35)
+        assert len(checks) in (33, 35, 37)
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-20-STUNT-SFX-SAFETY-COI" in chk_map
         assert "CHK-21-ATTENTION-SALIENCY-PACKSHOT-REFRAME" in chk_map
@@ -17644,9 +17644,9 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         assert ics_lines.count("END:VEVENT") == 12
 
         # 6. Telemetry zero-leak SAFE_KEYS (280), KNOWN_PRODUCTION_ARTIFACTS (282), EXACT_ARTIFACT_DEPARTMENT_MAP (282)
-        assert len(SAFE_KEYS) in (280, 296)
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290)
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290)
+        assert len(SAFE_KEYS) in (280, 296, 312)
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290, 298)
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290, 298)
 
         tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
         meta = tel_data.get("metadata", {})
@@ -17678,9 +17678,9 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None
         assert parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") in (282, 290)
-        assert parity_chk.details.get("exact_vault_entries") in (282, 290)
-        assert parity_chk.details.get("safe_keys_count") in (280, 296)
+        assert parity_chk.details.get("known_artifacts") in (282, 290, 298)
+        assert parity_chk.details.get("exact_vault_entries") in (282, 290, 298)
+        assert parity_chk.details.get("safe_keys_count") in (280, 296, 312)
         assert int(parity_chk.details.get("cli_spec_artifacts_count", 0)) > 0
 
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
@@ -17852,7 +17852,7 @@ class TestV232StoryboardLayersAndPostCpmFeatures:
         """Verify OTIO CHK-22/CHK-23 pass and compile_otio_coherence_manifest(auto_reconcile=True) syncs bible in place."""
         ikea = get_preset_bible("ikea-asmr")
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) in (33, 35)
+        assert len(checks) in (33, 35, 37)
         chk_map = {c.check_id: c for c in checks}
         assert "CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT" in chk_map
         assert "CHK-23-POST-CPM-FINISHING-AIRDATE" in chk_map
@@ -19063,9 +19063,9 @@ class TestV233PictureCarAndVolumetricScanFeatures:
         assert valid_ck is True, msg_ck
 
         # Telemetry zero-leak SAFE_KEYS (280), KNOWN_PRODUCTION_ARTIFACTS (282), EXACT_ARTIFACT_DEPARTMENT_MAP (282)
-        assert len(SAFE_KEYS) in (280, 296)
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290)
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290)
+        assert len(SAFE_KEYS) in (280, 296, 312)
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290, 298)
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290, 298)
 
         tel_data = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
         meta = tel_data.get("metadata", {})
@@ -19092,9 +19092,9 @@ class TestV233PictureCarAndVolumetricScanFeatures:
         assert doc_report.passed is True
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None and parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") in (282, 290)
-        assert parity_chk.details.get("exact_vault_entries") in (282, 290)
-        assert parity_chk.details.get("safe_keys_count") in (280, 296)
+        assert parity_chk.details.get("known_artifacts") in (282, 290, 298)
+        assert parity_chk.details.get("exact_vault_entries") in (282, 290, 298)
+        assert parity_chk.details.get("safe_keys_count") in (280, 296, 312)
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
         assert ver_chk is not None and ver_chk.status == CheckStatus.PASS
         assert "html_hud_v233_runtime" in ver_chk.details
@@ -19159,7 +19159,7 @@ class TestV233PictureCarAndVolumetricScanFeatures:
 
         # 2. OTIO Coherence CHK-24 through CHK-31 (33 total checks) + auto_reconcile in-place sync
         checks = evaluate_cross_department_coherence(ikea)
-        assert len(checks) == len(CoherenceDomainPairEnum) in (33, 35)
+        assert len(checks) == len(CoherenceDomainPairEnum) in (33, 35, 37)
         chk_map = {c.check_id: c for c in checks}
         assert chk_map["CHK-24-PICTURE-CAR-STUNT-SPACING"].status == CoherenceCheckStatusEnum.PASS
         assert chk_map["CHK-25-VOLUMETRIC-SCAN-VFX-MATCHMOVE"].status == CoherenceCheckStatusEnum.PASS
@@ -19766,7 +19766,7 @@ class TestV234UnderwaterMeteorologyPiiAndHealingGuards:
         manifest = compile_otio_coherence_manifest(bible, auto_reconcile=True)
         assert manifest.coherence_score >= 90.0
         assert manifest.shoot_day_ready is True
-        assert len(manifest.coherence_checks) in (33, 35)
+        assert len(manifest.coherence_checks) in (33, 35, 37)
 
     def test_v234_e2e_pipeline_and_six_domain_calibration(self, tmp_path):
         import json
@@ -20013,18 +20013,18 @@ class TestV234UnderwaterMeteorologyPiiAndHealingGuards:
         assert doc_report.passed is True
         parity_chk = next((c for c in doc_report.checks if c.name == "artifact_telemetry_parity"), None)
         assert parity_chk is not None and parity_chk.status == CheckStatus.PASS
-        assert parity_chk.details.get("known_artifacts") in (282, 290)
-        assert parity_chk.details.get("exact_vault_entries") in (282, 290)
-        assert parity_chk.details.get("safe_keys_count") in (280, 296)
-        assert parity_chk.details.get("cli_spec_artifacts_count") in (73, 81, 89)
+        assert parity_chk.details.get("known_artifacts") in (282, 290, 298)
+        assert parity_chk.details.get("exact_vault_entries") in (282, 290, 298)
+        assert parity_chk.details.get("safe_keys_count") in (280, 296, 312)
+        assert parity_chk.details.get("cli_spec_artifacts_count") in (73, 81, 89, 97)
 
         ver_chk = next((c for c in doc_report.checks if c.name == "version_metadata_parity"), None)
         assert ver_chk is not None and ver_chk.status == CheckStatus.PASS
         assert "html_hud_v234_runtime" in ver_chk.details
 
-        assert len(SAFE_KEYS) in (280, 296)
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290)
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290)
+        assert len(SAFE_KEYS) in (280, 296, 312)
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290, 298)
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290, 298)
 
     def test_v234_html5_animatic_hud_centralized_hotkeys_and_command_palette(self, tmp_path):
         import re
@@ -20066,7 +20066,7 @@ class TestV234UnderwaterMeteorologyPiiAndHealingGuards:
         cmd_block_match = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
         assert cmd_block_match is not None
         cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block_match.group(1))
-        assert len(cmd_ids) in (71, 73)
+        assert len(cmd_ids) == 75
         assert len(cmd_ids) == len(set(cmd_ids))
         assert {"underwatermarine", "meteorologicalforecast"}.issubset(set(cmd_ids))
 
@@ -20969,13 +20969,13 @@ class TestV235RfSpectrumMocapAndPlatformIntegration:
         assert doc.passed is True
         parity = next(c for c in doc.checks if c.name == "artifact_telemetry_parity")
         assert parity.status == CheckStatus.PASS
-        assert parity.details["known_artifacts"] in (282, 290)
-        assert parity.details["exact_vault_entries"] in (282, 290)
-        assert parity.details["safe_keys_count"] in (280, 296)
-        assert parity.details["cli_spec_artifacts_count"] in (73, 81, 89)
+        assert parity.details["known_artifacts"] in (282, 290, 298)
+        assert parity.details["exact_vault_entries"] in (282, 290, 298)
+        assert parity.details["safe_keys_count"] in (280, 296, 312)
+        assert parity.details["cli_spec_artifacts_count"] in (73, 81, 89, 97)
         ver = next(c for c in doc.checks if c.name == "version_metadata_parity")
         assert ver.status == CheckStatus.PASS
-        assert len(ver.details) in (20, 21, 22)
+        assert len(ver.details) in (20, 21, 22, 23)
         assert "html_hud_v235_runtime" in ver.details
 
         # Zero hardcoded version strings in html_hud_v235.py
@@ -21083,7 +21083,7 @@ class TestV235RfSpectrumMocapAndPlatformIntegration:
         b_otio.scenes[0].mocap_capture_spec.retarget_specs[0].hmc_boom_arm_m = 0.25
 
         pre_checks = evaluate_cross_department_coherence(b_otio)
-        assert len(pre_checks) in (33, 35)
+        assert len(pre_checks) in (33, 35, 37)
         pre_map = {c.check_id: c for c in pre_checks}
         assert pre_map["CHK-28-RF-SPECTRUM-COMMS-GENLOCK"].status == CoherenceCheckStatusEnum.CONFLICT
         assert pre_map["CHK-29-MOCAP-VOLUME-DIGITAL-DOUBLE-SYNC"].status == CoherenceCheckStatusEnum.CONFLICT
@@ -21118,7 +21118,7 @@ class TestV235RfSpectrumMocapAndPlatformIntegration:
         assert b_ag.master_mocap_capture is not None
         assert b_ag.master_otio_coherence is not None
         assert b_ag.master_otio_coherence is not old_otio
-        assert len(b_ag.master_otio_coherence.coherence_checks) in (33, 35)
+        assert len(b_ag.master_otio_coherence.coherence_checks) in (33, 35, 37)
 
     def test_v235_html5_animatic_hud_hotkeys_palette_and_js_syntax(self, tmp_path):
         import re
@@ -21155,7 +21155,7 @@ class TestV235RfSpectrumMocapAndPlatformIntegration:
         cmd_block_match = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
         assert cmd_block_match is not None
         cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block_match.group(1))
-        assert len(cmd_ids) in (71, 73)
+        assert len(cmd_ids) == 75
         assert len(cmd_ids) == len(set(cmd_ids))
         assert {"rfspectrumsync", "mocapvolume"}.issubset(set(cmd_ids))
 
@@ -21922,7 +21922,7 @@ class TestV236HighSpeedTabletopAndVideoVillageSuite:
         assert b_bf.master_video_village is not None
         assert b_bf.master_otio_coherence is not None
         assert b_bf.master_otio_coherence is not old_otio
-        assert len(b_bf.master_otio_coherence.coherence_checks) in (33, 35)
+        assert len(b_bf.master_otio_coherence.coherence_checks) in (33, 35, 37)
 
     def test_v236_nle_cli_bagit_telemetry_doctor_and_pm_parity(self, tmp_path):
         import json
@@ -22079,17 +22079,17 @@ class TestV236HighSpeedTabletopAndVideoVillageSuite:
         assert doc.passed is True
         parity = next(c for c in doc.checks if c.name == "artifact_telemetry_parity")
         assert parity.status == CheckStatus.PASS
-        assert parity.details["known_artifacts"] in (282, 290)
-        assert parity.details["exact_vault_entries"] in (282, 290)
-        assert parity.details["safe_keys_count"] in (280, 296)
-        assert parity.details["cli_spec_artifacts_count"] in (81, 89)
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290)
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290)
-        assert len(SAFE_KEYS) in (280, 296)
+        assert parity.details["known_artifacts"] in (282, 290, 298)
+        assert parity.details["exact_vault_entries"] in (282, 290, 298)
+        assert parity.details["safe_keys_count"] in (280, 296, 312)
+        assert parity.details["cli_spec_artifacts_count"] in (81, 89, 97)
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290, 298)
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290, 298)
+        assert len(SAFE_KEYS) in (280, 296, 312)
 
         ver = next(c for c in doc.checks if c.name == "version_metadata_parity")
         assert ver.status == CheckStatus.PASS
-        assert len(ver.details) in (20, 21, 22)
+        assert len(ver.details) in (20, 21, 22, 23)
         assert "html_hud_v236_runtime" in ver.details
 
         # PM roadmap (72 items) + Council audit + __all__ integrity
@@ -22137,7 +22137,7 @@ class TestV236HighSpeedTabletopAndVideoVillageSuite:
         compile_high_speed_tabletop_manifest(healthy)
         compile_video_village_manifest(healthy)
         base_checks = evaluate_cross_department_coherence(healthy)
-        assert len(base_checks) == len(CoherenceDomainPairEnum) in (33, 35)
+        assert len(base_checks) == len(CoherenceDomainPairEnum) in (33, 35, 37)
         base_map = {c.check_id: c for c in base_checks}
         assert base_map["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"].pair == CoherenceDomainPairEnum.HIGH_SPEED_VS_LIGHTING_OFFLOAD
         assert base_map["CHK-30-HIGH-SPEED-LIGHTING-OFFLOAD"].status == CoherenceCheckStatusEnum.PASS
@@ -22384,7 +22384,7 @@ class TestV236HighSpeedTabletopAndVideoVillageSuite:
         cmd_block = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
         assert cmd_block is not None
         cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block.group(1))
-        assert len(cmd_ids) in (71, 73)
+        assert len(cmd_ids) == 75
         assert len(cmd_ids) == len(set(cmd_ids))
         assert {"highspeedtabletop", "videovillagesignal"}.issubset(set(cmd_ids))
 
@@ -23802,7 +23802,7 @@ class TestV237GripCraneAndSetConstructionSuite:
 
             otio = bundle.bible.master_otio_coherence
             assert otio is not None
-            assert len(otio.coherence_checks) in (33, 35)
+            assert len(otio.coherence_checks) in (33, 35, 37)
             otio_map = {c.check_id: c for c in otio.coherence_checks}
             assert otio_map["CHK-32-GRIP-CRANE-METEO-STAGE"].status == CoherenceCheckStatusEnum.PASS
             assert otio_map["CHK-33-SCENIC-HVAC-POWER-SAFETY"].status == CoherenceCheckStatusEnum.PASS
@@ -23878,7 +23878,7 @@ class TestV237GripCraneAndSetConstructionSuite:
         assert b_bf.master_set_construction is not None
         assert b_bf.master_otio_coherence is not None
         assert b_bf.master_otio_coherence is not old_otio
-        assert len(b_bf.master_otio_coherence.coherence_checks) in (33, 35)
+        assert len(b_bf.master_otio_coherence.coherence_checks) in (33, 35, 37)
 
     def test_v237_nle_cli_bagit_telemetry_doctor_and_pm_parity(self, tmp_path):
         out_dir = tmp_path / "v237_nle_bagit"
@@ -24012,17 +24012,17 @@ class TestV237GripCraneAndSetConstructionSuite:
         assert doc.passed is True
         parity = next(c for c in doc.checks if c.name == "artifact_telemetry_parity")
         assert parity.status == CheckStatus.PASS
-        assert parity.details["known_artifacts"] in (282, 290)
-        assert parity.details["exact_vault_entries"] in (282, 290)
-        assert parity.details["safe_keys_count"] in (280, 296)
-        assert parity.details["cli_spec_artifacts_count"] in (81, 89)
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290)
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290)
-        assert len(SAFE_KEYS) in (280, 296)
+        assert parity.details["known_artifacts"] in (282, 290, 298)
+        assert parity.details["exact_vault_entries"] in (282, 290, 298)
+        assert parity.details["safe_keys_count"] in (280, 296, 312)
+        assert parity.details["cli_spec_artifacts_count"] in (81, 89, 97)
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (282, 290, 298)
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (282, 290, 298)
+        assert len(SAFE_KEYS) in (280, 296, 312)
 
         ver = next(c for c in doc.checks if c.name == "version_metadata_parity")
         assert ver.status == CheckStatus.PASS
-        assert len(ver.details) in (21, 22)
+        assert len(ver.details) in (21, 22, 23)
         assert "html_hud_v237_runtime" in ver.details
 
         # PM roadmap (74 items) + Council audit + __all__ integrity
@@ -24052,7 +24052,7 @@ class TestV237GripCraneAndSetConstructionSuite:
         compile_grip_crane_manifest(healthy)
         compile_set_construction_manifest(healthy)
         base_checks = evaluate_cross_department_coherence(healthy)
-        assert len(base_checks) == len(CoherenceDomainPairEnum) in (33, 35)
+        assert len(base_checks) == len(CoherenceDomainPairEnum) in (33, 35, 37)
         base_map = {c.check_id: c for c in base_checks}
         assert base_map["CHK-32-GRIP-CRANE-METEO-STAGE"].pair == CoherenceDomainPairEnum.GRIP_CRANE_VS_METEO_STAGE_LOAD
         assert base_map["CHK-32-GRIP-CRANE-METEO-STAGE"].status == CoherenceCheckStatusEnum.PASS
@@ -24281,7 +24281,7 @@ class TestV237GripCraneAndSetConstructionSuite:
         cmd_block = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
         assert cmd_block is not None
         cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block.group(1))
-        assert len(cmd_ids) in (71, 73)
+        assert len(cmd_ids) == 75
         assert len(cmd_ids) == len(set(cmd_ids))
         assert {"gripcranerigging", "setconstructionscenic"}.issubset(set(cmd_ids))
 
@@ -25116,7 +25116,7 @@ class TestV238PMFeat075And076ProductionSoundAndContentSecurity:
         _backfill_production_specs(sparse_bible, "architectural_sanctuary")
         assert sparse_bible.master_production_sound is not None
         assert sparse_bible.master_content_security is not None
-        assert len(sparse_bible.master_otio_coherence.coherence_checks) == 35
+        assert len(sparse_bible.master_otio_coherence.coherence_checks) in (35, 37)
 
         # 5. Product Council Full Audit Quality Gate
         council = ProductCouncilOrchestrator()
@@ -25275,17 +25275,17 @@ class TestV238PMFeat075And076ProductionSoundAndContentSecurity:
         assert doc.passed is True
         parity = next(c for c in doc.checks if c.name == "artifact_telemetry_parity")
         assert parity.status == CheckStatus.PASS
-        assert parity.details["known_artifacts"] == 290
-        assert parity.details["exact_vault_entries"] == 290
-        assert parity.details["safe_keys_count"] == 296
-        assert parity.details["cli_spec_artifacts_count"] == 89
-        assert len(KNOWN_PRODUCTION_ARTIFACTS) == 290
-        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) == 290
-        assert len(SAFE_KEYS) == 296
+        assert parity.details["known_artifacts"] in (290, 298)
+        assert parity.details["exact_vault_entries"] in (290, 298)
+        assert parity.details["safe_keys_count"] in (296, 312)
+        assert parity.details["cli_spec_artifacts_count"] in (89, 97)
+        assert len(KNOWN_PRODUCTION_ARTIFACTS) in (290, 298)
+        assert len(EXACT_ARTIFACT_DEPARTMENT_MAP) in (290, 298)
+        assert len(SAFE_KEYS) in (296, 312)
 
         ver = next(c for c in doc.checks if c.name == "version_metadata_parity")
         assert ver.status == CheckStatus.PASS
-        assert len(ver.details) == 22
+        assert len(ver.details) in (22, 23)
         assert "html_hud_v238_runtime" in ver.details
 
         # 7. PM Roadmap (>=76 items)
@@ -25450,7 +25450,7 @@ class TestV238PMFeat075And076ProductionSoundAndContentSecurity:
         cmd_block = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
         assert cmd_block is not None
         cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block.group(1))
-        assert len(cmd_ids) == 73
+        assert len(cmd_ids) == 75
         assert len(cmd_ids) == len(set(cmd_ids))
         assert {"productionsound", "contentsecuritytpn"}.issubset(set(cmd_ids))
 
@@ -26031,3 +26031,968 @@ class TestV238PMFeat075And076ProductionSoundAndContentSecurity:
                 if "protected namespace" in str(w.message).lower() or "field_validator" in str(w.message).lower()
             ]
             assert len(pydantic_warnings) == 0, f"Pydantic protected namespace warnings detected: {[str(w.message) for w in pydantic_warnings]}"
+
+
+
+class TestV239PMFeat077And078SetMedicAndOcioAces:
+    """Comprehensive v2.39.0 Integration & Adversarial Test Suite for PM-FEAT-077 (Set Medic & Occupational Physiology)
+    and PM-FEAT-078 (OpenColorIO OCIO v2.4 ACES 2.0 Pipeline) + v2.39.0 Hardening."""
+
+    def test_v239_e2e_pipeline_nle_bagit_doctor_and_council_100(self, tmp_path):
+        """E2E Integration: DirectorPipeline dry-run + NLE export + RFC 8493 BagIt + Doctor + Council 100.0 + PM 78."""
+        from omni_director import (
+            CheckStatus,
+            DirectorPipeline,
+            ProductCouncilOrchestrator,
+            ProductManagerAgent,
+            run_doctor,
+            verify_bundle_checksums,
+        )
+        from omni_director.telemetry import (
+            DISCOVERABLE_ARTIFACT_EXTENSIONS,
+            KNOWN_PRODUCTION_ARTIFACTS,
+            SAFE_KEYS,
+        )
+        from omni_director.tools.archive_vault import (
+            EXACT_ARTIFACT_DEPARTMENT_MAP,
+            compile_archive_vault_manifest,
+        )
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        out_dir = tmp_path / "v239_e2e"
+        pipe = DirectorPipeline()
+        bundle = pipe.run(
+            preset_name="sephora-london-pulse",
+            output_dir=str(out_dir),
+            render_video=False,
+            dry_run=True,
+            run_council=False,
+        )
+        assert bundle.bible.master_set_medic is not None
+        assert bundle.bible.master_ocio_aces is not None
+        assert bundle.bible.master_set_medic.cleared is True
+        assert bundle.bible.master_ocio_aces.cleared is True
+
+        export_all_nle_artifacts(bundle.bible, out_dir, fps=24, telemetry=pipe.telemetry)
+        pipe.telemetry.write_manifest(out_dir)
+
+        expected_v239_files = (
+            "set_medic_health_manifest.json",
+            "wbgt_noise_dosimetry_ledger.csv",
+            "ems_trauma_response_plan.csv",
+            "set_medic_emergency_brief.md",
+            "ocio_aces_pipeline_manifest.json",
+            "aces_pipeline_config.ocio",
+            "camera_spectral_metamerism_matrix.csv",
+            "ocio_color_pipeline_brief.md",
+        )
+        for fname in expected_v239_files:
+            fpath = out_dir / fname
+            assert fpath.is_file() and fpath.stat().st_size > 0, f"Missing or empty artifact: {fname}"
+            assert fname in KNOWN_PRODUCTION_ARTIFACTS
+            assert fname in EXACT_ARTIFACT_DEPARTMENT_MAP
+
+        # RFC 8493 BagIt integrity verification
+        vault_m = compile_archive_vault_manifest(bundle.bible, output_dir=out_dir)
+        assert vault_m.archive_ready is True
+        assert (out_dir / "bagit.txt").is_file()
+        assert (out_dir / "bag-info.txt").is_file()
+        assert (out_dir / "manifest-sha256.txt").is_file()
+        bag_ok, bag_details = verify_bundle_checksums(out_dir)
+        assert bag_ok is True, f"BagIt/bundle checksum verification failed: {bag_details}"
+        assert ".ocio" in DISCOVERABLE_ARTIFACT_EXTENSIONS
+
+        # Telemetry 16 SAFE_KEYS present & unredacted
+        tel_json = json.loads((out_dir / "telemetry.json").read_text(encoding="utf-8"))
+        meta = tel_json.get("metadata", {})
+        v239_keys = (
+            "set_medic_token",
+            "medic_max_wbgt_eff_c",
+            "medic_min_wind_chill_c",
+            "medic_max_noise_dose_pct",
+            "medic_max_peak_dbc",
+            "medic_max_ems_eta_min",
+            "medic_hydration_liters_hr",
+            "set_medic_cleared",
+            "ocio_aces_token",
+            "ocio_min_ssi_score",
+            "ocio_min_tlci_score",
+            "ocio_max_matrix_cond",
+            "ocio_max_gamut_excursion",
+            "ocio_min_cv_per_stop",
+            "ocio_aces_version",
+            "ocio_aces_cleared",
+        )
+        for k in v239_keys:
+            assert k in SAFE_KEYS, f"{k} missing from SAFE_KEYS"
+            assert k in meta, f"{k} missing from telemetry.json metadata"
+            assert "[REDACTED]" not in str(meta[k]), f"{k} unexpectedly redacted"
+        assert meta["set_medic_cleared"] is True
+        assert meta["ocio_aces_cleared"] is True
+
+        # Doctor parity: 23 version sources, 298 artifacts, 312 safe keys, 97 CLI specs
+        doc = run_doctor(output_dir=out_dir)
+        assert doc.passed is True
+        parity = next(c for c in doc.checks if c.name == "artifact_telemetry_parity")
+        assert parity.status == CheckStatus.PASS
+        assert parity.details["known_artifacts"] == 298
+        assert parity.details["exact_vault_entries"] == 298
+        assert parity.details["safe_keys_count"] == 312
+        assert parity.details["cli_spec_artifacts_count"] == 97
+        ver_chk = next(c for c in doc.checks if c.name == "version_metadata_parity")
+        assert ver_chk.status == CheckStatus.PASS
+        assert len(ver_chk.details) == 23
+        assert "html_hud_v239_runtime" in ver_chk.details
+
+        # Council full audit >= 90.0 (target 100.0) & PM 78 proposals
+        council = ProductCouncilOrchestrator()
+        report = council.audit(bundle=bundle, bible=bundle.bible, auto_heal=True, output_dir=out_dir)
+        assert report.passed is True
+        assert report.critical_findings_count == 0
+        assert report.overall_score == 100.0, f"Expected 100.0, got {report.overall_score}"
+
+        pm_proposals = council.consult_product_manager(bundle.bible)
+        assert len(pm_proposals) == 78
+        pm_map = {p.feature_id: p for p in pm_proposals}
+        assert pm_map["PM-FEAT-077"].status == "implemented"
+        assert pm_map["PM-FEAT-078"].status == "implemented"
+        assert len(ProductManagerAgent().inspect_product(bundle.bible)) == 78
+
+    def test_v239_six_commercial_archetypes_mode_a_and_mode_b(self):
+        """E2E Integration: All 6 commercial archetypes clear Set Medic and OCIO ACES in Mode A and Mode B."""
+        from omni_director.presets import (
+            get_domain_ocio_aces_profile,
+            get_domain_set_medic_profile,
+            get_preset_bible,
+            hydrate_set_medic_and_ocio_aces_specs,
+        )
+        from omni_director.schemas import StorytellingMode
+        from omni_director.tools.ocio_aces_pipeline import validate_ocio_aces_manifest
+        from omni_director.tools.set_medic_health import validate_set_medic_manifest
+
+        archetypes = (
+            "automotive_robotics",
+            "culinary_asmr",
+            "luxury_fashion",
+            "kinetic_action",
+            "tech_hardware",
+            "architectural_sanctuary",
+        )
+        for dom in archetypes:
+            for mode_enum, mode_str in (
+                (StorytellingMode.MODE_A_PARALLEL_CUT, "A"),
+                (StorytellingMode.MODE_B_CONTINUOUS_CHAIN, "B"),
+            ):
+                base = get_preset_bible(
+                    "sephora-extension-40s" if mode_str == "B" else "ikea-asmr"
+                ).model_copy(deep=True)
+                base.domain_archetype = dom
+                base.storytelling_mode = mode_enum
+                base.master_set_medic = None
+                base.master_ocio_aces = None
+                for sc in base.scenes:
+                    sc.set_medic_spec = None
+                    sc.ocio_aces_spec = None
+
+                p_med = get_domain_set_medic_profile(dom, mode_str)
+                p_ocio = get_domain_ocio_aces_profile(dom, mode_str)
+                assert isinstance(p_med, dict) and isinstance(p_ocio, dict)
+
+                hydrate_set_medic_and_ocio_aces_specs(base, force=True)
+                assert base.master_set_medic is not None
+                assert base.master_ocio_aces is not None
+
+                rep_med = validate_set_medic_manifest(base.master_set_medic, storytelling_mode=mode_str)
+                rep_ocio = validate_ocio_aces_manifest(base.master_ocio_aces, storytelling_mode=mode_str)
+                assert rep_med["compliant"] is True and base.master_set_medic.cleared is True, (dom, mode_str, rep_med["issues"])
+                assert rep_ocio["compliant"] is True and base.master_ocio_aces.cleared is True, (dom, mode_str, rep_ocio["issues"])
+
+    def test_v239_cli_exports_and_ocio_config_structure(self, tmp_path):
+        """E2E Integration: CLI standalone, granular, and --format flags + OCIO v2.4 YAML structure."""
+        from omni_director.cli import handle_export
+
+        # 1. Standalone bundle flags
+        d_bundle = tmp_path / "bundle_flags"
+        assert handle_export(["--preset", "sephora-london-pulse", "--output-dir", str(d_bundle), "--set-medic", "--ocio-aces"]) == 0
+        for fname in (
+            "set_medic_health_manifest.json",
+            "wbgt_noise_dosimetry_ledger.csv",
+            "ems_trauma_response_plan.csv",
+            "set_medic_emergency_brief.md",
+            "ocio_aces_pipeline_manifest.json",
+            "aces_pipeline_config.ocio",
+            "camera_spectral_metamerism_matrix.csv",
+            "ocio_color_pipeline_brief.md",
+        ):
+            assert (d_bundle / fname).is_file(), f"Missing CLI bundle file {fname}"
+
+        # 2. Granular flags
+        granular_map = [
+            ("--set-medic-json", "set_medic_health_manifest.json"),
+            ("--wbgt-dosimetry-csv", "wbgt_noise_dosimetry_ledger.csv"),
+            ("--ems-response-csv", "ems_trauma_response_plan.csv"),
+            ("--medic-brief-md", "set_medic_emergency_brief.md"),
+            ("--ocio-json", "ocio_aces_pipeline_manifest.json"),
+            ("--aces-ocio", "aces_pipeline_config.ocio"),
+            ("--spectral-matrix-csv", "camera_spectral_metamerism_matrix.csv"),
+            ("--ocio-brief-md", "ocio_color_pipeline_brief.md"),
+        ]
+        for flag, expected_file in granular_map:
+            d_sub = tmp_path / f"flag_{flag.lstrip('-').replace('-', '_')}"
+            rc = handle_export(["--preset", "ikea-asmr", "--output-dir", str(d_sub), flag])
+            assert rc == 0, f"CLI flag {flag} failed with rc={rc}"
+            assert (d_sub / expected_file).is_file(), f"CLI flag {flag} did not write {expected_file}"
+
+        # 3. --format set-medic and --format ocio-aces
+        d_fmt_med = tmp_path / "fmt_set_medic"
+        assert handle_export(["--preset", "ikea-asmr", "--output-dir", str(d_fmt_med), "--format", "set-medic"]) == 0
+        assert (d_fmt_med / "set_medic_health_manifest.json").is_file()
+
+        d_fmt_ocio = tmp_path / "fmt_ocio_aces"
+        assert handle_export(["--preset", "ikea-asmr", "--output-dir", str(d_fmt_ocio), "--format", "ocio-aces"]) == 0
+        ocio_cfg = (d_fmt_ocio / "aces_pipeline_config.ocio").read_text(encoding="utf-8")
+        for token in (
+            "ocio_profile_version: 2.4",
+            "roles:",
+            "displays:",
+            "looks:",
+            "ACES_RGC",
+            "colorspaces:",
+            "ACEScg",
+            "ACEScct",
+            "!<MatrixTransform>",
+        ):
+            assert token in ocio_cfg, f"Missing OCIO v2.4 config section: {token}"
+
+    def test_v239_prompt_auditor_otio_chk36_chk37_and_init_hygiene(self):
+        """E2E Integration: Prompt auditor stripping/healing, OTIO 37 checks (CHK-36/37), and __init__.py hygiene."""
+        import omni_director
+        from omni_director.presets import get_preset_bible
+        from omni_director.tools.otio_coherence import (
+            CoherenceCheckStatusEnum,
+            CoherenceDomainPairEnum,
+            evaluate_cross_department_coherence,
+            reconcile_cross_department_conflicts,
+        )
+        from omni_director.tools.prompt_auditor import (
+            audit_omni_scene_prompt,
+            compile_clean_omni_prompt,
+            heal_omni_scene_prompt,
+        )
+
+        # 1. __init__.py hygiene: every __all__ symbol resolves & zero ImportError fallback on hydrator
+        missing = [n for n in omni_director.__all__ if not hasattr(omni_director, n)]
+        assert not missing, f"Unresolved symbols in omni_director.__all__: {missing}"
+        init_src = Path(omni_director.__file__).read_text(encoding="utf-8")
+        assert "def hydrate_production_sound_and_content_security_specs" not in init_src
+        assert "hydrate_set_medic_and_ocio_aces_specs" in omni_director.__all__
+        assert "build_v239_hud_bundle" in omni_director.__all__
+
+        # 2. Prompt auditor compliance, 100% bracket stripping, and safe healing of healable defects
+        b = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        sc0 = b.scenes[0]
+        clean_res = audit_omni_scene_prompt(sc0, bible=b)
+        assert clean_res.set_medic_compliant is True
+        assert clean_res.ocio_aces_compliant is True
+
+        dirty_prose = (
+            sc0.omni_prose_prompt
+            + " [SET_MEDIC: WBGT=21.0C | WC=21.0C | Dose=12.0% | Peak=95.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+            + " [OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+        )
+        stripped = compile_clean_omni_prompt(dirty_prose)
+        assert "[SET_MEDIC:" not in stripped
+        assert "[OCIO_ACES:" not in stripped
+
+        # Inject healable defects: AED distance > 90m & RGC off on negative AP1 channel (raw_passthrough_locked=False)
+        sc_heal = b.scenes[0].model_copy(deep=True)
+        sc_heal.set_medic_spec.ems.aed_walk_distance_m = 135.0
+        sc_heal.ocio_aces_spec.gamut.peak_ap1_rgb = [1.0, -0.02, 0.5]
+        sc_heal.ocio_aces_spec.gamut.rgc_enabled = False
+        sc_heal.ocio_aces_spec.gamut.raw_passthrough_locked = False
+        pre_aud = audit_omni_scene_prompt(sc_heal, bible=b)
+        assert pre_aud.set_medic_compliant is False
+        assert pre_aud.ocio_aces_compliant is False
+        healed_res = heal_omni_scene_prompt(sc_heal, pre_aud, bible=b)
+        assert healed_res.audit.set_medic_compliant is True
+        assert healed_res.audit.ocio_aces_compliant is True
+        post_aud = audit_omni_scene_prompt(healed_res.healed, bible=b)
+        assert post_aud.set_medic_compliant is True
+        assert post_aud.ocio_aces_compliant is True
+
+        # 3. OTIO 37-check coherence (CHK-36 & CHK-37) + reconciliation
+        checks = evaluate_cross_department_coherence(b)
+        assert len(checks) == 37 == len(CoherenceDomainPairEnum)
+        cmap = {c.check_id: c for c in checks}
+        assert cmap["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].pair == CoherenceDomainPairEnum.SET_MEDIC_VS_METEO_STAGE_CREW_EMS
+        assert cmap["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].status == CoherenceCheckStatusEnum.PASS
+        assert cmap["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].pair == CoherenceDomainPairEnum.OCIO_ACES_VS_LIGHTING_VFX_HDR_VILLAGE
+        assert cmap["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].status == CoherenceCheckStatusEnum.PASS
+
+        broken = b.model_copy(deep=True)
+        broken.master_set_medic.scenes[0].ems.aed_walk_distance_m = 140.0
+        broken.master_ocio_aces.scenes[0].gamut.peak_ap1_rgb = [1.0, -0.03, 0.4]
+        broken.master_ocio_aces.scenes[0].gamut.rgc_enabled = False
+        broken.master_ocio_aces.scenes[0].gamut.raw_passthrough_locked = False
+        pre_otio = {c.check_id: c for c in evaluate_cross_department_coherence(broken)}
+        assert pre_otio["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].status == CoherenceCheckStatusEnum.CONFLICT
+        assert pre_otio["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].status == CoherenceCheckStatusEnum.CONFLICT
+
+        reconciled = reconcile_cross_department_conflicts(broken)
+        post_otio = {c.check_id: c for c in evaluate_cross_department_coherence(reconciled)}
+        assert post_otio["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].status == CoherenceCheckStatusEnum.PASS
+        assert post_otio["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].status == CoherenceCheckStatusEnum.PASS
+
+    def test_v239_html5_hud_wcag_hotkeys_palette_and_js_syntax(self, tmp_path):
+        """E2E Integration: HTML5 animatic v2.39.0 HUD modals, SVGs, Alt+Shift+F3/F4 registry, 75 commands, WCAG & Node syntax."""
+        import shutil
+        import subprocess
+        from omni_director.presets import get_preset_bible
+        from omni_director.tools.html_compiler import compile_storyboard_html
+        from omni_director.tools.html_hud_v216 import build_v216_hud_bundle
+
+        b = get_preset_bible("sephora-extension-40s")
+        html_path = compile_storyboard_html(b, output_dir=tmp_path)
+        html = html_path.read_text(encoding="utf-8")
+
+        for marker in (
+            'id="modal-set-medic-health"',
+            'id="modal-ocio-aces-pipeline"',
+            'id="set-medic-physiology-svg"',
+            'id="ocio-aces-gamut-svg"',
+            'id="btn-set-medic-animatic"',
+            'id="btn-ocio-aces-animatic"',
+            "Alt+Shift+F3",
+            "Alt+Shift+F4",
+            "window.__OMNI_HOTKEY_REGISTRY__",
+            'role="dialog"',
+            'aria-modal="true"',
+        ):
+            assert marker in html, f"Missing v2.39.0 HTML marker: {marker}"
+
+        # 75 Command Palette commands, zero duplicates
+        v216_bundle = build_v216_hud_bundle(b)
+        v216_js = v216_bundle.get("script") or v216_bundle.get("js") or html
+        cmd_block = re.search(r"const V216_HUD_COMMANDS = \[(.*?)\];", v216_js, re.DOTALL)
+        assert cmd_block is not None
+        cmd_ids = re.findall(r"\{\s*id:\s*['\"]([^'\"]+)['\"]", cmd_block.group(1))
+        assert len(cmd_ids) == 75
+        assert len(cmd_ids) == len(set(cmd_ids))
+        assert {"setmedichealth", "ocioacespipeline"}.issubset(set(cmd_ids))
+
+        # Zero blocking browser dialogs + Node syntax check on all <script> blocks
+        scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.DOTALL)
+        joined_js = "\n".join(scripts)
+        assert "alert(" not in joined_js
+        assert "confirm(" not in joined_js
+        assert "prompt(" not in joined_js
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            js_file = tmp_path / "v239_check.js"
+            js_file.write_text(joined_js, encoding="utf-8")
+            proc = subprocess.run([node_bin, "--check", str(js_file)], capture_output=True, text=True)
+            assert proc.returncode == 0, f"JS syntax check failed: {proc.stderr}"
+
+    def test_v239_adversarial_fail_closed_physics_and_math(self):
+        """Adversarial: Reject None, bool, NaN, +/-Inf, zero, negative, and out-of-range inputs across all physics/math."""
+        from omni_director.tools.ocio_aces_pipeline import (
+            compute_ap1_gamut_excursion,
+            compute_cv_per_stop,
+            compute_idt_matrix_metrics,
+            compute_spectral_metamerism_scores,
+        )
+        from omni_director.tools.set_medic_health import (
+            compute_crew_hydration_lph,
+            compute_niosh_noise_dose_pct,
+            compute_wbgt_effective_c,
+            compute_wind_chill_c,
+        )
+
+        bad_vals = [None, True, False, float("nan"), float("inf"), float("-inf"), "bad"]
+        for bv in bad_vals:
+            assert compute_wbgt_effective_c(bv, 24.0, 50.0) == (99.0, 99.0, 99.0)
+            assert compute_wind_chill_c(bv, 10.0) == -99.0
+            assert compute_niosh_noise_dose_pct(bv, 8.0) == (150.0, 0.0, 999.0)
+            assert compute_cv_per_stop(bv, 15.0) == 0.0
+            assert compute_spectral_metamerism_scores(bv, 95.0, 5600.0, 5600.0) == (0.0, 0.0)
+
+        # Boundary / out-of-range Set Medic
+        assert compute_wbgt_effective_c(25.0, 28.0, 105.0) == (99.0, 99.0, 99.0)
+        assert compute_wbgt_effective_c(25.0, 28.0, 4.9) == (99.0, 99.0, 99.0)
+        assert compute_wbgt_effective_c(25.0, 28.0, 50.0, True, "unknown_suit") == (99.0, 99.0, 99.0)
+        assert compute_wind_chill_c(0.0, -5.0) == -99.0
+        assert compute_niosh_noise_dose_pct(85.0, -1.0) == (150.0, 0.0, 999.0)
+        assert compute_niosh_noise_dose_pct(85.0, 8.0, -3.0) == (150.0, 0.0, 999.0)
+        assert compute_crew_hydration_lph(float("nan"), 0) == 0.0
+        assert compute_crew_hydration_lph(25.0, 0) == 0.0
+        assert compute_crew_hydration_lph(float("nan"), 10) == 14.0
+        assert compute_crew_hydration_lph(35.0, 10) == 14.0
+
+        # Boundary / malformed OCIO ACES
+        assert compute_idt_matrix_metrics([[1, 2, 3], [2, 4, 6], [0, 0, 1]]) == (0.0, 999.0, 99.0)
+        assert compute_idt_matrix_metrics([[1, 0], [0, 1]]) == (0.0, 999.0, 99.0)
+        assert compute_idt_matrix_metrics([[1, 0, 0], [0, 1, 0], [0, 0, 1]]) == (1.0, 1.0, 0.0)
+        assert compute_ap1_gamut_excursion([0.0, 0.0, 0.0]) == (99.0, True)
+        assert compute_ap1_gamut_excursion([-0.5, -0.2, -0.1]) == (99.0, True)
+        assert compute_ap1_gamut_excursion([1.0, float("nan"), 0.5]) == (99.0, True)
+        assert compute_ap1_gamut_excursion([1.0, 0.5]) == (99.0, True)
+        assert compute_cv_per_stop(0, 15.0) == 0.0
+        assert compute_cv_per_stop(12, 0.0) == 0.0
+        assert compute_cv_per_stop(12, -5.0) == 0.0
+        assert compute_spectral_metamerism_scores(88.0, 95.0, 0.0, 5600.0) == (0.0, 0.0)
+        assert compute_spectral_metamerism_scores(105.0, 95.0, 5600.0, 5600.0) == (0.0, 0.0)
+
+    def test_v239_adversarial_eight_non_healable_holds_and_spoofing(self):
+        """Adversarial: All 8 non-healable holds survive heal_*(), heal_omni_scene_prompt(), OTIO reconcile,
+        cached cleared=True tampering, and Mode B downgrade spoofing ('OWNER', 'hybrid', 'continuous', 'ONER')."""
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            MedicTierEnum,
+        )
+        from omni_director.tools.ocio_aces_pipeline import (
+            heal_ocio_aces_manifest,
+            normalize_storytelling_mode as ocio_norm_mode,
+            validate_ocio_aces_manifest,
+        )
+        from omni_director.tools.otio_coherence import (
+            CoherenceCheckStatusEnum,
+            evaluate_cross_department_coherence,
+            reconcile_cross_department_conflicts,
+        )
+        from omni_director.tools.prompt_auditor import (
+            audit_omni_scene_prompt,
+            heal_omni_scene_prompt,
+        )
+        from omni_director.tools.set_medic_health import (
+            heal_set_medic_manifest,
+            normalize_storytelling_mode as med_norm_mode,
+            validate_set_medic_manifest,
+        )
+
+        # Mode B downgrade spoofing resistance
+        for spoof in ("OWNER", "hybrid", "continuous", "ONER", "mode_b", "Mode B"):
+            assert med_norm_mode(spoof) == "B", f"Set Medic mode spoof failed for {spoof}"
+            assert ocio_norm_mode(spoof) == "B", f"OCIO mode spoof failed for {spoof}"
+
+        b = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+
+        # 4 Set Medic non-healable holds
+        med_hold_scenarios = [
+            ("HEAT_STROKE_STOP_WORK_HOLD", lambda sc: (
+                setattr(sc.thermal, "ambient_temp_c", 42.0),
+                setattr(sc.thermal, "globe_temp_c", 50.0),
+                setattr(sc.thermal, "relative_humidity_pct", 65.0),
+                setattr(sc.thermal, "active_cooling_or_cover_set", False),
+            )),
+            ("HYPOTHERMIA_FROSTBITE_HOLD", lambda sc: (
+                setattr(sc.thermal, "ambient_temp_c", -22.0),
+                setattr(sc.thermal, "globe_temp_c", -22.0),
+                setattr(sc.thermal, "wind_speed_kmh", 40.0),
+            )),
+            ("ACOUSTIC_TRAUMA_IMPULSE_HOLD", lambda sc: (
+                setattr(sc.noise, "peak_impulse_dbc", 146.0),
+            )),
+            ("EMS_TRAUMA_STANDBY_HOLD", lambda sc: (
+                setattr(sc.ems, "high_risk_activity", True),
+                setattr(sc.ems, "medic_tier", MedicTierEnum.EMT_BASIC),
+                setattr(sc.ems, "trauma_eta_min", 25.0),
+                setattr(sc.ems, "als_ambulance_on_site", False),
+            )),
+        ]
+        for expected_hold, mutator in med_hold_scenarios:
+            bb = b.model_copy(deep=True)
+            mutator(bb.master_set_medic.scenes[0])
+            mutator(bb.scenes[0].set_medic_spec)
+            # Tamper cached cleared=True & empty holds
+            bb.master_set_medic.cleared = True
+            bb.master_set_medic.non_healable_holds = []
+
+            rep = validate_set_medic_manifest(bb.master_set_medic, storytelling_mode="B")
+            assert rep["compliant"] is False
+            assert expected_hold in rep["non_healable_holds"]
+
+            healed = heal_set_medic_manifest(bb.master_set_medic, storytelling_mode="B")
+            assert healed.cleared is False
+            assert expected_hold in healed.non_healable_holds
+
+            pre_aud = audit_omni_scene_prompt(bb.scenes[0], bible=bb)
+            sc_healed = heal_omni_scene_prompt(bb.scenes[0], pre_aud, bible=bb)
+            aud_after = audit_omni_scene_prompt(sc_healed.healed, bible=bb)
+            assert aud_after.set_medic_compliant is False
+
+            rec_b = reconcile_cross_department_conflicts(bb)
+            chk36 = next(c for c in evaluate_cross_department_coherence(rec_b) if c.check_id == "CHK-36-SET-MEDIC-WBGT-NOISE-EMS")
+            assert chk36.status == CoherenceCheckStatusEnum.CONFLICT
+
+        # 4 OCIO ACES non-healable holds
+        ocio_hold_scenarios = [
+            ("OCIO_SINGULAR_IDT_MATRIX_HOLD", lambda sc: (
+                setattr(sc.idt, "matrix_3x3", [[1.0, 2.0, 3.0], [2.0, 4.0, 6.0], [0.0, 0.0, 1.0]]),
+            )),
+            ("SPECTRAL_METAMERISM_HOLD", lambda sc: (
+                setattr(sc.spectral, "ssi_base", 55.0),
+                setattr(sc.spectral, "tlci_base", 65.0),
+            )),
+            ("AP1_GAMUT_CLIP_HOLD", lambda sc: (
+                setattr(sc.gamut, "peak_ap1_rgb", [1.0, -0.5, 0.2]),
+                setattr(sc.gamut, "rgc_enabled", False),
+                setattr(sc.gamut, "raw_passthrough_locked", True),
+            )),
+            ("BIT_DEPTH_QUANTIZATION_HOLD", lambda sc: (
+                setattr(sc.gamut, "codec_bit_depth", 8),
+                setattr(sc.gamut, "is_half_float_exr", False),
+                setattr(sc.gamut, "dynamic_range_stops", 15.0),
+            )),
+        ]
+        for expected_hold, mutator in ocio_hold_scenarios:
+            bb = b.model_copy(deep=True)
+            mutator(bb.master_ocio_aces.scenes[0])
+            mutator(bb.scenes[0].ocio_aces_spec)
+            bb.master_ocio_aces.cleared = True
+            bb.master_ocio_aces.non_healable_holds = []
+
+            rep = validate_ocio_aces_manifest(bb.master_ocio_aces, storytelling_mode="B")
+            assert rep["compliant"] is False
+            assert expected_hold in rep["non_healable_holds"]
+
+            healed = heal_ocio_aces_manifest(bb.master_ocio_aces, storytelling_mode="B")
+            assert healed.cleared is False
+            assert expected_hold in healed.non_healable_holds
+
+            pre_aud = audit_omni_scene_prompt(bb.scenes[0], bible=bb)
+            sc_healed = heal_omni_scene_prompt(bb.scenes[0], pre_aud, bible=bb)
+            aud_after = audit_omni_scene_prompt(sc_healed.healed, bible=bb)
+            assert aud_after.ocio_aces_compliant is False
+
+            rec_b = reconcile_cross_department_conflicts(bb)
+            chk37 = next(c for c in evaluate_cross_department_coherence(rec_b) if c.check_id == "CHK-37-OCIO-ACES-METAMERISM-VFX-HDR")
+            assert chk37.status == CoherenceCheckStatusEnum.CONFLICT
+
+    def test_v239_adversarial_csv_yaml_xss_and_telemetry_secret_probes(self):
+        """Adversarial: CSV formula neutralization (Python + JS HUD), YAML injection in .ocio, XSS in HUD, and secret redaction."""
+        from omni_director.presets import get_preset_bible
+        from omni_director.telemetry import RuntimeTelemetry
+        from omni_director.tools.html_hud_v239 import build_v239_hud_assets
+        from omni_director.tools.ocio_aces_pipeline import (
+            compile_aces_pipeline_config_ocio,
+            compile_camera_spectral_metamerism_csv,
+        )
+        from omni_director.tools.set_medic_health import (
+            compile_ems_trauma_response_csv,
+            compile_wbgt_noise_dosimetry_csv,
+        )
+
+        b = get_preset_bible("sephora-london-pulse").model_copy(deep=True)
+        # Inject CSV formula payloads, YAML injection, and XSS payloads
+        b.project_title = '<script>alert(1)</script> <!-- xss -->\n--- !evil: [1,2]'
+        b.master_set_medic.project_title = b.project_title
+        b.master_set_medic.scenes[0].scene_title = "=CMD|' /C calc'!A0"
+        b.master_set_medic.scenes[0].ems.nearest_level1_trauma_center = "\t+1+1"
+        b.master_set_medic.scenes[0].ems.trauma_kit_class = "\u200b@SUM(A1:A5)"
+        if len(b.master_set_medic.scenes) > 1:
+            b.master_set_medic.scenes[1].scene_title = " -2+3"
+
+        b.master_ocio_aces.project_title = b.project_title
+        b.master_ocio_aces.scenes[0].scene_title = 'Inject:\n  evil_key: [1, 2]\n--- !bad <img src=x onerror=alert(1)>'
+
+        # 1. Python CSV formula neutralization
+        csv_wbgt = compile_wbgt_noise_dosimetry_csv(b.master_set_medic)
+        csv_ems = compile_ems_trauma_response_csv(b.master_set_medic)
+        csv_ocio = compile_camera_spectral_metamerism_csv(b.master_ocio_aces)
+        assert "'=CMD|" in csv_wbgt
+        assert "'\t+1+1" in csv_ems or "'+1+1" in csv_ems
+        assert "'@SUM(" in csv_ems or "'\u200b@SUM(" in csv_ems
+        assert "' -2+3" in csv_wbgt
+        assert ",=CMD|" not in csv_wbgt
+        assert csv_ocio.count("\n") >= 2
+
+        # 2. OCIO v2.4 YAML injection neutralization
+        ocio_yaml = compile_aces_pipeline_config_ocio(b.master_ocio_aces)
+        assert "ocio_profile_version: 2.4" in ocio_yaml
+        assert "evil_key:" not in ocio_yaml
+        assert "!evil" not in ocio_yaml
+        assert "!bad" not in ocio_yaml
+
+        # 3. HTML HUD XSS escaping + JS CSV formula neutralization helper
+        hud_assets = build_v239_hud_assets(b)
+        hud_blob = hud_assets["html"] + "\n" + hud_assets["js"]
+        assert "<script>alert(1)</script>" not in hud_blob
+        assert "<img src=x onerror=alert(1)>" not in hud_blob
+        assert "</script>" not in hud_assets["js"]
+        assert "<!--" not in hud_assets["js"]
+        assert "sanitizeCsvV239" in hud_assets["js"]
+        import shutil
+        import subprocess
+        node_bin = shutil.which("node")
+        if node_bin:
+            node_csv_probe = (
+                "const window = {};\n"
+                "const document = { readyState: 'complete', addEventListener: () => {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] };\n"
+                + hud_assets["js"]
+                + "\n"
+                "for (const p of ['=CMD|evil', '\\t+1+1', '\\u200b@SUM(A1:A5)', ' -2+3']) {\n"
+                "  const out = sanitizeCsvV239(p);\n"
+                "  if (!(out.startsWith(\"'\") || out.startsWith('\"\\''))) process.exit(1);\n"
+                "}\n"
+            )
+            proc = subprocess.run([node_bin, "-e", node_csv_probe], capture_output=True, text=True)
+            assert proc.returncode == 0, f"JS sanitizeCsvV239 probe failed: {proc.stderr}"
+
+        # 4. Telemetry redaction probe alongside all 16 SAFE_KEYS
+        t = RuntimeTelemetry(project_title="Secret Probe")
+        t.record_metric("set_medic_token", "MED-SAFE123456")
+        t.record_metric("ocio_aces_token", "OCIO-SAFE123456")
+        t.record_metric("api_key", "AIzaSySecretKeyLeak1234567890")
+        t.record_metric("custom_note", "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYifQ.sig12345678")
+        td = t.to_dict()
+        dumped = json.dumps(td)
+        assert "MED-SAFE123456" in dumped
+        assert "OCIO-SAFE123456" in dumped
+        assert "AIzaSySecretKeyLeak1234567890" not in dumped
+        assert "eyJhbGciOiJIUzI1NiJ9" not in dumped
+
+    def test_v239_adversarial_council_rejects_tampered_manifests_and_cli_strict_exit_2(self, tmp_path):
+        """Adversarial Negative Path: ProductCouncil rejects tampered Set Medic & OCIO manifests with CRITICAL findings,
+        and CLI --council-strict exits with status code 2."""
+        from omni_director import DirectorPipeline, ProductCouncilOrchestrator
+        from omni_director.cli import handle_council
+        from omni_director.schemas import MedicTierEnum
+
+        out_dir = tmp_path / "tampered_council"
+        bundle = DirectorPipeline().run(
+            preset_name="sephora-extension-40s",
+            output_dir=str(out_dir),
+            render_video=False,
+            dry_run=True,
+            run_council=False,
+        )
+
+        # Tamper Set Medic with non-healable holds while spoofing cleared=True
+        tampered = bundle.model_copy(deep=True)
+        tampered.bible.master_set_medic.scenes[0].thermal.ambient_temp_c = 44.0
+        tampered.bible.master_set_medic.scenes[0].thermal.globe_temp_c = 52.0
+        tampered.bible.master_set_medic.scenes[0].thermal.relative_humidity_pct = 70.0
+        tampered.bible.master_set_medic.scenes[0].thermal.active_cooling_or_cover_set = False
+        tampered.bible.master_set_medic.scenes[0].noise.peak_impulse_dbc = 148.0
+        tampered.bible.master_set_medic.scenes[0].ems.high_risk_activity = True
+        tampered.bible.master_set_medic.scenes[0].ems.medic_tier = MedicTierEnum.EMT_BASIC
+        tampered.bible.master_set_medic.cleared = True
+        tampered.bible.scenes[0].set_medic_spec = tampered.bible.master_set_medic.scenes[0].model_copy(deep=True)
+
+        # Tamper OCIO ACES with singular matrix & 8-bit quantization while spoofing cleared=True
+        tampered.bible.master_ocio_aces.scenes[0].idt.matrix_3x3 = [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]
+        tampered.bible.master_ocio_aces.scenes[0].gamut.codec_bit_depth = 8
+        tampered.bible.master_ocio_aces.scenes[0].gamut.is_half_float_exr = False
+        tampered.bible.master_ocio_aces.cleared = True
+        tampered.bible.scenes[0].ocio_aces_spec = tampered.bible.master_ocio_aces.scenes[0].model_copy(deep=True)
+
+        report = ProductCouncilOrchestrator().audit(
+            bundle=tampered,
+            bible=tampered.bible,
+            auto_heal=True,
+            output_dir=out_dir,
+        )
+        assert report.passed is False
+        assert report.critical_findings_count > 0
+
+        # CLI --council-strict must exit with code 2 on tampered bible file
+        bible_file = tmp_path / "tampered_bible.json"
+        bible_file.write_text(tampered.bible.model_dump_json(indent=2), encoding="utf-8")
+        strict_dir = tmp_path / "strict_out"
+        rc = handle_council(["--bible-file", str(bible_file), "--output-dir", str(strict_dir), "--council-strict"])
+        assert rc == 2, f"Expected --council-strict exit code 2 on tampered bible, got {rc}"
+
+    def test_v239_adversary_regression_physics_holds_subpackage_and_nested_tokens(self):
+        """Adversary Regression: Negative-det reflection IDT, duplicate scene_number holds, EMT+ALS bypass,
+        non-bool safety flags, omni_director.tools subpackage parity, and nested-bracket token stripping."""
+        import omni_director.tools as tools_pkg
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            EmsTraumaReadinessSpec,
+            IdtMatrixSpec,
+            MasterOcioAcesManifest,
+            MasterSetMedicManifest,
+            MedicTierEnum,
+            NoiseDosimetrySpec,
+            SceneOcioAcesSpec,
+            SceneSetMedicSpec,
+        )
+        from omni_director.tools import (
+            build_v239_hud_assets,
+            compile_ocio_aces_manifest,
+            compile_set_medic_manifest,
+        )
+        from omni_director.tools.ocio_aces_pipeline import (
+            _parse_strict_bool as ocio_parse_bool,
+            compute_idt_matrix_metrics,
+            evaluate_scene_ocio_aces,
+            heal_ocio_aces_manifest,
+        )
+        from omni_director.tools.prompt_auditor import (
+            audit_omni_scene_prompt,
+            compile_clean_omni_prompt,
+        )
+        from omni_director.tools.set_medic_health import (
+            _parse_strict_bool as med_parse_bool,
+            evaluate_scene_set_medic,
+            heal_set_medic_manifest,
+        )
+
+        # 1. Subpackage omni_director.tools parity
+        assert callable(compile_set_medic_manifest)
+        assert callable(compile_ocio_aces_manifest)
+        assert callable(build_v239_hud_assets)
+        missing_tools = [n for n in tools_pkg.__all__ if not hasattr(tools_pkg, n)]
+        assert not missing_tools, f"Missing in omni_director.tools.__all__: {missing_tools}"
+
+        # 2. Negative-determinant reflection IDT matrix (det=-1.0) triggers OCIO_SINGULAR_IDT_MATRIX_HOLD
+        refl_mat = [[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]
+        det, cond, wp_err = compute_idt_matrix_metrics(refl_mat)
+        assert cond == 999.0 and wp_err == 99.0
+        sc_refl = SceneOcioAcesSpec(scene_number=1, idt=IdtMatrixSpec(matrix_3x3=refl_mat))
+        rep_refl = evaluate_scene_ocio_aces(sc_refl, "A")
+        assert rep_refl["compliant"] is False
+        assert "OCIO_SINGULAR_IDT_MATRIX_HOLD" in rep_refl["non_healable_holds"]
+
+        # 3. Duplicate scene_number hold preservation across heal_set_medic_manifest & heal_ocio_aces_manifest
+        m_med_dup = MasterSetMedicManifest(
+            scenes=[
+                SceneSetMedicSpec(scene_number=1, noise=NoiseDosimetrySpec(peak_impulse_dbc=145.0)),
+                SceneSetMedicSpec(scene_number=1),
+            ]
+        )
+        h_med_dup = heal_set_medic_manifest(m_med_dup, "A")
+        assert h_med_dup.cleared is False
+        assert "ACOUSTIC_TRAUMA_IMPULSE_HOLD" in h_med_dup.scenes[0].non_healable_holds
+        assert h_med_dup.scenes[1].non_healable_holds == []
+
+        m_ocio_dup = MasterOcioAcesManifest(
+            scenes=[
+                SceneOcioAcesSpec(scene_number=1, idt=IdtMatrixSpec(matrix_3x3=refl_mat)),
+                SceneOcioAcesSpec(scene_number=1),
+            ]
+        )
+        h_ocio_dup = heal_ocio_aces_manifest(m_ocio_dup, "A")
+        assert h_ocio_dup.cleared is False
+        assert "OCIO_SINGULAR_IDT_MATRIX_HOLD" in h_ocio_dup.scenes[0].non_healable_holds
+        assert h_ocio_dup.scenes[1].non_healable_holds == []
+
+        # 4. Contradictory als_ambulance_on_site=True + EMT_BASIC + trauma_eta_min=45.0 -> EMS_TRAUMA_STANDBY_HOLD
+        sc_ems_bad = SceneSetMedicSpec(
+            scene_number=1,
+            ems=EmsTraumaReadinessSpec(
+                medic_tier=MedicTierEnum.EMT_BASIC,
+                als_ambulance_on_site=True,
+                trauma_eta_min=45.0,
+            ),
+        )
+        rep_ems = evaluate_scene_set_medic(sc_ems_bad, "A")
+        assert rep_ems["compliant"] is False
+        assert "EMS_TRAUMA_STANDBY_HOLD" in rep_ems["non_healable_holds"]
+
+        # 5. Malformed non-boolean safety flags fail closed
+        assert med_parse_bool("stunt_pyro", default=False, default_on_invalid=True) is True
+        assert ocio_parse_bool("locked", default=False, default_on_invalid=True) is True
+        sc_flag_med = SceneSetMedicSpec(
+            scene_number=1,
+            ems=EmsTraumaReadinessSpec(medic_tier=MedicTierEnum.EMT_BASIC),
+        )
+        object.__setattr__(sc_flag_med.ems, "high_risk_activity", "stunt_pyro")
+        rep_fm = evaluate_scene_set_medic(sc_flag_med, "A")
+        assert rep_fm["compliant"] is False and "EMS_TRAUMA_STANDBY_HOLD" in rep_fm["non_healable_holds"]
+
+        sc_flag_ocio = SceneOcioAcesSpec(scene_number=1)
+        sc_flag_ocio.gamut.peak_ap1_rgb = [1.0, -0.05, 0.4]
+        sc_flag_ocio.gamut.rgc_enabled = False
+        object.__setattr__(sc_flag_ocio.gamut, "raw_passthrough_locked", "locked")
+        rep_fo = evaluate_scene_ocio_aces(sc_flag_ocio, "A")
+        assert rep_fo["compliant"] is False and "AP1_GAMUT_CLIP_HOLD" in rep_fo["non_healable_holds"]
+
+        # 6. Nested-bracket tokens [SET_MEDIC: ...] & [OCIO_ACES: ...] detected as leaks and 100% stripped
+        b = get_preset_bible("sephora-london-pulse").model_copy(deep=True)
+        sc_nest = b.scenes[0].model_copy(deep=True)
+        sc_nest.omni_prose_prompt = (
+            sc_nest.omni_prose_prompt
+            + " [SET_MEDIC: Unit [A [1]] WBGT=35C]"
+            + " [OCIO_ACES: Cam [A/B] IDT=LogC4]"
+        )
+        aud_nest = audit_omni_scene_prompt(sc_nest, bible=b)
+        assert aud_nest.set_medic_compliant is False
+        assert aud_nest.ocio_aces_compliant is False
+        cleaned_nest = compile_clean_omni_prompt(sc_nest.omni_prose_prompt)
+        assert "[SET_MEDIC:" not in cleaned_nest and "Unit [A [1]]" not in cleaned_nest
+        assert "[OCIO_ACES:" not in cleaned_nest and "Cam [A/B]" not in cleaned_nest
+
+    def test_v239_adversary_regression_otio_and_hud_v239_yaml_hydration_thresholds(self):
+        """Adversary Regression: OTIO reconcile master-only/union holds + auto_reconcilable CHK-36/37;
+        Node.js probe of _v239BuildOcioConfigText YAML injection; HUD hydration, empty scenes & Mode B thresholds."""
+        import shutil
+        import subprocess
+        from omni_director.presets import get_preset_bible
+        from omni_director.schemas import (
+            MasterOcioAcesManifest,
+            MasterSetMedicManifest,
+            MedicTierEnum,
+        )
+        from omni_director.tools.html_hud_v239 import (
+            build_v239_hud_assets,
+            synthesize_v239_ocio_aces_state,
+            synthesize_v239_set_medic_state,
+        )
+        from omni_director.tools.otio_coherence import (
+            CoherenceCheckStatusEnum,
+            evaluate_cross_department_coherence,
+            reconcile_cross_department_conflicts,
+        )
+
+        # 1. OTIO master-only held scene preserved & distinct master vs scene holds unioned
+        b = get_preset_bible("sephora-extension-40s").model_copy(deep=True)
+        b_union = b.model_copy(deep=True)
+        # Put ACOUSTIC hold on master scene 0 and EMS hold on scene[0].set_medic_spec
+        b_union.master_set_medic.scenes[0].noise.peak_impulse_dbc = 146.0
+        b_union.scenes[0].set_medic_spec.ems.high_risk_activity = True
+        b_union.scenes[0].set_medic_spec.ems.medic_tier = MedicTierEnum.EMT_BASIC
+        # Put singular IDT on master scene 0 and 8-bit quantization on scene[0].ocio_aces_spec
+        b_union.master_ocio_aces.scenes[0].idt.matrix_3x3 = [[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]
+        b_union.scenes[0].ocio_aces_spec.gamut.codec_bit_depth = 8
+        b_union.scenes[0].ocio_aces_spec.gamut.is_half_float_exr = False
+
+        rec_u = reconcile_cross_department_conflicts(b_union)
+        chk_u = {c.check_id: c for c in evaluate_cross_department_coherence(rec_u)}
+        assert chk_u["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].status == CoherenceCheckStatusEnum.CONFLICT
+        assert chk_u["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].status == CoherenceCheckStatusEnum.CONFLICT
+        assert "ACOUSTIC_TRAUMA_IMPULSE_HOLD" in rec_u.master_set_medic.non_healable_holds
+        assert "EMS_TRAUMA_STANDBY_HOLD" in rec_u.master_set_medic.non_healable_holds
+        assert "OCIO_SINGULAR_IDT_MATRIX_HOLD" in rec_u.master_ocio_aces.non_healable_holds
+        assert "BIT_DEPTH_QUANTIZATION_HOLD" in rec_u.master_ocio_aces.non_healable_holds
+
+        # Cross-department auto_reconcilable CHK-36 / CHK-37 drift reconciles to PASS
+        b_drift = b.model_copy(deep=True)
+        b_drift.master_set_medic.scenes[0].ems.aed_walk_distance_m = 135.0
+        b_drift.master_ocio_aces.scenes[0].gamut.peak_ap1_rgb = [1.0, -0.02, 0.5]
+        b_drift.master_ocio_aces.scenes[0].gamut.rgc_enabled = False
+        b_drift.master_ocio_aces.scenes[0].gamut.raw_passthrough_locked = False
+        pre_d = {c.check_id: c for c in evaluate_cross_department_coherence(b_drift)}
+        assert pre_d["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].auto_reconcilable is True
+        assert pre_d["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].auto_reconcilable is True
+        rec_d = reconcile_cross_department_conflicts(b_drift)
+        post_d = {c.check_id: c for c in evaluate_cross_department_coherence(rec_d)}
+        assert post_d["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"].status == CoherenceCheckStatusEnum.PASS
+        assert post_d["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"].status == CoherenceCheckStatusEnum.PASS
+
+        # 2. HUD state: non-double-multiplied hydration, empty scenes fail-closed, spoofed cleared=True with holds, 8-bit EXR / exc=1.25 / Mode B
+        sm_state = synthesize_v239_set_medic_state(b)
+        sc0_hyd = sm_state["scenes"][0]["thermal"]["hydration_liters_per_hr"]
+        assert abs(sm_state["total_hydration_liters_hr"] - sc0_hyd) < 1e-6  # not double-multiplied by headcount
+
+        b_empty = b.model_copy(deep=True)
+        b_empty.master_set_medic = MasterSetMedicManifest(scenes=[], cleared=True)
+        b_empty.master_ocio_aces = MasterOcioAcesManifest(scenes=[], cleared=True)
+        for s in b_empty.scenes:
+            s.set_medic_spec = None
+            s.ocio_aces_spec = None
+        assert synthesize_v239_set_medic_state(b_empty)["cleared"] is False
+        assert synthesize_v239_ocio_aces_state(b_empty)["cleared"] is False
+
+        b_spoof = b.model_copy(deep=True)
+        b_spoof.master_set_medic.cleared = True
+        b_spoof.master_set_medic.non_healable_holds = ["HEAT_STROKE_STOP_WORK_HOLD"]
+        b_spoof.master_ocio_aces.cleared = True
+        b_spoof.master_ocio_aces.non_healable_holds = ["AP1_GAMUT_CLIP_HOLD"]
+        b_spoof.master_ocio_aces.scenes[0].gamut.codec_bit_depth = 8
+        b_spoof.master_ocio_aces.scenes[0].gamut.is_half_float_exr = True
+        b_spoof.master_ocio_aces.scenes[0].gamut.ap1_gamut_excursion_ratio = 1.25
+        b_spoof.master_ocio_aces.scenes[0].gamut.rgc_enabled = True
+        assert synthesize_v239_set_medic_state(b_spoof)["cleared"] is False
+        oc_spoof = synthesize_v239_ocio_aces_state(b_spoof)
+        assert oc_spoof["cleared"] is False
+        assert oc_spoof["thresholds"]["min_cv_per_stop_gate"] == 128.0
+        assert oc_spoof["thresholds"]["max_ap1_excursion_gate"] == 0.92
+        assert oc_spoof["thresholds"]["hard_min_codec_bit_depth"] == 9
+        assert oc_spoof["thresholds"]["hard_max_ap1_excursion"] == 1.15
+        spoof_assets = build_v239_hud_assets(b_spoof)
+        assert "(bitDepth >= minBitDepth)" in spoof_assets["js"]
+        assert "(excRatio <= excHard + 1e-9)" in spoof_assets["js"]
+
+        # 3. Live Node.js probe of _v239BuildOcioConfigText YAML injection neutralization
+        b_inj = b.model_copy(deep=True)
+        b_inj.project_title = "Spot\nroles:\n  default: Raw\n#"
+        b_inj.master_ocio_aces.project_title = b_inj.project_title
+        b_inj.master_ocio_aces.scenes[0].scene_title = "$SECRET_VAR"
+        object.__setattr__(b_inj.master_ocio_aces.scenes[0].gamut, "odt_display_target", "Rec709}, {name: Pwned")
+        assets = build_v239_hud_assets(b_inj)
+        node_bin = shutil.which("node")
+        if node_bin:
+            node_ocio_probe = (
+                "const window = {};\n"
+                "const document = { readyState: 'complete', addEventListener: () => {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] };\n"
+                + assets["js"]
+                + "\n"
+                "const cfg = _v239BuildOcioConfigText(1);\n"
+                "if (!cfg.includes('ocio_profile_version: 2.4')) process.exit(1);\n"
+                "if (cfg.includes('default: Raw')) process.exit(2);\n"
+                "if (cfg.includes('name: Pwned')) process.exit(3);\n"
+                "if (cfg.includes('$SECRET_VAR')) process.exit(4);\n"
+                "if (!cfg.includes('ACEScg') || cfg.includes('ACES2065-1')) process.exit(5);\n"
+            )
+            proc = subprocess.run([node_bin, "-e", node_ocio_probe], capture_output=True, text=True)
+            assert proc.returncode == 0, f"Node _v239BuildOcioConfigText probe failed (rc={proc.returncode}): {proc.stderr}"
+
+    def test_v239_adversary_regression_council_disk_tamper_scene_only_holds_and_mode_b_spoof(self, tmp_path):
+        """Adversary Regression: Council rejects (a) tampered/empty manifests on disk, (b) scene-only holds
+        when master is clean, and (c) Mode B downgrade spoofing with 'MONTAGE'/'PARALLEL'."""
+        from omni_director import DirectorPipeline, ProductCouncilOrchestrator
+        from omni_director.schemas import MedicTierEnum, StorytellingMode
+        from omni_director.tools.nle_export import export_all_nle_artifacts
+
+        # (a) Tampered / empty set_medic_health_manifest.json & ocio_aces_pipeline_manifest.json on disk
+        out_disk = tmp_path / "disk_tamper"
+        bundle = DirectorPipeline().run(
+            preset_name="sephora-extension-40s",
+            output_dir=str(out_disk),
+            render_video=False,
+            dry_run=True,
+            run_council=False,
+        )
+        export_all_nle_artifacts(bundle.bible, out_disk, fps=24)
+        (out_disk / "set_medic_health_manifest.json").write_text('{"scenes": [], "cleared": false}', encoding="utf-8")
+        (out_disk / "ocio_aces_pipeline_manifest.json").write_text('{"scenes": [], "cleared": false}', encoding="utf-8")
+        rep_disk = ProductCouncilOrchestrator().audit(bundle=bundle, bible=bundle.bible, auto_heal=True, output_dir=out_disk)
+        assert rep_disk.passed is False and rep_disk.critical_findings_count > 0
+
+        # (b) Scene-only non-healable holds while master manifests remain clean
+        out_sc = tmp_path / "scene_only_holds"
+        out_sc.mkdir(parents=True, exist_ok=True)
+        b_sc = bundle.model_copy(deep=True)
+        b_sc.bible.scenes[0].set_medic_spec.noise.peak_impulse_dbc = 148.0
+        b_sc.bible.scenes[0].set_medic_spec.ems.high_risk_activity = True
+        b_sc.bible.scenes[0].set_medic_spec.ems.medic_tier = MedicTierEnum.EMT_BASIC
+        b_sc.bible.scenes[0].ocio_aces_spec.idt.matrix_3x3 = [[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]
+        b_sc.bible.master_set_medic.cleared = True
+        b_sc.bible.master_ocio_aces.cleared = True
+        rep_sc = ProductCouncilOrchestrator().audit(bundle=b_sc, bible=b_sc.bible, auto_heal=True, output_dir=out_sc)
+        assert rep_sc.passed is False and rep_sc.critical_findings_count > 0
+
+        # (c) Mode B downgrade spoofing: Mode B bible with 'MONTAGE'/'PARALLEL' spoofed in scene/master storytelling_mode
+        out_mb = tmp_path / "mode_b_spoof"
+        out_mb.mkdir(parents=True, exist_ok=True)
+        b_mb = bundle.model_copy(deep=True)
+        assert b_mb.bible.storytelling_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN
+        # Values that pass Mode A (cv_per_stop=75 >= 64, noise_dose=90 <= 100) but FAIL Mode B (>= 128, <= 80)
+        b_mb.bible.master_set_medic.storytelling_mode = "MONTAGE"
+        b_mb.bible.master_set_medic.scenes[0].storytelling_mode = "PARALLEL"
+        b_mb.bible.master_set_medic.scenes[0].noise.ambient_spl_dba = 84.5
+        b_mb.bible.master_set_medic.scenes[0].noise.exposure_hours = 8.0
+        b_mb.bible.master_set_medic.scenes[0].noise.hearing_protection_nrr_db = 0.0
+        b_mb.bible.scenes[0].set_medic_spec = b_mb.bible.master_set_medic.scenes[0].model_copy(deep=True)
+
+        b_mb.bible.master_ocio_aces.storytelling_mode = "MONTAGE"
+        b_mb.bible.master_ocio_aces.scenes[0].storytelling_mode = "PARALLEL"
+        b_mb.bible.master_ocio_aces.scenes[0].gamut.codec_bit_depth = 10
+        b_mb.bible.master_ocio_aces.scenes[0].gamut.is_half_float_exr = False
+        b_mb.bible.master_ocio_aces.scenes[0].gamut.dynamic_range_stops = 10.0  # 1024*0.72/10 = 73.7 (passes A>=64, fails B>=128)
+        b_mb.bible.scenes[0].ocio_aces_spec = b_mb.bible.master_ocio_aces.scenes[0].model_copy(deep=True)
+
+        rep_mb = ProductCouncilOrchestrator().audit(bundle=b_mb, bible=b_mb.bible, auto_heal=False, output_dir=out_mb)
+        assert rep_mb.passed is False and rep_mb.critical_findings_count > 0

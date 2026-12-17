@@ -80,6 +80,8 @@ from omni_director.presets import (
     get_domain_set_construction_profile,
     get_domain_production_sound_profile,
     get_domain_content_security_profile,
+    get_domain_set_medic_profile,
+    get_domain_ocio_aces_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
@@ -94,13 +96,17 @@ from omni_director.schemas import (
     CouncilFindingSeverity,
     CouncilPersona,
     MasterLocationScoutManifest,
+    MasterOcioAcesManifest,
     MasterProductionBible,
     MasterProductionSoundManifest,
     MasterContentSecurityManifest,
+    MasterSetMedicManifest,
     MasterUsdStageManifest,
+    OcioClearanceStatusEnum,
     PersonaReviewResult,
     PrepCheckoutStatusEnum,
     ProductionSoundClearanceEnum,
+    SetMedicClearanceEnum,
     TpnClearanceStatusEnum,
     ProductCouncilReport,
     ProductFeatureProposal,
@@ -1066,6 +1072,302 @@ _V238_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
     ),
 }
 
+
+def _audit_v239_set_medic_invariants(sm_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed raw-physics invariant audit for PM-FEAT-077 MasterSetMedicManifest.
+
+    Never trusts cached ``cleared=True`` or cached derived metrics: always invokes
+    ``validate_set_medic_manifest(..., storytelling_mode=...)`` on a deep copy, inspects
+    ``bible.scenes[*].set_medic_spec`` for scene-only holds, and cross-checks cached
+    summaries against recomputed raw physiology.
+    """
+    from omni_director.tools.set_medic_health import (
+        NON_HEALABLE_HOLD_CODES as _SM_HOLDS,
+        evaluate_scene_set_medic,
+        normalize_storytelling_mode as _sm_norm_mode,
+        validate_set_medic_manifest,
+    )
+
+    issues: List[str] = []
+    mode_arg = "B" if is_mode_b else "A"
+
+    cached_cleared = bool(getattr(sm_spec, "cleared", False))
+    cached_status = str(
+        getattr(getattr(sm_spec, "clearance_status", ""), "value", getattr(sm_spec, "clearance_status", ""))
+    ).strip().upper()
+    cached_holds = [
+        str(h).strip().upper()
+        for h in list(getattr(sm_spec, "non_healable_holds", None) or [])
+        if str(h).strip().upper() in _SM_HOLDS
+    ]
+
+    cached_wbgt = _v231_float_or_fail(getattr(sm_spec, "max_wbgt_effective_c", None), 99.0)
+    cached_wc = _v231_float_or_fail(getattr(sm_spec, "min_wind_chill_c", None), -99.0)
+    cached_dose = _v231_float_or_fail(getattr(sm_spec, "max_niosh_noise_dose_pct", None), 999.0)
+    cached_peak = _v231_float_or_fail(getattr(sm_spec, "max_peak_impulse_dbc", None), 999.0)
+    cached_eta = _v231_float_or_fail(getattr(sm_spec, "max_trauma_eta_min", None), 999.0)
+    cached_hyd = _v231_float_or_fail(getattr(sm_spec, "total_hydration_liters_hr", None), -1.0)
+
+    tampered_cleared = False
+
+    # Broadened Storytelling Mode downgrade tampering detection (catches A, MONTAGE, PARALLEL, STANDARD, MULTI_CAMERA, etc.)
+    manifest_mode_raw = getattr(sm_spec, "storytelling_mode", None)
+    manifest_mode_str = str(getattr(manifest_mode_raw, "value", manifest_mode_raw) or "").strip()
+    if is_mode_b and manifest_mode_str and (not _is_mode_b_str(manifest_mode_raw) or _sm_norm_mode(manifest_mode_raw) != "B"):
+        tampered_cleared = True
+        issues.append(f"storytelling_mode downgraded from Mode B ('{manifest_mode_str}')")
+
+    # Recompute directly from raw physiology physics (never trust cached flags)
+    recomputed = validate_set_medic_manifest(sm_spec.model_copy(deep=True), storytelling_mode=mode_arg)
+    rec_cleared = bool(recomputed.get("cleared", False))
+    rec_holds = list(recomputed.get("non_healable_holds") or [])
+    for h in cached_holds:
+        if h not in rec_holds:
+            rec_holds.append(h)
+    if cached_status in _SM_HOLDS and cached_status not in rec_holds:
+        rec_holds.append(cached_status)
+
+    for iss in list(recomputed.get("issues") or []):
+        if iss not in issues:
+            issues.append(iss)
+
+    # Empty scenes fail-closed (CRITICAL)
+    master_scenes = list(getattr(sm_spec, "scenes", None) or [])
+    if not master_scenes:
+        tampered_cleared = True
+
+    # Also inspect bible.scenes[*].set_medic_spec so scene-only holds/violations can NEVER be masked by a clean master manifest!
+    scene_only_critical = False
+    for idx_sc, sc_obj in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+        sc_sm = getattr(sc_obj, "set_medic_spec", None)
+        if sc_sm is None:
+            continue
+        sc_rep = evaluate_scene_set_medic(sc_sm.model_copy(deep=True), storytelling_mode=mode_arg)
+        sc_holds_local = list(sc_rep.get("non_healable_holds") or [])
+        for ch in list(getattr(sc_sm, "non_healable_holds", None) or []):
+            ch_u = str(ch).strip().upper()
+            if ch_u in _SM_HOLDS and ch_u not in sc_holds_local:
+                sc_holds_local.append(ch_u)
+        sc_st_u = str(getattr(getattr(sc_sm, "clearance_status", None), "value", getattr(sc_sm, "clearance_status", "")) or "").strip().upper()
+        if sc_st_u in _SM_HOLDS and sc_st_u not in sc_holds_local:
+            sc_holds_local.append(sc_st_u)
+        for h_c in sc_holds_local:
+            if h_c not in rec_holds:
+                rec_holds.append(h_c)
+            scene_only_critical = True
+        if not sc_rep.get("compliant", False):
+            rec_cleared = False
+            if sc_holds_local or cached_cleared:
+                scene_only_critical = True
+            for sc_iss in list(sc_rep.get("issues") or []):
+                tagged = f"bible.scenes[{idx_sc}].set_medic_spec: {sc_iss}"
+                if sc_iss not in issues and tagged not in issues:
+                    issues.append(tagged)
+
+    if cached_cleared and (not rec_cleared or bool(rec_holds)):
+        tampered_cleared = True
+        issues.append(
+            f"Tampered summary: master_set_medic.cleared=True while raw physiology validation failed "
+            f"(holds={rec_holds or 'NONE'})"
+        )
+    elif not cached_cleared and not issues:
+        issues.append("master_set_medic.cleared=False")
+
+    if cached_status and cached_status != "CLEARED" and not any("clearance_status" in x for x in issues):
+        issues.append(f"clearance_status={cached_status}")
+
+    rec_wbgt = float(recomputed.get("max_wbgt_effective_c", 0.0))
+    rec_wc = float(recomputed.get("min_wind_chill_c", 0.0))
+    rec_dose = float(recomputed.get("max_niosh_noise_dose_pct", 0.0))
+    rec_peak = float(recomputed.get("max_peak_impulse_dbc", 0.0))
+    rec_eta = float(recomputed.get("max_trauma_eta_min", 0.0))
+    rec_hyd = float(recomputed.get("total_hydration_liters_hr", 0.0))
+
+    if master_scenes:
+        if cached_wbgt + 0.1 < rec_wbgt:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_wbgt_effective_c ({cached_wbgt:.2f}C) under-reports recomputed ({rec_wbgt:.2f}C)")
+        if cached_wc > rec_wc + 0.1:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_wind_chill_c ({cached_wc:.2f}C) over-reports recomputed ({rec_wc:.2f}C)")
+        if cached_dose + 0.5 < rec_dose:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_niosh_noise_dose_pct ({cached_dose:.1f}%) under-reports recomputed ({rec_dose:.1f}%)")
+        if cached_peak + 0.5 < rec_peak:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_peak_impulse_dbc ({cached_peak:.1f}dBC) under-reports recomputed ({rec_peak:.1f}dBC)")
+        if cached_eta + 0.2 < rec_eta:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_trauma_eta_min ({cached_eta:.1f}m) under-reports recomputed ({rec_eta:.1f}m)")
+        if cached_hyd < 0.0:
+            issues.append("negative or non-finite total_hydration_liters_hr")
+
+    return issues, {
+        "scenes": len(master_scenes),
+        "max_wbgt_effective_c": rec_wbgt,
+        "min_wind_chill_c": rec_wc,
+        "max_niosh_noise_dose_pct": rec_dose,
+        "max_peak_impulse_dbc": rec_peak,
+        "max_trauma_eta_min": rec_eta,
+        "total_hydration_liters_hr": rec_hyd,
+        "non_healable_holds": rec_holds,
+        "tampered_cleared": tampered_cleared,
+        "has_critical_violation": bool(rec_holds) or tampered_cleared or scene_only_critical,
+        "set_medic_cleared": rec_cleared and cached_cleared and not tampered_cleared and not rec_holds and not scene_only_critical,
+    }
+
+
+def _audit_v239_ocio_aces_invariants(oc_spec: Any, bible: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed raw-physics invariant audit for PM-FEAT-078 MasterOcioAcesManifest.
+
+    Never trusts cached ``cleared=True`` or cached derived metrics: always invokes
+    ``validate_ocio_aces_manifest(..., storytelling_mode=...)`` on a deep copy, inspects
+    ``bible.scenes[*].ocio_aces_spec`` for scene-only holds, and cross-checks cached
+    summaries against recomputed OCIO v2.4 / ACES 2.0 color math.
+    """
+    from omni_director.tools.ocio_aces_pipeline import (
+        NON_HEALABLE_HOLD_CODES as _OCIO_HOLDS,
+        evaluate_scene_ocio_aces,
+        normalize_storytelling_mode as _oc_norm_mode,
+        validate_ocio_aces_manifest,
+    )
+
+    issues: List[str] = []
+    mode_arg = "B" if is_mode_b else "A"
+
+    cached_cleared = bool(getattr(oc_spec, "cleared", False))
+    cached_status = str(
+        getattr(getattr(oc_spec, "clearance_status", ""), "value", getattr(oc_spec, "clearance_status", ""))
+    ).strip().upper()
+    cached_holds = [
+        str(h).strip().upper()
+        for h in list(getattr(oc_spec, "non_healable_holds", None) or [])
+        if str(h).strip().upper() in _OCIO_HOLDS
+    ]
+
+    cached_ssi = _v231_float_or_fail(getattr(oc_spec, "min_ssi_effective", None), 0.0)
+    cached_tlci = _v231_float_or_fail(getattr(oc_spec, "min_tlci_effective", None), 0.0)
+    cached_cond = _v231_float_or_fail(getattr(oc_spec, "max_idt_condition_number", None), 999.0)
+    cached_exc = _v231_float_or_fail(getattr(oc_spec, "max_ap1_gamut_excursion", None), 99.0)
+    cached_cv = _v231_float_or_fail(getattr(oc_spec, "min_cv_per_stop", None), 0.0)
+
+    tampered_cleared = False
+
+    # Broadened Storytelling Mode downgrade tampering detection (catches A, MONTAGE, PARALLEL, STANDARD, MULTI_CAMERA, etc.)
+    manifest_mode_raw = getattr(oc_spec, "storytelling_mode", None)
+    manifest_mode_str = str(getattr(manifest_mode_raw, "value", manifest_mode_raw) or "").strip()
+    if is_mode_b and manifest_mode_str and (not _is_mode_b_str(manifest_mode_raw) or _oc_norm_mode(manifest_mode_raw) != "B"):
+        tampered_cleared = True
+        issues.append(f"storytelling_mode downgraded from Mode B ('{manifest_mode_str}')")
+
+    # Recompute directly from raw OCIO/ACES color science (never trust cached flags)
+    recomputed = validate_ocio_aces_manifest(oc_spec.model_copy(deep=True), storytelling_mode=mode_arg)
+    rec_cleared = bool(recomputed.get("cleared", False))
+    rec_holds = list(recomputed.get("non_healable_holds") or [])
+    for h in cached_holds:
+        if h not in rec_holds:
+            rec_holds.append(h)
+    if cached_status in _OCIO_HOLDS and cached_status not in rec_holds:
+        rec_holds.append(cached_status)
+
+    for iss in list(recomputed.get("issues") or []):
+        if iss not in issues:
+            issues.append(iss)
+
+    master_scenes = list(getattr(oc_spec, "scenes", None) or [])
+    if not master_scenes:
+        tampered_cleared = True
+
+    # Also inspect bible.scenes[*].ocio_aces_spec so scene-only holds/violations can NEVER be masked by a clean master manifest!
+    scene_only_critical = False
+    for idx_sc, sc_obj in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+        sc_oc = getattr(sc_obj, "ocio_aces_spec", None)
+        if sc_oc is None:
+            continue
+        sc_rep = evaluate_scene_ocio_aces(sc_oc.model_copy(deep=True), storytelling_mode=mode_arg)
+        sc_holds_local = list(sc_rep.get("non_healable_holds") or [])
+        for ch in list(getattr(sc_oc, "non_healable_holds", None) or []):
+            ch_u = str(ch).strip().upper()
+            if ch_u in _OCIO_HOLDS and ch_u not in sc_holds_local:
+                sc_holds_local.append(ch_u)
+        sc_st_u = str(getattr(getattr(sc_oc, "clearance_status", None), "value", getattr(sc_oc, "clearance_status", "")) or "").strip().upper()
+        if sc_st_u in _OCIO_HOLDS and sc_st_u not in sc_holds_local:
+            sc_holds_local.append(sc_st_u)
+        for h_c in sc_holds_local:
+            if h_c not in rec_holds:
+                rec_holds.append(h_c)
+            scene_only_critical = True
+        if not sc_rep.get("compliant", False):
+            rec_cleared = False
+            if sc_holds_local or cached_cleared:
+                scene_only_critical = True
+            for sc_iss in list(sc_rep.get("issues") or []):
+                tagged = f"bible.scenes[{idx_sc}].ocio_aces_spec: {sc_iss}"
+                if sc_iss not in issues and tagged not in issues:
+                    issues.append(tagged)
+
+    if cached_cleared and (not rec_cleared or bool(rec_holds)):
+        tampered_cleared = True
+        issues.append(
+            f"Tampered summary: master_ocio_aces.cleared=True while raw OCIO/ACES validation failed "
+            f"(holds={rec_holds or 'NONE'})"
+        )
+    elif not cached_cleared and not issues:
+        issues.append("master_ocio_aces.cleared=False")
+
+    if cached_status and cached_status != "CLEARED" and not any("clearance_status" in x for x in issues):
+        issues.append(f"clearance_status={cached_status}")
+
+    rec_ssi = float(recomputed.get("min_ssi_effective", 0.0))
+    rec_tlci = float(recomputed.get("min_tlci_effective", 0.0))
+    rec_cond = float(recomputed.get("max_idt_condition_number", 999.0))
+    rec_exc = float(recomputed.get("max_ap1_gamut_excursion", 99.0))
+    rec_cv = float(recomputed.get("min_cv_per_stop", 0.0))
+
+    if master_scenes:
+        if cached_ssi > rec_ssi + 0.2:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_ssi_effective ({cached_ssi:.1f}) over-reports recomputed ({rec_ssi:.1f})")
+        if cached_tlci > rec_tlci + 0.2:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_tlci_effective ({cached_tlci:.1f}) over-reports recomputed ({rec_tlci:.1f})")
+        if cached_cond + 0.05 < rec_cond:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_idt_condition_number ({cached_cond:.3f}) under-reports recomputed ({rec_cond:.3f})")
+        if cached_exc + 0.01 < rec_exc:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_ap1_gamut_excursion ({cached_exc:.4f}) under-reports recomputed ({rec_exc:.4f})")
+        if cached_cv > rec_cv + 0.5:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_cv_per_stop ({cached_cv:.1f}) over-reports recomputed ({rec_cv:.1f})")
+
+    return issues, {
+        "scenes": len(master_scenes),
+        "min_ssi_effective": rec_ssi,
+        "min_tlci_effective": rec_tlci,
+        "max_idt_condition_number": rec_cond,
+        "max_ap1_gamut_excursion": rec_exc,
+        "min_cv_per_stop": rec_cv,
+        "non_healable_holds": rec_holds,
+        "tampered_cleared": tampered_cleared,
+        "has_critical_violation": bool(rec_holds) or tampered_cleared or scene_only_critical,
+        "ocio_aces_cleared": rec_cleared and cached_cleared and not tampered_cleared and not rec_holds and not scene_only_critical,
+    }
+
+
+_V239_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
+    "CHK-36-SET-MEDIC-WBGT-NOISE-EMS": (
+        "Maintain effective WBGT <= 26.0C (Mode B) / <= 28.0C (Mode A) (hard stop-work > 32.2C without active cooling/cover set), "
+        "Wind Chill >= -5.0C (Mode B) / >= -10.0C (Mode A) (hard hold < -27.0C), NIOSH 3-dB noise dose <= 80% (Mode B) / <= 100% (Mode A) "
+        "with peak impulse <= 140.0 dBC, 1:50 medic staffing, AED walk distance <= 90m, and ALS Paramedic/Ambulance for high-risk or ETA > 20 min."
+    ),
+    "CHK-37-OCIO-ACES-METAMERISM-VFX-HDR": (
+        "Maintain OCIO v2.4 / ACES 2.0 ACEScg working space with nonsingular 3x3 IDT (|det| >= 0.05, Cond <= 3.5 Mode B / <= 4.5 Mode A, "
+        "WP err <= 0.005 Mode B / <= 0.010 Mode A), SSI >= 82 (Mode B) / >= 75 (Mode A), TLCI >= 90 (Mode B) / >= 85 (Mode A), "
+        "ACES RGC AP1 excursion <= 0.92 (Mode B) / <= 1.00 (Mode A), >= 128 (Mode B) / >= 64 (Mode A) CV/stop (> 8-bit), HDR ODT parity, and monitor dE <= 2.0."
+    ),
+}
+
 try:
     from google.adk.agents import BaseAgent
 except ImportError:
@@ -1196,8 +1498,12 @@ REQUIRED_HUD_HOTKEYS = (
         ("Shift+F1", r"""e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD""", "Scenic Construction, NFPA 701 & Stage HVAC HUD"),
     )),
     ("v238", "animatic_hotkeys_sound_security", (
-        ("Alt+Shift+F1", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD""", "Production Sound Mixing & Room Acoustics HUD"),
-        ("Alt+Shift+F2", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F2['"]|\b113\b)[\s\S]{0,250}toggleV238ContentSecurityHUD""", "MPA TPN Content Security & Sightline HUD"),
+        ("Alt+Shift+F1", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD|__OMNI_HOTKEY_REGISTRY__)""", "Production Sound Mixing & Room Acoustics HUD"),
+        ("Alt+Shift+F2", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F2['"]|\b113\b)[\s\S]{0,250}toggleV238ContentSecurityHUD|__OMNI_HOTKEY_REGISTRY__)""", "MPA TPN Content Security & Sightline HUD"),
+    )),
+    ("v239", "animatic_hotkeys_set_medic_ocio_aces", (
+        ("Alt+Shift+F3", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F3['"]|\b114\b)[\s\S]{0,250}toggleV239SetMedicHUD|__OMNI_HOTKEY_REGISTRY__)""", "Set Medic & Occupational Physiology HUD"),
+        ("Alt+Shift+F4", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F4['"]|\b115\b)[\s\S]{0,250}toggleV239OcioAcesHUD|__OMNI_HOTKEY_REGISTRY__)""", "OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD"),
     )),
 )
 
@@ -1249,6 +1555,58 @@ def _extract_js_function_body(html_text: str, fn_name: str) -> str:
                     return html_text[body_start:idx]
         idx += 1
     return html_text[body_start:]
+
+
+def _extract_js_keydown_listener_block(html_text: str) -> str:
+    """Extracts the full global window.addEventListener('keydown', ...) block via balanced-brace scanning."""
+    match = re.search(
+        r"window\.addEventListener\(\s*['\"]keydown['\"]\s*,\s*(?:\([^)]*\)\s*=>|function\s*\([^)]*\))\s*\{",
+        html_text,
+    )
+    if not match:
+        return ""
+    body_start = match.end()
+    depth = 1
+    idx = body_start
+    n = len(html_text)
+    in_quote: Optional[str] = None
+    in_line_comment = False
+    in_block_comment = False
+    escaped = False
+    while idx < n and depth > 0:
+        ch = html_text[idx]
+        nxt = html_text[idx + 1] if idx + 1 < n else ""
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+        elif in_block_comment:
+            if ch == "*" and nxt == "/":
+                in_block_comment = False
+                idx += 1
+        elif in_quote is not None:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == in_quote:
+                in_quote = None
+        else:
+            if ch == "/" and nxt == "/":
+                in_line_comment = True
+                idx += 1
+            elif ch == "/" and nxt == "*":
+                in_block_comment = True
+                idx += 1
+            elif ch in ("'", '"', "`"):
+                in_quote = ch
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return html_text[match.start() : idx + 1]
+        idx += 1
+    return html_text[match.start() :]
 
 
 class ProductManagerAgent(BaseAgent):
@@ -3705,6 +4063,92 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v238.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-077",
+                title="Set Medic & Occupational Physiology (Stull WBGT, ISO 7243 CAF, NWS Wind Chill, NIOSH 3-dB Noise Dosimetry & EMS Trauma Standby)",
+                problem_statement=(
+                    f"Set Medics, Unit Production Managers, 1st ADs, Safety Officers, and Stunt/Marine Coordinators{project_ctx} "
+                    "lack deterministic verification of crew thermal physiology (Stull 2011 WBGT with ISO 7243 Clothing Adjustment Factors, "
+                    "NWS Wind Chill, and crew hydration L/hr provisioning), NIOSH 3-dB exchange-rate noise dosimetry with NRR derating & "
+                    "140 dBC acoustic impulse ceilings, 1:50 crew-to-medic staffing ratios, <= 90m AED cardiac walk distance, and Level-1 "
+                    "Trauma Center ETA / ALS Paramedic standby holds across Mode A and Mode B unbroken oners."
+                ),
+                proposed_solution=(
+                    "Implement MedicTierEnum, ClothingThermalClassEnum, SetMedicClearanceEnum, ThermalPhysiologySpec, "
+                    "NoiseDosimetrySpec, EmsTraumaReadinessSpec, SceneSetMedicSpec, and MasterSetMedicManifest schemas "
+                    "(master_set_medic / scene.set_medic_spec); omni_director.tools.set_medic_health "
+                    "(compute_wbgt_effective_c, compute_wind_chill_c, compute_crew_hydration_lph, compute_niosh_noise_dose_pct, "
+                    "evaluate_scene_set_medic, validate_set_medic_manifest, heal_set_medic_manifest, compile_set_medic_manifest, "
+                    "export_set_medic_bundle exporting set_medic_health_manifest.json, wbgt_noise_dosimetry_ledger.csv, "
+                    "ems_trauma_response_plan.csv, and set_medic_emergency_brief.md); 6-domain Mode A/B calibration via "
+                    "get_domain_set_medic_profile() & hydrate_set_medic_and_ocio_aces_specs(); [SET_MEDIC: ...] prompt stripping & "
+                    "4 non-healable holds (HEAT_STROKE_STOP_WORK_HOLD, HYPOTHERMIA_FROSTBITE_HOLD, ACOUSTIC_TRAUMA_IMPULSE_HOLD, "
+                    "EMS_TRAUMA_STANDBY_HOLD); OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS; and the Dark-Room Cinema Animatic v2.39.0 "
+                    "Set Medic & Occupational Physiology HUD (#modal-set-medic-health, #set-medic-physiology-svg, "
+                    "#btn-set-medic-animatic, hotkey 'Alt+Shift+F3')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/set_medic_health.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v239.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-078",
+                title="OpenColorIO (OCIO v2.4) & ACES 2.0 Color Pipeline, 3x3 IDT Matrix Conditioning, Spectral Metamerism (SSI/TLCI) & AP1 RGC Gamut Engine",
+                problem_statement=(
+                    f"Directors of Photography, Digital Imaging Technicians (DITs), Color Scientists, VFX Supervisors, and Finishing Colorists{project_ctx} "
+                    "lack deterministic verification of OpenColorIO v2.4 / ACES 2.0 scene-referred ACEScg color pipelines, including "
+                    "camera 3x3 IDT determinant/Frobenius condition number and D60/D65 white-point neutrality, mixed-CCT and cross-vendor "
+                    "spectral metamerism (SSI/TLCI effective fidelity), ACEScg AP1 gamut excursion & Reference Gamut Compression (RGC), "
+                    "codec bit-depth code values per stop (CV/stop), and YAML-injection-hardened aces_pipeline_config.ocio synthesis."
+                ),
+                proposed_solution=(
+                    "Implement CameraIdtSpaceEnum, OdtDisplayTargetEnum, OcioClearanceStatusEnum, IdtMatrixSpec, "
+                    "SpectralMetamerismSpec, GamutQuantizationSpec, SceneOcioAcesSpec, and MasterOcioAcesManifest schemas "
+                    "(master_ocio_aces / scene.ocio_aces_spec); omni_director.tools.ocio_aces_pipeline "
+                    "(compute_idt_matrix_metrics, compute_spectral_metamerism_scores, compute_ap1_gamut_excursion, compute_cv_per_stop, "
+                    "sanitize_ocio_yaml_string, evaluate_scene_ocio_aces, validate_ocio_aces_manifest, heal_ocio_aces_manifest, "
+                    "compile_ocio_aces_manifest, export_ocio_aces_bundle exporting ocio_aces_pipeline_manifest.json, "
+                    "aces_pipeline_config.ocio, camera_spectral_metamerism_matrix.csv, and ocio_color_pipeline_brief.md); "
+                    "6-domain Mode A/B calibration via get_domain_ocio_aces_profile() & hydrate_set_medic_and_ocio_aces_specs(); "
+                    "[OCIO_ACES: ...] prompt stripping & 4 non-healable holds (OCIO_SINGULAR_IDT_MATRIX_HOLD, SPECTRAL_METAMERISM_HOLD, "
+                    "AP1_GAMUT_CLIP_HOLD, BIT_DEPTH_QUANTIZATION_HOLD); OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR; and the Dark-Room "
+                    "Cinema Animatic v2.39.0 OpenColorIO v2.4 ACES 2.0 HUD (#modal-ocio-aces-pipeline, #ocio-aces-gamut-svg, "
+                    "#btn-ocio-aces-animatic, hotkey 'Alt+Shift+F4')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/ocio_aces_pipeline.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v239.py",
+                    "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
                     "omni_director/telemetry.py",
@@ -8352,6 +8796,181 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ))
                     score -= 1.0
 
+            # Verify Set Medic & Occupational Physiology deliverables (PM-FEAT-077)
+            sm_candidates = [
+                "set_medic_health_manifest.json",
+                "wbgt_noise_dosimetry_ledger.csv",
+                "ems_trauma_response_plan.csv",
+                "set_medic_emergency_brief.md",
+            ]
+            sm_items = [name for name in sm_candidates if (eval_dir / name).is_file()]
+            missing_sm = [name for name in sm_candidates if name not in sm_items]
+            if sm_items:
+                sm_invalid_reasons: List[str] = []
+                sm_disk_critical = False
+                if (eval_dir / "set_medic_health_manifest.json").is_file():
+                    try:
+                        sm_doc = json.loads((eval_dir / "set_medic_health_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(sm_doc, dict) or not sm_doc.get("scenes"):
+                            sm_disk_critical = True
+                            sm_invalid_reasons.append("set_medic_health_manifest.json missing or empty scenes (fail-closed).")
+                        else:
+                            bible_sm_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_sm_raw = sm_doc.get("storytelling_mode", "")
+                            doc_sm_mode_b = _is_mode_b_str(doc_sm_raw) if doc_sm_raw else bible_sm_mode_b
+                            if bible_sm_mode_b and not doc_sm_mode_b:
+                                sm_disk_critical = True
+                                sm_invalid_reasons.append(
+                                    f"set_medic_health_manifest.json storytelling_mode downgraded from Mode B ('{doc_sm_raw}')."
+                                )
+                            sm_doc_mode_b = bible_sm_mode_b or doc_sm_mode_b
+                            sm_parsed = MasterSetMedicManifest.model_validate(sm_doc)
+                            sm_disk_issues, sm_disk_metrics = _audit_v239_set_medic_invariants(sm_parsed, bible, sm_doc_mode_b)
+                            if sm_disk_metrics.get("has_critical_violation"):
+                                sm_disk_critical = True
+                            for d_iss in sm_disk_issues[:5]:
+                                sm_invalid_reasons.append(f"set_medic_health_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        sm_disk_critical = True
+                        sm_invalid_reasons.append(f"Invalid JSON/schema in set_medic_health_manifest.json: {exc}")
+                for csv_name in ("wbgt_noise_dosimetry_ledger.csv", "ems_trauma_response_plan.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        csv_txt = (eval_dir / csv_name).read_text(encoding="utf-8").strip()
+                        if len(csv_txt.splitlines()) < 2:
+                            sm_invalid_reasons.append(f"{csv_name} has no data rows.")
+                if (eval_dir / "set_medic_emergency_brief.md").is_file() and not (eval_dir / "set_medic_emergency_brief.md").read_text(encoding="utf-8").strip():
+                    sm_invalid_reasons.append("set_medic_emergency_brief.md is empty.")
+                if sm_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL if sm_disk_critical else CouncilFindingSeverity.HIGH,
+                        category="set_medic_delivery",
+                        message=" ".join(sm_invalid_reasons),
+                        suggested_fix="Regenerate Set Medic deliverables via export_set_medic_bundle().",
+                    ))
+                    score -= 5.0 if sm_disk_critical else 2.0
+                elif missing_sm and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="set_medic_delivery",
+                        message=f"Partial Set Medic deliverables on disk ({', '.join(sm_items)}); missing: {', '.join(missing_sm)}.",
+                        suggested_fix="Run export_set_medic_bundle() or export_all_nle_artifacts() to export all PM-FEAT-077 artifacts.",
+                        details={"set_medic_artifacts": sm_items, "missing_artifacts": missing_sm},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="set_medic_delivery",
+                        message=f"Set Medic & Occupational Physiology deliverables verified on disk: {', '.join(sm_items)}.",
+                        details={"set_medic_artifacts": sm_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_sm = any(tok in _nle_src for tok in ("export_set_medic_bundle", "export_all_set_medic_artifacts", "set_medic_health_manifest.json"))
+                except Exception:
+                    _nle_has_sm = False
+                if _nle_has_sm:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="set_medic_delivery",
+                        message="NLE exports present on disk without PM-FEAT-077 Set Medic deliverables.",
+                        suggested_fix="Run export_set_medic_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": sm_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify OpenColorIO OCIO v2.4 ACES 2.0 Pipeline deliverables (PM-FEAT-078)
+            oc_candidates = [
+                "ocio_aces_pipeline_manifest.json",
+                "aces_pipeline_config.ocio",
+                "camera_spectral_metamerism_matrix.csv",
+                "ocio_color_pipeline_brief.md",
+            ]
+            oc_items = [name for name in oc_candidates if (eval_dir / name).is_file()]
+            missing_oc = [name for name in oc_candidates if name not in oc_items]
+            if oc_items:
+                oc_invalid_reasons: List[str] = []
+                oc_disk_critical = False
+                if (eval_dir / "ocio_aces_pipeline_manifest.json").is_file():
+                    try:
+                        oc_doc = json.loads((eval_dir / "ocio_aces_pipeline_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(oc_doc, dict) or not oc_doc.get("scenes"):
+                            oc_disk_critical = True
+                            oc_invalid_reasons.append("ocio_aces_pipeline_manifest.json missing or empty scenes (fail-closed).")
+                        else:
+                            bible_oc_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_oc_raw = oc_doc.get("storytelling_mode", "")
+                            doc_oc_mode_b = _is_mode_b_str(doc_oc_raw) if doc_oc_raw else bible_oc_mode_b
+                            if bible_oc_mode_b and not doc_oc_mode_b:
+                                oc_disk_critical = True
+                                oc_invalid_reasons.append(
+                                    f"ocio_aces_pipeline_manifest.json storytelling_mode downgraded from Mode B ('{doc_oc_raw}')."
+                                )
+                            oc_doc_mode_b = bible_oc_mode_b or doc_oc_mode_b
+                            oc_parsed = MasterOcioAcesManifest.model_validate(oc_doc)
+                            oc_disk_issues, oc_disk_metrics = _audit_v239_ocio_aces_invariants(oc_parsed, bible, oc_doc_mode_b)
+                            if oc_disk_metrics.get("has_critical_violation"):
+                                oc_disk_critical = True
+                            for d_iss in oc_disk_issues[:5]:
+                                oc_invalid_reasons.append(f"ocio_aces_pipeline_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        oc_disk_critical = True
+                        oc_invalid_reasons.append(f"Invalid JSON/schema in ocio_aces_pipeline_manifest.json: {exc}")
+                if (eval_dir / "aces_pipeline_config.ocio").is_file():
+                    ocio_txt = (eval_dir / "aces_pipeline_config.ocio").read_text(encoding="utf-8").strip()
+                    if "ocio_profile_version: 2.4" not in ocio_txt or "ACEScg" not in ocio_txt:
+                        oc_invalid_reasons.append("aces_pipeline_config.ocio missing OCIO v2.4 header or ACEScg working space.")
+                if (eval_dir / "camera_spectral_metamerism_matrix.csv").is_file():
+                    csv_txt = (eval_dir / "camera_spectral_metamerism_matrix.csv").read_text(encoding="utf-8").strip()
+                    if len(csv_txt.splitlines()) < 2:
+                        oc_invalid_reasons.append("camera_spectral_metamerism_matrix.csv has no data rows.")
+                if (eval_dir / "ocio_color_pipeline_brief.md").is_file() and not (eval_dir / "ocio_color_pipeline_brief.md").read_text(encoding="utf-8").strip():
+                    oc_invalid_reasons.append("ocio_color_pipeline_brief.md is empty.")
+                if oc_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL if oc_disk_critical else CouncilFindingSeverity.HIGH,
+                        category="ocio_aces_delivery",
+                        message=" ".join(oc_invalid_reasons),
+                        suggested_fix="Regenerate OCIO v2.4 ACES 2.0 deliverables via export_ocio_aces_bundle().",
+                    ))
+                    score -= 5.0 if oc_disk_critical else 2.0
+                elif missing_oc and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="ocio_aces_delivery",
+                        message=f"Partial OCIO ACES deliverables on disk ({', '.join(oc_items)}); missing: {', '.join(missing_oc)}.",
+                        suggested_fix="Run export_ocio_aces_bundle() or export_all_nle_artifacts() to export all PM-FEAT-078 artifacts.",
+                        details={"ocio_aces_artifacts": oc_items, "missing_artifacts": missing_oc},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="ocio_aces_delivery",
+                        message=f"OpenColorIO OCIO v2.4 ACES 2.0 deliverables verified on disk: {', '.join(oc_items)}.",
+                        details={"ocio_aces_artifacts": oc_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_oc = any(tok in _nle_src for tok in ("export_ocio_aces_bundle", "export_all_ocio_aces_artifacts", "ocio_aces_pipeline_manifest.json"))
+                except Exception:
+                    _nle_has_oc = False
+                if _nle_has_oc:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="ocio_aces_delivery",
+                        message="NLE exports present on disk without PM-FEAT-078 OCIO v2.4 ACES 2.0 deliverables.",
+                        suggested_fix="Run export_ocio_aces_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": oc_candidates},
+                    ))
+                    score -= 1.0
+
         # Verify PM-FEAT-023 & PM-FEAT-024 schema specs when attached to bible/bundle
         blocking_spec = getattr(bible, "master_continuity_blocking", None)
         if blocking_spec is not None:
@@ -10482,6 +11101,145 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        _has_v238_plus_context_fde = (
+            ps_spec_fde is not None
+            or cs_spec_fde is not None
+            or (
+                eval_dir is not None
+                and any(
+                    (eval_dir / fn).is_file()
+                    for fn in (
+                        "production_sound_manifest.json",
+                        "content_security_tpn_manifest.json",
+                        "set_medic_health_manifest.json",
+                        "ocio_aces_pipeline_manifest.json",
+                    )
+                )
+            )
+        )
+
+        sm_spec_fde = getattr(bible, "master_set_medic", None)
+        if sm_spec_fde is not None:
+            sm_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            sm_issues_f, sm_m_f = _audit_v239_set_medic_invariants(sm_spec_fde, bible, sm_mode_b_f)
+            sm_text_f = " ".join([str(v) for v in list(getattr(sm_spec_fde, "violations", None) or [])])
+            sm_legacy_f = [pat.search(sm_text_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(sm_text_f)]
+            if sm_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{sm_legacy_f[0]}' detected in master_set_medic.",
+                    suggested_fix="Purge all legacy model strings from master_set_medic per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if sm_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if sm_m_f.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="set_medic_schema",
+                    message=f"MasterSetMedicManifest failed raw-physics invariants: {'; '.join(sm_issues_f[:4])}.",
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"],
+                ))
+                score -= 5.0 if sm_m_f.get("has_critical_violation") else 2.0
+            elif not sm_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="set_medic_schema",
+                    message=(
+                        f"MasterSetMedicManifest verified (wbgt={sm_m_f['max_wbgt_effective_c']:.1f}C, "
+                        f"wc={sm_m_f['min_wind_chill_c']:.1f}C, dose={sm_m_f['max_niosh_noise_dose_pct']:.1f}%, "
+                        f"eta={sm_m_f['max_trauma_eta_min']:.1f}m, cleared={sm_m_f['set_medic_cleared']})."
+                    ),
+                ))
+        else:
+            # Never allow stripping master_set_medic=None to silence scene-level holds or bypass v2.39 audits on full bundles!
+            _sm_scene_specs_fde = [getattr(sc, "set_medic_spec", None) for sc in list(getattr(bible, "scenes", None) or []) if getattr(sc, "set_medic_spec", None) is not None]
+            if _sm_scene_specs_fde:
+                from omni_director.tools.set_medic_health import evaluate_scene_set_medic
+                _sm_m_str_f = "B" if _is_mode_b_str(getattr(bible, "storytelling_mode", None)) else "A"
+                _orphan_sm_holds: List[str] = []
+                for _osp in _sm_scene_specs_fde:
+                    _orep = evaluate_scene_set_medic(_osp.model_copy(deep=True), storytelling_mode=_sm_m_str_f)
+                    for _oh in list(_orep.get("non_healable_holds") or []):
+                        if _oh not in _orphan_sm_holds:
+                            _orphan_sm_holds.append(_oh)
+                if _orphan_sm_holds:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL,
+                        category="set_medic_schema",
+                        message=f"Scene set_medic_spec carries non-healable hold(s) {', '.join(_orphan_sm_holds)} while master_set_medic is missing.",
+                        suggested_fix="Hydrate master_set_medic via hydrate_set_medic_and_ocio_aces_specs() and resolve stop-work physiological holds.",
+                    ))
+                    score -= 5.0
+            if _has_v238_plus_context_fde:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_set_medic_manifest",
+                    message="Full v2.38+ production bundle is missing required master_set_medic (PM-FEAT-077) manifest.",
+                    suggested_fix="Hydrate master_set_medic via hydrate_set_medic_and_ocio_aces_specs(bible).",
+                ))
+                score -= 2.0
+
+        oc_spec_fde = getattr(bible, "master_ocio_aces", None)
+        if oc_spec_fde is not None:
+            oc_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            oc_issues_f, oc_m_f = _audit_v239_ocio_aces_invariants(oc_spec_fde, bible, oc_mode_b_f)
+            oc_text_f = " ".join([str(v) for v in list(getattr(oc_spec_fde, "violations", None) or [])])
+            oc_legacy_f = [pat.search(oc_text_f).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(oc_text_f)]
+            if oc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{oc_legacy_f[0]}' detected in master_ocio_aces.",
+                    suggested_fix="Purge all legacy model strings from master_ocio_aces per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if oc_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if oc_m_f.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="ocio_aces_schema",
+                    message=f"MasterOcioAcesManifest failed raw-physics invariants: {'; '.join(oc_issues_f[:4])}.",
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"],
+                ))
+                score -= 5.0 if oc_m_f.get("has_critical_violation") else 2.0
+            elif not oc_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ocio_aces_schema",
+                    message=(
+                        f"MasterOcioAcesManifest verified (cond={oc_m_f['max_idt_condition_number']:.2f}, "
+                        f"ssi={oc_m_f['min_ssi_effective']:.1f}, tlci={oc_m_f['min_tlci_effective']:.1f}, "
+                        f"ap1={oc_m_f['max_ap1_gamut_excursion']:.3f}, cv={oc_m_f['min_cv_per_stop']:.1f}, "
+                        f"cleared={oc_m_f['ocio_aces_cleared']})."
+                    ),
+                ))
+        else:
+            _oc_scene_specs_fde = [getattr(sc, "ocio_aces_spec", None) for sc in list(getattr(bible, "scenes", None) or []) if getattr(sc, "ocio_aces_spec", None) is not None]
+            if _oc_scene_specs_fde:
+                from omni_director.tools.ocio_aces_pipeline import evaluate_scene_ocio_aces
+                _oc_m_str_f = "B" if _is_mode_b_str(getattr(bible, "storytelling_mode", None)) else "A"
+                _orphan_oc_holds: List[str] = []
+                for _osp in _oc_scene_specs_fde:
+                    _orep = evaluate_scene_ocio_aces(_osp.model_copy(deep=True), storytelling_mode=_oc_m_str_f)
+                    for _oh in list(_orep.get("non_healable_holds") or []):
+                        if _oh not in _orphan_oc_holds:
+                            _orphan_oc_holds.append(_oh)
+                if _orphan_oc_holds:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL,
+                        category="ocio_aces_schema",
+                        message=f"Scene ocio_aces_spec carries non-healable hold(s) {', '.join(_orphan_oc_holds)} while master_ocio_aces is missing.",
+                        suggested_fix="Hydrate master_ocio_aces via hydrate_set_medic_and_ocio_aces_specs() and resolve OCIO/ACES holds.",
+                    ))
+                    score -= 5.0
+            if _has_v238_plus_context_fde:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_ocio_aces_manifest",
+                    message="Full v2.38+ production bundle is missing required master_ocio_aces (PM-FEAT-078) manifest.",
+                    suggested_fix="Hydrate master_ocio_aces via hydrate_set_medic_and_ocio_aces_specs(bible).",
+                ))
+                score -= 2.0
+
         if eval_dir and (eval_dir / "telemetry.json").is_file() and (
             layers_spec_fde is not None
             or post_spec_fde is not None
@@ -10497,6 +11255,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or sc_spec_fde is not None
             or ps_spec_fde is not None
             or cs_spec_fde is not None
+            or sm_spec_fde is not None
+            or oc_spec_fde is not None
         ):
             try:
                 _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
@@ -10593,6 +11353,22 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "tpn_min_sightline_gsd_mm",
                     "tpn_c2pa_sealed",
                     "content_security_cleared",
+                    "set_medic_token",
+                    "medic_max_wbgt_eff_c",
+                    "medic_min_wind_chill_c",
+                    "medic_max_noise_dose_pct",
+                    "medic_max_peak_dbc",
+                    "medic_max_ems_eta_min",
+                    "medic_hydration_liters_hr",
+                    "set_medic_cleared",
+                    "ocio_aces_token",
+                    "ocio_min_ssi_score",
+                    "ocio_min_tlci_score",
+                    "ocio_max_matrix_cond",
+                    "ocio_max_gamut_excursion",
+                    "ocio_min_cv_per_stop",
+                    "ocio_aces_version",
+                    "ocio_aces_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -14110,6 +14886,184 @@ class ProductCouncilOrchestrator(BaseAgent):
                     ),
                 ))
 
+        # PM-FEAT-077 & PM-FEAT-078 token strip & raw-physics fail-closed invariant checks
+        v239_strip_failed: List[int] = []
+        for idx, sc in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+            p_raw = str(getattr(sc, "omni_prose_prompt", "") or "")
+            p_clean = compile_clean_omni_prompt(p_raw)
+            if any(
+                tok in p_clean
+                for tok in (
+                    "[SET_MEDIC:",
+                    "[SET_MEDIC_MASTER:",
+                    "[OCIO_ACES:",
+                    "[OCIO_ACES_MASTER:",
+                )
+            ):
+                v239_strip_failed.append(idx)
+        synthetic_v239_probe = compile_clean_omni_prompt(
+            "Hero medical standby and ACES 2.0 color pipeline sequence. "
+            "[SET_MEDIC: Unit [A] WBGT=19.2C | WC=18.5C | Dose=42.0% | Peak=112.0dBC | EMS=8.5min | Tier=als_paramedic | Status=CLEARED] "
+            "[SET_MEDIC_MASTER: token=MED-01 WBGT=19.2C Status=CLEARED] "
+            "[OCIO_ACES: Cam [A/B] IDT=arri_logc4_awg4 | Cond=1.24 | SSI=89.5 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED] "
+            "[OCIO_ACES_MASTER: token=OCIO-01 ACES=2.0 Status=CLEARED]"
+        )
+        if any(
+            tok in synthetic_v239_probe
+            for tok in (
+                "[SET_MEDIC:",
+                "[SET_MEDIC_MASTER:",
+                "[OCIO_ACES:",
+                "[OCIO_ACES_MASTER:",
+                "WBGT=19.2C",
+                "IDT=arri_logc4_awg4",
+            )
+        ):
+            if 0 not in v239_strip_failed:
+                v239_strip_failed.append(0)
+        if v239_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="set_medic_ocio_aces_token_strip_failed",
+                message=(
+                    f"Scene(s) {v239_strip_failed} failed to cleanly strip "
+                    "[SET_MEDIC:]/[SET_MEDIC_MASTER:]/[OCIO_ACES:]/[OCIO_ACES_MASTER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.39 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE and _LEAKED_DOMAIN_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        _has_v238_plus_context_ae = ps_spec_ae is not None or cs_spec_ae is not None
+
+        sm_spec_ae = getattr(bible, "master_set_medic", None)
+        if sm_spec_ae is not None:
+            sm_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            sm_issues_ae, sm_m_ae = _audit_v239_set_medic_invariants(sm_spec_ae, bible, sm_mode_b_ae)
+            sm_notes_ae = " ".join([str(v) for v in list(getattr(sm_spec_ae, "violations", None) or [])])
+            sm_legacy_ae = [pat.search(sm_notes_ae).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(sm_notes_ae)]
+            if sm_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_set_medic",
+                    message=f"Legacy deprecated model string '{sm_legacy_ae[0]}' detected in master_set_medic.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if sm_issues_ae:
+                is_sm_crit = bool(sm_m_ae.get("has_critical_violation"))
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if is_sm_crit else CouncilFindingSeverity.HIGH,
+                    category="set_medic_compliance_failed",
+                    message=(
+                        f"MasterSetMedicManifest failed raw-physics invariants "
+                        f"(holds={sm_m_ae.get('non_healable_holds') or 'NONE'}, tampered={sm_m_ae.get('tampered_cleared', False)}): "
+                        f"{'; '.join(sm_issues_ae[:4])}."
+                    ),
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"],
+                ))
+                if not is_sm_crit:
+                    penalty_points += 2.0
+            elif not v239_strip_failed and not sm_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="set_medic_schema_compliance",
+                    message=(
+                        f"MasterSetMedicManifest raw-physics verified (scenes={sm_m_ae['scenes']}, "
+                        f"wbgt={sm_m_ae['max_wbgt_effective_c']:.1f}C, wc={sm_m_ae['min_wind_chill_c']:.1f}C, "
+                        f"dose={sm_m_ae['max_niosh_noise_dose_pct']:.1f}%, eta={sm_m_ae['max_trauma_eta_min']:.1f}m)."
+                    ),
+                ))
+        else:
+            _sm_orphan_ae = [getattr(sc, "set_medic_spec", None) for sc in list(getattr(bible, "scenes", None) or []) if getattr(sc, "set_medic_spec", None) is not None]
+            if _sm_orphan_ae:
+                from omni_director.tools.set_medic_health import evaluate_scene_set_medic
+                _sm_m_ae_s = "B" if _is_mode_b_str(getattr(bible, "storytelling_mode", None)) else "A"
+                _sm_oh_ae: List[str] = []
+                for _osp in _sm_orphan_ae:
+                    _orep = evaluate_scene_set_medic(_osp.model_copy(deep=True), storytelling_mode=_sm_m_ae_s)
+                    for _oh in list(_orep.get("non_healable_holds") or []):
+                        if _oh not in _sm_oh_ae:
+                            _sm_oh_ae.append(_oh)
+                if _sm_oh_ae:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL,
+                        category="set_medic_compliance_failed",
+                        message=f"Scene set_medic_spec carries non-healable hold(s) {', '.join(_sm_oh_ae)} while master_set_medic is missing.",
+                        suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"],
+                    ))
+            if _has_v238_plus_context_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_set_medic_manifest",
+                    message="Full v2.38+ production bible is missing master_set_medic (PM-FEAT-077).",
+                    suggested_fix="Hydrate master_set_medic via hydrate_set_medic_and_ocio_aces_specs(bible).",
+                ))
+                penalty_points += 2.0
+
+        oc_spec_ae = getattr(bible, "master_ocio_aces", None)
+        if oc_spec_ae is not None:
+            oc_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            oc_issues_ae, oc_m_ae = _audit_v239_ocio_aces_invariants(oc_spec_ae, bible, oc_mode_b_ae)
+            oc_notes_ae = " ".join([str(v) for v in list(getattr(oc_spec_ae, "violations", None) or [])])
+            oc_legacy_ae = [pat.search(oc_notes_ae).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(oc_notes_ae)]
+            if oc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_ocio_aces",
+                    message=f"Legacy deprecated model string '{oc_legacy_ae[0]}' detected in master_ocio_aces.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if oc_issues_ae:
+                is_oc_crit = bool(oc_m_ae.get("has_critical_violation"))
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if is_oc_crit else CouncilFindingSeverity.HIGH,
+                    category="ocio_aces_compliance_failed",
+                    message=(
+                        f"MasterOcioAcesManifest failed raw-physics invariants "
+                        f"(holds={oc_m_ae.get('non_healable_holds') or 'NONE'}, tampered={oc_m_ae.get('tampered_cleared', False)}): "
+                        f"{'; '.join(oc_issues_ae[:4])}."
+                    ),
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"],
+                ))
+                if not is_oc_crit:
+                    penalty_points += 2.0
+            elif not v239_strip_failed and not oc_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ocio_aces_schema_compliance",
+                    message=(
+                        f"MasterOcioAcesManifest raw-physics verified (scenes={oc_m_ae['scenes']}, "
+                        f"cond={oc_m_ae['max_idt_condition_number']:.2f}, ssi={oc_m_ae['min_ssi_effective']:.1f}, "
+                        f"tlci={oc_m_ae['min_tlci_effective']:.1f}, ap1={oc_m_ae['max_ap1_gamut_excursion']:.3f}, "
+                        f"cv={oc_m_ae['min_cv_per_stop']:.1f})."
+                    ),
+                ))
+        else:
+            _oc_orphan_ae = [getattr(sc, "ocio_aces_spec", None) for sc in list(getattr(bible, "scenes", None) or []) if getattr(sc, "ocio_aces_spec", None) is not None]
+            if _oc_orphan_ae:
+                from omni_director.tools.ocio_aces_pipeline import evaluate_scene_ocio_aces
+                _oc_m_ae_s = "B" if _is_mode_b_str(getattr(bible, "storytelling_mode", None)) else "A"
+                _oc_oh_ae: List[str] = []
+                for _osp in _oc_orphan_ae:
+                    _orep = evaluate_scene_ocio_aces(_osp.model_copy(deep=True), storytelling_mode=_oc_m_ae_s)
+                    for _oh in list(_orep.get("non_healable_holds") or []):
+                        if _oh not in _oc_oh_ae:
+                            _oc_oh_ae.append(_oh)
+                if _oc_oh_ae:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL,
+                        category="ocio_aces_compliance_failed",
+                        message=f"Scene ocio_aces_spec carries non-healable hold(s) {', '.join(_oc_oh_ae)} while master_ocio_aces is missing.",
+                        suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"],
+                    ))
+            if _has_v238_plus_context_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_ocio_aces_manifest",
+                    message="Full v2.38+ production bible is missing master_ocio_aces (PM-FEAT-078).",
+                    suggested_fix="Hydrate master_ocio_aces via hydrate_set_medic_and_ocio_aces_specs(bible).",
+                ))
+                penalty_points += 2.0
+
         if (
             layers_spec_ae is not None
             or post_spec_ae is not None
@@ -14121,6 +15075,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or sc_spec_ae is not None
             or ps_spec_ae is not None
             or cs_spec_ae is not None
+            or sm_spec_ae is not None
+            or oc_spec_ae is not None
         ):
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
@@ -14394,6 +15350,78 @@ class ProductCouncilOrchestrator(BaseAgent):
                             category="otio_chk35_content_security_coherence",
                             message="OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA coherence check passed.",
                         ))
+
+            if sm_spec_ae is not None:
+                chk36_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-36-SET-MEDIC-WBGT-NOISE-EMS"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "set_medic_vs_meteo_stage_crew_ems"
+                ]
+                if chk36_hits:
+                    chk36_bad = [
+                        c for c in chk36_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk36_bad:
+                        is_non_rec_36 = not bool(getattr(chk36_bad[0], "auto_reconcilable", True))
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.CRITICAL if is_non_rec_36 else CouncilFindingSeverity.HIGH,
+                            category="otio_chk36_set_medic_conflict",
+                            message=f"OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS conflict: {getattr(chk36_bad[0], 'delta_summary', 'Set Medic WBGT / NIOSH noise / crew ratio / EMS conflict')}.",
+                            suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"],
+                        ))
+                        if not is_non_rec_36:
+                            penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk36_set_medic_coherence",
+                            message="OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (37-check OTIO matrix).",
+                        ))
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="otio_chk36_set_medic_missing",
+                        message="master_otio_coherence is missing required CHK-36-SET-MEDIC-WBGT-NOISE-EMS cross-department check (expected 37 checks).",
+                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 37 checks.",
+                    ))
+                    penalty_points += 2.0
+
+            if oc_spec_ae is not None:
+                chk37_hits = [
+                    c for c in otio_checks_ae_232
+                    if getattr(c, "check_id", "") == "CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "ocio_aces_vs_lighting_vfx_hdr_village"
+                ]
+                if chk37_hits:
+                    chk37_bad = [
+                        c for c in chk37_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk37_bad:
+                        is_non_rec_37 = not bool(getattr(chk37_bad[0], "auto_reconcilable", True))
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.CRITICAL if is_non_rec_37 else CouncilFindingSeverity.HIGH,
+                            category="otio_chk37_ocio_aces_conflict",
+                            message=f"OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR conflict: {getattr(chk37_bad[0], 'delta_summary', 'OCIO v2.4 ACES 2.0 IDT / spectral / VFX / HDR conflict')}.",
+                            suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"],
+                        ))
+                        if not is_non_rec_37:
+                            penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk37_ocio_aces_coherence",
+                            message="OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (37-check OTIO matrix).",
+                        ))
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="otio_chk37_ocio_aces_missing",
+                        message="master_otio_coherence is missing required CHK-37-OCIO-ACES-METAMERISM-VFX-HDR cross-department check (expected 37 checks).",
+                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 37 checks.",
+                    ))
+                    penalty_points += 2.0
 
         # Check continuity_blocking_compliant, review_gate_compliant, c2pa_provenance_compliant, safety_risk_compliant, localization_adr_compliant, and spotting_sync_compliant on bundle.audit_reports
         if bundle is not None and getattr(bundle, "audit_reports", None):
@@ -15407,6 +16435,45 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 penalty_points += 2.0
 
+            non_set_medic_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "set_medic_compliant",
+                        (getattr(rep, "details", None) or {}).get("set_medic_compliant", True),
+                    )
+                )
+            ]
+            non_ocio_aces_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "ocio_aces_compliant",
+                        (getattr(rep, "details", None) or {}).get("ocio_aces_compliant", True),
+                    )
+                )
+            ]
+            if non_set_medic_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_set_medic_non_compliant",
+                    message=f"Bundle audit_reports flagged set_medic_compliant=False on scene(s): {non_set_medic_scenes}.",
+                    suggested_fix="Hydrate scene.set_medic_spec, clear occupational physiology holds, and compile clean prose prompt without leaking raw [SET_MEDIC:] tokens.",
+                ))
+                penalty_points += 2.0
+            if non_ocio_aces_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_ocio_aces_non_compliant",
+                    message=f"Bundle audit_reports flagged ocio_aces_compliant=False on scene(s): {non_ocio_aces_scenes}.",
+                    suggested_fix="Hydrate scene.ocio_aces_spec, clear OCIO v2.4 ACES 2.0 holds, and compile clean prose prompt without leaking raw [OCIO_ACES:] tokens.",
+                ))
+                penalty_points += 2.0
+
             if (
                 not non_layers_scenes and not non_post_cpm_scenes and
                 not non_pic_car_scenes and not non_vol_scan_scenes and
@@ -15415,7 +16482,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                 not non_mocap_volume_scenes and not non_high_speed_scenes and
                 not non_video_village_scenes and not non_grip_crane_scenes and
                 not non_set_construction_scenes and not non_production_sound_scenes and
-                not non_content_security_scenes
+                not non_content_security_scenes and not non_set_medic_scenes and
+                not non_ocio_aces_scenes
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
@@ -18691,6 +19759,84 @@ class ProductCouncilOrchestrator(BaseAgent):
                     details={"domain": detected_domain, "expected_tier": exp_tier_str, **cs_m_st},
                 ))
 
+        # Verify Set Medic & Occupational Physiology Domain & Mode A/B Alignment (PM-FEAT-077)
+        sm_st = getattr(bible, "master_set_medic", None)
+        if sm_st is not None:
+            sm_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            expected_sm = get_domain_set_medic_profile(bible, storytelling_mode="B" if sm_mode_b_st else "A")
+            sm_issues_st, sm_m_st = _audit_v239_set_medic_invariants(sm_st, bible, sm_mode_b_st)
+            exp_medic_tier_obj = expected_sm.get("medic_tier")
+            exp_medic_tier_str = str(getattr(exp_medic_tier_obj, "value", exp_medic_tier_obj or "")).strip().lower()
+            sm_notes_st = " ".join([str(v) for v in list(getattr(sm_st, "violations", None) or [])])
+            sm_legacy_st = [pat.search(sm_notes_st).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(sm_notes_st)]
+            if sm_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{sm_legacy_st[0]}' detected in master_set_medic for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if sm_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if sm_m_st.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="domain_set_medic_calibration",
+                    message=f"MasterSetMedicManifest misaligned for domain '{detected_domain}' (Mode {'B' if sm_mode_b_st else 'A'}): {'; '.join(sm_issues_st[:4])}.",
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"],
+                ))
+                score -= 3.0 if sm_m_st.get("has_critical_violation") else 1.5
+            elif not sm_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_set_medic_calibration",
+                    message=(
+                        f"Set Medic & Occupational Physiology calibrated for '{detected_domain}' (Mode {'B' if sm_mode_b_st else 'A'}, "
+                        f"wbgt={sm_m_st['max_wbgt_effective_c']:.1f}C, wc={sm_m_st['min_wind_chill_c']:.1f}C, "
+                        f"dose={sm_m_st['max_niosh_noise_dose_pct']:.1f}%, eta={sm_m_st['max_trauma_eta_min']:.1f}m, "
+                        f"cleared={sm_m_st['set_medic_cleared']})."
+                    ),
+                    details={"domain": detected_domain, "expected_medic_tier": exp_medic_tier_str, **sm_m_st},
+                ))
+
+        # Verify OpenColorIO OCIO v2.4 ACES 2.0 Pipeline Domain & Mode A/B Alignment (PM-FEAT-078)
+        oc_st = getattr(bible, "master_ocio_aces", None)
+        if oc_st is not None:
+            oc_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            expected_oc = get_domain_ocio_aces_profile(bible, storytelling_mode="B" if oc_mode_b_st else "A")
+            oc_issues_st, oc_m_st = _audit_v239_ocio_aces_invariants(oc_st, bible, oc_mode_b_st)
+            exp_cam_obj = expected_oc.get("camera_space")
+            exp_cam_str = str(getattr(exp_cam_obj, "value", exp_cam_obj or "")).strip().lower()
+            oc_notes_st = " ".join([str(v) for v in list(getattr(oc_st, "violations", None) or [])])
+            oc_legacy_st = [pat.search(oc_notes_st).group(0) for pat in FORBIDDEN_COUNCIL_MODEL_PATTERNS if pat.search(oc_notes_st)]
+            if oc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{oc_legacy_st[0]}' detected in master_ocio_aces for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if oc_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if oc_m_st.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="domain_ocio_aces_calibration",
+                    message=f"MasterOcioAcesManifest misaligned for domain '{detected_domain}' (Mode {'B' if oc_mode_b_st else 'A'}): {'; '.join(oc_issues_st[:4])}.",
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"],
+                ))
+                score -= 3.0 if oc_m_st.get("has_critical_violation") else 1.5
+            elif not oc_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_ocio_aces_calibration",
+                    message=(
+                        f"OpenColorIO OCIO v2.4 ACES 2.0 calibrated for '{detected_domain}' (Mode {'B' if oc_mode_b_st else 'A'}, "
+                        f"cond={oc_m_st['max_idt_condition_number']:.2f}, ssi={oc_m_st['min_ssi_effective']:.1f}, "
+                        f"tlci={oc_m_st['min_tlci_effective']:.1f}, ap1={oc_m_st['max_ap1_gamut_excursion']:.3f}, "
+                        f"cv={oc_m_st['min_cv_per_stop']:.1f}, cleared={oc_m_st['ocio_aces_cleared']})."
+                    ),
+                    details={"domain": detected_domain, "expected_camera_idt": exp_cam_str, **oc_m_st},
+                ))
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -20295,6 +21441,13 @@ class ProductCouncilOrchestrator(BaseAgent):
                     if 'id="modal-production-sound"' in html_content or "toggleV238ProductionSoundHUD" in html_content:
                         ps_modal_m = re.search(r'<[^>]*id="modal-production-sound"[^>]*>', html_content)
                         ps_modal_tag = ps_modal_m.group(0) if ps_modal_m else ""
+                        has_ps_hk = (
+                            bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD""", html_content))
+                            or (
+                                bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}__OMNI_HOTKEY_REGISTRY__""", html_content))
+                                and "toggleV238ProductionSoundHUD" in html_content
+                            )
+                        )
                         has_ps_hud = (
                             bool(ps_modal_m)
                             and 'role="dialog"' in ps_modal_tag
@@ -20302,7 +21455,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="production-sound-acoustics-svg"' in html_content
                             and 'id="btn-production-sound-animatic"' in html_content
                             and ("Alt+Shift+F1" in html_content or "{ key: 'F1', shiftKey: true, altKey: true" in html_content)
-                            and bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD""", html_content))
+                            and has_ps_hk
                         )
                         if not has_ps_hud:
                             findings.append(CouncilFinding(
@@ -20323,6 +21476,13 @@ class ProductCouncilOrchestrator(BaseAgent):
                     if 'id="modal-content-security-tpn"' in html_content or "toggleV238ContentSecurityHUD" in html_content:
                         cs_modal_m = re.search(r'<[^>]*id="modal-content-security-tpn"[^>]*>', html_content)
                         cs_modal_tag = cs_modal_m.group(0) if cs_modal_m else ""
+                        has_cs_hk = (
+                            bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F2['"]|\b113\b)[\s\S]{0,250}toggleV238ContentSecurityHUD""", html_content))
+                            or (
+                                bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}__OMNI_HOTKEY_REGISTRY__""", html_content))
+                                and "toggleV238ContentSecurityHUD" in html_content
+                            )
+                        )
                         has_cs_hud = (
                             bool(cs_modal_m)
                             and 'role="dialog"' in cs_modal_tag
@@ -20330,7 +21490,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="content-security-tpn-svg"' in html_content
                             and 'id="btn-content-security-animatic"' in html_content
                             and ("Alt+Shift+F2" in html_content or "{ key: 'F2', shiftKey: true, altKey: true" in html_content)
-                            and bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F2['"]|\b113\b)[\s\S]{0,250}toggleV238ContentSecurityHUD""", html_content))
+                            and has_cs_hk
                         )
                         if not has_cs_hud:
                             findings.append(CouncilFinding(
@@ -20345,6 +21505,78 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 severity=CouncilFindingSeverity.INFO,
                                 category="animatic_content_security_tpn_hud",
                                 message="MPA TPN Content Security & Sightline HUD verified (#modal-content-security-tpn WCAG dialog / #content-security-tpn-svg / [Alt+Shift+F2]).",
+                            ))
+
+                    # PM-FEAT-077 Set Medic & Occupational Physiology HUD [Alt+Shift+F3] WCAG, SVG & hotkey check
+                    if 'id="modal-set-medic-health"' in html_content or "toggleV239SetMedicHUD" in html_content:
+                        sm_modal_m = re.search(r'<[^>]*id="modal-set-medic-health"[^>]*>', html_content)
+                        sm_modal_tag = sm_modal_m.group(0) if sm_modal_m else ""
+                        has_sm_hk = (
+                            bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F3['"]|\b114\b)[\s\S]{0,250}toggleV239SetMedicHUD""", html_content))
+                            or (
+                                bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}__OMNI_HOTKEY_REGISTRY__""", html_content))
+                                and "toggleV239SetMedicHUD" in html_content
+                            )
+                        )
+                        has_sm_hud = (
+                            bool(sm_modal_m)
+                            and 'role="dialog"' in sm_modal_tag
+                            and 'aria-modal="true"' in sm_modal_tag
+                            and 'id="set-medic-physiology-svg"' in html_content
+                            and 'id="btn-set-medic-animatic"' in html_content
+                            and "Alt+Shift+F3" in html_content
+                            and "'setmedichealth'" in html_content
+                            and has_sm_hk
+                        )
+                        if not has_sm_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_set_medic_health_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Set Medic & Occupational Physiology HUD controls (#modal-set-medic-health, #set-medic-physiology-svg, #btn-set-medic-animatic, 'Alt+Shift+F3', 'setmedichealth', toggleV239SetMedicHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-set-medic-health with role='dialog', aria-modal='true', #set-medic-physiology-svg, #btn-set-medic-animatic, 'setmedichealth' palette entry, and [Alt+Shift+F3] toggleV239SetMedicHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_set_medic_health_hud",
+                                message="Set Medic & Occupational Physiology HUD verified (#modal-set-medic-health WCAG dialog / #set-medic-physiology-svg / #btn-set-medic-animatic / 'setmedichealth' / [Alt+Shift+F3]).",
+                            ))
+
+                    # PM-FEAT-078 OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD [Alt+Shift+F4] WCAG, SVG & hotkey check
+                    if 'id="modal-ocio-aces-pipeline"' in html_content or "toggleV239OcioAcesHUD" in html_content:
+                        oc_modal_m = re.search(r'<[^>]*id="modal-ocio-aces-pipeline"[^>]*>', html_content)
+                        oc_modal_tag = oc_modal_m.group(0) if oc_modal_m else ""
+                        has_oc_hk = (
+                            bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:['"]F4['"]|\b115\b)[\s\S]{0,250}toggleV239OcioAcesHUD""", html_content))
+                            or (
+                                bool(re.search(r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}__OMNI_HOTKEY_REGISTRY__""", html_content))
+                                and "toggleV239OcioAcesHUD" in html_content
+                            )
+                        )
+                        has_oc_hud = (
+                            bool(oc_modal_m)
+                            and 'role="dialog"' in oc_modal_tag
+                            and 'aria-modal="true"' in oc_modal_tag
+                            and 'id="ocio-aces-gamut-svg"' in html_content
+                            and 'id="btn-ocio-aces-animatic"' in html_content
+                            and "Alt+Shift+F4" in html_content
+                            and "'ocioacespipeline'" in html_content
+                            and has_oc_hk
+                        )
+                        if not has_oc_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_ocio_aces_pipeline_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA OpenColorIO OCIO v2.4 ACES 2.0 HUD controls (#modal-ocio-aces-pipeline, #ocio-aces-gamut-svg, #btn-ocio-aces-animatic, 'Alt+Shift+F4', 'ocioacespipeline', toggleV239OcioAcesHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-ocio-aces-pipeline with role='dialog', aria-modal='true', #ocio-aces-gamut-svg, #btn-ocio-aces-animatic, 'ocioacespipeline' palette entry, and [Alt+Shift+F4] toggleV239OcioAcesHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_ocio_aces_pipeline_hud",
+                                message="OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD verified (#modal-ocio-aces-pipeline WCAG dialog / #ocio-aces-gamut-svg / #btn-ocio-aces-animatic / 'ocioacespipeline' / [Alt+Shift+F4]).",
                             ))
 
                     if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
@@ -20471,9 +21703,11 @@ class ProductCouncilOrchestrator(BaseAgent):
                         ))
 
                     # Verify zero duplicate JS keydown hotkey bindings, W & N hotkeys, & Escape handler cleanup
-                    kd_match = re.search(r"window\.addEventListener\(['\"]keydown['\"].*?^\s*\}\);", html_content, re.DOTALL | re.MULTILINE)
-                    if kd_match:
-                        kd_block = kd_match.group(0)
+                    kd_block = _extract_js_keydown_listener_block(html_content)
+                    if not kd_block:
+                        kd_match = re.search(r"window\.addEventListener\(['\"]keydown['\"].*?^\s*\}\);", html_content, re.DOTALL | re.MULTILINE)
+                        kd_block = kd_match.group(0) if kd_match else ""
+                    if kd_block:
                         bound_literals = re.findall(r"e\.key\s*===\s*['\"]([^'\"]+)['\"]", kd_block)
                         seen_keys: set[str] = set()
                         dup_keys: list[str] = []
@@ -20598,6 +21832,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-set-construction-scenic", ("_closeRegisteredHudModals", "v237SetConstructionOpen", "toggleV237SetConstructionHUD", "modal-set-construction-scenic")),
                             ("modal-production-sound", ("_closeRegisteredHudModals", "v238ProductionSoundOpen", "toggleV238ProductionSoundHUD", "modal-production-sound")),
                             ("modal-content-security-tpn", ("_closeRegisteredHudModals", "v238ContentSecurityOpen", "toggleV238ContentSecurityHUD", "modal-content-security-tpn")),
+                            ("modal-set-medic-health", ("_closeRegisteredHudModals", "closeAllV239HUDs", "v239SetMedicOpen", "toggleV239SetMedicHUD", "modal-set-medic-health")),
+                            ("modal-ocio-aces-pipeline", ("_closeRegisteredHudModals", "closeAllV239HUDs", "v239OcioAcesOpen", "toggleV239OcioAcesHUD", "modal-ocio-aces-pipeline")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -20740,6 +21976,38 @@ class ProductCouncilOrchestrator(BaseAgent):
                                     severity=CouncilFindingSeverity.INFO,
                                     category="animatic_v238_modal_registration",
                                     message="Explicit registerHudModal() isolation verified for v2.38 HUD modals (#modal-production-sound, #modal-content-security-tpn).",
+                                ))
+
+                            # Explicit modal-registration check for v2.39 modals (#modal-set-medic-health, #modal-ocio-aces-pipeline)
+                            v239_init_body = _extract_js_function_body(html_content, "initV239HUDs") or ""
+                            unregistered_v239: list[str] = []
+                            for v239_modal_id in ("modal-set-medic-health", "modal-ocio-aces-pipeline"):
+                                if f'id="{v239_modal_id}"' in html_content:
+                                    in_init_reg = (
+                                        (f"'{v239_modal_id}'" in v239_init_body or f'"{v239_modal_id}"' in v239_init_body)
+                                        and "registerHudModal(" in v239_init_body
+                                    )
+                                    in_direct_reg = bool(
+                                        re.search(
+                                            rf"registerHudModal\s*\([\s\S]{{0,240}}['\"]{re.escape(v239_modal_id)}['\"]",
+                                            html_content,
+                                        )
+                                    )
+                                    if not (in_init_reg or in_direct_reg):
+                                        unregistered_v239.append(v239_modal_id)
+                            if unregistered_v239:
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category="animatic_v239_modal_registration",
+                                    message=f"v2.39 HUD modal(s) rendered in DOM without explicit registerHudModal() registration: {', '.join(unregistered_v239)}.",
+                                    suggested_fix="Register #modal-set-medic-health and #modal-ocio-aces-pipeline via window.registerHudModal() inside initV239HUDs() for modal isolation & Escape dismissal.",
+                                ))
+                                score -= 0.5
+                            elif any(f'id="{mid}"' in html_content for mid in ("modal-set-medic-health", "modal-ocio-aces-pipeline")):
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category="animatic_v239_modal_registration",
+                                    message="Explicit registerHudModal() isolation verified for v2.39 HUD modals (#modal-set-medic-health, #modal-ocio-aces-pipeline).",
                                 ))
 
                     # Verify real AICP bid values in HUD match bible.master_aicp_bid
@@ -21714,6 +22982,51 @@ class ProductCouncilOrchestrator(BaseAgent):
                         f"MPA TPN Content Security UX telemetry verified (score={cs_m_ux['min_tpn_compliance_score']:.1f}%, "
                         f"gsd={cs_m_ux['min_sightline_gsd_mm']:.1f}mm, wm={cs_m_ux['max_wm_extract_sec']:.2f}s, "
                         f"nda={cs_m_ux['min_nda_seal_coverage_pct']:.1f}%, cleared={cs_m_ux['content_security_cleared']})."
+                    ),
+                ))
+
+        sm_ux = getattr(bible, "master_set_medic", None)
+        if sm_ux is not None:
+            sm_issues_ux, sm_m_ux = _audit_v239_set_medic_invariants(sm_ux, bible, ux_mode_b)
+            if sm_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_set_medic_readiness",
+                    message=f"Set Medic & Occupational Physiology UX telemetry flagged issue: {'; '.join(sm_issues_ux[:4])}.",
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-36-SET-MEDIC-WBGT-NOISE-EMS"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_set_medic_readiness",
+                    message=(
+                        f"Set Medic & Occupational Physiology UX telemetry verified (wbgt={sm_m_ux['max_wbgt_effective_c']:.1f}C, "
+                        f"wc={sm_m_ux['min_wind_chill_c']:.1f}C, dose={sm_m_ux['max_niosh_noise_dose_pct']:.1f}%, "
+                        f"eta={sm_m_ux['max_trauma_eta_min']:.1f}m, cleared={sm_m_ux['set_medic_cleared']})."
+                    ),
+                ))
+
+        oc_ux = getattr(bible, "master_ocio_aces", None)
+        if oc_ux is not None:
+            oc_issues_ux, oc_m_ux = _audit_v239_ocio_aces_invariants(oc_ux, bible, ux_mode_b)
+            if oc_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_ocio_aces_readiness",
+                    message=f"OpenColorIO OCIO v2.4 ACES 2.0 UX telemetry flagged issue: {'; '.join(oc_issues_ux[:4])}.",
+                    suggested_fix=_V239_OTIO_SUGGESTED_FIXES["CHK-37-OCIO-ACES-METAMERISM-VFX-HDR"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_ocio_aces_readiness",
+                    message=(
+                        f"OpenColorIO OCIO v2.4 ACES 2.0 UX telemetry verified (cond={oc_m_ux['max_idt_condition_number']:.2f}, "
+                        f"ssi={oc_m_ux['min_ssi_effective']:.1f}, tlci={oc_m_ux['min_tlci_effective']:.1f}, "
+                        f"ap1={oc_m_ux['max_ap1_gamut_excursion']:.3f}, cv={oc_m_ux['min_cv_per_stop']:.1f}, "
+                        f"cleared={oc_m_ux['ocio_aces_cleared']})."
                     ),
                 ))
 

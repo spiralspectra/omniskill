@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.37.0",
+    "version": "2.38.0",
     "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
     "logline": "A seamless, unbroken 40-second continuous 9:16 vertical Steadicam oner tracking two avant-garde models through rainy midnight Soho into the SEPHORA flagship and back to the wet pavement, linked across four +10s Gemini Omni extensions.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -1093,13 +1093,13 @@
           "scene_title": "The Soho Approach",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1112,7 +1112,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1125,7 +1125,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1138,7 +1138,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1465,7 +1465,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=1 | max_wpm=100.0 | roles=kinetic_headline][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=7978d06920a0][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=de66814225a2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-37668",
           "scene_index": 1,
@@ -1684,7 +1684,7 @@
           ],
           "dominant_hex": "#0D0D10"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-dad59951 | SC01 | tier=studio_lto_perpetual | assets=290 | oxum=1012122.290 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a01755cf | SC01 | tier=studio_lto_perpetual | assets=298 | oxum=1041101.298 | ready=true]",
         "location_feasibility": {
           "scene_index": 1,
           "scene_title": "The Soho Approach",
@@ -3198,12 +3198,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -3255,6 +3255,111 @@
           "security_cleared": true,
           "violations": [],
           "prompt_token": "[CONTENT_SECURITY: S01 | Tier=tier_3_prototype_vault | TPN=100.0 | GSD=2.82mm | WM=1.33s | NDA=100.0% | CLEARED]"
+        },
+        "set_medic_spec": {
+          "scene_number": 1,
+          "scene_title": "The Soho Approach",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        "ocio_aces_spec": {
+          "scene_number": 1,
+          "scene_title": "The Soho Approach",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
         }
       },
       {
@@ -4225,13 +4330,13 @@
           "scene_title": "The Store Transition",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4244,7 +4349,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4257,7 +4362,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4270,7 +4375,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4610,7 +4715,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=7978d06920a0][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=de66814225a2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-41104",
           "scene_index": 2,
@@ -4829,7 +4934,7 @@
           ],
           "dominant_hex": "#100D11"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-dad59951 | SC02 | tier=studio_lto_perpetual | assets=290 | oxum=1012122.290 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a01755cf | SC02 | tier=studio_lto_perpetual | assets=298 | oxum=1041101.298 | ready=true]",
         "location_feasibility": {
           "scene_index": 2,
           "scene_title": "The Store Transition",
@@ -6334,12 +6439,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -6391,6 +6496,111 @@
           "security_cleared": true,
           "violations": [],
           "prompt_token": "[CONTENT_SECURITY: S02 | Tier=tier_3_prototype_vault | TPN=100.0 | GSD=2.82mm | WM=1.33s | NDA=100.0% | CLEARED]"
+        },
+        "set_medic_spec": {
+          "scene_number": 2,
+          "scene_title": "The Store Transition",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        "ocio_aces_spec": {
+          "scene_number": 2,
+          "scene_title": "The Store Transition",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
         }
       },
       {
@@ -7360,13 +7570,13 @@
           "scene_title": "The Product Flourish",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -7379,7 +7589,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -7392,7 +7602,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -7405,7 +7615,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -7745,7 +7955,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC03 | cues=1 | max_wpm=66.7 | roles=product_callout][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=7978d06920a0][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=de66814225a2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc03-44029",
           "scene_index": 3,
@@ -7964,7 +8174,7 @@
           ],
           "dominant_hex": "#0D1114"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-dad59951 | SC03 | tier=studio_lto_perpetual | assets=290 | oxum=1012122.290 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a01755cf | SC03 | tier=studio_lto_perpetual | assets=298 | oxum=1041101.298 | ready=true]",
         "location_feasibility": {
           "scene_index": 3,
           "scene_title": "The Product Flourish",
@@ -9469,12 +9679,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -9526,6 +9736,111 @@
           "security_cleared": true,
           "violations": [],
           "prompt_token": "[CONTENT_SECURITY: S03 | Tier=tier_3_prototype_vault | TPN=100.0 | GSD=2.82mm | WM=1.33s | NDA=100.0% | CLEARED]"
+        },
+        "set_medic_spec": {
+          "scene_number": 3,
+          "scene_title": "The Product Flourish",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        "ocio_aces_spec": {
+          "scene_number": 3,
+          "scene_title": "The Product Flourish",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
         }
       },
       {
@@ -10498,13 +10813,13 @@
           "scene_title": "The Climactic Hero Lock",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10517,7 +10832,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10530,7 +10845,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10543,7 +10858,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -10883,7 +11198,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC04 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_center_safe | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:37:05 | cta=SEPHORA: London Pulse (Continuous]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=7978d06920a0][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=de66814225a2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc04-10658",
           "scene_index": 4,
@@ -11102,7 +11417,7 @@
           ],
           "dominant_hex": "#101110"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-dad59951 | SC04 | tier=studio_lto_perpetual | assets=290 | oxum=1012122.290 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-a01755cf | SC04 | tier=studio_lto_perpetual | assets=298 | oxum=1041101.298 | ready=true]",
         "location_feasibility": {
           "scene_index": 4,
           "scene_title": "The Climactic Hero Lock",
@@ -12607,12 +12922,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -12664,6 +12979,111 @@
           "security_cleared": true,
           "violations": [],
           "prompt_token": "[CONTENT_SECURITY: S04 | Tier=tier_3_prototype_vault | TPN=100.0 | GSD=2.82mm | WM=1.33s | NDA=100.0% | CLEARED]"
+        },
+        "set_medic_spec": {
+          "scene_number": 4,
+          "scene_title": "The Climactic Hero Lock",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        "ocio_aces_spec": {
+          "scene_number": 4,
+          "scene_title": "The Climactic Hero Lock",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
         }
       }
     ],
@@ -13584,7 +14004,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-        "creation_date": "2026-12-16T10:50:20.107046+00:00",
+        "creation_date": "2026-12-17T09:54:36.707723+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -13592,7 +14012,7 @@
             "xxhash64": "480d99674fed6961",
             "sha1": "f9b2862b290b1cec165044f37816fa476a8c782f",
             "md5": "83bc52e359f2d2c4ee87089178851b6f",
-            "hash_timestamp": "2026-12-16T10:50:20.107022+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707696+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -13600,7 +14020,7 @@
             "xxhash64": "3350140bb01d4d0d",
             "sha1": "c9c9fad0b90e8a37d115ffe38c014164610cd927",
             "md5": "7d45280945ff69a224175314c05ce8c5",
-            "hash_timestamp": "2026-12-16T10:50:20.107035+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707712+00:00"
           },
           {
             "file_path": "A03_03_take01.mov",
@@ -13608,7 +14028,7 @@
             "xxhash64": "6ff1087ff04a69de",
             "sha1": "2c1904a19b3869b90b2501543a3b4d2bae6f0dc2",
             "md5": "12f71e6b06d7caf054e326eb19cb425d",
-            "hash_timestamp": "2026-12-16T10:50:20.107040+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707716+00:00"
           },
           {
             "file_path": "A04_04_take01.mov",
@@ -13616,7 +14036,7 @@
             "xxhash64": "e8ee1abb4e9af531",
             "sha1": "538b5446ee2b1196b50deefdda99a5e2fface301",
             "md5": "f8b682d1404b65402ffe37623f1a8ab7",
-            "hash_timestamp": "2026-12-16T10:50:20.107044+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707720+00:00"
           }
         ]
       }
@@ -13714,7 +14134,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-        "creation_date": "2026-12-16T10:50:20.107046+00:00",
+        "creation_date": "2026-12-17T09:54:36.707723+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -13722,7 +14142,7 @@
             "xxhash64": "480d99674fed6961",
             "sha1": "f9b2862b290b1cec165044f37816fa476a8c782f",
             "md5": "83bc52e359f2d2c4ee87089178851b6f",
-            "hash_timestamp": "2026-12-16T10:50:20.107022+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707696+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -13730,7 +14150,7 @@
             "xxhash64": "3350140bb01d4d0d",
             "sha1": "c9c9fad0b90e8a37d115ffe38c014164610cd927",
             "md5": "7d45280945ff69a224175314c05ce8c5",
-            "hash_timestamp": "2026-12-16T10:50:20.107035+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707712+00:00"
           },
           {
             "file_path": "A03_03_take01.mov",
@@ -13738,7 +14158,7 @@
             "xxhash64": "6ff1087ff04a69de",
             "sha1": "2c1904a19b3869b90b2501543a3b4d2bae6f0dc2",
             "md5": "12f71e6b06d7caf054e326eb19cb425d",
-            "hash_timestamp": "2026-12-16T10:50:20.107040+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707716+00:00"
           },
           {
             "file_path": "A04_04_take01.mov",
@@ -13746,7 +14166,7 @@
             "xxhash64": "e8ee1abb4e9af531",
             "sha1": "538b5446ee2b1196b50deefdda99a5e2fface301",
             "md5": "f8b682d1404b65402ffe37623f1a8ab7",
-            "hash_timestamp": "2026-12-16T10:50:20.107044+00:00"
+            "hash_timestamp": "2026-12-17T09:54:36.707720+00:00"
           }
         ]
       }
@@ -20497,7 +20917,7 @@
     "master_c2pa_provenance": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.37.0",
+      "claim_generator": "OmniMovieDirector/2.38.0",
       "manifest_id": "urn:c2pa:omni-director:2026:4b08f112a042",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -20506,7 +20926,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -20519,7 +20939,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -20532,7 +20952,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -20545,7 +20965,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -20633,13 +21053,13 @@
           "scene_title": "The Soho Approach",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20652,7 +21072,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20665,7 +21085,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20678,7 +21098,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20748,13 +21168,13 @@
           "scene_title": "The Store Transition",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20767,7 +21187,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20780,7 +21200,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20793,7 +21213,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20863,13 +21283,13 @@
           "scene_title": "The Product Flourish",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20882,7 +21302,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20895,7 +21315,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20908,7 +21328,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20978,13 +21398,13 @@
           "scene_title": "The Climactic Hero Lock",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -20997,7 +21417,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21010,7 +21430,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21023,7 +21443,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21101,7 +21521,7 @@
     "c2pa_provenance": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.37.0",
+      "claim_generator": "OmniMovieDirector/2.38.0",
       "manifest_id": "urn:c2pa:omni-director:2026:4b08f112a042",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -21110,7 +21530,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21123,7 +21543,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21136,7 +21556,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21149,7 +21569,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21237,13 +21657,13 @@
           "scene_title": "The Soho Approach",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21256,7 +21676,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21269,7 +21689,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21282,7 +21702,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21352,13 +21772,13 @@
           "scene_title": "The Store Transition",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21371,7 +21791,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21384,7 +21804,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21397,7 +21817,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21467,13 +21887,13 @@
           "scene_title": "The Product Flourish",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21486,7 +21906,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21499,7 +21919,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21512,7 +21932,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21582,13 +22002,13 @@
           "scene_title": "The Climactic Hero Lock",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21601,7 +22021,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21614,7 +22034,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21627,7 +22047,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21705,7 +22125,7 @@
     "content_credentials": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.37.0",
+      "claim_generator": "OmniMovieDirector/2.38.0",
       "manifest_id": "urn:c2pa:omni-director:2026:4b08f112a042",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -21714,7 +22134,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21727,7 +22147,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21740,7 +22160,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21753,7 +22173,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -21841,13 +22261,13 @@
           "scene_title": "The Soho Approach",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21860,7 +22280,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21873,7 +22293,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21886,7 +22306,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21956,13 +22376,13 @@
           "scene_title": "The Store Transition",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21975,7 +22395,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -21988,7 +22408,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22001,7 +22421,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22071,13 +22491,13 @@
           "scene_title": "The Product Flourish",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22090,7 +22510,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22103,7 +22523,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22116,7 +22536,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22186,13 +22606,13 @@
           "scene_title": "The Climactic Hero Lock",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22205,7 +22625,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22218,7 +22638,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22231,7 +22651,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22309,7 +22729,7 @@
     "provenance_manifest": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.37.0",
+      "claim_generator": "OmniMovieDirector/2.38.0",
       "manifest_id": "urn:c2pa:omni-director:2026:4b08f112a042",
       "synthetic_tier": "virtual_digital_replica",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -22318,7 +22738,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -22331,7 +22751,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -22344,7 +22764,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -22357,7 +22777,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -22445,13 +22865,13 @@
           "scene_title": "The Soho Approach",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22464,7 +22884,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22477,7 +22897,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22490,7 +22910,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22560,13 +22980,13 @@
           "scene_title": "The Store Transition",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22579,7 +22999,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22592,7 +23012,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22605,7 +23025,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22675,13 +23095,13 @@
           "scene_title": "The Product Flourish",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S03-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22694,7 +23114,7 @@
               "action_id": "ACT-S03-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22707,7 +23127,7 @@
               "action_id": "ACT-S03-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22720,7 +23140,7 @@
               "action_id": "ACT-S03-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22790,13 +23210,13 @@
           "scene_title": "The Climactic Hero Lock",
           "synthetic_tier": "virtual_digital_replica",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.37.0",
+          "claim_generator": "OmniMovieDirector/2.38.0",
           "actions": [
             {
               "action_id": "ACT-S04-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22809,7 +23229,7 @@
               "action_id": "ACT-S04-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22822,7 +23242,7 @@
               "action_id": "ACT-S04-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -22835,7 +23255,7 @@
               "action_id": "ACT-S04-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.37.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.38.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -25932,7 +26352,7 @@
           "track_name": "V1_Picture_Master",
           "kind": "Video",
           "clip_count": 4,
-          "marker_count": 47,
+          "marker_count": 49,
           "total_frames_24fps": 960
         },
         {
@@ -26383,7 +26803,7 @@
           "target_spec": "master_set_construction / master_rf_spectrum / master_audio_turnover",
           "delta_summary": "Production sound acoustics, RT60, dialogue SNR, composite noise floor & boom/lav phase aligned with HVAC, RF & audio turnover",
           "measured_value": "cleared=True, rt60=0.498s, snr=40.9dB, noise=25.5dBA, phase=0.000ms",
-          "expected_bound": "production_sound_cleared=True, RT60<=0.45s(B)/0.60s(A), SNR>=24dB(B)/20dB(A), noise<=28dBA(B)/34dBA(A), phase<=0.50ms(B)/1.00ms(A), ADR<=52dBA",
+          "expected_bound": "production_sound_cleared=True, Mode A (RT60<=0.85s, D/R>=0.0dB, Noise<=38.0dBA, SNR>=24.0dB, Phase<=1.50ms) / Mode B (RT60<=0.65s, D/R>=3.0dB, Noise<=34.0dBA, SNR>=28.0dB, Phase<=0.50ms), ADR<=52.0dBA",
           "auto_reconcilable": true,
           "remediation_action": ""
         },
@@ -26395,7 +26815,31 @@
           "target_spec": "master_crew_payroll_comms / master_video_village / master_c2pa_provenance",
           "delta_summary": "MPA TPN content security, optical sightlines, forensic watermarking & access custody aligned with crew, video village & C2PA",
           "measured_value": "cleared=True, tpn=100.0, gsd=2.82mm, wm=1.33s, nda=100.0%",
-          "expected_bound": "content_security_cleared=True, TPN>=95.0(B)/90.0(A), GSD>=2.5mm(B)/3.0mm(A), WM<=3.0s, NDA=100.0%, no unencrypted proxies",
+          "expected_bound": "content_security_cleared=True, Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), WM<=3.0s, NDA=100.0%, no unencrypted proxies",
+          "auto_reconcilable": true,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-36-SET-MEDIC-WBGT-NOISE-EMS",
+          "pair": "set_medic_vs_meteo_stage_crew_ems",
+          "status": "pass",
+          "source_spec": "master_set_medic (PM-FEAT-077)",
+          "target_spec": "master_meteorological_forecast / master_set_construction / master_crew_payroll_comms / master_stunt_sfx",
+          "delta_summary": "Set Medic WBGT thermal physiology, NIOSH 3-dB noise dosimetry, 1:50 medic staffing & ALS EMS readiness aligned across meteorology, stage, crew & stunt/marine/car",
+          "measured_value": "cleared=True, wbgt=16.4C, wc=21.0C, dose=7.9%, eta=9.0min",
+          "expected_bound": "cleared=True, Mode A (WBGT<=28.0C, WC>=-10.0C, Dose<=100%, ETA<=15m) / Mode B (WBGT<=26.0C, WC>=-5.0C, Dose<=80%, ETA<=12m), Peak<=140dBC, AED<=90m, 1:50 medic ratio, ALS on high-risk",
+          "auto_reconcilable": true,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-37-OCIO-ACES-METAMERISM-VFX-HDR",
+          "pair": "ocio_aces_vs_lighting_vfx_hdr_village",
+          "status": "pass",
+          "source_spec": "master_ocio_aces (PM-FEAT-078)",
+          "target_spec": "master_lighting_rig / master_vfx_turnover / master_hdr_spec / master_video_village",
+          "delta_summary": "OpenColorIO v2.4 ACES 2.0 IDT conditioning, spectral SSI/TLCI, AP1 RGC & CV/stop aligned with lighting CCT, VFX ACEScg EXR, HDR ODT & video village monitors",
+          "measured_value": "cleared=True, cond=1.02, ssi=90.0, tlci=96.0, ap1=0.313, cv=196.6",
+          "expected_bound": "cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0",
           "auto_reconcilable": true,
           "remediation_action": ""
         }
@@ -26403,9 +26847,9 @@
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "7978d06920a054309b40d9ea6d015831fa02ac9fbb2c56ccd246018f7652ac5f",
+      "otio_sha256": "de66814225a28ce696cfc42804647be1aba3853e91dbec8ddb125371ac96274c",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=7978d06920a0][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=960 | tracks=7 | sha256=de66814225a2][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-9852037117",
@@ -27859,14 +28303,14 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=p3_d65 | avg_ire=12.4 | dE2000=1.68 | ev_delta=+0.03EV | status=out_of_gamut]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-dad59951",
+      "bag_id": "bag-a01755cf",
       "bagit_version": "1.0",
-      "payload_oxum": "1012122.290",
+      "payload_oxum": "1041101.298",
       "retention_tier": "studio_lto_perpetual",
-      "total_artifacts": 290,
-      "verified_artifacts": 290,
+      "total_artifacts": 298,
+      "verified_artifacts": 298,
       "missing_artifacts": 0,
-      "total_payload_bytes": 1012122,
+      "total_payload_bytes": 1041101,
       "estimated_media_footprint_gb": 7.201,
       "rights_expiry_iso": "2099-12-31",
       "vault_summaries": [
@@ -27887,9 +28331,9 @@
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
-          "artifact_count": 53,
-          "verified_count": 53,
-          "total_bytes": 181433
+          "artifact_count": 57,
+          "verified_count": 57,
+          "total_bytes": 197239
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -27901,9 +28345,9 @@
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
-          "artifact_count": 68,
-          "verified_count": 68,
-          "total_bytes": 241763
+          "artifact_count": 72,
+          "verified_count": 72,
+          "total_bytes": 254936
         },
         {
           "department": "06_Mastering_IMF_Pitch",
@@ -30233,10 +30677,74 @@
           "size_bytes": 2436,
           "present_on_disk": false,
           "mime_type": "text/markdown"
+        },
+        {
+          "filename": "set_medic_health_manifest.json",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "e1017555f45e276a81f39450b3db065e3c1953a55327cf1e7d3d643c9805f954",
+          "size_bytes": 3737,
+          "present_on_disk": false,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "wbgt_noise_dosimetry_ledger.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "9ede54197830a20ab2104855908fe439e1c817acc00e0f1b319bf8afd16e1552",
+          "size_bytes": 3994,
+          "present_on_disk": false,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "ems_trauma_response_plan.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "02fea4b4fc712f5404cefd98e02f0c87c6e9e3ec846af889f2a3945ef87d92e6",
+          "size_bytes": 3517,
+          "present_on_disk": false,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "set_medic_emergency_brief.md",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "40be3da5530dbb6c0f8bbee0612144245a5520e881b9847b7ff4929b0ec670f7",
+          "size_bytes": 1925,
+          "present_on_disk": false,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "ocio_aces_pipeline_manifest.json",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "169c9183a82f678c5d472679e46da4ca0f0cae701c31752a0e8d9fa0782768e8",
+          "size_bytes": 5575,
+          "present_on_disk": false,
+          "mime_type": "application/json"
+        },
+        {
+          "filename": "aces_pipeline_config.ocio",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "bce882330a3c784a313109dced7417a901ef06f445ce8fe413a87fcd2cf8fdd0",
+          "size_bytes": 2350,
+          "present_on_disk": false,
+          "mime_type": "text/plain"
+        },
+        {
+          "filename": "camera_spectral_metamerism_matrix.csv",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "69deea5dc724cd8976ec4b6fe6cacbe6b1984e225a352a2976c22cd6260c23d5",
+          "size_bytes": 4294,
+          "present_on_disk": false,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "ocio_color_pipeline_brief.md",
+          "vault_department": "03_Color_VFX_HDR",
+          "sha256_digest": "2fe5e80f8ed3c6b3297f2d489b0ce396549a63e876f7448491e7f188f7026dbb",
+          "size_bytes": 3587,
+          "present_on_disk": false,
+          "mime_type": "text/markdown"
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-dad59951 | SC01 | tier=studio_lto_perpetual | assets=290 | oxum=1012122.290 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-a01755cf | SC01 | tier=studio_lto_perpetual | assets=298 | oxum=1041101.298 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Midnight Soho to SEPHORA Flagship",
@@ -32313,7 +32821,7 @@
     },
     "master_prompt_ab": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "benchmark_version": "2.37.0",
+      "benchmark_version": "2.38.0",
       "total_variants_evaluated": 12,
       "mean_baseline_score": 90.11,
       "mean_winner_score": 96.16,
@@ -32653,7 +33161,7 @@
     },
     "master_script_supervisor": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_archetype": "luxury_fashion",
       "total_script_eighths": 4,
       "total_setups": 8,
@@ -33045,7 +33553,7 @@
     },
     "master_foley_me": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_archetype": "luxury_fashion",
       "total_foley_cues": 20,
       "me_compliant_scenes": 4,
@@ -33440,7 +33948,7 @@
     },
     "master_rights_claims": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_archetype": "luxury_fashion",
       "regulatory_body": "EU Green Claims / FTC / ARPP",
       "total_claims_count": 4,
@@ -33618,7 +34126,7 @@
     },
     "master_power_dmx": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_archetype": "luxury_fashion",
       "primary_power_source": "studio_grid_clean",
       "recommended_generator_kva": 10.0,
@@ -33982,7 +34490,7 @@
     },
     "master_vfx_turnover": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_key": "luxury_fashion",
       "default_handles_frames": 10,
       "shot_specs": [
@@ -34114,7 +34622,7 @@
     },
     "master_insurance_wrap": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_key": "luxury_fashion",
       "coi_policies": [
         {
@@ -34262,7 +34770,7 @@
       "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$61,877 | actual=$298,531 | var=-10.3% | status=UNDER_BUDGET]"
     },
     "master_editorial_conform": {
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_key": "luxury_fashion",
       "ad_id_root": "LUXF0720006H",
       "head_slate_tc": "00:59:50:00",
@@ -34456,7 +34964,7 @@
       ]
     },
     "master_brand_revision": {
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "revision_tag": "rev-01",
       "domain_key": "luxury_fashion",
       "brand_safety_score": 100.0,
@@ -34576,7 +35084,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "a104f30d8a6e2f66d3ef9512ab1476357fda3fd921f75e897a92550d560f85ee"
+      "rollback_snapshot_sha256": "948fddff35e9bbe2f739643288ef91f77bad093195b05cba0161a4fc4bacaaf3"
     },
     "master_dco_matrix": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
@@ -36981,7 +37489,7 @@
     },
     "master_storyboard_layers": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_archetype": "luxury_fashion",
       "storytelling_mode": "Mode B: Continuous Scene Extension Chain (Oner)",
       "image_model_ref": "gemini-3-pro-image",
@@ -37470,7 +37978,7 @@
     },
     "master_post_schedule_cpm": {
       "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
-      "manifest_version": "2.37.0",
+      "manifest_version": "2.38.0",
       "domain_archetype": "luxury_fashion",
       "storytelling_mode": "Mode B: Continuous Scene Extension Chain (Oner)",
       "shoot_wrap_iso": "2026-06-01T18:00:00Z",
@@ -40470,7 +40978,7 @@
       "max_noise_floor_dba": 25.54,
       "min_dialogue_snr_db": 40.87,
       "max_phase_delay_ms": 0.0,
-      "total_storage_gb": 0.2252,
+      "total_storage_gb": 1.1264,
       "sample_rate_hz": 48000,
       "all_rt60_cleared": true,
       "all_snr_cleared": true,
@@ -40524,12 +41032,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -40581,12 +41089,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -40638,12 +41146,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -40695,12 +41203,12 @@
             "recorder_format": "bwf_48k_24bit",
             "sample_rate_hz": 48000,
             "bit_depth": 24,
-            "iso_track_count": 6,
-            "wireless_lav_channels": 3,
+            "iso_track_count": 30,
+            "wireless_lav_channels": 28,
             "scene_duration_sec": 10.0,
             "room_tone_duration_sec": 60.0,
-            "storage_rate_mb_per_min": 49.44,
-            "estimated_roll_storage_gb": 0.0563,
+            "storage_rate_mb_per_min": 247.19,
+            "estimated_roll_storage_gb": 0.2816,
             "timecode_fps": 24.0
           },
           "clearance_status": "cleared",
@@ -40709,7 +41217,7 @@
           "prompt_token": "[PRODUCTION_SOUND: S04 | RT60=0.50s | DR=+17.6dB | Noise=25.5dBA | SNR=40.9dB | Phase=0.00ms | CLEARED]"
         }
       ],
-      "prompt_token": "[PRODUCTION_SOUND: MANIFEST | RT60_max=0.50s | DR_min=+17.6dB | Noise_max=25.5dBA | SNR_min=40.9dB | Phase_max=0.00ms | Storage=0.23GB | CLEARED]"
+      "prompt_token": "[PRODUCTION_SOUND: MANIFEST | RT60_max=0.50s | DR_min=+17.6dB | Noise_max=25.5dBA | SNR_min=40.9dB | Phase_max=0.00ms | Storage=1.13GB | CLEARED]"
     },
     "master_content_security": {
       "content_security_token": "TPN-759A076673",
@@ -40764,9 +41272,9 @@
             "aes256_gcm_enabled": true,
             "fips_140_3_validated": true,
             "unauthenticated_public_link": false,
-            "total_onset_headcount": 32,
-            "nda_signed_count": 32,
-            "faraday_sealed_count": 32,
+            "total_onset_headcount": 11,
+            "nda_signed_count": 11,
+            "faraday_sealed_count": 11,
             "nda_seal_coverage_pct": 100.0,
             "tpn_compliance_score": 100.0
           },
@@ -40809,9 +41317,9 @@
             "aes256_gcm_enabled": true,
             "fips_140_3_validated": true,
             "unauthenticated_public_link": false,
-            "total_onset_headcount": 32,
-            "nda_signed_count": 32,
-            "faraday_sealed_count": 32,
+            "total_onset_headcount": 11,
+            "nda_signed_count": 11,
+            "faraday_sealed_count": 11,
             "nda_seal_coverage_pct": 100.0,
             "tpn_compliance_score": 100.0
           },
@@ -40854,9 +41362,9 @@
             "aes256_gcm_enabled": true,
             "fips_140_3_validated": true,
             "unauthenticated_public_link": false,
-            "total_onset_headcount": 32,
-            "nda_signed_count": 32,
-            "faraday_sealed_count": 32,
+            "total_onset_headcount": 11,
+            "nda_signed_count": 11,
+            "faraday_sealed_count": 11,
             "nda_seal_coverage_pct": 100.0,
             "tpn_compliance_score": 100.0
           },
@@ -40899,9 +41407,9 @@
             "aes256_gcm_enabled": true,
             "fips_140_3_validated": true,
             "unauthenticated_public_link": false,
-            "total_onset_headcount": 32,
-            "nda_signed_count": 32,
-            "faraday_sealed_count": 32,
+            "total_onset_headcount": 11,
+            "nda_signed_count": 11,
+            "faraday_sealed_count": 11,
             "nda_seal_coverage_pct": 100.0,
             "tpn_compliance_score": 100.0
           },
@@ -40912,6 +41420,468 @@
         }
       ],
       "prompt_token": "[CONTENT_SECURITY_MASTER: token=TPN-759A076673 scenes=4 tier=tier_3_prototype_vault min_tpn=100.0 min_gsd=2.82mm max_wm=1.33s max_vmaf=0.150 nda=100.0% status=cleared]"
+    },
+    "master_set_medic": {
+      "set_medic_token": "MED-FA5F3ABBF9",
+      "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
+      "domain_archetype": "luxury_fashion",
+      "storytelling_mode": "B",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "scene_title": "The Soho Approach",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        {
+          "scene_number": 2,
+          "scene_title": "The Store Transition",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        {
+          "scene_number": 3,
+          "scene_title": "The Product Flourish",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        },
+        {
+          "scene_number": 4,
+          "scene_title": "The Climactic Hero Lock",
+          "storytelling_mode": "B",
+          "thermal": {
+            "ambient_temp_c": 21.0,
+            "globe_temp_c": 22.5,
+            "relative_humidity_pct": 44.0,
+            "wind_speed_kmh": 3.0,
+            "is_outdoor": false,
+            "clothing_class": "cotton_standard",
+            "clothing_adjustment_c": 0.0,
+            "metabolic_load_w": 260.0,
+            "wbgt_raw_c": 16.35,
+            "wbgt_effective_c": 16.35,
+            "wind_chill_c": 21.0,
+            "work_rest_ratio_label": "Continuous (100% work)",
+            "hydration_liters_per_hr": 5.5,
+            "active_cooling_or_cover_set": false
+          },
+          "noise": {
+            "ambient_spl_dba": 74.0,
+            "peak_impulse_dbc": 96.0,
+            "exposure_hours": 8.0,
+            "hearing_protection_nrr_db": 0.0,
+            "double_protection_active": false,
+            "effective_spl_dba": 74.0,
+            "allowable_hours": 101.594,
+            "niosh_noise_dose_pct": 7.87
+          },
+          "ems": {
+            "crew_headcount": 11,
+            "assigned_medic_count": 1,
+            "medic_tier": "als_paramedic",
+            "als_ambulance_on_site": false,
+            "high_risk_activity": false,
+            "nearest_level1_trauma_center": "St. Mary Level-1 Trauma Center",
+            "trauma_eta_min": 9.0,
+            "aed_walk_distance_m": 35.0,
+            "trauma_kit_class": "ALS Trauma + Anaphylaxis + AED"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=als_paramedic | Status=CLEARED]"
+        }
+      ],
+      "max_wbgt_effective_c": 16.35,
+      "min_wind_chill_c": 21.0,
+      "max_niosh_noise_dose_pct": 7.87,
+      "max_peak_impulse_dbc": 96.0,
+      "max_trauma_eta_min": 9.0,
+      "total_hydration_liters_hr": 5.5,
+      "cleared": true,
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "violations": [],
+      "prompt_token": "[SET_MEDIC: WBGT=16.4C | WC=21.0C | Dose=7.9% | Peak=96.0dBC | EMS=9.0min | Tier=MASTER | Status=CLEARED]",
+      "summary": "Set Medic (B): 4 scenes | Max WBGT=16.4C | Min WC=21.0C | Max Dose=7.9% | Max Peak=96.0dBC | Max EMS ETA=9.0min | Hydration=5.50L/hr | Status=CLEARED"
+    },
+    "master_ocio_aces": {
+      "ocio_aces_token": "OCIO-585BD8A058",
+      "project_title": "SEPHORA: London Pulse (Continuous 40s Oner)",
+      "domain_archetype": "luxury_fashion",
+      "storytelling_mode": "B",
+      "ocio_profile_version": "2.4",
+      "aces_version": "2.0",
+      "working_space": "ACEScg",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "scene_title": "The Soho Approach",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+        },
+        {
+          "scene_number": 2,
+          "scene_title": "The Store Transition",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+        },
+        {
+          "scene_number": 3,
+          "scene_title": "The Product Flourish",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+        },
+        {
+          "scene_number": 4,
+          "scene_title": "The Climactic Hero Lock",
+          "storytelling_mode": "B",
+          "idt": {
+            "camera_space": "arri_logc4_awg4",
+            "matrix_3x3": [
+              [
+                0.8589,
+                0.1072,
+                0.0339
+              ],
+              [
+                0.0474,
+                0.9038,
+                0.0488
+              ],
+              [
+                0.0149,
+                0.0721,
+                0.913
+              ]
+            ],
+            "determinant": 0.700814,
+            "condition_number": 1.0182,
+            "white_point_neutrality_err": 0.0,
+            "working_space": "ACEScg"
+          },
+          "spectral": {
+            "key_cct_k": 5600.0,
+            "fill_cct_k": 5600.0,
+            "mixed_camera_vendors": false,
+            "matched_idt_lut_applied": true,
+            "ssi_base": 90.0,
+            "tlci_base": 96.0,
+            "ssi_effective": 90.0,
+            "tlci_effective": 96.0
+          },
+          "gamut": {
+            "peak_ap1_rgb": [
+              0.86,
+              0.68,
+              0.52
+            ],
+            "ap1_gamut_excursion_ratio": 0.3128,
+            "has_negative_ap1_channel": false,
+            "rgc_enabled": true,
+            "raw_passthrough_locked": false,
+            "codec_bit_depth": 12,
+            "is_half_float_exr": false,
+            "dynamic_range_stops": 15.0,
+            "cv_per_stop": 196.61,
+            "odt_display_target": "dci_p3_d65_48nit"
+          },
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+        }
+      ],
+      "min_ssi_effective": 90.0,
+      "min_tlci_effective": 96.0,
+      "max_idt_condition_number": 1.0182,
+      "max_ap1_gamut_excursion": 0.3128,
+      "min_cv_per_stop": 196.61,
+      "cleared": true,
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "violations": [],
+      "prompt_token": "[OCIO_ACES: IDT=ACES2.0 | Cond=1.02 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]",
+      "summary": "OCIO v2.4 / ACES 2.0 (B): 4 scenes | Min SSI=90.0 | Min TLCI=96.0 | Max Cond=1.02 | Max AP1 Exc=0.313 | Min CV/Stop=196.6 | Status=CLEARED"
     }
   },
   "storyboard_html_path": "artifacts/storyboard_preview.html",

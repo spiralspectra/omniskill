@@ -9567,8 +9567,12 @@ def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
     Automatically covers all Optional (default=None) master and scene manifests including
     ``master_high_speed_tabletop`` / ``scene.high_speed_tabletop_spec`` (PM-FEAT-071),
     ``master_video_village`` / ``scene.video_village_spec`` (PM-FEAT-072),
-    ``master_grip_crane`` / ``scene.grip_crane_spec`` (PM-FEAT-073), and
-    ``master_set_construction`` / ``scene.set_construction_spec`` (PM-FEAT-074).
+    ``master_grip_crane`` / ``scene.grip_crane_spec`` (PM-FEAT-073),
+    ``master_set_construction`` / ``scene.set_construction_spec`` (PM-FEAT-074),
+    ``master_production_sound`` / ``scene.production_sound_spec`` (PM-FEAT-075),
+    ``master_content_security`` / ``scene.content_security_spec`` (PM-FEAT-076),
+    ``master_set_medic`` / ``scene.set_medic_spec`` (PM-FEAT-077), and
+    ``master_ocio_aces`` / ``scene.ocio_aces_spec`` (PM-FEAT-078).
     """
     _otio_fields = {"master_otio_coherence", "otio_coherence_manifest", "otio_manifest"}
 
@@ -10427,6 +10431,205 @@ def hydrate_production_sound_and_content_security_specs(
     return bible
 
 
+def get_domain_set_medic_profile(
+    domain_archetype: Any = "general",
+    storytelling_mode: Any = "A",
+) -> Dict[str, Any]:
+    """Return 6-domain & Mode A/B calibrated profile for PM-FEAT-077 Set Medic & Occupational Physiology."""
+    from omni_director.tools.set_medic_health import (
+        _DEFAULT_DOMAIN_SET_MEDIC_PROFILES,
+        normalize_storytelling_mode,
+    )
+
+    if isinstance(domain_archetype, str) and domain_archetype.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(
+            domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+        )
+
+    mode_source = (
+        storytelling_mode
+        if storytelling_mode not in (None, "A")
+        else (
+            getattr(domain_archetype, "storytelling_mode", "A")
+            if hasattr(domain_archetype, "storytelling_mode")
+            else (storytelling_mode or "A")
+        )
+    )
+    eff_mode = normalize_storytelling_mode(mode_source)
+
+    prof = dict(
+        _DEFAULT_DOMAIN_SET_MEDIC_PROFILES.get(
+            resolved, _DEFAULT_DOMAIN_SET_MEDIC_PROFILES["tech_hardware"]
+        )
+    )
+    if eff_mode == "B":
+        # Mode B (continuous unbroken oner) enforces tighter WBGT (<=26C), noise dose (<=80%),
+        # and Level-1 Trauma ETA (<=12 min) physiology envelopes.
+        prof["ambient_temp_c"] = min(float(prof["ambient_temp_c"]), 21.5)
+        prof["globe_temp_c"] = min(float(prof["globe_temp_c"]), 23.0)
+        prof["trauma_eta_min"] = min(float(prof["trauma_eta_min"]), 10.0)
+        prof["aed_walk_distance_m"] = min(float(prof["aed_walk_distance_m"]), 35.0)
+        if float(prof["ambient_spl_dba"]) >= 80.0:
+            prof["hearing_protection_nrr_db"] = max(float(prof["hearing_protection_nrr_db"]), 30.0)
+    prof["storytelling_mode"] = eff_mode
+    return prof
+
+
+def get_domain_ocio_aces_profile(
+    domain_archetype: Any = "general",
+    storytelling_mode: Any = "A",
+) -> Dict[str, Any]:
+    """Return 6-domain & Mode A/B calibrated profile for PM-FEAT-078 OpenColorIO OCIO v2.4 ACES 2.0."""
+    from omni_director.tools.ocio_aces_pipeline import (
+        get_domain_ocio_aces_profile as _tool_get_domain_ocio_aces_profile,
+        normalize_storytelling_mode,
+    )
+
+    if isinstance(domain_archetype, str) and domain_archetype.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(
+            domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+        )
+
+    mode_source = (
+        storytelling_mode
+        if storytelling_mode not in (None, "A")
+        else (
+            getattr(domain_archetype, "storytelling_mode", "A")
+            if hasattr(domain_archetype, "storytelling_mode")
+            else (storytelling_mode or "A")
+        )
+    )
+    eff_mode = normalize_storytelling_mode(mode_source)
+
+    prof = _tool_get_domain_ocio_aces_profile(resolved)
+    if eff_mode == "B":
+        # Mode B (continuous unbroken oner) enforces tighter IDT conditioning (<=3.5), WP neutrality (<=0.005),
+        # spectral fidelity (SSI>=82, TLCI>=90), AP1 excursion (<=0.92), and >=128 CV/stop quantization.
+        key_k = float(prof["key_cct_k"])
+        fill_k = float(prof["fill_cct_k"])
+        if abs(key_k - fill_k) > 200.0:
+            prof["fill_cct_k"] = key_k - 200.0 if fill_k < key_k else key_k + 200.0
+        prof["ssi_base"] = max(float(prof["ssi_base"]), 90.0)
+        prof["tlci_base"] = max(float(prof["tlci_base"]), 96.0)
+        prof["rgc_enabled"] = True
+        prof["matched_idt_lut_applied"] = True
+        prof["codec_bit_depth"] = max(int(prof["codec_bit_depth"]), 12)
+    prof["storytelling_mode"] = eff_mode
+    return prof
+
+
+def hydrate_set_medic_and_ocio_aces_specs(
+    bible: Any,
+    domain: Optional[str] = None,
+    force: bool = False,
+    set_medic_profile: Any = None,
+    ocio_aces_profile: Any = None,
+) -> Any:
+    """Hydrate PM-FEAT-077 (master_set_medic / scene.set_medic_spec) and
+    PM-FEAT-078 (master_ocio_aces / scene.ocio_aces_spec) on a MasterProductionBible.
+    """
+    try:
+        from omni_director.tools.set_medic_health import compile_set_medic_manifest
+    except ImportError:
+        compile_set_medic_manifest = None
+    try:
+        from omni_director.tools.ocio_aces_pipeline import compile_ocio_aces_manifest
+    except ImportError:
+        compile_ocio_aces_manifest = None
+
+    domain_key = domain if domain is not None else bible
+    story_mode = getattr(bible, "storytelling_mode", "A")
+    scenes = list(getattr(bible, "scenes", None) or [])
+
+    resolved_sm = (
+        set_medic_profile
+        if set_medic_profile is not None
+        else get_domain_set_medic_profile(domain_key, storytelling_mode=story_mode)
+    )
+    resolved_ocio = (
+        ocio_aces_profile
+        if ocio_aces_profile is not None
+        else get_domain_ocio_aces_profile(domain_key, storytelling_mode=story_mode)
+    )
+
+    if not getattr(bible, "master_set_medic", None) or force:
+        try:
+            if force:
+                bible.master_set_medic = None
+                for sc in scenes:
+                    sc.set_medic_spec = None
+            has_existing_sm_scenes = any(
+                getattr(sc, "set_medic_spec", None) is not None for sc in scenes
+            )
+            sm_prof_arg = (
+                None
+                if (set_medic_profile is None and not force and has_existing_sm_scenes)
+                else resolved_sm
+            )
+            bible.master_set_medic = (
+                compile_set_medic_manifest(bible, domain_profile=sm_prof_arg)
+                if compile_set_medic_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_sm = getattr(bible, "master_set_medic", None)
+    sm_scenes = list(getattr(master_sm, "scenes", None) or []) if master_sm is not None else []
+    sm_by_num = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in sm_scenes}
+
+    if not getattr(bible, "master_ocio_aces", None) or force:
+        try:
+            if force:
+                bible.master_ocio_aces = None
+                for sc in scenes:
+                    sc.ocio_aces_spec = None
+            has_existing_ocio_scenes = any(
+                getattr(sc, "ocio_aces_spec", None) is not None for sc in scenes
+            )
+            ocio_prof_arg = (
+                None
+                if (ocio_aces_profile is None and not force and has_existing_ocio_scenes)
+                else resolved_ocio
+            )
+            bible.master_ocio_aces = (
+                compile_ocio_aces_manifest(bible, domain_profile=ocio_prof_arg)
+                if compile_ocio_aces_manifest
+                else None
+            )
+        except Exception:
+            pass
+
+    master_ocio = getattr(bible, "master_ocio_aces", None)
+    ocio_scenes = list(getattr(master_ocio, "scenes", None) or []) if master_ocio is not None else []
+    ocio_by_num = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in ocio_scenes}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "set_medic_spec", None)) and master_sm is not None:
+            matched_sm = sm_by_num.get(sc_idx)
+            if matched_sm is None and len(sm_scenes) >= idx:
+                matched_sm = sm_scenes[idx - 1]
+            if matched_sm is not None:
+                scene.set_medic_spec = (
+                    matched_sm.model_copy(deep=True) if hasattr(matched_sm, "model_copy") else matched_sm
+                )
+        if (force or not getattr(scene, "ocio_aces_spec", None)) and master_ocio is not None:
+            matched_ocio = ocio_by_num.get(sc_idx)
+            if matched_ocio is None and len(ocio_scenes) >= idx:
+                matched_ocio = ocio_scenes[idx - 1]
+            if matched_ocio is not None:
+                scene.ocio_aces_spec = (
+                    matched_ocio.model_copy(deep=True) if hasattr(matched_ocio, "model_copy") else matched_ocio
+                )
+
+    return bible
+
+
 def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductionBible:
     """Populate any unset master and per-scene technical specs using domain archetype calibrators."""
     _before_upstream_snap = _upstream_manifest_snapshot(bible)
@@ -10826,6 +11029,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     hydrate_high_speed_and_video_village_specs(bible)
     hydrate_grip_crane_and_set_construction_specs(bible)
     hydrate_production_sound_and_content_security_specs(bible)
+    hydrate_set_medic_and_ocio_aces_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)

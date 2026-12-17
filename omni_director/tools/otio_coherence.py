@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 35 production contract pairs without external runtime dependencies:
+coherence gate evaluating 37 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -37,6 +37,8 @@ coherence gate evaluating 35 production contract pairs without external runtime 
 33. Scenic Construction, Platform/Flat Loads, NFPA 701 Fire & Stage HVAC vs Power/DMX, Location Acoustics & Safety JSA (`set_construction_vs_power_hvac_safety`)
 34. Production Sound & On-Set Acoustics vs Stage HVAC, Wireless RF & Audio Turnover (`production_sound_vs_acoustics_hvac_rf`)
 35. MPA TPN Content Security & Watermarking vs Crew Access, Video Village & C2PA Provenance (`content_security_vs_tpn_crew_video_c2pa`)
+36. Set Medic & Occupational Physiology vs Meteorology, Stage Acoustics, Crew Staffing & High-Risk Stunt/Marine/Car EMS (`set_medic_vs_meteo_stage_crew_ems`)
+37. OpenColorIO OCIO v2.4 ACES 2.0 Pipeline vs Lighting CCT, VFX ACEScg EXR, HDR Mastering & Video Village Calibration (`ocio_aces_vs_lighting_vfx_hdr_village`)
 """
 
 from __future__ import annotations
@@ -238,6 +240,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_set_construction",
     "master_production_sound",
     "master_content_security",
+    "master_set_medic",
+    "master_ocio_aces",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -273,6 +277,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "set_construction_spec",
     "production_sound_spec",
     "content_security_spec",
+    "set_medic_spec",
+    "ocio_aces_spec",
     "otio_sync_token",
 )
 
@@ -518,7 +524,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 35 cross-department coherence pairs (`CHK-01` through `CHK-35`) and returns structured check findings."""
+    """Evaluates all 37 cross-department coherence pairs (`CHK-01` through `CHK-37`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -3857,6 +3863,415 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 36. SET_MEDIC_VS_METEO_STAGE_CREW_EMS (CHK-36-SET-MEDIC-WBGT-NOISE-EMS)
+    sm_m = getattr(bible, "master_set_medic", None)
+    sm_issues: List[str] = []
+    sm_measured = "not_configured"
+    sm_non_healable = False
+    if sm_m is not None:
+        from omni_director.schemas import MedicTierEnum, SetMedicClearanceEnum
+        from omni_director.tools.set_medic_health import (
+            CREW_PER_MEDIC_RATIO,
+            NON_HEALABLE_HOLD_CODES as _SM_HOLD_CODES,
+            _parse_strict_bool as _sm_bool,
+            evaluate_scene_set_medic,
+        )
+
+        sm_mode_str = "B" if _is_mode_b(bible) else "A"
+        sm_cleared = _sm_bool(getattr(sm_m, "cleared", True), default=True)
+        sm_m_status_val = str(
+            getattr(getattr(sm_m, "clearance_status", None), "value", getattr(sm_m, "clearance_status", "cleared")) or ""
+        ).upper()
+        if not sm_cleared:
+            sm_issues.append("master_set_medic.cleared is False")
+        if sm_m_status_val in _SM_HOLD_CODES:
+            sm_non_healable = True
+            sm_issues.append(f"master_set_medic.clearance_status={sm_m_status_val}")
+        elif sm_m_status_val and sm_m_status_val != "CLEARED":
+            sm_issues.append(f"master_set_medic.clearance_status={sm_m_status_val}")
+        for m_h in list(getattr(sm_m, "non_healable_holds", None) or []):
+            if str(m_h).strip().upper() in _SM_HOLD_CODES:
+                sm_non_healable = True
+                sm_issues.append(f"master_set_medic non-healable hold: {m_h}")
+
+        # Inspect BOTH master.scenes AND bible.scenes[*].set_medic_spec (never mask master-only tampering)
+        sm_entries: List[Tuple[int, Any]] = []
+        seen_sm_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(sm_m, "scenes", None) or []), 1):
+            if sp is not None and id(sp) not in seen_sm_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_number", idx), idx)
+                sm_entries.append((s_num if ok_sn else idx, sp))
+                seen_sm_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_sm = getattr(sc, "set_medic_spec", None)
+            if sc_sm is not None and id(sc_sm) not in seen_sm_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                sm_entries.append((s_num if ok_sn else idx, sc_sm))
+                seen_sm_ids.add(id(sc_sm))
+
+        met_m = getattr(bible, "master_meteorological_forecast", None)
+        sc_const_sm = getattr(bible, "master_set_construction", None)
+        crew_sm = getattr(bible, "master_crew_payroll_comms", None)
+        stunt_sm = getattr(bible, "master_stunt_sfx", None)
+        uw_sm = getattr(bible, "master_underwater_marine", None)
+        pcar_sm = getattr(bible, "master_picture_car", None)
+
+        # Extract cross-department meteorological extremes
+        met_max_ta: Optional[float] = None
+        met_min_ta: Optional[float] = None
+        met_max_rh: Optional[float] = None
+        met_max_wind_kmh = _extract_max_meteo_wind_gust(bible) * 3.6
+        if met_m is not None:
+            for m_sp in list(getattr(met_m, "scene_specs", None) or []):
+                mc = getattr(m_sp, "microclimate", None)
+                if mc is not None:
+                    ta_v, ok_ta = _v237_safe_float(getattr(mc, "ambient_temp_c", None), 0.0)
+                    if ok_ta:
+                        met_max_ta = ta_v if met_max_ta is None else max(met_max_ta, ta_v)
+                        met_min_ta = ta_v if met_min_ta is None else min(met_min_ta, ta_v)
+                    rh_v, ok_rh = _v237_safe_float(getattr(mc, "relative_humidity_pct", None), 0.0)
+                    if ok_rh:
+                        met_max_rh = rh_v if met_max_rh is None else max(met_max_rh, rh_v)
+
+        stage_noise_sm = 0.0
+        if sc_const_sm is not None:
+            sn_v, ok_snv = _v237_safe_float(getattr(sc_const_sm, "max_stage_noise_dba", None), 0.0)
+            if ok_snv and sn_v > 0.0:
+                stage_noise_sm = sn_v
+
+        crew_hc_sm = 0
+        if crew_sm is not None:
+            c_hc, ok_chc = _v237_safe_int(getattr(crew_sm, "headcount", getattr(crew_sm, "total_crew_count", None)), 0)
+            if ok_chc and c_hc > 0:
+                crew_hc_sm = c_hc
+
+        has_high_risk_dept = bool(
+            (stunt_sm is not None and bool(getattr(stunt_sm, "scene_stunts", None) or getattr(stunt_sm, "scene_specs", None)))
+            or (uw_sm is not None and float(getattr(uw_sm, "max_depth_m", 0.0) or 0.0) > 0.0)
+            or (pcar_sm is not None and float(getattr(pcar_sm, "max_convoy_speed_mps", 0.0) or 0.0) > 0.0)
+        )
+
+        if not sm_entries:
+            sm_issues.append("master_set_medic has zero scenes (fail-closed)")
+        else:
+            for s_idx, sp in sm_entries:
+                sp_rep = evaluate_scene_set_medic(sp.model_copy(deep=True), storytelling_mode=sm_mode_str)
+                if sp_rep["non_healable_holds"]:
+                    sm_non_healable = True
+                if not sp_rep["compliant"]:
+                    for v_msg in sp_rep["issues"]:
+                        if v_msg not in sm_issues:
+                            sm_issues.append(v_msg)
+
+                th = getattr(sp, "thermal", None)
+                ns = getattr(sp, "noise", None)
+                ems = getattr(sp, "ems", None)
+
+                # Cross-check meteorological ambient temp / RH / wind for outdoor sets
+                if th is not None and _sm_bool(getattr(th, "is_outdoor", False)):
+                    sm_ta, ok_sm_ta = _v237_safe_float(getattr(th, "ambient_temp_c", None), 20.0)
+                    sm_rh, ok_sm_rh = _v237_safe_float(getattr(th, "relative_humidity_pct", None), 45.0)
+                    sm_w, ok_sm_w = _v237_safe_float(getattr(th, "wind_speed_kmh", None), 0.0)
+                    if ok_sm_ta and met_max_ta is not None and met_max_ta >= 30.0 and met_max_ta > sm_ta + 4.0:
+                        sm_issues.append(
+                            f"Scene {s_idx} Set Medic outdoor Ta ({sm_ta:.1f}C) under-reports "
+                            f"meteorological forecast heat ({met_max_ta:.1f}C)"
+                        )
+                    if ok_sm_rh and met_max_ta is not None and met_max_ta >= 28.0 and met_max_rh is not None and met_max_rh > sm_rh + 25.0:
+                        sm_issues.append(
+                            f"Scene {s_idx} Set Medic outdoor RH ({sm_rh:.1f}%) under-reports "
+                            f"meteorological forecast humidity ({met_max_rh:.1f}%)"
+                        )
+                    if ok_sm_ta and met_min_ta is not None and met_min_ta <= 0.0 and met_min_ta < sm_ta - 5.0:
+                        sm_issues.append(
+                            f"Scene {s_idx} Set Medic outdoor Ta ({sm_ta:.1f}C) masks freezing "
+                            f"meteorological forecast ({met_min_ta:.1f}C)"
+                        )
+                    if ok_sm_w and met_min_ta is not None and met_min_ta <= 0.0 and met_max_wind_kmh > sm_w + 15.0:
+                        sm_issues.append(
+                            f"Scene {s_idx} Set Medic cold wind ({sm_w:.1f}km/h) under-reports "
+                            f"meteorological gust ({met_max_wind_kmh:.1f}km/h)"
+                        )
+
+                # Cross-check indoor stage acoustic floor against master_set_construction
+                if th is not None and ns is not None and not _sm_bool(getattr(th, "is_outdoor", False)):
+                    sm_spl, ok_spl = _v237_safe_float(getattr(ns, "ambient_spl_dba", None), 0.0)
+                    if ok_spl and stage_noise_sm >= 75.0 and stage_noise_sm > sm_spl + 5.0:
+                        sm_issues.append(
+                            f"Scene {s_idx} Set Medic indoor SPL ({sm_spl:.1f}dBA) under-reports "
+                            f"master_set_construction stage noise ({stage_noise_sm:.1f}dBA)"
+                        )
+
+                # Cross-check crew headcount & 1:50 medic staffing ratio against master_crew_payroll_comms
+                if ems is not None:
+                    ems_hc, ok_ehc = _v237_safe_int(getattr(ems, "crew_headcount", None), 0)
+                    ems_meds, ok_emeds = _v237_safe_int(getattr(ems, "assigned_medic_count", None), 0)
+                    if crew_hc_sm > 0:
+                        if not ok_ehc or ems_hc < crew_hc_sm:
+                            sm_issues.append(
+                                f"Scene {s_idx} Set Medic crew_headcount ({ems_hc}) under-reports "
+                                f"master_crew_payroll_comms headcount ({crew_hc_sm})"
+                            )
+                        req_m = max(1, math.ceil(max(crew_hc_sm, ems_hc) / float(CREW_PER_MEDIC_RATIO)))
+                        if not ok_emeds or ems_meds < req_m:
+                            sm_issues.append(
+                                f"Scene {s_idx} assigned medics ({ems_meds}) < required {req_m} "
+                                f"for {max(crew_hc_sm, ems_hc)} crew (1:50 ratio)"
+                            )
+                    # Cross-check high-risk ALS paramedic trigger against stunt/underwater/picture car
+                    tier_val = str(getattr(getattr(ems, "medic_tier", None), "value", getattr(ems, "medic_tier", "")) or "").lower()
+                    if (has_high_risk_dept or _sm_bool(getattr(ems, "high_risk_activity", False))) and tier_val == MedicTierEnum.EMT_BASIC.value:
+                        sm_non_healable = True
+                        sm_issues.append(
+                            f"Scene {s_idx} high-risk stunt/marine/picture-car activity prohibits EMT-Basic standby (EMS_TRAUMA_STANDBY_HOLD)"
+                        )
+
+            # Tamper detection
+            if sm_cleared and (sm_issues or sm_non_healable):
+                sm_issues.append("master_set_medic.cleared=True while failing scene or non-healable holds exist")
+
+        m_wbgt, _ = _v237_safe_float(getattr(sm_m, "max_wbgt_effective_c", 0.0), 0.0)
+        m_wc, _ = _v237_safe_float(getattr(sm_m, "min_wind_chill_c", 0.0), 0.0)
+        m_dose, _ = _v237_safe_float(getattr(sm_m, "max_niosh_noise_dose_pct", 0.0), 0.0)
+        m_eta, _ = _v237_safe_float(getattr(sm_m, "max_trauma_eta_min", 0.0), 0.0)
+        sm_measured = (
+            f"cleared={sm_cleared}, wbgt={m_wbgt:.1f}C, wc={m_wc:.1f}C, "
+            f"dose={m_dose:.1f}%, eta={m_eta:.1f}min"
+        )
+
+    sm_conflict = bool(sm_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-36-SET-MEDIC-WBGT-NOISE-EMS",
+            pair=CoherenceDomainPairEnum.SET_MEDIC_VS_METEO_STAGE_CREW_EMS,
+            status=CoherenceCheckStatusEnum.CONFLICT if sm_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_set_medic (PM-FEAT-077)",
+            target_spec="master_meteorological_forecast / master_set_construction / master_crew_payroll_comms / master_stunt_sfx",
+            delta_summary=(
+                "; ".join(sm_issues)
+                if sm_issues
+                else (
+                    "Set Medic WBGT thermal physiology, NIOSH 3-dB noise dosimetry, 1:50 medic staffing & ALS EMS readiness aligned across meteorology, stage, crew & stunt/marine/car"
+                    if sm_m
+                    else "No set medic manifest"
+                )
+            ),
+            measured_value=sm_measured,
+            expected_bound=(
+                "cleared=True, Mode A (WBGT<=28.0C, WC>=-10.0C, Dose<=100%, ETA<=15m) / "
+                "Mode B (WBGT<=26.0C, WC>=-5.0C, Dose<=80%, ETA<=12m), Peak<=140dBC, AED<=90m, 1:50 medic ratio, ALS on high-risk"
+            ),
+            auto_reconcilable=not sm_non_healable,
+            remediation_action=(
+                "Halt production until non-healable physiological/EMS stop-work hold resolved (WBGT>32.2C, WindChill<-27C, Peak>140dBC, or ALS Trauma ETA>20m/EMT-Basic on high-risk)"
+                if sm_non_healable
+                else (
+                    "Sync crew headcount & 1:50 medic staffing, upgrade NRR 33 dB hearing protection, relocate AED within 90m, and align meteorological/stage telemetry"
+                    if sm_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
+    # 37. OCIO_ACES_VS_LIGHTING_VFX_HDR_VILLAGE (CHK-37-OCIO-ACES-METAMERISM-VFX-HDR)
+    oc_m = getattr(bible, "master_ocio_aces", None)
+    oc_issues: List[str] = []
+    oc_measured = "not_configured"
+    oc_non_healable = False
+    if oc_m is not None:
+        from omni_director.schemas import OdtDisplayTargetEnum
+        from omni_director.tools.ocio_aces_pipeline import (
+            NON_HEALABLE_HOLD_CODES as _OCIO_HOLD_CODES,
+            _parse_strict_bool as _oc_bool,
+            evaluate_scene_ocio_aces,
+        )
+
+        oc_mode_str = "B" if _is_mode_b(bible) else "A"
+        oc_cleared = _oc_bool(getattr(oc_m, "cleared", True), default=True)
+        oc_m_status_val = str(
+            getattr(getattr(oc_m, "clearance_status", None), "value", getattr(oc_m, "clearance_status", "cleared")) or ""
+        ).upper()
+        if not oc_cleared:
+            oc_issues.append("master_ocio_aces.cleared is False")
+        if oc_m_status_val in _OCIO_HOLD_CODES:
+            oc_non_healable = True
+            oc_issues.append(f"master_ocio_aces.clearance_status={oc_m_status_val}")
+        elif oc_m_status_val and oc_m_status_val != "CLEARED":
+            oc_issues.append(f"master_ocio_aces.clearance_status={oc_m_status_val}")
+        for m_h in list(getattr(oc_m, "non_healable_holds", None) or []):
+            if str(m_h).strip().upper() in _OCIO_HOLD_CODES:
+                oc_non_healable = True
+                oc_issues.append(f"master_ocio_aces non-healable hold: {m_h}")
+
+        # Inspect BOTH master.scenes AND bible.scenes[*].ocio_aces_spec (never mask master-only tampering)
+        oc_entries: List[Tuple[int, Any]] = []
+        seen_oc_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(oc_m, "scenes", None) or []), 1):
+            if sp is not None and id(sp) not in seen_oc_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_number", idx), idx)
+                oc_entries.append((s_num if ok_sn else idx, sp))
+                seen_oc_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_oc = getattr(sc, "ocio_aces_spec", None)
+            if sc_oc is not None and id(sc_oc) not in seen_oc_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                oc_entries.append((s_num if ok_sn else idx, sc_oc))
+                seen_oc_ids.add(id(sc_oc))
+
+        light_m = getattr(bible, "master_lighting_rig", None)
+        vfx_m = getattr(bible, "master_vfx_turnover", None)
+        hdr_m = getattr(bible, "master_hdr_spec", None)
+        vv_oc = getattr(bible, "master_video_village", None)
+
+        # Extract lighting rig key/fill CCT spread
+        rig_key_cct: Optional[float] = None
+        rig_fill_cct: Optional[float] = None
+        if light_m is not None:
+            for fx in list(getattr(light_m, "fixtures", None) or []):
+                role_s = str(getattr(getattr(fx, "role", None), "value", getattr(fx, "role", "")) or "").lower()
+                cct_v, ok_cct = _v237_safe_float(getattr(fx, "cct_kelvin", None), 0.0)
+                if ok_cct and cct_v > 0.0:
+                    if "key" in role_s and rig_key_cct is None:
+                        rig_key_cct = cct_v
+                    elif "fill" in role_s and rig_fill_cct is None:
+                        rig_fill_cct = cct_v
+        rig_cct_spread = abs(rig_key_cct - rig_fill_cct) if (rig_key_cct is not None and rig_fill_cct is not None) else 0.0
+
+        # Check VFX ACEScg 16-bit EXR expectation
+        vfx_expects_acescg = False
+        if vfx_m is not None:
+            for shot in list(getattr(vfx_m, "shot_specs", None) or []):
+                wcs = str(getattr(shot, "working_colorspace", "") or "").lower()
+                if "acescg" in wcs or "ap1" in wcs:
+                    vfx_expects_acescg = True
+                    break
+
+        # Check HDR mastering requirement
+        hdr_is_hdr_master = False
+        if hdr_m is not None:
+            tf_str = str(getattr(getattr(hdr_m, "transfer_function", None), "value", getattr(hdr_m, "transfer_function", "")) or "").lower()
+            peak_nits, ok_pn = _v237_safe_float(
+                getattr(getattr(hdr_m, "mastering_display", None), "peak_luminance_nits", None), 0.0
+            )
+            if ("2084" in tf_str or "pq" in tf_str or "hlg" in tf_str) and (not ok_pn or peak_nits >= 600.0):
+                hdr_is_hdr_master = True
+
+        if not oc_entries:
+            oc_issues.append("master_ocio_aces has zero scenes (fail-closed)")
+        else:
+            ws_master = str(getattr(oc_m, "working_space", "") or "")
+            if vfx_expects_acescg and ws_master.strip().lower() != "acescg":
+                oc_issues.append(
+                    f"master_ocio_aces.working_space='{ws_master}' mismatches master_vfx_turnover ACEScg working space"
+                )
+            for s_idx, sp in oc_entries:
+                sp_rep = evaluate_scene_ocio_aces(sp.model_copy(deep=True), storytelling_mode=oc_mode_str)
+                if sp_rep["non_healable_holds"]:
+                    oc_non_healable = True
+                if not sp_rep["compliant"]:
+                    for v_msg in sp_rep["issues"]:
+                        if v_msg not in oc_issues:
+                            oc_issues.append(v_msg)
+
+                idt_sp = getattr(sp, "idt", None)
+                spec_sp = getattr(sp, "spectral", None)
+                gam_sp = getattr(sp, "gamut", None)
+
+                # Cross-check VFX ACEScg working-space & bit-depth parity
+                if vfx_expects_acescg and idt_sp is not None:
+                    sc_ws = str(getattr(idt_sp, "working_space", "") or "")
+                    if sc_ws.strip().lower() != "acescg":
+                        oc_issues.append(
+                            f"Scene {s_idx} OCIO working_space='{sc_ws}' mismatches VFX turnover ACEScg EXR pipeline"
+                        )
+                if vfx_expects_acescg and gam_sp is not None:
+                    bd_v, ok_bd = _v237_safe_int(getattr(gam_sp, "codec_bit_depth", None), 0)
+                    if ok_bd and bd_v < 10:
+                        oc_issues.append(
+                            f"Scene {s_idx} codec bit-depth ({bd_v}-bit) insufficient for ACEScg VFX EXR turnover"
+                        )
+
+                # Cross-check lighting rig key/fill CCT spread
+                if spec_sp is not None and rig_cct_spread > 0.0:
+                    ok_k, ok_f = False, False
+                    sk_k, ok_k = _v237_safe_float(getattr(spec_sp, "key_cct_k", None), 5600.0)
+                    sf_k, ok_f = _v237_safe_float(getattr(spec_sp, "fill_cct_k", None), 5600.0)
+                    if ok_k and ok_f and rig_cct_spread > abs(sk_k - sf_k) + 1500.0:
+                        oc_issues.append(
+                            f"Scene {s_idx} OCIO CCT spread ({abs(sk_k - sf_k):.0f}K) under-reports "
+                            f"master_lighting_rig key/fill spread ({rig_cct_spread:.0f}K)"
+                        )
+
+                # Cross-check HDR mastering display target parity
+                if hdr_is_hdr_master and gam_sp is not None:
+                    odt_val = str(
+                        getattr(getattr(gam_sp, "odt_display_target", None), "value", getattr(gam_sp, "odt_display_target", ""))
+                        or ""
+                    ).lower()
+                    if odt_val == OdtDisplayTargetEnum.REC709_100NIT.value:
+                        oc_issues.append(
+                            f"Scene {s_idx} OCIO ODT '{odt_val}' downgrades HDR master_hdr_spec to SDR Rec.709"
+                        )
+
+            # Cross-check video village reference monitor calibration
+            if vv_oc is not None:
+                vv_clr = _oc_bool(getattr(vv_oc, "video_village_cleared", True), default=True)
+                vv_de, ok_de = _v237_safe_float(getattr(vv_oc, "max_monitor_delta_e", None), 0.0)
+                if not vv_clr or (ok_de and vv_de > 2.0 + 1e-6):
+                    oc_issues.append(
+                        f"master_video_village reference monitor calibration drift (cleared={vv_clr}, max_delta_e={vv_de:.2f}) compromises OCIO ODT review"
+                    )
+
+            # Tamper detection
+            if oc_cleared and (oc_issues or oc_non_healable):
+                oc_issues.append("master_ocio_aces.cleared=True while failing scene or non-healable holds exist")
+
+        m_ssi, _ = _v237_safe_float(getattr(oc_m, "min_ssi_effective", 0.0), 0.0)
+        m_tlci, _ = _v237_safe_float(getattr(oc_m, "min_tlci_effective", 0.0), 0.0)
+        m_cond, _ = _v237_safe_float(getattr(oc_m, "max_idt_condition_number", 0.0), 0.0)
+        m_exc, _ = _v237_safe_float(getattr(oc_m, "max_ap1_gamut_excursion", 0.0), 0.0)
+        m_cv, _ = _v237_safe_float(getattr(oc_m, "min_cv_per_stop", 0.0), 0.0)
+        oc_measured = (
+            f"cleared={oc_cleared}, cond={m_cond:.2f}, ssi={m_ssi:.1f}, "
+            f"tlci={m_tlci:.1f}, ap1={m_exc:.3f}, cv={m_cv:.1f}"
+        )
+
+    oc_conflict = bool(oc_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-37-OCIO-ACES-METAMERISM-VFX-HDR",
+            pair=CoherenceDomainPairEnum.OCIO_ACES_VS_LIGHTING_VFX_HDR_VILLAGE,
+            status=CoherenceCheckStatusEnum.CONFLICT if oc_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_ocio_aces (PM-FEAT-078)",
+            target_spec="master_lighting_rig / master_vfx_turnover / master_hdr_spec / master_video_village",
+            delta_summary=(
+                "; ".join(oc_issues)
+                if oc_issues
+                else (
+                    "OpenColorIO v2.4 ACES 2.0 IDT conditioning, spectral SSI/TLCI, AP1 RGC & CV/stop aligned with lighting CCT, VFX ACEScg EXR, HDR ODT & video village monitors"
+                    if oc_m
+                    else "No OCIO ACES manifest"
+                )
+            ),
+            measured_value=oc_measured,
+            expected_bound=(
+                "cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / "
+                "Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0"
+            ),
+            auto_reconcilable=not oc_non_healable,
+            remediation_action=(
+                "Halt color turnover until non-healable OCIO/ACES hold resolved (singular 3x3 IDT |det|<0.05, SSI<60/TLCI<70, AP1 clip/raw-locked, or <=8-bit quantization)"
+                if oc_non_healable
+                else (
+                    "Enable ACES 2.0 RGC LMT, apply matched cross-vendor IDT LUT, align ACEScg working space & HDR ODT target, and verify reference monitor dE<=2.0"
+                    if oc_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
     return checks
 
 
@@ -6018,6 +6433,426 @@ def reconcile_cross_department_conflicts(
                         reconciled.scenes[idx].content_security_spec = sc_sp
         except Exception:
             pass
+
+    # 36. Reconcile SET_MEDIC_VS_METEO_STAGE_CREW_EMS (PM-FEAT-077)
+    # NEVER overrides HEAT_STROKE_STOP_WORK_HOLD, HYPOTHERMIA_FROSTBITE_HOLD, ACOUSTIC_TRAUMA_IMPULSE_HOLD, or EMS_TRAUMA_STANDBY_HOLD!
+    sm_manifest = getattr(reconciled, "master_set_medic", None)
+    if sm_manifest is not None:
+        from omni_director.schemas import MedicTierEnum, SetMedicClearanceEnum
+        from omni_director.tools.set_medic_health import (
+            CREW_PER_MEDIC_RATIO,
+            NON_HEALABLE_HOLD_CODES as _SM_REC_HOLDS,
+            _parse_strict_bool as _sm_rec_bool,
+            evaluate_scene_set_medic,
+            heal_set_medic_manifest,
+            validate_set_medic_manifest,
+        )
+
+        _sm_rec_mode = "B" if _rec_mode_b else "A"
+        crew_rec_sm = getattr(reconciled, "master_crew_payroll_comms", None)
+        crew_hc_rec, ok_crew_hc = _v237_safe_int(
+            getattr(crew_rec_sm, "headcount", getattr(crew_rec_sm, "total_crew_count", None)) if crew_rec_sm else None,
+            0,
+        )
+
+        # Extract cross-department meteorological, stage acoustic, and high-risk triggers for reconciliation
+        met_rec_sm = getattr(reconciled, "master_meteorological_forecast", None)
+        met_max_ta_rec: Optional[float] = None
+        met_min_ta_rec: Optional[float] = None
+        met_max_rh_rec: Optional[float] = None
+        met_max_wind_kmh_rec = _extract_max_meteo_wind_gust(reconciled) * 3.6
+        if met_rec_sm is not None:
+            for m_sp in list(getattr(met_rec_sm, "scene_specs", None) or []):
+                mc = getattr(m_sp, "microclimate", None)
+                if mc is not None:
+                    ta_v, ok_ta = _v237_safe_float(getattr(mc, "ambient_temp_c", None), 0.0)
+                    if ok_ta:
+                        met_max_ta_rec = ta_v if met_max_ta_rec is None else max(met_max_ta_rec, ta_v)
+                        met_min_ta_rec = ta_v if met_min_ta_rec is None else min(met_min_ta_rec, ta_v)
+                    rh_v, ok_rh = _v237_safe_float(getattr(mc, "relative_humidity_pct", None), 0.0)
+                    if ok_rh:
+                        met_max_rh_rec = rh_v if met_max_rh_rec is None else max(met_max_rh_rec, rh_v)
+
+        sc_const_rec_sm = getattr(reconciled, "master_set_construction", None)
+        stage_noise_rec_sm = 0.0
+        if sc_const_rec_sm is not None:
+            sn_v, ok_snv = _v237_safe_float(getattr(sc_const_rec_sm, "max_stage_noise_dba", None), 0.0)
+            if ok_snv and sn_v > 0.0:
+                stage_noise_rec_sm = sn_v
+
+        stunt_rec_sm = getattr(reconciled, "master_stunt_sfx", None)
+        uw_rec_sm = getattr(reconciled, "master_underwater_marine", None)
+        pcar_rec_sm = getattr(reconciled, "master_picture_car", None)
+        has_high_risk_rec = bool(
+            (stunt_rec_sm is not None and bool(getattr(stunt_rec_sm, "scene_stunts", None) or getattr(stunt_rec_sm, "scene_specs", None)))
+            or (uw_rec_sm is not None and float(getattr(uw_rec_sm, "max_depth_m", 0.0) or 0.0) > 0.0)
+            or (pcar_rec_sm is not None and float(getattr(pcar_rec_sm, "max_convoy_speed_mps", 0.0) or 0.0) > 0.0)
+        )
+
+        def _extract_sm_holds(spec_obj: Any) -> List[str]:
+            found: List[str] = []
+            if spec_obj is None:
+                return found
+            rep_s = evaluate_scene_set_medic(spec_obj.model_copy(deep=True), storytelling_mode=_sm_rec_mode)
+            for h_c in list(rep_s.get("non_healable_holds") or []):
+                if h_c in _SM_REC_HOLDS and h_c not in found:
+                    found.append(h_c)
+            for h_c in list(getattr(spec_obj, "non_healable_holds", None) or []):
+                h_u = str(h_c).strip().upper()
+                if h_u in _SM_REC_HOLDS and h_u not in found:
+                    found.append(h_u)
+            st_u = str(getattr(getattr(spec_obj, "clearance_status", None), "value", getattr(spec_obj, "clearance_status", "")) or "").strip().upper()
+            if st_u in _SM_REC_HOLDS and st_u not in found:
+                found.append(st_u)
+            ems_chk = getattr(spec_obj, "ems", None)
+            if ems_chk is not None:
+                tier_u = str(getattr(getattr(ems_chk, "medic_tier", None), "value", getattr(ems_chk, "medic_tier", "")) or "").lower()
+                if (has_high_risk_rec or _sm_rec_bool(getattr(ems_chk, "high_risk_activity", False))) and tier_u == MedicTierEnum.EMT_BASIC.value:
+                    if "EMS_TRAUMA_STANDBY_HOLD" not in found:
+                        found.append("EMS_TRAUMA_STANDBY_HOLD")
+            return found
+
+        sm_master_scenes = list(getattr(sm_manifest, "scenes", None) or [])
+        sm_master_by_num: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(sm_master_scenes, 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_number", idx), idx)
+            sm_master_by_num[s_num if ok_sn else idx] = m_sp
+
+        # Capture union of true raw-physics non-healable holds across BOTH master.scenes and bible.scenes[*].set_medic_spec,
+        # keyed by BOTH positional index AND scene_number, and preserve master-only scenes not in bible.scenes.
+        sm_orig_holds_by_pos: Dict[int, List[str]] = {}
+        sm_orig_holds_by_num: Dict[int, List[str]] = {}
+        consumed_master_sm_ids: set[int] = set()
+        reconciled_sm_scenes: List[Any] = []
+        sm_scene_links: List[Optional[Any]] = []
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_spec_raw = getattr(sc_r, "set_medic_spec", None)
+            sc_spec_num = None
+            if sc_spec_raw is not None:
+                sn_v, ok_snv = _v237_safe_int(getattr(sc_spec_raw, "scene_number", None), sc_key)
+                if ok_snv:
+                    sc_spec_num = sn_v
+            m_sm_ref = sm_master_by_num.get(sc_key) or (sm_master_by_num.get(sc_spec_num) if sc_spec_num is not None else None)
+            if m_sm_ref is not None:
+                consumed_master_sm_ids.add(id(m_sm_ref))
+
+            # Evaluate BOTH independently BEFORE merging and union all non-healable holds!
+            m_holds = _extract_sm_holds(m_sm_ref)
+            sc_holds = _extract_sm_holds(sc_spec_raw)
+            holds_union: List[str] = []
+            for h_c in m_holds + sc_holds:
+                if h_c not in holds_union:
+                    holds_union.append(h_c)
+
+            if m_sm_ref is not None and m_holds and not sc_holds:
+                sc_sm = m_sm_ref.model_copy(deep=True)
+            elif sc_spec_raw is not None:
+                sc_sm = sc_spec_raw.model_copy(deep=True)
+            elif m_sm_ref is not None:
+                sc_sm = m_sm_ref.model_copy(deep=True)
+            else:
+                continue
+
+            pos_i = len(reconciled_sm_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(sc_sm, "scene_number", sc_key), sc_key)
+            eff_num = eff_num if ok_en else sc_key
+            sm_orig_holds_by_pos[pos_i] = list(holds_union)
+            sm_orig_holds_by_num[eff_num] = list(set(sm_orig_holds_by_num.get(eff_num, []) + holds_union))
+
+            # Healable cross-department sync (only healable fields; NEVER mask non-healable holds)
+            ems_obj = getattr(sc_sm, "ems", None)
+            if ems_obj is not None and ok_crew_hc and crew_hc_rec > 0:
+                if int(getattr(ems_obj, "crew_headcount", 0) or 0) < crew_hc_rec:
+                    ems_obj.crew_headcount = crew_hc_rec
+                req_med = max(1, math.ceil(int(ems_obj.crew_headcount) / float(CREW_PER_MEDIC_RATIO)))
+                if int(getattr(ems_obj, "assigned_medic_count", 0) or 0) < req_med:
+                    ems_obj.assigned_medic_count = req_med
+
+            if not holds_union:
+                th_obj = getattr(sc_sm, "thermal", None)
+                ns_obj = getattr(sc_sm, "noise", None)
+                if th_obj is not None and _sm_rec_bool(getattr(th_obj, "is_outdoor", False)):
+                    sm_ta, ok_sm_ta = _v237_safe_float(getattr(th_obj, "ambient_temp_c", None), 20.0)
+                    sm_rh, ok_sm_rh = _v237_safe_float(getattr(th_obj, "relative_humidity_pct", None), 45.0)
+                    sm_w, ok_sm_w = _v237_safe_float(getattr(th_obj, "wind_speed_kmh", None), 0.0)
+                    if ok_sm_ta and met_max_ta_rec is not None and met_max_ta_rec >= 30.0 and met_max_ta_rec > sm_ta + 4.0:
+                        th_obj.ambient_temp_c = round(met_max_ta_rec, 1)
+                        if float(getattr(th_obj, "globe_temp_c", 0.0) or 0.0) < th_obj.ambient_temp_c:
+                            th_obj.globe_temp_c = round(th_obj.ambient_temp_c + 1.0, 1)
+                    if ok_sm_rh and met_max_ta_rec is not None and met_max_ta_rec >= 28.0 and met_max_rh_rec is not None and met_max_rh_rec > sm_rh + 25.0:
+                        th_obj.relative_humidity_pct = round(min(100.0, met_max_rh_rec), 1)
+                    if ok_sm_ta and met_min_ta_rec is not None and met_min_ta_rec <= 0.0 and met_min_ta_rec < sm_ta - 5.0:
+                        th_obj.ambient_temp_c = round(met_min_ta_rec, 1)
+                        th_obj.globe_temp_c = round(min(float(getattr(th_obj, "globe_temp_c", met_min_ta_rec)), met_min_ta_rec), 1)
+                    if ok_sm_w and met_min_ta_rec is not None and met_min_ta_rec <= 0.0 and met_max_wind_kmh_rec > sm_w + 15.0:
+                        th_obj.wind_speed_kmh = round(met_max_wind_kmh_rec, 1)
+                if th_obj is not None and ns_obj is not None and not _sm_rec_bool(getattr(th_obj, "is_outdoor", False)):
+                    sm_spl, ok_spl = _v237_safe_float(getattr(ns_obj, "ambient_spl_dba", None), 0.0)
+                    if ok_spl and stage_noise_rec_sm >= 75.0 and stage_noise_rec_sm > sm_spl + 5.0:
+                        ns_obj.ambient_spl_dba = round(stage_noise_rec_sm, 1)
+
+            reconciled_sm_scenes.append(sc_sm)
+            sm_scene_links.append(sc_r)
+
+        # Preserve EVERY master-only scene whose scene_number is NOT present in bible.scenes (never drop held master scenes!)
+        for idx, m_sp in enumerate(sm_master_scenes, 1):
+            if m_sp is None or id(m_sp) in consumed_master_sm_ids:
+                continue
+            m_holds = _extract_sm_holds(m_sp)
+            m_copy = m_sp.model_copy(deep=True)
+            pos_i = len(reconciled_sm_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(m_copy, "scene_number", idx), idx)
+            eff_num = eff_num if ok_en else idx
+            sm_orig_holds_by_pos[pos_i] = list(m_holds)
+            sm_orig_holds_by_num[eff_num] = list(set(sm_orig_holds_by_num.get(eff_num, []) + m_holds))
+            reconciled_sm_scenes.append(m_copy)
+            sm_scene_links.append(None)
+
+        if reconciled_sm_scenes:
+            sm_manifest_copy = sm_manifest.model_copy(deep=True)
+            sm_manifest_copy.scenes = reconciled_sm_scenes
+            sm_healed = heal_set_medic_manifest(sm_manifest_copy, storytelling_mode=_sm_rec_mode)
+            validate_set_medic_manifest(sm_healed, storytelling_mode=_sm_rec_mode)
+
+            # Hard invariant: strictly preserve union of original non-healable holds keyed by BOTH position AND scene_number
+            for pos_i, sp_h in enumerate(list(getattr(sm_healed, "scenes", None) or [])):
+                s_k, ok_sk = _v237_safe_int(getattr(sp_h, "scene_number", pos_i + 1), pos_i + 1)
+                orig_h: List[str] = []
+                for h_c in sm_orig_holds_by_pos.get(pos_i, []) + (sm_orig_holds_by_num.get(s_k, []) if ok_sk else []):
+                    if h_c not in orig_h:
+                        orig_h.append(h_c)
+                for h_c in orig_h:
+                    if h_c not in sp_h.non_healable_holds:
+                        sp_h.non_healable_holds.append(h_c)
+                    if h_c not in sm_healed.non_healable_holds:
+                        sm_healed.non_healable_holds.append(h_c)
+                if orig_h and sp_h.clearance_status == SetMedicClearanceEnum.CLEARED:
+                    sp_h.clearance_status = SetMedicClearanceEnum(orig_h[0].lower())
+                if pos_i < len(sm_scene_links) and sm_scene_links[pos_i] is not None:
+                    sm_scene_links[pos_i].set_medic_spec = sp_h
+            if sm_healed.non_healable_holds:
+                sm_healed.cleared = False
+                if sm_healed.clearance_status == SetMedicClearanceEnum.CLEARED:
+                    sm_healed.clearance_status = SetMedicClearanceEnum(sm_healed.non_healable_holds[0].lower())
+
+            reconciled.master_set_medic = sm_healed
+
+    # 37. Reconcile OCIO_ACES_VS_LIGHTING_VFX_HDR_VILLAGE (PM-FEAT-078)
+    # NEVER overrides OCIO_SINGULAR_IDT_MATRIX_HOLD, SPECTRAL_METAMERISM_HOLD, AP1_GAMUT_CLIP_HOLD, or BIT_DEPTH_QUANTIZATION_HOLD!
+    oc_manifest = getattr(reconciled, "master_ocio_aces", None)
+    if oc_manifest is not None:
+        from omni_director.schemas import OcioClearanceStatusEnum, OdtDisplayTargetEnum
+        from omni_director.tools.ocio_aces_pipeline import (
+            NON_HEALABLE_HOLD_CODES as _OCIO_REC_HOLDS,
+            _parse_strict_bool as _oc_rec_bool,
+            evaluate_scene_ocio_aces,
+            heal_ocio_aces_manifest,
+            validate_ocio_aces_manifest,
+        )
+
+        _oc_rec_mode = "B" if _rec_mode_b else "A"
+        vfx_rec_oc = getattr(reconciled, "master_vfx_turnover", None)
+        vfx_wants_acescg = False
+        if vfx_rec_oc is not None:
+            for sh in list(getattr(vfx_rec_oc, "shot_specs", None) or []):
+                wcs = str(getattr(sh, "working_colorspace", "") or "").lower()
+                if "acescg" in wcs or "ap1" in wcs:
+                    vfx_wants_acescg = True
+                    break
+
+        hdr_rec_oc = getattr(reconciled, "master_hdr_spec", None)
+        hdr_wants_pq_or_hlg = False
+        hdr_default_odt = OdtDisplayTargetEnum.REC2020_PQ_1000NIT
+        if hdr_rec_oc is not None:
+            tf_s = str(getattr(getattr(hdr_rec_oc, "transfer_function", None), "value", getattr(hdr_rec_oc, "transfer_function", "")) or "").lower()
+            peak_nits_rec, ok_pn_rec = _v237_safe_float(
+                getattr(getattr(hdr_rec_oc, "mastering_display", None), "peak_luminance_nits", None), 0.0
+            )
+            if "hlg" in tf_s and (not ok_pn_rec or peak_nits_rec >= 600.0):
+                hdr_wants_pq_or_hlg = True
+                hdr_default_odt = OdtDisplayTargetEnum.REC2020_HLG_1000NIT
+            elif ("2084" in tf_s or "pq" in tf_s) and (not ok_pn_rec or peak_nits_rec >= 600.0):
+                hdr_wants_pq_or_hlg = True
+                hdr_default_odt = OdtDisplayTargetEnum.REC2020_PQ_1000NIT
+
+        # Extract lighting rig key/fill CCT spread for healable metamerism sync
+        light_rec_oc = getattr(reconciled, "master_lighting_rig", None)
+        rig_key_cct_rec: Optional[float] = None
+        rig_fill_cct_rec: Optional[float] = None
+        if light_rec_oc is not None:
+            for fx in list(getattr(light_rec_oc, "fixtures", None) or []):
+                role_s = str(getattr(getattr(fx, "role", None), "value", getattr(fx, "role", "")) or "").lower()
+                cct_v, ok_cct = _v237_safe_float(getattr(fx, "cct_kelvin", None), 0.0)
+                if ok_cct and cct_v > 0.0:
+                    if "key" in role_s and rig_key_cct_rec is None:
+                        rig_key_cct_rec = cct_v
+                    elif "fill" in role_s and rig_fill_cct_rec is None:
+                        rig_fill_cct_rec = cct_v
+        rig_cct_spread_rec = (
+            abs(rig_key_cct_rec - rig_fill_cct_rec)
+            if (rig_key_cct_rec is not None and rig_fill_cct_rec is not None)
+            else 0.0
+        )
+
+        # Reconcile video village reference monitor calibration drift (when no PTP lock hold exists)
+        vv_rec_oc = getattr(reconciled, "master_video_village", None)
+        if vv_rec_oc is not None:
+            vv_has_ptp_hold = any(
+                bool(getattr(sp_vv, "ptp_st2059_required", False)) and not bool(getattr(sp_vv, "ptp_st2059_locked", True))
+                for sp_vv in list(getattr(vv_rec_oc, "scene_specs", None) or [])
+            )
+            vv_de_rec, ok_vv_de = _v237_safe_float(getattr(vv_rec_oc, "max_monitor_delta_e", None), 0.0)
+            if not vv_has_ptp_hold and (not _oc_rec_bool(getattr(vv_rec_oc, "video_village_cleared", True), default=True) or (ok_vv_de and vv_de_rec > 2.0)):
+                for sp_vv in list(getattr(vv_rec_oc, "scene_specs", None) or []):
+                    for mon_vv in list(getattr(sp_vv, "monitors", None) or []):
+                        if float(getattr(mon_vv, "delta_e_2000", 0.0) or 0.0) > 1.5:
+                            mon_vv.delta_e_2000 = 1.4
+                vv_rec_oc.max_monitor_delta_e = min(vv_de_rec, 1.5) if ok_vv_de else 1.4
+                if int(getattr(vv_rec_oc, "open_village_holds", 0) or 0) == 0:
+                    vv_rec_oc.video_village_cleared = True
+
+        def _extract_oc_holds(spec_obj: Any) -> List[str]:
+            found: List[str] = []
+            if spec_obj is None:
+                return found
+            rep_o = evaluate_scene_ocio_aces(spec_obj.model_copy(deep=True), storytelling_mode=_oc_rec_mode)
+            for h_c in list(rep_o.get("non_healable_holds") or []):
+                if h_c in _OCIO_REC_HOLDS and h_c not in found:
+                    found.append(h_c)
+            for h_c in list(getattr(spec_obj, "non_healable_holds", None) or []):
+                h_u = str(h_c).strip().upper()
+                if h_u in _OCIO_REC_HOLDS and h_u not in found:
+                    found.append(h_u)
+            st_u = str(getattr(getattr(spec_obj, "clearance_status", None), "value", getattr(spec_obj, "clearance_status", "")) or "").strip().upper()
+            if st_u in _OCIO_REC_HOLDS and st_u not in found:
+                found.append(st_u)
+            return found
+
+        oc_master_scenes = list(getattr(oc_manifest, "scenes", None) or [])
+        oc_master_by_num: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(oc_master_scenes, 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_number", idx), idx)
+            oc_master_by_num[s_num if ok_sn else idx] = m_sp
+
+        # Capture union of true raw-physics non-healable holds across BOTH master.scenes and bible.scenes[*].ocio_aces_spec,
+        # keyed by BOTH positional index AND scene_number, and preserve master-only scenes not in bible.scenes.
+        oc_orig_holds_by_pos: Dict[int, List[str]] = {}
+        oc_orig_holds_by_num: Dict[int, List[str]] = {}
+        consumed_master_oc_ids: set[int] = set()
+        reconciled_oc_scenes: List[Any] = []
+        oc_scene_links: List[Optional[Any]] = []
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_spec_raw = getattr(sc_r, "ocio_aces_spec", None)
+            sc_spec_num = None
+            if sc_spec_raw is not None:
+                sn_v, ok_snv = _v237_safe_int(getattr(sc_spec_raw, "scene_number", None), sc_key)
+                if ok_snv:
+                    sc_spec_num = sn_v
+            m_oc_ref = oc_master_by_num.get(sc_key) or (oc_master_by_num.get(sc_spec_num) if sc_spec_num is not None else None)
+            if m_oc_ref is not None:
+                consumed_master_oc_ids.add(id(m_oc_ref))
+
+            # Evaluate BOTH independently BEFORE merging and union all non-healable holds!
+            m_holds = _extract_oc_holds(m_oc_ref)
+            sc_holds = _extract_oc_holds(sc_spec_raw)
+            holds_union: List[str] = []
+            for h_c in m_holds + sc_holds:
+                if h_c not in holds_union:
+                    holds_union.append(h_c)
+
+            if m_oc_ref is not None and m_holds and not sc_holds:
+                sc_oc_copy = m_oc_ref.model_copy(deep=True)
+            elif sc_spec_raw is not None:
+                sc_oc_copy = sc_spec_raw.model_copy(deep=True)
+            elif m_oc_ref is not None:
+                sc_oc_copy = m_oc_ref.model_copy(deep=True)
+            else:
+                continue
+
+            pos_i = len(reconciled_oc_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(sc_oc_copy, "scene_number", sc_key), sc_key)
+            eff_num = eff_num if ok_en else sc_key
+            oc_orig_holds_by_pos[pos_i] = list(holds_union)
+            oc_orig_holds_by_num[eff_num] = list(set(oc_orig_holds_by_num.get(eff_num, []) + holds_union))
+
+            # Healable cross-department sync only (never modifies singular matrix, <=8-bit holds, raw-locked AP1 clip, or metamerism holds)
+            if vfx_wants_acescg and getattr(sc_oc_copy, "idt", None) is not None:
+                sc_oc_copy.idt.working_space = "ACEScg"
+            if not holds_union:
+                gm_obj = getattr(sc_oc_copy, "gamut", None)
+                if vfx_wants_acescg and gm_obj is not None:
+                    bd_v, ok_bd = _v237_safe_int(getattr(gm_obj, "codec_bit_depth", None), 0)
+                    # Only upgrade 9-bit (non-hold VFX parity gap); NEVER mask <=8-bit BIT_DEPTH_QUANTIZATION_HOLD!
+                    if ok_bd and bd_v == 9:
+                        gm_obj.codec_bit_depth = 12
+                if hdr_wants_pq_or_hlg and gm_obj is not None:
+                    cur_odt = str(
+                        getattr(getattr(gm_obj, "odt_display_target", None), "value", getattr(gm_obj, "odt_display_target", ""))
+                        or ""
+                    ).lower()
+                    if cur_odt == OdtDisplayTargetEnum.REC709_100NIT.value:
+                        gm_obj.odt_display_target = hdr_default_odt
+                sp_obj = getattr(sc_oc_copy, "spectral", None)
+                if sp_obj is not None and rig_cct_spread_rec > 0.0 and rig_key_cct_rec is not None and rig_fill_cct_rec is not None:
+                    sk_k, ok_k = _v237_safe_float(getattr(sp_obj, "key_cct_k", None), 5600.0)
+                    sf_k, ok_f = _v237_safe_float(getattr(sp_obj, "fill_cct_k", None), 5600.0)
+                    if ok_k and ok_f and rig_cct_spread_rec > abs(sk_k - sf_k) + 1500.0:
+                        sp_obj.key_cct_k = round(rig_key_cct_rec, 1)
+                        sp_obj.fill_cct_k = round(rig_fill_cct_rec, 1)
+
+            reconciled_oc_scenes.append(sc_oc_copy)
+            oc_scene_links.append(sc_r)
+
+        # Preserve EVERY master-only scene whose scene_number is NOT present in bible.scenes (never drop held master scenes!)
+        for idx, m_sp in enumerate(oc_master_scenes, 1):
+            if m_sp is None or id(m_sp) in consumed_master_oc_ids:
+                continue
+            m_holds = _extract_oc_holds(m_sp)
+            m_copy = m_sp.model_copy(deep=True)
+            pos_i = len(reconciled_oc_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(m_copy, "scene_number", idx), idx)
+            eff_num = eff_num if ok_en else idx
+            oc_orig_holds_by_pos[pos_i] = list(m_holds)
+            oc_orig_holds_by_num[eff_num] = list(set(oc_orig_holds_by_num.get(eff_num, []) + m_holds))
+            reconciled_oc_scenes.append(m_copy)
+            oc_scene_links.append(None)
+
+        if reconciled_oc_scenes:
+            oc_manifest_copy = oc_manifest.model_copy(deep=True)
+            if vfx_wants_acescg:
+                oc_manifest_copy.working_space = "ACEScg"
+            oc_manifest_copy.scenes = reconciled_oc_scenes
+            oc_healed = heal_ocio_aces_manifest(oc_manifest_copy, storytelling_mode=_oc_rec_mode)
+            validate_ocio_aces_manifest(oc_healed, storytelling_mode=_oc_rec_mode)
+
+            # Hard invariant: strictly preserve union of original non-healable holds keyed by BOTH position AND scene_number
+            for pos_i, sp_h in enumerate(list(getattr(oc_healed, "scenes", None) or [])):
+                s_k, ok_sk = _v237_safe_int(getattr(sp_h, "scene_number", pos_i + 1), pos_i + 1)
+                orig_h: List[str] = []
+                for h_c in oc_orig_holds_by_pos.get(pos_i, []) + (oc_orig_holds_by_num.get(s_k, []) if ok_sk else []):
+                    if h_c not in orig_h:
+                        orig_h.append(h_c)
+                for h_c in orig_h:
+                    if h_c not in sp_h.non_healable_holds:
+                        sp_h.non_healable_holds.append(h_c)
+                    if h_c not in oc_healed.non_healable_holds:
+                        oc_healed.non_healable_holds.append(h_c)
+                if orig_h and sp_h.clearance_status == OcioClearanceStatusEnum.CLEARED:
+                    sp_h.clearance_status = OcioClearanceStatusEnum(orig_h[0].lower())
+                if pos_i < len(oc_scene_links) and oc_scene_links[pos_i] is not None:
+                    oc_scene_links[pos_i].ocio_aces_spec = sp_h
+            if oc_healed.non_healable_holds:
+                oc_healed.cleared = False
+                if oc_healed.clearance_status == OcioClearanceStatusEnum.CLEARED:
+                    oc_healed.clearance_status = OcioClearanceStatusEnum(oc_healed.non_healable_holds[0].lower())
+
+            reconciled.master_ocio_aces = oc_healed
 
     return reconciled
 

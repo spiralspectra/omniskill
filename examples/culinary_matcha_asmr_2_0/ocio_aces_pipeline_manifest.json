@@ -1,0 +1,140 @@
+{
+  "ocio_aces_token": "OCIO-D40C98179B",
+  "project_title": "Artisanal Japanese Culinary Ceremonial M",
+  "domain_archetype": "culinary_asmr",
+  "storytelling_mode": "A",
+  "ocio_profile_version": "2.4",
+  "aces_version": "2.0",
+  "working_space": "ACEScg",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "Artisanal Japanese Culinary Ceremonial M - Initiation",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "red_log3g10_rwg",
+        "matrix_3x3": [
+          [
+            0.9124,
+            0.0681,
+            0.0195
+          ],
+          [
+            0.0312,
+            0.9284,
+            0.0404
+          ],
+          [
+            0.0106,
+            0.0594,
+            0.93
+          ]
+        ],
+        "determinant": 0.783485,
+        "condition_number": 1.0081,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5200.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 91.0,
+        "tlci_base": 97.0,
+        "ssi_effective": 90.0,
+        "tlci_effective": 96.0
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.88,
+          0.64,
+          0.36
+        ],
+        "ap1_gamut_excursion_ratio": 0.4675,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 14.5,
+        "cv_per_stop": 203.39,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=red_log3g10_rwg | Cond=1.01 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=203.4 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "Artisanal Japanese Culinary Ceremonial M - Climax",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "red_log3g10_rwg",
+        "matrix_3x3": [
+          [
+            0.9124,
+            0.0681,
+            0.0195
+          ],
+          [
+            0.0312,
+            0.9284,
+            0.0404
+          ],
+          [
+            0.0106,
+            0.0594,
+            0.93
+          ]
+        ],
+        "determinant": 0.783485,
+        "condition_number": 1.0081,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5200.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 91.0,
+        "tlci_base": 97.0,
+        "ssi_effective": 90.0,
+        "tlci_effective": 96.0
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.88,
+          0.64,
+          0.36
+        ],
+        "ap1_gamut_excursion_ratio": 0.4675,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 14.5,
+        "cv_per_stop": 203.39,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=red_log3g10_rwg | Cond=1.01 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=203.4 | Status=CLEARED]"
+    }
+  ],
+  "min_ssi_effective": 90.0,
+  "min_tlci_effective": 96.0,
+  "max_idt_condition_number": 1.0081,
+  "max_ap1_gamut_excursion": 0.4675,
+  "min_cv_per_stop": 203.39,
+  "cleared": true,
+  "clearance_status": "cleared",
+  "non_healable_holds": [],
+  "violations": [],
+  "prompt_token": "[OCIO_ACES: IDT=ACES2.0 | Cond=1.01 | SSI=90.0 | TLCI=96.0 | RGC=ON | CV/Stop=203.4 | Status=CLEARED]",
+  "summary": "OCIO v2.4 / ACES 2.0 (A): 2 scenes | Min SSI=90.0 | Min TLCI=96.0 | Max Cond=1.01 | Max AP1 Exc=0.468 | Min CV/Stop=203.4 | Status=CLEARED"
+}

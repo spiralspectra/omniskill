@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 4,
-      "marker_count": 47,
+      "marker_count": 49,
       "total_frames_24fps": 768
     },
     {
@@ -475,12 +475,36 @@
       "expected_bound": "content_security_cleared=True, Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), WM<=3.0s, NDA=100.0%, no unencrypted proxies",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-36-SET-MEDIC-WBGT-NOISE-EMS",
+      "pair": "set_medic_vs_meteo_stage_crew_ems",
+      "status": "pass",
+      "source_spec": "master_set_medic (PM-FEAT-077)",
+      "target_spec": "master_meteorological_forecast / master_set_construction / master_crew_payroll_comms / master_stunt_sfx",
+      "delta_summary": "Set Medic WBGT thermal physiology, NIOSH 3-dB noise dosimetry, 1:50 medic staffing & ALS EMS readiness aligned across meteorology, stage, crew & stunt/marine/car",
+      "measured_value": "cleared=True, wbgt=16.4C, wc=21.0C, dose=7.9%, eta=9.0min",
+      "expected_bound": "cleared=True, Mode A (WBGT<=28.0C, WC>=-10.0C, Dose<=100%, ETA<=15m) / Mode B (WBGT<=26.0C, WC>=-5.0C, Dose<=80%, ETA<=12m), Peak<=140dBC, AED<=90m, 1:50 medic ratio, ALS on high-risk",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-37-OCIO-ACES-METAMERISM-VFX-HDR",
+      "pair": "ocio_aces_vs_lighting_vfx_hdr_village",
+      "status": "pass",
+      "source_spec": "master_ocio_aces (PM-FEAT-078)",
+      "target_spec": "master_lighting_rig / master_vfx_turnover / master_hdr_spec / master_video_village",
+      "delta_summary": "OpenColorIO v2.4 ACES 2.0 IDT conditioning, spectral SSI/TLCI, AP1 RGC & CV/stop aligned with lighting CCT, VFX ACEScg EXR, HDR ODT & video village monitors",
+      "measured_value": "cleared=True, cond=1.02, ssi=90.0, tlci=96.0, ap1=0.313, cv=196.6",
+      "expected_bound": "cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "289c123da137c0751b33423d7eb44a2125cab02054c36b17095086083de30e7d",
+  "otio_sha256": "7ff1c9b176de7e3e180bb728005ff58bc815e3ed92798817ba8803ae0b430197",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=289c123da137][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=768 | tracks=7 | sha256=7ff1c9b176de][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

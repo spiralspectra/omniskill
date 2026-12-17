@@ -1,7 +1,7 @@
 {
-  "version": "2.38.0",
+  "version": "2.39.0",
   "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
-  "timestamp": "2026-12-16T12:43:55.800431+00:00",
+  "timestamp": "2026-12-17T10:40:33.255091+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -962,6 +962,36 @@
         },
         {
           "severity": "info",
+          "category": "set_medic_delivery",
+          "message": "Set Medic & Occupational Physiology deliverables verified on disk: set_medic_health_manifest.json, wbgt_noise_dosimetry_ledger.csv, ems_trauma_response_plan.csv, set_medic_emergency_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "set_medic_artifacts": [
+              "set_medic_health_manifest.json",
+              "wbgt_noise_dosimetry_ledger.csv",
+              "ems_trauma_response_plan.csv",
+              "set_medic_emergency_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "ocio_aces_delivery",
+          "message": "OpenColorIO OCIO v2.4 ACES 2.0 deliverables verified on disk: ocio_aces_pipeline_manifest.json, aces_pipeline_config.ocio, camera_spectral_metamerism_matrix.csv, ocio_color_pipeline_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "ocio_aces_artifacts": [
+              "ocio_aces_pipeline_manifest.json",
+              "aces_pipeline_config.ocio",
+              "camera_spectral_metamerism_matrix.csv",
+              "ocio_color_pipeline_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -1089,13 +1119,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=f307b6ce4881..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=0d5045a60c67..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "f307b6ce4881"
+            "otio_sha256_prefix": "0d5045a60c67"
           }
         },
         {
@@ -1170,13 +1200,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-1f7d5e42, oxum=1012122.290, entries=290 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-b8056aed, oxum=1041101.298, entries=298 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-1f7d5e42",
-            "payload_oxum": "1012122.290",
-            "entries_count": 290
+            "bag_id": "bag-b8056aed",
+            "payload_oxum": "1041101.298",
+            "entries_count": 298
           }
         },
         {
@@ -1573,9 +1603,25 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "set_medic_schema",
+          "message": "MasterSetMedicManifest verified (wbgt=20.3C, wc=23.0C, dose=6.2%, eta=9.0m, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ocio_aces_schema",
+          "message": "MasterOcioAcesManifest verified (cond=1.02, ssi=88.5, tlci=95.5, ap1=0.413, cv=196.6, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 118 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 122 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1831,7 +1877,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-1f7d5e42, oxum=1012122.290, artifacts=290).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-b8056aed, oxum=1041101.298, artifacts=298).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2174,6 +2220,22 @@
         },
         {
           "severity": "info",
+          "category": "set_medic_schema_compliance",
+          "message": "MasterSetMedicManifest raw-physics verified (scenes=2, wbgt=20.3C, wc=23.0C, dose=6.2%, eta=9.0m).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ocio_aces_schema_compliance",
+          "message": "MasterOcioAcesManifest raw-physics verified (scenes=2, cond=1.02, ssi=88.5, tlci=95.5, ap1=0.413, cv=196.6).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "otio_chk22_storyboard_layers_coherence",
           "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
           "remediation": null,
@@ -2248,6 +2310,22 @@
           "severity": "info",
           "category": "otio_chk35_content_security_coherence",
           "message": "OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA coherence check passed.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk36_set_medic_coherence",
+          "message": "OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (37-check OTIO matrix).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk37_ocio_aces_coherence",
+          "message": "OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (37-check OTIO matrix).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -3420,6 +3498,49 @@
         },
         {
           "severity": "info",
+          "category": "domain_set_medic_calibration",
+          "message": "Set Medic & Occupational Physiology calibrated for 'automotive_robotics' (Mode A, wbgt=20.3C, wc=23.0C, dose=6.2%, eta=9.0m, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "automotive_robotics",
+            "expected_medic_tier": "als_ambulance_unit",
+            "scenes": 2,
+            "max_wbgt_effective_c": 20.27,
+            "min_wind_chill_c": 23.0,
+            "max_niosh_noise_dose_pct": 6.25,
+            "max_peak_impulse_dbc": 118.0,
+            "max_trauma_eta_min": 9.0,
+            "total_hydration_liters_hr": 6.0,
+            "non_healable_holds": [],
+            "tampered_cleared": false,
+            "has_critical_violation": false,
+            "set_medic_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_ocio_aces_calibration",
+          "message": "OpenColorIO OCIO v2.4 ACES 2.0 calibrated for 'automotive_robotics' (Mode A, cond=1.02, ssi=88.5, tlci=95.5, ap1=0.413, cv=196.6, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "automotive_robotics",
+            "expected_camera_idt": "arri_logc4_awg4",
+            "scenes": 2,
+            "min_ssi_effective": 88.5,
+            "min_tlci_effective": 95.5,
+            "max_idt_condition_number": 1.0182,
+            "max_ap1_gamut_excursion": 0.4128,
+            "min_cv_per_stop": 196.61,
+            "non_healable_holds": [],
+            "tampered_cleared": false,
+            "has_critical_violation": false,
+            "ocio_aces_cleared": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'automotive_robotics' matches strategic brief classification.",
           "remediation": null,
@@ -3984,6 +4105,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_set_medic_health_hud",
+          "message": "Set Medic & Occupational Physiology HUD verified (#modal-set-medic-health WCAG dialog / #set-medic-physiology-svg / #btn-set-medic-animatic / 'setmedichealth' / [Alt+Shift+F3]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_ocio_aces_pipeline_hud",
+          "message": "OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD verified (#modal-ocio-aces-pipeline WCAG dialog / #ocio-aces-gamut-svg / #btn-ocio-aces-animatic / 'ocioacespipeline' / [Alt+Shift+F4]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_hotkey_registry",
           "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
           "remediation": null,
@@ -4256,6 +4393,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_set_medic_ocio_aces",
+          "message": "Set Medic & Occupational Physiology HUD [Alt+Shift+F3], OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD [Alt+Shift+F4] global keyboard hotkeys verified (v239).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_v235_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
           "remediation": null,
@@ -4282,6 +4427,14 @@
           "severity": "info",
           "category": "animatic_v238_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.38 HUD modals (#modal-production-sound, #modal-content-security-tpn).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_v239_modal_registration",
+          "message": "Explicit registerHudModal() isolation verified for v2.39 HUD modals (#modal-set-medic-health, #modal-ocio-aces-pipeline).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4530,6 +4683,22 @@
           "severity": "info",
           "category": "ux_content_security_readiness",
           "message": "MPA TPN Content Security UX telemetry verified (score=100.0%, gsd=3.8mm, wm=1.33s, nda=100.0%, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_set_medic_readiness",
+          "message": "Set Medic & Occupational Physiology UX telemetry verified (wbgt=20.3C, wc=23.0C, dose=6.2%, eta=9.0m, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_ocio_aces_readiness",
+          "message": "OpenColorIO OCIO v2.4 ACES 2.0 UX telemetry verified (cond=1.02, ssi=88.5, tlci=95.5, ap1=0.413, cv=196.6, cleared=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -6067,6 +6236,54 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v238.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-077",
+      "title": "Set Medic & Occupational Physiology (Stull WBGT, ISO 7243 CAF, NWS Wind Chill, NIOSH 3-dB Noise Dosimetry & EMS Trauma Standby)",
+      "problem_statement": "Set Medics, Unit Production Managers, 1st ADs, Safety Officers, and Stunt/Marine Coordinators for 'Cyberpunk Neon-Lit High-Speed Electric M' lack deterministic verification of crew thermal physiology (Stull 2011 WBGT with ISO 7243 Clothing Adjustment Factors, NWS Wind Chill, and crew hydration L/hr provisioning), NIOSH 3-dB exchange-rate noise dosimetry with NRR derating & 140 dBC acoustic impulse ceilings, 1:50 crew-to-medic staffing ratios, <= 90m AED cardiac walk distance, and Level-1 Trauma Center ETA / ALS Paramedic standby holds across Mode A and Mode B unbroken oners.",
+      "proposed_solution": "Implement MedicTierEnum, ClothingThermalClassEnum, SetMedicClearanceEnum, ThermalPhysiologySpec, NoiseDosimetrySpec, EmsTraumaReadinessSpec, SceneSetMedicSpec, and MasterSetMedicManifest schemas (master_set_medic / scene.set_medic_spec); omni_director.tools.set_medic_health (compute_wbgt_effective_c, compute_wind_chill_c, compute_crew_hydration_lph, compute_niosh_noise_dose_pct, evaluate_scene_set_medic, validate_set_medic_manifest, heal_set_medic_manifest, compile_set_medic_manifest, export_set_medic_bundle exporting set_medic_health_manifest.json, wbgt_noise_dosimetry_ledger.csv, ems_trauma_response_plan.csv, and set_medic_emergency_brief.md); 6-domain Mode A/B calibration via get_domain_set_medic_profile() & hydrate_set_medic_and_ocio_aces_specs(); [SET_MEDIC: ...] prompt stripping & 4 non-healable holds (HEAT_STROKE_STOP_WORK_HOLD, HYPOTHERMIA_FROSTBITE_HOLD, ACOUSTIC_TRAUMA_IMPULSE_HOLD, EMS_TRAUMA_STANDBY_HOLD); OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS; and the Dark-Room Cinema Animatic v2.39.0 Set Medic & Occupational Physiology HUD (#modal-set-medic-health, #set-medic-physiology-svg, #btn-set-medic-animatic, hotkey 'Alt+Shift+F3').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/set_medic_health.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v239.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-078",
+      "title": "OpenColorIO (OCIO v2.4) & ACES 2.0 Color Pipeline, 3x3 IDT Matrix Conditioning, Spectral Metamerism (SSI/TLCI) & AP1 RGC Gamut Engine",
+      "problem_statement": "Directors of Photography, Digital Imaging Technicians (DITs), Color Scientists, VFX Supervisors, and Finishing Colorists for 'Cyberpunk Neon-Lit High-Speed Electric M' lack deterministic verification of OpenColorIO v2.4 / ACES 2.0 scene-referred ACEScg color pipelines, including camera 3x3 IDT determinant/Frobenius condition number and D60/D65 white-point neutrality, mixed-CCT and cross-vendor spectral metamerism (SSI/TLCI effective fidelity), ACEScg AP1 gamut excursion & Reference Gamut Compression (RGC), codec bit-depth code values per stop (CV/stop), and YAML-injection-hardened aces_pipeline_config.ocio synthesis.",
+      "proposed_solution": "Implement CameraIdtSpaceEnum, OdtDisplayTargetEnum, OcioClearanceStatusEnum, IdtMatrixSpec, SpectralMetamerismSpec, GamutQuantizationSpec, SceneOcioAcesSpec, and MasterOcioAcesManifest schemas (master_ocio_aces / scene.ocio_aces_spec); omni_director.tools.ocio_aces_pipeline (compute_idt_matrix_metrics, compute_spectral_metamerism_scores, compute_ap1_gamut_excursion, compute_cv_per_stop, sanitize_ocio_yaml_string, evaluate_scene_ocio_aces, validate_ocio_aces_manifest, heal_ocio_aces_manifest, compile_ocio_aces_manifest, export_ocio_aces_bundle exporting ocio_aces_pipeline_manifest.json, aces_pipeline_config.ocio, camera_spectral_metamerism_matrix.csv, and ocio_color_pipeline_brief.md); 6-domain Mode A/B calibration via get_domain_ocio_aces_profile() & hydrate_set_medic_and_ocio_aces_specs(); [OCIO_ACES: ...] prompt stripping & 4 non-healable holds (OCIO_SINGULAR_IDT_MATRIX_HOLD, SPECTRAL_METAMERISM_HOLD, AP1_GAMUT_CLIP_HOLD, BIT_DEPTH_QUANTIZATION_HOLD); OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR; and the Dark-Room Cinema Animatic v2.39.0 OpenColorIO v2.4 ACES 2.0 HUD (#modal-ocio-aces-pipeline, #ocio-aces-gamut-svg, #btn-ocio-aces-animatic, hotkey 'Alt+Shift+F4').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/ocio_aces_pipeline.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v239.py",
+        "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",

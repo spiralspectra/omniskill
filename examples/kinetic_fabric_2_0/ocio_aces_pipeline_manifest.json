@@ -1,0 +1,258 @@
+{
+  "ocio_aces_token": "OCIO-721B3A38D3",
+  "project_title": "The Kinetic Fabric: Grounded Innovation",
+  "domain_archetype": "kinetic_action",
+  "storytelling_mode": "A",
+  "ocio_profile_version": "2.4",
+  "aces_version": "2.0",
+  "working_space": "ACEScg",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "The Microscopic Weave",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "sony_slog3_sgamut3cine",
+        "matrix_3x3": [
+          [
+            0.8412,
+            0.1284,
+            0.0304
+          ],
+          [
+            0.0428,
+            0.9126,
+            0.0446
+          ],
+          [
+            0.0085,
+            0.0891,
+            0.9024
+          ]
+        ],
+        "determinant": 0.68438,
+        "condition_number": 1.0229,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5000.0,
+        "mixed_camera_vendors": true,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 88.0,
+        "tlci_base": 95.0,
+        "ssi_effective": 86.5,
+        "tlci_effective": 93.5
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.95,
+          0.62,
+          0.38
+        ],
+        "ap1_gamut_excursion_ratio": 0.4747,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=sony_slog3_sgamut3cine | Cond=1.02 | SSI=86.5 | TLCI=93.5 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "The Airflow Ignition",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "sony_slog3_sgamut3cine",
+        "matrix_3x3": [
+          [
+            0.8412,
+            0.1284,
+            0.0304
+          ],
+          [
+            0.0428,
+            0.9126,
+            0.0446
+          ],
+          [
+            0.0085,
+            0.0891,
+            0.9024
+          ]
+        ],
+        "determinant": 0.68438,
+        "condition_number": 1.0229,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5000.0,
+        "mixed_camera_vendors": true,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 88.0,
+        "tlci_base": 95.0,
+        "ssi_effective": 86.5,
+        "tlci_effective": 93.5
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.95,
+          0.62,
+          0.38
+        ],
+        "ap1_gamut_excursion_ratio": 0.4747,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=sony_slog3_sgamut3cine | Cond=1.02 | SSI=86.5 | TLCI=93.5 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 3,
+      "scene_title": "The Aerodynamic Deflection",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "sony_slog3_sgamut3cine",
+        "matrix_3x3": [
+          [
+            0.8412,
+            0.1284,
+            0.0304
+          ],
+          [
+            0.0428,
+            0.9126,
+            0.0446
+          ],
+          [
+            0.0085,
+            0.0891,
+            0.9024
+          ]
+        ],
+        "determinant": 0.68438,
+        "condition_number": 1.0229,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5000.0,
+        "mixed_camera_vendors": true,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 88.0,
+        "tlci_base": 95.0,
+        "ssi_effective": 86.5,
+        "tlci_effective": 93.5
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.95,
+          0.62,
+          0.38
+        ],
+        "ap1_gamut_excursion_ratio": 0.4747,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=sony_slog3_sgamut3cine | Cond=1.02 | SSI=86.5 | TLCI=93.5 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 4,
+      "scene_title": "The Deceleration & The Form Lock",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "sony_slog3_sgamut3cine",
+        "matrix_3x3": [
+          [
+            0.8412,
+            0.1284,
+            0.0304
+          ],
+          [
+            0.0428,
+            0.9126,
+            0.0446
+          ],
+          [
+            0.0085,
+            0.0891,
+            0.9024
+          ]
+        ],
+        "determinant": 0.68438,
+        "condition_number": 1.0229,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5600.0,
+        "fill_cct_k": 5000.0,
+        "mixed_camera_vendors": true,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 88.0,
+        "tlci_base": 95.0,
+        "ssi_effective": 86.5,
+        "tlci_effective": 93.5
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.95,
+          0.62,
+          0.38
+        ],
+        "ap1_gamut_excursion_ratio": 0.4747,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_pq_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=sony_slog3_sgamut3cine | Cond=1.02 | SSI=86.5 | TLCI=93.5 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    }
+  ],
+  "min_ssi_effective": 86.5,
+  "min_tlci_effective": 93.5,
+  "max_idt_condition_number": 1.0229,
+  "max_ap1_gamut_excursion": 0.4747,
+  "min_cv_per_stop": 196.61,
+  "cleared": true,
+  "clearance_status": "cleared",
+  "non_healable_holds": [],
+  "violations": [],
+  "prompt_token": "[OCIO_ACES: IDT=ACES2.0 | Cond=1.02 | SSI=86.5 | TLCI=93.5 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]",
+  "summary": "OCIO v2.4 / ACES 2.0 (A): 4 scenes | Min SSI=86.5 | Min TLCI=93.5 | Max Cond=1.02 | Max AP1 Exc=0.475 | Min CV/Stop=196.6 | Status=CLEARED"
+}

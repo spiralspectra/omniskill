@@ -425,6 +425,42 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "tpn-brief-md": ("compile_mpa_tpn_security_brief_md", "mpa_tpn_security_brief.md", "mpa_tpn_security_brief_md"),
         },
     },
+    "set-medic": {
+        "module": "omni_director.tools.set_medic_health",
+        "label": "Set Medic & Occupational Physiology (WBGT, Wind Chill, NIOSH Noise & EMS Trauma)",
+        "bundle_fn": "export_all_set_medic_artifacts",
+        "manifest_attr": "master_set_medic",
+        "manifest_attr_fallbacks": ("set_medic_manifest", "set_medic"),
+        "profile_getter": "get_domain_set_medic_profile",
+        "compilers": (
+            "compile_set_medic_manifest",
+            "synthesize_set_medic_manifest",
+        ),
+        "artifacts": {
+            "set-medic-json": ("compile_set_medic_json", "set_medic_health_manifest.json", "set_medic_health_manifest_json"),
+            "wbgt-dosimetry-csv": ("compile_wbgt_noise_dosimetry_csv", "wbgt_noise_dosimetry_ledger.csv", "wbgt_noise_dosimetry_ledger_csv"),
+            "ems-response-csv": ("compile_ems_trauma_response_csv", "ems_trauma_response_plan.csv", "ems_trauma_response_plan_csv"),
+            "medic-brief-md": ("compile_set_medic_emergency_brief_md", "set_medic_emergency_brief.md", "set_medic_emergency_brief_md"),
+        },
+    },
+    "ocio-aces": {
+        "module": "omni_director.tools.ocio_aces_pipeline",
+        "label": "OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & AP1 Gamut Compression",
+        "bundle_fn": "export_all_ocio_aces_artifacts",
+        "manifest_attr": "master_ocio_aces",
+        "manifest_attr_fallbacks": ("ocio_aces_manifest", "ocio_pipeline", "ocio_aces"),
+        "profile_getter": "get_domain_ocio_aces_profile",
+        "compilers": (
+            "compile_ocio_aces_manifest",
+            "synthesize_ocio_aces_manifest",
+        ),
+        "artifacts": {
+            "ocio-json": ("compile_ocio_aces_json", "ocio_aces_pipeline_manifest.json", "ocio_aces_pipeline_manifest_json"),
+            "aces-ocio": ("compile_aces_pipeline_config_ocio", "aces_pipeline_config.ocio", "aces_pipeline_config_ocio"),
+            "spectral-matrix-csv": ("compile_camera_spectral_metamerism_csv", "camera_spectral_metamerism_matrix.csv", "camera_spectral_metamerism_matrix_csv"),
+            "ocio-brief-md": ("compile_ocio_color_pipeline_brief_md", "ocio_color_pipeline_brief.md", "ocio_color_pipeline_brief_md"),
+        },
+    },
 }
 
 _BASE_EXPORT_FORMATS: tuple[str, ...] = (
@@ -1025,6 +1061,18 @@ def handle_export(args_list: List[str]) -> int:
     cs_group.add_argument("--nda-seal-csv", action="store_true", help="Export TPN physical/digital access control & NDA seal ledger CSV (tpn_access_nda_seal_ledger.csv)")
     cs_group.add_argument("--watermark-sightline-csv", action="store_true", help="Export forensic watermark robustness & perimeter optical sightline audit CSV (forensic_watermark_sightline_audit.csv)")
     cs_group.add_argument("--tpn-brief-md", action="store_true", help="Export MPA TPN Content Security Officer brief Markdown (mpa_tpn_security_brief.md)")
+    sm_group = parser.add_argument_group("Export Subsystem: Set Medic & Occupational Physiology (WBGT, Wind Chill, NIOSH Noise & EMS Trauma) (PM-FEAT-077)")
+    sm_group.add_argument("--set-medic", action="store_true", help="Export all PM-FEAT-077 Set Medic & occupational physiology WBGT, wind chill, NIOSH noise & EMS trauma artifacts")
+    sm_group.add_argument("--set-medic-json", action="store_true", help="Export Set Medic & occupational physiology manifest JSON (set_medic_health_manifest.json)")
+    sm_group.add_argument("--wbgt-dosimetry-csv", action="store_true", help="Export WBGT thermal stress & NIOSH noise dosimetry ledger CSV (wbgt_noise_dosimetry_ledger.csv)")
+    sm_group.add_argument("--ems-response-csv", action="store_true", help="Export EMS standby tier, Level-1 trauma ETA & AED response plan CSV (ems_trauma_response_plan.csv)")
+    sm_group.add_argument("--medic-brief-md", action="store_true", help="Export Set Medic & occupational physiology emergency brief Markdown (set_medic_emergency_brief.md)")
+    ocio_group = parser.add_argument_group("Export Subsystem: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & AP1 Gamut Compression (PM-FEAT-078)")
+    ocio_group.add_argument("--ocio-aces", action="store_true", help="Export all PM-FEAT-078 OpenColorIO OCIO v2.4 ACES 2.0 color pipeline artifacts")
+    ocio_group.add_argument("--ocio-json", action="store_true", help="Export OpenColorIO ACES 2.0 pipeline manifest JSON (ocio_aces_pipeline_manifest.json)")
+    ocio_group.add_argument("--aces-ocio", action="store_true", help="Export OpenColorIO v2.4 ACES 2.0 YAML configuration (aces_pipeline_config.ocio)")
+    ocio_group.add_argument("--spectral-matrix-csv", action="store_true", help="Export camera IDT conditioning, spectral metamerism & AP1 quantization matrix CSV (camera_spectral_metamerism_matrix.csv)")
+    ocio_group.add_argument("--ocio-brief-md", action="store_true", help="Export OpenColorIO OCIO v2.4 ACES 2.0 color pipeline engineering brief Markdown (ocio_color_pipeline_brief.md)")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")

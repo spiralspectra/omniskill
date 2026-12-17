@@ -1,6 +1,6 @@
 {
-  "version": "2.38.0",
-  "timestamp": "2026-12-16T12:43:44.013757+00:00",
+  "version": "2.39.0",
+  "timestamp": "2026-12-17T10:40:19.804138+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1530,6 +1530,54 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v238.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-077",
+      "title": "Set Medic & Occupational Physiology (Stull WBGT, ISO 7243 CAF, NWS Wind Chill, NIOSH 3-dB Noise Dosimetry & EMS Trauma Standby)",
+      "problem_statement": "Set Medics, Unit Production Managers, 1st ADs, Safety Officers, and Stunt/Marine Coordinators lack deterministic verification of crew thermal physiology (Stull 2011 WBGT with ISO 7243 Clothing Adjustment Factors, NWS Wind Chill, and crew hydration L/hr provisioning), NIOSH 3-dB exchange-rate noise dosimetry with NRR derating & 140 dBC acoustic impulse ceilings, 1:50 crew-to-medic staffing ratios, <= 90m AED cardiac walk distance, and Level-1 Trauma Center ETA / ALS Paramedic standby holds across Mode A and Mode B unbroken oners.",
+      "proposed_solution": "Implement MedicTierEnum, ClothingThermalClassEnum, SetMedicClearanceEnum, ThermalPhysiologySpec, NoiseDosimetrySpec, EmsTraumaReadinessSpec, SceneSetMedicSpec, and MasterSetMedicManifest schemas (master_set_medic / scene.set_medic_spec); omni_director.tools.set_medic_health (compute_wbgt_effective_c, compute_wind_chill_c, compute_crew_hydration_lph, compute_niosh_noise_dose_pct, evaluate_scene_set_medic, validate_set_medic_manifest, heal_set_medic_manifest, compile_set_medic_manifest, export_set_medic_bundle exporting set_medic_health_manifest.json, wbgt_noise_dosimetry_ledger.csv, ems_trauma_response_plan.csv, and set_medic_emergency_brief.md); 6-domain Mode A/B calibration via get_domain_set_medic_profile() & hydrate_set_medic_and_ocio_aces_specs(); [SET_MEDIC: ...] prompt stripping & 4 non-healable holds (HEAT_STROKE_STOP_WORK_HOLD, HYPOTHERMIA_FROSTBITE_HOLD, ACOUSTIC_TRAUMA_IMPULSE_HOLD, EMS_TRAUMA_STANDBY_HOLD); OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS; and the Dark-Room Cinema Animatic v2.39.0 Set Medic & Occupational Physiology HUD (#modal-set-medic-health, #set-medic-physiology-svg, #btn-set-medic-animatic, hotkey 'Alt+Shift+F3').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/set_medic_health.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v239.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-078",
+      "title": "OpenColorIO (OCIO v2.4) & ACES 2.0 Color Pipeline, 3x3 IDT Matrix Conditioning, Spectral Metamerism (SSI/TLCI) & AP1 RGC Gamut Engine",
+      "problem_statement": "Directors of Photography, Digital Imaging Technicians (DITs), Color Scientists, VFX Supervisors, and Finishing Colorists lack deterministic verification of OpenColorIO v2.4 / ACES 2.0 scene-referred ACEScg color pipelines, including camera 3x3 IDT determinant/Frobenius condition number and D60/D65 white-point neutrality, mixed-CCT and cross-vendor spectral metamerism (SSI/TLCI effective fidelity), ACEScg AP1 gamut excursion & Reference Gamut Compression (RGC), codec bit-depth code values per stop (CV/stop), and YAML-injection-hardened aces_pipeline_config.ocio synthesis.",
+      "proposed_solution": "Implement CameraIdtSpaceEnum, OdtDisplayTargetEnum, OcioClearanceStatusEnum, IdtMatrixSpec, SpectralMetamerismSpec, GamutQuantizationSpec, SceneOcioAcesSpec, and MasterOcioAcesManifest schemas (master_ocio_aces / scene.ocio_aces_spec); omni_director.tools.ocio_aces_pipeline (compute_idt_matrix_metrics, compute_spectral_metamerism_scores, compute_ap1_gamut_excursion, compute_cv_per_stop, sanitize_ocio_yaml_string, evaluate_scene_ocio_aces, validate_ocio_aces_manifest, heal_ocio_aces_manifest, compile_ocio_aces_manifest, export_ocio_aces_bundle exporting ocio_aces_pipeline_manifest.json, aces_pipeline_config.ocio, camera_spectral_metamerism_matrix.csv, and ocio_color_pipeline_brief.md); 6-domain Mode A/B calibration via get_domain_ocio_aces_profile() & hydrate_set_medic_and_ocio_aces_specs(); [OCIO_ACES: ...] prompt stripping & 4 non-healable holds (OCIO_SINGULAR_IDT_MATRIX_HOLD, SPECTRAL_METAMERISM_HOLD, AP1_GAMUT_CLIP_HOLD, BIT_DEPTH_QUANTIZATION_HOLD); OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR; and the Dark-Room Cinema Animatic v2.39.0 OpenColorIO v2.4 ACES 2.0 HUD (#modal-ocio-aces-pipeline, #ocio-aces-gamut-svg, #btn-ocio-aces-animatic, hotkey 'Alt+Shift+F4').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/ocio_aces_pipeline.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v239.py",
+        "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",
         "omni_director/telemetry.py",

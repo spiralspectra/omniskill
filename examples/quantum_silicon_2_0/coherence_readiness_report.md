@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `6adb61c802d2bfff001d763e9c6ed305c4e815a574637fc3388c67a4b655c177`
+- **OTIO SHA-256**: `4944f52c2ac1121d4e586f8d1b4a961564a5b4fcce97ade072aaf3507ce1ffb4`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 2 | 41 | 240 |
+| `V1_Picture_Master` | Video | 2 | 43 | 240 |
 | `V2_VFX_GFX_Overlay` | Video | 2 | 3 | 240 |
 | `A1_Dialogue` | Audio | 0 | 0 | 240 |
 | `A2_Foley_SFX` | Audio | 2 | 0 | 240 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 2 | 1 | 240 |
 | `A5_Audio_Description` | Audio | 2 | 2 | 240 |
 
-## 35-Pair Cross-Department Coherence Matrix
+## 37-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 5.0mm / 0.8T | <= 5.0mm / <= 1.0T | None |
@@ -57,3 +57,5 @@
 | `CHK-33-SCENIC-HVAC-POWER-SAFETY` | `set_construction_vs_power_hvac_safety` | `PASS` | cleared=True, struct_sf=5.63x, defl=L/3988, hvac=35.0TR, noise=24.5dBA, nfpa701=True | set_construction_cleared=True, L/d>=480(B)/360(A), SF>=3.0(B)/2.5(A), NFPA 701 Class-A & lane>=1.22m, HVAC>=1.15x TR, noise<=26dBA(B)/32dBA(A) | None |
 | `CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF` | `production_sound_vs_acoustics_hvac_rf` | `PASS` | cleared=True, rt60=0.365s, snr=42.7dB, noise=26.0dBA, phase=0.000ms | production_sound_cleared=True, Mode A (RT60<=0.85s, D/R>=0.0dB, Noise<=38.0dBA, SNR>=24.0dB, Phase<=1.50ms) / Mode B (RT60<=0.65s, D/R>=3.0dB, Noise<=34.0dBA, SNR>=28.0dB, Phase<=0.50ms), ADR<=52.0dBA | None |
 | `CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA` | `content_security_vs_tpn_crew_video_c2pa` | `PASS` | cleared=True, tpn=100.0, gsd=4.50mm, wm=1.33s, nda=100.0% | content_security_cleared=True, Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), WM<=3.0s, NDA=100.0%, no unencrypted proxies | None |
+| `CHK-36-SET-MEDIC-WBGT-NOISE-EMS` | `set_medic_vs_meteo_stage_crew_ems` | `PASS` | cleared=True, wbgt=18.6C, wc=20.5C, dose=5.0%, eta=9.5min | cleared=True, Mode A (WBGT<=28.0C, WC>=-10.0C, Dose<=100%, ETA<=15m) / Mode B (WBGT<=26.0C, WC>=-5.0C, Dose<=80%, ETA<=12m), Peak<=140dBC, AED<=90m, 1:50 medic ratio, ALS on high-risk | None |
+| `CHK-37-OCIO-ACES-METAMERISM-VFX-HDR` | `ocio_aces_vs_lighting_vfx_hdr_village` | `PASS` | cleared=True, cond=1.00, ssi=91.8, tlci=96.8, ap1=0.226, cv=1024.0 | cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0 | None |

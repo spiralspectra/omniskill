@@ -403,6 +403,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "tpn_access_nda_seal_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "forensic_watermark_sightline_audit.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
     "mpa_tpn_security_brief.md": VaultDepartmentEnum.MASTERING_IMF_PITCH,
+    # PM-FEAT-077: Set Medic & Occupational Physiology (WBGT, Wind Chill, NIOSH Noise & EMS Trauma)
+    "set_medic_health_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "wbgt_noise_dosimetry_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "ems_trauma_response_plan.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "set_medic_emergency_brief.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-078: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & Gamut Compression
+    "ocio_aces_pipeline_manifest.json": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "aces_pipeline_config.ocio": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "camera_spectral_metamerism_matrix.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
+    "ocio_color_pipeline_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -499,6 +509,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "flicker_ballast_",
             "crane_boom_", "set_construction_", "scenic_platform_", "nfpa701_",
             "content_security_", "tpn_access_", "forensic_watermark_",
+            "set_medic_", "wbgt_noise_", "ems_trauma_",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -533,6 +544,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "volumetric_scan_", "point_cloud_", "cross_polarized_", "digital_double_",
             "mocap_", "skeleton_retarget_", ".bvh",
             "monitor_calibration_",
+            "ocio_aces_", "aces_pipeline_", ".ocio", "camera_spectral_metamerism_", "ocio_color_pipeline_",
         )
     ):
         return VaultDepartmentEnum.COLOR_VFX_HDR
@@ -577,6 +589,7 @@ def _guess_mime_type(filename: Union[str, Path]) -> str:
         ".iif": "text/tab-separated-values",
         ".ics": "text/calendar",
         ".bvh": "text/plain",
+        ".ocio": "text/plain",
     }
     if ext in custom:
         return custom[ext]

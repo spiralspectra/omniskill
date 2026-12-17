@@ -1,9 +1,9 @@
 # Agency Delivery & RFC 8493 BagIt Archive Vault — SEPHORA: London Pulse (Midnight Velvet)
 
-- **Bag ID**: `bag-b806628f` (BagIt `1.0`)
-- **Payload-Oxum**: `9749869.292`
+- **Bag ID**: `bag-1c9a61de` (BagIt `1.0`)
+- **Payload-Oxum**: `9971618.300`
 - **Retention Tier**: `studio_lto_perpetual` (Rights Expiry: `2099-12-31`)
-- **Artifacts**: `292/292` verified (`missing=0`)
+- **Artifacts**: `300/300` verified (`missing=0`)
 - **Estimated Mezzanine Media Footprint**: `5.769 GB`
 - **Archive Ready**: `READY`
 
@@ -11,9 +11,9 @@
 
 | Department Folder | Artifacts | Verified | Payload Bytes |
 |---|---:|---:|---:|
-| `data/01_Editorial_Timelines/` | 51 | 51 | 221668 |
+| `data/01_Editorial_Timelines/` | 51 | 51 | 223373 |
 | `data/02_Camera_Optics_VP/` | 69 | 69 | 333083 |
-| `data/03_Color_VFX_HDR/` | 57 | 57 | 6279585 |
+| `data/03_Color_VFX_HDR/` | 61 | 61 | 6430036 |
 | `data/04_Audio_Voice_Music/` | 26 | 26 | 108021 |
-| `data/05_Legal_Safety_QC/` | 68 | 68 | 317252 |
-| `data/06_Mastering_IMF_Pitch/` | 21 | 21 | 2490260 |
+| `data/05_Legal_Safety_QC/` | 72 | 72 | 330479 |
+| `data/06_Mastering_IMF_Pitch/` | 21 | 21 | 2546626 |

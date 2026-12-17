@@ -1,0 +1,112 @@
+{
+  "set_medic_token": "MED-EEA41FC7E7",
+  "project_title": "Advanced Quantum Computing Silicon Proce",
+  "domain_archetype": "tech_hardware",
+  "storytelling_mode": "A",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+      "storytelling_mode": "A",
+      "thermal": {
+        "ambient_temp_c": 20.5,
+        "globe_temp_c": 21.5,
+        "relative_humidity_pct": 42.0,
+        "wind_speed_kmh": 2.0,
+        "is_outdoor": false,
+        "clothing_class": "cleanroom_tyvek",
+        "clothing_adjustment_c": 3.0,
+        "metabolic_load_w": 260.0,
+        "wbgt_raw_c": 15.56,
+        "wbgt_effective_c": 18.56,
+        "wind_chill_c": 20.5,
+        "work_rest_ratio_label": "Continuous (100% work)",
+        "hydration_liters_per_hr": 4.0,
+        "active_cooling_or_cover_set": false
+      },
+      "noise": {
+        "ambient_spl_dba": 72.0,
+        "peak_impulse_dbc": 94.0,
+        "exposure_hours": 8.0,
+        "hearing_protection_nrr_db": 0.0,
+        "double_protection_active": false,
+        "effective_spl_dba": 72.0,
+        "allowable_hours": 161.27,
+        "niosh_noise_dose_pct": 4.96
+      },
+      "ems": {
+        "crew_headcount": 8,
+        "assigned_medic_count": 1,
+        "medic_tier": "als_paramedic",
+        "als_ambulance_on_site": false,
+        "high_risk_activity": false,
+        "nearest_level1_trauma_center": "University Medical Level-1 Trauma Center",
+        "trauma_eta_min": 9.5,
+        "aed_walk_distance_m": 40.0,
+        "trauma_kit_class": "ALS Trauma + Cleanroom Eyewash + AED"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[SET_MEDIC: WBGT=18.6C | WC=20.5C | Dose=5.0% | Peak=94.0dBC | EMS=9.5min | Tier=als_paramedic | Status=CLEARED]"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+      "storytelling_mode": "A",
+      "thermal": {
+        "ambient_temp_c": 20.5,
+        "globe_temp_c": 21.5,
+        "relative_humidity_pct": 42.0,
+        "wind_speed_kmh": 2.0,
+        "is_outdoor": false,
+        "clothing_class": "cleanroom_tyvek",
+        "clothing_adjustment_c": 3.0,
+        "metabolic_load_w": 260.0,
+        "wbgt_raw_c": 15.56,
+        "wbgt_effective_c": 18.56,
+        "wind_chill_c": 20.5,
+        "work_rest_ratio_label": "Continuous (100% work)",
+        "hydration_liters_per_hr": 4.0,
+        "active_cooling_or_cover_set": false
+      },
+      "noise": {
+        "ambient_spl_dba": 72.0,
+        "peak_impulse_dbc": 94.0,
+        "exposure_hours": 8.0,
+        "hearing_protection_nrr_db": 0.0,
+        "double_protection_active": false,
+        "effective_spl_dba": 72.0,
+        "allowable_hours": 161.27,
+        "niosh_noise_dose_pct": 4.96
+      },
+      "ems": {
+        "crew_headcount": 8,
+        "assigned_medic_count": 1,
+        "medic_tier": "als_paramedic",
+        "als_ambulance_on_site": false,
+        "high_risk_activity": false,
+        "nearest_level1_trauma_center": "University Medical Level-1 Trauma Center",
+        "trauma_eta_min": 9.5,
+        "aed_walk_distance_m": 40.0,
+        "trauma_kit_class": "ALS Trauma + Cleanroom Eyewash + AED"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[SET_MEDIC: WBGT=18.6C | WC=20.5C | Dose=5.0% | Peak=94.0dBC | EMS=9.5min | Tier=als_paramedic | Status=CLEARED]"
+    }
+  ],
+  "max_wbgt_effective_c": 18.56,
+  "min_wind_chill_c": 20.5,
+  "max_niosh_noise_dose_pct": 4.96,
+  "max_peak_impulse_dbc": 94.0,
+  "max_trauma_eta_min": 9.5,
+  "total_hydration_liters_hr": 4.0,
+  "cleared": true,
+  "clearance_status": "cleared",
+  "non_healable_holds": [],
+  "violations": [],
+  "prompt_token": "[SET_MEDIC: WBGT=18.6C | WC=20.5C | Dose=5.0% | Peak=94.0dBC | EMS=9.5min | Tier=MASTER | Status=CLEARED]",
+  "summary": "Set Medic (A): 2 scenes | Max WBGT=18.6C | Min WC=20.5C | Max Dose=5.0% | Max Peak=94.0dBC | Max EMS ETA=9.5min | Hydration=4.00L/hr | Status=CLEARED"
+}

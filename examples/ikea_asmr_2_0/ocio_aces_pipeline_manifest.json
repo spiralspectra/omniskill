@@ -1,0 +1,258 @@
+{
+  "ocio_aces_token": "OCIO-13CD32FF34",
+  "project_title": "IKEA: The Living Room Unfolds",
+  "domain_archetype": "architectural_sanctuary",
+  "storytelling_mode": "A",
+  "ocio_profile_version": "2.4",
+  "aces_version": "2.0",
+  "working_space": "ACEScg",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "The Awakening Box",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "arri_logc4_awg4",
+        "matrix_3x3": [
+          [
+            0.8589,
+            0.1072,
+            0.0339
+          ],
+          [
+            0.0474,
+            0.9038,
+            0.0488
+          ],
+          [
+            0.0149,
+            0.0721,
+            0.913
+          ]
+        ],
+        "determinant": 0.700814,
+        "condition_number": 1.0182,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5500.0,
+        "fill_cct_k": 5200.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 90.0,
+        "tlci_base": 96.0,
+        "ssi_effective": 89.25,
+        "tlci_effective": 95.25
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.82,
+          0.74,
+          0.58
+        ],
+        "ap1_gamut_excursion_ratio": 0.2316,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_hlg_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=89.2 | TLCI=95.2 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "The Hyper-Kinetic Self-Assembly",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "arri_logc4_awg4",
+        "matrix_3x3": [
+          [
+            0.8589,
+            0.1072,
+            0.0339
+          ],
+          [
+            0.0474,
+            0.9038,
+            0.0488
+          ],
+          [
+            0.0149,
+            0.0721,
+            0.913
+          ]
+        ],
+        "determinant": 0.700814,
+        "condition_number": 1.0182,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5500.0,
+        "fill_cct_k": 5200.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 90.0,
+        "tlci_base": 96.0,
+        "ssi_effective": 89.25,
+        "tlci_effective": 95.25
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.82,
+          0.74,
+          0.58
+        ],
+        "ap1_gamut_excursion_ratio": 0.2316,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_hlg_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=89.2 | TLCI=95.2 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 3,
+      "scene_title": "Upholstery & Soft Architecture",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "arri_logc4_awg4",
+        "matrix_3x3": [
+          [
+            0.8589,
+            0.1072,
+            0.0339
+          ],
+          [
+            0.0474,
+            0.9038,
+            0.0488
+          ],
+          [
+            0.0149,
+            0.0721,
+            0.913
+          ]
+        ],
+        "determinant": 0.700814,
+        "condition_number": 1.0182,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5500.0,
+        "fill_cct_k": 5200.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 90.0,
+        "tlci_base": 96.0,
+        "ssi_effective": 89.25,
+        "tlci_effective": 95.25
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.82,
+          0.74,
+          0.58
+        ],
+        "ap1_gamut_excursion_ratio": 0.2316,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_hlg_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=89.2 | TLCI=95.2 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    },
+    {
+      "scene_number": 4,
+      "scene_title": "The Final Flourish & The ASMR Stillness",
+      "storytelling_mode": "A",
+      "idt": {
+        "camera_space": "arri_logc4_awg4",
+        "matrix_3x3": [
+          [
+            0.8589,
+            0.1072,
+            0.0339
+          ],
+          [
+            0.0474,
+            0.9038,
+            0.0488
+          ],
+          [
+            0.0149,
+            0.0721,
+            0.913
+          ]
+        ],
+        "determinant": 0.700814,
+        "condition_number": 1.0182,
+        "white_point_neutrality_err": 0.0,
+        "working_space": "ACEScg"
+      },
+      "spectral": {
+        "key_cct_k": 5500.0,
+        "fill_cct_k": 5200.0,
+        "mixed_camera_vendors": false,
+        "matched_idt_lut_applied": true,
+        "ssi_base": 90.0,
+        "tlci_base": 96.0,
+        "ssi_effective": 89.25,
+        "tlci_effective": 95.25
+      },
+      "gamut": {
+        "peak_ap1_rgb": [
+          0.82,
+          0.74,
+          0.58
+        ],
+        "ap1_gamut_excursion_ratio": 0.2316,
+        "has_negative_ap1_channel": false,
+        "rgc_enabled": true,
+        "raw_passthrough_locked": false,
+        "codec_bit_depth": 12,
+        "is_half_float_exr": false,
+        "dynamic_range_stops": 15.0,
+        "cv_per_stop": 196.61,
+        "odt_display_target": "rec2020_hlg_1000nit"
+      },
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "remediation_notes": [],
+      "prompt_token": "[OCIO_ACES: IDT=arri_logc4_awg4 | Cond=1.02 | SSI=89.2 | TLCI=95.2 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]"
+    }
+  ],
+  "min_ssi_effective": 89.25,
+  "min_tlci_effective": 95.25,
+  "max_idt_condition_number": 1.0182,
+  "max_ap1_gamut_excursion": 0.2316,
+  "min_cv_per_stop": 196.61,
+  "cleared": true,
+  "clearance_status": "cleared",
+  "non_healable_holds": [],
+  "violations": [],
+  "prompt_token": "[OCIO_ACES: IDT=ACES2.0 | Cond=1.02 | SSI=89.2 | TLCI=95.2 | RGC=ON | CV/Stop=196.6 | Status=CLEARED]",
+  "summary": "OCIO v2.4 / ACES 2.0 (A): 4 scenes | Min SSI=89.2 | Min TLCI=95.2 | Max Cond=1.02 | Max AP1 Exc=0.232 | Min CV/Stop=196.6 | Status=CLEARED"
+}

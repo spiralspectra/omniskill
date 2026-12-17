@@ -587,6 +587,8 @@ def synthesize_custom_bible(
         "master_set_construction",
         "master_production_sound",
         "master_content_security",
+        "master_set_medic",
+        "master_ocio_aces",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -632,6 +634,8 @@ def synthesize_custom_bible(
             "set_construction_spec",
             "production_sound_spec",
             "content_security_spec",
+            "set_medic_spec",
+            "ocio_aces_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -2155,6 +2159,66 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_content_security, "scene_specs", None))
     )
 
+    # PM-FEAT-077 & PM-FEAT-078: Set Medic & Occupational Physiology + OpenColorIO OCIO v2.4 ACES 2.0 Pipeline Backfill
+    _sm_pre = getattr(bible, "master_set_medic", None)
+    _sm_missing_pre = (
+        _sm_pre is None
+        or not getattr(_sm_pre, "scenes", None)
+        or any(getattr(sc, "set_medic_spec", None) is None for sc in (getattr(bible, "scenes", None) or []))
+    )
+    _oc_pre = getattr(bible, "master_ocio_aces", None)
+    _oc_missing_pre = (
+        _oc_pre is None
+        or not getattr(_oc_pre, "scenes", None)
+        or any(getattr(sc, "ocio_aces_spec", None) is None for sc in (getattr(bible, "scenes", None) or []))
+    )
+    if _sm_missing_pre or _oc_missing_pre:
+        if _sm_pre is None or not getattr(_sm_pre, "scenes", None):
+            bible.master_set_medic = None
+        if _oc_pre is None or not getattr(_oc_pre, "scenes", None):
+            bible.master_ocio_aces = None
+        hydrate_v239_fn = getattr(_presets_mod, "hydrate_set_medic_and_ocio_aces_specs", None)
+        if callable(hydrate_v239_fn):
+            hydrate_v239_fn(bible)
+        else:
+            if _sm_missing_pre:
+                from omni_director.tools.set_medic_health import compile_set_medic_manifest
+
+                bible.master_set_medic = compile_set_medic_manifest(bible)
+            if _oc_missing_pre:
+                from omni_director.tools.ocio_aces_pipeline import compile_ocio_aces_manifest
+
+                bible.master_ocio_aces = compile_ocio_aces_manifest(bible)
+    _cur_sm = getattr(bible, "master_set_medic", None)
+    if _cur_sm is not None:
+        sm_specs = list(getattr(_cur_sm, "scenes", None) or [])
+        sm_by_sc = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in sm_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "set_medic_spec", None):
+                matched_sm = sm_by_sc.get(sc_num) or (sm_specs[idx - 1] if len(sm_specs) >= idx else None)
+                if matched_sm is not None:
+                    sc.set_medic_spec = matched_sm.model_copy(deep=True)
+    _cur_oc = getattr(bible, "master_ocio_aces", None)
+    if _cur_oc is not None:
+        oc_specs = list(getattr(_cur_oc, "scenes", None) or [])
+        oc_by_sc = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in oc_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "ocio_aces_spec", None):
+                matched_oc = oc_by_sc.get(sc_num) or (oc_specs[idx - 1] if len(oc_specs) >= idx else None)
+                if matched_oc is not None:
+                    sc.ocio_aces_spec = matched_oc.model_copy(deep=True)
+    _medic_or_ocio_hydrated = (
+        _sm_missing_pre
+        and getattr(bible, "master_set_medic", None) is not None
+        and bool(getattr(bible.master_set_medic, "scenes", None))
+    ) or (
+        _oc_missing_pre
+        and getattr(bible, "master_ocio_aces", None) is not None
+        and bool(getattr(bible.master_ocio_aces, "scenes", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..074)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -2197,6 +2261,7 @@ def _backfill_production_specs(
         or _hs_or_vv_hydrated
         or _grip_or_scenic_hydrated
         or _sound_or_security_hydrated
+        or _medic_or_ocio_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -5090,6 +5155,68 @@ class DirectorPipeline:
             else bool(cs_tel.get("content_security_cleared", False))
         )
 
+        # PM-FEAT-077: Set Medic & Occupational Physiology Telemetry Metrics
+        sm_manifest = getattr(bible, "master_set_medic", None)
+        sm_tel: Dict[str, Any] = {}
+        if sm_manifest is not None:
+            try:
+                from omni_director.tools.set_medic_health import get_set_medic_telemetry_metrics
+                sm_tel = get_set_medic_telemetry_metrics(sm_manifest) or {}
+            except Exception:
+                pass
+        set_medic_token = str(sm_tel.get("set_medic_token") or getattr(sm_manifest, "set_medic_token", "") or "").strip() if sm_manifest else ""
+        medic_max_wbgt_eff_c, _ok_sm_wbgt = _tel_finite_float(sm_manifest, "max_wbgt_effective_c", 2, 99.0) if sm_manifest else (float(sm_tel.get("medic_max_wbgt_eff_c", 0.0)), False)
+        medic_min_wind_chill_c, _ok_sm_wc = _tel_finite_float(sm_manifest, "min_wind_chill_c", 2, -99.0) if sm_manifest else (float(sm_tel.get("medic_min_wind_chill_c", 0.0)), False)
+        medic_max_noise_dose_pct, _ok_sm_dose = _tel_finite_float(sm_manifest, "max_niosh_noise_dose_pct", 2, 999.0) if sm_manifest else (float(sm_tel.get("medic_max_noise_dose_pct", 0.0)), False)
+        medic_max_peak_dbc, _ok_sm_peak = _tel_finite_float(sm_manifest, "max_peak_impulse_dbc", 2, 999.0) if sm_manifest else (float(sm_tel.get("medic_max_peak_dbc", 0.0)), False)
+        medic_max_ems_eta_min, _ok_sm_eta = _tel_finite_float(sm_manifest, "max_trauma_eta_min", 2, 999.0) if sm_manifest else (float(sm_tel.get("medic_max_ems_eta_min", 0.0)), False)
+        medic_hydration_liters_hr, _ok_sm_hyd = _tel_finite_float(sm_manifest, "total_hydration_liters_hr", 2, 0.0) if sm_manifest else (float(sm_tel.get("medic_hydration_liters_hr", 0.0)), False)
+        set_medic_cleared = (
+            bool(getattr(sm_manifest, "cleared", False))
+            and _ok_sm_wbgt
+            and _ok_sm_wc
+            and _ok_sm_dose
+            and _ok_sm_peak
+            and _ok_sm_eta
+            and _ok_sm_hyd
+            if sm_manifest
+            else bool(sm_tel.get("set_medic_cleared", False))
+        )
+
+        # PM-FEAT-078: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline Telemetry Metrics
+        oc_manifest = getattr(bible, "master_ocio_aces", None)
+        oc_tel: Dict[str, Any] = {}
+        if oc_manifest is not None:
+            try:
+                from omni_director.tools.ocio_aces_pipeline import get_ocio_aces_telemetry_metrics
+                oc_tel = get_ocio_aces_telemetry_metrics(oc_manifest) or {}
+            except Exception:
+                pass
+        ocio_aces_token = str(oc_tel.get("ocio_aces_token") or getattr(oc_manifest, "ocio_aces_token", "") or "").strip() if oc_manifest else ""
+        ocio_min_ssi_score, _ok_oc_ssi = _tel_finite_float(oc_manifest, "min_ssi_effective", 2, 0.0) if oc_manifest else (float(oc_tel.get("ocio_min_ssi_score", 0.0)), False)
+        ocio_min_tlci_score, _ok_oc_tlci = _tel_finite_float(oc_manifest, "min_tlci_effective", 2, 0.0) if oc_manifest else (float(oc_tel.get("ocio_min_tlci_score", 0.0)), False)
+        ocio_max_matrix_cond, _ok_oc_cond = _tel_finite_float(oc_manifest, "max_idt_condition_number", 4, 999.0) if oc_manifest else (float(oc_tel.get("ocio_max_matrix_cond", 0.0)), False)
+        ocio_max_gamut_excursion, _ok_oc_exc = _tel_finite_float(oc_manifest, "max_ap1_gamut_excursion", 4, 99.0) if oc_manifest else (float(oc_tel.get("ocio_max_gamut_excursion", 0.0)), False)
+        ocio_min_cv_per_stop, _ok_oc_cv = _tel_finite_float(oc_manifest, "min_cv_per_stop", 2, 0.0) if oc_manifest else (float(oc_tel.get("ocio_min_cv_per_stop", 0.0)), False)
+        ocio_aces_version = str(
+            oc_tel.get("ocio_aces_version")
+            or (
+                f"OCIO-{getattr(oc_manifest, 'ocio_profile_version', '2.4')}/ACES-{getattr(oc_manifest, 'aces_version', '2.0')}"
+                if oc_manifest
+                else "OCIO-2.4/ACES-2.0"
+            )
+        )
+        ocio_aces_cleared = (
+            bool(getattr(oc_manifest, "cleared", False))
+            and _ok_oc_ssi
+            and _ok_oc_tlci
+            and _ok_oc_cond
+            and _ok_oc_exc
+            and _ok_oc_cv
+            if oc_manifest
+            else bool(oc_tel.get("ocio_aces_cleared", False))
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -5331,6 +5458,22 @@ class DirectorPipeline:
             "tpn_max_vmaf_delta": tpn_max_vmaf_delta,
             "tpn_nda_seal_coverage_pct": tpn_nda_seal_coverage_pct,
             "content_security_cleared": content_security_cleared,
+            "set_medic_token": set_medic_token,
+            "medic_max_wbgt_eff_c": medic_max_wbgt_eff_c,
+            "medic_min_wind_chill_c": medic_min_wind_chill_c,
+            "medic_max_noise_dose_pct": medic_max_noise_dose_pct,
+            "medic_max_peak_dbc": medic_max_peak_dbc,
+            "medic_max_ems_eta_min": medic_max_ems_eta_min,
+            "medic_hydration_liters_hr": medic_hydration_liters_hr,
+            "set_medic_cleared": set_medic_cleared,
+            "ocio_aces_token": ocio_aces_token,
+            "ocio_min_ssi_score": ocio_min_ssi_score,
+            "ocio_min_tlci_score": ocio_min_tlci_score,
+            "ocio_max_matrix_cond": ocio_max_matrix_cond,
+            "ocio_max_gamut_excursion": ocio_max_gamut_excursion,
+            "ocio_min_cv_per_stop": ocio_min_cv_per_stop,
+            "ocio_aces_version": ocio_aces_version,
+            "ocio_aces_cleared": ocio_aces_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

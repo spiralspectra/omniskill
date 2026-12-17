@@ -336,6 +336,24 @@ SAFE_KEYS = {
     "tpn_max_vmaf_delta",
     "tpn_nda_seal_coverage_pct",
     "content_security_cleared",
+    # PM-FEAT-077: Set Medic & Occupational Physiology
+    "set_medic_token",
+    "medic_max_wbgt_eff_c",
+    "medic_min_wind_chill_c",
+    "medic_max_noise_dose_pct",
+    "medic_max_peak_dbc",
+    "medic_max_ems_eta_min",
+    "medic_hydration_liters_hr",
+    "set_medic_cleared",
+    # PM-FEAT-078: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline
+    "ocio_aces_token",
+    "ocio_min_ssi_score",
+    "ocio_min_tlci_score",
+    "ocio_max_matrix_cond",
+    "ocio_max_gamut_excursion",
+    "ocio_min_cv_per_stop",
+    "ocio_aces_version",
+    "ocio_aces_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -752,6 +770,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "tpn_access_nda_seal_ledger.csv",
     "forensic_watermark_sightline_audit.csv",
     "mpa_tpn_security_brief.md",
+    # PM-FEAT-077: Set Medic & Occupational Physiology (WBGT, Wind Chill, NIOSH Noise & EMS Trauma)
+    "set_medic_health_manifest.json",
+    "wbgt_noise_dosimetry_ledger.csv",
+    "ems_trauma_response_plan.csv",
+    "set_medic_emergency_brief.md",
+    # PM-FEAT-078: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline, IDT Matrix & Gamut Compression
+    "ocio_aces_pipeline_manifest.json",
+    "aces_pipeline_config.ocio",
+    "camera_spectral_metamerism_matrix.csv",
+    "ocio_color_pipeline_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -785,6 +813,7 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".iif",
     ".ics",
     ".bvh",
+    ".ocio",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({

@@ -825,6 +825,46 @@ def export_all_nle_artifacts(
             "content_security_cleared": bool(_first_attr(manifest, ("content_security_cleared", "cleared"), False)),
         }
 
+    def _extract_set_medic_metrics(manifest: Any) -> Dict[str, Any]:
+        try:
+            from omni_director.tools.set_medic_health import get_set_medic_telemetry_metrics
+            raw_metrics = get_set_medic_telemetry_metrics(manifest)
+            if isinstance(raw_metrics, dict) and "set_medic_token" in raw_metrics:
+                return raw_metrics
+        except Exception:
+            pass
+        return {
+            "set_medic_token": str(_first_attr(manifest, ("set_medic_token",), "") or ""),
+            "medic_max_wbgt_eff_c": float(_first_attr(manifest, ("max_wbgt_effective_c", "medic_max_wbgt_eff_c"), 0.0)),
+            "medic_min_wind_chill_c": float(_first_attr(manifest, ("min_wind_chill_c", "medic_min_wind_chill_c"), 20.0)),
+            "medic_max_noise_dose_pct": float(_first_attr(manifest, ("max_niosh_noise_dose_pct", "medic_max_noise_dose_pct"), 0.0)),
+            "medic_max_peak_dbc": float(_first_attr(manifest, ("max_peak_impulse_dbc", "medic_max_peak_dbc"), 0.0)),
+            "medic_max_ems_eta_min": float(_first_attr(manifest, ("max_trauma_eta_min", "medic_max_ems_eta_min"), 0.0)),
+            "medic_hydration_liters_hr": float(_first_attr(manifest, ("total_hydration_liters_hr", "medic_hydration_liters_hr"), 0.0)),
+            "set_medic_cleared": bool(_first_attr(manifest, ("cleared", "set_medic_cleared"), False)),
+        }
+
+    def _extract_ocio_aces_metrics(manifest: Any) -> Dict[str, Any]:
+        try:
+            from omni_director.tools.ocio_aces_pipeline import get_ocio_aces_telemetry_metrics
+            raw_metrics = get_ocio_aces_telemetry_metrics(manifest)
+            if isinstance(raw_metrics, dict) and "ocio_aces_token" in raw_metrics:
+                return raw_metrics
+        except Exception:
+            pass
+        ocio_ver = str(_first_attr(manifest, ("ocio_profile_version",), "2.4") or "2.4")
+        aces_ver = str(_first_attr(manifest, ("aces_version",), "2.0") or "2.0")
+        return {
+            "ocio_aces_token": str(_first_attr(manifest, ("ocio_aces_token",), "") or ""),
+            "ocio_min_ssi_score": float(_first_attr(manifest, ("min_ssi_effective", "ocio_min_ssi_score"), 0.0)),
+            "ocio_min_tlci_score": float(_first_attr(manifest, ("min_tlci_effective", "ocio_min_tlci_score"), 0.0)),
+            "ocio_max_matrix_cond": float(_first_attr(manifest, ("max_idt_condition_number", "ocio_max_matrix_cond"), 1.0)),
+            "ocio_max_gamut_excursion": float(_first_attr(manifest, ("max_ap1_gamut_excursion", "ocio_max_gamut_excursion"), 0.0)),
+            "ocio_min_cv_per_stop": float(_first_attr(manifest, ("min_cv_per_stop", "ocio_min_cv_per_stop"), 0.0)),
+            "ocio_aces_version": f"OCIO-{ocio_ver}/ACES-{aces_ver}",
+            "ocio_aces_cleared": bool(_first_attr(manifest, ("cleared", "ocio_aces_cleared"), False)),
+        }
+
     _subsystem_telemetry_hooks: Dict[str, Dict[str, Any]] = {
         "omni_director.tools.picture_car_logistics": {
             "compiler": "compile_picture_car_manifest",
@@ -898,6 +938,18 @@ def export_all_nle_artifacts(
             "manifest_attrs": ("master_content_security", "content_security_manifest", "content_security", "mpa_tpn_manifest"),
             "extractor": _extract_content_security_metrics,
         },
+        "omni_director.tools.set_medic_health": {
+            "compiler": "compile_set_medic_manifest",
+            "profile_getter": "get_domain_set_medic_profile",
+            "manifest_attrs": ("master_set_medic", "set_medic_manifest", "set_medic"),
+            "extractor": _extract_set_medic_metrics,
+        },
+        "omni_director.tools.ocio_aces_pipeline": {
+            "compiler": "compile_ocio_aces_manifest",
+            "profile_getter": "get_domain_ocio_aces_profile",
+            "manifest_attrs": ("master_ocio_aces", "ocio_aces_manifest", "ocio_pipeline", "ocio_aces"),
+            "extractor": _extract_ocio_aces_metrics,
+        },
     }
 
     for _mod_path, _fn_name, _label in (
@@ -966,6 +1018,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.set_construction_scenic", "export_set_construction_bundle", "Set construction structural loads, NFPA 701 & stage HVAC thermal bundle"),
         ("omni_director.tools.production_sound_acoustics", "export_production_sound_bundle", "Production sound, boom/lav directivity, room acoustics & BWF iXML bundle"),
         ("omni_director.tools.content_security_tpn", "export_content_security_bundle", "MPA TPN content security, forensic watermarking & sightline audit bundle"),
+        ("omni_director.tools.set_medic_health", "export_all_set_medic_artifacts", "Set Medic & occupational physiology WBGT, wind chill, NIOSH noise & EMS trauma bundle"),
+        ("omni_director.tools.ocio_aces_pipeline", "export_all_ocio_aces_artifacts", "OpenColorIO OCIO v2.4 ACES 2.0 pipeline, IDT matrix & AP1 gamut compression bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)
