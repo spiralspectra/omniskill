@@ -41,7 +41,7 @@ try:
     from omni_director import __version__
     DEFAULT_DOCTOR_VERSION = __version__
 except Exception:
-    DEFAULT_DOCTOR_VERSION = "2.39.0"
+    DEFAULT_DOCTOR_VERSION = "2.40.0"
 
 
 class CheckStatus(str, Enum):
@@ -551,6 +551,24 @@ def run_doctor(
             "ocio_min_cv_per_stop",
             "ocio_aces_version",
             "ocio_aces_cleared",
+            # PM-FEAT-079
+            "transportation_fleet_token",
+            "fleet_vehicle_count",
+            "fleet_max_gvwr_util_pct",
+            "fleet_max_hos_drive_hr",
+            "fleet_min_clearance_m",
+            "fleet_max_unit_move_min",
+            "fleet_total_co2e_kg",
+            "transportation_fleet_cleared",
+            # PM-FEAT-080
+            "camera_exposure_token",
+            "exposure_max_ev_error",
+            "exposure_min_snr_18_db",
+            "exposure_min_dr_stops",
+            "exposure_max_nd_od",
+            "exposure_max_airy_ratio",
+            "exposure_max_pan_judder",
+            "camera_exposure_cleared",
             # NLE export skip diagnostics metadata
             "nle_export_skipped_details",
         )
@@ -710,6 +728,16 @@ def run_doctor(
             "aces_pipeline_config.ocio",
             "camera_spectral_metamerism_matrix.csv",
             "ocio_color_pipeline_brief.md",
+            # PM-FEAT-079
+            "transportation_fleet_manifest.json",
+            "basecamp_fleet_route.geojson",
+            "fleet_hos_axle_ledger.csv",
+            "transportation_captain_brief.md",
+            # PM-FEAT-080
+            "camera_exposure_manifest.json",
+            "sensor_exposure_snr_ledger.csv",
+            "mattebox_filter_pack_order.csv",
+            "dp_exposure_photometry_brief.md",
         )
         missing_safe_keys = [k for k in required_safe_tokens if k not in SAFE_KEYS]
         vault_lower = {k.lower() for k in EXACT_ARTIFACT_DEPARTMENT_MAP}
@@ -737,6 +765,7 @@ def run_doctor(
             ".ics",
             ".bvh",
             ".ocio",
+            ".geojson",
         )
         missing_extensions = [
             ext for ext in required_extensions if ext not in DISCOVERABLE_ARTIFACT_EXTENSIONS
@@ -768,17 +797,17 @@ def run_doctor(
             count_drift_issues.append(
                 f"duplicate entries in KNOWN_PRODUCTION_ARTIFACTS: {', '.join(_dup_arts)}"
             )
-        if len(KNOWN_PRODUCTION_ARTIFACTS) < 298:
+        if len(KNOWN_PRODUCTION_ARTIFACTS) < 306:
             count_drift_issues.append(
-                f"KNOWN_PRODUCTION_ARTIFACTS count {len(KNOWN_PRODUCTION_ARTIFACTS)} < expected 298"
+                f"KNOWN_PRODUCTION_ARTIFACTS count {len(KNOWN_PRODUCTION_ARTIFACTS)} < expected 306"
             )
-        if len(SAFE_KEYS) < 312:
+        if len(SAFE_KEYS) < 328:
             count_drift_issues.append(
-                f"SAFE_KEYS count {len(SAFE_KEYS)} < expected 312"
+                f"SAFE_KEYS count {len(SAFE_KEYS)} < expected 328"
             )
-        if len(cli_spec_artifacts) < 97:
+        if len(cli_spec_artifacts) < 105:
             count_drift_issues.append(
-                f"CLI spec artifacts count {len(cli_spec_artifacts)} < expected 97"
+                f"CLI spec artifacts count {len(cli_spec_artifacts)} < expected 105"
             )
         if (
             not missing_safe_keys
@@ -846,24 +875,13 @@ def run_doctor(
             remediation="Ensure omni_director.telemetry and omni_director.tools.archive_vault import cleanly.",
         ))
 
-    # 10. Version metadata parity check across package metadata, core modules, tools, and daily council runner
+    # 10. Version metadata parity check across package metadata, core modules, dynamically discovered HUDs, and daily council runner
     try:
         import tomllib
         import omni_director as _pkg_root
         import omni_director.schemas as _schemas_mod
         from omni_director.tools import drone_flight as _drone_mod
         from omni_director.tools import html_compiler as _html_mod
-        from omni_director.tools import html_hud_v229 as _hud_v229_mod
-        from omni_director.tools import html_hud_v230 as _hud_v230_mod
-        from omni_director.tools import html_hud_v231 as _hud_v231_mod
-        from omni_director.tools import html_hud_v232 as _hud_v232_mod
-        from omni_director.tools import html_hud_v233 as _hud_v233_mod
-        from omni_director.tools import html_hud_v234 as _hud_v234_mod
-        from omni_director.tools import html_hud_v235 as _hud_v235_mod
-        from omni_director.tools import html_hud_v236 as _hud_v236_mod
-        from omni_director.tools import html_hud_v237 as _hud_v237_mod
-        from omni_director.tools import html_hud_v238 as _hud_v238_mod
-        from omni_director.tools import html_hud_v239 as _hud_v239_mod
 
         init_ver = str(getattr(_pkg_root, "__version__", "") or "").strip()
         schemas_ver = str(getattr(_schemas_mod, "__version__", "") or "").strip()
@@ -876,45 +894,46 @@ def run_doctor(
                 pyproject_data = tomllib.load(fh)
             pyproject_ver = str(pyproject_data.get("project", {}).get("version", "") or "").strip()
 
+        tools_dir = pkg_root / "tools"
+        discovered_hud_modules: List[tuple[int, str, Path]] = []
+        if tools_dir.is_dir():
+            for _hud_path in tools_dir.glob("html_hud_v2*.py"):
+                _m_hud = re.fullmatch(r"html_hud_v(\d+)\.py", _hud_path.name)
+                if not _m_hud:
+                    continue
+                _hud_ver_num = int(_m_hud.group(1))
+                if _hud_ver_num >= 229:
+                    discovered_hud_modules.append((_hud_ver_num, _hud_path.stem, _hud_path))
+        discovered_hud_modules.sort(key=lambda item: item[0])
+
         versions_found: Dict[str, str] = {
             "init": init_ver,
             "schemas": schemas_ver,
             "doctor_runtime": str(DEFAULT_DOCTOR_VERSION or "").strip(),
             "drone_flight_runtime": str(getattr(_drone_mod, "_OMNI_VERSION", "") or "").strip(),
             "html_compiler_runtime": str(getattr(_html_mod, "__version__", "") or "").strip(),
-            "html_hud_v229_runtime": str(getattr(_hud_v229_mod, "__version__", "") or "").strip(),
-            "html_hud_v230_runtime": str(getattr(_hud_v230_mod, "__version__", "") or "").strip(),
-            "html_hud_v231_runtime": str(getattr(_hud_v231_mod, "__version__", "") or "").strip(),
-            "html_hud_v232_runtime": str(getattr(_hud_v232_mod, "__version__", "") or "").strip(),
-            "html_hud_v233_runtime": str(getattr(_hud_v233_mod, "__version__", "") or "").strip(),
-            "html_hud_v234_runtime": str(getattr(_hud_v234_mod, "__version__", "") or "").strip(),
-            "html_hud_v235_runtime": str(getattr(_hud_v235_mod, "__version__", "") or "").strip(),
-            "html_hud_v236_runtime": str(getattr(_hud_v236_mod, "__version__", "") or "").strip(),
-            "html_hud_v237_runtime": str(getattr(_hud_v237_mod, "__version__", "") or "").strip(),
-            "html_hud_v238_runtime": str(getattr(_hud_v238_mod, "__version__", "") or "").strip(),
-            "html_hud_v239_runtime": str(getattr(_hud_v239_mod, "__version__", "") or "").strip(),
         }
+        stale_hud_issues: Dict[str, List[str]] = {}
+        for _, _hud_stem, _hud_path in discovered_hud_modules:
+            _hud_mod = importlib.import_module(f"omni_director.tools.{_hud_stem}")
+            versions_found[f"{_hud_stem}_runtime"] = str(getattr(_hud_mod, "__version__", "") or "").strip()
+            _hud_text = _hud_path.read_text(encoding="utf-8")
+            _hud_issues: List[str] = []
+            if not re.search(
+                r"from\s+omni_director\.schemas\s+import\s+[^\n]*\b__version__\b",
+                _hud_text,
+            ):
+                _hud_issues.append("missing `from omni_director.schemas import __version__`")
+            _quoted_vers = re.findall(r"""["']v?(\d+\.\d+\.\d+)["']""", _hud_text)
+            if _quoted_vers:
+                _hud_issues.append(
+                    f"hardcoded version literal(s): {', '.join(sorted(set(_quoted_vers)))}"
+                )
+            if _hud_issues:
+                stale_hud_issues[_hud_path.name] = _hud_issues
+
         if pyproject_ver is not None:
             versions_found["pyproject"] = pyproject_ver
-
-        stale_hud_issues: Dict[str, List[str]] = {}
-        for _hud_filename in ("html_hud_v229.py", "html_hud_v230.py", "html_hud_v231.py", "html_hud_v232.py", "html_hud_v233.py", "html_hud_v234.py", "html_hud_v235.py", "html_hud_v236.py", "html_hud_v237.py", "html_hud_v238.py", "html_hud_v239.py"):
-            _hud_path = pkg_root / "tools" / _hud_filename
-            if _hud_path.is_file():
-                _hud_text = _hud_path.read_text(encoding="utf-8")
-                _hud_issues: List[str] = []
-                if not re.search(
-                    r"from\s+omni_director\.schemas\s+import\s+[^\n]*\b__version__\b",
-                    _hud_text,
-                ):
-                    _hud_issues.append("missing `from omni_director.schemas import __version__`")
-                _quoted_vers = re.findall(r"""["']v?(\d+\.\d+\.\d+)["']""", _hud_text)
-                if _quoted_vers:
-                    _hud_issues.append(
-                        f"hardcoded version literal(s): {', '.join(sorted(set(_quoted_vers)))}"
-                    )
-                if _hud_issues:
-                    stale_hud_issues[_hud_filename] = _hud_issues
 
         doctor_src_path = Path(__file__).resolve()
         if doctor_src_path.is_file():
@@ -975,6 +994,10 @@ def run_doctor(
 
         distinct = {v for v in versions_found.values() if v}
         missing_sources = [k for k, v in versions_found.items() if not v]
+        _ver_nums = [int(part) for part in init_ver.split(".")[:2] if part.isdigit()]
+        _expected_min_huds = max(11, _ver_nums[1] - 29 + 1) if len(_ver_nums) >= 2 and _ver_nums[0] == 2 else 11
+        _expected_min_sources = 12 + _expected_min_huds
+        _discovered_hud_names = ", ".join(path.name for _, _, path in discovered_hud_modules)
 
         if stale_hud_issues:
             checks.append(DiagnosticCheck(
@@ -982,10 +1005,26 @@ def run_doctor(
                 status=CheckStatus.FAIL,
                 message=f"Active HUD version drift/hardcoded literals detected: {stale_hud_issues}",
                 remediation=(
-                    "Ensure html_hud_v229.py, html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, html_hud_v237.py, html_hud_v238.py, and html_hud_v239.py import `__version__` from `omni_director.schemas` "
+                    f"Ensure all discovered HUD modules ({_discovered_hud_names}) import `__version__` from `omni_director.schemas` "
                     "with zero hardcoded version string literals."
                 ),
                 details={"versions_found": versions_found, "stale_hud_issues": stale_hud_issues},
+            ))
+        elif len(discovered_hud_modules) < _expected_min_huds or (
+            pyproject_ver is not None and len(versions_found) < _expected_min_sources
+        ):
+            checks.append(DiagnosticCheck(
+                name="version_metadata_parity",
+                status=CheckStatus.FAIL,
+                message=(
+                    f"Insufficient version metadata sources discovered: {len(versions_found)} sources / "
+                    f"{len(discovered_hud_modules)} HUD modules (expected >= {_expected_min_sources} sources / "
+                    f">= {_expected_min_huds} HUD modules for v{init_ver})"
+                ),
+                remediation=(
+                    "Ensure all html_hud_v2*.py (>= v229) modules and core version sources exist and expose `__version__`."
+                ),
+                details=versions_found,
             ))
         elif len(distinct) == 1 and not missing_sources and pyproject_ver is not None:
             ver_str = next(iter(distinct))
@@ -1004,10 +1043,8 @@ def run_doctor(
                 message=f"Version metadata mismatch detected: {versions_found}",
                 remediation=(
                     "Align version across pyproject.toml, __init__.py, schemas.py, doctor.py, "
-                    "drone_flight.py, imf_dcp_packager.py, html_compiler.py, html_hud_v229.py, "
-                    "html_hud_v230.py, html_hud_v231.py, html_hud_v232.py, html_hud_v233.py, "
-                    "html_hud_v234.py, html_hud_v235.py, html_hud_v236.py, html_hud_v237.py, "
-                    "html_hud_v238.py, html_hud_v239.py, and scripts/run_daily_council.py."
+                    "drone_flight.py, imf_dcp_packager.py, html_compiler.py, dynamically discovered "
+                    f"HUD modules ({_discovered_hud_names}), and scripts/run_daily_council.py."
                 ),
                 details=versions_found,
             ))

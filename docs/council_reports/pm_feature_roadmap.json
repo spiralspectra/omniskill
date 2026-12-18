@@ -1,6 +1,6 @@
 {
-  "version": "2.39.0",
-  "timestamp": "2026-12-17T10:40:19.804138+00:00",
+  "version": "2.40.0",
+  "timestamp": "2026-12-18T14:07:31.769033+00:00",
   "persona": "council-product-manager",
   "persona_prompt": "You are a world-class senior product manager that recently joined this project from a top software company. You will inspect everything about this product and recommend new features and improvements to the product council who will then implement it.",
   "recommendations": [
@@ -1577,6 +1577,54 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v239.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-079",
+      "title": "Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine",
+      "problem_statement": "Transportation Captains, Unit Production Managers, Location Managers, and Sustainability Leads lack deterministic verification of commercial film fleet logistics including Federal Bridge Gross Weight Formula B and single/tandem axle load ceilings, FMCSA 49 CFR Part 395 Hours of Service (11h drive / 14h on-duty / 10h rest / 70h rolling 7-day), Ackermann swept-path turning clearances & basecamp curb footprints, unit-move curfews, range reserves, and Tier-4 Diesel/HVO/EV propulsion carbon accounting with RFC 7946 GeoJSON routing.",
+      "proposed_solution": "Implement FleetVehicleClassEnum, FleetPropulsionEnum, TransportClearanceEnum, FleetVehicleLoadSpec, DriverHosShiftSpec, BasecampSweptPathSpec, UnitMoveEnergySpec, SceneTransportationFleetSpec, and MasterTransportationFleetManifest schemas (master_transportation_fleet / scene.transportation_fleet_spec); omni_director.tools.transportation_fleet (compute_bridge_weight_limit_kg, compute_vehicle_axle_metrics, evaluate_fmcsa_hos_compliance, compute_swept_path_clearance_m, compute_basecamp_curb_footprint_m, compute_unit_move_and_energy_metrics, evaluate_scene_transportation_fleet, evaluate_transportation_fleet_compliance, heal_transportation_fleet_manifest, compile_transportation_fleet_manifest, export_transportation_fleet_bundle exporting transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, and transportation_captain_brief.md); 6-domain Mode A/B calibration via get_domain_transportation_fleet_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [TRANSPORT_FLEET: ...] prompt stripping & 4 non-healable holds (DOT_BRIDGE_OVERWEIGHT_HOLD, FMCSA_HOS_VIOLATION_HOLD, BASECAMP_ACCESS_BLOCKED_HOLD, UNIT_MOVE_CURFEW_HOLD); OTIO CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-transportation-fleet, #transportation-fleet-svg, #btn-transportation-fleet-animatic, hotkey 'Alt+Shift+F5').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/transportation_fleet.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v240.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-080",
+      "title": "Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine",
+      "problem_statement": "Directors of Photography, 1st ACs, DITs, Gaffers, and Visual Effects Supervisors lack deterministic verification of ISO 2720 incident lux photometry, highlight clip headroom, Mode B inter-scene EV continuity (<= 0.33 stops), IR pollution contamination at ND >= 1.20 OD, Airy disk diffraction softening, EMVA 1288 sensor SNR (dB) & dynamic range (stops), and ASC 7s/9s critical pan-speed judder physics.",
+      "proposed_solution": "Implement CinemaSensorProfileEnum, NdFiltrationTypeEnum, ExposureClearanceEnum, IncidentPhotometrySpec, OpticalNdStackSpec, SensorEmvaSnrSpec, PanJudderMotionSpec, SceneCameraExposureSpec, and MasterCameraExposureManifest schemas (master_camera_exposure / scene.camera_exposure_spec); omni_director.tools.camera_exposure_photometry (compute_photometric_exposure_metrics, compute_ir_pollution_and_diffraction, compute_emva1288_sensor_snr, compute_pan_judder_and_blur, evaluate_scene_camera_exposure, evaluate_camera_exposure_compliance, heal_camera_exposure_manifest, compile_camera_exposure_manifest, export_camera_exposure_bundle exporting camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, and dp_exposure_photometry_brief.md); 6-domain Mode A/B calibration via get_domain_camera_exposure_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [CAMERA_EXPOSURE: ...] prompt stripping & 5 non-healable holds (SENSOR_HIGHLIGHT_CLIP_HOLD, IR_POLLUTION_CONTAMINATION_HOLD, DIFFRACTION_SOFTENING_HOLD, LOW_LIGHT_SNR_COLLAPSE_HOLD, PAN_JUDDER_STROBING_HOLD); OTIO CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-camera-exposure-photometry, #camera-exposure-snr-svg, #btn-camera-exposure-animatic, hotkey 'Alt+Shift+F6').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/camera_exposure_photometry.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v240.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

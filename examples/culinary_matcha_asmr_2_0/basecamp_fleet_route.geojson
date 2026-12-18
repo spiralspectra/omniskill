@@ -1,0 +1,295 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "project_title": "Artisanal Japanese Culinary Ceremonial M",
+    "transportation_fleet_token": "TRN-E44B604410",
+    "storytelling_mode": "A",
+    "cleared": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9862,
+              40.7481
+            ],
+            [
+              -73.9852,
+              40.7481
+            ],
+            [
+              -73.9852,
+              40.7487
+            ],
+            [
+              -73.9862,
+              40.7487
+            ],
+            [
+              -73.9862,
+              40.7481
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 1,
+        "basecamp_name": "Midtown Stage Loading Dock Basecamp",
+        "allocated_curb_m": 78.0,
+        "required_curb_m": 42.5,
+        "curb_utilization_pct": 54.49,
+        "horizontal_clearance_margin_m": 3.997,
+        "vertical_clearance_margin_m": 0.75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9857,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-CAM-01",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6600.0,
+        "gvwr_utilization_pct": 75.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9855,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-GRIP-02",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11200.0,
+        "gvwr_utilization_pct": 74.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9853,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-TALENT-03",
+        "vehicle_class": "star_wagon_talent",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 8700.0,
+        "gvwr_utilization_pct": 73.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9851,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-VAN-04",
+        "vehicle_class": "cargo_sprinter",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 3750.0,
+        "gvwr_utilization_pct": 75.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9857,
+            40.7484
+          ],
+          [
+            -73.962,
+            40.7615
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 1,
+        "origin_name": "Midtown Stage Loading Dock Basecamp",
+        "destination_name": "Set S01 (Artisanal Japanese Culinary Ceremoni)",
+        "distance_km": 11.0,
+        "unit_move_total_min": 37.41,
+        "curfew_window_min": 80.0,
+        "fleet_co2e_kg": 7.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9862,
+              40.7481
+            ],
+            [
+              -73.9852,
+              40.7481
+            ],
+            [
+              -73.9852,
+              40.7487
+            ],
+            [
+              -73.9862,
+              40.7487
+            ],
+            [
+              -73.9862,
+              40.7481
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 2,
+        "basecamp_name": "Midtown Stage Loading Dock Basecamp",
+        "allocated_curb_m": 78.0,
+        "required_curb_m": 42.5,
+        "curb_utilization_pct": 54.49,
+        "horizontal_clearance_margin_m": 3.997,
+        "vertical_clearance_margin_m": 0.75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9857,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-CAM-01",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6600.0,
+        "gvwr_utilization_pct": 75.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9855,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-GRIP-02",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11200.0,
+        "gvwr_utilization_pct": 74.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9853,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-TALENT-03",
+        "vehicle_class": "star_wagon_talent",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 8700.0,
+        "gvwr_utilization_pct": 73.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9851,
+          40.7484
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-VAN-04",
+        "vehicle_class": "cargo_sprinter",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 3750.0,
+        "gvwr_utilization_pct": 75.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9857,
+            40.7484
+          ],
+          [
+            -73.962,
+            40.7615
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 2,
+        "origin_name": "Midtown Stage Loading Dock Basecamp",
+        "destination_name": "Set S02 (Artisanal Japanese Culinary Ceremoni)",
+        "distance_km": 11.0,
+        "unit_move_total_min": 37.41,
+        "curfew_window_min": 80.0,
+        "fleet_co2e_kg": 7.68
+      }
+    }
+  ]
+}

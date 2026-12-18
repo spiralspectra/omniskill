@@ -1,6 +1,6 @@
 {
   "bible": {
-    "version": "2.39.0",
+    "version": "2.40.0",
     "project_title": "Advanced Quantum Computing Silicon Proce",
     "logline": "Advanced quantum computing silicon processor hardware fabrication sequence inside an ultra-sterile cleanroom. Precision CNC robotic arm positions a monolithic semiconductor chip wafer beneath laser etching beams, revealing intricate nanoscale circuit pathways, gold wire bonds, and an anodized aluminum cryo-chamber enclosure.",
     "creative_regime": "Regime 2: High-Kinetic & Precision Commercial",
@@ -165,7 +165,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Controlled cinematic soundstage with damp low-end reverb"
         },
-        "omni_prose_prompt": "Wide establishing tracking shot. Advanced quantum computing silicon processor hardware fabrication sequence inside an ultra-sterile cleanroom. Precision CNC robotic arm positions a monolithic semiconductor chip wafer beneath laser etching beams, revealing intricate nanoscale circuit pathways, gold wire bonds, and an anodized aluminum cryo-chamber enclosure.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with CNC Motion Control Arm with 85mm Macro Prime and laser-guided rack focus with Cleanroom 5000K pure white illumination with razor-thin linear specular highlights. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Precision magnetic latch click and Haptic motor vibration pulse. [LOCALIZATION_ADR: locales=en-US,ja-JP,zh-CN,ko-KR,de-DE,fr-FR sync=1.00x wps=2.50 supers=clear]. [SPOTTING_SYNC: bpm=110 bridge=j_cut jcut=8f lcut=0f beat_offset=2f]. [S3D-RIG: 65.0mm IO | Conv: 2.21m | +Parallax: 1.80% | fmt=mv_hevc]. [AD-CUE: \"Advanced Quantum Computing Silic\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Cleanroom Nanotech Systems Engineer:LOOK_A(studio_immaculate)][PROP-STATE: PROP_DEVICE_01=weathered@optical_calibration_plinth | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=530874057 | qa=97.6 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Cleanroom Optical Minimalism & Sub-Millimeter Craft | hook=Sub-millimeter industrial elegance engineered for instant fla...]. [IMF-CPL: 98c1f186-ee7 | SC01 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 180.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-8.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=10.0dB]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=10.3 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]. [ARCHIVE-VAULT: bag=bag-ded11c24 | SC01 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=26.5dBA | load=117.9kW | permit=exempt_private_stage]. [USD-STAGE: SC01 | prims=8 | f=85.0mm | min_dist=1.75m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 85mm | k1=+0.0180 | overscan=3.2% | rs_skew=0.00px | rmse=0.19px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+1.31 | attn_eff=95.9 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Linear Polarizer @ T2.8 | 1.96GB]. [FOLEY-ME: SC01 | 9 cues | -74.0dBFS bleed clean_isolated | M&E -24.2 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.67s | alloc_hold=4.17s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12575W | kva=13.24 | imbal=2.6% | dmx_col=0 | co2e=5.28kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=SCREEN_INSERT_2D | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,552]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$40,277 | actual=$186,214 | var=-10.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=TECH0377844H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-TECH0377844H-F7C2D9 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-TECH-F745C91E | house=Keslow Camera & Leitz Cleanroom | cost=$26,860/34,580 | coi=$940,000/1,500,000 | stalls=2 | wt=3255kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-TECH-B3A510C8 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.04 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=8 | ot=7.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-TECH-01 | zone=macro_texture_detail | label_px=119.7px | drift=2.04% | containment=100.0% | shader=anodized_aluminum | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$116,889.41 | po=$71,244.07 | qual=$43,576.25 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=pneumatic_esd_bench | WLL=31.9x | STOP=0.0m | HAZE=0.00mg/m3 | SYNC=+/-6ms | physics_cleared]. [ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=96.3 | HALO=0.6% | PARALLAX=5.74%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC01 | TOT=24.3h | BOTTLENECK=graphics_dco_versioning | RUSH=NO | on_schedule].",
+        "omni_prose_prompt": "Wide establishing tracking shot. Advanced quantum computing silicon processor hardware fabrication sequence inside an ultra-sterile cleanroom. Precision CNC robotic arm positions a monolithic semiconductor chip wafer beneath laser etching beams, revealing intricate nanoscale circuit pathways, gold wire bonds, and an anodized aluminum cryo-chamber enclosure.. Adhering to character aesthetic <image_1> and architectural staging <image_2>. Shot with CNC Motion Control Arm with 85mm Macro Prime and laser-guided rack focus with Cleanroom 5000K pure white illumination with razor-thin linear specular highlights. Rendered at natural 1.0x real-time speed preserving continuous kinetic momentum conservation, physical inertia, and friction invariants. Diegetic audio captures synchronous Precision magnetic latch click and Haptic motor vibration pulse. [LOCALIZATION_ADR: locales=en-US,ja-JP,zh-CN,ko-KR,de-DE,fr-FR sync=1.00x wps=2.50 supers=clear]. [SPOTTING_SYNC: bpm=110 bridge=j_cut jcut=8f lcut=0f beat_offset=2f]. [S3D-RIG: 65.0mm IO | Conv: 2.21m | +Parallax: 1.80% | fmt=mv_hevc]. [AD-CUE: \"Advanced Quantum Computing Silic\" @ 0.10-3.30s | CVAA=True]. [WARDROBE-LOCK: Cleanroom Nanotech Systems Engineer:LOOK_A(studio_immaculate)][PROP-STATE: PROP_DEVICE_01=weathered@optical_calibration_plinth | slots=3/3]. [RENDER-PROFILE: SC01 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC01 | take=SC01_T1 | seed=530874057 | qa=97.6 | status=qa_passed]. [TREATMENT-BEAT: SC01 | slide=scene_beat_spread | tone=Cleanroom Optical Minimalism & Sub-Millimeter Craft | hook=Sub-millimeter industrial elegance engineered for instant fla...]. [IMF-CPL: 98c1f186-ee7 | SC01 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 180.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC01 | DUCK: music=-8.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=10.0dB]. [COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=10.3 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]. [ARCHIVE-VAULT: bag=bag-66d007b9 | SC01 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=26.5dBA | load=117.9kW | permit=exempt_private_stage]. [USD-STAGE: SC01 | prims=8 | f=85.0mm | min_dist=1.75m | clearance=clear]. [VFX-MATCHMOVE: SC01 | 85mm | k1=+0.0180 | overscan=3.2% | rs_skew=0.00px | rmse=0.19px | status=solved_subpixel]. [PROMPT-AB: SC01 | winner=SC01_V_C(conflict_reconciled) | lift=+1.31 | attn_eff=95.9 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC01 | 1/8pp | 100% cov | Roll SC01_A_T02* | Linear Polarizer @ T2.8 | 1.96GB]. [FOLEY-ME: SC01 | 9 cues | -74.0dBFS bleed clean_isolated | M&E -24.2 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC01 | claims=1 | min_hold=3.67s | alloc_hold=4.17s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC01 | 12575W | kva=13.24 | imbal=2.6% | dmx_col=0 | co2e=5.28kg | safe=True]. [VFX_TURNOVER: shot=SH_001_010 | tier=SCREEN_INSERT_2D | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,552]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$40,277 | actual=$186,214 | var=-10.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC01 | ad_id=TECH0377844H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC01 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC01 | campaign=DCO-TECH0377844H-F7C2D9 | role=hook | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-TECH-F745C91E | house=Keslow Camera & Leitz Cleanroom | cost=$26,860/34,580 | coi=$940,000/1,500,000 | stalls=2 | wt=3255kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-TECH-B3A510C8 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC01 | sim=0.97 | flicker=0.04 | anchors=2 | verdict=locked]. [CREW_COMMS: SC01 | headcount=8 | ot=7.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC01 | sku=SKU-TECH-01 | zone=macro_texture_detail | label_px=119.7px | drift=2.04% | containment=100.0% | shader=anodized_aluminum | status=legible_locked]. [FINANCE_LEDGER: SC01 | direct=$116,889.41 | po=$71,244.07 | qual=$43,576.25 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=pneumatic_esd_bench | WLL=31.9x | STOP=0.0m | HAZE=0.00mg/m3 | SYNC=+/-6ms | physics_cleared]. [ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=96.3 | HALO=0.6% | PARALLAX=5.74%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC01 | TOT=24.3h | BOTTLENECK=graphics_dco_versioning | RUSH=NO | on_schedule]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 5 1 2, RT60=0.18s (Studio Acoustic Foam), Objects: obj_precision_haptic_click (az:+0°, el:-5°, 0.5m); obj_cleanroom_laminar_fan (az:+45°, el:+30°, 2.5m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.0m-10.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: Rec.2020, Peak: 1200 nits, MaxCLL: 1150 nits, MaxFALL: 420 nits]. [1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: AN ULTRA-STERILE CLEANROOM, Cast: 1, 2]. [FILM_STOCK: Kodak Vision3 50D (5203), 35mm 4-perf Academy negative, ISO 50 5500K Daylight, RMS granularity 2.1 (4.2μm dye clouds), halation glow r=3.5px intensity=0.25 (rem-jet 95%), gate weave ±0.3μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 1, Take 1, Roll A01/SR01, Cam A 24.0fps, INT DAY, Filter Clear Macro Optical, 180.0° Shutter, TC 01:00:00:00]. [DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=2-5m PROFILE=linear_cleanroom_flyover GIMBAL_PITCH=-45° SPEED=5.0mps WIND=1kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=static_centered scale=MS axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=b91692f2]. [SAFETY_JSA: risk=moderate exclusion=6.0m hazards=4 status=MITIGATED].",
         "s3d_spec": {
           "scene_number": 1,
           "camera_spec": {
@@ -1111,13 +1111,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1130,7 +1130,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1143,7 +1143,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1156,7 +1156,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -1549,7 +1549,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc01-74057",
           "scene_index": 1,
@@ -1768,7 +1768,7 @@
           ],
           "dominant_hex": "#030712"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ded11c24 | SC01 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-66d007b9 | SC01 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]",
         "location_feasibility": {
           "scene_index": 1,
           "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
@@ -3463,6 +3463,231 @@
           "non_healable_holds": [],
           "remediation_notes": [],
           "prompt_token": "[OCIO_ACES: IDT=acescg_exr_16f | Cond=1.00 | SSI=91.8 | TLCI=96.8 | RGC=ON | CV/Stop=1024.0 | Status=CLEARED]"
+        },
+        "transportation_fleet_spec": {
+          "scene_number": 1,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+          "storytelling_mode": "A",
+          "vehicles": [
+            {
+              "vehicle_id": "TRK-CAM-01",
+              "vehicle_class": "camera_cube",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 8800.0,
+              "curb_weight_kg": 4500.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 6600.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 16.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 4000.0,
+              "bridge_limit_kg": 20865.25,
+              "gvwr_utilization_pct": 75.0,
+              "length_m": 7.2,
+              "width_m": 2.35,
+              "height_m": 3.35,
+              "wheelbase_m": 4.4,
+              "front_overhang_m": 1.1,
+              "min_turning_radius_m": 7.8,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0841,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-GRIP-02",
+              "vehicle_class": "grip_10ton",
+              "propulsion": "hvo_renewable_diesel",
+              "gvwr_kg": 15000.0,
+              "curb_weight_kg": 7300.0,
+              "payload_kg": 3900.0,
+              "gross_weight_kg": 11200.0,
+              "axle_count": 3,
+              "outer_axle_spacing_ft": 24.0,
+              "is_tandem_axle": true,
+              "max_axle_load_kg": 7466.67,
+              "bridge_limit_kg": 24493.99,
+              "gvwr_utilization_pct": 74.67,
+              "length_m": 9.8,
+              "width_m": 2.5,
+              "height_m": 3.75,
+              "wheelbase_m": 6.0,
+              "front_overhang_m": 1.35,
+              "min_turning_radius_m": 9.2,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0839,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-TALENT-03",
+              "vehicle_class": "star_wagon_talent",
+              "propulsion": "hybrid_diesel_ev",
+              "gvwr_kg": 11800.0,
+              "curb_weight_kg": 6600.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 8700.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 18.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 5200.0,
+              "bridge_limit_kg": 21772.43,
+              "gvwr_utilization_pct": 73.73,
+              "length_m": 8.6,
+              "width_m": 2.48,
+              "height_m": 3.6,
+              "wheelbase_m": 5.3,
+              "front_overhang_m": 1.25,
+              "min_turning_radius_m": 8.6,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.08370000000001,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-VAN-04",
+              "vehicle_class": "cargo_sprinter",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 4990.0,
+              "curb_weight_kg": 2650.0,
+              "payload_kg": 1100.0,
+              "gross_weight_kg": 3750.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 14.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 2300.0,
+              "bridge_limit_kg": 19958.06,
+              "gvwr_utilization_pct": 75.15,
+              "length_m": 6.9,
+              "width_m": 2.02,
+              "height_m": 2.85,
+              "wheelbase_m": 4.3,
+              "front_overhang_m": 0.95,
+              "min_turning_radius_m": 7.1,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0835,
+              "stall_lat": 37.422
+            }
+          ],
+          "driver_hos": {
+            "driver_id": "DRV-S01",
+            "cdl_class": "Class A",
+            "driving_hours_today": 5.5,
+            "on_duty_hours_today": 9.2,
+            "off_duty_rest_hours": 12.0,
+            "rolling_7day_hours": 39.0,
+            "relief_driver_assigned": false,
+            "hos_compliant": true
+          },
+          "basecamp": {
+            "basecamp_name": "Campus Innovation Stage Basecamp",
+            "center_lon": -122.0841,
+            "center_lat": 37.422,
+            "corridor_width_m": 9.5,
+            "overhead_clearance_m": 4.7,
+            "allocated_curb_m": 85.0,
+            "overflow_lot_secured": false,
+            "design_vehicle_min_turning_radius_m": 9.2,
+            "design_vehicle_width_m": 2.5,
+            "design_vehicle_wheelbase_m": 6.0,
+            "design_vehicle_front_overhang_m": 1.35,
+            "design_vehicle_height_m": 3.75,
+            "outer_swept_radius_m": 11.778,
+            "inner_swept_radius_m": 6.974,
+            "swept_path_width_m": 4.803,
+            "horizontal_clearance_margin_m": 4.697,
+            "vertical_clearance_margin_m": 0.95,
+            "required_curb_m": 42.5,
+            "curb_utilization_pct": 50.0
+          },
+          "unit_move": {
+            "origin_name": "Campus Innovation Stage Basecamp",
+            "destination_name": "Set S01 (Advanced Quantum Computing Silicon P)",
+            "origin_lon": -122.0841,
+            "origin_lat": 37.422,
+            "dest_lon": -122.0322,
+            "dest_lat": 37.3861,
+            "distance_km": 14.0,
+            "avg_convoy_speed_kmh": 42.0,
+            "staging_buffer_min": 18.0,
+            "unit_move_total_min": 38.0,
+            "curfew_window_min": 85.0,
+            "hard_curfew_locked": true,
+            "propulsion": "battery_electric_ev",
+            "fuel_liters_consumed": 4.0,
+            "ev_energy_kwh": 40.0,
+            "grid_carbon_intensity_kg_per_kwh": 0.18,
+            "hybrid_ev_share_pct": 75.0,
+            "tank_or_battery_range_km": 280.0,
+            "range_reserve_pct": 95.0,
+            "fleet_co2e_kg": 7.2
+          },
+          "max_gvwr_utilization_pct": 75.15,
+          "max_axle_load_kg": 7466.67,
+          "min_bridge_margin_kg": 13072.43,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[TRANSPORT_FLEET: Vehicles=4 | MaxGVWR=75.2% | HOS=5.5hDrv/12.0hRest | SweptMargin=4.70m | Move=38.0min | CO2e=7.2kg | Status=CLEARED]"
+        },
+        "camera_exposure_spec": {
+          "scene_number": 1,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+          "storytelling_mode": "A",
+          "photometry": {
+            "incident_lux": 950.0,
+            "t_stop": 2.8,
+            "ei_iso": 800.0,
+            "fps": 24.0,
+            "shutter_angle_deg": 180.0,
+            "shutter_time_s": 0.020833,
+            "required_lux": 117.6,
+            "effective_lux": 119.6,
+            "delta_ev_stops": 0.024,
+            "ideal_nd_od": 0.907,
+            "sensor_highlight_stops": 8.0,
+            "peak_specular_stops_above_mid": 6.3,
+            "effective_highlight_headroom_stops": 7.976,
+            "highlight_clip_stops": 0.0,
+            "aperture_locked": false,
+            "nd_slot_available": true
+          },
+          "nd_stack": {
+            "nd_filtration_type": "fsnd_full_spectrum",
+            "nd_optical_density": 0.9,
+            "polarizer_optical_density": 0.0,
+            "total_optical_density": 0.9,
+            "ir_cut_filter_present": true,
+            "filter_tray_size": "4x5.65 Panavision",
+            "pixel_pitch_um": 6.07,
+            "airy_disk_um": 3.758,
+            "airy_to_pitch_ratio": 0.619,
+            "ir_pollution_risk": false
+          },
+          "sensor_snr": {
+            "sensor_profile": "arri_alexa_35_s35",
+            "native_base_ei": 800.0,
+            "full_well_capacity_e": 48000.0,
+            "quantum_efficiency": 0.65,
+            "read_noise_e": 2.1,
+            "effective_gain": 1.0,
+            "mid_gray_electrons": 5710.21,
+            "effective_read_noise_e": 2.1,
+            "snr_18_db": 37.56,
+            "dynamic_range_stops": 14.48
+          },
+          "pan_motion": {
+            "hfov_deg": 23.91,
+            "sensor_width_px": 4608,
+            "pan_deg_per_sec": 3.2,
+            "critical_pan_period_s": 7.0,
+            "max_safe_pan_deg_per_sec": 3.416,
+            "pan_judder_ratio": 0.937,
+            "motion_blur_px": 12.85,
+            "camera_move_locked": false
+          },
+          "inter_scene_ev_jump_stops": 0.0,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[CAMERA_EXPOSURE: T/2.8 EI800 | ND=0.90(fsnd_full_spectrum) | dEV=+0.02 | Airy=0.62x | SNR=37.6dB | Pan=0.94x | Status=CLEARED]"
         }
       },
       {
@@ -3511,7 +3736,7 @@
           "dialogue_lines": [],
           "room_acoustics": "Reflective dynamic spatial acoustics with crisp decay"
         },
-        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Advanced quantum computing silicon processor hardware fabrication sequence inside an ultra-sterile cleanroom. Precision CNC robotic arm positions a monolithic semiconductor chip wafer beneath laser etching beams, revealing intricate nanoscale circuit pathways, gold wire bonds, and an anodized aluminum cryo-chamber enclosure.. Maintaining continuity with keyframe <image_3>. CNC Motion Control Arm with 85mm Macro Prime and laser-guided rack focus maneuver at eye-level with Cleanroom 5000K pure white illumination with razor-thin linear specular highlights. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Precision magnetic latch click and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,ja-JP,zh-CN,ko-KR,de-DE,fr-FR sync=1.00x wps=2.50 supers=clear]. [SPOTTING_SYNC: bpm=110 bridge=j_cut jcut=8f lcut=0f beat_offset=2f]. [S3D-RIG: 65.0mm IO | Conv: 2.21m | +Parallax: 1.80% | fmt=mv_hevc]. [AD-CUE: \"Advanced Quantum Computing Silic\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Cleanroom Nanotech Systems Engineer:LOOK_A(studio_immaculate)][PROP-STATE: PROP_DEVICE_01=in_hand_right@optical_calibration_plinth | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Advanced Quantum Computing Silicon]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T1 | seed=1438930939 | qa=98.4 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Cleanroom Optical Minimalism & Sub-Millimeter Craft | hook=Sub-millimeter industrial elegance engineered for instant fla...]. [IMF-CPL: 98c1f186-ee7 | SC02 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 180.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-8.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=10.0dB]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=11.1 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]. [ARCHIVE-VAULT: bag=bag-ded11c24 | SC02 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC02 | window=08:00 - 18:00 (Stage Lock) | noise=27.3dBA | load=117.9kW | permit=exempt_private_stage]. [USD-STAGE: SC02 | prims=8 | f=85.0mm | min_dist=1.75m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 85mm | k1=+0.0180 | overscan=3.2% | rs_skew=0.00px | rmse=0.19px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+2.87 | attn_eff=89.7 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Linear Polarizer @ T2.8 | 1.96GB]. [FOLEY-ME: SC02 | 9 cues | -74.0dBFS bleed clean_isolated | M&E -24.2 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12575W | kva=13.24 | imbal=2.6% | dmx_col=0 | co2e=5.28kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=SCREEN_INSERT_2D | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,552]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$40,277 | actual=$186,214 | var=-10.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=TECH0377844H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-TECH0377844H-F7C2D9 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-TECH-F745C91E | house=Keslow Camera & Leitz Cleanroom | cost=$26,860/34,580 | coi=$940,000/1,500,000 | stalls=2 | wt=3255kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-TECH-B3A510C8 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.04 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=8 | ot=7.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-TECH-02 | zone=macro_texture_detail | label_px=104.7px | drift=2.28% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$116,889.42 | po=$71,244.07 | qual=$43,576.24 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=pneumatic_esd_bench | WLL=31.9x | STOP=0.0m | HAZE=0.00mg/m3 | SYNC=+/-6ms | physics_cleared]. [ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=96.3 | HALO=0.6% | PARALLAX=5.14%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC02 | TOT=24.3h | BOTTLENECK=graphics_dco_versioning | RUSH=NO | on_schedule].",
+        "omni_prose_prompt": "Continuation of Scene 1 following the subject. Continuation of Advanced quantum computing silicon processor hardware fabrication sequence inside an ultra-sterile cleanroom. Precision CNC robotic arm positions a monolithic semiconductor chip wafer beneath laser etching beams, revealing intricate nanoscale circuit pathways, gold wire bonds, and an anodized aluminum cryo-chamber enclosure.. Maintaining continuity with keyframe <image_3>. CNC Motion Control Arm with 85mm Macro Prime and laser-guided rack focus maneuver at eye-level with Cleanroom 5000K pure white illumination with razor-thin linear specular highlights. Rendered at natural 1.0x real-time speed preserving solid kinetic momentum conservation and ground contact reaction. Diegetic sound design features immediate Precision magnetic latch click and atmospheric air wash. [LOCALIZATION_ADR: locales=en-US,ja-JP,zh-CN,ko-KR,de-DE,fr-FR sync=1.00x wps=2.50 supers=clear]. [SPOTTING_SYNC: bpm=110 bridge=j_cut jcut=8f lcut=0f beat_offset=2f]. [S3D-RIG: 65.0mm IO | Conv: 2.21m | +Parallax: 1.80% | fmt=mv_hevc]. [AD-CUE: \"Advanced Quantum Computing Silic\" @ 5.10-8.30s | CVAA=True]. [WARDROBE-LOCK: Cleanroom Nanotech Systems Engineer:LOOK_A(studio_immaculate)][PROP-STATE: PROP_DEVICE_01=in_hand_right@optical_calibration_plinth | slots=3/3]. [RENDER-PROFILE: SC02 | mode_a_4step | takes=2 | dur=5s | est=$2.63]. [GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Advanced Quantum Computing Silicon]. [OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]. [RENDER-JOB: SC02 | take=SC02_T1 | seed=1438930939 | qa=98.4 | status=qa_passed]. [TREATMENT-BEAT: SC02 | slide=scene_beat_spread | tone=Cleanroom Optical Minimalism & Sub-Millimeter Craft | hook=Sub-millimeter industrial elegance engineered for instant fla...]. [IMF-CPL: 98c1f186-ee7 | SC02 | profile=ST_2067_50_ProRes | cpls=9 | reuse=88.9% | DCP: 2K_FLAT_1998x1080 @ 180.0Mbps]. [VOICE-CAST: VO_NARRATOR | SC02 | DUCK: music=-8.5dB,amb=-5.0dB | VISEME-SYNC: cues=1,pass=100%,snr=10.0dB]. [COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=11.1 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]. [ARCHIVE-VAULT: bag=bag-66d007b9 | SC02 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]. [LOCATION-SCOUT: env=soundstage_controlled | SC02 | window=08:00 - 18:00 (Stage Lock) | noise=27.3dBA | load=117.9kW | permit=exempt_private_stage]. [USD-STAGE: SC02 | prims=8 | f=85.0mm | min_dist=1.75m | clearance=clear]. [VFX-MATCHMOVE: SC02 | 85mm | k1=+0.0180 | overscan=3.2% | rs_skew=0.00px | rmse=0.19px | status=solved_subpixel]. [PROMPT-AB: SC02 | winner=SC02_V_C(conflict_reconciled) | lift=+2.87 | attn_eff=89.7 | conflicts=1 | risk=optimal]. [SCRIPT-SUPERVISOR: SC02 | 1/8pp | 100% cov | Roll SC02_A_T02* | Linear Polarizer @ T2.8 | 1.96GB]. [FOLEY-ME: SC02 | 9 cues | -74.0dBFS bleed clean_isolated | M&E -24.2 LUFS | ±1f sync]. [RIGHTS_CLAIMS: SC02 | claims=1 | min_hold=2.00s | alloc_hold=2.20s | px1080=32.4px | deficit=0.00s | cue=CUE_01 | status=cleared]. [POWER_DMX: SC02 | 12575W | kva=13.24 | imbal=2.6% | dmx_col=0 | co2e=5.28kg | safe=True]. [VFX_TURNOVER: shot=SH_002_010 | tier=SCREEN_INSERT_2D | pull=1001-1140 (+10/+10) | cs=ACEScg | ref=HDRI+MACBETH+CLEAN+LIDAR+CHAN | bid=$1,552]. [INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$40,277 | actual=$186,214 | var=-10.1% | status=UNDER_BUDGET]. [CONFORM_LOCK: SC02 | ad_id=TECH0377844H | ffoa=01:00:00:00 | nle=120f | vfx=120f | delta=0f | status=locked]. [BRAND_GUARD: SC02 | rev=rev-01 | score=100.0 | blocks=0 | patches=0/2 | max_dE=2.5 | status=PASS]. [DCO_MATRIX: SC02 | campaign=DCO-TECH0377844H-F7C2D9 | role=cta_endcard | shared=True | variants=12 | savings=81.2% | status=CLEARED]. [AUDIO_TURNOVER: format=aaf_linked_bwf | 48000Hz/24b | fps=24 | pull=no_pull_true_24 | handles=120f | 2pop=00:59:58:00 | ffoa=01:00:00:00 | buses=6 | clips=6 | recon_delta=0f | zero_drift=True]. [EQUIPMENT_RENTAL: id=EQ-TECH-F745C91E | house=Keslow Camera & Leitz Cleanroom | cost=$26,860/34,580 | coi=$940,000/1,500,000 | stalls=2 | wt=3255kg | vignette=True | mags=True | spares=True | status=cleared]. [CASTING_HMU: id=CAST-TECH-B3A510C8 | union=NON_UNION_COMMERCIAL | principals=1 | chair_max=25m | dco_variants=12 | cost=$3,719.99/$4,940.00 | turnaround_ok=True | c2pa=True | status=session_cleared]. [TEMPORAL_IDENTITY: SC02 | sim=0.97 | flicker=0.04 | anchors=1 | verdict=locked]. [CREW_COMMS: SC02 | headcount=8 | ot=7.0% | ch=8 | turnaround=ok]. [PACKSHOT_LOCK: SC02 | sku=SKU-TECH-02 | zone=macro_texture_detail | label_px=104.7px | drift=2.28% | containment=100.0% | shader=borosilicate_glass | status=legible_locked]. [FINANCE_LEDGER: SC02 | direct=$116,889.42 | po=$71,244.07 | qual=$43,576.24 | tranche=award_pre_prod_50]. [STUNT_SFX: RIG=pneumatic_esd_bench | WLL=31.9x | STOP=0.0m | HAZE=0.00mg/m3 | SYNC=+/-6ms | physics_cleared]. [ATTENTION_QA: HOOK=91.3 | FIX=38.0% | CLUTTER=35.9 | SACCADE=0.00 | ABCD=94.6 | pretest_cleared]. [STORYBOARD_LAYERS: MODEL=gemini-3-pro-image | PLANES=5 | ALPHA=96.3 | HALO=0.6% | PARALLAX=5.14%/s | ANCHORS=3/3 | layers_locked]. [POST_CPM: SC02 | TOT=24.3h | BOTTLENECK=graphics_dco_versioning | RUSH=NO | on_schedule]. Staged within an in-camera VFX LED volume with dynamic perspective frustum tracking and parallax depth planes. Calibrated studio lighting rig with Key:Fill 4.0:1 contrast ratio and mineral haze atmospheric scattering. [SPATIAL AUDIO: Bed 5 1 2, RT60=0.18s (Studio Acoustic Foam), Objects: obj_precision_haptic_click (az:+0°, el:-5°, 0.5m); obj_cleanroom_laminar_fan (az:+45°, el:+30°, 2.5m), Binaural HRTF]. [VFX COMPOSITING: OpenEXR (ZIP_SCANLINE, ACEScg), Passes: beauty.RGB, diffuse.RGB, specular.RGB, normals.RGB, depth.Z, ao.RGB, crypto_object.RGBA, Cryptomatte (Obj/Mat), Depth: 0.0m-10.0m, Reconstruct: (Diffuse * AO) + Specular + Emissive]. [HDR Signal: SMPTE ST 2084 PQ, Gamut: Rec.2020, Peak: 1200 nits, MaxCLL: 1150 nits, MaxFALL: 420 nits]. [1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: AN ULTRA-STERILE CLEANROOM, Cast: 1]. [FILM_STOCK: Kodak Vision3 50D (5203), 35mm 4-perf Academy negative, ISO 50 5500K Daylight, RMS granularity 2.1 (4.2μm dye clouds), halation glow r=3.5px intensity=0.25 (rem-jet 95%), gate weave ±0.3μm (mitchell_dual_pin)]. [CLAPPER_SLATE: Scene 2, Take 1, Roll A02/SR02, Cam A 24.0fps, INT DAY, Filter Clear Macro Optical, 180.0° Shutter, TC 01:00:10:00]. [DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=2-5m PROFILE=linear_cleanroom_flyover GIMBAL_PITCH=-45° SPEED=5.0mps WIND=1kt]. [REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]. [BROADCAST_QC: -23.0LUFS/-1.0dBTP | PSE_BT1702 0.8Hz<=3Hz PASS | REC709_LEGAL]. [CONTINUITY_AXIS: dir=static_centered scale=MCU axis=A_SIDE@0deg 180_deg_lock=PASS eyeline=+0deg]. [REVIEW_GATE: rev=1 status=approved open_notes=0]. [C2PA_PROVENANCE: c2pa=2.1 tier=full_ai_synthetic synthid=true eu_art50=PASS likeness=CLEARED digest=0108f4af]. [SAFETY_JSA: risk=moderate exclusion=6.0m hazards=4 status=MITIGATED].",
         "s3d_spec": {
           "scene_number": 2,
           "camera_spec": {
@@ -4456,13 +4681,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4475,7 +4700,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4488,7 +4713,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4501,7 +4726,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -4863,7 +5088,7 @@
           "gfx_prompt_token": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Advanced Quantum Computing Silicon]",
           "legibility_score": 100.0
         },
-        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_sync_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_job_spec": {
           "job_id": "rj-sc02-30939",
           "scene_index": 2,
@@ -5082,7 +5307,7 @@
           ],
           "dominant_hex": "#040A15"
         },
-        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ded11c24 | SC02 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]",
+        "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-66d007b9 | SC02 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]",
         "location_feasibility": {
           "scene_index": 2,
           "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
@@ -6776,6 +7001,231 @@
           "non_healable_holds": [],
           "remediation_notes": [],
           "prompt_token": "[OCIO_ACES: IDT=acescg_exr_16f | Cond=1.00 | SSI=91.8 | TLCI=96.8 | RGC=ON | CV/Stop=1024.0 | Status=CLEARED]"
+        },
+        "transportation_fleet_spec": {
+          "scene_number": 2,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+          "storytelling_mode": "A",
+          "vehicles": [
+            {
+              "vehicle_id": "TRK-CAM-01",
+              "vehicle_class": "camera_cube",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 8800.0,
+              "curb_weight_kg": 4500.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 6600.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 16.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 4000.0,
+              "bridge_limit_kg": 20865.25,
+              "gvwr_utilization_pct": 75.0,
+              "length_m": 7.2,
+              "width_m": 2.35,
+              "height_m": 3.35,
+              "wheelbase_m": 4.4,
+              "front_overhang_m": 1.1,
+              "min_turning_radius_m": 7.8,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0841,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-GRIP-02",
+              "vehicle_class": "grip_10ton",
+              "propulsion": "hvo_renewable_diesel",
+              "gvwr_kg": 15000.0,
+              "curb_weight_kg": 7300.0,
+              "payload_kg": 3900.0,
+              "gross_weight_kg": 11200.0,
+              "axle_count": 3,
+              "outer_axle_spacing_ft": 24.0,
+              "is_tandem_axle": true,
+              "max_axle_load_kg": 7466.67,
+              "bridge_limit_kg": 24493.99,
+              "gvwr_utilization_pct": 74.67,
+              "length_m": 9.8,
+              "width_m": 2.5,
+              "height_m": 3.75,
+              "wheelbase_m": 6.0,
+              "front_overhang_m": 1.35,
+              "min_turning_radius_m": 9.2,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0839,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-TALENT-03",
+              "vehicle_class": "star_wagon_talent",
+              "propulsion": "hybrid_diesel_ev",
+              "gvwr_kg": 11800.0,
+              "curb_weight_kg": 6600.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 8700.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 18.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 5200.0,
+              "bridge_limit_kg": 21772.43,
+              "gvwr_utilization_pct": 73.73,
+              "length_m": 8.6,
+              "width_m": 2.48,
+              "height_m": 3.6,
+              "wheelbase_m": 5.3,
+              "front_overhang_m": 1.25,
+              "min_turning_radius_m": 8.6,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.08370000000001,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-VAN-04",
+              "vehicle_class": "cargo_sprinter",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 4990.0,
+              "curb_weight_kg": 2650.0,
+              "payload_kg": 1100.0,
+              "gross_weight_kg": 3750.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 14.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 2300.0,
+              "bridge_limit_kg": 19958.06,
+              "gvwr_utilization_pct": 75.15,
+              "length_m": 6.9,
+              "width_m": 2.02,
+              "height_m": 2.85,
+              "wheelbase_m": 4.3,
+              "front_overhang_m": 0.95,
+              "min_turning_radius_m": 7.1,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0835,
+              "stall_lat": 37.422
+            }
+          ],
+          "driver_hos": {
+            "driver_id": "DRV-S02",
+            "cdl_class": "Class A",
+            "driving_hours_today": 5.5,
+            "on_duty_hours_today": 9.2,
+            "off_duty_rest_hours": 12.0,
+            "rolling_7day_hours": 39.0,
+            "relief_driver_assigned": false,
+            "hos_compliant": true
+          },
+          "basecamp": {
+            "basecamp_name": "Campus Innovation Stage Basecamp",
+            "center_lon": -122.0841,
+            "center_lat": 37.422,
+            "corridor_width_m": 9.5,
+            "overhead_clearance_m": 4.7,
+            "allocated_curb_m": 85.0,
+            "overflow_lot_secured": false,
+            "design_vehicle_min_turning_radius_m": 9.2,
+            "design_vehicle_width_m": 2.5,
+            "design_vehicle_wheelbase_m": 6.0,
+            "design_vehicle_front_overhang_m": 1.35,
+            "design_vehicle_height_m": 3.75,
+            "outer_swept_radius_m": 11.778,
+            "inner_swept_radius_m": 6.974,
+            "swept_path_width_m": 4.803,
+            "horizontal_clearance_margin_m": 4.697,
+            "vertical_clearance_margin_m": 0.95,
+            "required_curb_m": 42.5,
+            "curb_utilization_pct": 50.0
+          },
+          "unit_move": {
+            "origin_name": "Campus Innovation Stage Basecamp",
+            "destination_name": "Set S02 (Advanced Quantum Computing Silicon P)",
+            "origin_lon": -122.0841,
+            "origin_lat": 37.422,
+            "dest_lon": -122.0322,
+            "dest_lat": 37.3861,
+            "distance_km": 14.0,
+            "avg_convoy_speed_kmh": 42.0,
+            "staging_buffer_min": 18.0,
+            "unit_move_total_min": 38.0,
+            "curfew_window_min": 85.0,
+            "hard_curfew_locked": true,
+            "propulsion": "battery_electric_ev",
+            "fuel_liters_consumed": 4.0,
+            "ev_energy_kwh": 40.0,
+            "grid_carbon_intensity_kg_per_kwh": 0.18,
+            "hybrid_ev_share_pct": 75.0,
+            "tank_or_battery_range_km": 280.0,
+            "range_reserve_pct": 95.0,
+            "fleet_co2e_kg": 7.2
+          },
+          "max_gvwr_utilization_pct": 75.15,
+          "max_axle_load_kg": 7466.67,
+          "min_bridge_margin_kg": 13072.43,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[TRANSPORT_FLEET: Vehicles=4 | MaxGVWR=75.2% | HOS=5.5hDrv/12.0hRest | SweptMargin=4.70m | Move=38.0min | CO2e=7.2kg | Status=CLEARED]"
+        },
+        "camera_exposure_spec": {
+          "scene_number": 2,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+          "storytelling_mode": "A",
+          "photometry": {
+            "incident_lux": 950.0,
+            "t_stop": 2.8,
+            "ei_iso": 800.0,
+            "fps": 24.0,
+            "shutter_angle_deg": 180.0,
+            "shutter_time_s": 0.020833,
+            "required_lux": 117.6,
+            "effective_lux": 119.6,
+            "delta_ev_stops": 0.024,
+            "ideal_nd_od": 0.907,
+            "sensor_highlight_stops": 8.0,
+            "peak_specular_stops_above_mid": 6.3,
+            "effective_highlight_headroom_stops": 7.976,
+            "highlight_clip_stops": 0.0,
+            "aperture_locked": false,
+            "nd_slot_available": true
+          },
+          "nd_stack": {
+            "nd_filtration_type": "fsnd_full_spectrum",
+            "nd_optical_density": 0.9,
+            "polarizer_optical_density": 0.0,
+            "total_optical_density": 0.9,
+            "ir_cut_filter_present": true,
+            "filter_tray_size": "4x5.65 Panavision",
+            "pixel_pitch_um": 6.07,
+            "airy_disk_um": 3.758,
+            "airy_to_pitch_ratio": 0.619,
+            "ir_pollution_risk": false
+          },
+          "sensor_snr": {
+            "sensor_profile": "arri_alexa_35_s35",
+            "native_base_ei": 800.0,
+            "full_well_capacity_e": 48000.0,
+            "quantum_efficiency": 0.65,
+            "read_noise_e": 2.1,
+            "effective_gain": 1.0,
+            "mid_gray_electrons": 5710.21,
+            "effective_read_noise_e": 2.1,
+            "snr_18_db": 37.56,
+            "dynamic_range_stops": 14.48
+          },
+          "pan_motion": {
+            "hfov_deg": 23.91,
+            "sensor_width_px": 4608,
+            "pan_deg_per_sec": 3.2,
+            "critical_pan_period_s": 7.0,
+            "max_safe_pan_deg_per_sec": 3.416,
+            "pan_judder_ratio": 0.937,
+            "motion_blur_px": 12.85,
+            "camera_move_locked": false
+          },
+          "inter_scene_ev_jump_stops": 0.0,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[CAMERA_EXPOSURE: T/2.8 EI800 | ND=0.90(fsnd_full_spectrum) | dEV=+0.02 | Airy=0.62x | SNR=37.6dB | Pan=0.94x | Status=CLEARED]"
         }
       }
     ],
@@ -7624,7 +8074,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Advanced Quantum Computing Silicon Proce",
-        "creation_date": "2026-12-17T10:40:38.947645+00:00",
+        "creation_date": "2026-12-18T14:07:52.596409+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -7632,7 +8082,7 @@
             "xxhash64": "9400461c0657d401",
             "sha1": "6b68e100add9313f70b51e5989eadd03c5eb2c52",
             "md5": "5387b57239a93e31d027f570fa8a4d3b",
-            "hash_timestamp": "2026-12-17T10:40:38.947635+00:00"
+            "hash_timestamp": "2026-12-18T14:07:52.596398+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -7640,7 +8090,7 @@
             "xxhash64": "9920d6f38877faa1",
             "sha1": "23a6567067021df9f86b5b8fb1fa5db1ccb42642",
             "md5": "161bd9ebbee93ba80c35fea1a8b47602",
-            "hash_timestamp": "2026-12-17T10:40:38.947643+00:00"
+            "hash_timestamp": "2026-12-18T14:07:52.596406+00:00"
           }
         ]
       }
@@ -7696,7 +8146,7 @@
       "asc_mhl": {
         "mhl_version": "2.0",
         "project_title": "Advanced Quantum Computing Silicon Proce",
-        "creation_date": "2026-12-17T10:40:38.947645+00:00",
+        "creation_date": "2026-12-18T14:07:52.596409+00:00",
         "hash_entries": [
           {
             "file_path": "A01_01_take01.mov",
@@ -7704,7 +8154,7 @@
             "xxhash64": "9400461c0657d401",
             "sha1": "6b68e100add9313f70b51e5989eadd03c5eb2c52",
             "md5": "5387b57239a93e31d027f570fa8a4d3b",
-            "hash_timestamp": "2026-12-17T10:40:38.947635+00:00"
+            "hash_timestamp": "2026-12-18T14:07:52.596398+00:00"
           },
           {
             "file_path": "A02_02_take01.mov",
@@ -7712,7 +8162,7 @@
             "xxhash64": "9920d6f38877faa1",
             "sha1": "23a6567067021df9f86b5b8fb1fa5db1ccb42642",
             "md5": "161bd9ebbee93ba80c35fea1a8b47602",
-            "hash_timestamp": "2026-12-17T10:40:38.947643+00:00"
+            "hash_timestamp": "2026-12-18T14:07:52.596406+00:00"
           }
         ]
       }
@@ -12459,7 +12909,7 @@
     "master_c2pa_provenance": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.39.0",
+      "claim_generator": "OmniMovieDirector/2.40.0",
       "manifest_id": "urn:c2pa:omni-director:2026:10d953cc7c58",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -12468,7 +12918,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12481,7 +12931,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12494,7 +12944,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12507,7 +12957,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12579,13 +13029,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12598,7 +13048,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12611,7 +13061,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12624,7 +13074,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12690,13 +13140,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12709,7 +13159,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12722,7 +13172,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12735,7 +13185,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12797,7 +13247,7 @@
     "c2pa_provenance": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.39.0",
+      "claim_generator": "OmniMovieDirector/2.40.0",
       "manifest_id": "urn:c2pa:omni-director:2026:10d953cc7c58",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -12806,7 +13256,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12819,7 +13269,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12832,7 +13282,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12845,7 +13295,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -12917,13 +13367,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12936,7 +13386,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12949,7 +13399,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -12962,7 +13412,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13028,13 +13478,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13047,7 +13497,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13060,7 +13510,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13073,7 +13523,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13135,7 +13585,7 @@
     "content_credentials": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.39.0",
+      "claim_generator": "OmniMovieDirector/2.40.0",
       "manifest_id": "urn:c2pa:omni-director:2026:10d953cc7c58",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -13144,7 +13594,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13157,7 +13607,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13170,7 +13620,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13183,7 +13633,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13255,13 +13705,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13274,7 +13724,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13287,7 +13737,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13300,7 +13750,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13366,13 +13816,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13385,7 +13835,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13398,7 +13848,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13411,7 +13861,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13473,7 +13923,7 @@
     "provenance_manifest": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
       "c2pa_spec_version": "2.1",
-      "claim_generator": "OmniMovieDirector/2.39.0",
+      "claim_generator": "OmniMovieDirector/2.40.0",
       "manifest_id": "urn:c2pa:omni-director:2026:10d953cc7c58",
       "synthetic_tier": "full_ai_synthetic",
       "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
@@ -13482,7 +13932,7 @@
           "action_id": "ACT-MASTER-01",
           "action": "c2pa.created",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
           "model_used": "gemini-4-argon",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13495,7 +13945,7 @@
           "action_id": "ACT-MASTER-02",
           "action": "c2pa.edited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
           "model_used": "gemini-3.8-flash",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13508,7 +13958,7 @@
           "action_id": "ACT-MASTER-03",
           "action": "c2pa.composited",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
           "model_used": "gemini-3-pro-image",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13521,7 +13971,7 @@
           "action_id": "ACT-MASTER-04",
           "action": "c2pa.transcoded",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+          "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
           "model_used": "gemini-omni-1.1-flash-preview",
           "when_iso8601": "2026-11-21T00:00:00Z",
           "parameters": {
@@ -13593,13 +14043,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S01-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13612,7 +14062,7 @@
               "action_id": "ACT-S01-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13625,7 +14075,7 @@
               "action_id": "ACT-S01-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13638,7 +14088,7 @@
               "action_id": "ACT-S01-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13704,13 +14154,13 @@
           "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
           "synthetic_tier": "full_ai_synthetic",
           "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-          "claim_generator": "OmniMovieDirector/2.39.0",
+          "claim_generator": "OmniMovieDirector/2.40.0",
           "actions": [
             {
               "action_id": "ACT-S02-01",
               "action": "c2pa.created",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (CreativeDirectorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (CreativeDirectorAgent)",
               "model_used": "gemini-4-argon",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13723,7 +14173,7 @@
               "action_id": "ACT-S02-02",
               "action": "c2pa.edited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (PromptAuditorAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (PromptAuditorAgent)",
               "model_used": "gemini-3.8-flash",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13736,7 +14186,7 @@
               "action_id": "ACT-S02-03",
               "action": "c2pa.composited",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (VisualStoryboardAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (VisualStoryboardAgent)",
               "model_used": "gemini-3-pro-image",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -13749,7 +14199,7 @@
               "action_id": "ACT-S02-04",
               "action": "c2pa.transcoded",
               "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-              "software_agent": "OmniMovieDirector/2.39.0 (OptionalOmniVideoRenderAgent)",
+              "software_agent": "OmniMovieDirector/2.40.0 (OptionalOmniVideoRenderAgent)",
               "model_used": "gemini-omni-1.1-flash-preview",
               "when_iso8601": "2026-11-21T00:00:00Z",
               "parameters": {
@@ -15880,7 +16330,7 @@
           "track_name": "V1_Picture_Master",
           "kind": "Video",
           "clip_count": 2,
-          "marker_count": 43,
+          "marker_count": 45,
           "total_frames_24fps": 240
         },
         {
@@ -16370,14 +16820,38 @@
           "expected_bound": "cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0",
           "auto_reconcilable": true,
           "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-38-TRANSPORT-FLEET-HOS-BASECAMP-CARBON",
+          "pair": "transport_fleet_vs_location_crew_carbon",
+          "status": "pass",
+          "source_spec": "master_transportation_fleet (PM-FEAT-079)",
+          "target_spec": "master_location_scout / master_equipment_rental / master_crew_payroll_comms / master_power_dmx",
+          "delta_summary": "Transportation fleet DOT bridge/axle loads, FMCSA HOS shifts, Ackermann basecamp swept-path & CO2e aligned with location stalls, equipment bays, crew turnaround & power sustainability",
+          "measured_value": "cleared=True, vehicles=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2e=14.4kg",
+          "expected_bound": "cleared=True, Mode A (GVWR<=95%, Drv<=10h, Duty<=13h, Rest>=10.5h, Horiz>=1.0m, Vert>=0.30m, Curb<=95%, Reserve>=25%) / Mode B (GVWR<=90%, Drv<=9h, Duty<=12h, Rest>=11.0h, Horiz>=1.5m, Vert>=0.45m, Curb<=85%, Reserve>=35%)",
+          "auto_reconcilable": true,
+          "remediation_action": ""
+        },
+        {
+          "check_id": "CHK-39-CAMERA-EXPOSURE-LUX-DOF-OCIO-HDR",
+          "pair": "camera_exposure_vs_lighting_dof_ocio_hdr",
+          "status": "pass",
+          "source_spec": "master_camera_exposure (PM-FEAT-080)",
+          "target_spec": "master_lighting_rig / master_dof_spec / optical_lens / master_ocio_aces / master_hdr_spec",
+          "delta_summary": "Camera exposure incident photometry, optical ND/IR-cut stack, Airy diffraction, EMVA 1288 SNR/DR & ASC pan-judder aligned with lighting lux, DoF T-stop, lens HFOV, OCIO & HDR mastering",
+          "measured_value": "cleared=True, max_ev=0.02, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x",
+          "expected_bound": "cleared=True, Mode A (|dEV|<=0.50, Clip<=0.50, Airy<=1.80, SNR>=32dB, DR>=12.0, Pan<=1.00) / Mode B (|dEV|<=0.25, Clip<=0.20, Jump<=0.33, Airy<=1.50, SNR>=35dB, DR>=13.5, Pan<=0.85), IR-cut>=OD 1.20",
+          "auto_reconcilable": true,
+          "remediation_action": ""
         }
       ],
       "coherence_score": 100.0,
       "conflicts_count": 0,
       "warnings_count": 0,
-      "otio_sha256": "4944f52c2ac1121d4e586f8d1b4a961564a5b4fcce97ade072aaf3507ce1ffb4",
+      "otio_sha256": "982407e805ff972bf8ce3249b7a4a8611da3a3e13107afbf42a8309e06242bad",
       "shoot_day_ready": true,
-      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+      "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
     },
     "master_render_jobs": {
       "manifest_id": "rjm-823bd70238",
@@ -17344,37 +17818,37 @@
       "scopes_token": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=10.3 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]"
     },
     "master_archive_vault": {
-      "bag_id": "bag-ac05c86d",
+      "bag_id": "bag-7577a780",
       "bagit_version": "1.0",
-      "payload_oxum": "7700502.297",
+      "payload_oxum": "7973192.305",
       "retention_tier": "campaign_2_year",
-      "total_artifacts": 297,
-      "verified_artifacts": 297,
+      "total_artifacts": 305,
+      "verified_artifacts": 305,
       "missing_artifacts": 0,
-      "total_payload_bytes": 7700502,
+      "total_payload_bytes": 7973192,
       "estimated_media_footprint_gb": 1.807,
-      "rights_expiry_iso": "2028-12-16",
+      "rights_expiry_iso": "2028-12-17",
       "vault_summaries": [
         {
           "department": "01_Editorial_Timelines",
           "folder_name": "01_Editorial_Timelines",
           "artifact_count": 50,
           "verified_count": 50,
-          "total_bytes": 149963
+          "total_bytes": 151742
         },
         {
           "department": "02_Camera_Optics_VP",
           "folder_name": "02_Camera_Optics_VP",
-          "artifact_count": 69,
-          "verified_count": 69,
-          "total_bytes": 191385
+          "artifact_count": 73,
+          "verified_count": 73,
+          "total_bytes": 199093
         },
         {
           "department": "03_Color_VFX_HDR",
           "folder_name": "03_Color_VFX_HDR",
           "artifact_count": 59,
           "verified_count": 59,
-          "total_bytes": 5224077
+          "total_bytes": 5388253
         },
         {
           "department": "04_Audio_Voice_Music",
@@ -17386,23 +17860,23 @@
         {
           "department": "05_Legal_Safety_QC",
           "folder_name": "05_Legal_Safety_QC",
-          "artifact_count": 72,
-          "verified_count": 72,
-          "total_bytes": 231411
+          "artifact_count": 76,
+          "verified_count": 76,
+          "total_bytes": 256806
         },
         {
           "department": "06_Mastering_IMF_Pitch",
           "folder_name": "06_Mastering_IMF_Pitch",
           "artifact_count": 21,
           "verified_count": 21,
-          "total_bytes": 1828124
+          "total_bytes": 1901756
         }
       ],
       "entries": [
         {
           "filename": "ASSETMAP.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "ef61e30261a821a7fc16036aefc26be4f75ed6c547995f7a39cbd069bc9ba0a7",
+          "sha256_digest": "4d812bfa002e735d7e76f04143fa60e391444c5dca00043fcb908da29da93b26",
           "size_bytes": 8209,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -17410,7 +17884,7 @@
         {
           "filename": "CPL_master.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "e23a04ef27d45bfd1fdf5a493a860793972492395561f137725602c406051e8c",
+          "sha256_digest": "b1c1bcbbb50124b30de4e317c87b674e6a7f7931c469cb8a4b9f9facb4e8614c",
           "size_bytes": 3239,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -17418,7 +17892,7 @@
         {
           "filename": "PKL.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "2509cbe716b9c59ed93eb56c0c309b4fde6132c22311d4e874eaf387bed6f2a0",
+          "sha256_digest": "8a6395aaa36ef49faea5d5cfc0ce0c1e53e3671ecedd2845a9b13381301eac85",
           "size_bytes": 6819,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -17482,7 +17956,7 @@
         {
           "filename": "ai_disclosure_certificate.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "75b42747b285edc12b63c1252ab78630e646c51d72cf87647f2f1ce2996eca62",
+          "sha256_digest": "1a2f3a1d4ff18426af2ab9a62d421278c70b46ab835b195576ca4b7cbdc13066",
           "size_bytes": 2546,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17530,7 +18004,7 @@
         {
           "filename": "asc_mhl_manifest.xml",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "32544d0eb3f150737fc51aeacc013d6ce6f372af07a177b4aa61792b2923aca5",
+          "sha256_digest": "8c6de3be806429bf3b00a100ba8a4512d0bbf9eec53470e8d1fbe455545dacff",
           "size_bytes": 804,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -17576,9 +18050,17 @@
           "mime_type": "text/markdown"
         },
         {
+          "filename": "basecamp_fleet_route.geojson",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "32e4e5c61da7dcf2e0685f212edb0e05b5d5f037411925d7b441b67ccf04ea37",
+          "size_bytes": 6977,
+          "present_on_disk": true,
+          "mime_type": "application/geo+json"
+        },
+        {
           "filename": "bla_clearcast_compliance_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "dca1f3df8b98c62c29853d12ce88009fa9416a8b5b8194fc5149f8d527f22494",
+          "sha256_digest": "7bd290134e4744c006982d27aead2c3e57a3c84ec787a2c5ac881b56a21c4666",
           "size_bytes": 826,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -17610,7 +18092,7 @@
         {
           "filename": "brand_revision_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "3473f943123195dbfe53ad7eaf24026d2803a650e5aca318e8914f8c4c5c5196",
+          "sha256_digest": "a6b77ac22501c2d6881e07f9a2d6e79b7304591fdaf798835ec39188df76aa09",
           "size_bytes": 3157,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17658,7 +18140,7 @@
         {
           "filename": "c2pa_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "ced4cd886c728afe0b12ff56807a9db64201558fccd9e60b3131f271a8e0963f",
+          "sha256_digest": "87385406c178d487ab9011c4189653c4cace8558bbc3bdca453f533ca04b5be0",
           "size_bytes": 15635,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -17670,6 +18152,14 @@
           "size_bytes": 2956,
           "present_on_disk": true,
           "mime_type": "text/markdown"
+        },
+        {
+          "filename": "camera_exposure_manifest.json",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "55ffd38e4933d30a1c62ca4d891d35c13697f8d18f415fb1df26a76276d3e740",
+          "size_bytes": 5125,
+          "present_on_disk": true,
+          "mime_type": "application/json"
         },
         {
           "filename": "camera_ge_rental_po.csv",
@@ -17746,16 +18236,16 @@
         {
           "filename": "coherence_matrix.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "522222dd3d0683d1b167fa82f0c2c42962343886b15024848fb55a4c27a21edc",
-          "size_bytes": 26572,
+          "sha256_digest": "7c42892ad0ff5d650483dff1216c1555b0c86a8862b275fc2bf2f2868a266d74",
+          "size_bytes": 28470,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "coherence_readiness_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "45ff72faf6f0548a989d1e38c600db7023816bd37f3e7f23b9d433f2465fe261",
-          "size_bytes": 10108,
+          "sha256_digest": "0ad57e8852c2e550a67240379c2e0505e0a267f29a0b0d9efb99238cee3b735d",
+          "size_bytes": 10899,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -17818,24 +18308,24 @@
         {
           "filename": "council_audit_report.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "f2f3e488167124ebf4d1a9bb95b922b4f4e7e50616e6b70bd04a29114f3c6137",
-          "size_bytes": 335128,
+          "sha256_digest": "a0c1f9dd75d69f7fe1a9e98471b0a0c870b06d94adc40a9a1dc43d7cab7e873f",
+          "size_bytes": 348839,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "f2f3e488167124ebf4d1a9bb95b922b4f4e7e50616e6b70bd04a29114f3c6137",
-          "size_bytes": 335128,
+          "sha256_digest": "a0c1f9dd75d69f7fe1a9e98471b0a0c870b06d94adc40a9a1dc43d7cab7e873f",
+          "size_bytes": 348839,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "council_report.md",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "3c8e6506476615685902b23732dbc7e053051c7c2167a4dd6df4db40dd2449f2",
-          "size_bytes": 168118,
+          "sha256_digest": "0f6370e9c0d1f8442d540561b3e1df77d0beafcb5c9459044ad74c69ac9d1984",
+          "size_bytes": 175322,
           "present_on_disk": true,
           "mime_type": "text/markdown"
         },
@@ -17922,7 +18412,7 @@
         {
           "filename": "dailies_c2c_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "d1e26c9531ced37f1f1c10f49fb2a41e667a7194c16785474237750549708994",
+          "sha256_digest": "bf8ebdcb32083adbd1cce8de6a6be481d373b2302f589dbda8abf5f8339f30e8",
           "size_bytes": 7356,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18080,6 +18570,14 @@
           "mime_type": "text/csv"
         },
         {
+          "filename": "dp_exposure_photometry_brief.md",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "255eeec8858adc143447fa002fd24d491a157d6deeb4f4ca3e4f2164e1b912e5",
+          "size_bytes": 1389,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
           "filename": "drone_flight_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
           "sha256_digest": "2c2b776b138c8e2d9951fb35da499ab3ec2eca9253b04bd202bcff5211413994",
@@ -18106,7 +18604,7 @@
         {
           "filename": "editorial_conform_brief.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "08d64f873d439e9bfbdb7d10e61ddb3c1bab7ce72cf59f731e86dc4ca4813253",
+          "sha256_digest": "e29eedc38cc6ad45a1ac9667f48a6cc58c7efa90aaba2cc4dc2e1a04cafd0eae",
           "size_bytes": 2495,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18114,7 +18612,7 @@
         {
           "filename": "editorial_conform_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "0fc9a5bf2eccd06d9ebb671238ef4fb655c17417aff8b3e905390bca9538097a",
+          "sha256_digest": "8b6f254907616877798fa8b559d6da6e5ea35f3b868cbce224efe04c441f0e30",
           "size_bytes": 5663,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18176,6 +18674,14 @@
           "mime_type": "text/calendar"
         },
         {
+          "filename": "fleet_hos_axle_ledger.csv",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "acae2c47e9b117caaca9d09a5819197e994d79b9313603da4e1b445b70392e5c",
+          "size_bytes": 2082,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
           "filename": "flicker_ballast_thermal_audit.csv",
           "vault_department": "05_Legal_Safety_QC",
           "sha256_digest": "498b6b40964538f5b48ec948561c910d1f52e15467ae653e036ea22acc8ef27c",
@@ -18194,7 +18700,7 @@
         {
           "filename": "flight_waypoints.gpx",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "70f1cee63b2a0e6d9ef4ebf65e9741c57c440ac53d28562ac8d00cfa20f519ab",
+          "sha256_digest": "1895e744375fc1ad46ab7cae30771f7bea4269d870c34b7ebb6e62d8659fd6a4",
           "size_bytes": 1562,
           "present_on_disk": true,
           "mime_type": "application/gpx+xml"
@@ -18218,7 +18724,7 @@
         {
           "filename": "foley_me_manifest.json",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "fc1aa0264d721edeb2e80a60fe5c48ede261483a7fa92392a95db2caae5db586",
+          "sha256_digest": "fb362b62b24547cbec39299ed7fc05e976b60b2d271d00b4cfa9558c0befc915",
           "size_bytes": 11986,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18258,7 +18764,7 @@
         {
           "filename": "green_production_carbon_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "8dd40da4ff814c89ccaed78161f8a6ea7a3054a699827abe9c070e4acf93ff89",
+          "sha256_digest": "1a26368c4f92f23f4a41cf82be196c48cb55c2fda4d817c20dd2ec4c6a6f9cdd",
           "size_bytes": 1005,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18274,7 +18780,7 @@
         {
           "filename": "guild_fringe_coi_checklist.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "b5ec998e116a4fbc42f7d801bab06dbc23a10dbc57b8e5ccb32770df8ba7934f",
+          "sha256_digest": "d1cd69a315442dde691a447bb70fb79217b741215e335638ef8ac89d3b2a74ea",
           "size_bytes": 2720,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18346,7 +18852,7 @@
         {
           "filename": "insurance_wrap_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "3cd4837094535d22d7ad78dd2865796ba33df406479dd5e080240544b134d63f",
+          "sha256_digest": "c1cf8c1bf5b6a8b561e50b32a9e97992bb445941b67150f0f049f2c3e5bec3af",
           "size_bytes": 4656,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18448,9 +18954,17 @@
           "mime_type": "text/markdown"
         },
         {
+          "filename": "mattebox_filter_pack_order.csv",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "70b9255a0fb3835d4eb51a3a2b15f50e96d045515da8820ac93d97ccf1e7b7ef",
+          "size_bytes": 556,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
           "filename": "me_international_qc_report.md",
           "vault_department": "04_Audio_Voice_Music",
-          "sha256_digest": "0df0b25095753a659f829e6ab0ad2c12834d00509d31b1a5201b631e23cf3359",
+          "sha256_digest": "a4c4e3299913a27206cc160cf4564e9cb38a5f4fc37ae0a2e382bd6e2a75e51d",
           "size_bytes": 1596,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18602,7 +19116,7 @@
         {
           "filename": "nuke_comp_script.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "12fbd41f8aa836ad64cead1c6ae068c210f7e2e2a94d94ff2e9870fe95ce2c59",
+          "sha256_digest": "ea799d2bd2737822fb496784d547c629ca2a164d815dc87fb771a67e59122d72",
           "size_bytes": 3415,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -18610,7 +19124,7 @@
         {
           "filename": "nuke_composite.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "12fbd41f8aa836ad64cead1c6ae068c210f7e2e2a94d94ff2e9870fe95ce2c59",
+          "sha256_digest": "ea799d2bd2737822fb496784d547c629ca2a164d815dc87fb771a67e59122d72",
           "size_bytes": 3415,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -18618,7 +19132,7 @@
         {
           "filename": "nuke_composite_template.nk",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "12fbd41f8aa836ad64cead1c6ae068c210f7e2e2a94d94ff2e9870fe95ce2c59",
+          "sha256_digest": "ea799d2bd2737822fb496784d547c629ca2a164d815dc87fb771a67e59122d72",
           "size_bytes": 3415,
           "present_on_disk": true,
           "mime_type": "text/plain"
@@ -18746,7 +19260,7 @@
         {
           "filename": "post_schedule_manifest.json",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "69846538a59f9e6cad6a631c6130c2444d391e50a166d4568e725a8a13b4f281",
+          "sha256_digest": "36b5f2665b10ba973ccc5f6319483687264f49c7695359cc9b5ab25bcbf1ed10",
           "size_bytes": 9855,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18754,7 +19268,7 @@
         {
           "filename": "power_dmx_sustainability.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "2a947b2925fd04fd73c4382cab5d018f94d89c22fa0e737b4146f722a5ccf4a6",
+          "sha256_digest": "ee450afe6e65200003cf79d8c72b52e5c355795a00e5712408f898d5e607ad02",
           "size_bytes": 6044,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18802,8 +19316,8 @@
         {
           "filename": "production_bundle.json",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "264b53724037c4323429393700ad078bbbf05319dd3e342cb8f016dcb04d674e",
-          "size_bytes": 1168987,
+          "sha256_digest": "311388ca552ab43379bf191019775dfc1466120bdcff4308a668e53a7052f08b",
+          "size_bytes": 1221704,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
@@ -18858,15 +19372,15 @@
         {
           "filename": "production_timeline.otio",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "4944f52c2ac1121d4e586f8d1b4a961564a5b4fcce97ade072aaf3507ce1ffb4",
-          "size_bytes": 57733,
+          "sha256_digest": "982407e805ff972bf8ce3249b7a4a8611da3a3e13107afbf42a8309e06242bad",
+          "size_bytes": 59512,
           "present_on_disk": true,
           "mime_type": "application/json"
         },
         {
           "filename": "prompt_ab_benchmark.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "7c9530f35a8b6c3429f9e459b048119075ef542aac9fc075759701bd81b36cb4",
+          "sha256_digest": "2b6fabfe01ece35884fcce4f187aefef2e5b6e056e92a124ea892801cb23a24f",
           "size_bytes": 12471,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -18874,7 +19388,7 @@
         {
           "filename": "prompt_coherence_report.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "72916f78b08321d920e79592262e71ce97c21d8859611b24e6cdff695464a892",
+          "sha256_digest": "6e75e813f747b3c1fb6036f3a27ae2efa5d3a7234975dd5af980b6b0c532ac6e",
           "size_bytes": 1613,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18970,7 +19484,7 @@
         {
           "filename": "revision_patch_audit.md",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "2494ed9a7ae5beb12d374071b09882c41ff184ac02ab890d766ad29a8a6e4231",
+          "sha256_digest": "293f5b5406adf7301ff4e3e4c3e4f5581f0b716a2f0e51cd58b0fec98eb49f08",
           "size_bytes": 2310,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -18978,7 +19492,7 @@
         {
           "filename": "revision_patch_bundle.patch.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "58fb194b0e152379658eed1c7410270cac7d6526dc4cc20667d12d8158ed9aa9",
+          "sha256_digest": "e583e47445521bf6a5a17c4484a5f193ba9ca88b70f091cfb1bc0300484ff0ed",
           "size_bytes": 1580,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -19018,7 +19532,7 @@
         {
           "filename": "rights_claims_manifest.json",
           "vault_department": "05_Legal_Safety_QC",
-          "sha256_digest": "3c146142df75466c0c50a96241cfde2b5282ddad241e101137c9ffb1328d6ab6",
+          "sha256_digest": "289eded8fc1b091140b1b0604992d9951d6d42414cfa1a233313a2c69252eb9f",
           "size_bytes": 3694,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -19106,7 +19620,7 @@
         {
           "filename": "script_supervisor_facing_pages.md",
           "vault_department": "01_Editorial_Timelines",
-          "sha256_digest": "86a1ebd86ed9c086fd2a20ed1b3ea935e90fe0ffc7106635fc5dd6df99e6845a",
+          "sha256_digest": "8d20ed600ec494313d3731fcc79f2c5545c38c164dfffa596296f2f1e77daf51",
           "size_bytes": 3030,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -19116,6 +19630,14 @@
           "vault_department": "02_Camera_Optics_VP",
           "sha256_digest": "9b630ead420c4e0a812d307729505df95e134438f31ff690781421784168a9cf",
           "size_bytes": 1323,
+          "present_on_disk": true,
+          "mime_type": "text/csv"
+        },
+        {
+          "filename": "sensor_exposure_snr_ledger.csv",
+          "vault_department": "02_Camera_Optics_VP",
+          "sha256_digest": "03ba12524bbd876c85e90ef6c8d5dc490b086cb65d5189bef34c4032400ca81e",
+          "size_bytes": 638,
           "present_on_disk": true,
           "mime_type": "text/csv"
         },
@@ -19194,7 +19716,7 @@
         {
           "filename": "slate_manifest.json",
           "vault_department": "02_Camera_Optics_VP",
-          "sha256_digest": "ee0dfaf783640a9ace35a9cb3f6fa003e4647c92abff2daed488baf3ff6b6247",
+          "sha256_digest": "d623811bb89f7c5e18d928750ff4e3021cc87ce95256a1ef39f02568e37e9d80",
           "size_bytes": 2018,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -19306,7 +19828,7 @@
         {
           "filename": "storyboard_layer_stack.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "4b1213072c70d69b8b4a4412e50b4ebc66ca8f39fff1b03a9eb0fbefb080798b",
+          "sha256_digest": "2a5a94649f017f2bba99a2f0b82763e98520fa214b950713765f1ea765cb8a02",
           "size_bytes": 9467,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -19322,8 +19844,8 @@
         {
           "filename": "storyboard_preview.html",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "02a69767fb167166bdbeccd7cbadde479bb49aeea65907ff1c65271730d1bc9a",
-          "size_bytes": 3781894,
+          "sha256_digest": "873902e509245cb97db4bc00c702cbf00efd060c865d44664e63dbb76a58c0f0",
+          "size_bytes": 3932359,
           "present_on_disk": true,
           "mime_type": "text/html"
         },
@@ -19616,6 +20138,22 @@
           "mime_type": "text/csv"
         },
         {
+          "filename": "transportation_captain_brief.md",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "4683399f7d3b5ea0babf7c063a4414a37d01e53704b0159b7ea8cf132d817cfb",
+          "size_bytes": 1309,
+          "present_on_disk": true,
+          "mime_type": "text/markdown"
+        },
+        {
+          "filename": "transportation_fleet_manifest.json",
+          "vault_department": "05_Legal_Safety_QC",
+          "sha256_digest": "b7467bfa6abaa19d96e3d78b4ef28466d8afe0654d9bb29789cd61c241d9b558",
+          "size_bytes": 12338,
+          "present_on_disk": true,
+          "mime_type": "application/json"
+        },
+        {
           "filename": "truck_pack_load_sheet.csv",
           "vault_department": "02_Camera_Optics_VP",
           "sha256_digest": "30e3306fd4070892d5cb551b32916f6bbd85daac58849604b0302990eb3ec28c",
@@ -19650,7 +20188,7 @@
         {
           "filename": "vast_4_2_ad_tag.xml",
           "vault_department": "06_Mastering_IMF_Pitch",
-          "sha256_digest": "fde818fb21527ae1843c1ab08c3810a066651a25598fc6684762405e516a9b93",
+          "sha256_digest": "4a34aa4a24ba9f8a9c5b86cf495f20198eec4bfcf369984f10574a8999abcc70",
           "size_bytes": 2845,
           "present_on_disk": true,
           "mime_type": "application/xml"
@@ -19690,7 +20228,7 @@
         {
           "filename": "vfx_turnover_brief.md",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "02b4082df3607f0bea248f2bc56697aa43d3bcfd713ae053d70175861eb57b6b",
+          "sha256_digest": "13ee73a52cfc3cca7a8d69fc64ba25e60151145207ebca4678d06769cb76837c",
           "size_bytes": 1502,
           "present_on_disk": true,
           "mime_type": "text/markdown"
@@ -19698,7 +20236,7 @@
         {
           "filename": "vfx_turnover_manifest.json",
           "vault_department": "03_Color_VFX_HDR",
-          "sha256_digest": "35eaf9e0f8083c3d87b6d72d079d65879d56096a3090fa773b80d4da759a3031",
+          "sha256_digest": "99a92d342de585e0c3e816e8e937059ee3999dbf6627e7bede397c32058f3609",
           "size_bytes": 3050,
           "present_on_disk": true,
           "mime_type": "application/json"
@@ -19777,7 +20315,7 @@
         }
       ],
       "archive_ready": true,
-      "archive_token": "[ARCHIVE-VAULT: bag=bag-ac05c86d | SC01 | tier=campaign_2_year | assets=297 | oxum=7700502.297 | ready=true]"
+      "archive_token": "[ARCHIVE-VAULT: bag=bag-7577a780 | SC01 | tier=campaign_2_year | assets=305 | oxum=7973192.305 | ready=true]"
     },
     "master_location_scout": {
       "location_name": "Tech Hardware Sanctuary",
@@ -20954,7 +21492,7 @@
     },
     "master_prompt_ab": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "benchmark_version": "2.39.0",
+      "benchmark_version": "2.40.0",
       "total_variants_evaluated": 6,
       "mean_baseline_score": 96.69,
       "mean_winner_score": 98.78,
@@ -21112,7 +21650,7 @@
     },
     "master_script_supervisor": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_archetype": "tech_hardware",
       "total_script_eighths": 2,
       "total_setups": 4,
@@ -21338,7 +21876,7 @@
     },
     "master_foley_me": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_archetype": "tech_hardware",
       "total_foley_cues": 18,
       "me_compliant_scenes": 2,
@@ -21679,7 +22217,7 @@
     },
     "master_rights_claims": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_archetype": "tech_hardware",
       "regulatory_body": "FTC / NAD / Clearcast",
       "total_claims_count": 2,
@@ -21784,7 +22322,7 @@
     },
     "master_power_dmx": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_archetype": "tech_hardware",
       "primary_power_source": "studio_grid_clean",
       "recommended_generator_kva": 19.56,
@@ -21976,7 +22514,7 @@
     },
     "master_vfx_turnover": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_key": "tech_hardware",
       "default_handles_frames": 10,
       "shot_specs": [
@@ -22050,7 +22588,7 @@
     },
     "master_insurance_wrap": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_key": "tech_hardware",
       "coi_policies": [
         {
@@ -22198,7 +22736,7 @@
       "wrap_compliance_token": "[INSURANCE_WRAP: coi=CLEARED (5/5) | union=IATSE_AICP | fringe=$40,277 | actual=$186,214 | var=-10.1% | status=UNDER_BUDGET]"
     },
     "master_editorial_conform": {
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_key": "tech_hardware",
       "ad_id_root": "TECH0377844H",
       "head_slate_tc": "00:59:50:00",
@@ -22338,7 +22876,7 @@
       ]
     },
     "master_brand_revision": {
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "revision_tag": "rev-01",
       "domain_key": "tech_hardware",
       "brand_safety_score": 100.0,
@@ -22437,7 +22975,7 @@
         "otio_checks_impacted": [],
         "requires_re_render": false
       },
-      "rollback_snapshot_sha256": "db93365c015050c502daa444780c3c77e907d014d9e7f919dff4002b343e81d7"
+      "rollback_snapshot_sha256": "825219985d14414056868ba28a67d2d049e26dcdd28d428626efff1bcb85049c"
     },
     "master_dco_matrix": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
@@ -24125,7 +24663,7 @@
     },
     "master_storyboard_layers": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_archetype": "tech_hardware",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "image_model_ref": "gemini-3-pro-image",
@@ -24380,7 +24918,7 @@
     },
     "master_post_schedule_cpm": {
       "project_title": "Advanced Quantum Computing Silicon Proce",
-      "manifest_version": "2.39.0",
+      "manifest_version": "2.40.0",
       "domain_archetype": "tech_hardware",
       "storytelling_mode": "Mode A: Parallel Multi-Scene Cut (Montage)",
       "shoot_wrap_iso": "2026-06-01T18:00:00Z",
@@ -26618,6 +27156,503 @@
       "violations": [],
       "prompt_token": "[OCIO_ACES: IDT=ACES2.0 | Cond=1.00 | SSI=91.8 | TLCI=96.8 | RGC=ON | CV/Stop=1024.0 | Status=CLEARED]",
       "summary": "OCIO v2.4 / ACES 2.0 (A): 2 scenes | Min SSI=91.8 | Min TLCI=96.8 | Max Cond=1.00 | Max AP1 Exc=0.226 | Min CV/Stop=1024.0 | Status=CLEARED"
+    },
+    "master_transportation_fleet": {
+      "transportation_fleet_token": "TRN-6998AF86B2",
+      "project_title": "Advanced Quantum Computing Silicon Proce",
+      "domain_archetype": "tech_hardware",
+      "storytelling_mode": "A",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+          "storytelling_mode": "A",
+          "vehicles": [
+            {
+              "vehicle_id": "TRK-CAM-01",
+              "vehicle_class": "camera_cube",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 8800.0,
+              "curb_weight_kg": 4500.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 6600.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 16.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 4000.0,
+              "bridge_limit_kg": 20865.25,
+              "gvwr_utilization_pct": 75.0,
+              "length_m": 7.2,
+              "width_m": 2.35,
+              "height_m": 3.35,
+              "wheelbase_m": 4.4,
+              "front_overhang_m": 1.1,
+              "min_turning_radius_m": 7.8,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0841,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-GRIP-02",
+              "vehicle_class": "grip_10ton",
+              "propulsion": "hvo_renewable_diesel",
+              "gvwr_kg": 15000.0,
+              "curb_weight_kg": 7300.0,
+              "payload_kg": 3900.0,
+              "gross_weight_kg": 11200.0,
+              "axle_count": 3,
+              "outer_axle_spacing_ft": 24.0,
+              "is_tandem_axle": true,
+              "max_axle_load_kg": 7466.67,
+              "bridge_limit_kg": 24493.99,
+              "gvwr_utilization_pct": 74.67,
+              "length_m": 9.8,
+              "width_m": 2.5,
+              "height_m": 3.75,
+              "wheelbase_m": 6.0,
+              "front_overhang_m": 1.35,
+              "min_turning_radius_m": 9.2,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0839,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-TALENT-03",
+              "vehicle_class": "star_wagon_talent",
+              "propulsion": "hybrid_diesel_ev",
+              "gvwr_kg": 11800.0,
+              "curb_weight_kg": 6600.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 8700.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 18.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 5200.0,
+              "bridge_limit_kg": 21772.43,
+              "gvwr_utilization_pct": 73.73,
+              "length_m": 8.6,
+              "width_m": 2.48,
+              "height_m": 3.6,
+              "wheelbase_m": 5.3,
+              "front_overhang_m": 1.25,
+              "min_turning_radius_m": 8.6,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.08370000000001,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-VAN-04",
+              "vehicle_class": "cargo_sprinter",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 4990.0,
+              "curb_weight_kg": 2650.0,
+              "payload_kg": 1100.0,
+              "gross_weight_kg": 3750.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 14.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 2300.0,
+              "bridge_limit_kg": 19958.06,
+              "gvwr_utilization_pct": 75.15,
+              "length_m": 6.9,
+              "width_m": 2.02,
+              "height_m": 2.85,
+              "wheelbase_m": 4.3,
+              "front_overhang_m": 0.95,
+              "min_turning_radius_m": 7.1,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0835,
+              "stall_lat": 37.422
+            }
+          ],
+          "driver_hos": {
+            "driver_id": "DRV-S01",
+            "cdl_class": "Class A",
+            "driving_hours_today": 5.5,
+            "on_duty_hours_today": 9.2,
+            "off_duty_rest_hours": 12.0,
+            "rolling_7day_hours": 39.0,
+            "relief_driver_assigned": false,
+            "hos_compliant": true
+          },
+          "basecamp": {
+            "basecamp_name": "Campus Innovation Stage Basecamp",
+            "center_lon": -122.0841,
+            "center_lat": 37.422,
+            "corridor_width_m": 9.5,
+            "overhead_clearance_m": 4.7,
+            "allocated_curb_m": 85.0,
+            "overflow_lot_secured": false,
+            "design_vehicle_min_turning_radius_m": 9.2,
+            "design_vehicle_width_m": 2.5,
+            "design_vehicle_wheelbase_m": 6.0,
+            "design_vehicle_front_overhang_m": 1.35,
+            "design_vehicle_height_m": 3.75,
+            "outer_swept_radius_m": 11.778,
+            "inner_swept_radius_m": 6.974,
+            "swept_path_width_m": 4.803,
+            "horizontal_clearance_margin_m": 4.697,
+            "vertical_clearance_margin_m": 0.95,
+            "required_curb_m": 42.5,
+            "curb_utilization_pct": 50.0
+          },
+          "unit_move": {
+            "origin_name": "Campus Innovation Stage Basecamp",
+            "destination_name": "Set S01 (Advanced Quantum Computing Silicon P)",
+            "origin_lon": -122.0841,
+            "origin_lat": 37.422,
+            "dest_lon": -122.0322,
+            "dest_lat": 37.3861,
+            "distance_km": 14.0,
+            "avg_convoy_speed_kmh": 42.0,
+            "staging_buffer_min": 18.0,
+            "unit_move_total_min": 38.0,
+            "curfew_window_min": 85.0,
+            "hard_curfew_locked": true,
+            "propulsion": "battery_electric_ev",
+            "fuel_liters_consumed": 4.0,
+            "ev_energy_kwh": 40.0,
+            "grid_carbon_intensity_kg_per_kwh": 0.18,
+            "hybrid_ev_share_pct": 75.0,
+            "tank_or_battery_range_km": 280.0,
+            "range_reserve_pct": 95.0,
+            "fleet_co2e_kg": 7.2
+          },
+          "max_gvwr_utilization_pct": 75.15,
+          "max_axle_load_kg": 7466.67,
+          "min_bridge_margin_kg": 13072.43,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[TRANSPORT_FLEET: Vehicles=4 | MaxGVWR=75.2% | HOS=5.5hDrv/12.0hRest | SweptMargin=4.70m | Move=38.0min | CO2e=7.2kg | Status=CLEARED]"
+        },
+        {
+          "scene_number": 2,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+          "storytelling_mode": "A",
+          "vehicles": [
+            {
+              "vehicle_id": "TRK-CAM-01",
+              "vehicle_class": "camera_cube",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 8800.0,
+              "curb_weight_kg": 4500.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 6600.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 16.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 4000.0,
+              "bridge_limit_kg": 20865.25,
+              "gvwr_utilization_pct": 75.0,
+              "length_m": 7.2,
+              "width_m": 2.35,
+              "height_m": 3.35,
+              "wheelbase_m": 4.4,
+              "front_overhang_m": 1.1,
+              "min_turning_radius_m": 7.8,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0841,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-GRIP-02",
+              "vehicle_class": "grip_10ton",
+              "propulsion": "hvo_renewable_diesel",
+              "gvwr_kg": 15000.0,
+              "curb_weight_kg": 7300.0,
+              "payload_kg": 3900.0,
+              "gross_weight_kg": 11200.0,
+              "axle_count": 3,
+              "outer_axle_spacing_ft": 24.0,
+              "is_tandem_axle": true,
+              "max_axle_load_kg": 7466.67,
+              "bridge_limit_kg": 24493.99,
+              "gvwr_utilization_pct": 74.67,
+              "length_m": 9.8,
+              "width_m": 2.5,
+              "height_m": 3.75,
+              "wheelbase_m": 6.0,
+              "front_overhang_m": 1.35,
+              "min_turning_radius_m": 9.2,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0839,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-TALENT-03",
+              "vehicle_class": "star_wagon_talent",
+              "propulsion": "hybrid_diesel_ev",
+              "gvwr_kg": 11800.0,
+              "curb_weight_kg": 6600.0,
+              "payload_kg": 2100.0,
+              "gross_weight_kg": 8700.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 18.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 5200.0,
+              "bridge_limit_kg": 21772.43,
+              "gvwr_utilization_pct": 73.73,
+              "length_m": 8.6,
+              "width_m": 2.48,
+              "height_m": 3.6,
+              "wheelbase_m": 5.3,
+              "front_overhang_m": 1.25,
+              "min_turning_radius_m": 8.6,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.08370000000001,
+              "stall_lat": 37.422
+            },
+            {
+              "vehicle_id": "TRK-VAN-04",
+              "vehicle_class": "cargo_sprinter",
+              "propulsion": "battery_electric_ev",
+              "gvwr_kg": 4990.0,
+              "curb_weight_kg": 2650.0,
+              "payload_kg": 1100.0,
+              "gross_weight_kg": 3750.0,
+              "axle_count": 2,
+              "outer_axle_spacing_ft": 14.0,
+              "is_tandem_axle": false,
+              "max_axle_load_kg": 2300.0,
+              "bridge_limit_kg": 19958.06,
+              "gvwr_utilization_pct": 75.15,
+              "length_m": 6.9,
+              "width_m": 2.02,
+              "height_m": 2.85,
+              "wheelbase_m": 4.3,
+              "front_overhang_m": 0.95,
+              "min_turning_radius_m": 7.1,
+              "oversize_permit_approved": false,
+              "stall_lon": -122.0835,
+              "stall_lat": 37.422
+            }
+          ],
+          "driver_hos": {
+            "driver_id": "DRV-S02",
+            "cdl_class": "Class A",
+            "driving_hours_today": 5.5,
+            "on_duty_hours_today": 9.2,
+            "off_duty_rest_hours": 12.0,
+            "rolling_7day_hours": 39.0,
+            "relief_driver_assigned": false,
+            "hos_compliant": true
+          },
+          "basecamp": {
+            "basecamp_name": "Campus Innovation Stage Basecamp",
+            "center_lon": -122.0841,
+            "center_lat": 37.422,
+            "corridor_width_m": 9.5,
+            "overhead_clearance_m": 4.7,
+            "allocated_curb_m": 85.0,
+            "overflow_lot_secured": false,
+            "design_vehicle_min_turning_radius_m": 9.2,
+            "design_vehicle_width_m": 2.5,
+            "design_vehicle_wheelbase_m": 6.0,
+            "design_vehicle_front_overhang_m": 1.35,
+            "design_vehicle_height_m": 3.75,
+            "outer_swept_radius_m": 11.778,
+            "inner_swept_radius_m": 6.974,
+            "swept_path_width_m": 4.803,
+            "horizontal_clearance_margin_m": 4.697,
+            "vertical_clearance_margin_m": 0.95,
+            "required_curb_m": 42.5,
+            "curb_utilization_pct": 50.0
+          },
+          "unit_move": {
+            "origin_name": "Campus Innovation Stage Basecamp",
+            "destination_name": "Set S02 (Advanced Quantum Computing Silicon P)",
+            "origin_lon": -122.0841,
+            "origin_lat": 37.422,
+            "dest_lon": -122.0322,
+            "dest_lat": 37.3861,
+            "distance_km": 14.0,
+            "avg_convoy_speed_kmh": 42.0,
+            "staging_buffer_min": 18.0,
+            "unit_move_total_min": 38.0,
+            "curfew_window_min": 85.0,
+            "hard_curfew_locked": true,
+            "propulsion": "battery_electric_ev",
+            "fuel_liters_consumed": 4.0,
+            "ev_energy_kwh": 40.0,
+            "grid_carbon_intensity_kg_per_kwh": 0.18,
+            "hybrid_ev_share_pct": 75.0,
+            "tank_or_battery_range_km": 280.0,
+            "range_reserve_pct": 95.0,
+            "fleet_co2e_kg": 7.2
+          },
+          "max_gvwr_utilization_pct": 75.15,
+          "max_axle_load_kg": 7466.67,
+          "min_bridge_margin_kg": 13072.43,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[TRANSPORT_FLEET: Vehicles=4 | MaxGVWR=75.2% | HOS=5.5hDrv/12.0hRest | SweptMargin=4.70m | Move=38.0min | CO2e=7.2kg | Status=CLEARED]"
+        }
+      ],
+      "total_vehicles": 8,
+      "max_gvwr_utilization_pct": 75.15,
+      "max_driver_on_duty_hours": 9.2,
+      "min_driver_rest_hours": 12.0,
+      "min_horizontal_clearance_m": 4.697,
+      "min_vertical_clearance_m": 0.95,
+      "max_curb_utilization_pct": 50.0,
+      "max_unit_move_min": 38.0,
+      "min_range_reserve_pct": 95.0,
+      "total_fleet_co2e_kg": 14.4,
+      "ev_hvo_fleet_share_pct": 75.0,
+      "cleared": true,
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "violations": [],
+      "prompt_token": "[TRANSPORT_FLEET: Vehicles=8 | MaxGVWR=75.2% | HOS=9.2h/12.0hRest | Curb=50.0% | Move=38.0min | CO2e=14.4kg | Status=CLEARED]",
+      "summary": "Transportation Fleet (A): 2 scenes | Vehicles=8 | Max GVWR=75.2% | HOS=9.2h/12.0hRest | Curb=50.0% | Move=38.0min | CO2e=14.4kg | Status=CLEARED"
+    },
+    "master_camera_exposure": {
+      "camera_exposure_token": "EXP-860107AA97",
+      "project_title": "Advanced Quantum Computing Silicon Proce",
+      "domain_archetype": "tech_hardware",
+      "storytelling_mode": "A",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Initiation",
+          "storytelling_mode": "A",
+          "photometry": {
+            "incident_lux": 950.0,
+            "t_stop": 2.8,
+            "ei_iso": 800.0,
+            "fps": 24.0,
+            "shutter_angle_deg": 180.0,
+            "shutter_time_s": 0.020833,
+            "required_lux": 117.6,
+            "effective_lux": 119.6,
+            "delta_ev_stops": 0.024,
+            "ideal_nd_od": 0.907,
+            "sensor_highlight_stops": 8.0,
+            "peak_specular_stops_above_mid": 6.3,
+            "effective_highlight_headroom_stops": 7.976,
+            "highlight_clip_stops": 0.0,
+            "aperture_locked": false,
+            "nd_slot_available": true
+          },
+          "nd_stack": {
+            "nd_filtration_type": "fsnd_full_spectrum",
+            "nd_optical_density": 0.9,
+            "polarizer_optical_density": 0.0,
+            "total_optical_density": 0.9,
+            "ir_cut_filter_present": true,
+            "filter_tray_size": "4x5.65 Panavision",
+            "pixel_pitch_um": 6.07,
+            "airy_disk_um": 3.758,
+            "airy_to_pitch_ratio": 0.619,
+            "ir_pollution_risk": false
+          },
+          "sensor_snr": {
+            "sensor_profile": "arri_alexa_35_s35",
+            "native_base_ei": 800.0,
+            "full_well_capacity_e": 48000.0,
+            "quantum_efficiency": 0.65,
+            "read_noise_e": 2.1,
+            "effective_gain": 1.0,
+            "mid_gray_electrons": 5710.21,
+            "effective_read_noise_e": 2.1,
+            "snr_18_db": 37.56,
+            "dynamic_range_stops": 14.48
+          },
+          "pan_motion": {
+            "hfov_deg": 23.91,
+            "sensor_width_px": 4608,
+            "pan_deg_per_sec": 3.2,
+            "critical_pan_period_s": 7.0,
+            "max_safe_pan_deg_per_sec": 3.416,
+            "pan_judder_ratio": 0.937,
+            "motion_blur_px": 12.85,
+            "camera_move_locked": false
+          },
+          "inter_scene_ev_jump_stops": 0.0,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[CAMERA_EXPOSURE: T/2.8 EI800 | ND=0.90(fsnd_full_spectrum) | dEV=+0.02 | Airy=0.62x | SNR=37.6dB | Pan=0.94x | Status=CLEARED]"
+        },
+        {
+          "scene_number": 2,
+          "scene_title": "Advanced Quantum Computing Silicon Proce - Climax",
+          "storytelling_mode": "A",
+          "photometry": {
+            "incident_lux": 950.0,
+            "t_stop": 2.8,
+            "ei_iso": 800.0,
+            "fps": 24.0,
+            "shutter_angle_deg": 180.0,
+            "shutter_time_s": 0.020833,
+            "required_lux": 117.6,
+            "effective_lux": 119.6,
+            "delta_ev_stops": 0.024,
+            "ideal_nd_od": 0.907,
+            "sensor_highlight_stops": 8.0,
+            "peak_specular_stops_above_mid": 6.3,
+            "effective_highlight_headroom_stops": 7.976,
+            "highlight_clip_stops": 0.0,
+            "aperture_locked": false,
+            "nd_slot_available": true
+          },
+          "nd_stack": {
+            "nd_filtration_type": "fsnd_full_spectrum",
+            "nd_optical_density": 0.9,
+            "polarizer_optical_density": 0.0,
+            "total_optical_density": 0.9,
+            "ir_cut_filter_present": true,
+            "filter_tray_size": "4x5.65 Panavision",
+            "pixel_pitch_um": 6.07,
+            "airy_disk_um": 3.758,
+            "airy_to_pitch_ratio": 0.619,
+            "ir_pollution_risk": false
+          },
+          "sensor_snr": {
+            "sensor_profile": "arri_alexa_35_s35",
+            "native_base_ei": 800.0,
+            "full_well_capacity_e": 48000.0,
+            "quantum_efficiency": 0.65,
+            "read_noise_e": 2.1,
+            "effective_gain": 1.0,
+            "mid_gray_electrons": 5710.21,
+            "effective_read_noise_e": 2.1,
+            "snr_18_db": 37.56,
+            "dynamic_range_stops": 14.48
+          },
+          "pan_motion": {
+            "hfov_deg": 23.91,
+            "sensor_width_px": 4608,
+            "pan_deg_per_sec": 3.2,
+            "critical_pan_period_s": 7.0,
+            "max_safe_pan_deg_per_sec": 3.416,
+            "pan_judder_ratio": 0.937,
+            "motion_blur_px": 12.85,
+            "camera_move_locked": false
+          },
+          "inter_scene_ev_jump_stops": 0.0,
+          "clearance_status": "cleared",
+          "non_healable_holds": [],
+          "remediation_notes": [],
+          "prompt_token": "[CAMERA_EXPOSURE: T/2.8 EI800 | ND=0.90(fsnd_full_spectrum) | dEV=+0.02 | Airy=0.62x | SNR=37.6dB | Pan=0.94x | Status=CLEARED]"
+        }
+      ],
+      "max_abs_delta_ev": 0.024,
+      "max_highlight_clip_stops": 0.0,
+      "max_inter_scene_ev_jump": 0.0,
+      "max_airy_to_pitch_ratio": 0.619,
+      "min_snr_18_db": 37.56,
+      "min_dynamic_range_stops": 14.48,
+      "max_pan_judder_ratio": 0.937,
+      "max_nd_optical_density": 0.9,
+      "cleared": true,
+      "clearance_status": "cleared",
+      "non_healable_holds": [],
+      "violations": [],
+      "prompt_token": "[CAMERA_EXPOSURE: MaxEV=0.02 | Clip=0.00st | Airy=0.62x | MinSNR=37.6dB | MinDR=14.5st | PanJudder=0.94x | Status=CLEARED]",
+      "summary": "Camera Exposure (A): 2 scenes | Max |dEV|=0.02 | Clip=0.00st | Jump=0.00st | Airy=0.62x | Min SNR=37.6dB | Min DR=14.5st | Pan=0.94x | Status=CLEARED"
     }
   },
   "storyboard_html_path": "examples/quantum_silicon_2_0/storyboard_preview.html",
@@ -26682,9 +27717,15 @@
         "script_breakdown_compliant": true,
         "script_breakdown_reward": 1.0,
         "script_breakdown_descriptor": "[1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: AN ULTRA-STERILE CLEANROOM, Cast: 1, 2]",
-        "film_emulation_configured": true,
-        "clapper_slate_configured": true,
-        "drone_flight_configured": true,
+        "film_emulation_compliant": true,
+        "film_emulation_reward": 1.0,
+        "film_emulation_descriptor": "[FILM_STOCK: Kodak Vision3 50D (5203), 35mm 4-perf Academy negative, ISO 50 5500K Daylight, RMS granularity 2.1 (4.2μm dye clouds), halation glow r=3.5px intensity=0.25 (rem-jet 95%), gate weave ±0.3μm (mitchell_dual_pin)]",
+        "clapper_slate_compliant": true,
+        "clapper_slate_reward": 1.0,
+        "clapper_slate_descriptor": "[CLAPPER_SLATE: Scene 1, Take 1, Roll A01/SR01, Cam A 24.0fps, INT DAY, Filter Clear Macro Optical, 180.0° Shutter, TC 01:00:00:00]",
+        "drone_flight_compliant": true,
+        "drone_flight_reward": 1.0,
+        "drone_flight_descriptor": "[DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=2-5m PROFILE=linear_cleanroom_flyover GIMBAL_PITCH=-45° SPEED=5.0mps WIND=1kt]",
         "reframe_compliant": true,
         "reframe_reward": 1.0,
         "reframe_descriptor": "[REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]",
@@ -26726,7 +27767,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC01 | cues=2 | max_wpm=150.0 | roles=kinetic_headline,legal_disclaimer][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC01 | take=SC01_T1 | seed=530874057 | qa=97.6 | status=qa_passed]",
@@ -26744,7 +27785,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC01 | std=rec709_24 | avg_ire=10.3 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ded11c24 | SC01 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-66d007b9 | SC01 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=26.5dBA | load=117.9kW | permit=exempt_private_stage]",
@@ -26828,6 +27869,8 @@
         "content_security_compliant": true,
         "set_medic_compliant": true,
         "ocio_aces_compliant": true,
+        "transportation_fleet_compliant": true,
+        "camera_exposure_compliant": true,
         "pii_spi_compliant": true,
         "post_schedule_compliant": true,
         "post_schedule_reward": 1.0,
@@ -26839,9 +27882,57 @@
         "image_refs_detected": [
           "<image_1>",
           "<image_2>"
-        ]
+        ],
+        "healing_history": {
+          "applied_patches": [
+            "injected_vp_stage_frustum",
+            "injected_lighting_rig_spec",
+            "injected_spatial_audio_spec",
+            "injected_vfx_compositing_spec",
+            "injected_hdr_spec",
+            "injected_script_breakdown_spec",
+            "injected_film_emulation_spec",
+            "injected_clapper_slate_spec",
+            "injected_drone_flight_spec",
+            "reframe_spec",
+            "broadcast_qc",
+            "blocking_spec",
+            "review_signoff",
+            "c2pa_provenance",
+            "safety_risk",
+            "stripped_leaked_transport_fleet_token",
+            "healed_transportation_fleet_spec",
+            "stripped_leaked_camera_exposure_token",
+            "healed_camera_exposure_spec"
+          ],
+          "applied_fixes": [
+            "injected_vp_stage_frustum",
+            "injected_lighting_rig_spec",
+            "injected_spatial_audio_spec",
+            "injected_vfx_compositing_spec",
+            "injected_hdr_spec",
+            "injected_script_breakdown_spec",
+            "injected_film_emulation_spec",
+            "injected_clapper_slate_spec",
+            "injected_drone_flight_spec",
+            "reframe_spec",
+            "broadcast_qc",
+            "blocking_spec",
+            "review_signoff",
+            "c2pa_provenance",
+            "safety_risk",
+            "stripped_leaked_transport_fleet_token",
+            "healed_transportation_fleet_spec",
+            "stripped_leaked_camera_exposure_token",
+            "healed_camera_exposure_spec"
+          ],
+          "attempts_executed": 1,
+          "initial_score": 70.0,
+          "final_score": 100.0,
+          "healed": true
+        }
       },
-      "drone_flight_compliant": false,
+      "drone_flight_compliant": true,
       "reframe_compliant": true,
       "broadcast_qc_compliant": true,
       "continuity_blocking_compliant": true,
@@ -26900,6 +27991,8 @@
       "content_security_compliant": true,
       "set_medic_compliant": true,
       "ocio_aces_compliant": true,
+      "transportation_fleet_compliant": true,
+      "camera_exposure_compliant": true,
       "pii_spi_compliant": true
     },
     {
@@ -26940,9 +28033,15 @@
         "script_breakdown_compliant": true,
         "script_breakdown_reward": 1.0,
         "script_breakdown_descriptor": "[1st AD Breakdown: INT. DAY (White Strip), 4/8 pgs, Location: AN ULTRA-STERILE CLEANROOM, Cast: 1]",
-        "film_emulation_configured": true,
-        "clapper_slate_configured": true,
-        "drone_flight_configured": true,
+        "film_emulation_compliant": true,
+        "film_emulation_reward": 1.0,
+        "film_emulation_descriptor": "[FILM_STOCK: Kodak Vision3 50D (5203), 35mm 4-perf Academy negative, ISO 50 5500K Daylight, RMS granularity 2.1 (4.2μm dye clouds), halation glow r=3.5px intensity=0.25 (rem-jet 95%), gate weave ±0.3μm (mitchell_dual_pin)]",
+        "clapper_slate_compliant": true,
+        "clapper_slate_reward": 1.0,
+        "clapper_slate_descriptor": "[CLAPPER_SLATE: Scene 2, Take 1, Roll A02/SR02, Cam A 24.0fps, INT DAY, Filter Clear Macro Optical, 180.0° Shutter, TC 01:00:10:00]",
+        "drone_flight_compliant": true,
+        "drone_flight_reward": 1.0,
+        "drone_flight_descriptor": "[DRONE_FLIGHT: RIG=cable_cam_hybrid ALT=2-5m PROFILE=linear_cleanroom_flyover GIMBAL_PITCH=-45° SPEED=5.0mps WIND=1kt]",
         "reframe_compliant": true,
         "reframe_reward": 1.0,
         "reframe_descriptor": "[REFRAME: 16:9->9:16/4:5/1:1 | COI(0.50,0.48) | static_lock | UI_SAFE_CLEARED]",
@@ -26984,7 +28083,7 @@
         "motion_graphics_descriptor": "[GFX-SUPER: SC02 | cues=1 | max_wpm=107.1 | roles=cta_endcard][GFX-CLEANPLATE: zone=upper_left_third | neg_space=34.0% | score=100.0][ENDCARD: dur=2.8s | sync=00:00:07:05 | cta=Advanced Quantum Computing Silicon]",
         "otio_coherence_compliant": true,
         "otio_coherence_reward": 1.0,
-        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
+        "otio_coherence_descriptor": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]",
         "render_orchestrator_compliant": true,
         "render_orchestrator_reward": 1.0,
         "render_orchestrator_descriptor": "[RENDER-JOB: SC02 | take=SC02_T1 | seed=1438930939 | qa=98.4 | status=qa_passed]",
@@ -27002,7 +28101,7 @@
         "color_scopes_descriptor": "[COLOR-SCOPES: SC02 | std=rec709_24 | avg_ire=11.1 | dE2000=0.92 | ev_delta=+0.11EV | status=matched]",
         "archive_vault_compliant": true,
         "archive_vault_reward": 1.0,
-        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-ded11c24 | SC02 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]",
+        "archive_vault_descriptor": "[ARCHIVE-VAULT: bag=bag-66d007b9 | SC02 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]",
         "location_scout_compliant": true,
         "location_scout_reward": 1.0,
         "location_scout_descriptor": "[LOCATION-SCOUT: env=soundstage_controlled | SC02 | window=08:00 - 18:00 (Stage Lock) | noise=27.3dBA | load=117.9kW | permit=exempt_private_stage]",
@@ -27086,6 +28185,8 @@
         "content_security_compliant": true,
         "set_medic_compliant": true,
         "ocio_aces_compliant": true,
+        "transportation_fleet_compliant": true,
+        "camera_exposure_compliant": true,
         "pii_spi_compliant": true,
         "post_schedule_compliant": true,
         "post_schedule_reward": 1.0,
@@ -27096,9 +28197,57 @@
         "craft_camera_configured": true,
         "image_refs_detected": [
           "<image_3>"
-        ]
+        ],
+        "healing_history": {
+          "applied_patches": [
+            "injected_vp_stage_frustum",
+            "injected_lighting_rig_spec",
+            "injected_spatial_audio_spec",
+            "injected_vfx_compositing_spec",
+            "injected_hdr_spec",
+            "injected_script_breakdown_spec",
+            "injected_film_emulation_spec",
+            "injected_clapper_slate_spec",
+            "injected_drone_flight_spec",
+            "reframe_spec",
+            "broadcast_qc",
+            "blocking_spec",
+            "review_signoff",
+            "c2pa_provenance",
+            "safety_risk",
+            "stripped_leaked_transport_fleet_token",
+            "healed_transportation_fleet_spec",
+            "stripped_leaked_camera_exposure_token",
+            "healed_camera_exposure_spec"
+          ],
+          "applied_fixes": [
+            "injected_vp_stage_frustum",
+            "injected_lighting_rig_spec",
+            "injected_spatial_audio_spec",
+            "injected_vfx_compositing_spec",
+            "injected_hdr_spec",
+            "injected_script_breakdown_spec",
+            "injected_film_emulation_spec",
+            "injected_clapper_slate_spec",
+            "injected_drone_flight_spec",
+            "reframe_spec",
+            "broadcast_qc",
+            "blocking_spec",
+            "review_signoff",
+            "c2pa_provenance",
+            "safety_risk",
+            "stripped_leaked_transport_fleet_token",
+            "healed_transportation_fleet_spec",
+            "stripped_leaked_camera_exposure_token",
+            "healed_camera_exposure_spec"
+          ],
+          "attempts_executed": 1,
+          "initial_score": 70.0,
+          "final_score": 100.0,
+          "healed": true
+        }
       },
-      "drone_flight_compliant": false,
+      "drone_flight_compliant": true,
       "reframe_compliant": true,
       "broadcast_qc_compliant": true,
       "continuity_blocking_compliant": true,
@@ -27157,14 +28306,16 @@
       "content_security_compliant": true,
       "set_medic_compliant": true,
       "ocio_aces_compliant": true,
+      "transportation_fleet_compliant": true,
+      "camera_exposure_compliant": true,
       "pii_spi_compliant": true
     }
   ],
   "mode": "dry-run",
   "telemetry": {
-    "session_id": "eb5730c0-2534-48e0-b143-c9a333f67a17",
+    "session_id": "2d7ab503-67a8-46d1-b191-ab6e93a749db",
     "project_title": "Advanced Quantum Computing Silicon Proce",
-    "timestamp": "2026-12-17T10:40:38.942051+00:00",
+    "timestamp": "2026-12-18T14:07:52.590940+00:00",
     "model_matrix": {
       "director_model": "gemini-4-argon",
       "fast_model": "gemini-3.8-flash",
@@ -27174,62 +28325,62 @@
     "stage_timings": [
       {
         "stage_name": "intake_and_research",
-        "start_time": "2026-12-17T10:40:38.942078+00:00",
-        "end_time": "2026-12-17T10:40:38.944245+00:00",
-        "duration_ms": 2.17,
+        "start_time": "2026-12-18T14:07:52.590966+00:00",
+        "end_time": "2026-12-18T14:07:52.593103+00:00",
+        "duration_ms": 2.14,
         "details": {}
       },
       {
         "stage_name": "creative_director",
-        "start_time": "2026-12-17T10:40:38.944263+00:00",
-        "end_time": "2026-12-17T10:40:39.014383+00:00",
-        "duration_ms": 70.12,
+        "start_time": "2026-12-18T14:07:52.593123+00:00",
+        "end_time": "2026-12-18T14:07:52.687632+00:00",
+        "duration_ms": 94.51,
         "details": {}
       },
       {
         "stage_name": "visual_storyboard",
-        "start_time": "2026-12-17T10:40:39.014756+00:00",
-        "end_time": "2026-12-17T10:40:39.019550+00:00",
-        "duration_ms": 4.79,
+        "start_time": "2026-12-18T14:07:52.688043+00:00",
+        "end_time": "2026-12-18T14:07:52.693402+00:00",
+        "duration_ms": 5.36,
         "details": {}
       },
       {
         "stage_name": "scene_prompts_and_bgm",
-        "start_time": "2026-12-17T10:40:39.019580+00:00",
-        "end_time": "2026-12-17T10:40:39.020755+00:00",
-        "duration_ms": 1.18,
+        "start_time": "2026-12-18T14:07:52.693447+00:00",
+        "end_time": "2026-12-18T14:07:52.694924+00:00",
+        "duration_ms": 1.48,
         "details": {}
       },
       {
         "stage_name": "prompt_auditor",
-        "start_time": "2026-12-17T10:40:39.020771+00:00",
-        "end_time": "2026-12-17T10:40:39.037418+00:00",
-        "duration_ms": 16.65,
+        "start_time": "2026-12-18T14:07:52.694942+00:00",
+        "end_time": "2026-12-18T14:07:52.767932+00:00",
+        "duration_ms": 72.98,
         "details": {}
       },
       {
         "stage_name": "video_rendering",
-        "start_time": "2026-12-17T10:40:39.037443+00:00",
-        "end_time": "2026-12-17T10:40:39.037449+00:00",
+        "start_time": "2026-12-18T14:07:52.767969+00:00",
+        "end_time": "2026-12-18T14:07:52.767975+00:00",
         "duration_ms": 0.01,
         "details": {}
       },
       {
         "stage_name": "compilation",
-        "start_time": "2026-12-17T10:40:39.037457+00:00",
-        "end_time": "2026-12-17T10:40:39.146675+00:00",
-        "duration_ms": 109.21,
+        "start_time": "2026-12-18T14:07:52.767988+00:00",
+        "end_time": "2026-12-18T14:07:52.883445+00:00",
+        "duration_ms": 115.45,
         "details": {}
       },
       {
         "stage_name": "product_council",
-        "start_time": "2026-12-17T10:40:39.880567+00:00",
-        "end_time": "2026-12-17T10:40:40.449399+00:00",
-        "duration_ms": 568.83,
+        "start_time": "2026-12-18T14:07:53.663395+00:00",
+        "end_time": "2026-12-18T14:07:54.378449+00:00",
+        "duration_ms": 715.05,
         "details": {}
       }
     ],
-    "total_duration_ms": 772.96,
+    "total_duration_ms": 1006.98,
     "audit_summary": {
       "estimated_total_compute_usd": 5.2504,
       "render_budget_ceiling_usd": 50.0,
@@ -27255,10 +28406,10 @@
       "mean_delta_e_2000": 0.92,
       "max_exposure_jump_stops": 0.11,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ded11c24 | SC01 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]",
-      "archive_bag_id": "bag-ded11c24",
-      "archive_verified_count": 298,
-      "archive_payload_bytes": 1041101,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-66d007b9 | SC01 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]",
+      "archive_bag_id": "bag-66d007b9",
+      "archive_verified_count": 306,
+      "archive_payload_bytes": 1069864,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=26.5dBA | load=117.9kW | permit=exempt_private_stage]",
       "location_peak_power_kw": 117.93,
@@ -27486,7 +28637,23 @@
       "ocio_max_gamut_excursion": 0.226,
       "ocio_min_cv_per_stop": 1024.0,
       "ocio_aces_version": "OCIO-2.4/ACES-2.0",
-      "ocio_aces_cleared": true
+      "ocio_aces_cleared": true,
+      "transportation_fleet_token": "TRN-6998AF86B2",
+      "fleet_vehicle_count": 8,
+      "fleet_max_gvwr_util_pct": 75.15,
+      "fleet_max_hos_drive_hr": 5.5,
+      "fleet_min_clearance_m": 0.95,
+      "fleet_max_unit_move_min": 38.0,
+      "fleet_total_co2e_kg": 14.4,
+      "transportation_fleet_cleared": true,
+      "camera_exposure_token": "EXP-860107AA97",
+      "exposure_max_ev_error": 0.024,
+      "exposure_min_snr_18_db": 37.56,
+      "exposure_min_dr_stops": 14.48,
+      "exposure_max_nd_od": 0.9,
+      "exposure_max_airy_ratio": 0.619,
+      "exposure_max_pan_judder": 0.937,
+      "camera_exposure_cleared": true
     },
     "metadata": {
       "estimated_total_compute_usd": 5.2504,
@@ -27513,10 +28680,10 @@
       "mean_delta_e_2000": 0.92,
       "max_exposure_jump_stops": 0.11,
       "scopes_cuts_matched": true,
-      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-ded11c24 | SC01 | tier=campaign_2_year | assets=298 | oxum=1041101.298 | ready=true]",
-      "archive_bag_id": "bag-ded11c24",
-      "archive_verified_count": 298,
-      "archive_payload_bytes": 1041101,
+      "archive_vault_token": "[ARCHIVE-VAULT: bag=bag-66d007b9 | SC01 | tier=campaign_2_year | assets=306 | oxum=1069864.306 | ready=true]",
+      "archive_bag_id": "bag-66d007b9",
+      "archive_verified_count": 306,
+      "archive_payload_bytes": 1069864,
       "archive_footprint_gb": 1.801,
       "location_scout_token": "[LOCATION-SCOUT: env=soundstage_controlled | SC01 | window=08:00 - 18:00 (Stage Lock) | noise=26.5dBA | load=117.9kW | permit=exempt_private_stage]",
       "location_peak_power_kw": 117.93,
@@ -27745,14 +28912,30 @@
       "ocio_min_cv_per_stop": 1024.0,
       "ocio_aces_version": "OCIO-2.4/ACES-2.0",
       "ocio_aces_cleared": true,
-      "nle_export_exported_count": 298,
+      "transportation_fleet_token": "TRN-6998AF86B2",
+      "fleet_vehicle_count": 8,
+      "fleet_max_gvwr_util_pct": 75.15,
+      "fleet_max_hos_drive_hr": 5.5,
+      "fleet_min_clearance_m": 0.95,
+      "fleet_max_unit_move_min": 38.0,
+      "fleet_total_co2e_kg": 14.4,
+      "transportation_fleet_cleared": true,
+      "camera_exposure_token": "EXP-860107AA97",
+      "exposure_max_ev_error": 0.024,
+      "exposure_min_snr_18_db": 37.56,
+      "exposure_min_dr_stops": 14.48,
+      "exposure_max_nd_od": 0.9,
+      "exposure_max_airy_ratio": 0.619,
+      "exposure_max_pan_judder": 0.937,
+      "camera_exposure_cleared": true,
+      "nle_export_exported_count": 306,
       "nle_export_skipped_count": 0
     },
     "artifact_checksums": {
-      "production_bundle.json": "264b53724037c4323429393700ad078bbbf05319dd3e342cb8f016dcb04d674e",
-      "storyboard_preview.html": "02a69767fb167166bdbeccd7cbadde479bb49aeea65907ff1c65271730d1bc9a",
-      "council_report.json": "94958c3defb3ba80a40fe3cac390d4bade581518c9fa5ad79f141b6a1c52b60c",
-      "council_report.md": "1a8657089ffe211eae10f56139a2ab6020a10fdc3974f4dbd15d33bde3666cb4",
+      "production_bundle.json": "311388ca552ab43379bf191019775dfc1466120bdcff4308a668e53a7052f08b",
+      "storyboard_preview.html": "873902e509245cb97db4bc00c702cbf00efd060c865d44664e63dbb76a58c0f0",
+      "council_report.json": "f2f3e488167124ebf4d1a9bb95b922b4f4e7e50616e6b70bd04a29114f3c6137",
+      "council_report.md": "3c8e6506476615685902b23732dbc7e053051c7c2167a4dd6df4db40dd2449f2",
       "timeline.edl": "7e1ccab20822186849766c8185f691520b91e152a5b70a3e8b27df903241ff4e",
       "sequence.fcpxml": "0257c7027f7a824f3087025b09a1cc97275ef07039c955b579874e737165a5cd",
       "shot_list.csv": "370cfe3690e0b33ee13c38a5f6008c4f5270b44d8c17dcae791d843c21e5ab9e",
@@ -27790,9 +28973,9 @@
       "openexr_channel_manifest.json": "867895cdb1c17a6bfc1cf23c774f72de8a6877ecba2dac5eebd300f99181a683",
       "vfx_compositing_manifest.json": "867895cdb1c17a6bfc1cf23c774f72de8a6877ecba2dac5eebd300f99181a683",
       "cryptomatte_manifest.json": "154b27770e52959e431d10ab596375905928e2829b4a5882f69172593483c228",
-      "nuke_composite.nk": "12fbd41f8aa836ad64cead1c6ae068c210f7e2e2a94d94ff2e9870fe95ce2c59",
-      "nuke_composite_template.nk": "12fbd41f8aa836ad64cead1c6ae068c210f7e2e2a94d94ff2e9870fe95ce2c59",
-      "nuke_comp_script.nk": "12fbd41f8aa836ad64cead1c6ae068c210f7e2e2a94d94ff2e9870fe95ce2c59",
+      "nuke_composite.nk": "ea799d2bd2737822fb496784d547c629ca2a164d815dc87fb771a67e59122d72",
+      "nuke_composite_template.nk": "ea799d2bd2737822fb496784d547c629ca2a164d815dc87fb771a67e59122d72",
+      "nuke_comp_script.nk": "ea799d2bd2737822fb496784d547c629ca2a164d815dc87fb771a67e59122d72",
       "hdr10_metadata.json": "6b96ccd396be71553a5c0a8dd0fcc6fd247e1d7d36ea55f2b597d216bea26ce7",
       "hlg_broadcast.xml": "257ee9207595d115933f73d7d0a5b7372d76b6cfef1c6c7dc108e4b97a11fa28",
       "resolve_hdr_rcm.xml": "f635c062ffa31f11b96c2a5653a03a0e96f69e5bbd3c4ebd2e78bd017da09d9f",
@@ -27804,12 +28987,12 @@
       "film_emulation_spec.json": "f6f2aeded4546e4447581b7ebf5b4908679ba7e7eac4e883980c5a510cc535aa",
       "film_stock_shader.dctl": "714c85a691687fa24cca7bd2988e2115745127592fd63e4ba0e49537d709bddd",
       "film_stock.ale": "76e75fc5a36edb3bce6b7b9ed6069244cc9093322e4f8470f9f7b01f589d95bd",
-      "slate_manifest.json": "ee0dfaf783640a9ace35a9cb3f6fa003e4647c92abff2daed488baf3ff6b6247",
-      "asc_mhl_manifest.xml": "32544d0eb3f150737fc51aeacc013d6ce6f372af07a177b4aa61792b2923aca5",
+      "slate_manifest.json": "d623811bb89f7c5e18d928750ff4e3021cc87ce95256a1ef39f02568e37e9d80",
+      "asc_mhl_manifest.xml": "8c6de3be806429bf3b00a100ba8a4512d0bbf9eec53470e8d1fbe455545dacff",
       "clapper_slate_log.csv": "c27965fb0a6f986a35cf428a8eb4b35dafa890ba684c18bd5414577a208fc10c",
       "sound_sync.ale": "073c78adacf67942af2ed9e79a961625a39dcd71e1f1eb5372a980c1f0515141",
       "flight_path.kml": "d8f4d2acdce0e000253d81fd54c3f8bca980283bcfdcc0f1aed982e5e58295e8",
-      "flight_waypoints.gpx": "70f1cee63b2a0e6d9ef4ebf65e9741c57c440ac53d28562ac8d00cfa20f519ab",
+      "flight_waypoints.gpx": "1895e744375fc1ad46ab7cae30771f7bea4269d870c34b7ebb6e62d8659fd6a4",
       "drone_flight_sheet.csv": "3d9fb21ac1504acb6c76b58078f0e828cc5c9de1c05b15d9f56f2390288b02c2",
       "drone_flight_sheet.md": "f6da349cb248769a62835e65705bc4c5eca2ad725b751100d147f86bb61c5b23",
       "drone_flight_manifest.json": "2c2b776b138c8e2d9951fb35da499ab3ec2eca9253b04bd202bcff5211413994",
@@ -27832,8 +29015,8 @@
       "review_notes_frameio.json": "34c32454d1e948c76991027ca0111de80a577afea45d88e48770b47691062276",
       "review_notes.csv": "9ba17c114f66c9136b64117bb480f00ba4331be62fce343e02fcb1894bc9b0f6",
       "client_signoff_report.md": "26057a8d04e3501113c0601b2a721397d21b910391c173bbc5cd423d4b669b59",
-      "c2pa_manifest.json": "ced4cd886c728afe0b12ff56807a9db64201558fccd9e60b3131f271a8e0963f",
-      "ai_disclosure_certificate.md": "75b42747b285edc12b63c1252ab78630e646c51d72cf87647f2f1ce2996eca62",
+      "c2pa_manifest.json": "87385406c178d487ab9011c4189653c4cace8558bbc3bdca453f533ca04b5be0",
+      "ai_disclosure_certificate.md": "1a2f3a1d4ff18426af2ab9a62d421278c70b46ab835b195576ca4b7cbdc13066",
       "likeness_consent_ledger.csv": "ee2ecbddd4f01d5f7ce2b63290daef74f504ea9bf0ef6186aa3a9e9802e104e5",
       "safety_bulletin.md": "b4642d94e12a001c884bb764d8c4d8c256af6a43e3d0ba903252855877a8b49f",
       "safety_jsa_matrix.csv": "5045549a2d93ddb2e864881033f58526bb1045bdda6bab6a473ddd3c516d6697",
@@ -27859,18 +29042,18 @@
       "motion_graphics_mogrt.json": "8ada286252317f5e73b275f1536f4eac0c45f118e4ba351e7ea719f6783ae90c",
       "broadcast_supers.ass": "7589d3ec28d9523347ba78a05ac5f2593dd686891acbcfc945c0418d4747ebca",
       "brand_endcard_spec.md": "f8cbea569ac08aa61485b04c6f1a80bafb0a12faa20dbc67d4448e908581e915",
-      "production_timeline.otio": "4944f52c2ac1121d4e586f8d1b4a961564a5b4fcce97ade072aaf3507ce1ffb4",
-      "coherence_matrix.json": "522222dd3d0683d1b167fa82f0c2c42962343886b15024848fb55a4c27a21edc",
-      "coherence_readiness_report.md": "45ff72faf6f0548a989d1e38c600db7023816bd37f3e7f23b9d433f2465fe261",
+      "production_timeline.otio": "982407e805ff972bf8ce3249b7a4a8611da3a3e13107afbf42a8309e06242bad",
+      "coherence_matrix.json": "7c42892ad0ff5d650483dff1216c1555b0c86a8862b275fc2bf2f2868a266d74",
+      "coherence_readiness_report.md": "0ad57e8852c2e550a67240379c2e0505e0a267f29a0b0d9efb99238cee3b735d",
       "render_job_manifest.json": "c5e97118dabd24cf2feb4506da442f6eb26dea228e9bdbfe8e6697b62c1003e0",
       "take_qa_scorecard.csv": "0e028285f20be1036341bc2d5bfae3dd9aecb1b3b3abc77ef4e90cc290fc4987",
       "rough_cut_assembly.sh": "24ef7ec2a838a3673e99fb17c4c7a3483c815aa7f96ad08fd270f7f3da0b95e2",
       "director_treatment_lookbook.html": "c7b29059eecc49ba63ba76380d062dabc3181736ebb134174a4620edf5c2abba",
       "director_treatment_brief.md": "3379e76ef438228ea5bdf308dc3c347bb1c19b886c620f3c697032d69131a27b",
       "pitch_treatment_manifest.json": "18b1bc5bd579430e1ba88f7b53d2fe7fdf4f9bb868aff3795e54c7c5ba43520e",
-      "ASSETMAP.xml": "ef61e30261a821a7fc16036aefc26be4f75ed6c547995f7a39cbd069bc9ba0a7",
-      "PKL.xml": "2509cbe716b9c59ed93eb56c0c309b4fde6132c22311d4e874eaf387bed6f2a0",
-      "CPL_master.xml": "e23a04ef27d45bfd1fdf5a493a860793972492395561f137725602c406051e8c",
+      "ASSETMAP.xml": "4d812bfa002e735d7e76f04143fa60e391444c5dca00043fcb908da29da93b26",
+      "PKL.xml": "8a6395aaa36ef49faea5d5cfc0ce0c1e53e3671ecedd2845a9b13381301eac85",
+      "CPL_master.xml": "b1c1bcbbb50124b30de4e317c87b674e6a7f7931c469cb8a4b9f9facb4e8614c",
       "imf_dcp_manifest.json": "c78f1b53aa386f30c5708af8b3270bb0e88444883ace1b5e473d4c729caccec3",
       "dcp_cpl_spec.md": "a75d0d06efe4331891b00401636127c6556cfcd15c5e132a8ea202e765b45adf",
       "voice_casting_script.json": "e5aa84b099124988e88bb71567b807b58cbc91d0db93810033b3cba87b8d70f3",
@@ -27879,11 +29062,11 @@
       "color_continuity_scopes.json": "3d67aca3edae160100f08b0b73ca1b06f0e19cfa39ba65c490bbb55106eba7a8",
       "shot_match_cdl_deltas.csv": "03c02fb7d2252d28da1d47119b1d4626342de0e37ff44fdd132648e0bc972e1e",
       "finishing_scopes_qc.md": "4f6017d4cae3a9c9c24440b29337d131b91c25289d3f969692650c7974388d7b",
-      "archive_vault_manifest.json": "f2bc9f039b5b5283967e62df301b9c527801996d07834515760cc9d568d0e1b6",
+      "archive_vault_manifest.json": "0799a271b748a88bfe344eb87e00681a06b0882705d36e95a7b7b440a4af494f",
       "bagit.txt": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
-      "bag-info.txt": "e0f9ce52462e12fb12d24edd1649c79f31e3507e4fbdb2071239d953dd927223",
-      "manifest-sha256.txt": "37c943138a17c98594a439bc169e6f912158c8b77a3b4239291a3346572128e9",
-      "agency_delivery_readme.md": "78614ebf03d5ff808f171a61748aa9593faf7d9830725f092932de79c2012625",
+      "bag-info.txt": "d77845e7d14d7f3df2046902f456a5bfb18f928ab08c81d772de6293d87ff8bf",
+      "manifest-sha256.txt": "b04a4302ec4946dd8ef2bdb94f506304900f3c26b901e8825fb6a66918184527",
+      "agency_delivery_readme.md": "bb45374552f09e7b0eba227a5c91dfc57c8bcdbd4feb728ffce04509f4554e36",
       "location_scout_manifest.json": "8b7d5d5394dbe236b2459bcce64c4bf250b8bf3bf104fc4deac6026bb05ea259",
       "solar_shoot_windows.csv": "37ac7d6dfdb0f396977f40dd07b7ca0a2595008638942d66b005b3abc3b1e63e",
       "tech_scout_report.md": "5f978cb4551eb5311e8c8e246c2235083663f9b6d2c57ac5302b57fbdf700734",
@@ -27894,41 +29077,41 @@
       "camera_track_solve.chan": "272950d31448cb3e57ffd52ece33a223b80b24eaf5d7f65fab270772e0555dbd",
       "lens_distortion_table.csv": "5b0ccaa2edcf0cdd4eb98f14c77a62f117f4cea65ea088589b21dc7c3e5fda97",
       "lens_grid_stmap_report.md": "d4d62286c065968cf4a3f9f60c97ff78befb0158955e0bda5a84229094c782b1",
-      "prompt_ab_benchmark.json": "7c9530f35a8b6c3429f9e459b048119075ef542aac9fc075759701bd81b36cb4",
+      "prompt_ab_benchmark.json": "2b6fabfe01ece35884fcce4f187aefef2e5b6e056e92a124ea892801cb23a24f",
       "prompt_variant_matrix.csv": "4999a7721b5215e250cb8af11302c0ca182e79484c5310568e288fba71f50eaa",
-      "prompt_coherence_report.md": "72916f78b08321d920e79592262e71ce97c21d8859611b24e6cdff695464a892",
-      "dailies_c2c_manifest.json": "d1e26c9531ced37f1f1c10f49fb2a41e667a7194c16785474237750549708994",
+      "prompt_coherence_report.md": "6e75e813f747b3c1fb6036f3a27ae2efa5d3a7234975dd5af980b6b0c532ac6e",
+      "dailies_c2c_manifest.json": "bf8ebdcb32083adbd1cce8de6a6be481d373b2302f589dbda8abf5f8339f30e8",
       "camera_sound_report.csv": "b306e909fa8f1b9e4d5cd743f8df041b62fe8a56aea6fe6902b1bbfb1b489447",
-      "script_supervisor_facing_pages.md": "86a1ebd86ed9c086fd2a20ed1b3ea935e90fe0ffc7106635fc5dd6df99e6845a",
+      "script_supervisor_facing_pages.md": "8d20ed600ec494313d3731fcc79f2c5545c38c164dfffa596296f2f1e77daf51",
       "daily_progress_report.md": "32245ecb3506050be665a485e8c02d02c05a63257145d2f911823f65d3de4ab6",
-      "foley_me_manifest.json": "fc1aa0264d721edeb2e80a60fe5c48ede261483a7fa92392a95db2caae5db586",
+      "foley_me_manifest.json": "fb362b62b24547cbec39299ed7fc05e976b60b2d271d00b4cfa9558c0befc915",
       "foley_cue_sheet.csv": "ad0b83edc45f0316468668b5a2e3b00cf2cbbd32d6f34a8a8cd2f1f6e101dabe",
       "daw_track_sheet.csv": "31b2bf5eb43d252b57d5916493f5399b10c33ba4aeb4c70a6e9c82209fa0bda0",
-      "me_international_qc_report.md": "0df0b25095753a659f829e6ab0ad2c12834d00509d31b1a5201b631e23cf3359",
-      "rights_claims_manifest.json": "3c146142df75466c0c50a96241cfde2b5282ddad241e101137c9ffb1328d6ab6",
+      "me_international_qc_report.md": "a4c4e3299913a27206cc160cf4564e9cb38a5f4fc37ae0a2e382bd6e2a75e51d",
+      "rights_claims_manifest.json": "289eded8fc1b091140b1b0604992d9951d6d42414cfa1a233313a2c69252eb9f",
       "legal_supers_clearance.csv": "d7d568e6d3b18c9cf502aa9dc9ce76c77cce724ab1ee070f7794d5d19edc16bb",
       "music_talent_licensing_schedule.csv": "c0b64c6140364abf5a269fe957b6c3f31ae03f5d7fc3db2459af16771e184efa",
-      "bla_clearcast_compliance_report.md": "dca1f3df8b98c62c29853d12ce88009fa9416a8b5b8194fc5149f8d527f22494",
-      "power_dmx_sustainability.json": "2a947b2925fd04fd73c4382cab5d018f94d89c22fa0e737b4146f722a5ccf4a6",
+      "bla_clearcast_compliance_report.md": "7bd290134e4744c006982d27aead2c3e57a3c84ec787a2c5ac881b56a21c4666",
+      "power_dmx_sustainability.json": "ee450afe6e65200003cf79d8c72b52e5c355795a00e5712408f898d5e607ad02",
       "dmx512_universe_patch.csv": "4c0ae1f73d6a2d63202e2eca12527cbd916532e9cce4dccb6e2ababd34f7d094",
       "power_load_phase_schedule.csv": "74d6e828f44395d0f519f080dd2f1dccbcba4ce3c2c8eeec79c0db0bed425e16",
-      "green_production_carbon_audit.md": "8dd40da4ff814c89ccaed78161f8a6ea7a3054a699827abe9c070e4acf93ff89",
-      "vfx_turnover_manifest.json": "35eaf9e0f8083c3d87b6d72d079d65879d56096a3090fa773b80d4da759a3031",
+      "green_production_carbon_audit.md": "1a26368c4f92f23f4a41cf82be196c48cb55c2fda4d817c20dd2ec4c6a6f9cdd",
+      "vfx_turnover_manifest.json": "99a92d342de585e0c3e816e8e937059ee3999dbf6627e7bede397c32058f3609",
       "vfx_pull_list.ale": "5b9fcadfb5229c48a569ec0d134543ea4e1f9238701741edb990844f70994b9c",
       "vfx_shotgrid_bids.csv": "13b754575f4f482ce5c73fafdf5f0e214ae1558d83c1484c04422cd44c8cac2c",
-      "vfx_turnover_brief.md": "02b4082df3607f0bea248f2bc56697aa43d3bcfd713ae053d70175861eb57b6b",
-      "insurance_wrap_manifest.json": "3cd4837094535d22d7ad78dd2865796ba33df406479dd5e080240544b134d63f",
+      "vfx_turnover_brief.md": "13ee73a52cfc3cca7a8d69fc64ba25e60151145207ebca4678d06769cb76837c",
+      "insurance_wrap_manifest.json": "c1cf8c1bf5b6a8b561e50b32a9e97992bb445941b67150f0f049f2c3e5bec3af",
       "wrap_actuals_variance.csv": "dcb963e74788c0d91fc09e35eb313ef22a5dbc28b97806ce81ec1802af2a766c",
-      "guild_fringe_coi_checklist.md": "b5ec998e116a4fbc42f7d801bab06dbc23a10dbc57b8e5ccb32770df8ba7934f",
-      "editorial_conform_manifest.json": "0fc9a5bf2eccd06d9ebb671238ef4fb655c17417aff8b3e905390bca9538097a",
-      "vast_4_2_ad_tag.xml": "fde818fb21527ae1843c1ab08c3810a066651a25598fc6684762405e516a9b93",
+      "guild_fringe_coi_checklist.md": "d1cd69a315442dde691a447bb70fb79217b741215e335638ef8ac89d3b2a74ea",
+      "editorial_conform_manifest.json": "8b6f254907616877798fa8b559d6da6e5ea35f3b868cbce224efe04c441f0e30",
+      "vast_4_2_ad_tag.xml": "4a34aa4a24ba9f8a9c5b86cf495f20198eec4bfcf369984f10574a8999abcc70",
       "conform_reconciliation_edl.edl": "6cf146dbee1b85fd14c90002db041d6e902c91513bdda945e6cbb957cbebea35",
       "channel_trafficking_matrix.csv": "4d5eb747190baccf36275523180bc173986e8aba865ad9fcb401bc88ea10ee27",
-      "editorial_conform_brief.md": "08d64f873d439e9bfbdb7d10e61ddb3c1bab7ce72cf59f731e86dc4ca4813253",
-      "brand_revision_manifest.json": "3473f943123195dbfe53ad7eaf24026d2803a650e5aca318e8914f8c4c5c5196",
+      "editorial_conform_brief.md": "e29eedc38cc6ad45a1ac9667f48a6cc58c7efa90aaba2cc4dc2e1a04cafd0eae",
+      "brand_revision_manifest.json": "a6b77ac22501c2d6881e07f9a2d6e79b7304591fdaf798835ec39188df76aa09",
       "brand_safety_scorecard.csv": "5a4d4ec71d884689af34e04ebcf3e656dc5f6b8e323d6b02a19e0e3f32caa31b",
-      "revision_patch_audit.md": "2494ed9a7ae5beb12d374071b09882c41ff184ac02ab890d766ad29a8a6e4231",
-      "revision_patch_bundle.patch.json": "58fb194b0e152379658eed1c7410270cac7d6526dc4cc20667d12d8158ed9aa9",
+      "revision_patch_audit.md": "293f5b5406adf7301ff4e3e4c3e4f5581f0b716a2f0e51cd58b0fec98eb49f08",
+      "revision_patch_bundle.patch.json": "e583e47445521bf6a5a17c4484a5f193ba9ca88b70f091cfb1bc0300484ff0ed",
       "dco_campaign_matrix.json": "bb33dbfba20af56a95d881760b9ac3ea2e44620d69d9f720dd3e4c89d1235f4b",
       "dco_trafficking_feed.csv": "90774e8ac1a09ffa65d0d9bad5ccb024679ec6166725ea4c2b772648559b85a0",
       "dco_variant_assembly.fcpxml": "031b8056111384883fe4c591f2c76561b8cd1ec6be79c7656cefc71e3b82a69b",
@@ -27970,11 +29153,11 @@
       "saliency_fixation_heatmap.csv": "7198dbd6cc06da93419ccfa50283c451cc8639fc0fbe4b369acc7ab2ee90ab18",
       "abcd_hook_scorecard.csv": "cdb49367d4fc47afd45a62cb5c9019a66fce1d036db767853572f705c094870f",
       "creative_attention_brief.md": "8c472ffaf5df17480e4ea15086315c1f404d854a0e1bcca81ef8046cef52d45b",
-      "storyboard_layer_stack.json": "4b1213072c70d69b8b4a4412e50b4ebc66ca8f39fff1b03a9eb0fbefb080798b",
+      "storyboard_layer_stack.json": "2a5a94649f017f2bba99a2f0b82763e98520fa214b950713765f1ea765cb8a02",
       "layer_matte_inventory.csv": "ca91ffa523bb295d5b94181a0531e3852e53bbabbf5081a1ec1cfc623e9e860f",
       "storyboard_layered_plate.svg": "011ea57a321a63be5f60eba7381615ffd5c7d326b00ad4afa49b5d003d58a5af",
       "layer_split_comp_brief.md": "79225b2cfb6f24e4260650f0d0f2ef365d26cceac08715d196359aa1b505c3c5",
-      "post_schedule_manifest.json": "69846538a59f9e6cad6a631c6130c2444d391e50a166d4568e725a8a13b4f281",
+      "post_schedule_manifest.json": "36b5f2665b10ba973ccc5f6319483687264f49c7695359cc9b5ab25bcbf1ed10",
       "post_critical_path_gantt.csv": "f317d8349b2b642bf6ea03c0614d80252a6c6bbad4ffb6b5e316e97af878b28f",
       "finishing_suite_bookings.ics": "96c58982d9de8d78867f42a8300292863efd3be51082454e21341fd1a258084d",
       "post_production_calendar.md": "c08df086b354af581270fae31c9122296d1328efbd7dbfd7fac9069b8cfcb886",
@@ -28034,7 +29217,15 @@
       "aces_pipeline_config.ocio": "e1690f00a64f36c0db3c649b2433b945103dacefdb6f3cf7e0cc59d64616cb5c",
       "camera_spectral_metamerism_matrix.csv": "cc9b20ad580972580c6fb5c8a0a93b37ca91ae343697235144b3e37a20345947",
       "ocio_color_pipeline_brief.md": "2bb4e5744aa4f5d7723431af7707a72a5e0742ac85f41acc3b8f30e9524d9258",
-      "council_audit_report.json": "94958c3defb3ba80a40fe3cac390d4bade581518c9fa5ad79f141b6a1c52b60c",
+      "transportation_fleet_manifest.json": "b7467bfa6abaa19d96e3d78b4ef28466d8afe0654d9bb29789cd61c241d9b558",
+      "basecamp_fleet_route.geojson": "32e4e5c61da7dcf2e0685f212edb0e05b5d5f037411925d7b441b67ccf04ea37",
+      "fleet_hos_axle_ledger.csv": "acae2c47e9b117caaca9d09a5819197e994d79b9313603da4e1b445b70392e5c",
+      "transportation_captain_brief.md": "4683399f7d3b5ea0babf7c063a4414a37d01e53704b0159b7ea8cf132d817cfb",
+      "camera_exposure_manifest.json": "55ffd38e4933d30a1c62ca4d891d35c13697f8d18f415fb1df26a76276d3e740",
+      "sensor_exposure_snr_ledger.csv": "03ba12524bbd876c85e90ef6c8d5dc490b086cb65d5189bef34c4032400ca81e",
+      "mattebox_filter_pack_order.csv": "70b9255a0fb3835d4eb51a3a2b15f50e96d045515da8820ac93d97ccf1e7b7ef",
+      "dp_exposure_photometry_brief.md": "255eeec8858adc143447fa002fd24d491a157d6deeb4f4ca3e4f2164e1b912e5",
+      "council_audit_report.json": "f2f3e488167124ebf4d1a9bb95b922b4f4e7e50616e6b70bd04a29114f3c6137",
       "storyboards/anchor1_character_turnaround.svg": "d9f4e8312df0655feaaebf0729586f217c4d79a21556d351b66707f0a2425ed2",
       "storyboards/anchor2_environment_master.svg": "467bdfa2dc732b74012d25b2adafd6a1d5a122b5c83cf872cfbc49ad9e84daa6",
       "storyboards/anchor3_scene_1_keyframe.svg": "871ffb56a79bc932e70c1c8a350b10e9fc06be8659987b9e822cbeee9e03e4b2",
@@ -28055,9 +29246,9 @@
     "events": []
   },
   "council_report": {
-    "version": "2.39.0",
+    "version": "2.40.0",
     "project_title": "Advanced Quantum Computing Silicon Proce",
-    "timestamp": "2026-12-17T10:40:40.434171+00:00",
+    "timestamp": "2026-12-18T14:07:54.362783+00:00",
     "overall_score": 100.0,
     "passed": true,
     "critical_findings_count": 0,
@@ -29048,6 +30239,36 @@
           },
           {
             "severity": "info",
+            "category": "transportation_fleet_delivery",
+            "message": "Production Transportation Fleet & RFC 7946 GeoJSON deliverables verified on disk: transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, transportation_captain_brief.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "transportation_fleet_artifacts": [
+                "transportation_fleet_manifest.json",
+                "basecamp_fleet_route.geojson",
+                "fleet_hos_axle_ledger.csv",
+                "transportation_captain_brief.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
+            "category": "camera_exposure_delivery",
+            "message": "Camera Exposure & EMVA 1288 Photometry deliverables verified on disk: camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, dp_exposure_photometry_brief.md.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "camera_exposure_artifacts": [
+                "camera_exposure_manifest.json",
+                "sensor_exposure_snr_ledger.csv",
+                "mattebox_filter_pack_order.csv",
+                "dp_exposure_photometry_brief.md"
+              ]
+            }
+          },
+          {
+            "severity": "info",
             "category": "continuity_blocking_schema",
             "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
             "remediation": null,
@@ -29176,13 +30397,13 @@
           {
             "severity": "info",
             "category": "otio_coherence_schema",
-            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=4944f52c2ac1..., coherence_score=100.0, shoot_day_ready=True).",
+            "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=982407e805ff..., coherence_score=100.0, shoot_day_ready=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "schema_version": "OTIO_0.16_COMPAT",
               "track_count": 7,
-              "otio_sha256_prefix": "4944f52c2ac1"
+              "otio_sha256_prefix": "982407e805ff"
             }
           },
           {
@@ -29257,13 +30478,13 @@
           {
             "severity": "info",
             "category": "archive_vault_schema",
-            "message": "MasterArchiveVaultManifest verified (bag_id=bag-ded11c24, oxum=1041101.298, entries=298 across 6 departments).",
+            "message": "MasterArchiveVaultManifest verified (bag_id=bag-66d007b9, oxum=1069864.306, entries=306 across 6 departments).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
-              "bag_id": "bag-ded11c24",
-              "payload_oxum": "1041101.298",
-              "entries_count": 298
+              "bag_id": "bag-66d007b9",
+              "payload_oxum": "1069864.306",
+              "entries_count": 306
             }
           },
           {
@@ -29676,9 +30897,25 @@
             "remediation": null,
             "suggested_fix": null,
             "details": null
+          },
+          {
+            "severity": "info",
+            "category": "transportation_fleet_schema",
+            "message": "MasterTransportationFleetManifest verified (veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "camera_exposure_schema",
+            "message": "MasterCameraExposureManifest verified (dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
           }
         ],
-        "summary": "FDE review completed with score 25.0/25.0. 122 findings."
+        "summary": "FDE review completed with score 25.0/25.0. 126 findings."
       },
       {
         "persona": "council-agent-engineer",
@@ -29694,6 +30931,16 @@
             "remediation": null,
             "suggested_fix": null,
             "details": null
+          },
+          {
+            "severity": "info",
+            "category": "hdr_prompt_token_compliance",
+            "message": "HDR broadcast color volume prompt tokens verified across 2/2 scene prompts.",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "hdr_scenes_count": 2
+            }
           },
           {
             "severity": "info",
@@ -29935,7 +31182,7 @@
           {
             "severity": "info",
             "category": "archive_vault_schema_compliance",
-            "message": "RFC 8493 Archive Vault contract verified (bag=bag-ded11c24, oxum=1041101.298, artifacts=298).",
+            "message": "RFC 8493 Archive Vault contract verified (bag=bag-66d007b9, oxum=1069864.306, artifacts=306).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -30294,6 +31541,22 @@
           },
           {
             "severity": "info",
+            "category": "transportation_fleet_schema_compliance",
+            "message": "MasterTransportationFleetManifest raw-physics verified (scenes=2, veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "camera_exposure_schema_compliance",
+            "message": "MasterCameraExposureManifest raw-physics verified (scenes=2, dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "otio_chk22_storyboard_layers_coherence",
             "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
             "remediation": null,
@@ -30375,7 +31638,7 @@
           {
             "severity": "info",
             "category": "otio_chk36_set_medic_coherence",
-            "message": "OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (37-check OTIO matrix).",
+            "message": "OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (39-check OTIO matrix).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -30383,7 +31646,23 @@
           {
             "severity": "info",
             "category": "otio_chk37_ocio_aces_coherence",
-            "message": "OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (37-check OTIO matrix).",
+            "message": "OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (39-check OTIO matrix).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk38_transportation_fleet_coherence",
+            "message": "OTIO CHK-38 Transportation Fleet coherence check passed (39-check OTIO matrix).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "otio_chk39_camera_exposure_coherence",
+            "message": "OTIO CHK-39 Camera Exposure Photometry coherence check passed (39-check OTIO matrix).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -31003,13 +32282,13 @@
           {
             "severity": "info",
             "category": "domain_archive_vault_calibration",
-            "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-16).",
+            "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-17).",
             "remediation": null,
             "suggested_fix": null,
             "details": {
               "domain": "tech_hardware",
               "retention_tier": "campaign_2_year",
-              "rights_expiry_iso": "2028-12-16"
+              "rights_expiry_iso": "2028-12-17"
             }
           },
           {
@@ -31601,6 +32880,56 @@
           },
           {
             "severity": "info",
+            "category": "domain_transportation_fleet_calibration",
+            "message": "Production Transportation Fleet calibrated for 'tech_hardware' (Mode A, veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "tech_hardware",
+              "expected_propulsion": "battery_electric_ev",
+              "scenes": 2,
+              "total_vehicles": 8,
+              "max_gvwr_utilization_pct": 75.15,
+              "max_driver_on_duty_hours": 9.2,
+              "min_driver_rest_hours": 12.0,
+              "min_horizontal_clearance_m": 4.697,
+              "min_vertical_clearance_m": 0.95,
+              "max_curb_utilization_pct": 50.0,
+              "max_unit_move_min": 38.0,
+              "min_range_reserve_pct": 95.0,
+              "total_fleet_co2e_kg": 14.4,
+              "non_healable_holds": [],
+              "tampered_cleared": false,
+              "has_critical_violation": false,
+              "transportation_fleet_cleared": true
+            }
+          },
+          {
+            "severity": "info",
+            "category": "domain_camera_exposure_calibration",
+            "message": "Camera Exposure & EMVA 1288 Photometry calibrated for 'tech_hardware' (Mode A, dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": {
+              "domain": "tech_hardware",
+              "expected_sensor_profile": "arri_alexa_35_s35",
+              "scenes": 2,
+              "max_abs_delta_ev": 0.024,
+              "max_highlight_clip_stops": 0.0,
+              "max_inter_scene_ev_jump": 0.0,
+              "max_airy_to_pitch_ratio": 0.619,
+              "min_snr_18_db": 37.56,
+              "min_dynamic_range_stops": 14.48,
+              "max_pan_judder_ratio": 0.937,
+              "max_nd_optical_density": 0.9,
+              "non_healable_holds": [],
+              "tampered_cleared": false,
+              "has_critical_violation": false,
+              "camera_exposure_cleared": true
+            }
+          },
+          {
+            "severity": "info",
             "category": "domain_cross_alignment",
             "message": "Domain cross-alignment verified: explicit domain_archetype 'tech_hardware' matches strategic brief classification.",
             "remediation": null,
@@ -31806,7 +33135,7 @@
           {
             "severity": "info",
             "category": "animatic_command_palette_hud",
-            "message": "Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/').",
+            "message": "Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/' (77 unique commands)).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -32181,6 +33510,22 @@
           },
           {
             "severity": "info",
+            "category": "animatic_transportation_fleet_hud",
+            "message": "Production Transportation Fleet HUD verified (#modal-transportation-fleet WCAG dialog / #transportation-fleet-svg / #btn-transportation-fleet-animatic / 'transportationfleet' / [Alt+Shift+F5]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_camera_exposure_hud",
+            "message": "Camera Exposure & EMVA 1288 Photometry HUD verified (#modal-camera-exposure-photometry WCAG dialog / #camera-exposure-snr-svg / #btn-camera-exposure-animatic / 'cameraexposurephotometry' / [Alt+Shift+F6]).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_hotkey_registry",
             "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
             "remediation": null,
@@ -32461,6 +33806,14 @@
           },
           {
             "severity": "info",
+            "category": "animatic_hotkeys_transportation_exposure",
+            "message": "Production Transportation, Fleet Axle/HOS & Basecamp HUD [Alt+Shift+F5], Camera Exposure, Incident Photometry & EMVA 1288 SNR HUD [Alt+Shift+F6] global keyboard hotkeys verified (v240).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
             "category": "animatic_v235_modal_registration",
             "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
             "remediation": null,
@@ -32495,6 +33848,14 @@
             "severity": "info",
             "category": "animatic_v239_modal_registration",
             "message": "Explicit registerHudModal() isolation verified for v2.39 HUD modals (#modal-set-medic-health, #modal-ocio-aces-pipeline).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "animatic_v240_modal_registration",
+            "message": "Explicit registerHudModal() isolation verified for v2.40 HUD modals (#modal-transportation-fleet, #modal-camera-exposure-photometry).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -32759,6 +34120,22 @@
             "severity": "info",
             "category": "ux_ocio_aces_readiness",
             "message": "OpenColorIO OCIO v2.4 ACES 2.0 UX telemetry verified (cond=1.00, ssi=91.8, tlci=96.8, ap1=0.226, cv=1024.0, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_transportation_fleet_readiness",
+            "message": "Production Transportation Fleet UX telemetry verified (veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg, cleared=True).",
+            "remediation": null,
+            "suggested_fix": null,
+            "details": null
+          },
+          {
+            "severity": "info",
+            "category": "ux_camera_exposure_readiness",
+            "message": "Camera Exposure & EMVA 1288 Photometry UX telemetry verified (dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x, cleared=True).",
             "remediation": null,
             "suggested_fix": null,
             "details": null
@@ -34343,6 +35720,54 @@
           "omni_director/tools/archive_vault.py",
           "omni_director/tools/html_compiler.py",
           "omni_director/tools/html_hud_v239.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-079",
+        "title": "Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine",
+        "problem_statement": "Transportation Captains, Unit Production Managers, Location Managers, and Sustainability Leads for 'Advanced Quantum Computing Silicon Proce' lack deterministic verification of commercial film fleet logistics including Federal Bridge Gross Weight Formula B and single/tandem axle load ceilings, FMCSA 49 CFR Part 395 Hours of Service (11h drive / 14h on-duty / 10h rest / 70h rolling 7-day), Ackermann swept-path turning clearances & basecamp curb footprints, unit-move curfews, range reserves, and Tier-4 Diesel/HVO/EV propulsion carbon accounting with RFC 7946 GeoJSON routing.",
+        "proposed_solution": "Implement FleetVehicleClassEnum, FleetPropulsionEnum, TransportClearanceEnum, FleetVehicleLoadSpec, DriverHosShiftSpec, BasecampSweptPathSpec, UnitMoveEnergySpec, SceneTransportationFleetSpec, and MasterTransportationFleetManifest schemas (master_transportation_fleet / scene.transportation_fleet_spec); omni_director.tools.transportation_fleet (compute_bridge_weight_limit_kg, compute_vehicle_axle_metrics, evaluate_fmcsa_hos_compliance, compute_swept_path_clearance_m, compute_basecamp_curb_footprint_m, compute_unit_move_and_energy_metrics, evaluate_scene_transportation_fleet, evaluate_transportation_fleet_compliance, heal_transportation_fleet_manifest, compile_transportation_fleet_manifest, export_transportation_fleet_bundle exporting transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, and transportation_captain_brief.md); 6-domain Mode A/B calibration via get_domain_transportation_fleet_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [TRANSPORT_FLEET: ...] prompt stripping & 4 non-healable holds (DOT_BRIDGE_OVERWEIGHT_HOLD, FMCSA_HOS_VIOLATION_HOLD, BASECAMP_ACCESS_BLOCKED_HOLD, UNIT_MOVE_CURFEW_HOLD); OTIO CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-transportation-fleet, #transportation-fleet-svg, #btn-transportation-fleet-animatic, hotkey 'Alt+Shift+F5').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/transportation_fleet.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v240.py",
+          "omni_director/agents/agent.py",
+          "omni_director/agents/council.py",
+          "omni_director/tools/nle_export.py",
+          "omni_director/telemetry.py",
+          "omni_director/cli.py",
+          "omni_director/__init__.py"
+        ],
+        "priority": "P0",
+        "status": "implemented"
+      },
+      {
+        "feature_id": "PM-FEAT-080",
+        "title": "Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine",
+        "problem_statement": "Directors of Photography, 1st ACs, DITs, Gaffers, and Visual Effects Supervisors for 'Advanced Quantum Computing Silicon Proce' lack deterministic verification of ISO 2720 incident lux photometry, highlight clip headroom, Mode B inter-scene EV continuity (<= 0.33 stops), IR pollution contamination at ND >= 1.20 OD, Airy disk diffraction softening, EMVA 1288 sensor SNR (dB) & dynamic range (stops), and ASC 7s/9s critical pan-speed judder physics.",
+        "proposed_solution": "Implement CinemaSensorProfileEnum, NdFiltrationTypeEnum, ExposureClearanceEnum, IncidentPhotometrySpec, OpticalNdStackSpec, SensorEmvaSnrSpec, PanJudderMotionSpec, SceneCameraExposureSpec, and MasterCameraExposureManifest schemas (master_camera_exposure / scene.camera_exposure_spec); omni_director.tools.camera_exposure_photometry (compute_photometric_exposure_metrics, compute_ir_pollution_and_diffraction, compute_emva1288_sensor_snr, compute_pan_judder_and_blur, evaluate_scene_camera_exposure, evaluate_camera_exposure_compliance, heal_camera_exposure_manifest, compile_camera_exposure_manifest, export_camera_exposure_bundle exporting camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, and dp_exposure_photometry_brief.md); 6-domain Mode A/B calibration via get_domain_camera_exposure_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [CAMERA_EXPOSURE: ...] prompt stripping & 5 non-healable holds (SENSOR_HIGHLIGHT_CLIP_HOLD, IR_POLLUTION_CONTAMINATION_HOLD, DIFFRACTION_SOFTENING_HOLD, LOW_LIGHT_SNR_COLLAPSE_HOLD, PAN_JUDDER_STROBING_HOLD); OTIO CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-camera-exposure-photometry, #camera-exposure-snr-svg, #btn-camera-exposure-animatic, hotkey 'Alt+Shift+F6').",
+        "target_modules": [
+          "omni_director/schemas.py",
+          "omni_director/tools/camera_exposure_photometry.py",
+          "omni_director/presets.py",
+          "omni_director/tools/prompt_auditor.py",
+          "omni_director/tools/otio_coherence.py",
+          "omni_director/tools/archive_vault.py",
+          "omni_director/tools/html_compiler.py",
+          "omni_director/tools/html_hud_v240.py",
           "omni_director/agents/agent.py",
           "omni_director/agents/council.py",
           "omni_director/tools/nle_export.py",

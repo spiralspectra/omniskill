@@ -1,0 +1,295 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "project_title": "Solarpunk Architectural Sanctuary Featur",
+    "transportation_fleet_token": "TRN-90B11BC609",
+    "storytelling_mode": "A",
+    "cleared": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -111.7615,
+              34.8694
+            ],
+            [
+              -111.7605,
+              34.8694
+            ],
+            [
+              -111.7605,
+              34.87
+            ],
+            [
+              -111.7615,
+              34.87
+            ],
+            [
+              -111.7615,
+              34.8694
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 1,
+        "basecamp_name": "Canyon Pavilion Basecamp Lot",
+        "allocated_curb_m": 82.0,
+        "required_curb_m": 42.5,
+        "curb_utilization_pct": 51.83,
+        "horizontal_clearance_margin_m": 4.397,
+        "vertical_clearance_margin_m": 0.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.761,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-CAM-01",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6600.0,
+        "gvwr_utilization_pct": 75.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.7608,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-GRIP-02",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11200.0,
+        "gvwr_utilization_pct": 74.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.7606,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-TALENT-03",
+        "vehicle_class": "star_wagon_talent",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 8700.0,
+        "gvwr_utilization_pct": 73.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.7604,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-VAN-04",
+        "vehicle_class": "cargo_sprinter",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 3750.0,
+        "gvwr_utilization_pct": 75.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -111.761,
+            34.8697
+          ],
+          [
+            -111.712,
+            34.9012
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 1,
+        "origin_name": "Canyon Pavilion Basecamp Lot",
+        "destination_name": "Set S01 (Solarpunk Architectural Sanctuary Fe)",
+        "distance_km": 18.0,
+        "unit_move_total_min": 42.0,
+        "curfew_window_min": 90.0,
+        "fleet_co2e_kg": 6.48
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -111.7615,
+              34.8694
+            ],
+            [
+              -111.7605,
+              34.8694
+            ],
+            [
+              -111.7605,
+              34.87
+            ],
+            [
+              -111.7615,
+              34.87
+            ],
+            [
+              -111.7615,
+              34.8694
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 2,
+        "basecamp_name": "Canyon Pavilion Basecamp Lot",
+        "allocated_curb_m": 82.0,
+        "required_curb_m": 42.5,
+        "curb_utilization_pct": 51.83,
+        "horizontal_clearance_margin_m": 4.397,
+        "vertical_clearance_margin_m": 0.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.761,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-CAM-01",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6600.0,
+        "gvwr_utilization_pct": 75.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.7608,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-GRIP-02",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11200.0,
+        "gvwr_utilization_pct": 74.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.7606,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-TALENT-03",
+        "vehicle_class": "star_wagon_talent",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 8700.0,
+        "gvwr_utilization_pct": 73.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.7604,
+          34.8697
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-VAN-04",
+        "vehicle_class": "cargo_sprinter",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 3750.0,
+        "gvwr_utilization_pct": 75.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -111.761,
+            34.8697
+          ],
+          [
+            -111.712,
+            34.9012
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 2,
+        "origin_name": "Canyon Pavilion Basecamp Lot",
+        "destination_name": "Set S02 (Solarpunk Architectural Sanctuary Fe)",
+        "distance_km": 18.0,
+        "unit_move_total_min": 42.0,
+        "curfew_window_min": 90.0,
+        "fleet_co2e_kg": 6.48
+      }
+    }
+  ]
+}

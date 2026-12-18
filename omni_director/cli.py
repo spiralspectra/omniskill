@@ -461,6 +461,42 @@ _OPTIONAL_SUBSYSTEM_SPECS: Dict[str, Dict[str, Any]] = {
             "ocio-brief-md": ("compile_ocio_color_pipeline_brief_md", "ocio_color_pipeline_brief.md", "ocio_color_pipeline_brief_md"),
         },
     },
+    "transportation-fleet": {
+        "module": "omni_director.tools.transportation_fleet",
+        "label": "Transportation, Basecamp Fleet Logistics, DOT HOS & Axle-Load Routing",
+        "bundle_fn": "export_all_transportation_fleet_artifacts",
+        "manifest_attr": "master_transportation_fleet",
+        "manifest_attr_fallbacks": ("transportation_fleet_manifest", "transportation_fleet"),
+        "profile_getter": "get_domain_transportation_fleet_profile",
+        "compilers": (
+            "compile_transportation_fleet_manifest",
+            "synthesize_transportation_fleet_manifest",
+        ),
+        "artifacts": {
+            "transport-json": ("compile_transportation_fleet_json", "transportation_fleet_manifest.json", "transportation_fleet_manifest_json"),
+            "fleet-route-geojson": ("compile_basecamp_fleet_route_geojson", "basecamp_fleet_route.geojson", "basecamp_fleet_route_geojson"),
+            "hos-axle-csv": ("compile_fleet_hos_axle_csv", "fleet_hos_axle_ledger.csv", "fleet_hos_axle_ledger_csv"),
+            "transport-brief-md": ("compile_transportation_captain_brief_md", "transportation_captain_brief.md", "transportation_captain_brief_md"),
+        },
+    },
+    "camera-exposure": {
+        "module": "omni_director.tools.camera_exposure_photometry",
+        "label": "Camera Exposure, Sensor Photometry, EMVA 1288 SNR, Mattebox ND & Shutter-Angle Judder",
+        "bundle_fn": "export_all_camera_exposure_artifacts",
+        "manifest_attr": "master_camera_exposure",
+        "manifest_attr_fallbacks": ("camera_exposure_manifest", "camera_exposure"),
+        "profile_getter": "get_domain_camera_exposure_profile",
+        "compilers": (
+            "compile_camera_exposure_manifest",
+            "synthesize_camera_exposure_manifest",
+        ),
+        "artifacts": {
+            "exposure-json": ("compile_camera_exposure_json", "camera_exposure_manifest.json", "camera_exposure_manifest_json"),
+            "sensor-snr-csv": ("compile_sensor_exposure_snr_csv", "sensor_exposure_snr_ledger.csv", "sensor_exposure_snr_ledger_csv"),
+            "mattebox-filters-csv": ("compile_mattebox_filter_pack_csv", "mattebox_filter_pack_order.csv", "mattebox_filter_pack_order_csv"),
+            "dp-exposure-md": ("compile_dp_exposure_brief_md", "dp_exposure_photometry_brief.md", "dp_exposure_photometry_brief_md"),
+        },
+    },
 }
 
 _BASE_EXPORT_FORMATS: tuple[str, ...] = (
@@ -490,6 +526,134 @@ _BASE_EXPORT_FORMATS: tuple[str, ...] = (
     "dco-matrix", "dco-json", "dco-csv", "dco-fcpxml", "dco-md",
     "audio-turnover", "audio-turnover-json", "pro-tools-csv", "recon-changelist-edl", "audio-turnover-md",
 )
+
+_CORE_NLE_FORMAT_CATALOG: tuple[Dict[str, str], ...] = (
+    {"format": "all", "flag": "--format all", "target_filename": "<all production artifacts>", "description": "Export full NLE, production department, and RFC 8493 BagIt archive bundle"},
+    {"format": "edl", "flag": "--format edl", "target_filename": "timeline.edl", "description": "CMX 3600 Edit Decision List at 24fps with embedded ASC CDL"},
+    {"format": "fcpxml", "flag": "--format fcpxml", "target_filename": "sequence.fcpxml", "description": "Final Cut Pro / DaVinci Resolve FCPXML v1.10 timeline"},
+    {"format": "csv", "flag": "--format csv", "target_filename": "shot_list.csv", "description": "Structured AD / Line Producer shot list CSV"},
+    {"format": "md", "flag": "--format md", "target_filename": "call_sheet.md", "description": "Director shoot brief & production call sheet Markdown"},
+    {"format": "srt", "flag": "--format srt", "target_filename": "subtitles.srt", "description": "SubRip (.srt) dialogue subtitle track"},
+    {"format": "vtt", "flag": "--format vtt", "target_filename": "subtitles.vtt", "description": "WebVTT (.vtt) web cinema caption track"},
+    {"format": "cdl", "flag": "--format cdl", "target_filename": "production_grade.cdl", "description": "ASC CDL v1.2 primary color grade XML"},
+    {"format": "stems", "flag": "--format stems", "target_filename": "audio_stems_manifest.json", "description": "Broadcast loudness & audio stems manifest JSON"},
+    {"format": "otio", "flag": "--otio", "target_filename": "production_timeline.otio", "description": "ASWF OpenTimelineIO 0.16 multi-track timeline"},
+    {"format": "archive-vault", "flag": "--archive-vault", "target_filename": "archive_vault_manifest.json", "description": "RFC 8493 BagIt archive vault & SHA-256 manifest package"},
+)
+
+
+def _build_export_formats_catalog() -> Dict[str, Any]:
+    """Builds a structured discovery catalog of all supported `omni export` formats and standalone flags."""
+    optional_subsystems: List[Dict[str, Any]] = []
+    optional_artifact_formats: List[Dict[str, str]] = []
+    for sub_key, sub_cfg in _OPTIONAL_SUBSYSTEM_SPECS.items():
+        art_entries: List[Dict[str, str]] = []
+        for art_fmt, art_spec in sub_cfg.get("artifacts", {}).items():
+            if not isinstance(art_spec, (tuple, list)) or len(art_spec) < 3:
+                continue
+            _, filename, export_key = art_spec[0], art_spec[1], art_spec[2]
+            entry = {
+                "format": art_fmt,
+                "flag": f"--{art_fmt}",
+                "filename": str(filename),
+                "export_key": str(export_key),
+                "subsystem": sub_key,
+            }
+            art_entries.append(entry)
+            optional_artifact_formats.append(entry)
+        optional_subsystems.append({
+            "subsystem": sub_key,
+            "label": str(sub_cfg.get("label", sub_key)),
+            "bundle_format": sub_key,
+            "bundle_flag": f"--{sub_key}",
+            "artifact_count": len(art_entries),
+            "artifacts": art_entries,
+        })
+
+    all_format_choices: List[str] = list(_BASE_EXPORT_FORMATS)
+    for sub in optional_subsystems:
+        if sub["bundle_format"] not in all_format_choices:
+            all_format_choices.append(sub["bundle_format"])
+        for art in sub["artifacts"]:
+            if art["format"] not in all_format_choices:
+                all_format_choices.append(art["format"])
+
+    return {
+        "version": __version__,
+        "total_formats": len(all_format_choices),
+        "total_base_formats": len(_BASE_EXPORT_FORMATS),
+        "total_optional_subsystems": len(optional_subsystems),
+        "total_optional_artifacts": len(optional_artifact_formats),
+        "core_nle_formats": list(_CORE_NLE_FORMAT_CATALOG),
+        "base_formats": list(_BASE_EXPORT_FORMATS),
+        "optional_subsystems": optional_subsystems,
+        "optional_artifact_formats": optional_artifact_formats,
+        "all_format_choices": all_format_choices,
+    }
+
+
+def _print_export_formats_catalog(as_json: bool = False) -> int:
+    """Prints the `omni export --list-formats` catalog in JSON, Rich tables, or plain text."""
+    catalog = _build_export_formats_catalog()
+    if as_json:
+        print(json.dumps(catalog, indent=2))
+        return 0
+
+    if HAS_RICH:
+        term_width = max(160, shutil.get_terminal_size((160, 40)).columns)
+        console = Console(width=term_width)
+        core_table = Table(
+            title=f"Omni Export — Core NLE & Base Formats (v{__version__})",
+            border_style="cyan",
+        )
+        core_table.add_column("Format", style="bold green", no_wrap=True)
+        core_table.add_column("Flag / Invocation", style="cyan", no_wrap=True)
+        core_table.add_column("Target Filename", style="yellow", no_wrap=True)
+        core_table.add_column("Description", style="white", overflow="fold")
+        for row in catalog["core_nle_formats"]:
+            core_table.add_row(row["format"], row["flag"], row["target_filename"], row["description"])
+        console.print(core_table)
+
+        sub_table = Table(
+            title=(
+                f"Optional Subsystem Bundles & Individual Artifact Formats "
+                f"({catalog['total_optional_subsystems']} subsystems, {catalog['total_optional_artifacts']} artifacts)"
+            ),
+            border_style="magenta",
+        )
+        sub_table.add_column("Subsystem Bundle (--flag)", style="bold green", no_wrap=True)
+        sub_table.add_column("Label", style="white", overflow="fold")
+        sub_table.add_column("Individual Formats (--flag)", style="cyan", no_wrap=True)
+        sub_table.add_column("Target Filenames", style="yellow", no_wrap=True)
+        for sub in catalog["optional_subsystems"]:
+            art_flags = "\n".join(f"{a['format']} ({a['flag']})" for a in sub["artifacts"])
+            art_files = "\n".join(a["filename"] for a in sub["artifacts"])
+            sub_table.add_row(
+                f"{sub['bundle_format']}\n[dim]{sub['bundle_flag']}[/dim]",
+                sub["label"],
+                art_flags,
+                art_files,
+            )
+        console.print(sub_table)
+        console.print(
+            f"[dim]Total export --format choices: {catalog['total_formats']} "
+            f"({catalog['total_base_formats']} base + {catalog['total_optional_subsystems']} subsystem bundles + "
+            f"{catalog['total_optional_artifacts']} optional subsystem artifacts). "
+            f"Use `omni export --list-formats --json` for machine-readable output.[/dim]"
+        )
+    else:
+        print(f"Omni Export Formats Catalog (v{__version__})")
+        print("=" * 72)
+        print("Core NLE Formats:")
+        for row in catalog["core_nle_formats"]:
+            print(f"  - {row['format']:16s} | {row['flag']:22s} | {row['target_filename']} — {row['description']}")
+        print(f"\nOptional Subsystem Bundles ({catalog['total_optional_subsystems']} subsystems, {catalog['total_optional_artifacts']} artifacts):")
+        for sub in catalog["optional_subsystems"]:
+            print(f"  [{sub['bundle_format']}] ({sub['bundle_flag']}) — {sub['label']}")
+            for art in sub["artifacts"]:
+                print(f"      - {art['format']:24s} ({art['flag']:26s}) -> {art['filename']}")
+        print(f"\nTotal --format choices: {catalog['total_formats']}")
+    return 0
 
 
 def print_banner() -> None:
@@ -932,6 +1096,12 @@ def handle_export(args_list: List[str]) -> int:
             f"{_optional_subsystem_keys_help}, etc.)"
         ),
     )
+    parser.add_argument(
+        "--list-formats",
+        action="store_true",
+        default=False,
+        help="List all supported export formats, optional subsystem bundles, standalone CLI flags, and target filenames, then exit",
+    )
     parser.add_argument("--dof-chart", action="store_true", help="Export optical hyperfocal chart JSON (dof_chart.json)")
     parser.add_argument("--cue-sheet", action="store_true", help="Export 1st AC Focus Puller cue sheet CSV (focus_puller_cue_sheet.csv)")
     parser.add_argument("--cube-lut", action="store_true", help="Export master 3D LUT .cube file (production_look.cube)")
@@ -1073,6 +1243,18 @@ def handle_export(args_list: List[str]) -> int:
     ocio_group.add_argument("--aces-ocio", action="store_true", help="Export OpenColorIO v2.4 ACES 2.0 YAML configuration (aces_pipeline_config.ocio)")
     ocio_group.add_argument("--spectral-matrix-csv", action="store_true", help="Export camera IDT conditioning, spectral metamerism & AP1 quantization matrix CSV (camera_spectral_metamerism_matrix.csv)")
     ocio_group.add_argument("--ocio-brief-md", action="store_true", help="Export OpenColorIO OCIO v2.4 ACES 2.0 color pipeline engineering brief Markdown (ocio_color_pipeline_brief.md)")
+    tf_group = parser.add_argument_group("Export Subsystem: Transportation, Basecamp Fleet Logistics, DOT HOS & Axle-Load Routing (PM-FEAT-079)")
+    tf_group.add_argument("--transportation-fleet", action="store_true", help="Export all PM-FEAT-079 Transportation, Basecamp Fleet, DOT HOS & Axle-Load Routing artifacts")
+    tf_group.add_argument("--transport-json", action="store_true", help="Export Transportation & Basecamp Fleet manifest JSON (transportation_fleet_manifest.json)")
+    tf_group.add_argument("--fleet-route-geojson", action="store_true", help="Export RFC 7946 Basecamp & Unit-Move Fleet Route GeoJSON (basecamp_fleet_route.geojson)")
+    tf_group.add_argument("--hos-axle-csv", action="store_true", help="Export DOT FMCSA HOS & Federal Bridge Axle-Load Ledger CSV (fleet_hos_axle_ledger.csv)")
+    tf_group.add_argument("--transport-brief-md", action="store_true", help="Export Transportation Captain & Basecamp Logistics Brief Markdown (transportation_captain_brief.md)")
+    ce_group = parser.add_argument_group("Export Subsystem: Camera Exposure, Sensor Photometry, EMVA 1288 SNR, Mattebox ND & Shutter-Angle Judder (PM-FEAT-080)")
+    ce_group.add_argument("--camera-exposure", action="store_true", help="Export all PM-FEAT-080 Camera Exposure, Sensor Photometry, EMVA 1288 SNR & Mattebox ND artifacts")
+    ce_group.add_argument("--exposure-json", action="store_true", help="Export Camera Exposure & Sensor Photometry manifest JSON (camera_exposure_manifest.json)")
+    ce_group.add_argument("--sensor-snr-csv", action="store_true", help="Export EMVA 1288 Sensor Exposure, Photometry & SNR Ledger CSV (sensor_exposure_snr_ledger.csv)")
+    ce_group.add_argument("--mattebox-filters-csv", action="store_true", help="Export Mattebox ND/IRND/Polarizer Filter Pack Order CSV (mattebox_filter_pack_order.csv)")
+    ce_group.add_argument("--dp-exposure-md", action="store_true", help="Export Director of Photography Exposure & Photometry Brief Markdown (dp_exposure_photometry_brief.md)")
     ad_group = parser.add_argument_group("Export Subsystem: Accessibility & Audio Description (PM-FEAT-030)")
     ad_group.add_argument("--ad-vtt", action="store_true", help="Export Audio Description WebVTT track (subtitles_ad.vtt)")
     ad_group.add_argument("--ad-csv", action="store_true", help="Export Audio Description cue sheet CSV (ad_script_cue_sheet.csv)")
@@ -1275,6 +1457,9 @@ def handle_export(args_list: List[str]) -> int:
     parser.add_argument("--json", action="store_true", help="Output exported file manifest as JSON")
 
     args = parser.parse_args(args_list)
+    if args.list_formats:
+        return _print_export_formats_catalog(as_json=bool(args.json))
+
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1336,6 +1521,7 @@ def handle_export(args_list: List[str]) -> int:
         "fps",
         "refresh_telemetry",
         "json",
+        "list_formats",
     }
     has_standalone_export_flag = any(
         bool(getattr(args, act.dest, False))
@@ -2058,6 +2244,9 @@ def handle_export(args_list: List[str]) -> int:
         try:
             presets_mod = importlib.import_module("omni_director.presets")
             getter_fn = getattr(presets_mod, getter_name, None)
+            if getter_fn is None and cfg_spec.get("module"):
+                sub_mod = importlib.import_module(cfg_spec["module"])
+                getter_fn = getattr(sub_mod, getter_name, None)
             if getter_fn is not None:
                 return getter_fn(bible)
         except Exception as prof_exc:

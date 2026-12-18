@@ -1,7 +1,7 @@
 """OpenTimelineIO (OTIO) Multi-Track Assembly & Cross-Department Coherence Engine (PM-FEAT-034).
 
 Pure-Python ASWF OTIO 0.16-compatible (Timeline.1) compiler and cross-department
-coherence gate evaluating 37 production contract pairs without external runtime dependencies:
+coherence gate evaluating 39 production contract pairs without external runtime dependencies:
 1. Optics vs DoF (`optics_vs_dof`)
 2. Lighting Kelvin vs Blocking (`lighting_kelvin_vs_blocking`)
 3. Audio Stems vs Editorial Spotting (`audio_stems_vs_spotting`)
@@ -39,6 +39,8 @@ coherence gate evaluating 37 production contract pairs without external runtime 
 35. MPA TPN Content Security & Watermarking vs Crew Access, Video Village & C2PA Provenance (`content_security_vs_tpn_crew_video_c2pa`)
 36. Set Medic & Occupational Physiology vs Meteorology, Stage Acoustics, Crew Staffing & High-Risk Stunt/Marine/Car EMS (`set_medic_vs_meteo_stage_crew_ems`)
 37. OpenColorIO OCIO v2.4 ACES 2.0 Pipeline vs Lighting CCT, VFX ACEScg EXR, HDR Mastering & Video Village Calibration (`ocio_aces_vs_lighting_vfx_hdr_village`)
+38. Production Transportation Fleet, DOT Bridge/Axle Weight, FMCSA HOS & Basecamp Swept-Path vs Location Scout Stalls, Equipment Rental, Crew Turnaround & Power Carbon (`transport_fleet_vs_location_crew_carbon`)
+39. Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder vs Lighting Lux, DoF T-Stop, Optical Lens HFOV, OCIO ACES & HDR Mastering (`camera_exposure_vs_lighting_dof_ocio_hdr`)
 """
 
 from __future__ import annotations
@@ -85,6 +87,7 @@ from omni_director.schemas import (
     TrafficDestinationEnum,
     WrapVarianceStatusEnum,
     __version__,
+    is_mode_b,
 )
 from omni_director.tools.dialogue import _extract_spoken_words
 from omni_director.tools.nle_export import _parse_scene_window
@@ -104,23 +107,10 @@ from omni_director.tools.rights_claims_clearance import (
 from omni_director.tools.vfx_turnover import format_vfx_turnover_token
 
 
-_MODE_B_ONER_RE = re.compile(r"\bONER\b")
-
-
 def _is_mode_b(bible_or_mode: Any) -> bool:
-    """Strict Mode B detector avoiding substring false positives (e.g. 'hybrid', 'OWNER', 'TONER')."""
+    """Canonical Mode B detector delegating to omni_director.schemas.is_mode_b."""
     mode = getattr(bible_or_mode, "storytelling_mode", bible_or_mode)
-    if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
-        return True
-    mode_str = str(getattr(mode, "value", mode) or "A").strip().upper()
-    return (
-        mode_str in ("B", "MODE_B", "MODE B")
-        or "MODE B" in mode_str
-        or "MODE_B" in mode_str
-        or "CONTINUOUS" in mode_str
-        or "EXTENSION" in mode_str
-        or bool(_MODE_B_ONER_RE.search(mode_str))
-    )
+    return is_mode_b(mode)
 
 
 def _v237_safe_float(val: Any, default: float = 0.0) -> Tuple[float, bool]:
@@ -242,6 +232,8 @@ OTIO_RECONCILED_MASTER_ATTRS: Tuple[str, ...] = (
     "master_content_security",
     "master_set_medic",
     "master_ocio_aces",
+    "master_transportation_fleet",
+    "master_camera_exposure",
 )
 
 OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
@@ -279,6 +271,8 @@ OTIO_RECONCILED_SCENE_ATTRS: Tuple[str, ...] = (
     "content_security_spec",
     "set_medic_spec",
     "ocio_aces_spec",
+    "transportation_fleet_spec",
+    "camera_exposure_spec",
     "otio_sync_token",
 )
 
@@ -524,7 +518,7 @@ def evaluate_cross_department_coherence(
     bible: MasterProductionBible,
     tolerances: Optional[Dict[str, Any]] = None,
 ) -> List[CrossDeptCoherenceCheck]:
-    """Evaluates all 37 cross-department coherence pairs (`CHK-01` through `CHK-37`) and returns structured check findings."""
+    """Evaluates all 39 cross-department coherence pairs (`CHK-01` through `CHK-39`) and returns structured check findings."""
     tol = _merge_tolerances(tolerances)
     scenes: List[ScenePromptSpec] = list(getattr(bible, "scenes", None) or [])
     checks: List[CrossDeptCoherenceCheck] = []
@@ -4272,6 +4266,374 @@ def evaluate_cross_department_coherence(
         )
     )
 
+    # 38. TRANSPORT_FLEET_VS_LOCATION_CREW_CARBON (CHK-38-TRANSPORT-FLEET-HOS-BASECAMP-CARBON)
+    tf_m = getattr(bible, "master_transportation_fleet", None)
+    tf_issues: List[str] = []
+    tf_measured = "not_configured"
+    tf_non_healable = False
+    if tf_m is not None:
+        from omni_director.schemas import FleetPropulsionEnum
+        from omni_director.tools.transportation_fleet import (
+            NON_HEALABLE_HOLD_CODES as _TF_HOLD_CODES,
+            _parse_strict_bool as _tf_bool,
+            evaluate_scene_transportation_fleet,
+            evaluate_transportation_fleet_compliance,
+        )
+
+        tf_mode_str = "B" if _is_mode_b(bible) else "A"
+        tf_cleared = _tf_bool(getattr(tf_m, "cleared", True), default=True)
+        tf_m_status_val = str(
+            getattr(getattr(tf_m, "clearance_status", None), "value", getattr(tf_m, "clearance_status", "cleared")) or ""
+        ).upper()
+        if not tf_cleared:
+            tf_issues.append("master_transportation_fleet.cleared is False")
+        if tf_m_status_val in _TF_HOLD_CODES:
+            tf_non_healable = True
+            tf_issues.append(f"master_transportation_fleet.clearance_status={tf_m_status_val}")
+        elif tf_m_status_val and tf_m_status_val != "CLEARED":
+            tf_issues.append(f"master_transportation_fleet.clearance_status={tf_m_status_val}")
+        for m_h in list(getattr(tf_m, "non_healable_holds", None) or []):
+            if str(m_h).strip().upper() in _TF_HOLD_CODES:
+                tf_non_healable = True
+                tf_issues.append(f"master_transportation_fleet non-healable hold: {m_h}")
+
+        # Inspect BOTH master.scenes AND bible.scenes[*].transportation_fleet_spec (never mask master-only tampering)
+        tf_entries: List[Tuple[int, Any]] = []
+        seen_tf_ids: set[int] = set()
+        for idx, sp in enumerate(list(getattr(tf_m, "scenes", None) or []), 1):
+            if sp is not None and id(sp) not in seen_tf_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_number", idx), idx)
+                tf_entries.append((s_num if ok_sn else idx, sp))
+                seen_tf_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_tf = getattr(sc, "transportation_fleet_spec", None)
+            if sc_tf is not None and id(sc_tf) not in seen_tf_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                tf_entries.append((s_num if ok_sn else idx, sc_tf))
+                seen_tf_ids.add(id(sc_tf))
+
+        ls_tf = getattr(bible, "master_location_scout", None)
+        eq_tf = getattr(bible, "master_equipment_rental", None)
+        crew_tf = getattr(bible, "master_crew_payroll_comms", None)
+        pwr_tf = getattr(bible, "master_power_dmx", None)
+
+        ls_stalls, ok_ls_stalls = _v237_safe_int(getattr(ls_tf, "basecamp_truck_stalls", None) if ls_tf else None, 0)
+        eq_total_payload_kg = 0.0
+        if eq_tf is not None:
+            for bay in list(getattr(eq_tf, "truck_bays", None) or []):
+                bw, ok_bw = _v237_safe_float(getattr(bay, "loaded_weight_kg", getattr(bay, "total_weight_kg", None)), 0.0)
+                if ok_bw and bw > 0.0:
+                    eq_total_payload_kg += bw
+        crew_turnaround_ok = _tf_bool(getattr(crew_tf, "all_turnaround_ok", True), default=True) if crew_tf else True
+        pwr_tier = str(
+            getattr(getattr(pwr_tf, "green_certification_tier", None), "value", getattr(pwr_tf, "green_certification_tier", ""))
+            or ""
+        ).lower() if pwr_tf else ""
+
+        if not tf_entries:
+            tf_issues.append("master_transportation_fleet has zero scenes (fail-closed)")
+        else:
+            # Also evaluate full master manifest compliance from raw physics
+            tf_m_eval = evaluate_transportation_fleet_compliance(tf_m.model_copy(deep=True), storytelling_mode=tf_mode_str)
+            if tf_m_eval["non_healable_holds"]:
+                tf_non_healable = True
+            if not tf_m_eval["compliant"]:
+                for v_msg in tf_m_eval["issues"]:
+                    if v_msg not in tf_issues:
+                        tf_issues.append(v_msg)
+
+            all_diesel_count = 0
+            all_veh_count = 0
+            for s_idx, sp in tf_entries:
+                sp_rep = evaluate_scene_transportation_fleet(sp.model_copy(deep=True), storytelling_mode=tf_mode_str)
+                if sp_rep["non_healable_holds"]:
+                    tf_non_healable = True
+                if not sp_rep["compliant"]:
+                    for v_msg in sp_rep["issues"]:
+                        if v_msg not in tf_issues:
+                            tf_issues.append(v_msg)
+
+                sp_vehicles = list(getattr(sp, "vehicles", None) or [])
+                all_veh_count += len(sp_vehicles)
+                all_diesel_count += sum(
+                    1
+                    for vv in sp_vehicles
+                    if str(getattr(getattr(vv, "propulsion", None), "value", getattr(vv, "propulsion", "")) or "").lower()
+                    == FleetPropulsionEnum.TIER4_DIESEL.value
+                )
+
+                # Cross-check basecamp truck stalls against master_location_scout
+                bc_sp = getattr(sp, "basecamp", None)
+                bc_overflow = _tf_bool(getattr(bc_sp, "overflow_lot_secured", False), default=False) if bc_sp else False
+                if ok_ls_stalls and ls_stalls > 0 and len(sp_vehicles) > ls_stalls and not bc_overflow:
+                    tf_issues.append(
+                        f"Scene {s_idx} fleet vehicle count ({len(sp_vehicles)}) exceeds "
+                        f"master_location_scout.basecamp_truck_stalls ({ls_stalls}) without overflow lot"
+                    )
+
+                # Cross-check fleet payload capacity against master_equipment_rental truck bays
+                if eq_total_payload_kg > 0.0 and sp_vehicles:
+                    fleet_cap = sum(
+                        max(0.0, float(getattr(vv, "gvwr_kg", 0.0) or 0.0) - float(getattr(vv, "curb_weight_kg", 0.0) or 0.0))
+                        for vv in sp_vehicles
+                    )
+                    if fleet_cap > 0.0 and eq_total_payload_kg > fleet_cap * 1.15:
+                        tf_issues.append(
+                            f"Scene {s_idx} equipment rental bay load ({eq_total_payload_kg:.0f}kg) exceeds "
+                            f"fleet payload capacity ({fleet_cap:.0f}kg)"
+                        )
+
+                # Cross-check driver HOS rest against master_crew_payroll_comms turnaround
+                hos_sp = getattr(sp, "driver_hos", None)
+                if not crew_turnaround_ok and hos_sp is not None:
+                    rest_h, ok_rh = _v237_safe_float(getattr(hos_sp, "off_duty_rest_hours", None), 12.0)
+                    if ok_rh and rest_h < 11.0:
+                        tf_issues.append(
+                            f"Scene {s_idx} driver HOS rest ({rest_h:.1f}h) compounds master_crew_payroll_comms turnaround violation"
+                        )
+
+            # Cross-check fleet carbon profile against master_power_dmx green certification tier
+            if pwr_tf is not None and all_veh_count > 0:
+                if ("gold" in pwr_tier or "platinum" in pwr_tier or "zero" in pwr_tier) and (all_diesel_count == all_veh_count):
+                    tf_issues.append(
+                        f"100% Tier-4 diesel fleet conflicts with master_power_dmx green tier '{pwr_tier}'"
+                    )
+
+            # Tamper detection
+            if tf_cleared and (tf_issues or tf_non_healable):
+                tf_issues.append("master_transportation_fleet.cleared=True while failing scene or non-healable holds exist")
+
+        m_gvwr, _ = _v237_safe_float(getattr(tf_m, "max_gvwr_utilization_pct", 0.0), 0.0)
+        m_duty, _ = _v237_safe_float(getattr(tf_m, "max_driver_on_duty_hours", 0.0), 0.0)
+        m_curb, _ = _v237_safe_float(getattr(tf_m, "max_curb_utilization_pct", 0.0), 0.0)
+        m_co2, _ = _v237_safe_float(getattr(tf_m, "total_fleet_co2e_kg", 0.0), 0.0)
+        tf_measured = (
+            f"cleared={tf_cleared}, vehicles={getattr(tf_m, 'total_vehicles', 0)}, "
+            f"gvwr={m_gvwr:.1f}%, duty={m_duty:.1f}h, curb={m_curb:.1f}%, co2e={m_co2:.1f}kg"
+        )
+
+    tf_conflict = bool(tf_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-38-TRANSPORT-FLEET-HOS-BASECAMP-CARBON",
+            pair=CoherenceDomainPairEnum.TRANSPORT_FLEET_VS_LOCATION_CREW_CARBON,
+            status=CoherenceCheckStatusEnum.CONFLICT if tf_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_transportation_fleet (PM-FEAT-079)",
+            target_spec="master_location_scout / master_equipment_rental / master_crew_payroll_comms / master_power_dmx",
+            delta_summary=(
+                "; ".join(tf_issues)
+                if tf_issues
+                else (
+                    "Transportation fleet DOT bridge/axle loads, FMCSA HOS shifts, Ackermann basecamp swept-path & CO2e aligned with location stalls, equipment bays, crew turnaround & power sustainability"
+                    if tf_m
+                    else "No transportation fleet manifest"
+                )
+            ),
+            measured_value=tf_measured,
+            expected_bound=(
+                "cleared=True, Mode A (GVWR<=95%, Drv<=10h, Duty<=13h, Rest>=10.5h, Horiz>=1.0m, Vert>=0.30m, Curb<=95%, Reserve>=25%) / "
+                "Mode B (GVWR<=90%, Drv<=9h, Duty<=12h, Rest>=11.0h, Horiz>=1.5m, Vert>=0.45m, Curb<=85%, Reserve>=35%)"
+            ),
+            auto_reconcilable=not tf_non_healable,
+            remediation_action=(
+                "Halt fleet dispatch until non-healable DOT/FMCSA/basecamp/curfew hold resolved (overweight bridge/axle, federal HOS breach, blocked swept-path/vertical clearance, or hard curfew/range <10%)"
+                if tf_non_healable
+                else (
+                    "Rebalance truck payloads, dispatch relief CDL driver, secure overflow lot for stall/curb margin, and stage HVO/EV recharge"
+                    if tf_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
+    # 39. CAMERA_EXPOSURE_VS_LIGHTING_DOF_OCIO_HDR (CHK-39-CAMERA-EXPOSURE-LUX-DOF-OCIO-HDR)
+    ce_m = getattr(bible, "master_camera_exposure", None)
+    ce_issues: List[str] = []
+    ce_measured = "not_configured"
+    ce_non_healable = False
+    if ce_m is not None:
+        from omni_director.tools.camera_exposure_photometry import (
+            NON_HEALABLE_HOLD_CODES as _CE_HOLD_CODES,
+            _parse_strict_bool as _ce_bool,
+            evaluate_camera_exposure_compliance,
+            evaluate_scene_camera_exposure,
+        )
+
+        ce_mode_str = "B" if _is_mode_b(bible) else "A"
+        ce_cleared = _ce_bool(getattr(ce_m, "cleared", True), default=True)
+        ce_m_status_val = str(
+            getattr(getattr(ce_m, "clearance_status", None), "value", getattr(ce_m, "clearance_status", "cleared")) or ""
+        ).upper()
+        if not ce_cleared:
+            ce_issues.append("master_camera_exposure.cleared is False")
+        if ce_m_status_val in _CE_HOLD_CODES:
+            ce_non_healable = True
+            ce_issues.append(f"master_camera_exposure.clearance_status={ce_m_status_val}")
+        elif ce_m_status_val and ce_m_status_val != "CLEARED":
+            ce_issues.append(f"master_camera_exposure.clearance_status={ce_m_status_val}")
+        for m_h in list(getattr(ce_m, "non_healable_holds", None) or []):
+            if str(m_h).strip().upper() in _CE_HOLD_CODES:
+                ce_non_healable = True
+                ce_issues.append(f"master_camera_exposure non-healable hold: {m_h}")
+
+        # Inspect BOTH master.scenes AND bible.scenes[*].camera_exposure_spec (never mask master-only tampering)
+        ce_entries: List[Tuple[int, Any, Optional[Any]]] = []
+        seen_ce_ids: set[int] = set()
+        scene_by_num_ce = {int(getattr(sc, "scene_index", i) or i): sc for i, sc in enumerate(scenes, 1)}
+        for idx, sp in enumerate(list(getattr(ce_m, "scenes", None) or []), 1):
+            if sp is not None and id(sp) not in seen_ce_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sp, "scene_number", idx), idx)
+                eff_sn = s_num if ok_sn else idx
+                ce_entries.append((eff_sn, sp, scene_by_num_ce.get(eff_sn)))
+                seen_ce_ids.add(id(sp))
+        for idx, sc in enumerate(scenes, 1):
+            sc_ce = getattr(sc, "camera_exposure_spec", None)
+            if sc_ce is not None and id(sc_ce) not in seen_ce_ids:
+                s_num, ok_sn = _v237_safe_int(getattr(sc, "scene_index", idx), idx)
+                ce_entries.append((s_num if ok_sn else idx, sc_ce, sc))
+                seen_ce_ids.add(id(sc_ce))
+
+        light_ce = getattr(bible, "master_lighting_rig", None)
+        dof_ce = getattr(bible, "master_dof_spec", None)
+        ocio_ce = getattr(bible, "master_ocio_aces", None)
+        hdr_ce = getattr(bible, "master_hdr_spec", None)
+
+        rig_total_lux, ok_rig_lux = _v237_safe_float(getattr(light_ce, "total_lux", None) if light_ce else None, 0.0)
+        dof_t_stop, ok_dof_t = _v237_safe_float(getattr(dof_ce, "aperture_t_stop", None) if dof_ce else None, 0.0)
+        hdr_peak_nits, ok_hdr_nits = _v237_safe_float(
+            getattr(getattr(hdr_ce, "mastering_display", None), "peak_luminance_nits", None) if hdr_ce else None,
+            0.0,
+        )
+        ocio_min_cv, ok_ocio_cv = _v237_safe_float(getattr(ocio_ce, "min_cv_per_stop", None) if ocio_ce else None, 0.0)
+
+        if not ce_entries:
+            ce_issues.append("master_camera_exposure has zero scenes (fail-closed)")
+        else:
+            # Evaluate full master manifest compliance (including Mode B inter-scene EV jumps)
+            ce_m_eval = evaluate_camera_exposure_compliance(ce_m.model_copy(deep=True), storytelling_mode=ce_mode_str)
+            if ce_m_eval["non_healable_holds"]:
+                ce_non_healable = True
+            if not ce_m_eval["compliant"]:
+                for v_msg in ce_m_eval["issues"]:
+                    if v_msg not in ce_issues:
+                        ce_issues.append(v_msg)
+
+            if ocio_ce is not None and ok_ocio_cv and ocio_min_cv < 32.0:
+                ce_issues.append(
+                    f"master_ocio_aces min_cv_per_stop ({ocio_min_cv:.1f}) collapses camera exposure tonal gradation"
+                )
+
+            for s_idx, sp, linked_sc in ce_entries:
+                sp_rep = evaluate_scene_camera_exposure(sp.model_copy(deep=True), storytelling_mode=ce_mode_str)
+                if sp_rep["non_healable_holds"]:
+                    ce_non_healable = True
+                if not sp_rep["compliant"]:
+                    for v_msg in sp_rep["issues"]:
+                        if v_msg not in ce_issues:
+                            ce_issues.append(v_msg)
+
+                ph_sp = getattr(sp, "photometry", None)
+                pm_sp = getattr(sp, "pan_motion", None)
+                snr_sp = getattr(sp, "sensor_snr", None)
+
+                # Cross-check incident lux against master_lighting_rig
+                if ph_sp is not None and ok_rig_lux and rig_total_lux > 0.0:
+                    inc_lux, ok_inc = _v237_safe_float(getattr(ph_sp, "incident_lux", None), 0.0)
+                    if ok_inc and inc_lux > 0.0 and inc_lux < rig_total_lux * 0.005:
+                        ce_issues.append(
+                            f"Scene {s_idx} incident_lux ({inc_lux:.1f}) is >7.5 stops below master_lighting_rig.total_lux ({rig_total_lux:.0f})"
+                        )
+
+                # Cross-check T-stop against master_dof_spec (>2 full stops mismatch)
+                if ph_sp is not None and ok_dof_t and dof_t_stop > 0.0:
+                    ce_t, ok_ce_t = _v237_safe_float(getattr(ph_sp, "t_stop", None), 0.0)
+                    if ok_ce_t and ce_t > 0.0 and abs(math.log2(ce_t / dof_t_stop)) > 2.0:
+                        ce_issues.append(
+                            f"Scene {s_idx} exposure T/{ce_t:.1f} diverges >2 stops from master_dof_spec T/{dof_t_stop:.1f}"
+                        )
+
+                # Cross-check pan-judder HFOV against scene.optical_lens (flag if pan_motion over-reports HFOV)
+                if pm_sp is not None and linked_sc is not None:
+                    ol_obj = getattr(linked_sc, "optical_lens", None)
+                    ol_hfov, ok_ol = _v237_safe_float(getattr(ol_obj, "horizontal_fov_deg", None) if ol_obj else None, 0.0)
+                    pm_hfov, ok_pm = _v237_safe_float(getattr(pm_sp, "hfov_deg", None), 0.0)
+                    if ok_ol and ok_pm and ol_hfov > 0.0 and pm_hfov > ol_hfov * 1.25:
+                        ce_issues.append(
+                            f"Scene {s_idx} pan_motion HFOV ({pm_hfov:.1f}deg) exceeds optical_lens HFOV ({ol_hfov:.1f}deg), under-reporting pan judder"
+                        )
+
+                # Cross-check highlight headroom against HDR mastering display
+                if ph_sp is not None and ok_hdr_nits and hdr_peak_nits >= 600.0:
+                    h_eff, ok_he = _v237_safe_float(getattr(ph_sp, "effective_highlight_headroom_stops", None), 8.0)
+                    if ok_he and h_eff < 5.0:
+                        ce_issues.append(
+                            f"Scene {s_idx} highlight headroom ({h_eff:.2f} stops) insufficient for {hdr_peak_nits:.0f}-nit HDR master"
+                        )
+
+                # Cross-check sensor usable DR against OCIO scene dynamic range expectation
+                if snr_sp is not None and ocio_ce is not None:
+                    sen_dr, ok_sdr = _v237_safe_float(getattr(snr_sp, "dynamic_range_stops", None), 14.0)
+                    for oc_sc in list(getattr(ocio_ce, "scenes", None) or []):
+                        if int(getattr(oc_sc, "scene_number", 0) or 0) == s_idx:
+                            oc_dr, ok_odr = _v237_safe_float(
+                                getattr(getattr(oc_sc, "gamut", None), "dynamic_range_stops", None), 0.0
+                            )
+                            if ok_sdr and ok_odr and oc_dr > sen_dr + 4.0:
+                                ce_issues.append(
+                                    f"Scene {s_idx} sensor DR ({sen_dr:.1f} stops) falls >4 stops short of OCIO gamut DR ({oc_dr:.1f} stops)"
+                                )
+                            break
+
+            # Tamper detection
+            if ce_cleared and (ce_issues or ce_non_healable):
+                ce_issues.append("master_camera_exposure.cleared=True while failing scene or non-healable holds exist")
+
+        m_ev, _ = _v237_safe_float(getattr(ce_m, "max_abs_delta_ev", 0.0), 0.0)
+        m_snr, _ = _v237_safe_float(getattr(ce_m, "min_snr_18_db", 0.0), 0.0)
+        m_dr, _ = _v237_safe_float(getattr(ce_m, "min_dynamic_range_stops", 0.0), 0.0)
+        m_airy, _ = _v237_safe_float(getattr(ce_m, "max_airy_to_pitch_ratio", 0.0), 0.0)
+        m_pan, _ = _v237_safe_float(getattr(ce_m, "max_pan_judder_ratio", 0.0), 0.0)
+        ce_measured = (
+            f"cleared={ce_cleared}, max_ev={m_ev:.2f}, snr={m_snr:.1f}dB, "
+            f"dr={m_dr:.1f}st, airy={m_airy:.2f}x, pan={m_pan:.2f}x"
+        )
+
+    ce_conflict = bool(ce_issues)
+    checks.append(
+        CrossDeptCoherenceCheck(
+            check_id="CHK-39-CAMERA-EXPOSURE-LUX-DOF-OCIO-HDR",
+            pair=CoherenceDomainPairEnum.CAMERA_EXPOSURE_VS_LIGHTING_DOF_OCIO_HDR,
+            status=CoherenceCheckStatusEnum.CONFLICT if ce_conflict else CoherenceCheckStatusEnum.PASS,
+            source_spec="master_camera_exposure (PM-FEAT-080)",
+            target_spec="master_lighting_rig / master_dof_spec / optical_lens / master_ocio_aces / master_hdr_spec",
+            delta_summary=(
+                "; ".join(ce_issues)
+                if ce_issues
+                else (
+                    "Camera exposure incident photometry, optical ND/IR-cut stack, Airy diffraction, EMVA 1288 SNR/DR & ASC pan-judder aligned with lighting lux, DoF T-stop, lens HFOV, OCIO & HDR mastering"
+                    if ce_m
+                    else "No camera exposure manifest"
+                )
+            ),
+            measured_value=ce_measured,
+            expected_bound=(
+                "cleared=True, Mode A (|dEV|<=0.50, Clip<=0.50, Airy<=1.80, SNR>=32dB, DR>=12.0, Pan<=1.00) / "
+                "Mode B (|dEV|<=0.25, Clip<=0.20, Jump<=0.33, Airy<=1.50, SNR>=35dB, DR>=13.5, Pan<=0.85), IR-cut>=OD 1.20"
+            ),
+            auto_reconcilable=not ce_non_healable,
+            remediation_action=(
+                "Halt camera turnover until non-healable photometry/optical hold resolved (clip>1.5st, OD>=1.20 without IR-cut, locked Airy>2.50x, SNR<24dB/DR<9.5st, or locked pan judder>2.00x)"
+                if ce_non_healable
+                else (
+                    "Rebalance mattebox FSND/IRND optical density, align T-stop with DoF/diffraction limits, match Mode B inter-scene EV <=0.33, and trim pan velocity"
+                    if ce_conflict
+                    else ""
+                )
+            ),
+        )
+    )
+
     return checks
 
 
@@ -6853,6 +7215,273 @@ def reconcile_cross_department_conflicts(
                     oc_healed.clearance_status = OcioClearanceStatusEnum(oc_healed.non_healable_holds[0].lower())
 
             reconciled.master_ocio_aces = oc_healed
+
+    # 38. Reconcile TRANSPORT_FLEET_VS_LOCATION_CREW_CARBON (PM-FEAT-079)
+    # NEVER overrides DOT_BRIDGE_OVERWEIGHT_HOLD, FMCSA_HOS_VIOLATION_HOLD, BASECAMP_ACCESS_BLOCKED_HOLD, or UNIT_MOVE_CURFEW_HOLD!
+    tf_manifest = getattr(reconciled, "master_transportation_fleet", None)
+    if tf_manifest is not None:
+        from omni_director.schemas import TransportClearanceEnum
+        from omni_director.tools.transportation_fleet import (
+            NON_HEALABLE_HOLD_CODES as _TF_REC_HOLDS,
+            evaluate_scene_transportation_fleet,
+            evaluate_transportation_fleet_compliance,
+            heal_transportation_fleet_manifest,
+        )
+
+        _tf_rec_mode = "B" if _rec_mode_b else "A"
+        ls_rec_tf = getattr(reconciled, "master_location_scout", None)
+        ls_stalls_rec, ok_ls_stalls_rec = _v237_safe_int(
+            getattr(ls_rec_tf, "basecamp_truck_stalls", None) if ls_rec_tf else None, 0
+        )
+
+        def _extract_tf_holds(spec_obj: Any) -> List[str]:
+            found: List[str] = []
+            if spec_obj is None:
+                return found
+            rep_t = evaluate_scene_transportation_fleet(spec_obj.model_copy(deep=True), storytelling_mode=_tf_rec_mode)
+            for h_c in list(rep_t.get("non_healable_holds") or []):
+                if h_c in _TF_REC_HOLDS and h_c not in found:
+                    found.append(h_c)
+            for h_c in list(getattr(spec_obj, "non_healable_holds", None) or []):
+                h_u = str(h_c).strip().upper()
+                if h_u in _TF_REC_HOLDS and h_u not in found:
+                    found.append(h_u)
+            st_u = str(getattr(getattr(spec_obj, "clearance_status", None), "value", getattr(spec_obj, "clearance_status", "")) or "").strip().upper()
+            if st_u in _TF_REC_HOLDS and st_u not in found:
+                found.append(st_u)
+            return found
+
+        tf_master_scenes = list(getattr(tf_manifest, "scenes", None) or [])
+        tf_master_by_num: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(tf_master_scenes, 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_number", idx), idx)
+            tf_master_by_num[s_num if ok_sn else idx] = m_sp
+
+        tf_orig_holds_by_pos: Dict[int, List[str]] = {}
+        tf_orig_holds_by_num: Dict[int, List[str]] = {}
+        consumed_master_tf_ids: set[int] = set()
+        reconciled_tf_scenes: List[Any] = []
+        tf_scene_links: List[Optional[Any]] = []
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_spec_raw = getattr(sc_r, "transportation_fleet_spec", None)
+            sc_spec_num = None
+            if sc_spec_raw is not None:
+                sn_v, ok_snv = _v237_safe_int(getattr(sc_spec_raw, "scene_number", None), sc_key)
+                if ok_snv:
+                    sc_spec_num = sn_v
+            m_tf_ref = tf_master_by_num.get(sc_key) or (tf_master_by_num.get(sc_spec_num) if sc_spec_num is not None else None)
+            if m_tf_ref is not None:
+                consumed_master_tf_ids.add(id(m_tf_ref))
+
+            m_holds = _extract_tf_holds(m_tf_ref)
+            sc_holds = _extract_tf_holds(sc_spec_raw)
+            holds_union: List[str] = []
+            for h_c in m_holds + sc_holds:
+                if h_c not in holds_union:
+                    holds_union.append(h_c)
+
+            if m_tf_ref is not None and m_holds and not sc_holds:
+                sc_tf_copy = m_tf_ref.model_copy(deep=True)
+            elif sc_spec_raw is not None:
+                sc_tf_copy = sc_spec_raw.model_copy(deep=True)
+            elif m_tf_ref is not None:
+                sc_tf_copy = m_tf_ref.model_copy(deep=True)
+            else:
+                continue
+
+            pos_i = len(reconciled_tf_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(sc_tf_copy, "scene_number", sc_key), sc_key)
+            eff_num = eff_num if ok_en else sc_key
+            tf_orig_holds_by_pos[pos_i] = list(holds_union)
+            tf_orig_holds_by_num[eff_num] = list(set(tf_orig_holds_by_num.get(eff_num, []) + holds_union))
+
+            # Healable stall-overflow sync ONLY when no non-healable holds exist
+            if not holds_union and ok_ls_stalls_rec and ls_stalls_rec > 0:
+                if len(list(getattr(sc_tf_copy, "vehicles", None) or [])) > ls_stalls_rec:
+                    bc_c = getattr(sc_tf_copy, "basecamp", None)
+                    if bc_c is not None:
+                        bc_c.overflow_lot_secured = True
+
+            reconciled_tf_scenes.append(sc_tf_copy)
+            tf_scene_links.append(sc_r)
+
+        # Preserve EVERY master-only scene whose scene_number is NOT present in bible.scenes
+        for idx, m_sp in enumerate(tf_master_scenes, 1):
+            if m_sp is None or id(m_sp) in consumed_master_tf_ids:
+                continue
+            m_holds = _extract_tf_holds(m_sp)
+            m_copy = m_sp.model_copy(deep=True)
+            pos_i = len(reconciled_tf_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(m_copy, "scene_number", idx), idx)
+            eff_num = eff_num if ok_en else idx
+            tf_orig_holds_by_pos[pos_i] = list(m_holds)
+            tf_orig_holds_by_num[eff_num] = list(set(tf_orig_holds_by_num.get(eff_num, []) + m_holds))
+            reconciled_tf_scenes.append(m_copy)
+            tf_scene_links.append(None)
+
+        if reconciled_tf_scenes:
+            tf_manifest_copy = tf_manifest.model_copy(deep=True)
+            tf_manifest_copy.scenes = reconciled_tf_scenes
+            tf_healed = heal_transportation_fleet_manifest(tf_manifest_copy, storytelling_mode=_tf_rec_mode)
+            evaluate_transportation_fleet_compliance(tf_healed, storytelling_mode=_tf_rec_mode)
+
+            for pos_i, sp_h in enumerate(list(getattr(tf_healed, "scenes", None) or [])):
+                s_k, ok_sk = _v237_safe_int(getattr(sp_h, "scene_number", pos_i + 1), pos_i + 1)
+                orig_h: List[str] = []
+                for h_c in tf_orig_holds_by_pos.get(pos_i, []) + (tf_orig_holds_by_num.get(s_k, []) if ok_sk else []):
+                    if h_c not in orig_h:
+                        orig_h.append(h_c)
+                for h_c in orig_h:
+                    if h_c not in sp_h.non_healable_holds:
+                        sp_h.non_healable_holds.append(h_c)
+                    if h_c not in tf_healed.non_healable_holds:
+                        tf_healed.non_healable_holds.append(h_c)
+                if orig_h and sp_h.clearance_status == TransportClearanceEnum.CLEARED:
+                    sp_h.clearance_status = TransportClearanceEnum(orig_h[0].lower())
+                if pos_i < len(tf_scene_links) and tf_scene_links[pos_i] is not None:
+                    tf_scene_links[pos_i].transportation_fleet_spec = sp_h
+            if tf_healed.non_healable_holds:
+                tf_healed.cleared = False
+                if tf_healed.clearance_status == TransportClearanceEnum.CLEARED:
+                    tf_healed.clearance_status = TransportClearanceEnum(tf_healed.non_healable_holds[0].lower())
+
+            reconciled.master_transportation_fleet = tf_healed
+
+    # 39. Reconcile CAMERA_EXPOSURE_VS_LIGHTING_DOF_OCIO_HDR (PM-FEAT-080)
+    # NEVER overrides SENSOR_HIGHLIGHT_CLIP_HOLD, IR_POLLUTION_CONTAMINATION_HOLD, DIFFRACTION_SOFTENING_HOLD, LOW_LIGHT_SNR_COLLAPSE_HOLD, or PAN_JUDDER_STROBING_HOLD!
+    ce_manifest = getattr(reconciled, "master_camera_exposure", None)
+    if ce_manifest is not None:
+        from omni_director.schemas import ExposureClearanceEnum
+        from omni_director.tools.camera_exposure_photometry import (
+            NON_HEALABLE_HOLD_CODES as _CE_REC_HOLDS,
+            evaluate_camera_exposure_compliance,
+            evaluate_scene_camera_exposure,
+            heal_camera_exposure_manifest,
+        )
+
+        _ce_rec_mode = "B" if _rec_mode_b else "A"
+
+        def _extract_ce_holds(spec_obj: Any) -> List[str]:
+            found: List[str] = []
+            if spec_obj is None:
+                return found
+            rep_c = evaluate_scene_camera_exposure(spec_obj.model_copy(deep=True), storytelling_mode=_ce_rec_mode)
+            for h_c in list(rep_c.get("non_healable_holds") or []):
+                if h_c in _CE_REC_HOLDS and h_c not in found:
+                    found.append(h_c)
+            for h_c in list(getattr(spec_obj, "non_healable_holds", None) or []):
+                h_u = str(h_c).strip().upper()
+                if h_u in _CE_REC_HOLDS and h_u not in found:
+                    found.append(h_u)
+            st_u = str(getattr(getattr(spec_obj, "clearance_status", None), "value", getattr(spec_obj, "clearance_status", "")) or "").strip().upper()
+            if st_u in _CE_REC_HOLDS and st_u not in found:
+                found.append(st_u)
+            return found
+
+        ce_master_scenes = list(getattr(ce_manifest, "scenes", None) or [])
+        ce_master_by_num: Dict[int, Any] = {}
+        for idx, m_sp in enumerate(ce_master_scenes, 1):
+            s_num, ok_sn = _v237_safe_int(getattr(m_sp, "scene_number", idx), idx)
+            ce_master_by_num[s_num if ok_sn else idx] = m_sp
+
+        ce_orig_holds_by_pos: Dict[int, List[str]] = {}
+        ce_orig_holds_by_num: Dict[int, List[str]] = {}
+        consumed_master_ce_ids: set[int] = set()
+        reconciled_ce_scenes: List[Any] = []
+        ce_scene_links: List[Optional[Any]] = []
+
+        for idx, sc_r in enumerate(list(getattr(reconciled, "scenes", None) or []), 1):
+            s_idx, ok_si = _v237_safe_int(getattr(sc_r, "scene_index", idx), idx)
+            sc_key = s_idx if ok_si else idx
+            sc_spec_raw = getattr(sc_r, "camera_exposure_spec", None)
+            sc_spec_num = None
+            if sc_spec_raw is not None:
+                sn_v, ok_snv = _v237_safe_int(getattr(sc_spec_raw, "scene_number", None), sc_key)
+                if ok_snv:
+                    sc_spec_num = sn_v
+            m_ce_ref = ce_master_by_num.get(sc_key) or (ce_master_by_num.get(sc_spec_num) if sc_spec_num is not None else None)
+            if m_ce_ref is not None:
+                consumed_master_ce_ids.add(id(m_ce_ref))
+
+            m_holds = _extract_ce_holds(m_ce_ref)
+            sc_holds = _extract_ce_holds(sc_spec_raw)
+            holds_union: List[str] = []
+            for h_c in m_holds + sc_holds:
+                if h_c not in holds_union:
+                    holds_union.append(h_c)
+
+            if m_ce_ref is not None and m_holds and not sc_holds:
+                sc_ce_copy = m_ce_ref.model_copy(deep=True)
+            elif sc_spec_raw is not None:
+                sc_ce_copy = sc_spec_raw.model_copy(deep=True)
+            elif m_ce_ref is not None:
+                sc_ce_copy = m_ce_ref.model_copy(deep=True)
+            else:
+                continue
+
+            pos_i = len(reconciled_ce_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(sc_ce_copy, "scene_number", sc_key), sc_key)
+            eff_num = eff_num if ok_en else sc_key
+            ce_orig_holds_by_pos[pos_i] = list(holds_union)
+            ce_orig_holds_by_num[eff_num] = list(set(ce_orig_holds_by_num.get(eff_num, []) + holds_union))
+
+            # Healable HFOV alignment with optical_lens ONLY when no non-healable holds exist
+            if not holds_union:
+                ol_obj = getattr(sc_r, "optical_lens", None)
+                ol_hfov, ok_ol = _v237_safe_float(getattr(ol_obj, "horizontal_fov_deg", None) if ol_obj else None, 0.0)
+                pm_c = getattr(sc_ce_copy, "pan_motion", None)
+                if ok_ol and ol_hfov > 0.0 and pm_c is not None:
+                    pm_hfov, ok_pm = _v237_safe_float(getattr(pm_c, "hfov_deg", None), 0.0)
+                    if ok_pm and pm_hfov > ol_hfov * 1.25:
+                        pm_c.hfov_deg = round(ol_hfov, 2)
+
+            reconciled_ce_scenes.append(sc_ce_copy)
+            ce_scene_links.append(sc_r)
+
+        # Preserve EVERY master-only scene whose scene_number is NOT present in bible.scenes
+        for idx, m_sp in enumerate(ce_master_scenes, 1):
+            if m_sp is None or id(m_sp) in consumed_master_ce_ids:
+                continue
+            m_holds = _extract_ce_holds(m_sp)
+            m_copy = m_sp.model_copy(deep=True)
+            pos_i = len(reconciled_ce_scenes)
+            eff_num, ok_en = _v237_safe_int(getattr(m_copy, "scene_number", idx), idx)
+            eff_num = eff_num if ok_en else idx
+            ce_orig_holds_by_pos[pos_i] = list(m_holds)
+            ce_orig_holds_by_num[eff_num] = list(set(ce_orig_holds_by_num.get(eff_num, []) + m_holds))
+            reconciled_ce_scenes.append(m_copy)
+            ce_scene_links.append(None)
+
+        if reconciled_ce_scenes:
+            ce_manifest_copy = ce_manifest.model_copy(deep=True)
+            ce_manifest_copy.scenes = reconciled_ce_scenes
+            ce_healed = heal_camera_exposure_manifest(ce_manifest_copy, storytelling_mode=_ce_rec_mode)
+            evaluate_camera_exposure_compliance(ce_healed, storytelling_mode=_ce_rec_mode)
+
+            for pos_i, sp_h in enumerate(list(getattr(ce_healed, "scenes", None) or [])):
+                s_k, ok_sk = _v237_safe_int(getattr(sp_h, "scene_number", pos_i + 1), pos_i + 1)
+                orig_h: List[str] = []
+                for h_c in ce_orig_holds_by_pos.get(pos_i, []) + (ce_orig_holds_by_num.get(s_k, []) if ok_sk else []):
+                    if h_c not in orig_h:
+                        orig_h.append(h_c)
+                for h_c in orig_h:
+                    if h_c not in sp_h.non_healable_holds:
+                        sp_h.non_healable_holds.append(h_c)
+                    if h_c not in ce_healed.non_healable_holds:
+                        ce_healed.non_healable_holds.append(h_c)
+                if orig_h and sp_h.clearance_status == ExposureClearanceEnum.CLEARED:
+                    sp_h.clearance_status = ExposureClearanceEnum(orig_h[0].lower())
+                if pos_i < len(ce_scene_links) and ce_scene_links[pos_i] is not None:
+                    ce_scene_links[pos_i].camera_exposure_spec = sp_h
+            if ce_healed.non_healable_holds:
+                ce_healed.cleared = False
+                if ce_healed.clearance_status == ExposureClearanceEnum.CLEARED:
+                    ce_healed.clearance_status = ExposureClearanceEnum(ce_healed.non_healable_holds[0].lower())
+
+            reconciled.master_camera_exposure = ce_healed
 
     return reconciled
 

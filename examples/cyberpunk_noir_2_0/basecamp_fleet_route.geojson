@@ -1,0 +1,295 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "project_title": "Cyberpunk Neon-Lit High-Speed Electric M",
+    "transportation_fleet_token": "TRN-74E0445F56",
+    "storytelling_mode": "A",
+    "cleared": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.2442,
+              34.0519
+            ],
+            [
+              -118.2432,
+              34.0519
+            ],
+            [
+              -118.2432,
+              34.0525
+            ],
+            [
+              -118.2442,
+              34.0525
+            ],
+            [
+              -118.2442,
+              34.0519
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 1,
+        "basecamp_name": "Proving Grounds Paddock Basecamp",
+        "allocated_curb_m": 95.0,
+        "required_curb_m": 45.4,
+        "curb_utilization_pct": 47.79,
+        "horizontal_clearance_margin_m": 5.567,
+        "vertical_clearance_margin_m": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-GRIP-01",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-ELEC-02",
+        "vehicle_class": "electric_10ton",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2433,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-CAM-03",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6800.0,
+        "gvwr_utilization_pct": 77.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2431,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-BESS-04",
+        "vehicle_class": "mobile_bess_ev",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 9500.0,
+        "gvwr_utilization_pct": 79.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437,
+            34.0522
+          ],
+          [
+            -118.181,
+            34.0785
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 1,
+        "origin_name": "Proving Grounds Paddock Basecamp",
+        "destination_name": "Set S01 (Cyberpunk Neon-Lit High-Speed Electr)",
+        "distance_km": 22.0,
+        "unit_move_total_min": 47.5,
+        "curfew_window_min": 95.0,
+        "fleet_co2e_kg": 9.72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.2442,
+              34.0519
+            ],
+            [
+              -118.2432,
+              34.0519
+            ],
+            [
+              -118.2432,
+              34.0525
+            ],
+            [
+              -118.2442,
+              34.0525
+            ],
+            [
+              -118.2442,
+              34.0519
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 2,
+        "basecamp_name": "Proving Grounds Paddock Basecamp",
+        "allocated_curb_m": 95.0,
+        "required_curb_m": 45.4,
+        "curb_utilization_pct": 47.79,
+        "horizontal_clearance_margin_m": 5.567,
+        "vertical_clearance_margin_m": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-GRIP-01",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-ELEC-02",
+        "vehicle_class": "electric_10ton",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2433,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-CAM-03",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6800.0,
+        "gvwr_utilization_pct": 77.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2431,
+          34.0522
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-BESS-04",
+        "vehicle_class": "mobile_bess_ev",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 9500.0,
+        "gvwr_utilization_pct": 79.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437,
+            34.0522
+          ],
+          [
+            -118.181,
+            34.0785
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 2,
+        "origin_name": "Proving Grounds Paddock Basecamp",
+        "destination_name": "Set S02 (Cyberpunk Neon-Lit High-Speed Electr)",
+        "distance_km": 22.0,
+        "unit_move_total_min": 47.5,
+        "curfew_window_min": 95.0,
+        "fleet_co2e_kg": 9.72
+      }
+    }
+  ]
+}

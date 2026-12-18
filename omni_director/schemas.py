@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-__version__ = "2.39.0"
+__version__ = "2.40.0"
 
 
 class RegimeType(str, Enum):
@@ -19,6 +19,36 @@ class StorytellingMode(str, Enum):
     """Dual-Mode Storytelling: Parallel montage cuts vs continuous extension chains."""
     MODE_A_PARALLEL_CUT = "Mode A: Parallel Multi-Scene Cut (Montage)"
     MODE_B_CONTINUOUS_CHAIN = "Mode B: Continuous Scene Extension Chain (Oner)"
+
+
+_MODE_B_REJECT_RE = re.compile(r"\bHYBRID\b", re.IGNORECASE)
+_MODE_B_MATCH_RE = re.compile(
+    r"^(?:B)$|\bMODE\s+B\b|\bMODEB\b|\bCONTINUOUS\b|\bEXTENSION\b|\bONER\b",
+    re.IGNORECASE,
+)
+
+
+def is_mode_b(raw_mode: Any) -> bool:
+    """Canonical Mode B detector matching ONLY Mode B continuous-extension modes.
+
+    Matches MODE_B, B, CONTINUOUS, EXTENSION, and whole-word ONER across Enum values
+    and strings while explicitly rejecting HYBRID, OWNER, TONER, None, bool, and non-strings.
+    """
+    if raw_mode is None or isinstance(raw_mode, bool):
+        return False
+    if raw_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+        return True
+    if raw_mode == StorytellingMode.MODE_A_PARALLEL_CUT:
+        return False
+    val = raw_mode.value if isinstance(raw_mode, Enum) else raw_mode
+    if not isinstance(val, str):
+        return False
+    norm = re.sub(r"[^A-Za-z0-9]+", " ", val).strip().upper()
+    if not norm:
+        return False
+    if _MODE_B_REJECT_RE.search(norm):
+        return False
+    return bool(_MODE_B_MATCH_RE.search(norm))
 
 
 class AspectRatio(str, Enum):
@@ -3374,6 +3404,8 @@ class CoherenceDomainPairEnum(str, Enum):
     CONTENT_SECURITY_VS_TPN_CREW_VIDEO_C2PA = "content_security_vs_tpn_crew_video_c2pa"
     SET_MEDIC_VS_METEO_STAGE_CREW_EMS = "set_medic_vs_meteo_stage_crew_ems"
     OCIO_ACES_VS_LIGHTING_VFX_HDR_VILLAGE = "ocio_aces_vs_lighting_vfx_hdr_village"
+    TRANSPORT_FLEET_VS_LOCATION_CREW_CARBON = "transport_fleet_vs_location_crew_carbon"
+    CAMERA_EXPOSURE_VS_LIGHTING_DOF_OCIO_HDR = "camera_exposure_vs_lighting_dof_ocio_hdr"
 
 
 class CoherenceCheckStatusEnum(str, Enum):
@@ -8379,6 +8411,567 @@ class MasterOcioAcesManifest(BaseModel):
     def ocio_aces_cleared(self) -> bool:
         return self.cleared
 
+
+# ---------------------------------------------------------------------------
+# PM-FEAT-079: Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine
+# ---------------------------------------------------------------------------
+
+class FleetVehicleClassEnum(str, Enum):
+    GRIP_10TON = "grip_10ton"
+    ELECTRIC_10TON = "electric_10ton"
+    CAMERA_CUBE = "camera_cube"
+    STAR_WAGON_TALENT = "star_wagon_talent"
+    HONEYWAGON_RESTROOM = "honeywagon_restroom"
+    CATERING_KITCHEN = "catering_kitchen"
+    MOBILE_BESS_EV = "mobile_bess_ev"
+    CARGO_SPRINTER = "cargo_sprinter"
+
+
+class FleetPropulsionEnum(str, Enum):
+    TIER4_DIESEL = "tier4_diesel"
+    HVO_RENEWABLE_DIESEL = "hvo_renewable_diesel"
+    BATTERY_ELECTRIC_EV = "battery_electric_ev"
+    HYBRID_DIESEL_EV = "hybrid_diesel_ev"
+
+
+class TransportClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    ADVISORY_HOLD = "advisory_hold"
+    DOT_BRIDGE_OVERWEIGHT_HOLD = "dot_bridge_overweight_hold"
+    FMCSA_HOS_VIOLATION_HOLD = "fmcsa_hos_violation_hold"
+    BASECAMP_ACCESS_BLOCKED_HOLD = "basecamp_access_blocked_hold"
+    UNIT_MOVE_CURFEW_HOLD = "unit_move_curfew_hold"
+
+
+class FleetVehicleLoadSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    vehicle_id: str = "TRK-01"
+    vehicle_class: FleetVehicleClassEnum = FleetVehicleClassEnum.GRIP_10TON
+    propulsion: FleetPropulsionEnum = FleetPropulsionEnum.HVO_RENEWABLE_DIESEL
+    gvwr_kg: float = 15000.0
+    curb_weight_kg: float = 7500.0
+    payload_kg: float = 4200.0
+    gross_weight_kg: float = 11700.0
+    axle_count: int = 3
+    outer_axle_spacing_ft: float = 24.0
+    is_tandem_axle: bool = True
+    max_axle_load_kg: float = 7800.0
+    bridge_limit_kg: float = 24493.99
+    gvwr_utilization_pct: float = 78.0
+    length_m: float = 10.2
+    width_m: float = 2.55
+    height_m: float = 3.85
+    wheelbase_m: float = 6.2
+    front_overhang_m: float = 1.4
+    min_turning_radius_m: float = 9.5
+    oversize_permit_approved: bool = False
+    stall_lon: float = -118.3287
+    stall_lat: float = 34.0928
+
+    @field_validator(
+        "gvwr_kg",
+        "curb_weight_kg",
+        "payload_kg",
+        "gross_weight_kg",
+        "outer_axle_spacing_ft",
+        "max_axle_load_kg",
+        "bridge_limit_kg",
+        "gvwr_utilization_pct",
+        "length_m",
+        "width_m",
+        "height_m",
+        "wheelbase_m",
+        "front_overhang_m",
+        "min_turning_radius_m",
+        "stall_lon",
+        "stall_lat",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("axle_count", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        return _validate_strict_int(v)
+
+
+class DriverHosShiftSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    driver_id: str = "DRV-01"
+    cdl_class: str = "Class A"
+    driving_hours_today: float = 6.5
+    on_duty_hours_today: float = 10.0
+    off_duty_rest_hours: float = 11.5
+    rolling_7day_hours: float = 46.0
+    relief_driver_assigned: bool = False
+    hos_compliant: bool = True
+
+    @field_validator(
+        "driving_hours_today",
+        "on_duty_hours_today",
+        "off_duty_rest_hours",
+        "rolling_7day_hours",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class BasecampSweptPathSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    basecamp_name: str = "Primary Studio Lot Basecamp"
+    center_lon: float = -118.3287
+    center_lat: float = 34.0928
+    corridor_width_m: float = 9.5
+    overhead_clearance_m: float = 4.6
+    allocated_curb_m: float = 85.0
+    overflow_lot_secured: bool = False
+    design_vehicle_min_turning_radius_m: float = 9.5
+    design_vehicle_width_m: float = 2.55
+    design_vehicle_wheelbase_m: float = 6.2
+    design_vehicle_front_overhang_m: float = 1.4
+    design_vehicle_height_m: float = 3.85
+    outer_swept_radius_m: float = 12.13
+    inner_swept_radius_m: float = 7.20
+    swept_path_width_m: float = 4.93
+    horizontal_clearance_margin_m: float = 4.57
+    vertical_clearance_margin_m: float = 0.75
+    required_curb_m: float = 48.0
+    curb_utilization_pct: float = 56.47
+
+    @field_validator(
+        "center_lon",
+        "center_lat",
+        "corridor_width_m",
+        "overhead_clearance_m",
+        "allocated_curb_m",
+        "design_vehicle_min_turning_radius_m",
+        "design_vehicle_width_m",
+        "design_vehicle_wheelbase_m",
+        "design_vehicle_front_overhang_m",
+        "design_vehicle_height_m",
+        "outer_swept_radius_m",
+        "inner_swept_radius_m",
+        "swept_path_width_m",
+        "horizontal_clearance_margin_m",
+        "vertical_clearance_margin_m",
+        "required_curb_m",
+        "curb_utilization_pct",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class UnitMoveEnergySpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    origin_name: str = "Stage Basecamp Alpha"
+    destination_name: str = "Hero Exterior Set"
+    origin_lon: float = -118.3287
+    origin_lat: float = 34.0928
+    dest_lon: float = -118.2437
+    dest_lat: float = 34.0522
+    distance_km: float = 18.0
+    avg_convoy_speed_kmh: float = 42.0
+    staging_buffer_min: float = 20.0
+    unit_move_total_min: float = 45.71
+    curfew_window_min: float = 90.0
+    hard_curfew_locked: bool = True
+    propulsion: FleetPropulsionEnum = FleetPropulsionEnum.HVO_RENEWABLE_DIESEL
+    fuel_liters_consumed: float = 14.0
+    ev_energy_kwh: float = 42.0
+    grid_carbon_intensity_kg_per_kwh: float = 0.22
+    hybrid_ev_share_pct: float = 45.0
+    tank_or_battery_range_km: float = 260.0
+    range_reserve_pct: float = 93.08
+    fleet_co2e_kg: float = 7.56
+
+    @field_validator(
+        "origin_lon",
+        "origin_lat",
+        "dest_lon",
+        "dest_lat",
+        "distance_km",
+        "avg_convoy_speed_kmh",
+        "staging_buffer_min",
+        "unit_move_total_min",
+        "curfew_window_min",
+        "fuel_liters_consumed",
+        "ev_energy_kwh",
+        "grid_carbon_intensity_kg_per_kwh",
+        "hybrid_ev_share_pct",
+        "tank_or_battery_range_km",
+        "range_reserve_pct",
+        "fleet_co2e_kg",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class SceneTransportationFleetSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    scene_number: int = Field(
+        default=1,
+        ge=1,
+        validation_alias=AliasChoices("scene_number", "scene_index"),
+    )
+    scene_title: str = ""
+    storytelling_mode: str = "A"
+    vehicles: List[FleetVehicleLoadSpec] = Field(default_factory=list)
+    driver_hos: DriverHosShiftSpec = Field(default_factory=DriverHosShiftSpec)
+    basecamp: BasecampSweptPathSpec = Field(default_factory=BasecampSweptPathSpec)
+    unit_move: UnitMoveEnergySpec = Field(default_factory=UnitMoveEnergySpec)
+    max_gvwr_utilization_pct: float = 0.0
+    max_axle_load_kg: float = 0.0
+    min_bridge_margin_kg: float = 0.0
+    clearance_status: TransportClearanceEnum = TransportClearanceEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    remediation_notes: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("scene_number", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        val = _validate_strict_int(v)
+        if val < 1:
+            raise ValueError("scene_number must be >= 1")
+        return val
+
+    @field_validator(
+        "max_gvwr_utilization_pct",
+        "max_axle_load_kg",
+        "min_bridge_margin_kg",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def scene_index(self) -> int:
+        return self.scene_number
+
+
+class MasterTransportationFleetManifest(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    transportation_fleet_token: str = ""
+    project_title: str = ""
+    domain_archetype: str = "tech_hardware"
+    storytelling_mode: str = "A"
+    scenes: List[SceneTransportationFleetSpec] = Field(default_factory=list)
+    total_vehicles: int = 0
+    max_gvwr_utilization_pct: float = 0.0
+    max_driver_on_duty_hours: float = 0.0
+    min_driver_rest_hours: float = 12.0
+    min_horizontal_clearance_m: float = 0.0
+    min_vertical_clearance_m: float = 0.0
+    max_curb_utilization_pct: float = 0.0
+    max_unit_move_min: float = 0.0
+    min_range_reserve_pct: float = 100.0
+    total_fleet_co2e_kg: float = 0.0
+    ev_hvo_fleet_share_pct: float = 0.0
+    cleared: bool = True
+    clearance_status: TransportClearanceEnum = TransportClearanceEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+    summary: str = ""
+
+    @field_validator("total_vehicles", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        val = _validate_strict_int(v)
+        if val < 0:
+            raise ValueError("total_vehicles must be >= 0")
+        return val
+
+    @field_validator(
+        "max_gvwr_utilization_pct",
+        "max_driver_on_duty_hours",
+        "min_driver_rest_hours",
+        "min_horizontal_clearance_m",
+        "min_vertical_clearance_m",
+        "max_curb_utilization_pct",
+        "max_unit_move_min",
+        "min_range_reserve_pct",
+        "total_fleet_co2e_kg",
+        "ev_hvo_fleet_share_pct",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def scene_specs(self) -> List[SceneTransportationFleetSpec]:
+        return self.scenes
+
+    @property
+    def transportation_fleet_cleared(self) -> bool:
+        return self.cleared
+
+
+# ---------------------------------------------------------------------------
+# PM-FEAT-080: Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine
+# ---------------------------------------------------------------------------
+
+class CinemaSensorProfileEnum(str, Enum):
+    ARRI_ALEXA_35_S35 = "arri_alexa_35_s35"
+    SONY_VENICE_2_8K_FF = "sony_venice_2_8k_ff"
+    RED_VRAPTOR_VV_8K = "red_vraptor_vv_8k"
+    ARRI_ALEXA_MINI_LF = "arri_alexa_mini_lf"
+
+
+class NdFiltrationTypeEnum(str, Enum):
+    NONE = "none"
+    CLEAR_OPTICAL_FLAT = "clear_optical_flat"
+    STANDARD_ND = "standard_nd"
+    IRND_TRUE_COLOR = "irnd_true_color"
+    FSND_FULL_SPECTRUM = "fsnd_full_spectrum"
+    ROTAPOLA_IRND = "rotapola_irnd"
+
+
+class ExposureClearanceEnum(str, Enum):
+    CLEARED = "cleared"
+    ADVISORY_HOLD = "advisory_hold"
+    SENSOR_HIGHLIGHT_CLIP_HOLD = "sensor_highlight_clip_hold"
+    IR_POLLUTION_CONTAMINATION_HOLD = "ir_pollution_contamination_hold"
+    DIFFRACTION_SOFTENING_HOLD = "diffraction_softening_hold"
+    LOW_LIGHT_SNR_COLLAPSE_HOLD = "low_light_snr_collapse_hold"
+    PAN_JUDDER_STROBING_HOLD = "pan_judder_strobing_hold"
+
+
+class IncidentPhotometrySpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    incident_lux: float = 1000.0
+    t_stop: float = 2.8
+    ei_iso: float = 800.0
+    fps: float = 24.0
+    shutter_angle_deg: float = 180.0
+    shutter_time_s: float = 0.020833
+    required_lux: float = 117.6
+    effective_lux: float = 125.89
+    delta_ev_stops: float = 0.10
+    ideal_nd_od: float = 0.93
+    sensor_highlight_stops: float = 8.0
+    peak_specular_stops_above_mid: float = 6.5
+    effective_highlight_headroom_stops: float = 7.90
+    highlight_clip_stops: float = 0.0
+    aperture_locked: bool = False
+    nd_slot_available: bool = True
+
+    @field_validator(
+        "incident_lux",
+        "t_stop",
+        "ei_iso",
+        "fps",
+        "shutter_angle_deg",
+        "shutter_time_s",
+        "required_lux",
+        "effective_lux",
+        "delta_ev_stops",
+        "ideal_nd_od",
+        "sensor_highlight_stops",
+        "peak_specular_stops_above_mid",
+        "effective_highlight_headroom_stops",
+        "highlight_clip_stops",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class OpticalNdStackSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    nd_filtration_type: NdFiltrationTypeEnum = NdFiltrationTypeEnum.FSND_FULL_SPECTRUM
+    nd_optical_density: float = 0.9
+    polarizer_optical_density: float = 0.0
+    total_optical_density: float = 0.9
+    ir_cut_filter_present: bool = True
+    filter_tray_size: str = "4x5.65 Panavision"
+    pixel_pitch_um: float = 6.07
+    airy_disk_um: float = 3.758
+    airy_to_pitch_ratio: float = 0.619
+    ir_pollution_risk: bool = False
+
+    @field_validator(
+        "nd_optical_density",
+        "polarizer_optical_density",
+        "total_optical_density",
+        "pixel_pitch_um",
+        "airy_disk_um",
+        "airy_to_pitch_ratio",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class SensorEmvaSnrSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    sensor_profile: CinemaSensorProfileEnum = CinemaSensorProfileEnum.ARRI_ALEXA_35_S35
+    native_base_ei: float = 800.0
+    full_well_capacity_e: float = 48000.0
+    quantum_efficiency: float = 0.65
+    read_noise_e: float = 2.1
+    effective_gain: float = 1.0
+    mid_gray_electrons: float = 5616.0
+    effective_read_noise_e: float = 2.1
+    snr_18_db: float = 37.49
+    dynamic_range_stops: float = 14.48
+
+    @field_validator(
+        "native_base_ei",
+        "full_well_capacity_e",
+        "quantum_efficiency",
+        "read_noise_e",
+        "effective_gain",
+        "mid_gray_electrons",
+        "effective_read_noise_e",
+        "snr_18_db",
+        "dynamic_range_stops",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+
+class PanJudderMotionSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    hfov_deg: float = 44.0
+    sensor_width_px: int = 4608
+    pan_deg_per_sec: float = 4.0
+    critical_pan_period_s: float = 7.0
+    max_safe_pan_deg_per_sec: float = 6.29
+    pan_judder_ratio: float = 0.636
+    motion_blur_px: float = 8.73
+    camera_move_locked: bool = False
+
+    @field_validator(
+        "hfov_deg",
+        "pan_deg_per_sec",
+        "critical_pan_period_s",
+        "max_safe_pan_deg_per_sec",
+        "pan_judder_ratio",
+        "motion_blur_px",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @field_validator("sensor_width_px", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        val = _validate_strict_int(v)
+        if val < 1:
+            raise ValueError("sensor_width_px must be >= 1")
+        return val
+
+
+class SceneCameraExposureSpec(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    scene_number: int = Field(
+        default=1,
+        ge=1,
+        validation_alias=AliasChoices("scene_number", "scene_index"),
+    )
+    scene_title: str = ""
+    storytelling_mode: str = "A"
+    photometry: IncidentPhotometrySpec = Field(default_factory=IncidentPhotometrySpec)
+    nd_stack: OpticalNdStackSpec = Field(default_factory=OpticalNdStackSpec)
+    sensor_snr: SensorEmvaSnrSpec = Field(default_factory=SensorEmvaSnrSpec)
+    pan_motion: PanJudderMotionSpec = Field(default_factory=PanJudderMotionSpec)
+    inter_scene_ev_jump_stops: float = 0.0
+    clearance_status: ExposureClearanceEnum = ExposureClearanceEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    remediation_notes: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+
+    @field_validator("scene_number", mode="before")
+    @classmethod
+    def _validate_ints(cls, v: Any) -> int:
+        val = _validate_strict_int(v)
+        if val < 1:
+            raise ValueError("scene_number must be >= 1")
+        return val
+
+    @field_validator("inter_scene_ev_jump_stops", mode="before")
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def scene_index(self) -> int:
+        return self.scene_number
+
+
+class MasterCameraExposureManifest(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    camera_exposure_token: str = ""
+    project_title: str = ""
+    domain_archetype: str = "tech_hardware"
+    storytelling_mode: str = "A"
+    scenes: List[SceneCameraExposureSpec] = Field(default_factory=list)
+    max_abs_delta_ev: float = 0.0
+    max_highlight_clip_stops: float = 0.0
+    max_inter_scene_ev_jump: float = 0.0
+    max_airy_to_pitch_ratio: float = 0.0
+    min_snr_18_db: float = 40.0
+    min_dynamic_range_stops: float = 15.0
+    max_pan_judder_ratio: float = 0.0
+    max_nd_optical_density: float = 0.0
+    cleared: bool = True
+    clearance_status: ExposureClearanceEnum = ExposureClearanceEnum.CLEARED
+    non_healable_holds: List[str] = Field(default_factory=list)
+    violations: List[str] = Field(default_factory=list)
+    prompt_token: str = ""
+    summary: str = ""
+
+    @field_validator(
+        "max_abs_delta_ev",
+        "max_highlight_clip_stops",
+        "max_inter_scene_ev_jump",
+        "max_airy_to_pitch_ratio",
+        "min_snr_18_db",
+        "min_dynamic_range_stops",
+        "max_pan_judder_ratio",
+        "max_nd_optical_density",
+        mode="before",
+    )
+    @classmethod
+    def _validate_finite_floats(cls, v: Any) -> float:
+        return _validate_strict_finite_float(v)
+
+    @property
+    def scene_specs(self) -> List[SceneCameraExposureSpec]:
+        return self.scenes
+
+    @property
+    def camera_exposure_cleared(self) -> bool:
+        return self.cleared
+
 class ScenePromptSpec(BaseModel):
     """Complete specification for a single 8-10 second video scene."""
     scene_index: int = Field(..., description="1-indexed scene number")
@@ -8756,6 +9349,16 @@ class ScenePromptSpec(BaseModel):
         default=None,
         validation_alias=AliasChoices("ocio_aces_spec", "ocio_pipeline_spec"),
         description="Scene OpenColorIO OCIO v2.4 ACES 2.0 IDT matrix, spectral metamerism & AP1 gamut quantization spec (PM-FEAT-078)"
+    )
+    transportation_fleet_spec: Optional[SceneTransportationFleetSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("transportation_fleet_spec", "transport_fleet_spec", "fleet_spec"),
+        description="Scene production transportation fleet axle/DOT bridge load, FMCSA HOS, basecamp swept-path & unit-move energy spec (PM-FEAT-079)"
+    )
+    camera_exposure_spec: Optional[SceneCameraExposureSpec] = Field(
+        default=None,
+        validation_alias=AliasChoices("camera_exposure_spec", "exposure_photometry_spec", "exposure_spec"),
+        description="Scene camera exposure incident photometry, optical ND/IR-cut stack, EMVA 1288 SNR & pan-judder spec (PM-FEAT-080)"
     )
 
     @model_validator(mode="before")
@@ -9499,6 +10102,38 @@ class ScenePromptSpec(BaseModel):
     def ocio_pipeline_spec(self, value: Optional[SceneOcioAcesSpec]) -> None:
         self.ocio_aces_spec = value
 
+    @property
+    def transport_fleet_spec(self) -> Optional[SceneTransportationFleetSpec]:
+        return self.transportation_fleet_spec
+
+    @transport_fleet_spec.setter
+    def transport_fleet_spec(self, value: Optional[SceneTransportationFleetSpec]) -> None:
+        self.transportation_fleet_spec = value
+
+    @property
+    def fleet_spec(self) -> Optional[SceneTransportationFleetSpec]:
+        return self.transportation_fleet_spec
+
+    @fleet_spec.setter
+    def fleet_spec(self, value: Optional[SceneTransportationFleetSpec]) -> None:
+        self.transportation_fleet_spec = value
+
+    @property
+    def exposure_photometry_spec(self) -> Optional[SceneCameraExposureSpec]:
+        return self.camera_exposure_spec
+
+    @exposure_photometry_spec.setter
+    def exposure_photometry_spec(self, value: Optional[SceneCameraExposureSpec]) -> None:
+        self.camera_exposure_spec = value
+
+    @property
+    def exposure_spec(self) -> Optional[SceneCameraExposureSpec]:
+        return self.camera_exposure_spec
+
+    @exposure_spec.setter
+    def exposure_spec(self, value: Optional[SceneCameraExposureSpec]) -> None:
+        self.camera_exposure_spec = value
+
     def __setattr__(self, name: str, value: Any) -> None:
         if name in ("reframe", "aspect_reframe", "delivery_reframe"):
             super().__setattr__("reframe_spec", value)
@@ -9643,6 +10278,12 @@ class ScenePromptSpec(BaseModel):
             return
         if name == "ocio_pipeline_spec":
             super().__setattr__("ocio_aces_spec", value)
+            return
+        if name in ("transport_fleet_spec", "fleet_spec"):
+            super().__setattr__("transportation_fleet_spec", value)
+            return
+        if name in ("exposure_photometry_spec", "exposure_spec"):
+            super().__setattr__("camera_exposure_spec", value)
             return
         super().__setattr__(name, value)
 
@@ -10156,6 +10797,16 @@ class MasterProductionBible(BaseModel):
         validation_alias=AliasChoices("master_ocio_aces", "ocio_aces_manifest", "ocio_pipeline", "ocio_aces"),
         description="Master OpenColorIO OCIO v2.4 ACES 2.0 Color Pipeline, IDT Matrix, Spectral Metamerism & AP1 Gamut Manifest (PM-FEAT-078)"
     )
+    master_transportation_fleet: Optional[MasterTransportationFleetManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_transportation_fleet", "transportation_fleet_manifest", "master_transport_fleet", "transportation_fleet"),
+        description="Master Production Transportation Fleet Axle/DOT Bridge Weight, FMCSA HOS, Basecamp Swept-Path & Unit-Move Energy Manifest (PM-FEAT-079)"
+    )
+    master_camera_exposure: Optional[MasterCameraExposureManifest] = Field(
+        default=None,
+        validation_alias=AliasChoices("master_camera_exposure", "camera_exposure_manifest", "master_exposure_photometry", "camera_exposure"),
+        description="Master Camera Exposure Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Manifest (PM-FEAT-080)"
+    )
     @field_validator("nano_banana_assets")
     @classmethod
     def validate_reference_ceiling(cls, assets: List[NanoBananaReference]) -> List[NanoBananaReference]:
@@ -10439,6 +11090,12 @@ class MasterProductionBible(BaseModel):
             "ocio_aces_manifest": "master_ocio_aces",
             "ocio_pipeline": "master_ocio_aces",
             "ocio_aces": "master_ocio_aces",
+            "transportation_fleet_manifest": "master_transportation_fleet",
+            "master_transport_fleet": "master_transportation_fleet",
+            "transportation_fleet": "master_transportation_fleet",
+            "camera_exposure_manifest": "master_camera_exposure",
+            "master_exposure_photometry": "master_camera_exposure",
+            "camera_exposure": "master_camera_exposure",
         }
         if name in alias_targets:
             super().__setattr__(alias_targets[name], value)
@@ -11226,6 +11883,54 @@ class MasterProductionBible(BaseModel):
     def ocio_aces(self, value: Optional[MasterOcioAcesManifest]) -> None:
         super().__setattr__("master_ocio_aces", value)
 
+    @property
+    def transportation_fleet_manifest(self) -> Optional[MasterTransportationFleetManifest]:
+        return self.master_transportation_fleet
+
+    @transportation_fleet_manifest.setter
+    def transportation_fleet_manifest(self, value: Optional[MasterTransportationFleetManifest]) -> None:
+        super().__setattr__("master_transportation_fleet", value)
+
+    @property
+    def master_transport_fleet(self) -> Optional[MasterTransportationFleetManifest]:
+        return self.master_transportation_fleet
+
+    @master_transport_fleet.setter
+    def master_transport_fleet(self, value: Optional[MasterTransportationFleetManifest]) -> None:
+        super().__setattr__("master_transportation_fleet", value)
+
+    @property
+    def transportation_fleet(self) -> Optional[MasterTransportationFleetManifest]:
+        return self.master_transportation_fleet
+
+    @transportation_fleet.setter
+    def transportation_fleet(self, value: Optional[MasterTransportationFleetManifest]) -> None:
+        super().__setattr__("master_transportation_fleet", value)
+
+    @property
+    def camera_exposure_manifest(self) -> Optional[MasterCameraExposureManifest]:
+        return self.master_camera_exposure
+
+    @camera_exposure_manifest.setter
+    def camera_exposure_manifest(self, value: Optional[MasterCameraExposureManifest]) -> None:
+        super().__setattr__("master_camera_exposure", value)
+
+    @property
+    def master_exposure_photometry(self) -> Optional[MasterCameraExposureManifest]:
+        return self.master_camera_exposure
+
+    @master_exposure_photometry.setter
+    def master_exposure_photometry(self, value: Optional[MasterCameraExposureManifest]) -> None:
+        super().__setattr__("master_camera_exposure", value)
+
+    @property
+    def camera_exposure(self) -> Optional[MasterCameraExposureManifest]:
+        return self.master_camera_exposure
+
+    @camera_exposure.setter
+    def camera_exposure(self, value: Optional[MasterCameraExposureManifest]) -> None:
+        super().__setattr__("master_camera_exposure", value)
+
 
     @property
     def is_mode_b_continuous(self) -> bool:
@@ -11311,6 +12016,8 @@ class AuditResult(BaseModel):
     content_security_compliant: bool = True
     set_medic_compliant: bool = True
     ocio_aces_compliant: bool = True
+    transportation_fleet_compliant: bool = True
+    camera_exposure_compliant: bool = True
     pii_spi_compliant: bool = True
 
     @property
@@ -11372,6 +12079,12 @@ class AuditResult(BaseModel):
             },
             "ocio_aces_compliant": {
                 "passed": self.ocio_aces_compliant,
+            },
+            "transportation_fleet_compliant": {
+                "passed": self.transportation_fleet_compliant,
+            },
+            "camera_exposure_compliant": {
+                "passed": self.camera_exposure_compliant,
             },
             "pii_spi_compliant": {
                 "passed": self.pii_spi_compliant,
@@ -11565,6 +12278,7 @@ __all__ = [
     "DomainArchetype",
     "CommercialDomain",
     "StorytellingMode",
+    "is_mode_b",
     "RegimeType",
     "SensorFormat",
     "OpticalAberrationProfile",
@@ -12154,6 +12868,26 @@ __all__ = [
     "GamutQuantizationSpec",
     "SceneOcioAcesSpec",
     "MasterOcioAcesManifest",
+    # PM-FEAT-079: Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine
+    "FleetVehicleClassEnum",
+    "FleetPropulsionEnum",
+    "TransportClearanceEnum",
+    "FleetVehicleLoadSpec",
+    "DriverHosShiftSpec",
+    "BasecampSweptPathSpec",
+    "UnitMoveEnergySpec",
+    "SceneTransportationFleetSpec",
+    "MasterTransportationFleetManifest",
+    # PM-FEAT-080: Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine
+    "CinemaSensorProfileEnum",
+    "NdFiltrationTypeEnum",
+    "ExposureClearanceEnum",
+    "IncidentPhotometrySpec",
+    "OpticalNdStackSpec",
+    "SensorEmvaSnrSpec",
+    "PanJudderMotionSpec",
+    "SceneCameraExposureSpec",
+    "MasterCameraExposureManifest",
     "load_bible_from_json",
 ]
 

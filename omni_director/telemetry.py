@@ -354,6 +354,24 @@ SAFE_KEYS = {
     "ocio_min_cv_per_stop",
     "ocio_aces_version",
     "ocio_aces_cleared",
+    # PM-FEAT-079: Transportation, Basecamp Fleet Logistics, DOT HOS & Axle-Load Routing
+    "transportation_fleet_token",
+    "fleet_vehicle_count",
+    "fleet_max_gvwr_util_pct",
+    "fleet_max_hos_drive_hr",
+    "fleet_min_clearance_m",
+    "fleet_max_unit_move_min",
+    "fleet_total_co2e_kg",
+    "transportation_fleet_cleared",
+    # PM-FEAT-080: Camera Exposure, Sensor Photometry, SNR, Mattebox ND & Shutter-Angle Judder
+    "camera_exposure_token",
+    "exposure_max_ev_error",
+    "exposure_min_snr_18_db",
+    "exposure_min_dr_stops",
+    "exposure_max_nd_od",
+    "exposure_max_airy_ratio",
+    "exposure_max_pan_judder",
+    "camera_exposure_cleared",
     # NLE export skip diagnostics metadata
     "nle_export_skipped_details",
 }
@@ -780,6 +798,16 @@ KNOWN_PRODUCTION_ARTIFACTS: tuple[str, ...] = (
     "aces_pipeline_config.ocio",
     "camera_spectral_metamerism_matrix.csv",
     "ocio_color_pipeline_brief.md",
+    # PM-FEAT-079: Transportation, Basecamp Fleet Logistics, DOT HOS & Axle-Load Routing
+    "transportation_fleet_manifest.json",
+    "basecamp_fleet_route.geojson",
+    "fleet_hos_axle_ledger.csv",
+    "transportation_captain_brief.md",
+    # PM-FEAT-080: Camera Exposure, Sensor Photometry, SNR, Mattebox ND & Shutter-Angle Judder
+    "camera_exposure_manifest.json",
+    "sensor_exposure_snr_ledger.csv",
+    "mattebox_filter_pack_order.csv",
+    "dp_exposure_photometry_brief.md",
 )
 
 DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
@@ -814,6 +842,7 @@ DISCOVERABLE_ARTIFACT_EXTENSIONS: frozenset[str] = frozenset({
     ".ics",
     ".bvh",
     ".ocio",
+    ".geojson",
 })
 
 _TELEMETRY_MANIFEST_NAMES: frozenset[str] = frozenset({
@@ -832,6 +861,20 @@ def _is_skippable_artifact(rel_path: Path) -> bool:
     if name.startswith("~$") or name.endswith((".tmp", ".bak", ".swp", "~")) or ".tmp_" in name:
         return True
     return False
+
+
+def _has_symlink_within_root(candidate: Path, root: Path) -> bool:
+    """Returns True if candidate or any intermediate parent directory inside root is a symlink."""
+    try:
+        rel = candidate.relative_to(root)
+    except ValueError:
+        return True
+    cur = root
+    for part in rel.parts:
+        cur = cur / part
+        if cur.is_symlink():
+            return True
+    return candidate.is_symlink()
 
 
 def _is_sensitive_key(key: str) -> bool:
@@ -1027,14 +1070,11 @@ class RuntimeTelemetry(BaseModel):
 
         def _resolve_within_base(candidate: Path) -> Optional[Path]:
             try:
-                if candidate.is_symlink():
-                    resolved = candidate.resolve()
-                    if not resolved.is_relative_to(base_dir):
-                        return None
-                else:
-                    resolved = candidate.resolve()
-                    if not resolved.is_relative_to(base_dir):
-                        return None
+                if _has_symlink_within_root(candidate, out_path):
+                    return None
+                resolved = candidate.resolve()
+                if not resolved.is_relative_to(base_dir):
+                    return None
                 if not resolved.is_file():
                     return None
                 return resolved
@@ -1169,12 +1209,32 @@ def verify_bundle_checksums(output_dir: Union[str, Path]) -> tuple[bool, List[st
             errors.append(f"Mandatory bundle file '{mandatory}' is missing from artifact_checksums manifest.")
 
     for rel_path, expected_hash in checksums.items():
-        p = Path(rel_path)
-        if p.is_absolute() or ".." in p.parts:
+        if not isinstance(rel_path, str) or not rel_path.strip() or "\x00" in rel_path:
             errors.append(f"Path traversal or unsafe artifact path: {rel_path}")
             continue
 
-        artifact_path = (out_path / rel_path).resolve()
+        p = Path(rel_path)
+        if (
+            p.is_absolute()
+            or ".." in p.parts
+            or ".." in rel_path.replace("\\", "/").split("/")
+            or not p.parts
+        ):
+            errors.append(f"Path traversal or unsafe artifact path: {rel_path}")
+            continue
+
+        raw_artifact = out_path / p
+        if _has_symlink_within_root(raw_artifact, out_path):
+            errors.append(
+                f"Tampered bundle artifact rejected: symlink path '{rel_path}' is prohibited"
+            )
+            continue
+
+        try:
+            artifact_path = raw_artifact.resolve()
+        except OSError as exc:
+            errors.append(f"Unable to resolve artifact path '{rel_path}': {exc}")
+            continue
         if not artifact_path.is_relative_to(base_dir):
             errors.append(f"Path traversal or unsafe artifact path: {rel_path}")
             continue

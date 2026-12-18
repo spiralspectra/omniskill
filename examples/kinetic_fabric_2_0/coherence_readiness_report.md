@@ -6,12 +6,12 @@
 - **Coherence Score**: `100.0 / 100.0`
 - **Conflicts / Warnings**: `0` / `0`
 - **Shoot-Day Ready**: `True`
-- **OTIO SHA-256**: `86af94900e4fb6331c376fdf1ebcc8bac161047803e59a263a79510ec33c5da5`
+- **OTIO SHA-256**: `edc0fd5445f1442fc0d3d2be3d2eb6c887b1001210fa32ba971e8e57d3e3c51d`
 
 ## 7-Track OpenTimelineIO Assembly
 | Track | Kind | Clips | Markers | Frames (24fps) |
 |---|---|---|---|---|
-| `V1_Picture_Master` | Video | 4 | 49 | 768 |
+| `V1_Picture_Master` | Video | 4 | 51 | 768 |
 | `V2_VFX_GFX_Overlay` | Video | 4 | 4 | 768 |
 | `A1_Dialogue` | Audio | 0 | 0 | 768 |
 | `A2_Foley_SFX` | Audio | 4 | 0 | 768 |
@@ -19,7 +19,7 @@
 | `A4_Music_Score` | Audio | 4 | 3 | 768 |
 | `A5_Audio_Description` | Audio | 4 | 4 | 768 |
 
-## 37-Pair Cross-Department Coherence Matrix
+## 39-Pair Cross-Department Coherence Matrix
 | Check ID | Pair | Status | Measured | Bound | Remediation |
 |---|---|---|---|---|---|
 | `CHK-01-OPTICS-DOF` | `optics_vs_dof` | `PASS` | 0.0mm / 2.0T | <= 15.0mm / <= 2.0T | None |
@@ -59,3 +59,5 @@
 | `CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA` | `content_security_vs_tpn_crew_video_c2pa` | `PASS` | cleared=True, tpn=100.0, gsd=3.90mm, wm=1.33s, nda=100.0% | content_security_cleared=True, Mode A (TPN>=88.0, GSD>=2.0mm, VMAF<=0.50) / Mode B (TPN>=92.0, GSD>=3.5mm, VMAF<=0.25), WM<=3.0s, NDA=100.0%, no unencrypted proxies | None |
 | `CHK-36-SET-MEDIC-WBGT-NOISE-EMS` | `set_medic_vs_meteo_stage_crew_ems` | `PASS` | cleared=True, wbgt=19.9C, wc=22.5C, dose=6.2%, eta=10.0min | cleared=True, Mode A (WBGT<=28.0C, WC>=-10.0C, Dose<=100%, ETA<=15m) / Mode B (WBGT<=26.0C, WC>=-5.0C, Dose<=80%, ETA<=12m), Peak<=140dBC, AED<=90m, 1:50 medic ratio, ALS on high-risk | None |
 | `CHK-37-OCIO-ACES-METAMERISM-VFX-HDR` | `ocio_aces_vs_lighting_vfx_hdr_village` | `PASS` | cleared=True, cond=1.02, ssi=86.5, tlci=93.5, ap1=0.475, cv=196.6 | cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0 | None |
+| `CHK-38-TRANSPORT-FLEET-HOS-BASECAMP-CARBON` | `transport_fleet_vs_location_crew_carbon` | `PASS` | cleared=True, vehicles=16, gvwr=79.2%, duty=10.2h, curb=47.3%, co2e=34.6kg | cleared=True, Mode A (GVWR<=95%, Drv<=10h, Duty<=13h, Rest>=10.5h, Horiz>=1.0m, Vert>=0.30m, Curb<=95%, Reserve>=25%) / Mode B (GVWR<=90%, Drv<=9h, Duty<=12h, Rest>=11.0h, Horiz>=1.5m, Vert>=0.45m, Curb<=85%, Reserve>=35%) | None |
+| `CHK-39-CAMERA-EXPOSURE-LUX-DOF-OCIO-HDR` | `camera_exposure_vs_lighting_dof_ocio_hdr` | `PASS` | cleared=True, max_ev=0.03, snr=36.8dB, dr=14.3st, airy=0.90x, pan=0.56x | cleared=True, Mode A (|dEV|<=0.50, Clip<=0.50, Airy<=1.80, SNR>=32dB, DR>=12.0, Pan<=1.00) / Mode B (|dEV|<=0.25, Clip<=0.20, Jump<=0.33, Airy<=1.50, SNR>=35dB, DR>=13.5, Pan<=0.85), IR-cut>=OD 1.20 | None |

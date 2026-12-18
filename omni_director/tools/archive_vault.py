@@ -17,7 +17,11 @@ from omni_director.schemas import (
     MasterProductionBible,
     VaultDepartmentEnum,
 )
-from omni_director.telemetry import DISCOVERABLE_ARTIFACT_EXTENSIONS, KNOWN_PRODUCTION_ARTIFACTS
+from omni_director.telemetry import (
+    DISCOVERABLE_ARTIFACT_EXTENSIONS,
+    KNOWN_PRODUCTION_ARTIFACTS,
+    _has_symlink_within_root,
+)
 
 
 def _compute_retention_expiry_map() -> Dict[ArchiveRetentionTierEnum, str]:
@@ -413,6 +417,16 @@ EXACT_ARTIFACT_DEPARTMENT_MAP: Dict[str, VaultDepartmentEnum] = {
     "aces_pipeline_config.ocio": VaultDepartmentEnum.COLOR_VFX_HDR,
     "camera_spectral_metamerism_matrix.csv": VaultDepartmentEnum.COLOR_VFX_HDR,
     "ocio_color_pipeline_brief.md": VaultDepartmentEnum.COLOR_VFX_HDR,
+    # PM-FEAT-079: Transportation, Basecamp Fleet Logistics, DOT HOS & Axle-Load Routing
+    "transportation_fleet_manifest.json": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "basecamp_fleet_route.geojson": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "fleet_hos_axle_ledger.csv": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    "transportation_captain_brief.md": VaultDepartmentEnum.LEGAL_SAFETY_QC,
+    # PM-FEAT-080: Camera Exposure, Sensor Photometry, SNR, Mattebox ND & Shutter-Angle Judder
+    "camera_exposure_manifest.json": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "sensor_exposure_snr_ledger.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "mattebox_filter_pack_order.csv": VaultDepartmentEnum.CAMERA_OPTICS_VP,
+    "dp_exposure_photometry_brief.md": VaultDepartmentEnum.CAMERA_OPTICS_VP,
 }
 
 _EXACT_ARTIFACT_DEPARTMENT_LOWER: Dict[str, VaultDepartmentEnum] = {
@@ -463,6 +477,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "high_speed_tabletop", "phantom_ram_", "tabletop_high_speed",
             "video_village_", "sdi_st2110_", "dit_signal_topology",
             "grip_crane_", "dolly_stabilizer_", "key_grip_crane_", "construction_coordinator_",
+            "camera_exposure_", "sensor_exposure_", "mattebox_filter_", "dp_exposure_",
         )
     ):
         if "ad_script" in name or "foley" in name:
@@ -510,6 +525,7 @@ def classify_artifact_department(filename: Union[str, Path]) -> VaultDepartmentE
             "crane_boom_", "set_construction_", "scenic_platform_", "nfpa701_",
             "content_security_", "tpn_access_", "forensic_watermark_",
             "set_medic_", "wbgt_noise_", "ems_trauma_",
+            "transportation_fleet_", "basecamp_fleet_", "fleet_hos_", "transportation_captain_", ".geojson",
         )
     ):
         return VaultDepartmentEnum.LEGAL_SAFETY_QC
@@ -590,6 +606,7 @@ def _guess_mime_type(filename: Union[str, Path]) -> str:
         ".ics": "text/calendar",
         ".bvh": "text/plain",
         ".ocio": "text/plain",
+        ".geojson": "application/geo+json",
     }
     if ext in custom:
         return custom[ext]
@@ -646,6 +663,8 @@ def compile_archive_vault_manifest(
         disk_files: List[Tuple[str, Path]] = []
         if out_path.is_dir():
             for p in sorted(out_path.rglob("*"), key=lambda item: item.relative_to(out_path).as_posix()):
+                if _has_symlink_within_root(p, out_path):
+                    continue
                 try:
                     resolved = p.resolve()
                 except OSError:

@@ -589,6 +589,8 @@ def synthesize_custom_bible(
         "master_content_security",
         "master_set_medic",
         "master_ocio_aces",
+        "master_transportation_fleet",
+        "master_camera_exposure",
         "master_post_schedule_cpm",
         "master_otio_coherence",
     ):
@@ -636,6 +638,8 @@ def synthesize_custom_bible(
             "content_security_spec",
             "set_medic_spec",
             "ocio_aces_spec",
+            "transportation_fleet_spec",
+            "camera_exposure_spec",
             "post_finishing_spec",
             "otio_sync_token",
         ):
@@ -2219,6 +2223,57 @@ def _backfill_production_specs(
         and bool(getattr(bible.master_ocio_aces, "scenes", None))
     )
 
+    # PM-FEAT-079 & PM-FEAT-080: Production Transportation Fleet + Camera Exposure & Photometry Backfill
+    _tf_pre = getattr(bible, "master_transportation_fleet", None)
+    _tf_missing_pre = (
+        _tf_pre is None
+        or not getattr(_tf_pre, "scenes", None)
+        or any(getattr(sc, "transportation_fleet_spec", None) is None for sc in (getattr(bible, "scenes", None) or []))
+    )
+    _ce_pre = getattr(bible, "master_camera_exposure", None)
+    _ce_missing_pre = (
+        _ce_pre is None
+        or not getattr(_ce_pre, "scenes", None)
+        or any(getattr(sc, "camera_exposure_spec", None) is None for sc in (getattr(bible, "scenes", None) or []))
+    )
+    if _tf_missing_pre or _ce_missing_pre:
+        if _tf_pre is None or not getattr(_tf_pre, "scenes", None):
+            bible.master_transportation_fleet = None
+        if _ce_pre is None or not getattr(_ce_pre, "scenes", None):
+            bible.master_camera_exposure = None
+        from omni_director.presets import hydrate_transportation_fleet_and_camera_exposure_specs
+
+        hydrate_transportation_fleet_and_camera_exposure_specs(bible, force=False)
+    _cur_tf = getattr(bible, "master_transportation_fleet", None)
+    if _cur_tf is not None:
+        tf_specs = list(getattr(_cur_tf, "scenes", None) or [])
+        tf_by_sc = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in tf_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "transportation_fleet_spec", None):
+                matched_tf = tf_by_sc.get(sc_num) or (tf_specs[idx - 1] if len(tf_specs) >= idx else None)
+                if matched_tf is not None:
+                    sc.transportation_fleet_spec = matched_tf.model_copy(deep=True)
+    _cur_ce = getattr(bible, "master_camera_exposure", None)
+    if _cur_ce is not None:
+        ce_specs = list(getattr(_cur_ce, "scenes", None) or [])
+        ce_by_sc = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in ce_specs}
+        for idx, sc in enumerate(bible.scenes, 1):
+            sc_num = int(getattr(sc, "scene_index", idx) or idx)
+            if not getattr(sc, "camera_exposure_spec", None):
+                matched_ce = ce_by_sc.get(sc_num) or (ce_specs[idx - 1] if len(ce_specs) >= idx else None)
+                if matched_ce is not None:
+                    sc.camera_exposure_spec = matched_ce.model_copy(deep=True)
+    _transport_or_exposure_hydrated = (
+        _tf_missing_pre
+        and getattr(bible, "master_transportation_fleet", None) is not None
+        and bool(getattr(bible.master_transportation_fleet, "scenes", None))
+    ) or (
+        _ce_missing_pre
+        and getattr(bible, "master_camera_exposure", None) is not None
+        and bool(getattr(bible.master_camera_exposure, "scenes", None))
+    )
+
     # PM-FEAT-040: RFC 8493 BagIt Archive Vault (hydrated AFTER PM-FEAT-049..074)
     av_prof_fn = getattr(_presets_mod, "get_domain_archive_vault_profile", None)
     hydrate_cs_av_fn = getattr(_presets_mod, "hydrate_color_scopes_and_archive_vault_specs", None)
@@ -2262,6 +2317,7 @@ def _backfill_production_specs(
         or _grip_or_scenic_hydrated
         or _sound_or_security_hydrated
         or _medic_or_ocio_hydrated
+        or _transport_or_exposure_hydrated
     ):
         otio_ran = True
         otio_fn = getattr(_presets_mod, "get_domain_otio_coherence_spec", None)
@@ -3179,6 +3235,42 @@ class ScenePromptAgent(BaseAgent):
                 post_token = _format_post_schedule_token_safe(scene, bible)
                 if post_token:
                     scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {post_token}."
+
+            # Inject PM-FEAT-079 [TRANSPORT_FLEET: ...] & PM-FEAT-080 [CAMERA_EXPOSURE: ...] blocks before audit
+            # (PromptAuditorAgent / heal_omni_scene_prompt / compile_clean_omni_prompt strip them cleanly before inference)
+            master_tf = getattr(bible, "master_transportation_fleet", None)
+            tf_spec = getattr(scene, "transportation_fleet_spec", None)
+            if tf_spec is None and master_tf is not None:
+                for sc_tf in (getattr(master_tf, "scenes", None) or []):
+                    if int(getattr(sc_tf, "scene_number", 0) or 0) == int(scene.scene_index):
+                        tf_spec = sc_tf.model_copy(deep=True)
+                        scene.transportation_fleet_spec = tf_spec
+                        break
+            if (master_tf is not None or tf_spec is not None) and not re.search(
+                r"\[TRANSPORT[-_ ]FLEET(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                from omni_director.tools.transportation_fleet import format_transportation_fleet_prompt_block
+
+                tf_token = format_transportation_fleet_prompt_block(tf_spec or master_tf)
+                if tf_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {tf_token}."
+
+            master_ce = getattr(bible, "master_camera_exposure", None)
+            ce_spec = getattr(scene, "camera_exposure_spec", None)
+            if ce_spec is None and master_ce is not None:
+                for sc_ce in (getattr(master_ce, "scenes", None) or []):
+                    if int(getattr(sc_ce, "scene_number", 0) or 0) == int(scene.scene_index):
+                        ce_spec = sc_ce.model_copy(deep=True)
+                        scene.camera_exposure_spec = ce_spec
+                        break
+            if (master_ce is not None or ce_spec is not None) and not re.search(
+                r"\[CAMERA[-_ ]EXPOSURE(?:[-_ ]MASTER)?:?", scene.omni_prose_prompt, re.IGNORECASE
+            ):
+                from omni_director.tools.camera_exposure_photometry import format_camera_exposure_prompt_block
+
+                ce_token = format_camera_exposure_prompt_block(ce_spec or master_ce)
+                if ce_token:
+                    scene.omni_prose_prompt = scene.omni_prose_prompt.rstrip() + f" {ce_token}."
         return context
 
 
@@ -3588,6 +3680,10 @@ class PromptAuditorAgent(BaseAgent):
             ad_spec = getattr(scene, "accessibility_spec", None)
             if ad_spec and not getattr(ad_spec, "cvaa_compliant", True):
                 ad_compliance_fail = True
+            set_medic_compliance_fail = not getattr(result, "set_medic_compliant", True)
+            ocio_aces_compliance_fail = not getattr(result, "ocio_aces_compliant", True)
+            transport_fleet_compliance_fail = not getattr(result, "transportation_fleet_compliant", True)
+            camera_exposure_compliance_fail = not getattr(result, "camera_exposure_compliant", True)
 
             if (
                 not result.passed
@@ -3664,6 +3760,10 @@ class PromptAuditorAgent(BaseAgent):
                 or post_compliance_fail
                 or s3d_compliance_fail
                 or ad_compliance_fail
+                or set_medic_compliance_fail
+                or ocio_aces_compliance_fail
+                or transport_fleet_compliance_fail
+                or camera_exposure_compliance_fail
             ):
                 logger.info(f"[{self.name}] Attempting self-healing for scene {scene.scene_index}...")
                 healed_target, result = heal_omni_scene_prompt(
@@ -5217,6 +5317,97 @@ class DirectorPipeline:
             else bool(oc_tel.get("ocio_aces_cleared", False))
         )
 
+        # PM-FEAT-079: Production Transportation Fleet Telemetry Metrics
+        tf_manifest = getattr(bible, "master_transportation_fleet", None)
+        tf_tel: Dict[str, Any] = {}
+        if tf_manifest is not None:
+            try:
+                from omni_director.tools.transportation_fleet import get_transportation_fleet_telemetry_metrics
+                tf_tel = get_transportation_fleet_telemetry_metrics(tf_manifest) or {}
+            except Exception:
+                pass
+        transportation_fleet_token = (
+            str(tf_tel.get("transportation_fleet_token") or getattr(tf_manifest, "transportation_fleet_token", "") or "").strip()
+            if tf_manifest
+            else ""
+        )
+        fleet_vehicle_count = int(getattr(tf_manifest, "total_vehicles", 0) or 0) if tf_manifest else 0
+        fleet_max_gvwr_util_pct, _ok_tf_gvwr = (
+            _tel_finite_float(tf_manifest, "max_gvwr_utilization_pct", 2, 999.0) if tf_manifest else (0.0, False)
+        )
+        _tf_drv_vals = [
+            float(getattr(getattr(s, "driver_hos", None), "driving_hours_today", 0.0))
+            for s in list(getattr(tf_manifest, "scenes", None) or [])
+            if getattr(s, "driver_hos", None) is not None
+            and isinstance(getattr(getattr(s, "driver_hos", None), "driving_hours_today", None), (int, float))
+            and not isinstance(getattr(getattr(s, "driver_hos", None), "driving_hours_today", None), bool)
+            and math.isfinite(float(getattr(getattr(s, "driver_hos", None), "driving_hours_today", 0.0)))
+        ]
+        fleet_max_hos_drive_hr = round(max(_tf_drv_vals, default=0.0), 2) if tf_manifest else 0.0
+        _tf_min_h, _ok_tf_h = _tel_finite_float(tf_manifest, "min_horizontal_clearance_m", 3, -99.0) if tf_manifest else (0.0, False)
+        _tf_min_v, _ok_tf_v = _tel_finite_float(tf_manifest, "min_vertical_clearance_m", 3, -99.0) if tf_manifest else (0.0, False)
+        fleet_min_clearance_m = round(min(_tf_min_h, _tf_min_v), 3) if (tf_manifest and _ok_tf_h and _ok_tf_v) else 0.0
+        fleet_max_unit_move_min, _ok_tf_mv = (
+            _tel_finite_float(tf_manifest, "max_unit_move_min", 2, 9999.0) if tf_manifest else (0.0, False)
+        )
+        fleet_total_co2e_kg, _ok_tf_co2 = (
+            _tel_finite_float(tf_manifest, "total_fleet_co2e_kg", 2, 0.0) if tf_manifest else (0.0, False)
+        )
+        transportation_fleet_cleared = (
+            bool(getattr(tf_manifest, "cleared", False))
+            and _ok_tf_gvwr
+            and _ok_tf_h
+            and _ok_tf_v
+            and _ok_tf_mv
+            and _ok_tf_co2
+            if tf_manifest
+            else bool(tf_tel.get("transportation_fleet_cleared", False))
+        )
+
+        # PM-FEAT-080: Camera Exposure, Incident Photometry & EMVA 1288 SNR Telemetry Metrics
+        ce_manifest = getattr(bible, "master_camera_exposure", None)
+        ce_tel: Dict[str, Any] = {}
+        if ce_manifest is not None:
+            try:
+                from omni_director.tools.camera_exposure_photometry import get_camera_exposure_telemetry_metrics
+                ce_tel = get_camera_exposure_telemetry_metrics(ce_manifest) or {}
+            except Exception:
+                pass
+        camera_exposure_token = (
+            str(ce_tel.get("camera_exposure_token") or getattr(ce_manifest, "camera_exposure_token", "") or "").strip()
+            if ce_manifest
+            else ""
+        )
+        exposure_max_ev_error, _ok_ce_ev = (
+            _tel_finite_float(ce_manifest, "max_abs_delta_ev", 3, 99.0) if ce_manifest else (0.0, False)
+        )
+        exposure_min_snr_18_db, _ok_ce_snr = (
+            _tel_finite_float(ce_manifest, "min_snr_18_db", 2, 0.0) if ce_manifest else (0.0, False)
+        )
+        exposure_min_dr_stops, _ok_ce_dr = (
+            _tel_finite_float(ce_manifest, "min_dynamic_range_stops", 2, 0.0) if ce_manifest else (0.0, False)
+        )
+        exposure_max_nd_od, _ok_ce_nd = (
+            _tel_finite_float(ce_manifest, "max_nd_optical_density", 2, 0.0) if ce_manifest else (0.0, False)
+        )
+        exposure_max_airy_ratio, _ok_ce_airy = (
+            _tel_finite_float(ce_manifest, "max_airy_to_pitch_ratio", 3, 99.0) if ce_manifest else (0.0, False)
+        )
+        exposure_max_pan_judder, _ok_ce_pan = (
+            _tel_finite_float(ce_manifest, "max_pan_judder_ratio", 3, 99.0) if ce_manifest else (0.0, False)
+        )
+        camera_exposure_cleared = (
+            bool(getattr(ce_manifest, "cleared", False))
+            and _ok_ce_ev
+            and _ok_ce_snr
+            and _ok_ce_dr
+            and _ok_ce_nd
+            and _ok_ce_airy
+            and _ok_ce_pan
+            if ce_manifest
+            else bool(ce_tel.get("camera_exposure_cleared", False))
+        )
+
         metrics = {
             "estimated_total_compute_usd": est_compute_usd,
             "render_budget_ceiling_usd": budget_ceiling_usd,
@@ -5474,6 +5665,22 @@ class DirectorPipeline:
             "ocio_min_cv_per_stop": ocio_min_cv_per_stop,
             "ocio_aces_version": ocio_aces_version,
             "ocio_aces_cleared": ocio_aces_cleared,
+            "transportation_fleet_token": transportation_fleet_token,
+            "fleet_vehicle_count": fleet_vehicle_count,
+            "fleet_max_gvwr_util_pct": fleet_max_gvwr_util_pct,
+            "fleet_max_hos_drive_hr": fleet_max_hos_drive_hr,
+            "fleet_min_clearance_m": fleet_min_clearance_m,
+            "fleet_max_unit_move_min": fleet_max_unit_move_min,
+            "fleet_total_co2e_kg": fleet_total_co2e_kg,
+            "transportation_fleet_cleared": transportation_fleet_cleared,
+            "camera_exposure_token": camera_exposure_token,
+            "exposure_max_ev_error": exposure_max_ev_error,
+            "exposure_min_snr_18_db": exposure_min_snr_18_db,
+            "exposure_min_dr_stops": exposure_min_dr_stops,
+            "exposure_max_nd_od": exposure_max_nd_od,
+            "exposure_max_airy_ratio": exposure_max_airy_ratio,
+            "exposure_max_pan_judder": exposure_max_pan_judder,
+            "camera_exposure_cleared": camera_exposure_cleared,
         }
         telemetry.metadata.update(metrics)
         telemetry.audit_summary.update(metrics)

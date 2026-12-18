@@ -1,6 +1,6 @@
 # Product Council Audit Report: SEPHORA: London Pulse (Midnight Velvet)
 
-**Version**: 2.39.0 | **Timestamp**: `2026-12-17T10:40:24.287019+00:00`
+**Version**: 2.40.0 | **Timestamp**: `2026-12-18T14:07:36.572285+00:00`
 **Overall Score**: **`100.0 / 100.0`** | **Status**: **PASSED**
 **Critical Findings**: 0
 
@@ -8,10 +8,10 @@
 
 | Persona | Role | Score (/25) | Findings Count | Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 122 | FDE review completed with score 25.0/25.0. 122 findings. |
-| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 102 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
-| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 72 | Strategist review completed with score 25.0/25.0 (Domain: luxury_fashion). |
-| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 143 | UX Designer review completed with score 25.0/25.0. |
+| `council-fde` | Forward Deployed Engineer (Schema & Delivery) | **25.0** | 126 | FDE review completed with score 25.0/25.0. 126 findings. |
+| `council-agent-engineer` | Agent Engineer (7-Point Prompts & Models) | **25.0** | 106 | Agent Engineer review completed with score 25.0/25.0 (Prompt Audit avg: 100.0%). |
+| `council-strategist` | Creative Strategist (Domain & Invariants) | **25.0** | 74 | Strategist review completed with score 25.0/25.0 (Domain: luxury_fashion). |
+| `council-ux-designer` | UX & Visual Continuity (ViewBox & Safe Guides) | **25.0** | 149 | UX Designer review completed with score 25.0/25.0. |
 
 ## Findings & Action Items
 
@@ -83,6 +83,8 @@
 - [INFO] **content_security_delivery**: MPA TPN Content Security & Sightline deliverables verified on disk: content_security_tpn_manifest.json, tpn_access_nda_seal_ledger.csv, forensic_watermark_sightline_audit.csv, mpa_tpn_security_brief.md.
 - [INFO] **set_medic_delivery**: Set Medic & Occupational Physiology deliverables verified on disk: set_medic_health_manifest.json, wbgt_noise_dosimetry_ledger.csv, ems_trauma_response_plan.csv, set_medic_emergency_brief.md.
 - [INFO] **ocio_aces_delivery**: OpenColorIO OCIO v2.4 ACES 2.0 deliverables verified on disk: ocio_aces_pipeline_manifest.json, aces_pipeline_config.ocio, camera_spectral_metamerism_matrix.csv, ocio_color_pipeline_brief.md.
+- [INFO] **transportation_fleet_delivery**: Production Transportation Fleet & RFC 7946 GeoJSON deliverables verified on disk: transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, transportation_captain_brief.md.
+- [INFO] **camera_exposure_delivery**: Camera Exposure & EMVA 1288 Photometry deliverables verified on disk: camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, dp_exposure_photometry_brief.md.
 - [INFO] **continuity_blocking_schema**: MasterContinuityBlockingSpec verified (4 scenes, continuity_passed=True).
 - [INFO] **client_review_schema**: MasterClientReviewSpec verified (4 scenes, ready_for_live_render=True).
 - [INFO] **c2pa_provenance_schema**: MasterC2paProvenanceSpec verified (C2PA v2.1, 4 scenes, manifest_signed=True).
@@ -94,14 +96,14 @@
 - [INFO] **wardrobe_prop_schema**: MasterWardrobePropBible verified (4 scenes, looks=2, hero_props=1, pull_list_ready=True).
 - [INFO] **render_economics_schema**: MasterRenderEconomicsManifest verified (4 2026 model rates, dry_run_billable_usd=$0.00, takes=8).
 - [INFO] **motion_graphics_schema**: MasterMotionGraphicsManifest verified (4 cues, max_wpm=107.1, all_safe_zones_cleared=True, legal_supers_compliant=True).
-- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=7ff1c9b176de..., coherence_score=100.0, shoot_day_ready=True).
+- [INFO] **otio_coherence_schema**: MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=1bb94607920d..., coherence_score=100.0, shoot_day_ready=True).
 - [INFO] **video_model_matrix_compliance**: Video model verified as gemini-omni-1.1-flash-preview.
 - [INFO] **render_jobs_schema**: MasterRenderJobManifest verified (4 job(s), 2026 Model Matrix compliant, overall_qa_score=94.1, assembly_ready=True).
 - [INFO] **pitch_treatment_schema**: MasterPitchTreatmentSpec verified (id=pt-615b858d55, 12 board(s), domain=luxury_fashion).
 - [INFO] **imf_dcp_schema**: MasterImfDcpManifest verified (pkg=imf-pkg-bc87dec65773, assets=14 with 64-char SHA-256 digests, cpls=10).
 - [INFO] **voice_ducking_schema**: MasterVoiceDuckingManifest verified (roster=3, scene_profiles=4, monotonic_keyframes=16).
 - [INFO] **color_scopes_schema**: MasterColorScopesManifest verified (id=scopes-70d659dc, scene_scopes=4, mean_dE2000=2.63).
-- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-8552f99a, oxum=1041101.298, entries=298 across 6 departments).
+- [INFO] **archive_vault_schema**: MasterArchiveVaultManifest verified (bag_id=bag-64338d5f, oxum=1069864.306, entries=306 across 6 departments).
 - [INFO] **location_scout_schema**: MasterLocationScoutManifest verified (location=Midnight Soho to SEPHORA Flagship, solar_points=15, peak=121.9kW, gen=175.3kVA, feasible=True).
 - [INFO] **usd_stage_schema**: MasterUsdStageManifest verified (up_axis=Y, prims=49, min_clearance=1.26m, spatial_gate_passed=True).
 - [INFO] **vfx_matchmove_schema**: MasterMatchmoveManifest verified (scene_solves=4, rmse_px=0.271, solve_passed=True).
@@ -138,6 +140,8 @@
 - [INFO] **content_security_schema**: MasterContentSecurityManifest verified (score=100.0%, gsd=2.8mm, wm=1.33s, nda=100.0%, cleared=True).
 - [INFO] **set_medic_schema**: MasterSetMedicManifest verified (wbgt=16.4C, wc=21.0C, dose=7.9%, eta=9.0m, cleared=True).
 - [INFO] **ocio_aces_schema**: MasterOcioAcesManifest verified (cond=1.02, ssi=90.0, tlci=96.0, ap1=0.313, cv=196.6, cleared=True).
+- [INFO] **transportation_fleet_schema**: MasterTransportationFleetManifest verified (veh=16, gvwr=75.2%, duty=9.5h, curb=53.1%, co2=11.5kg, cleared=True).
+- [INFO] **camera_exposure_schema**: MasterCameraExposureManifest verified (dEV=0.010, snr=38.0dB, dr=14.6st, airy=0.33x, pan=0.49x, cleared=True).
 
 ### COUNCIL-AGENT-ENGINEER
 - [INFO] **rig_schema_validation**: MocoRigSpec (6-DOF kinematics) and LightingRigSpec (photometric studio) schemas and prompt auditor tokens validated.
@@ -165,7 +169,7 @@
 - [INFO] **imf_dcp_schema_compliance**: SMPTE IMF & DCI DCP contract verified (bitrate=250.0 Mbps <= 250.0 Mbps, assets=14, cpls=10).
 - [INFO] **voice_ducking_schema_compliance**: Voice Casting & Sidechain Ducking contract verified (lip_sync_pass_rate=100.0% >= 90%, snr_min=6.0 dB >= 6.0 dB, WPS <= 2.5).
 - [INFO] **color_scopes_schema_compliance**: Colorist Scopes contract verified (dE2000 ceiling=2.00, EV jump ceiling=0.50 stops, mean_dE2000=2.63).
-- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-8552f99a, oxum=1041101.298, artifacts=298).
+- [INFO] **archive_vault_schema_compliance**: RFC 8493 Archive Vault contract verified (bag=bag-64338d5f, oxum=1069864.306, artifacts=306).
 - [INFO] **location_scout_schema_compliance**: Location Scout contract verified (location=Midnight Soho to SEPHORA Flagship, solar_points=15, peak=121.9kW, gen=175.3kVA, max_dBA=44.1<=48.0).
 - [INFO] **usd_stage_schema_compliance**: ASWF OpenUSD Stage contract verified (prims=49, min_clearance=1.26m, spatial_gate_passed=True, violations=0).
 - [INFO] **vfx_matchmove_schema_compliance**: VFX Matchmove contract verified (scenes=4, rmse_px=0.271, solve_passed=True).
@@ -210,6 +214,8 @@
 - [INFO] **content_security_schema_compliance**: MasterContentSecurityManifest verified (scenes=4, score=100.0%, gsd=2.8mm, wm=1.33s, nda=100.0%).
 - [INFO] **set_medic_schema_compliance**: MasterSetMedicManifest raw-physics verified (scenes=4, wbgt=16.4C, wc=21.0C, dose=7.9%, eta=9.0m).
 - [INFO] **ocio_aces_schema_compliance**: MasterOcioAcesManifest raw-physics verified (scenes=4, cond=1.02, ssi=90.0, tlci=96.0, ap1=0.313, cv=196.6).
+- [INFO] **transportation_fleet_schema_compliance**: MasterTransportationFleetManifest raw-physics verified (scenes=4, veh=16, gvwr=75.2%, duty=9.5h, curb=53.1%, co2=11.5kg).
+- [INFO] **camera_exposure_schema_compliance**: MasterCameraExposureManifest raw-physics verified (scenes=4, dEV=0.010, snr=38.0dB, dr=14.6st, airy=0.33x, pan=0.49x).
 - [INFO] **otio_chk22_storyboard_layers_coherence**: OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.
 - [INFO] **otio_chk23_post_schedule_cpm_coherence**: OTIO CHK-23-POST-CPM-FINISHING-AIRDATE coherence check passed.
 - [INFO] **otio_chk28_rf_spectrum_coherence**: OTIO CHK-28-RF-SPECTRUM-COMMS-GENLOCK coherence check passed.
@@ -220,8 +226,10 @@
 - [INFO] **otio_chk33_set_construction_coherence**: OTIO CHK-33-SCENIC-HVAC-POWER-SAFETY coherence check passed.
 - [INFO] **otio_chk34_production_sound_coherence**: OTIO CHK-34-PRODUCTION-SOUND-ACOUSTICS-HVAC-RF coherence check passed.
 - [INFO] **otio_chk35_content_security_coherence**: OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA coherence check passed.
-- [INFO] **otio_chk36_set_medic_coherence**: OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (37-check OTIO matrix).
-- [INFO] **otio_chk37_ocio_aces_coherence**: OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (37-check OTIO matrix).
+- [INFO] **otio_chk36_set_medic_coherence**: OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (39-check OTIO matrix).
+- [INFO] **otio_chk37_ocio_aces_coherence**: OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (39-check OTIO matrix).
+- [INFO] **otio_chk38_transportation_fleet_coherence**: OTIO CHK-38 Transportation Fleet coherence check passed (39-check OTIO matrix).
+- [INFO] **otio_chk39_camera_exposure_coherence**: OTIO CHK-39 Camera Exposure Photometry coherence check passed (39-check OTIO matrix).
 - [INFO] **audit_report_continuity_and_review_compliance**: Bundle audit_reports verified continuity_blocking_compliant=True and review_gate_compliant=True across 4 scene(s).
 - [INFO] **audit_report_c2pa_and_safety_compliance**: Bundle audit_reports verified c2pa_provenance_compliant=True and safety_risk_compliant=True across 4 scene(s).
 - [INFO] **audit_report_localization_and_spotting_compliance**: Bundle audit_reports verified localization_adr_compliant=True and spotting_sync_compliant=True across 4 scene(s).
@@ -315,6 +323,8 @@
 - [INFO] **domain_content_security_calibration**: MPA TPN Content Security & Sightline calibrated for 'luxury_fashion' (score=100.0%, gsd=2.8mm, wm=1.33s, nda=100.0%, cleared=True).
 - [INFO] **domain_set_medic_calibration**: Set Medic & Occupational Physiology calibrated for 'luxury_fashion' (Mode A, wbgt=16.4C, wc=21.0C, dose=7.9%, eta=9.0m, cleared=True).
 - [INFO] **domain_ocio_aces_calibration**: OpenColorIO OCIO v2.4 ACES 2.0 calibrated for 'luxury_fashion' (Mode A, cond=1.02, ssi=90.0, tlci=96.0, ap1=0.313, cv=196.6, cleared=True).
+- [INFO] **domain_transportation_fleet_calibration**: Production Transportation Fleet calibrated for 'luxury_fashion' (Mode A, veh=16, gvwr=75.2%, duty=9.5h, curb=53.1%, co2=11.5kg, cleared=True).
+- [INFO] **domain_camera_exposure_calibration**: Camera Exposure & EMVA 1288 Photometry calibrated for 'luxury_fashion' (Mode A, dEV=0.010, snr=38.0dB, dr=14.6st, airy=0.33x, pan=0.49x, cleared=True).
 - [INFO] **domain_cross_alignment**: Domain cross-alignment verified: explicit domain_archetype 'luxury_fashion' matches strategic brief classification.
 
 ### COUNCIL-UX-DESIGNER
@@ -341,7 +351,7 @@
 - [INFO] **animatic_spotting_hud**: Editorial Spotting & Beat-Grid HUD verified (#btn-spotting-animatic / #animatic-spotting-hud / #spotting-timeline-svg [J]).
 - [INFO] **animatic_s3d_hud**: S3D & Spatial Video HUD verified (#btn-s3d-animatic / #modal-s3d-stereography / hotkey ']').
 - [INFO] **animatic_accessibility_ad_hud**: Accessibility AD HUD verified (#btn-ad-animatic / #modal-accessibility-ad / #ad-scrubber-ribbon / hotkey '[').
-- [INFO] **animatic_command_palette_hud**: Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/').
+- [INFO] **animatic_command_palette_hud**: Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/' (77 unique commands)).
 - [INFO] **animatic_art_wardrobe_hud**: Art & Wardrobe Continuity Locker HUD verified (#btn-art-dept-animatic / #modal-art-wardrobe-continuity / hotkey '\').
 - [INFO] **animatic_render_economics_hud**: Compute Economics & Take-Variant Inspector HUD verified (#btn-economics-animatic / #modal-render-economics / hotkey ';').
 - [INFO] **animatic_motion_graphics_hud**: Motion Graphics, Supers & End-Card Studio HUD verified (#btn-motion-gfx-animatic / #modal-motion-graphics-studio / Command Palette '/' / hotkey '=').
@@ -388,6 +398,8 @@
 - [INFO] **animatic_content_security_tpn_hud**: MPA TPN Content Security & Sightline HUD verified (#modal-content-security-tpn WCAG dialog / #content-security-tpn-svg / [Alt+Shift+F2]).
 - [INFO] **animatic_set_medic_health_hud**: Set Medic & Occupational Physiology HUD verified (#modal-set-medic-health WCAG dialog / #set-medic-physiology-svg / #btn-set-medic-animatic / 'setmedichealth' / [Alt+Shift+F3]).
 - [INFO] **animatic_ocio_aces_pipeline_hud**: OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD verified (#modal-ocio-aces-pipeline WCAG dialog / #ocio-aces-gamut-svg / #btn-ocio-aces-animatic / 'ocioacespipeline' / [Alt+Shift+F4]).
+- [INFO] **animatic_transportation_fleet_hud**: Production Transportation Fleet HUD verified (#modal-transportation-fleet WCAG dialog / #transportation-fleet-svg / #btn-transportation-fleet-animatic / 'transportationfleet' / [Alt+Shift+F5]).
+- [INFO] **animatic_camera_exposure_hud**: Camera Exposure & EMVA 1288 Photometry HUD verified (#modal-camera-exposure-photometry WCAG dialog / #camera-exposure-snr-svg / #btn-camera-exposure-animatic / 'cameraexposurephotometry' / [Alt+Shift+F6]).
 - [INFO] **animatic_hotkey_registry**: window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.
 - [INFO] **animatic_cross_cutting_badges_palette**: Cross-cutting .dept-status-badge pills and [?] Palette discoverability hint verified in compiled animatic.
 - [INFO] **animatic_register_hud_modal**: Cross-cutting registerHudModal registry verified in compiled animatic.
@@ -423,11 +435,13 @@
 - [INFO] **animatic_hotkeys_grip_crane_set_construction**: Precision Grip, Technocrane & Stabilized Head HUD [Shift+F10], Scenic Construction, NFPA 701 & Stage HVAC HUD [Shift+F1] global keyboard hotkeys verified (v237).
 - [INFO] **animatic_hotkeys_sound_security**: Production Sound Mixing & Room Acoustics HUD [Alt+Shift+F1], MPA TPN Content Security & Sightline HUD [Alt+Shift+F2] global keyboard hotkeys verified (v238).
 - [INFO] **animatic_hotkeys_set_medic_ocio_aces**: Set Medic & Occupational Physiology HUD [Alt+Shift+F3], OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD [Alt+Shift+F4] global keyboard hotkeys verified (v239).
+- [INFO] **animatic_hotkeys_transportation_exposure**: Production Transportation, Fleet Axle/HOS & Basecamp HUD [Alt+Shift+F5], Camera Exposure, Incident Photometry & EMVA 1288 SNR HUD [Alt+Shift+F6] global keyboard hotkeys verified (v240).
 - [INFO] **animatic_v235_modal_registration**: Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).
 - [INFO] **animatic_v236_modal_registration**: Explicit registerHudModal() isolation verified for v2.36 HUD modals (#modal-high-speed-tabletop, #modal-video-village-signal).
 - [INFO] **animatic_v237_modal_registration**: Explicit registerHudModal() isolation verified for v2.37 HUD modals (#modal-grip-crane-rigging, #modal-set-construction-scenic).
 - [INFO] **animatic_v238_modal_registration**: Explicit registerHudModal() isolation verified for v2.38 HUD modals (#modal-production-sound, #modal-content-security-tpn).
 - [INFO] **animatic_v239_modal_registration**: Explicit registerHudModal() isolation verified for v2.39 HUD modals (#modal-set-medic-health, #modal-ocio-aces-pipeline).
+- [INFO] **animatic_v240_modal_registration**: Explicit registerHudModal() isolation verified for v2.40 HUD modals (#modal-transportation-fleet, #modal-camera-exposure-photometry).
 - [INFO] **animatic_aicp_real_data**: AICP HUD real-data binding verified ($375,658.39 matches master_aicp_bid).
 - [INFO] **ux_legal_super_readability**: Legal disclaimer super 1080p readability UX verified (4/4 >= 30.0px, blocked=0).
 - [INFO] **ux_power_dmx_safety**: Set Power & DMX telemetry verified (dmx_collisions=0, nec_safe=True).
@@ -461,6 +475,8 @@
 - [INFO] **ux_content_security_readiness**: MPA TPN Content Security UX telemetry verified (score=100.0%, gsd=2.8mm, wm=1.33s, nda=100.0%, cleared=True).
 - [INFO] **ux_set_medic_readiness**: Set Medic & Occupational Physiology UX telemetry verified (wbgt=16.4C, wc=21.0C, dose=7.9%, eta=9.0m, cleared=True).
 - [INFO] **ux_ocio_aces_readiness**: OpenColorIO OCIO v2.4 ACES 2.0 UX telemetry verified (cond=1.02, ssi=90.0, tlci=96.0, ap1=0.313, cv=196.6, cleared=True).
+- [INFO] **ux_transportation_fleet_readiness**: Production Transportation Fleet UX telemetry verified (veh=16, gvwr=75.2%, duty=9.5h, curb=53.1%, co2=11.5kg, cleared=True).
+- [INFO] **ux_camera_exposure_readiness**: Camera Exposure & EMVA 1288 Photometry UX telemetry verified (dEV=0.010, snr=38.0dB, dr=14.6st, airy=0.33x, pan=0.49x, cleared=True).
 
 ## Senior Product Manager Roadmap & Feature Inspection
 
@@ -546,3 +562,5 @@
 | `PM-FEAT-076` | **P0** | `implemented` | **MPA Trusted Partner Network (TPN) v5.1 App/Cloud/Physical Content Security, C2PA Manifest Seals & Sightline Telephoto Shielding**: Implement TpnSecurityTierEnum, WatermarkPayloadTypeEnum, TpnClearanceStatusEnum, TpnPhysicalSecuritySpec, ForensicWatermarkSpec, C2paManifestSealSpec, SceneContentSecuritySpec, and MasterContentSecurityManifest schemas (master_content_security / scene.content_security_spec); omni_director.tools.content_security_tpn (compute_telephoto_sightline_risk, verify_c2pa_manifest_seal, compute_tpn_compliance_score, evaluate_scene_content_security, compile_content_security_manifest, export_content_security_bundle exporting content_security_tpn_manifest.json, tpn_access_nda_seal_ledger.csv, forensic_watermark_sightline_audit.csv, and mpa_tpn_security_brief.md); 6-domain calibration via get_domain_content_security_profile(); [CONTENT_SECURITY: ...] prompt stripping & non-healable TPN_UNENCRYPTED_PROXY_HOLD, EMBARGO_NDA_COVERAGE_HOLD, and TELEPHOTO_SIGHTLINE_EXPOSURE_HOLD; OTIO CHK-35-CONTENT-SECURITY-TPN-CREW-VIDEO-C2PA; and the Dark-Room Cinema Animatic v2.38.0 MPA TPN Content Security & Sightline HUD (#modal-content-security-tpn, #content-security-tpn-svg, #btn-content-security-animatic, hotkey 'Alt+Shift+F2'). | `omni_director/schemas.py`, `omni_director/tools/content_security_tpn.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v238.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 | `PM-FEAT-077` | **P0** | `implemented` | **Set Medic & Occupational Physiology (Stull WBGT, ISO 7243 CAF, NWS Wind Chill, NIOSH 3-dB Noise Dosimetry & EMS Trauma Standby)**: Implement MedicTierEnum, ClothingThermalClassEnum, SetMedicClearanceEnum, ThermalPhysiologySpec, NoiseDosimetrySpec, EmsTraumaReadinessSpec, SceneSetMedicSpec, and MasterSetMedicManifest schemas (master_set_medic / scene.set_medic_spec); omni_director.tools.set_medic_health (compute_wbgt_effective_c, compute_wind_chill_c, compute_crew_hydration_lph, compute_niosh_noise_dose_pct, evaluate_scene_set_medic, validate_set_medic_manifest, heal_set_medic_manifest, compile_set_medic_manifest, export_set_medic_bundle exporting set_medic_health_manifest.json, wbgt_noise_dosimetry_ledger.csv, ems_trauma_response_plan.csv, and set_medic_emergency_brief.md); 6-domain Mode A/B calibration via get_domain_set_medic_profile() & hydrate_set_medic_and_ocio_aces_specs(); [SET_MEDIC: ...] prompt stripping & 4 non-healable holds (HEAT_STROKE_STOP_WORK_HOLD, HYPOTHERMIA_FROSTBITE_HOLD, ACOUSTIC_TRAUMA_IMPULSE_HOLD, EMS_TRAUMA_STANDBY_HOLD); OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS; and the Dark-Room Cinema Animatic v2.39.0 Set Medic & Occupational Physiology HUD (#modal-set-medic-health, #set-medic-physiology-svg, #btn-set-medic-animatic, hotkey 'Alt+Shift+F3'). | `omni_director/schemas.py`, `omni_director/tools/set_medic_health.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v239.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
 | `PM-FEAT-078` | **P0** | `implemented` | **OpenColorIO (OCIO v2.4) & ACES 2.0 Color Pipeline, 3x3 IDT Matrix Conditioning, Spectral Metamerism (SSI/TLCI) & AP1 RGC Gamut Engine**: Implement CameraIdtSpaceEnum, OdtDisplayTargetEnum, OcioClearanceStatusEnum, IdtMatrixSpec, SpectralMetamerismSpec, GamutQuantizationSpec, SceneOcioAcesSpec, and MasterOcioAcesManifest schemas (master_ocio_aces / scene.ocio_aces_spec); omni_director.tools.ocio_aces_pipeline (compute_idt_matrix_metrics, compute_spectral_metamerism_scores, compute_ap1_gamut_excursion, compute_cv_per_stop, sanitize_ocio_yaml_string, evaluate_scene_ocio_aces, validate_ocio_aces_manifest, heal_ocio_aces_manifest, compile_ocio_aces_manifest, export_ocio_aces_bundle exporting ocio_aces_pipeline_manifest.json, aces_pipeline_config.ocio, camera_spectral_metamerism_matrix.csv, and ocio_color_pipeline_brief.md); 6-domain Mode A/B calibration via get_domain_ocio_aces_profile() & hydrate_set_medic_and_ocio_aces_specs(); [OCIO_ACES: ...] prompt stripping & 4 non-healable holds (OCIO_SINGULAR_IDT_MATRIX_HOLD, SPECTRAL_METAMERISM_HOLD, AP1_GAMUT_CLIP_HOLD, BIT_DEPTH_QUANTIZATION_HOLD); OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR; and the Dark-Room Cinema Animatic v2.39.0 OpenColorIO v2.4 ACES 2.0 HUD (#modal-ocio-aces-pipeline, #ocio-aces-gamut-svg, #btn-ocio-aces-animatic, hotkey 'Alt+Shift+F4'). | `omni_director/schemas.py`, `omni_director/tools/ocio_aces_pipeline.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v239.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-079` | **P0** | `implemented` | **Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine**: Implement FleetVehicleClassEnum, FleetPropulsionEnum, TransportClearanceEnum, FleetVehicleLoadSpec, DriverHosShiftSpec, BasecampSweptPathSpec, UnitMoveEnergySpec, SceneTransportationFleetSpec, and MasterTransportationFleetManifest schemas (master_transportation_fleet / scene.transportation_fleet_spec); omni_director.tools.transportation_fleet (compute_bridge_weight_limit_kg, compute_vehicle_axle_metrics, evaluate_fmcsa_hos_compliance, compute_swept_path_clearance_m, compute_basecamp_curb_footprint_m, compute_unit_move_and_energy_metrics, evaluate_scene_transportation_fleet, evaluate_transportation_fleet_compliance, heal_transportation_fleet_manifest, compile_transportation_fleet_manifest, export_transportation_fleet_bundle exporting transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, and transportation_captain_brief.md); 6-domain Mode A/B calibration via get_domain_transportation_fleet_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [TRANSPORT_FLEET: ...] prompt stripping & 4 non-healable holds (DOT_BRIDGE_OVERWEIGHT_HOLD, FMCSA_HOS_VIOLATION_HOLD, BASECAMP_ACCESS_BLOCKED_HOLD, UNIT_MOVE_CURFEW_HOLD); OTIO CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-transportation-fleet, #transportation-fleet-svg, #btn-transportation-fleet-animatic, hotkey 'Alt+Shift+F5'). | `omni_director/schemas.py`, `omni_director/tools/transportation_fleet.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v240.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |
+| `PM-FEAT-080` | **P0** | `implemented` | **Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine**: Implement CinemaSensorProfileEnum, NdFiltrationTypeEnum, ExposureClearanceEnum, IncidentPhotometrySpec, OpticalNdStackSpec, SensorEmvaSnrSpec, PanJudderMotionSpec, SceneCameraExposureSpec, and MasterCameraExposureManifest schemas (master_camera_exposure / scene.camera_exposure_spec); omni_director.tools.camera_exposure_photometry (compute_photometric_exposure_metrics, compute_ir_pollution_and_diffraction, compute_emva1288_sensor_snr, compute_pan_judder_and_blur, evaluate_scene_camera_exposure, evaluate_camera_exposure_compliance, heal_camera_exposure_manifest, compile_camera_exposure_manifest, export_camera_exposure_bundle exporting camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, and dp_exposure_photometry_brief.md); 6-domain Mode A/B calibration via get_domain_camera_exposure_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [CAMERA_EXPOSURE: ...] prompt stripping & 5 non-healable holds (SENSOR_HIGHLIGHT_CLIP_HOLD, IR_POLLUTION_CONTAMINATION_HOLD, DIFFRACTION_SOFTENING_HOLD, LOW_LIGHT_SNR_COLLAPSE_HOLD, PAN_JUDDER_STROBING_HOLD); OTIO CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-camera-exposure-photometry, #camera-exposure-snr-svg, #btn-camera-exposure-animatic, hotkey 'Alt+Shift+F6'). | `omni_director/schemas.py`, `omni_director/tools/camera_exposure_photometry.py`, `omni_director/presets.py`, `omni_director/tools/prompt_auditor.py`, `omni_director/tools/otio_coherence.py`, `omni_director/tools/archive_vault.py`, `omni_director/tools/html_compiler.py`, `omni_director/tools/html_hud_v240.py`, `omni_director/agents/agent.py`, `omni_director/agents/council.py`, `omni_director/tools/nle_export.py`, `omni_director/telemetry.py`, `omni_director/cli.py`, `omni_director/__init__.py` |

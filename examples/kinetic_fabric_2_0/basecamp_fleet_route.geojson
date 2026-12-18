@@ -1,0 +1,579 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "project_title": "The Kinetic Fabric: Grounded Innovation",
+    "transportation_fleet_token": "TRN-B4FAC26CDD",
+    "storytelling_mode": "A",
+    "cleared": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.3292,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 1,
+        "basecamp_name": "Backlot Stunt Staging Basecamp",
+        "allocated_curb_m": 96.0,
+        "required_curb_m": 45.4,
+        "curb_utilization_pct": 47.29,
+        "horizontal_clearance_margin_m": 5.267,
+        "vertical_clearance_margin_m": 0.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3287,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-GRIP-01",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3285,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-ELEC-02",
+        "vehicle_class": "electric_10ton",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3283,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-CAM-03",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6800.0,
+        "gvwr_utilization_pct": 77.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3281,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-BESS-04",
+        "vehicle_class": "mobile_bess_ev",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 9500.0,
+        "gvwr_utilization_pct": 79.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3287,
+            34.0928
+          ],
+          [
+            -118.275,
+            34.122
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 1,
+        "origin_name": "Backlot Stunt Staging Basecamp",
+        "destination_name": "Set S01 (The Microscopic Weave)",
+        "distance_km": 19.0,
+        "unit_move_total_min": 45.91,
+        "curfew_window_min": 90.0,
+        "fleet_co2e_kg": 8.64
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.3292,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 2,
+        "basecamp_name": "Backlot Stunt Staging Basecamp",
+        "allocated_curb_m": 96.0,
+        "required_curb_m": 45.4,
+        "curb_utilization_pct": 47.29,
+        "horizontal_clearance_margin_m": 5.267,
+        "vertical_clearance_margin_m": 0.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3287,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-GRIP-01",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3285,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-ELEC-02",
+        "vehicle_class": "electric_10ton",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3283,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-CAM-03",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6800.0,
+        "gvwr_utilization_pct": 77.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3281,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-BESS-04",
+        "vehicle_class": "mobile_bess_ev",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 9500.0,
+        "gvwr_utilization_pct": 79.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3287,
+            34.0928
+          ],
+          [
+            -118.275,
+            34.122
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 2,
+        "origin_name": "Backlot Stunt Staging Basecamp",
+        "destination_name": "Set S02 (The Airflow Ignition)",
+        "distance_km": 19.0,
+        "unit_move_total_min": 45.91,
+        "curfew_window_min": 90.0,
+        "fleet_co2e_kg": 8.64
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.3292,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 3,
+        "basecamp_name": "Backlot Stunt Staging Basecamp",
+        "allocated_curb_m": 96.0,
+        "required_curb_m": 45.4,
+        "curb_utilization_pct": 47.29,
+        "horizontal_clearance_margin_m": 5.267,
+        "vertical_clearance_margin_m": 0.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3287,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 3,
+        "vehicle_id": "TRK-GRIP-01",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3285,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 3,
+        "vehicle_id": "TRK-ELEC-02",
+        "vehicle_class": "electric_10ton",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3283,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 3,
+        "vehicle_id": "TRK-CAM-03",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6800.0,
+        "gvwr_utilization_pct": 77.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3281,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 3,
+        "vehicle_id": "TRK-BESS-04",
+        "vehicle_class": "mobile_bess_ev",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 9500.0,
+        "gvwr_utilization_pct": 79.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3287,
+            34.0928
+          ],
+          [
+            -118.275,
+            34.122
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 3,
+        "origin_name": "Backlot Stunt Staging Basecamp",
+        "destination_name": "Set S03 (The Aerodynamic Deflection)",
+        "distance_km": 19.0,
+        "unit_move_total_min": 45.91,
+        "curfew_window_min": 90.0,
+        "fleet_co2e_kg": 8.64
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.3292,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0925
+            ],
+            [
+              -118.3282,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0931
+            ],
+            [
+              -118.3292,
+              34.0925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 4,
+        "basecamp_name": "Backlot Stunt Staging Basecamp",
+        "allocated_curb_m": 96.0,
+        "required_curb_m": 45.4,
+        "curb_utilization_pct": 47.29,
+        "horizontal_clearance_margin_m": 5.267,
+        "vertical_clearance_margin_m": 0.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3287,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 4,
+        "vehicle_id": "TRK-GRIP-01",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3285,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 4,
+        "vehicle_id": "TRK-ELEC-02",
+        "vehicle_class": "electric_10ton",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 11700.0,
+        "gvwr_utilization_pct": 78.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3283,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 4,
+        "vehicle_id": "TRK-CAM-03",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6800.0,
+        "gvwr_utilization_pct": 77.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.3281,
+          34.0928
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 4,
+        "vehicle_id": "TRK-BESS-04",
+        "vehicle_class": "mobile_bess_ev",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 9500.0,
+        "gvwr_utilization_pct": 79.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.3287,
+            34.0928
+          ],
+          [
+            -118.275,
+            34.122
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 4,
+        "origin_name": "Backlot Stunt Staging Basecamp",
+        "destination_name": "Set S04 (The Deceleration & The Form Lock)",
+        "distance_km": 19.0,
+        "unit_move_total_min": 45.91,
+        "curfew_window_min": 90.0,
+        "fleet_co2e_kg": 8.64
+      }
+    }
+  ]
+}

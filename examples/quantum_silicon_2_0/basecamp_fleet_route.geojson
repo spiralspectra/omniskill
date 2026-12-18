@@ -1,0 +1,295 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "project_title": "Advanced Quantum Computing Silicon Proce",
+    "transportation_fleet_token": "TRN-6998AF86B2",
+    "storytelling_mode": "A",
+    "cleared": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.0846,
+              37.4217
+            ],
+            [
+              -122.0836,
+              37.4217
+            ],
+            [
+              -122.0836,
+              37.4223
+            ],
+            [
+              -122.0846,
+              37.4223
+            ],
+            [
+              -122.0846,
+              37.4217
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 1,
+        "basecamp_name": "Campus Innovation Stage Basecamp",
+        "allocated_curb_m": 85.0,
+        "required_curb_m": 42.5,
+        "curb_utilization_pct": 50.0,
+        "horizontal_clearance_margin_m": 4.697,
+        "vertical_clearance_margin_m": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0841,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-CAM-01",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6600.0,
+        "gvwr_utilization_pct": 75.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0839,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-GRIP-02",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11200.0,
+        "gvwr_utilization_pct": 74.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0837,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-TALENT-03",
+        "vehicle_class": "star_wagon_talent",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 8700.0,
+        "gvwr_utilization_pct": 73.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0835,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 1,
+        "vehicle_id": "TRK-VAN-04",
+        "vehicle_class": "cargo_sprinter",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 3750.0,
+        "gvwr_utilization_pct": 75.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -122.0841,
+            37.422
+          ],
+          [
+            -122.0322,
+            37.3861
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 1,
+        "origin_name": "Campus Innovation Stage Basecamp",
+        "destination_name": "Set S01 (Advanced Quantum Computing Silicon P)",
+        "distance_km": 14.0,
+        "unit_move_total_min": 38.0,
+        "curfew_window_min": 85.0,
+        "fleet_co2e_kg": 7.2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.0846,
+              37.4217
+            ],
+            [
+              -122.0836,
+              37.4217
+            ],
+            [
+              -122.0836,
+              37.4223
+            ],
+            [
+              -122.0846,
+              37.4223
+            ],
+            [
+              -122.0846,
+              37.4217
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "basecamp_footprint",
+        "scene_number": 2,
+        "basecamp_name": "Campus Innovation Stage Basecamp",
+        "allocated_curb_m": 85.0,
+        "required_curb_m": 42.5,
+        "curb_utilization_pct": 50.0,
+        "horizontal_clearance_margin_m": 4.697,
+        "vertical_clearance_margin_m": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0841,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-CAM-01",
+        "vehicle_class": "camera_cube",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 6600.0,
+        "gvwr_utilization_pct": 75.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0839,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-GRIP-02",
+        "vehicle_class": "grip_10ton",
+        "propulsion": "hvo_renewable_diesel",
+        "gross_weight_kg": 11200.0,
+        "gvwr_utilization_pct": 74.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0837,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-TALENT-03",
+        "vehicle_class": "star_wagon_talent",
+        "propulsion": "hybrid_diesel_ev",
+        "gross_weight_kg": 8700.0,
+        "gvwr_utilization_pct": 73.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.0835,
+          37.422
+        ]
+      },
+      "properties": {
+        "feature_role": "vehicle_stall",
+        "scene_number": 2,
+        "vehicle_id": "TRK-VAN-04",
+        "vehicle_class": "cargo_sprinter",
+        "propulsion": "battery_electric_ev",
+        "gross_weight_kg": 3750.0,
+        "gvwr_utilization_pct": 75.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -122.0841,
+            37.422
+          ],
+          [
+            -122.0322,
+            37.3861
+          ]
+        ]
+      },
+      "properties": {
+        "feature_role": "unit_move_corridor",
+        "scene_number": 2,
+        "origin_name": "Campus Innovation Stage Basecamp",
+        "destination_name": "Set S02 (Advanced Quantum Computing Silicon P)",
+        "distance_km": 14.0,
+        "unit_move_total_min": 38.0,
+        "curfew_window_min": 85.0,
+        "fleet_co2e_kg": 7.2
+      }
+    }
+  ]
+}

@@ -1,10 +1,13 @@
 
 import hashlib
 import json
+import logging
 import math
 import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Union
+
+logger = logging.getLogger("omni_director.presets")
 
 from omni_director.schemas import (
     AcousticMaterialType,
@@ -9571,8 +9574,10 @@ def _upstream_manifest_snapshot(bible: MasterProductionBible) -> tuple:
     ``master_set_construction`` / ``scene.set_construction_spec`` (PM-FEAT-074),
     ``master_production_sound`` / ``scene.production_sound_spec`` (PM-FEAT-075),
     ``master_content_security`` / ``scene.content_security_spec`` (PM-FEAT-076),
-    ``master_set_medic`` / ``scene.set_medic_spec`` (PM-FEAT-077), and
-    ``master_ocio_aces`` / ``scene.ocio_aces_spec`` (PM-FEAT-078).
+    ``master_set_medic`` / ``scene.set_medic_spec`` (PM-FEAT-077),
+    ``master_ocio_aces`` / ``scene.ocio_aces_spec`` (PM-FEAT-078),
+    ``master_transportation_fleet`` / ``scene.transportation_fleet_spec`` (PM-FEAT-079), and
+    ``master_camera_exposure`` / ``scene.camera_exposure_spec`` (PM-FEAT-080).
     """
     _otio_fields = {"master_otio_coherence", "otio_coherence_manifest", "otio_manifest"}
 
@@ -10433,7 +10438,7 @@ def hydrate_production_sound_and_content_security_specs(
 
 def get_domain_set_medic_profile(
     domain_archetype: Any = "general",
-    storytelling_mode: Any = "A",
+    storytelling_mode: Any = None,
 ) -> Dict[str, Any]:
     """Return 6-domain & Mode A/B calibrated profile for PM-FEAT-077 Set Medic & Occupational Physiology."""
     from omni_director.tools.set_medic_health import (
@@ -10450,11 +10455,11 @@ def get_domain_set_medic_profile(
 
     mode_source = (
         storytelling_mode
-        if storytelling_mode not in (None, "A")
+        if storytelling_mode is not None
         else (
             getattr(domain_archetype, "storytelling_mode", "A")
             if hasattr(domain_archetype, "storytelling_mode")
-            else (storytelling_mode or "A")
+            else "A"
         )
     )
     eff_mode = normalize_storytelling_mode(mode_source)
@@ -10479,7 +10484,7 @@ def get_domain_set_medic_profile(
 
 def get_domain_ocio_aces_profile(
     domain_archetype: Any = "general",
-    storytelling_mode: Any = "A",
+    storytelling_mode: Any = None,
 ) -> Dict[str, Any]:
     """Return 6-domain & Mode A/B calibrated profile for PM-FEAT-078 OpenColorIO OCIO v2.4 ACES 2.0."""
     from omni_director.tools.ocio_aces_pipeline import (
@@ -10496,11 +10501,11 @@ def get_domain_ocio_aces_profile(
 
     mode_source = (
         storytelling_mode
-        if storytelling_mode not in (None, "A")
+        if storytelling_mode is not None
         else (
             getattr(domain_archetype, "storytelling_mode", "A")
             if hasattr(domain_archetype, "storytelling_mode")
-            else (storytelling_mode or "A")
+            else "A"
         )
     )
     eff_mode = normalize_storytelling_mode(mode_source)
@@ -10625,6 +10630,187 @@ def hydrate_set_medic_and_ocio_aces_specs(
             if matched_ocio is not None:
                 scene.ocio_aces_spec = (
                     matched_ocio.model_copy(deep=True) if hasattr(matched_ocio, "model_copy") else matched_ocio
+                )
+
+    return bible
+
+
+def get_domain_transportation_fleet_profile(
+    domain_archetype: Any = "general",
+    storytelling_mode: Any = None,
+) -> Dict[str, Any]:
+    """Return 6-domain & Mode A/B calibrated profile for PM-FEAT-079 Production Transportation & Fleet Logistics."""
+    from omni_director.tools.transportation_fleet import (
+        get_domain_transportation_fleet_profile as _tool_get_domain_transportation_fleet_profile,
+        normalize_storytelling_mode,
+    )
+
+    if isinstance(domain_archetype, str) and domain_archetype.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(
+            domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+        )
+
+    mode_source = (
+        storytelling_mode
+        if storytelling_mode is not None
+        else (
+            getattr(domain_archetype, "storytelling_mode", "A")
+            if hasattr(domain_archetype, "storytelling_mode")
+            else "A"
+        )
+    )
+    eff_mode = normalize_storytelling_mode(mode_source)
+
+    prof = _tool_get_domain_transportation_fleet_profile(resolved)
+    if eff_mode == "B":
+        # Mode B (continuous unbroken oner) enforces tighter GVWR (<=90%), FMCSA HOS (<=9h drive / <=12h duty / >=11h rest),
+        # swept-path horizontal (>=1.5m) & vertical (>=0.45m) clearances, curb (<=85%), and range reserve (>=35%).
+        prof["driving_hours_today"] = min(float(prof["driving_hours_today"]), 8.5)
+        prof["on_duty_hours_today"] = min(float(prof["on_duty_hours_today"]), 11.5)
+        prof["off_duty_rest_hours"] = max(float(prof["off_duty_rest_hours"]), 11.5)
+        prof["corridor_width_m"] = max(float(prof["corridor_width_m"]), 9.0)
+        prof["overhead_clearance_m"] = max(float(prof["overhead_clearance_m"]), 4.55)
+    prof["storytelling_mode"] = eff_mode
+    return prof
+
+
+def get_domain_camera_exposure_profile(
+    domain_archetype: Any = "general",
+    storytelling_mode: Any = None,
+) -> Dict[str, Any]:
+    """Return 6-domain & Mode A/B calibrated profile for PM-FEAT-080 Camera Exposure & Photometry."""
+    from omni_director.tools.camera_exposure_photometry import (
+        get_domain_camera_exposure_profile as _tool_get_domain_camera_exposure_profile,
+        normalize_storytelling_mode,
+    )
+
+    if isinstance(domain_archetype, str) and domain_archetype.strip().lower() == "general":
+        resolved = "tech_hardware"
+    else:
+        resolved = _normalize_domain_key(
+            domain_archetype if domain_archetype is not None else "architectural_sanctuary"
+        )
+
+    mode_source = (
+        storytelling_mode
+        if storytelling_mode is not None
+        else (
+            getattr(domain_archetype, "storytelling_mode", "A")
+            if hasattr(domain_archetype, "storytelling_mode")
+            else "A"
+        )
+    )
+    eff_mode = normalize_storytelling_mode(mode_source)
+
+    prof = _tool_get_domain_camera_exposure_profile(resolved)
+    if eff_mode == "B":
+        # Mode B (continuous unbroken oner) enforces tighter |dEV| <= 0.25, clip <= 0.20, inter-scene EV jump <= 0.33,
+        # Airy ratio <= 1.50, SNR >= 35 dB, DR >= 13.5 stops, and ASC 9s pan-judder ratio <= 0.85.
+        hfov = float(prof.get("hfov_deg", 45.0))
+        fps = float(prof.get("fps", 24.0))
+        max_b_pan = round(0.80 * (hfov / 9.0) * (fps / 24.0), 2)
+        prof["pan_deg_per_sec"] = min(float(prof["pan_deg_per_sec"]), max_b_pan)
+        prof["ir_cut_filter_present"] = True
+        prof["ei_iso"] = float(prof.get("native_base_ei", 800.0))
+    prof["storytelling_mode"] = eff_mode
+    return prof
+
+
+def hydrate_transportation_fleet_and_camera_exposure_specs(
+    bible: Any,
+    domain: Optional[str] = None,
+    force: bool = False,
+    transportation_fleet_profile: Any = None,
+    camera_exposure_profile: Any = None,
+) -> Any:
+    """Hydrate PM-FEAT-079 (master_transportation_fleet / scene.transportation_fleet_spec) and
+    PM-FEAT-080 (master_camera_exposure / scene.camera_exposure_spec) on a MasterProductionBible.
+    """
+    from omni_director.tools.transportation_fleet import compile_transportation_fleet_manifest
+    from omni_director.tools.camera_exposure_photometry import compile_camera_exposure_manifest
+
+    domain_key = domain if domain is not None else bible
+    story_mode = getattr(bible, "storytelling_mode", "A")
+    scenes = list(getattr(bible, "scenes", None) or [])
+
+    resolved_tf = (
+        transportation_fleet_profile
+        if transportation_fleet_profile is not None
+        else get_domain_transportation_fleet_profile(domain_key, storytelling_mode=story_mode)
+    )
+    resolved_ce = (
+        camera_exposure_profile
+        if camera_exposure_profile is not None
+        else get_domain_camera_exposure_profile(domain_key, storytelling_mode=story_mode)
+    )
+
+    if not getattr(bible, "master_transportation_fleet", None) or force:
+        try:
+            if force:
+                bible.master_transportation_fleet = None
+                for sc in scenes:
+                    sc.transportation_fleet_spec = None
+            has_existing_tf_scenes = any(
+                getattr(sc, "transportation_fleet_spec", None) is not None for sc in scenes
+            )
+            tf_prof_arg = (
+                None
+                if (transportation_fleet_profile is None and not force and has_existing_tf_scenes)
+                else resolved_tf
+            )
+            bible.master_transportation_fleet = compile_transportation_fleet_manifest(
+                bible, domain_profile=tf_prof_arg
+            )
+        except Exception as exc:
+            logger.warning("Failed to hydrate master_transportation_fleet: %s", exc)
+
+    master_tf = getattr(bible, "master_transportation_fleet", None)
+    tf_scenes = list(getattr(master_tf, "scenes", None) or []) if master_tf is not None else []
+    tf_by_num = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in tf_scenes}
+
+    if not getattr(bible, "master_camera_exposure", None) or force:
+        try:
+            if force:
+                bible.master_camera_exposure = None
+                for sc in scenes:
+                    sc.camera_exposure_spec = None
+            has_existing_ce_scenes = any(
+                getattr(sc, "camera_exposure_spec", None) is not None for sc in scenes
+            )
+            ce_prof_arg = (
+                None
+                if (camera_exposure_profile is None and not force and has_existing_ce_scenes)
+                else resolved_ce
+            )
+            bible.master_camera_exposure = compile_camera_exposure_manifest(
+                bible, domain_profile=ce_prof_arg
+            )
+        except Exception as exc:
+            logger.warning("Failed to hydrate master_camera_exposure: %s", exc)
+
+    master_ce = getattr(bible, "master_camera_exposure", None)
+    ce_scenes = list(getattr(master_ce, "scenes", None) or []) if master_ce is not None else []
+    ce_by_num = {int(getattr(sp, "scene_number", getattr(sp, "scene_index", 0)) or 0): sp for sp in ce_scenes}
+
+    for idx, scene in enumerate(scenes, 1):
+        sc_idx = int(getattr(scene, "scene_index", idx) or idx)
+        if (force or not getattr(scene, "transportation_fleet_spec", None)) and master_tf is not None:
+            matched_tf = tf_by_num.get(sc_idx)
+            if matched_tf is None and len(tf_scenes) >= idx:
+                matched_tf = tf_scenes[idx - 1]
+            if matched_tf is not None:
+                scene.transportation_fleet_spec = (
+                    matched_tf.model_copy(deep=True) if hasattr(matched_tf, "model_copy") else matched_tf
+                )
+        if (force or not getattr(scene, "camera_exposure_spec", None)) and master_ce is not None:
+            matched_ce = ce_by_num.get(sc_idx)
+            if matched_ce is None and len(ce_scenes) >= idx:
+                matched_ce = ce_scenes[idx - 1]
+            if matched_ce is not None:
+                scene.camera_exposure_spec = (
+                    matched_ce.model_copy(deep=True) if hasattr(matched_ce, "model_copy") else matched_ce
                 )
 
     return bible
@@ -11030,6 +11216,7 @@ def _hydrate_bible_domain_specs(bible: MasterProductionBible) -> MasterProductio
     hydrate_grip_crane_and_set_construction_specs(bible)
     hydrate_production_sound_and_content_security_specs(bible)
     hydrate_set_medic_and_ocio_aces_specs(bible)
+    hydrate_transportation_fleet_and_camera_exposure_specs(bible)
     upstream_changed = _upstream_manifest_snapshot(bible) != _before_upstream_snap
     if not getattr(bible, "master_otio_coherence", None) or upstream_changed:
         bible.master_otio_coherence = get_domain_otio_coherence_spec(bible)
@@ -11226,9 +11413,53 @@ def create_preset_bible(
     key = str(preset_or_domain.value if hasattr(preset_or_domain, "value") else preset_or_domain).lower().replace("_", "-")
     if key in PRESETS:
         bible = get_preset_bible(key)
+        needs_rehydrate = False
         for k, v in kwargs.items():
             if hasattr(bible, k):
+                if k in ("storytelling_mode", "domain_archetype") and getattr(bible, k) != v:
+                    needs_rehydrate = True
                 setattr(bible, k, v)
+        if needs_rehydrate:
+            _keep_bible_fields = frozenset({
+                "version",
+                "project_title",
+                "logline",
+                "creative_regime",
+                "storytelling_mode",
+                "aspect_ratio",
+                "total_runtime_seconds",
+                "color_palette",
+                "characters",
+                "environment",
+                "camera_rig",
+                "sonic_blueprint",
+                "master_bgm",
+                "nano_banana_assets",
+                "scenes",
+                "domain_archetype",
+            })
+            for _fname, _finfo in MasterProductionBible.model_fields.items():
+                if _fname not in _keep_bible_fields and _finfo.default is None:
+                    setattr(bible, _fname, None)
+            _keep_scene_fields = frozenset({
+                "scene_index",
+                "timestamp_range",
+                "scene_title",
+                "regime",
+                "action_beats",
+                "kinetic_contact_chain",
+                "craft_camera",
+                "diegetic_sonic",
+                "omni_prose_prompt",
+                "conversational_edit_deltas",
+                "keyframe_spec",
+            })
+            for sc in bible.scenes:
+                sc.locale_tracks = []
+                for _sfname, _sfinfo in ScenePromptSpec.model_fields.items():
+                    if _sfname not in _keep_scene_fields and _sfinfo.default is None:
+                        setattr(sc, _sfname, None)
+            _hydrate_bible_domain_specs(bible)
         return bible
     return create_bible(domain=preset_or_domain, **kwargs)
 

@@ -9,7 +9,7 @@
       "track_name": "V1_Picture_Master",
       "kind": "Video",
       "clip_count": 2,
-      "marker_count": 43,
+      "marker_count": 45,
       "total_frames_24fps": 240
     },
     {
@@ -499,12 +499,36 @@
       "expected_bound": "cleared=True, ACEScg working_space, Mode A (Cond<=4.5, WP<=0.010, SSI>=75, TLCI>=85, AP1<=1.00, CV>=64) / Mode B (Cond<=3.5, WP<=0.005, SSI>=82, TLCI>=90, AP1<=0.92, CV>=128), HDR ODT parity & monitor dE<=2.0",
       "auto_reconcilable": true,
       "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-38-TRANSPORT-FLEET-HOS-BASECAMP-CARBON",
+      "pair": "transport_fleet_vs_location_crew_carbon",
+      "status": "pass",
+      "source_spec": "master_transportation_fleet (PM-FEAT-079)",
+      "target_spec": "master_location_scout / master_equipment_rental / master_crew_payroll_comms / master_power_dmx",
+      "delta_summary": "Transportation fleet DOT bridge/axle loads, FMCSA HOS shifts, Ackermann basecamp swept-path & CO2e aligned with location stalls, equipment bays, crew turnaround & power sustainability",
+      "measured_value": "cleared=True, vehicles=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2e=14.4kg",
+      "expected_bound": "cleared=True, Mode A (GVWR<=95%, Drv<=10h, Duty<=13h, Rest>=10.5h, Horiz>=1.0m, Vert>=0.30m, Curb<=95%, Reserve>=25%) / Mode B (GVWR<=90%, Drv<=9h, Duty<=12h, Rest>=11.0h, Horiz>=1.5m, Vert>=0.45m, Curb<=85%, Reserve>=35%)",
+      "auto_reconcilable": true,
+      "remediation_action": ""
+    },
+    {
+      "check_id": "CHK-39-CAMERA-EXPOSURE-LUX-DOF-OCIO-HDR",
+      "pair": "camera_exposure_vs_lighting_dof_ocio_hdr",
+      "status": "pass",
+      "source_spec": "master_camera_exposure (PM-FEAT-080)",
+      "target_spec": "master_lighting_rig / master_dof_spec / optical_lens / master_ocio_aces / master_hdr_spec",
+      "delta_summary": "Camera exposure incident photometry, optical ND/IR-cut stack, Airy diffraction, EMVA 1288 SNR/DR & ASC pan-judder aligned with lighting lux, DoF T-stop, lens HFOV, OCIO & HDR mastering",
+      "measured_value": "cleared=True, max_ev=0.02, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x",
+      "expected_bound": "cleared=True, Mode A (|dEV|<=0.50, Clip<=0.50, Airy<=1.80, SNR>=32dB, DR>=12.0, Pan<=1.00) / Mode B (|dEV|<=0.25, Clip<=0.20, Jump<=0.33, Airy<=1.50, SNR>=35dB, DR>=13.5, Pan<=0.85), IR-cut>=OD 1.20",
+      "auto_reconcilable": true,
+      "remediation_action": ""
     }
   ],
   "coherence_score": 100.0,
   "conflicts_count": 0,
   "warnings_count": 0,
-  "otio_sha256": "4944f52c2ac1121d4e586f8d1b4a961564a5b4fcce97ade072aaf3507ce1ffb4",
+  "otio_sha256": "982407e805ff972bf8ce3249b7a4a8611da3a3e13107afbf42a8309e06242bad",
   "shoot_day_ready": true,
-  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=4944f52c2ac1][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
+  "coherence_token": "[OTIO-SYNC: frames=240 | tracks=7 | sha256=982407e805ff][COHERENCE-LOCK: score=100.0 | conflicts=0 | ready=True]"
 }

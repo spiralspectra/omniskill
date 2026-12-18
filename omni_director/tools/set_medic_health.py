@@ -41,6 +41,7 @@ from omni_director.schemas import (
     SetMedicClearanceEnum,
     StorytellingMode,
     ThermalPhysiologySpec,
+    is_mode_b,
     neutralize_csv_cell,
 )
 
@@ -74,10 +75,6 @@ CREW_PER_MEDIC_RATIO: int = 50
 MAX_HYDRATION_LPH_PER_PERSON: float = 1.4
 
 _MODE_A_EXACT = frozenset({"A", "MODE_A", "MODE A", "MONTAGE", "STANDARD", "MULTI_CAMERA", "MULTI-CAMERA"})
-_MODE_B_RE = re.compile(
-    r"\bMODE[\s_-]*B\b|\bONER\b|\bOWNER\b|\bCONTINUOUS\b|\bHYBRID\b|\bEXTENSION\b",
-    re.IGNORECASE,
-)
 
 NON_HEALABLE_HOLD_CODES = frozenset(
     {
@@ -163,7 +160,7 @@ def _resolve_domain_str(domain_or_bible: Any) -> str:
 
 
 def normalize_storytelling_mode(bible_or_mode: Any) -> str:
-    """Normalizes storytelling mode to 'A' or 'B' (fail-closed to 'B' on ambiguous/hybrid/oner modes)."""
+    """Normalizes storytelling mode to 'A' or 'B' (fail-closed to 'B' on unrecognized non-empty mode labels)."""
     if bible_or_mode is None:
         return "A"
     if isinstance(bible_or_mode, bool):
@@ -173,7 +170,7 @@ def normalize_storytelling_mode(bible_or_mode: Any) -> str:
         return "A"
     if isinstance(mode, bool):
         return "B"
-    if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
+    if mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN or is_mode_b(mode):
         return "B"
     if mode == StorytellingMode.MODE_A_PARALLEL_CUT:
         return "A"
@@ -183,16 +180,14 @@ def normalize_storytelling_mode(bible_or_mode: Any) -> str:
     mode_str = raw_val.strip().upper()
     if not mode_str:
         return "A"
-    if _MODE_B_RE.search(mode_str) or mode_str in ("B", "MODE_B", "MODE B", "HYBRID", "ONER", "OWNER", "CONTINUOUS"):
-        return "B"
     if mode_str in _MODE_A_EXACT or mode_str.startswith("MODE A") or mode_str.startswith("MODE_A"):
         return "A"
     # Fail-closed to stricter Mode B on unrecognized non-empty mode labels
     return "B"
 
 
-def _is_mode_b(bible_or_mode: Any) -> bool:
-    return normalize_storytelling_mode(bible_or_mode) == "B"
+def _is_mode_b(raw_mode: Any) -> bool:
+    return is_mode_b(getattr(raw_mode, "storytelling_mode", raw_mode) if hasattr(raw_mode, "storytelling_mode") else raw_mode)
 
 
 def _parse_clothing_class(val: Any) -> Tuple[Optional[ClothingThermalClassEnum], bool]:

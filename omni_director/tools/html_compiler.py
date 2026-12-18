@@ -1,4 +1,4 @@
-"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.39.0).
+"""Dark-Room Cinema HTML Animatic Compiler and Storyboard UI Generator (v2.40.0).
 
 Renders a self-contained, WCAG 2.2 AA compliant interactive director's animatic monitor,
 SMPTE timeline scrubber, dynamic beat timecode visualization, expandable prompt audit drawer,
@@ -437,6 +437,25 @@ def _inject_v239_toolbar_launchers(toolbar_html: str, v239_bundle: Dict[str, Any
         btn_id="btn-ocio-aces-animatic",
         button_html=str(v239_bundle.get("launcher_ocio_aces", "")),
         hotkey_label="[Alt+Shift+F4] OCIO ACES 2.0",
+    )
+    return updated
+
+
+def _inject_v240_toolbar_launchers(toolbar_html: str, v240_bundle: Dict[str, Any]) -> str:
+    """Idempotently ensures Transportation Fleet [Alt+Shift+F5] (Prep & Budget) and Camera Exposure [Alt+Shift+F6] (Camera & Lighting) launchers are present."""
+    updated = append_hud_toolbar_launcher(
+        toolbar_html,
+        dept="prep",
+        btn_id="btn-transportation-fleet-animatic",
+        button_html=str(v240_bundle.get("launcher_transportation_fleet", "")),
+        hotkey_label="[Alt+Shift+F5] Transport Fleet",
+    )
+    updated = append_hud_toolbar_launcher(
+        updated,
+        dept="camera",
+        btn_id="btn-camera-exposure-animatic",
+        button_html=str(v240_bundle.get("launcher_camera_exposure", "")),
+        hotkey_label="[Alt+Shift+F6] Camera Exposure",
     )
     return updated
 
@@ -2087,6 +2106,7 @@ def compile_storyboard_html(
     from omni_director.tools.html_hud_v237 import build_v237_hud_assets
     from omni_director.tools.html_hud_v238 import build_v238_hud_assets
     from omni_director.tools.html_hud_v239 import build_v239_hud_assets
+    from omni_director.tools.html_hud_v240 import build_v240_hud_assets
 
     v212_bundle = build_v212_hud_bundle(
         bible=bible,
@@ -2280,6 +2300,12 @@ def compile_storyboard_html(
     v239_css = v239_bundle.get("css", "")
     v239_modals_html = v239_bundle.get("modals_html", "")
     v239_js = v239_bundle.get("js", "")
+
+    v240_bundle = build_v240_hud_assets(bundle)
+    v212_toolbar_html = _inject_v240_toolbar_launchers(v212_toolbar_html, v240_bundle)
+    v240_css = v240_bundle.get("css", "")
+    v240_modals_html = v240_bundle.get("modals_html", "")
+    v240_js = v240_bundle.get("js", "")
 
     # Serialize bible for client-side export
     bible_json_escaped = _escape_json_for_script(bible.model_dump(), indent=2)
@@ -5880,6 +5906,7 @@ def compile_storyboard_html(
     {v237_css}
     {v238_css}
     {v239_css}
+    {v240_css}
   </style>
 </head>
 <body>
@@ -7504,6 +7531,7 @@ def compile_storyboard_html(
 {v237_modals_html}
 {v238_modals_html}
 {v239_modals_html}
+{v240_modals_html}
 
   <main class="container" role="main">
     <!-- Overview & Palette -->
@@ -10167,6 +10195,7 @@ def compile_storyboard_html(
     {v237_js}
     {v238_js}
     {v239_js}
+    {v240_js}
 
     function _closeRegisteredHudModals(exceptKey) {{
       let closedAny = false;
@@ -10213,6 +10242,10 @@ def compile_storyboard_html(
       }}
       if (!regIds.has('modal-set-medic-health') && !regIds.has('modal-ocio-aces-pipeline') && typeof isV239HUDOpen === 'function' && isV239HUDOpen() && typeof closeAllV239HUDs === 'function') {{
         closeAllV239HUDs(exceptKey, shouldRestore);
+        closedAny = true;
+      }}
+      if (!regIds.has('modal-transportation-fleet') && !regIds.has('modal-camera-exposure-photometry') && typeof isV240HUDOpen === 'function' && isV240HUDOpen() && typeof closeAllV240HUDs === 'function') {{
+        closeAllV240HUDs(exceptKey, shouldRestore);
         closedAny = true;
       }}
       return closedAny;
@@ -10274,8 +10307,9 @@ def compile_storyboard_html(
       const v237Open = (typeof isV237HUDOpen === 'function') && isV237HUDOpen();
       const v238Open = (typeof isV238HUDOpen === 'function') && isV238HUDOpen();
       const v239Open = (typeof isV239HUDOpen === 'function') && isV239HUDOpen();
+      const v240Open = (typeof isV240HUDOpen === 'function') && isV240HUDOpen();
       const regModalsOpen = Array.isArray(window.__omniHudModals) && window.__omniHudModals.some((m) => m && m.id !== exceptKey && (typeof m.isOpenFn === 'function' ? m.isOpenFn() : (typeof m.isOpen === 'function' && m.isOpen())));
-      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || v236Open || v237Open || v238Open || v239Open || regModalsOpen;
+      const hadSecondary = isMoCoHUDOpen || isGafferHUDOpen || isVPStageModalOpen || isDoFHUDOpen || isDitLutHUDOpen || isSpatialHUDOpen || isVfxHUDOpen || isHdrHUDOpen || isStripboardHUDOpen || isFilmHUDOpen || isSlateHUDOpen || isDroneHUDOpen || isAicpHUDOpen || locOpen || spotOpen || s3dOpen || accOpen || cmdOpen || artOpen || econOpen || mgsOpen || otioOpen || reframeOpen || qcOpen || blockingOpen || reviewOpen || c2paOpen || safetyOpen || rjOpen || ptOpen || imfDcpOpen || voiceDuckingOpen || colorScopesOpen || archiveVaultOpen || locationScoutOpen || usdStageOpen || matchmoveOpen || promptABOpen || scriptSupervisorOpen || foleyMeOpen || rightsClaimsOpen || powerDmxOpen || vfxTurnoverOpen || insuranceWrapOpen || editorialConformOpen || brandRevisionOpen || dcoMatrixOpen || audioTurnoverOpen || equipmentRentalOpen || castingHmuOpen || temporalIdentityOpen || crewPayrollOpen || packshotLookdevOpen || productionFinanceOpen || stuntSfxOpen || attentionSaliencyOpen || storyboardLayersOpen || postScheduleCpmOpen || v233Open || v234Open || v235Open || v236Open || v237Open || v238Open || v239Open || v240Open || regModalsOpen;
       if (exceptKey !== 'moco' && isMoCoHUDOpen) toggleMoCoHUD(false);
       if (exceptKey !== 'gaffer' && isGafferHUDOpen) toggleGafferHUD(false);
       if (exceptKey !== 'vpstage' && isVPStageModalOpen) toggleVPStageModal(false);
@@ -10391,6 +10425,7 @@ def compile_storyboard_html(
         || (typeof isV237HUDOpen === 'function' && isV237HUDOpen())
         || (typeof isV238HUDOpen === 'function' && isV238HUDOpen())
         || (typeof isV239HUDOpen === 'function' && isV239HUDOpen())
+        || (typeof isV240HUDOpen === 'function' && isV240HUDOpen())
       );
     }}
     window.isAnySecondaryHudOpen = isAnySecondaryHudOpen;
@@ -10417,7 +10452,9 @@ def compile_storyboard_html(
       {{ key: 'F1', shiftKey: true, altKey: true, label: 'Production Sound & Room Acoustics HUD', fn: 'toggleV238ProductionSoundHUD' }},
       {{ key: 'F2', shiftKey: true, altKey: true, label: 'MPA TPN Content Security & Sightline HUD', fn: 'toggleV238ContentSecurityHUD' }},
       {{ key: 'F3', shiftKey: true, altKey: true, label: 'Set Medic, WBGT Thermal, 3-dB Noise Dosimetry & EMS Trauma HUD', fn: 'toggleV239SetMedicHUD' }},
-      {{ key: 'F4', shiftKey: true, altKey: true, label: 'OpenColorIO v2.4 ACES 2.0 Pipeline, SSI/TLCI & AP1 Gamut HUD', fn: 'toggleV239OcioAcesHUD' }}
+      {{ key: 'F4', shiftKey: true, altKey: true, label: 'OpenColorIO v2.4 ACES 2.0 Pipeline, SSI/TLCI & AP1 Gamut HUD', fn: 'toggleV239OcioAcesHUD' }},
+      {{ key: 'F5', shiftKey: true, altKey: true, label: 'Production Transportation, Fleet Axle/HOS & Basecamp HUD', fn: 'toggleV240TransportationFleetHUD' }},
+      {{ key: 'F6', shiftKey: true, altKey: true, label: 'Camera Exposure, Incident Photometry & EMVA 1288 SNR HUD', fn: 'toggleV240CameraExposureHUD' }}
     ];
     const _preRegOmniHotkeys = Array.isArray(window.__OMNI_HOTKEY_REGISTRY__) ? window.__OMNI_HOTKEY_REGISTRY__.slice() : [];
     window.__OMNI_HOTKEY_REGISTRY__ = _defaultOmniHotkeys;
@@ -10488,6 +10525,7 @@ def compile_storyboard_html(
         if (typeof v232PostScheduleCpmOpen !== "undefined" && v232PostScheduleCpmOpen && typeof toggleV232PostScheduleCpmHUD === "function") toggleV232PostScheduleCpmHUD(false);
         if (typeof closeAllV238HUDs === 'function') closeAllV238HUDs(true);
         if (typeof closeAllV239HUDs === 'function') closeAllV239HUDs(true);
+        if (typeof closeAllV240HUDs === 'function') closeAllV240HUDs(true);
         closeSecondaryOpenHUDs('');
         const mixerEl = document.getElementById('animatic-audio-mixer');
         if (mixerEl && mixerEl.classList.contains('open')) toggleMixer();
@@ -10625,6 +10663,7 @@ def compile_storyboard_html(
         || (typeof isV237HUDOpen === 'function' && isV237HUDOpen())
         || (typeof isV238HUDOpen === 'function' && isV238HUDOpen())
         || (typeof isV239HUDOpen === 'function' && isV239HUDOpen())
+        || (typeof isV240HUDOpen === 'function' && isV240HUDOpen())
         || (Array.isArray(window.__omniHudModals) && window.__omniHudModals.some(function(m) {{ return m && ((typeof m.isOpen === 'function' && m.isOpen()) || (typeof m.isOpenFn === 'function' && m.isOpenFn())); }}))
       );
       if (_activeModalOpen) return;
@@ -10734,6 +10773,8 @@ def compile_storyboard_html(
       if (typeof initV236HUDs === 'function') initV236HUDs();
       if (typeof initV237HUDs === 'function') initV237HUDs();
       if (typeof initV238HUDs === 'function') initV238HUDs();
+      if (typeof initV239HUDs === 'function') initV239HUDs();
+      if (typeof initV240HUDs === 'function') initV240HUDs();
       updateGafferLighting();
       updateKelvinCCT({cct_kelvin});
       updateHazeDensity({haze_density_pct});

@@ -1,7 +1,7 @@
 {
-  "version": "2.39.0",
+  "version": "2.40.0",
   "project_title": "Advanced Quantum Computing Silicon Proce",
-  "timestamp": "2026-12-17T10:40:40.434171+00:00",
+  "timestamp": "2026-12-18T14:07:54.362783+00:00",
   "overall_score": 100.0,
   "passed": true,
   "critical_findings_count": 0,
@@ -992,6 +992,36 @@
         },
         {
           "severity": "info",
+          "category": "transportation_fleet_delivery",
+          "message": "Production Transportation Fleet & RFC 7946 GeoJSON deliverables verified on disk: transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, transportation_captain_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "transportation_fleet_artifacts": [
+              "transportation_fleet_manifest.json",
+              "basecamp_fleet_route.geojson",
+              "fleet_hos_axle_ledger.csv",
+              "transportation_captain_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
+          "category": "camera_exposure_delivery",
+          "message": "Camera Exposure & EMVA 1288 Photometry deliverables verified on disk: camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, dp_exposure_photometry_brief.md.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "camera_exposure_artifacts": [
+              "camera_exposure_manifest.json",
+              "sensor_exposure_snr_ledger.csv",
+              "mattebox_filter_pack_order.csv",
+              "dp_exposure_photometry_brief.md"
+            ]
+          }
+        },
+        {
+          "severity": "info",
           "category": "continuity_blocking_schema",
           "message": "MasterContinuityBlockingSpec verified (2 scenes, continuity_passed=True).",
           "remediation": null,
@@ -1120,13 +1150,13 @@
         {
           "severity": "info",
           "category": "otio_coherence_schema",
-          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=4944f52c2ac1..., coherence_score=100.0, shoot_day_ready=True).",
+          "message": "MasterOtioCoherenceManifest verified (OTIO_0.16_COMPAT, 7 tracks, otio_sha256=982407e805ff..., coherence_score=100.0, shoot_day_ready=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "schema_version": "OTIO_0.16_COMPAT",
             "track_count": 7,
-            "otio_sha256_prefix": "4944f52c2ac1"
+            "otio_sha256_prefix": "982407e805ff"
           }
         },
         {
@@ -1201,13 +1231,13 @@
         {
           "severity": "info",
           "category": "archive_vault_schema",
-          "message": "MasterArchiveVaultManifest verified (bag_id=bag-ded11c24, oxum=1041101.298, entries=298 across 6 departments).",
+          "message": "MasterArchiveVaultManifest verified (bag_id=bag-66d007b9, oxum=1069864.306, entries=306 across 6 departments).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
-            "bag_id": "bag-ded11c24",
-            "payload_oxum": "1041101.298",
-            "entries_count": 298
+            "bag_id": "bag-66d007b9",
+            "payload_oxum": "1069864.306",
+            "entries_count": 306
           }
         },
         {
@@ -1620,9 +1650,25 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "transportation_fleet_schema",
+          "message": "MasterTransportationFleetManifest verified (veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "camera_exposure_schema",
+          "message": "MasterCameraExposureManifest verified (dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
         }
       ],
-      "summary": "FDE review completed with score 25.0/25.0. 122 findings."
+      "summary": "FDE review completed with score 25.0/25.0. 126 findings."
     },
     {
       "persona": "council-agent-engineer",
@@ -1638,6 +1684,16 @@
           "remediation": null,
           "suggested_fix": null,
           "details": null
+        },
+        {
+          "severity": "info",
+          "category": "hdr_prompt_token_compliance",
+          "message": "HDR broadcast color volume prompt tokens verified across 2/2 scene prompts.",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "hdr_scenes_count": 2
+          }
         },
         {
           "severity": "info",
@@ -1879,7 +1935,7 @@
         {
           "severity": "info",
           "category": "archive_vault_schema_compliance",
-          "message": "RFC 8493 Archive Vault contract verified (bag=bag-ded11c24, oxum=1041101.298, artifacts=298).",
+          "message": "RFC 8493 Archive Vault contract verified (bag=bag-66d007b9, oxum=1069864.306, artifacts=306).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2238,6 +2294,22 @@
         },
         {
           "severity": "info",
+          "category": "transportation_fleet_schema_compliance",
+          "message": "MasterTransportationFleetManifest raw-physics verified (scenes=2, veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "camera_exposure_schema_compliance",
+          "message": "MasterCameraExposureManifest raw-physics verified (scenes=2, dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "otio_chk22_storyboard_layers_coherence",
           "message": "OTIO CHK-22-STORYBOARD-LAYERS-VFX-PACKSHOT coherence check passed.",
           "remediation": null,
@@ -2319,7 +2391,7 @@
         {
           "severity": "info",
           "category": "otio_chk36_set_medic_coherence",
-          "message": "OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (37-check OTIO matrix).",
+          "message": "OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (39-check OTIO matrix).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2327,7 +2399,23 @@
         {
           "severity": "info",
           "category": "otio_chk37_ocio_aces_coherence",
-          "message": "OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (37-check OTIO matrix).",
+          "message": "OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (39-check OTIO matrix).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk38_transportation_fleet_coherence",
+          "message": "OTIO CHK-38 Transportation Fleet coherence check passed (39-check OTIO matrix).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "otio_chk39_camera_exposure_coherence",
+          "message": "OTIO CHK-39 Camera Exposure Photometry coherence check passed (39-check OTIO matrix).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -2947,13 +3035,13 @@
         {
           "severity": "info",
           "category": "domain_archive_vault_calibration",
-          "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-16).",
+          "message": "RFC 8493 Archive Vault calibrated for 'tech_hardware' (retention_tier=campaign_2_year, rights_expiry=2028-12-17).",
           "remediation": null,
           "suggested_fix": null,
           "details": {
             "domain": "tech_hardware",
             "retention_tier": "campaign_2_year",
-            "rights_expiry_iso": "2028-12-16"
+            "rights_expiry_iso": "2028-12-17"
           }
         },
         {
@@ -3545,6 +3633,56 @@
         },
         {
           "severity": "info",
+          "category": "domain_transportation_fleet_calibration",
+          "message": "Production Transportation Fleet calibrated for 'tech_hardware' (Mode A, veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "tech_hardware",
+            "expected_propulsion": "battery_electric_ev",
+            "scenes": 2,
+            "total_vehicles": 8,
+            "max_gvwr_utilization_pct": 75.15,
+            "max_driver_on_duty_hours": 9.2,
+            "min_driver_rest_hours": 12.0,
+            "min_horizontal_clearance_m": 4.697,
+            "min_vertical_clearance_m": 0.95,
+            "max_curb_utilization_pct": 50.0,
+            "max_unit_move_min": 38.0,
+            "min_range_reserve_pct": 95.0,
+            "total_fleet_co2e_kg": 14.4,
+            "non_healable_holds": [],
+            "tampered_cleared": false,
+            "has_critical_violation": false,
+            "transportation_fleet_cleared": true
+          }
+        },
+        {
+          "severity": "info",
+          "category": "domain_camera_exposure_calibration",
+          "message": "Camera Exposure & EMVA 1288 Photometry calibrated for 'tech_hardware' (Mode A, dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": {
+            "domain": "tech_hardware",
+            "expected_sensor_profile": "arri_alexa_35_s35",
+            "scenes": 2,
+            "max_abs_delta_ev": 0.024,
+            "max_highlight_clip_stops": 0.0,
+            "max_inter_scene_ev_jump": 0.0,
+            "max_airy_to_pitch_ratio": 0.619,
+            "min_snr_18_db": 37.56,
+            "min_dynamic_range_stops": 14.48,
+            "max_pan_judder_ratio": 0.937,
+            "max_nd_optical_density": 0.9,
+            "non_healable_holds": [],
+            "tampered_cleared": false,
+            "has_critical_violation": false,
+            "camera_exposure_cleared": true
+          }
+        },
+        {
+          "severity": "info",
           "category": "domain_cross_alignment",
           "message": "Domain cross-alignment verified: explicit domain_archetype 'tech_hardware' matches strategic brief classification.",
           "remediation": null,
@@ -3750,7 +3888,7 @@
         {
           "severity": "info",
           "category": "animatic_command_palette_hud",
-          "message": "Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/').",
+          "message": "Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/' (77 unique commands)).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4125,6 +4263,22 @@
         },
         {
           "severity": "info",
+          "category": "animatic_transportation_fleet_hud",
+          "message": "Production Transportation Fleet HUD verified (#modal-transportation-fleet WCAG dialog / #transportation-fleet-svg / #btn-transportation-fleet-animatic / 'transportationfleet' / [Alt+Shift+F5]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_camera_exposure_hud",
+          "message": "Camera Exposure & EMVA 1288 Photometry HUD verified (#modal-camera-exposure-photometry WCAG dialog / #camera-exposure-snr-svg / #btn-camera-exposure-animatic / 'cameraexposurephotometry' / [Alt+Shift+F6]).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_hotkey_registry",
           "message": "window.__OMNI_HOTKEY_REGISTRY__ verified in compiled animatic.",
           "remediation": null,
@@ -4405,6 +4559,14 @@
         },
         {
           "severity": "info",
+          "category": "animatic_hotkeys_transportation_exposure",
+          "message": "Production Transportation, Fleet Axle/HOS & Basecamp HUD [Alt+Shift+F5], Camera Exposure, Incident Photometry & EMVA 1288 SNR HUD [Alt+Shift+F6] global keyboard hotkeys verified (v240).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
           "category": "animatic_v235_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.35 HUD modals (#modal-rf-spectrum, #modal-mocap-volume).",
           "remediation": null,
@@ -4439,6 +4601,14 @@
           "severity": "info",
           "category": "animatic_v239_modal_registration",
           "message": "Explicit registerHudModal() isolation verified for v2.39 HUD modals (#modal-set-medic-health, #modal-ocio-aces-pipeline).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "animatic_v240_modal_registration",
+          "message": "Explicit registerHudModal() isolation verified for v2.40 HUD modals (#modal-transportation-fleet, #modal-camera-exposure-photometry).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -4703,6 +4873,22 @@
           "severity": "info",
           "category": "ux_ocio_aces_readiness",
           "message": "OpenColorIO OCIO v2.4 ACES 2.0 UX telemetry verified (cond=1.00, ssi=91.8, tlci=96.8, ap1=0.226, cv=1024.0, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_transportation_fleet_readiness",
+          "message": "Production Transportation Fleet UX telemetry verified (veh=8, gvwr=75.2%, duty=9.2h, curb=50.0%, co2=14.4kg, cleared=True).",
+          "remediation": null,
+          "suggested_fix": null,
+          "details": null
+        },
+        {
+          "severity": "info",
+          "category": "ux_camera_exposure_readiness",
+          "message": "Camera Exposure & EMVA 1288 Photometry UX telemetry verified (dEV=0.024, snr=37.6dB, dr=14.5st, airy=0.62x, pan=0.94x, cleared=True).",
           "remediation": null,
           "suggested_fix": null,
           "details": null
@@ -6287,6 +6473,54 @@
         "omni_director/tools/archive_vault.py",
         "omni_director/tools/html_compiler.py",
         "omni_director/tools/html_hud_v239.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-079",
+      "title": "Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine",
+      "problem_statement": "Transportation Captains, Unit Production Managers, Location Managers, and Sustainability Leads for 'Advanced Quantum Computing Silicon Proce' lack deterministic verification of commercial film fleet logistics including Federal Bridge Gross Weight Formula B and single/tandem axle load ceilings, FMCSA 49 CFR Part 395 Hours of Service (11h drive / 14h on-duty / 10h rest / 70h rolling 7-day), Ackermann swept-path turning clearances & basecamp curb footprints, unit-move curfews, range reserves, and Tier-4 Diesel/HVO/EV propulsion carbon accounting with RFC 7946 GeoJSON routing.",
+      "proposed_solution": "Implement FleetVehicleClassEnum, FleetPropulsionEnum, TransportClearanceEnum, FleetVehicleLoadSpec, DriverHosShiftSpec, BasecampSweptPathSpec, UnitMoveEnergySpec, SceneTransportationFleetSpec, and MasterTransportationFleetManifest schemas (master_transportation_fleet / scene.transportation_fleet_spec); omni_director.tools.transportation_fleet (compute_bridge_weight_limit_kg, compute_vehicle_axle_metrics, evaluate_fmcsa_hos_compliance, compute_swept_path_clearance_m, compute_basecamp_curb_footprint_m, compute_unit_move_and_energy_metrics, evaluate_scene_transportation_fleet, evaluate_transportation_fleet_compliance, heal_transportation_fleet_manifest, compile_transportation_fleet_manifest, export_transportation_fleet_bundle exporting transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, and transportation_captain_brief.md); 6-domain Mode A/B calibration via get_domain_transportation_fleet_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [TRANSPORT_FLEET: ...] prompt stripping & 4 non-healable holds (DOT_BRIDGE_OVERWEIGHT_HOLD, FMCSA_HOS_VIOLATION_HOLD, BASECAMP_ACCESS_BLOCKED_HOLD, UNIT_MOVE_CURFEW_HOLD); OTIO CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-transportation-fleet, #transportation-fleet-svg, #btn-transportation-fleet-animatic, hotkey 'Alt+Shift+F5').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/transportation_fleet.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v240.py",
+        "omni_director/agents/agent.py",
+        "omni_director/agents/council.py",
+        "omni_director/tools/nle_export.py",
+        "omni_director/telemetry.py",
+        "omni_director/cli.py",
+        "omni_director/__init__.py"
+      ],
+      "priority": "P0",
+      "status": "implemented"
+    },
+    {
+      "feature_id": "PM-FEAT-080",
+      "title": "Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine",
+      "problem_statement": "Directors of Photography, 1st ACs, DITs, Gaffers, and Visual Effects Supervisors for 'Advanced Quantum Computing Silicon Proce' lack deterministic verification of ISO 2720 incident lux photometry, highlight clip headroom, Mode B inter-scene EV continuity (<= 0.33 stops), IR pollution contamination at ND >= 1.20 OD, Airy disk diffraction softening, EMVA 1288 sensor SNR (dB) & dynamic range (stops), and ASC 7s/9s critical pan-speed judder physics.",
+      "proposed_solution": "Implement CinemaSensorProfileEnum, NdFiltrationTypeEnum, ExposureClearanceEnum, IncidentPhotometrySpec, OpticalNdStackSpec, SensorEmvaSnrSpec, PanJudderMotionSpec, SceneCameraExposureSpec, and MasterCameraExposureManifest schemas (master_camera_exposure / scene.camera_exposure_spec); omni_director.tools.camera_exposure_photometry (compute_photometric_exposure_metrics, compute_ir_pollution_and_diffraction, compute_emva1288_sensor_snr, compute_pan_judder_and_blur, evaluate_scene_camera_exposure, evaluate_camera_exposure_compliance, heal_camera_exposure_manifest, compile_camera_exposure_manifest, export_camera_exposure_bundle exporting camera_exposure_manifest.json, sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, and dp_exposure_photometry_brief.md); 6-domain Mode A/B calibration via get_domain_camera_exposure_profile() & hydrate_transportation_fleet_and_camera_exposure_specs(); [CAMERA_EXPOSURE: ...] prompt stripping & 5 non-healable holds (SENSOR_HIGHLIGHT_CLIP_HOLD, IR_POLLUTION_CONTAMINATION_HOLD, DIFFRACTION_SOFTENING_HOLD, LOW_LIGHT_SNR_COLLAPSE_HOLD, PAN_JUDDER_STROBING_HOLD); OTIO CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR; and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-camera-exposure-photometry, #camera-exposure-snr-svg, #btn-camera-exposure-animatic, hotkey 'Alt+Shift+F6').",
+      "target_modules": [
+        "omni_director/schemas.py",
+        "omni_director/tools/camera_exposure_photometry.py",
+        "omni_director/presets.py",
+        "omni_director/tools/prompt_auditor.py",
+        "omni_director/tools/otio_coherence.py",
+        "omni_director/tools/archive_vault.py",
+        "omni_director/tools/html_compiler.py",
+        "omni_director/tools/html_hud_v240.py",
         "omni_director/agents/agent.py",
         "omni_director/agents/council.py",
         "omni_director/tools/nle_export.py",

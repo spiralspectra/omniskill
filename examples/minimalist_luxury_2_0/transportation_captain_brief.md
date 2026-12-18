@@ -1,0 +1,19 @@
+# Transportation Captain Fleet, DOT Bridge & Basecamp Operations Brief
+**Project**: Minimalist Luxury Haute Couture Silk Vel
+**Fleet Token**: `TRN-C825AA2111` | **Domain**: `luxury_fashion` | **Mode**: `Mode A`
+
+## Executive Fleet Weight, FMCSA HOS & Sustainability KPIs
+- **Total Fleet Vehicles**: `8` (EV/HVO Clean Share: `75.0%`)
+- **Max GVWR Utilization**: `75.2%` (Mode A <= `95%`, Mode B <= `90%`, Hold > `100%`)
+- **Peak Driver On-Duty / Min Rest**: `9.5h` / `11.5h` (Federal Caps: `11h` Drv / `14h` Duty / `10h` Rest / `70h` 7-Day)
+- **Min Basecamp Swept-Path / Vertical Margin**: `3.80m` / `0.80m`
+- **Max Curb Utilization**: `53.1%` (Mode A <= `95%`, Mode B <= `85%`)
+- **Max Unit-Move Time / Min Range Reserve**: `40.0 min` / `95.2%`
+- **Total Fleet CO2e Emissions**: `5.76 kg`
+- **Overall Clearance**: `True` (Status: `cleared`, Non-Healable Holds: `NONE`)
+
+## Scene-by-Scene Transportation & Basecamp Ledger
+| Scene | Vehicles | Max GVWR (%) | HOS (Drv/Duty/Rest) | Horiz/Vert (m) | Curb (%) | Move (min) | Reserve (%) | CO2e (kg) | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| S01 | `4` | `75.2%` | `5.5/9.5/11.5h` | `3.80/0.80` | `53.1%` | `40.0` | `95.2%` | `2.88` | `cleared` |
+| S02 | `4` | `75.2%` | `5.5/9.5/11.5h` | `3.80/0.80` | `53.1%` | `40.0` | `95.2%` | `2.88` | `cleared` |

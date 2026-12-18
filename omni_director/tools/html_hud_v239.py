@@ -10,7 +10,7 @@ import re
 from html import escape as html_escape
 from typing import Any, Dict, Iterable, List, Optional
 
-from omni_director.schemas import MasterProductionBible, __version__, neutralize_csv_cell
+from omni_director.schemas import MasterProductionBible, __version__, is_mode_b, neutralize_csv_cell
 from omni_director.tools.ocio_aces_pipeline import (
     ACES_VERSION,
     DEFAULT_WORKING_SPACE,
@@ -56,10 +56,6 @@ from omni_director.tools.set_medic_health import (
 __version__ = __version__
 
 _MISSING = object()
-_MODE_B_RE = re.compile(
-    r"^(?:MODE[\s_-]*B(?=[^a-zA-Z0-9]|$)|B(?=[^a-zA-Z0-9]|$))|(?:\b|_)(?:CONTINUOUS|EXTENSION|ONER|HYBRID)(?:\b|_)",
-    re.IGNORECASE,
-)
 
 
 def _strict_bool(val: Any, default: bool = False) -> bool:
@@ -133,9 +129,8 @@ def _enum_val(val: Any, default: str = "") -> str:
 
 
 def _is_mode_b(mode: Any) -> bool:
-    """Returns True when storytelling mode is Mode B (Continuous Extension / Oner)."""
-    s = _enum_val(mode, default="A").strip()
-    return bool(_MODE_B_RE.search(s))
+    """Returns True when storytelling mode is Mode B (Continuous Extension / Oner) via canonical schemas.is_mode_b."""
+    return bool(is_mode_b(mode))
 
 
 def _str_list(val: Any) -> List[str]:
@@ -1069,8 +1064,9 @@ def build_v239_hud_js(sm_state: Dict[str, Any], oc_state: Dict[str, Any]) -> str
     }
 
     function _v239IsModeB(modeStr) {
-      const s = String(modeStr || 'A').trim().toUpperCase();
-      return /^(?:MODE[\s_-]*B(?=[^a-zA-Z0-9]|$)|B(?=[^a-zA-Z0-9]|$))|(?:\b|_)(?:CONTINUOUS|EXTENSION|ONER|HYBRID)(?:\b|_)/.test(s);
+      const s = String(modeStr || 'A').trim();
+      if (!s) return false;
+      return /^(?:MODE[\s_-]*B(?=$|[^a-zA-Z0-9])|B(?=$|[\s:(]))|(?:^|[^a-zA-Z0-9])(?:CONTINUOUS|EXTENSION|ONER)(?=$|[^a-zA-Z0-9])/i.test(s);
     }
 
     function _v239SanitizeOcioYaml(val, fallback, maxLen) {

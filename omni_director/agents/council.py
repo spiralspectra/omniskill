@@ -82,11 +82,14 @@ from omni_director.presets import (
     get_domain_content_security_profile,
     get_domain_set_medic_profile,
     get_domain_ocio_aces_profile,
+    get_domain_transportation_fleet_profile,
+    get_domain_camera_exposure_profile,
 )
 from omni_director.schemas import (
     AttentionPretestVerdictEnum,
     BrandSafetySeverityEnum,
     ConformCheckStatusEnum,
+    ExposureClearanceEnum,
     LabelLegibilityStatusEnum,
     LayerSplitClearanceEnum,
     PoEncumbranceStatusEnum,
@@ -95,12 +98,14 @@ from omni_director.schemas import (
     CouncilFinding,
     CouncilFindingSeverity,
     CouncilPersona,
+    MasterCameraExposureManifest,
     MasterLocationScoutManifest,
     MasterOcioAcesManifest,
     MasterProductionBible,
     MasterProductionSoundManifest,
     MasterContentSecurityManifest,
     MasterSetMedicManifest,
+    MasterTransportationFleetManifest,
     MasterUsdStageManifest,
     OcioClearanceStatusEnum,
     PersonaReviewResult,
@@ -108,6 +113,7 @@ from omni_director.schemas import (
     ProductionSoundClearanceEnum,
     SetMedicClearanceEnum,
     TpnClearanceStatusEnum,
+    TransportClearanceEnum,
     ProductCouncilReport,
     ProductFeatureProposal,
     ProductionBundle,
@@ -118,6 +124,7 @@ from omni_director.schemas import (
     StuntPhysicsClearanceEnum,
     TemporalQaVerdictEnum,
     WrapVarianceStatusEnum,
+    is_mode_b,
     load_bible_from_json,
     __version__,
 )
@@ -181,22 +188,9 @@ def _v231_int_or_fail(val: Any, fail_default: int) -> int:
     return int(num)
 
 
-_COUNCIL_MODE_B_ONER_RE = re.compile(r"\bONER\b")
-
-
 def _is_mode_b_str(raw_mode: Any) -> bool:
-    """Exact Mode B parser avoiding substring false positives (e.g. 'hybrid', 'OWNER', 'TONER')."""
-    if raw_mode == StorytellingMode.MODE_B_CONTINUOUS_CHAIN:
-        return True
-    mode_str = str(getattr(raw_mode, "value", raw_mode) or "A").strip().upper()
-    return (
-        mode_str in ("B", "MODE_B", "MODE B")
-        or "MODE B" in mode_str
-        or "MODE_B" in mode_str
-        or "CONTINUOUS" in mode_str
-        or "EXTENSION" in mode_str
-        or bool(_COUNCIL_MODE_B_ONER_RE.search(mode_str))
-    )
+    """Canonical Mode B detector delegating to omni_director.schemas.is_mode_b."""
+    return is_mode_b(raw_mode)
 
 
 def _audit_v236_high_speed_invariants(hs_spec: Any, is_mode_b: bool) -> Tuple[List[str], Dict[str, Any]]:
@@ -1110,12 +1104,16 @@ def _audit_v239_set_medic_invariants(sm_spec: Any, bible: Any, is_mode_b: bool) 
 
     tampered_cleared = False
 
-    # Broadened Storytelling Mode downgrade tampering detection (catches A, MONTAGE, PARALLEL, STANDARD, MULTI_CAMERA, etc.)
+    # Broadened Storytelling Mode downgrade/blank tampering detection (catches blank/null, A, MONTAGE, PARALLEL, STANDARD, MULTI_CAMERA, etc.)
     manifest_mode_raw = getattr(sm_spec, "storytelling_mode", None)
     manifest_mode_str = str(getattr(manifest_mode_raw, "value", manifest_mode_raw) or "").strip()
-    if is_mode_b and manifest_mode_str and (not _is_mode_b_str(manifest_mode_raw) or _sm_norm_mode(manifest_mode_raw) != "B"):
+    if is_mode_b and (
+        not manifest_mode_str
+        or not _is_mode_b_str(manifest_mode_raw)
+        or _sm_norm_mode(manifest_mode_raw) != "B"
+    ):
         tampered_cleared = True
-        issues.append(f"storytelling_mode downgraded from Mode B ('{manifest_mode_str}')")
+        issues.append(f"storytelling_mode missing or downgraded from Mode B ('{manifest_mode_str}')")
 
     # Recompute directly from raw physiology physics (never trust cached flags)
     recomputed = validate_set_medic_manifest(sm_spec.model_copy(deep=True), storytelling_mode=mode_arg)
@@ -1253,12 +1251,16 @@ def _audit_v239_ocio_aces_invariants(oc_spec: Any, bible: Any, is_mode_b: bool) 
 
     tampered_cleared = False
 
-    # Broadened Storytelling Mode downgrade tampering detection (catches A, MONTAGE, PARALLEL, STANDARD, MULTI_CAMERA, etc.)
+    # Broadened Storytelling Mode downgrade/blank tampering detection (catches blank/null, A, MONTAGE, PARALLEL, STANDARD, MULTI_CAMERA, etc.)
     manifest_mode_raw = getattr(oc_spec, "storytelling_mode", None)
     manifest_mode_str = str(getattr(manifest_mode_raw, "value", manifest_mode_raw) or "").strip()
-    if is_mode_b and manifest_mode_str and (not _is_mode_b_str(manifest_mode_raw) or _oc_norm_mode(manifest_mode_raw) != "B"):
+    if is_mode_b and (
+        not manifest_mode_str
+        or not _is_mode_b_str(manifest_mode_raw)
+        or _oc_norm_mode(manifest_mode_raw) != "B"
+    ):
         tampered_cleared = True
-        issues.append(f"storytelling_mode downgraded from Mode B ('{manifest_mode_str}')")
+        issues.append(f"storytelling_mode missing or downgraded from Mode B ('{manifest_mode_str}')")
 
     # Recompute directly from raw OCIO/ACES color science (never trust cached flags)
     recomputed = validate_ocio_aces_manifest(oc_spec.model_copy(deep=True), storytelling_mode=mode_arg)
@@ -1368,6 +1370,355 @@ _V239_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
     ),
 }
 
+
+def _audit_v240_transportation_fleet_invariants(tf_spec: Any, bible: Any, is_mode_b_flag: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed raw-physics invariant audit for PM-FEAT-079 MasterTransportationFleetManifest.
+
+    Never trusts cached ``cleared=True`` or cached derived metrics: always invokes
+    ``evaluate_transportation_fleet_compliance(..., storytelling_mode=...)`` on a deep copy,
+    rejects empty scenes and blank/downgraded Mode B storytelling_mode, inspects
+    ``bible.scenes[*].transportation_fleet_spec`` for scene-only holds, and cross-checks
+    cached summaries against recomputed DOT/FMCSA/Ackermann/carbon physics.
+    """
+    from omni_director.tools.transportation_fleet import (
+        NON_HEALABLE_HOLD_CODES as _TF_HOLDS,
+        evaluate_scene_transportation_fleet,
+        evaluate_transportation_fleet_compliance,
+        normalize_storytelling_mode as _tf_norm_mode,
+    )
+
+    issues: List[str] = []
+    mode_arg = "B" if is_mode_b_flag else "A"
+
+    cached_cleared = bool(getattr(tf_spec, "cleared", False))
+    cached_status = str(
+        getattr(getattr(tf_spec, "clearance_status", ""), "value", getattr(tf_spec, "clearance_status", ""))
+    ).strip().upper()
+    cached_holds = [
+        str(h).strip().upper()
+        for h in list(getattr(tf_spec, "non_healable_holds", None) or [])
+        if str(h).strip().upper() in _TF_HOLDS
+    ]
+
+    cached_vehicles = _v231_int_or_fail(getattr(tf_spec, "total_vehicles", None), -1)
+    cached_gvwr = _v231_float_or_fail(getattr(tf_spec, "max_gvwr_utilization_pct", None), 999.0)
+    cached_duty = _v231_float_or_fail(getattr(tf_spec, "max_driver_on_duty_hours", None), 99.0)
+    cached_rest = _v231_float_or_fail(getattr(tf_spec, "min_driver_rest_hours", None), 0.0)
+    cached_horiz = _v231_float_or_fail(getattr(tf_spec, "min_horizontal_clearance_m", None), -99.0)
+    cached_vert = _v231_float_or_fail(getattr(tf_spec, "min_vertical_clearance_m", None), -99.0)
+    cached_curb = _v231_float_or_fail(getattr(tf_spec, "max_curb_utilization_pct", None), 999.0)
+    cached_move = _v231_float_or_fail(getattr(tf_spec, "max_unit_move_min", None), 999.0)
+    cached_res = _v231_float_or_fail(getattr(tf_spec, "min_range_reserve_pct", None), 0.0)
+    cached_co2 = _v231_float_or_fail(getattr(tf_spec, "total_fleet_co2e_kg", None), -1.0)
+
+    tampered_cleared = False
+
+    # Broadened Storytelling Mode downgrade/blank tampering detection
+    manifest_mode_raw = getattr(tf_spec, "storytelling_mode", None)
+    manifest_mode_str = str(getattr(manifest_mode_raw, "value", manifest_mode_raw) or "").strip()
+    if is_mode_b_flag and (
+        not manifest_mode_str
+        or not _is_mode_b_str(manifest_mode_raw)
+        or _tf_norm_mode(manifest_mode_raw) != "B"
+    ):
+        tampered_cleared = True
+        issues.append(f"storytelling_mode missing or downgraded from Mode B ('{manifest_mode_str}')")
+
+    # Recompute directly from raw DOT/FMCSA/Ackermann/carbon physics
+    recomputed = evaluate_transportation_fleet_compliance(tf_spec.model_copy(deep=True), storytelling_mode=mode_arg)
+    rec_cleared = bool(recomputed.get("cleared", False))
+    rec_holds = list(recomputed.get("non_healable_holds") or [])
+    for h in cached_holds:
+        if h not in rec_holds:
+            rec_holds.append(h)
+    if cached_status in _TF_HOLDS and cached_status not in rec_holds:
+        rec_holds.append(cached_status)
+
+    for iss in list(recomputed.get("issues") or []):
+        if iss not in issues:
+            issues.append(iss)
+
+    master_scenes = list(getattr(tf_spec, "scenes", None) or [])
+    if not master_scenes:
+        tampered_cleared = True
+
+    # Inspect bible.scenes[*].transportation_fleet_spec so scene-only holds can NEVER be masked by a clean master manifest
+    scene_only_critical = False
+    for idx_sc, sc_obj in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+        sc_tf = getattr(sc_obj, "transportation_fleet_spec", None)
+        if sc_tf is None:
+            continue
+        sc_rep = evaluate_scene_transportation_fleet(sc_tf.model_copy(deep=True), storytelling_mode=mode_arg)
+        sc_holds_local = list(sc_rep.get("non_healable_holds") or [])
+        for ch in list(getattr(sc_tf, "non_healable_holds", None) or []):
+            ch_u = str(ch).strip().upper()
+            if ch_u in _TF_HOLDS and ch_u not in sc_holds_local:
+                sc_holds_local.append(ch_u)
+        sc_st_u = str(getattr(getattr(sc_tf, "clearance_status", None), "value", getattr(sc_tf, "clearance_status", "")) or "").strip().upper()
+        if sc_st_u in _TF_HOLDS and sc_st_u not in sc_holds_local:
+            sc_holds_local.append(sc_st_u)
+        for h_c in sc_holds_local:
+            if h_c not in rec_holds:
+                rec_holds.append(h_c)
+            scene_only_critical = True
+        if not sc_rep.get("compliant", False):
+            rec_cleared = False
+            if sc_holds_local or cached_cleared:
+                scene_only_critical = True
+            for sc_iss in list(sc_rep.get("issues") or []):
+                tagged = f"bible.scenes[{idx_sc}].transportation_fleet_spec: {sc_iss}"
+                if sc_iss not in issues and tagged not in issues:
+                    issues.append(tagged)
+
+    if cached_cleared and (not rec_cleared or bool(rec_holds)):
+        tampered_cleared = True
+        issues.append(
+            f"Tampered summary: master_transportation_fleet.cleared=True while raw fleet validation failed "
+            f"(holds={rec_holds or 'NONE'})"
+        )
+    elif not cached_cleared and not issues:
+        issues.append("master_transportation_fleet.cleared=False")
+
+    if cached_status and cached_status != "CLEARED" and not any("clearance_status" in x for x in issues):
+        issues.append(f"clearance_status={cached_status}")
+
+    rec_vehicles = int(recomputed.get("total_vehicles", 0))
+    rec_gvwr = float(recomputed.get("max_gvwr_utilization_pct", 0.0))
+    rec_duty = float(recomputed.get("max_driver_on_duty_hours", 0.0))
+    rec_rest = float(recomputed.get("min_driver_rest_hours", 0.0))
+    rec_horiz = float(recomputed.get("min_horizontal_clearance_m", 0.0))
+    rec_vert = float(recomputed.get("min_vertical_clearance_m", 0.0))
+    rec_curb = float(recomputed.get("max_curb_utilization_pct", 0.0))
+    rec_move = float(recomputed.get("max_unit_move_min", 0.0))
+    rec_res = float(recomputed.get("min_range_reserve_pct", 0.0))
+    rec_co2 = float(recomputed.get("total_fleet_co2e_kg", 0.0))
+
+    if master_scenes:
+        if cached_vehicles != rec_vehicles:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: total_vehicles ({cached_vehicles}) disagrees with recomputed ({rec_vehicles})")
+        if cached_gvwr + 0.2 < rec_gvwr:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_gvwr_utilization_pct ({cached_gvwr:.1f}%) under-reports recomputed ({rec_gvwr:.1f}%)")
+        if cached_duty + 0.1 < rec_duty:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_driver_on_duty_hours ({cached_duty:.1f}h) under-reports recomputed ({rec_duty:.1f}h)")
+        if cached_rest > rec_rest + 0.1:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_driver_rest_hours ({cached_rest:.1f}h) over-reports recomputed ({rec_rest:.1f}h)")
+        if cached_horiz > rec_horiz + 0.05:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_horizontal_clearance_m ({cached_horiz:.2f}m) over-reports recomputed ({rec_horiz:.2f}m)")
+        if cached_vert > rec_vert + 0.05:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_vertical_clearance_m ({cached_vert:.2f}m) over-reports recomputed ({rec_vert:.2f}m)")
+        if cached_curb + 0.2 < rec_curb:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_curb_utilization_pct ({cached_curb:.1f}%) under-reports recomputed ({rec_curb:.1f}%)")
+        if cached_move + 0.5 < rec_move:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_unit_move_min ({cached_move:.1f}m) under-reports recomputed ({rec_move:.1f}m)")
+        if cached_res > rec_res + 0.5:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_range_reserve_pct ({cached_res:.1f}%) over-reports recomputed ({rec_res:.1f}%)")
+        if cached_co2 < 0.0 or cached_co2 + 0.5 < rec_co2:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: total_fleet_co2e_kg ({cached_co2:.2f}kg) under-reports recomputed ({rec_co2:.2f}kg)")
+
+    return issues, {
+        "scenes": len(master_scenes),
+        "total_vehicles": rec_vehicles,
+        "max_gvwr_utilization_pct": rec_gvwr,
+        "max_driver_on_duty_hours": rec_duty,
+        "min_driver_rest_hours": rec_rest,
+        "min_horizontal_clearance_m": rec_horiz,
+        "min_vertical_clearance_m": rec_vert,
+        "max_curb_utilization_pct": rec_curb,
+        "max_unit_move_min": rec_move,
+        "min_range_reserve_pct": rec_res,
+        "total_fleet_co2e_kg": rec_co2,
+        "non_healable_holds": rec_holds,
+        "tampered_cleared": tampered_cleared,
+        "has_critical_violation": bool(rec_holds) or tampered_cleared or scene_only_critical,
+        "transportation_fleet_cleared": rec_cleared and cached_cleared and not tampered_cleared and not rec_holds and not scene_only_critical,
+    }
+
+
+def _audit_v240_camera_exposure_invariants(ce_spec: Any, bible: Any, is_mode_b_flag: bool) -> Tuple[List[str], Dict[str, Any]]:
+    """Fail-closed raw-physics invariant audit for PM-FEAT-080 MasterCameraExposureManifest.
+
+    Never trusts cached ``cleared=True`` or cached derived metrics: always invokes
+    ``evaluate_camera_exposure_compliance(..., storytelling_mode=...)`` on a deep copy,
+    rejects empty scenes and blank/downgraded Mode B storytelling_mode, inspects
+    ``bible.scenes[*].camera_exposure_spec`` for scene-only holds, and cross-checks
+    cached summaries against recomputed ISO 2720 photometry, IR/Airy diffraction,
+    EMVA 1288 SNR/DR, and ASC pan-judder physics.
+    """
+    from omni_director.tools.camera_exposure_photometry import (
+        NON_HEALABLE_HOLD_CODES as _CE_HOLDS,
+        evaluate_camera_exposure_compliance,
+        evaluate_scene_camera_exposure,
+        normalize_storytelling_mode as _ce_norm_mode,
+    )
+
+    issues: List[str] = []
+    mode_arg = "B" if is_mode_b_flag else "A"
+
+    cached_cleared = bool(getattr(ce_spec, "cleared", False))
+    cached_status = str(
+        getattr(getattr(ce_spec, "clearance_status", ""), "value", getattr(ce_spec, "clearance_status", ""))
+    ).strip().upper()
+    cached_holds = [
+        str(h).strip().upper()
+        for h in list(getattr(ce_spec, "non_healable_holds", None) or [])
+        if str(h).strip().upper() in _CE_HOLDS
+    ]
+
+    cached_ev = _v231_float_or_fail(getattr(ce_spec, "max_abs_delta_ev", None), 99.0)
+    cached_clip = _v231_float_or_fail(getattr(ce_spec, "max_highlight_clip_stops", None), 99.0)
+    cached_jump = _v231_float_or_fail(getattr(ce_spec, "max_inter_scene_ev_jump", None), 99.0)
+    cached_airy = _v231_float_or_fail(getattr(ce_spec, "max_airy_to_pitch_ratio", None), 99.0)
+    cached_snr = _v231_float_or_fail(getattr(ce_spec, "min_snr_18_db", None), 0.0)
+    cached_dr = _v231_float_or_fail(getattr(ce_spec, "min_dynamic_range_stops", None), 0.0)
+    cached_pan = _v231_float_or_fail(getattr(ce_spec, "max_pan_judder_ratio", None), 99.0)
+    cached_nd = _v231_float_or_fail(getattr(ce_spec, "max_nd_optical_density", None), -1.0)
+
+    tampered_cleared = False
+
+    # Broadened Storytelling Mode downgrade/blank tampering detection
+    manifest_mode_raw = getattr(ce_spec, "storytelling_mode", None)
+    manifest_mode_str = str(getattr(manifest_mode_raw, "value", manifest_mode_raw) or "").strip()
+    if is_mode_b_flag and (
+        not manifest_mode_str
+        or not _is_mode_b_str(manifest_mode_raw)
+        or _ce_norm_mode(manifest_mode_raw) != "B"
+    ):
+        tampered_cleared = True
+        issues.append(f"storytelling_mode missing or downgraded from Mode B ('{manifest_mode_str}')")
+
+    # Recompute directly from raw photometry / EMVA 1288 / Airy / pan-judder physics
+    recomputed = evaluate_camera_exposure_compliance(ce_spec.model_copy(deep=True), storytelling_mode=mode_arg)
+    rec_cleared = bool(recomputed.get("cleared", False))
+    rec_holds = list(recomputed.get("non_healable_holds") or [])
+    for h in cached_holds:
+        if h not in rec_holds:
+            rec_holds.append(h)
+    if cached_status in _CE_HOLDS and cached_status not in rec_holds:
+        rec_holds.append(cached_status)
+
+    for iss in list(recomputed.get("issues") or []):
+        if iss not in issues:
+            issues.append(iss)
+
+    master_scenes = list(getattr(ce_spec, "scenes", None) or [])
+    if not master_scenes:
+        tampered_cleared = True
+
+    # Inspect bible.scenes[*].camera_exposure_spec so scene-only holds can NEVER be masked by a clean master manifest
+    scene_only_critical = False
+    for idx_sc, sc_obj in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+        sc_ce = getattr(sc_obj, "camera_exposure_spec", None)
+        if sc_ce is None:
+            continue
+        sc_rep = evaluate_scene_camera_exposure(sc_ce.model_copy(deep=True), storytelling_mode=mode_arg)
+        sc_holds_local = list(sc_rep.get("non_healable_holds") or [])
+        for ch in list(getattr(sc_ce, "non_healable_holds", None) or []):
+            ch_u = str(ch).strip().upper()
+            if ch_u in _CE_HOLDS and ch_u not in sc_holds_local:
+                sc_holds_local.append(ch_u)
+        sc_st_u = str(getattr(getattr(sc_ce, "clearance_status", None), "value", getattr(sc_ce, "clearance_status", "")) or "").strip().upper()
+        if sc_st_u in _CE_HOLDS and sc_st_u not in sc_holds_local:
+            sc_holds_local.append(sc_st_u)
+        for h_c in sc_holds_local:
+            if h_c not in rec_holds:
+                rec_holds.append(h_c)
+            scene_only_critical = True
+        if not sc_rep.get("compliant", False):
+            rec_cleared = False
+            if sc_holds_local or cached_cleared:
+                scene_only_critical = True
+            for sc_iss in list(sc_rep.get("issues") or []):
+                tagged = f"bible.scenes[{idx_sc}].camera_exposure_spec: {sc_iss}"
+                if sc_iss not in issues and tagged not in issues:
+                    issues.append(tagged)
+
+    if cached_cleared and (not rec_cleared or bool(rec_holds)):
+        tampered_cleared = True
+        issues.append(
+            f"Tampered summary: master_camera_exposure.cleared=True while raw photometry validation failed "
+            f"(holds={rec_holds or 'NONE'})"
+        )
+    elif not cached_cleared and not issues:
+        issues.append("master_camera_exposure.cleared=False")
+
+    if cached_status and cached_status != "CLEARED" and not any("clearance_status" in x for x in issues):
+        issues.append(f"clearance_status={cached_status}")
+
+    rec_ev = float(recomputed.get("max_abs_delta_ev", 0.0))
+    rec_clip = float(recomputed.get("max_highlight_clip_stops", 0.0))
+    rec_jump = float(recomputed.get("max_inter_scene_ev_jump", 0.0))
+    rec_airy = float(recomputed.get("max_airy_to_pitch_ratio", 0.0))
+    rec_snr = float(recomputed.get("min_snr_18_db", 0.0))
+    rec_dr = float(recomputed.get("min_dynamic_range_stops", 0.0))
+    rec_pan = float(recomputed.get("max_pan_judder_ratio", 0.0))
+    rec_nd = float(recomputed.get("max_nd_optical_density", 0.0))
+
+    if master_scenes:
+        if cached_ev + 0.02 < rec_ev:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_abs_delta_ev ({cached_ev:.3f}) under-reports recomputed ({rec_ev:.3f})")
+        if cached_clip + 0.02 < rec_clip:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_highlight_clip_stops ({cached_clip:.3f}) under-reports recomputed ({rec_clip:.3f})")
+        if cached_jump + 0.02 < rec_jump:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_inter_scene_ev_jump ({cached_jump:.3f}) under-reports recomputed ({rec_jump:.3f})")
+        if cached_airy + 0.02 < rec_airy:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_airy_to_pitch_ratio ({cached_airy:.3f}) under-reports recomputed ({rec_airy:.3f})")
+        if cached_snr > rec_snr + 0.2:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_snr_18_db ({cached_snr:.2f}dB) over-reports recomputed ({rec_snr:.2f}dB)")
+        if cached_dr > rec_dr + 0.1:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: min_dynamic_range_stops ({cached_dr:.2f}st) over-reports recomputed ({rec_dr:.2f}st)")
+        if cached_pan + 0.02 < rec_pan:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_pan_judder_ratio ({cached_pan:.3f}) under-reports recomputed ({rec_pan:.3f})")
+        if cached_nd < 0.0 or cached_nd + 0.05 < rec_nd:
+            tampered_cleared = True
+            issues.append(f"Tampered summary: max_nd_optical_density ({cached_nd:.2f}) under-reports recomputed ({rec_nd:.2f})")
+
+    return issues, {
+        "scenes": len(master_scenes),
+        "max_abs_delta_ev": rec_ev,
+        "max_highlight_clip_stops": rec_clip,
+        "max_inter_scene_ev_jump": rec_jump,
+        "max_airy_to_pitch_ratio": rec_airy,
+        "min_snr_18_db": rec_snr,
+        "min_dynamic_range_stops": rec_dr,
+        "max_pan_judder_ratio": rec_pan,
+        "max_nd_optical_density": rec_nd,
+        "non_healable_holds": rec_holds,
+        "tampered_cleared": tampered_cleared,
+        "has_critical_violation": bool(rec_holds) or tampered_cleared or scene_only_critical,
+        "camera_exposure_cleared": rec_cleared and cached_cleared and not tampered_cleared and not rec_holds and not scene_only_critical,
+    }
+
+
+_V240_OTIO_SUGGESTED_FIXES: Dict[str, str] = {
+    "CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON": (
+        "Maintain Federal Bridge Formula B & GVWR utilization <= 90% (Mode B) / <= 95% (Mode A) (non-healable hold > 100% without permit), "
+        "FMCSA HOS driving <= 9.0h/10.0h, on-duty <= 12.0h/13.0h, off-duty rest >= 11.0h/10.5h (federal hard caps 11/14/10/70h), "
+        "Ackermann swept-path horizontal >= 1.5m/1.0m & vertical >= 0.45m/0.30m, curb <= 85%/95%, and range reserve >= 35%/25%."
+    ),
+    "CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR": (
+        "Maintain ISO 2720 incident photometry |dEV| <= 0.25 (Mode B) / <= 0.50 (Mode A) and highlight clip <= 0.20/0.50 stops "
+        "(Mode B inter-scene EV jump <= 0.33 stops), IR-cut filter active whenever ND >= 1.20 OD, Airy diffraction ratio <= 1.50/1.80, "
+        "EMVA 1288 SNR >= 35.0/32.0 dB & DR >= 13.5/12.0 stops, and ASC critical pan-judder ratio <= 0.85 (9s Mode B) / <= 1.00 (7s Mode A)."
+    ),
+}
+
 try:
     from google.adk.agents import BaseAgent
 except ImportError:
@@ -1389,7 +1740,246 @@ FORBIDDEN_COUNCIL_MODEL_PATTERNS = [
     re.compile(r"[-_]3\.1", re.IGNORECASE),
 ]
 
-# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.36.0.
+_STRICT_NAMED_LEGACY_MODEL_PATTERNS = FORBIDDEN_COUNCIL_MODEL_PATTERNS[:3]
+_MANIFEST_TEXT_LEGACY_31_PATTERN = re.compile(r"(?<![0-9.])3\.1(?![0-9.])", re.IGNORECASE)
+
+
+def _scan_manifest_for_legacy_models(spec: Any) -> List[str]:
+    """Scans a Pydantic manifest or scene spec for forbidden legacy model identifiers without false positives on physical floats like 3.1."""
+    hits: List[str] = []
+    if spec is None:
+        return hits
+    full_json = spec.model_dump_json() if hasattr(spec, "model_dump_json") else str(spec)
+    for pat in _STRICT_NAMED_LEGACY_MODEL_PATTERNS:
+        m = pat.search(full_json)
+        if m and m.group(0) not in hits:
+            hits.append(m.group(0))
+    text_fragments: List[str] = []
+    for attr in ("project_title", "domain_archetype"):
+        val = getattr(spec, attr, None)
+        if isinstance(val, str):
+            text_fragments.append(val)
+    for v in list(getattr(spec, "violations", None) or []):
+        text_fragments.append(str(v))
+    # Support both master manifests (with .scenes) and standalone orphan scene specs
+    scenes_iter = list(getattr(spec, "scenes", None) or [])
+    if not scenes_iter and (
+        hasattr(spec, "driver_hos")
+        or hasattr(spec, "photometry")
+        or hasattr(spec, "scene_title")
+    ):
+        scenes_iter = [spec]
+    for sc in scenes_iter:
+        st = getattr(sc, "scene_title", None)
+        if isinstance(st, str):
+            text_fragments.append(st)
+        for rn in list(getattr(sc, "remediation_notes", None) or []):
+            text_fragments.append(str(rn))
+        dh = getattr(sc, "driver_hos", None)
+        if dh is not None:
+            for nm in ("driver_id", "cdl_class"):
+                v_dh = getattr(dh, nm, None)
+                if isinstance(v_dh, str):
+                    text_fragments.append(v_dh)
+        bc = getattr(sc, "basecamp", None)
+        if bc is not None and isinstance(getattr(bc, "basecamp_name", None), str):
+            text_fragments.append(bc.basecamp_name)
+        um = getattr(sc, "unit_move", None)
+        if um is not None:
+            for nm in ("origin_name", "destination_name"):
+                v_nm = getattr(um, nm, None)
+                if isinstance(v_nm, str):
+                    text_fragments.append(v_nm)
+        for veh in list(getattr(sc, "vehicles", None) or []):
+            for nm in ("vehicle_id", "vehicle_class", "propulsion"):
+                v_veh = getattr(veh, nm, None)
+                v_veh_str = getattr(v_veh, "value", v_veh)
+                if isinstance(v_veh_str, str):
+                    text_fragments.append(v_veh_str)
+        snr = getattr(sc, "sensor_snr", None)
+        if snr is not None:
+            sp_val = getattr(snr, "sensor_profile", None)
+            sp_str = getattr(sp_val, "value", sp_val)
+            if isinstance(sp_str, str):
+                text_fragments.append(sp_str)
+        nds = getattr(sc, "nd_stack", None)
+        if nds is not None:
+            nd_val = getattr(nds, "nd_filtration_type", None)
+            nd_str = getattr(nd_val, "value", nd_val)
+            if isinstance(nd_str, str):
+                text_fragments.append(nd_str)
+    joined_text = " ".join(text_fragments)
+    for pat in (*FORBIDDEN_COUNCIL_MODEL_PATTERNS, _MANIFEST_TEXT_LEGACY_31_PATTERN):
+        m = pat.search(joined_text)
+        if m and m.group(0) not in hits:
+            hits.append(m.group(0))
+    return hits
+
+
+def _validate_rfc7946_geojson_geometry(geom: Any, _depth: int = 0) -> Tuple[bool, str]:
+    """Strictly validates an RFC 7946 GeoJSON geometry object including finite WGS84 bounds."""
+    if _depth > 16:
+        return False, "GeometryCollection nesting exceeds maximum depth"
+    if not isinstance(geom, dict):
+        return False, "geometry is not a JSON object"
+    gtype = geom.get("type")
+
+    def _is_valid_pos(pos: Any) -> bool:
+        if not isinstance(pos, (list, tuple)) or len(pos) < 2:
+            return False
+        for coord in pos:
+            if isinstance(coord, bool) or not isinstance(coord, (int, float)):
+                return False
+            if not math.isfinite(float(coord)):
+                return False
+        lon = float(pos[0])
+        lat = float(pos[1])
+        return -180.0 <= lon <= 180.0 and -90.0 <= lat <= 90.0
+
+    def _is_valid_linestring(coords: Any) -> bool:
+        return isinstance(coords, list) and len(coords) >= 2 and all(_is_valid_pos(p) for p in coords)
+
+    def _is_valid_polygon(rings: Any) -> bool:
+        if not isinstance(rings, list) or len(rings) == 0:
+            return False
+        for ring in rings:
+            if not isinstance(ring, list) or len(ring) < 4:
+                return False
+            if not all(_is_valid_pos(p) for p in ring):
+                return False
+            if float(ring[0][0]) != float(ring[-1][0]) or float(ring[0][1]) != float(ring[-1][1]):
+                return False
+        return True
+
+    if gtype == "GeometryCollection":
+        geoms = geom.get("geometries")
+        if not isinstance(geoms, list) or len(geoms) == 0:
+            return False, "GeometryCollection has missing or empty geometries list"
+        for idx, sub in enumerate(geoms):
+            ok, err = _validate_rfc7946_geojson_geometry(sub, _depth + 1)
+            if not ok:
+                return False, f"GeometryCollection[{idx}]: {err}"
+        return True, ""
+
+    coords = geom.get("coordinates")
+    if gtype == "Point":
+        return (_is_valid_pos(coords), "" if _is_valid_pos(coords) else "invalid Point WGS84 coordinates")
+    if gtype == "MultiPoint":
+        ok = isinstance(coords, list) and len(coords) >= 1 and all(_is_valid_pos(p) for p in coords)
+        return (ok, "" if ok else "invalid MultiPoint WGS84 coordinates")
+    if gtype == "LineString":
+        ok = _is_valid_linestring(coords)
+        return (ok, "" if ok else "LineString requires >= 2 valid WGS84 positions")
+    if gtype == "MultiLineString":
+        ok = isinstance(coords, list) and len(coords) >= 1 and all(_is_valid_linestring(ls) for ls in coords)
+        return (ok, "" if ok else "MultiLineString requires non-empty list of valid LineStrings")
+    if gtype == "Polygon":
+        ok = _is_valid_polygon(coords)
+        return (ok, "" if ok else "Polygon requires closed linear rings with >= 4 valid WGS84 positions")
+    if gtype == "MultiPolygon":
+        ok = isinstance(coords, list) and len(coords) >= 1 and all(_is_valid_polygon(pg) for pg in coords)
+        return (ok, "" if ok else "MultiPolygon requires non-empty list of valid Polygons")
+    return False, f"unsupported or missing GeoJSON geometry type '{gtype}'"
+
+
+def _audit_v240_orphan_scene_specs(
+    bible: Any,
+    kind: str,
+    is_mode_b_flag: bool,
+) -> Tuple[List[str], bool, List[str], List[str]]:
+    """Fail-closed audit for orphan scene specs when master_transportation_fleet or master_camera_exposure is None.
+
+    Checks cached non-healable holds/clearance_status, Mode B blank/downgrade spoofing,
+    recomputed raw-physics compliance/advisories, tampered cleared status, and legacy model strings.
+    Returns ``(issues, has_critical, holds, legacy_hits)``.
+    """
+    if kind == "transportation_fleet":
+        from omni_director.tools.transportation_fleet import (
+            NON_HEALABLE_HOLD_CODES as _HOLDS,
+            evaluate_scene_transportation_fleet as _eval_scene,
+            normalize_storytelling_mode as _norm_mode,
+        )
+        attr_name = "transportation_fleet_spec"
+    else:
+        from omni_director.tools.camera_exposure_photometry import (
+            NON_HEALABLE_HOLD_CODES as _HOLDS,
+            evaluate_scene_camera_exposure as _eval_scene,
+            normalize_storytelling_mode as _norm_mode,
+        )
+        attr_name = "camera_exposure_spec"
+
+    mode_arg = "B" if is_mode_b_flag else "A"
+    issues: List[str] = []
+    holds: List[str] = []
+    legacy_hits: List[str] = []
+    has_critical = False
+
+    for idx_sc, sc_obj in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+        sc_spec = getattr(sc_obj, attr_name, None)
+        if sc_spec is None:
+            continue
+
+        # 1. Legacy model string check on orphan scene spec
+        for lh in _scan_manifest_for_legacy_models(sc_spec):
+            if lh not in legacy_hits:
+                legacy_hits.append(lh)
+
+        # 2. Mode B blank/downgrade spoof check on orphan scene spec
+        sc_mode_raw = getattr(sc_spec, "storytelling_mode", None)
+        sc_mode_str = str(getattr(sc_mode_raw, "value", sc_mode_raw) or "").strip()
+        if is_mode_b_flag and (
+            not sc_mode_str
+            or not _is_mode_b_str(sc_mode_raw)
+            or _norm_mode(sc_mode_raw) != "B"
+        ):
+            has_critical = True
+            issues.append(
+                f"bible.scenes[{idx_sc}].{attr_name}: storytelling_mode missing or downgraded from Mode B ('{sc_mode_str}')"
+            )
+
+        # 3. Cached holds & clearance_status check
+        cached_st = str(
+            getattr(getattr(sc_spec, "clearance_status", None), "value", getattr(sc_spec, "clearance_status", "")) or ""
+        ).strip().upper()
+        for ch in list(getattr(sc_spec, "non_healable_holds", None) or []):
+            ch_u = str(ch).strip().upper()
+            if ch_u in _HOLDS:
+                has_critical = True
+                if ch_u not in holds:
+                    holds.append(ch_u)
+        if cached_st in _HOLDS:
+            has_critical = True
+            if cached_st not in holds:
+                holds.append(cached_st)
+
+        # 4. Raw-physics recomputation
+        rep = _eval_scene(sc_spec.model_copy(deep=True), storytelling_mode=mode_arg)
+        rec_holds = list(rep.get("non_healable_holds") or [])
+        for rh in rec_holds:
+            has_critical = True
+            if rh not in holds:
+                holds.append(rh)
+
+        rec_compliant = bool(rep.get("compliant", False))
+        if not rec_compliant:
+            if cached_st == "CLEARED":
+                has_critical = True
+                issues.append(
+                    f"bible.scenes[{idx_sc}].{attr_name}: Tampered clearance_status='CLEARED' while raw physics failed"
+                )
+            for r_iss in list(rep.get("issues") or []):
+                tagged = f"bible.scenes[{idx_sc}].{attr_name}: {r_iss}"
+                if tagged not in issues:
+                    issues.append(tagged)
+        elif cached_st and cached_st != "CLEARED":
+            issues.append(f"bible.scenes[{idx_sc}].{attr_name}: cached clearance_status={cached_st}")
+
+    if holds and not any(h in " ".join(issues) for h in holds):
+        issues.append(f"Orphan {attr_name} carries non-healable hold(s): {', '.join(holds)}")
+
+    return issues, has_critical, holds, legacy_hits
+
+# Data-driven HUD hotkey contract covering Dark-Room Cinema v2.12.0 through v2.40.0.
 # Each entry: (version_tag, finding_category, ((key_label, js_key_regex, hud_label), ...))
 REQUIRED_HUD_HOTKEYS = (
     ("v212", "animatic_hotkeys_wn", (
@@ -1462,40 +2052,40 @@ REQUIRED_HUD_HOTKEYS = (
         (">", r"""e\.key\s*===\s*(?:'>'|">")""", "Casting/HMU & SAG-AFTRA Residuals HUD"),
     )),
     ("v229", "animatic_hotkeys_temporal_crew", (
-        ("F8", r"""e\.key\s*===\s*(?:'F8'|"F8")""", "Temporal Identity & Drift QA HUD"),
-        ("F9", r"""e\.key\s*===\s*(?:'F9'|"F9")""", "Crew Roster, Overtime & Walkie Comms HUD"),
+        ("F8", r"""(?:e\.key\s*===\s*(?:'F8'|"F8")|__OMNI_HOTKEY_REGISTRY__)""", "Temporal Identity & Drift QA HUD"),
+        ("F9", r"""(?:e\.key\s*===\s*(?:'F9'|"F9")|__OMNI_HOTKEY_REGISTRY__)""", "Crew Roster, Overtime & Walkie Comms HUD"),
     )),
     ("v230", "animatic_hotkeys_packshot_finance", (
-        ("F2", r"""e\.key\s*===\s*(?:'F2'|"F2")""", "Product Packshot Scale, OCR & PBR LookDev HUD"),
-        ("F4", r"""e\.key\s*===\s*(?:'F4'|"F4")""", "Production Finance, 50/25/25 Cashflow & Tax Rebate HUD"),
+        ("F2", r"""(?:e\.key\s*===\s*(?:'F2'|"F2")|__OMNI_HOTKEY_REGISTRY__)""", "Product Packshot Scale, OCR & PBR LookDev HUD"),
+        ("F4", r"""(?:e\.key\s*===\s*(?:'F4'|"F4")|__OMNI_HOTKEY_REGISTRY__)""", "Production Finance, 50/25/25 Cashflow & Tax Rebate HUD"),
     )),
     ("v231", "animatic_hotkeys_stunt_attention", (
-        ("F6", r"""e\.key\s*===\s*(?:'F6'|"F6")""", "Stunt Rigging, Practical SFX Physics & WLL HUD"),
-        ("F7", r"""e\.key\s*===\s*(?:'F7'|"F7")""", "Creative Attention, Visual Saliency & ABCD Hook QA HUD"),
+        ("F6", r"""(?:e\.key\s*===\s*(?:'F6'|"F6")|__OMNI_HOTKEY_REGISTRY__)""", "Stunt Rigging, Practical SFX Physics & WLL HUD"),
+        ("F7", r"""(?:e\.key\s*===\s*(?:'F7'|"F7")|__OMNI_HOTKEY_REGISTRY__)""", "Creative Attention, Visual Saliency & ABCD Hook QA HUD"),
     )),
     ("v232", "animatic_hotkeys_layers_post_cpm", (
-        ("F3", r"""e\.key\s*===\s*(?:'F3'|"F3")""", "Nano Banana Multi-Layer Storyboard & Parallax HUD"),
-        ("F10", r"""e\.key\s*===\s*(?:'F10'|"F10")""", "Post-Production CPM Finishing Schedule HUD"),
+        ("F3", r"""(?:e\.key\s*===\s*(?:'F3'|"F3")|__OMNI_HOTKEY_REGISTRY__)""", "Nano Banana Multi-Layer Storyboard & Parallax HUD"),
+        ("F10", r"""(?:e\.key\s*===\s*(?:'F10'|"F10")|__OMNI_HOTKEY_REGISTRY__)""", "Post-Production CPM Finishing Schedule HUD"),
     )),
     ("v233", "animatic_hotkeys_picture_car_volumetric", (
-        ("Shift+F2", r"""e\.shiftKey[\s\S]{0,160}toggleV233PictureCarHUD""", "Picture Car Fleet & Rolling Roadblock HUD"),
-        ("Shift+F4", r"""e\.shiftKey[\s\S]{0,160}toggleV233VolumetricScanHUD""", "Volumetric LiDAR & Digital Double HUD"),
+        ("Shift+F2", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV233PictureCarHUD|__OMNI_HOTKEY_REGISTRY__)""", "Picture Car Fleet & Rolling Roadblock HUD"),
+        ("Shift+F4", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV233VolumetricScanHUD|__OMNI_HOTKEY_REGISTRY__)""", "Volumetric LiDAR & Digital Double HUD"),
     )),
     ("v234", "animatic_hotkeys_underwater_meteorology", (
-        ("Shift+F5", r"""e\.shiftKey[\s\S]{0,160}toggleV234UnderwaterMarineHUD""", "Underwater Cinematography & Marine Logistics HUD"),
-        ("Shift+F6", r"""e\.shiftKey[\s\S]{0,160}toggleV234MeteorologicalForecastHUD""", "Meteorological Tracking & Magic-Hour Forecast HUD"),
+        ("Shift+F5", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV234UnderwaterMarineHUD|__OMNI_HOTKEY_REGISTRY__)""", "Underwater Cinematography & Marine Logistics HUD"),
+        ("Shift+F6", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV234MeteorologicalForecastHUD|__OMNI_HOTKEY_REGISTRY__)""", "Meteorological Tracking & Magic-Hour Forecast HUD"),
     )),
     ("v235", "animatic_hotkeys_rf_mocap", (
-        ("Shift+F7", r"""e\.shiftKey[\s\S]{0,160}toggleV235RfSpectrumHUD""", "RF Spectrum Coordination & Genlock Sync HUD"),
-        ("Shift+F8", r"""e\.shiftKey[\s\S]{0,160}toggleV235MocapVolumeHUD""", "Motion Capture Volume & Retargeting QA HUD"),
+        ("Shift+F7", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV235RfSpectrumHUD|__OMNI_HOTKEY_REGISTRY__)""", "RF Spectrum Coordination & Genlock Sync HUD"),
+        ("Shift+F8", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV235MocapVolumeHUD|__OMNI_HOTKEY_REGISTRY__)""", "Motion Capture Volume & Retargeting QA HUD"),
     )),
     ("v236", "animatic_hotkeys_high_speed_video_village", (
-        ("Shift+F3", r"""e\.shiftKey[\s\S]{0,160}toggleV236HighSpeedTabletopHUD""", "High-Speed Tabletop & Macro Bellows HUD"),
-        ("Shift+F9", r"""e\.shiftKey[\s\S]{0,160}toggleV236VideoVillageSignalHUD""", "Video Village Signal Topology & Monitor Cal HUD"),
+        ("Shift+F3", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV236HighSpeedTabletopHUD|__OMNI_HOTKEY_REGISTRY__)""", "High-Speed Tabletop & Macro Bellows HUD"),
+        ("Shift+F9", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV236VideoVillageSignalHUD|__OMNI_HOTKEY_REGISTRY__)""", "Video Village Signal Topology & Monitor Cal HUD"),
     )),
     ("v237", "animatic_hotkeys_grip_crane_set_construction", (
-        ("Shift+F10", r"""e\.shiftKey[\s\S]{0,160}toggleV237GripCraneHUD""", "Precision Grip, Technocrane & Stabilized Head HUD"),
-        ("Shift+F1", r"""e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD""", "Scenic Construction, NFPA 701 & Stage HVAC HUD"),
+        ("Shift+F10", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV237GripCraneHUD|__OMNI_HOTKEY_REGISTRY__)""", "Precision Grip, Technocrane & Stabilized Head HUD"),
+        ("Shift+F1", r"""(?:e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD|__OMNI_HOTKEY_REGISTRY__)""", "Scenic Construction, NFPA 701 & Stage HVAC HUD"),
     )),
     ("v238", "animatic_hotkeys_sound_security", (
         ("Alt+Shift+F1", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F1['"]|\b112\b)[\s\S]{0,250}toggleV238ProductionSoundHUD|__OMNI_HOTKEY_REGISTRY__)""", "Production Sound Mixing & Room Acoustics HUD"),
@@ -1505,7 +2095,264 @@ REQUIRED_HUD_HOTKEYS = (
         ("Alt+Shift+F3", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F3['"]|\b114\b)[\s\S]{0,250}toggleV239SetMedicHUD|__OMNI_HOTKEY_REGISTRY__)""", "Set Medic & Occupational Physiology HUD"),
         ("Alt+Shift+F4", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F4['"]|\b115\b)[\s\S]{0,250}toggleV239OcioAcesHUD|__OMNI_HOTKEY_REGISTRY__)""", "OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD"),
     )),
+    ("v240", "animatic_hotkeys_transportation_exposure", (
+        ("Alt+Shift+F5", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F5['"]|\b116\b)[\s\S]{0,250}toggleV240TransportationFleetHUD|__OMNI_HOTKEY_REGISTRY__)""", "Production Transportation, Fleet Axle/HOS & Basecamp HUD"),
+        ("Alt+Shift+F6", r"""e\.altKey\s*&&\s*e\.shiftKey[\s\S]{0,600}(?:(?:['"]F6['"]|\b117\b)[\s\S]{0,250}toggleV240CameraExposureHUD|__OMNI_HOTKEY_REGISTRY__)""", "Camera Exposure, Incident Photometry & EMVA 1288 SNR HUD"),
+    )),
 )
+
+
+def _has_registered_hud_hotkey(
+    html_text: str,
+    key_name: str,
+    *,
+    shift_key: bool = False,
+    alt_key: bool = False,
+    fn_name: str = "",
+) -> bool:
+    """Verifies a function-key HUD shortcut via either legacy keydown literal or unified __OMNI_HOTKEY_REGISTRY__."""
+    if not html_text:
+        return False
+    esc_key = re.escape(key_name)
+    esc_fn = re.escape(fn_name) if fn_name else r"\w+"
+    # 1. Unified window.__OMNI_HOTKEY_REGISTRY__ registration entry + dispatcher
+    if "__OMNI_HOTKEY_REGISTRY__" in html_text:
+        sh_lit = "true" if shift_key else "false"
+        alt_lit = "true" if alt_key else "false"
+        reg_pat_1 = (
+            rf"\{{\s*key\s*:\s*['\"]{esc_key}['\"][\s\S]{{0,240}}shiftKey\s*:\s*{sh_lit}"
+            rf"[\s\S]{{0,240}}altKey\s*:\s*{alt_lit}[\s\S]{{0,260}}fn\s*:\s*['\"]{esc_fn}['\"]"
+        )
+        reg_pat_2 = (
+            rf"\{{\s*key\s*:\s*['\"]{esc_key}['\"][\s\S]{{0,240}}altKey\s*:\s*{alt_lit}"
+            rf"[\s\S]{{0,240}}shiftKey\s*:\s*{sh_lit}[\s\S]{{0,260}}fn\s*:\s*['\"]{esc_fn}['\"]"
+        )
+        if re.search(reg_pat_1, html_text) or re.search(reg_pat_2, html_text):
+            return True
+    # 2. Legacy direct keydown listener check
+    if not shift_key and not alt_key:
+        return bool(re.search(rf"e\.key\s*===\s*['\"]{esc_key}['\"]", html_text))
+    if shift_key and not alt_key:
+        return bool(re.search(rf"e\.shiftKey[\s\S]{{0,160}}{esc_fn}", html_text))
+    if shift_key and alt_key:
+        return bool(
+            re.search(
+                rf"e\.altKey\s*&&\s*e\.shiftKey[\s\S]{{0,600}}['\"]{esc_key}['\"][\s\S]{{0,250}}{esc_fn}",
+                html_text,
+            )
+        )
+    return False
+
+
+def _scan_js_balanced_block(text: str, open_idx: int, open_ch: str, close_ch: str) -> Tuple[str, int]:
+    """Scans from open_idx (at open_ch) to matching close_ch, respecting JS quotes, templates, and comments."""
+    n = len(text)
+    if open_idx < 0 or open_idx >= n or text[open_idx] != open_ch:
+        return "", -1
+    depth = 1
+    idx = open_idx + 1
+    in_quote: Optional[str] = None
+    in_line_comment = False
+    in_block_comment = False
+    escaped = False
+    while idx < n and depth > 0:
+        ch = text[idx]
+        nxt = text[idx + 1] if idx + 1 < n else ""
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+        elif in_block_comment:
+            if ch == "*" and nxt == "/":
+                in_block_comment = False
+                idx += 1
+        elif in_quote is not None:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == in_quote:
+                in_quote = None
+        else:
+            if ch == "/" and nxt == "/":
+                in_line_comment = True
+                idx += 1
+            elif ch == "/" and nxt == "*":
+                in_block_comment = True
+                idx += 1
+            elif ch in ("'", '"', "`"):
+                in_quote = ch
+            elif ch == open_ch:
+                depth += 1
+            elif ch == close_ch:
+                depth -= 1
+                if depth == 0:
+                    return text[open_idx + 1 : idx], idx
+        idx += 1
+    return "", -1
+
+
+def _extract_top_level_js_id(obj_body: str) -> Optional[str]:
+    """Extracts the top-level ``id: '...'`` property from a JS object body, ignoring nested blocks/arrow functions."""
+    n = len(obj_body)
+    depth_brace = 0
+    depth_bracket = 0
+    depth_paren = 0
+    in_quote: Optional[str] = None
+    in_line_comment = False
+    in_block_comment = False
+    escaped = False
+    top_chars: List[str] = []
+    idx = 0
+    while idx < n:
+        ch = obj_body[idx]
+        nxt = obj_body[idx + 1] if idx + 1 < n else ""
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+                top_chars.append("\n")
+        elif in_block_comment:
+            if ch == "*" and nxt == "/":
+                in_block_comment = False
+                idx += 1
+        elif in_quote is not None:
+            if depth_brace == 0 and depth_bracket == 0 and depth_paren == 0:
+                top_chars.append(ch)
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == in_quote:
+                in_quote = None
+        else:
+            if ch == "/" and nxt == "/":
+                in_line_comment = True
+                idx += 1
+            elif ch == "/" and nxt == "*":
+                in_block_comment = True
+                idx += 1
+            elif ch in ("'", '"', "`"):
+                in_quote = ch
+                if depth_brace == 0 and depth_bracket == 0 and depth_paren == 0:
+                    top_chars.append(ch)
+            elif ch == "{":
+                depth_brace += 1
+                top_chars.append(" ")
+            elif ch == "}":
+                depth_brace = max(0, depth_brace - 1)
+                top_chars.append(" ")
+            elif ch == "[":
+                depth_bracket += 1
+                top_chars.append(" ")
+            elif ch == "]":
+                depth_bracket = max(0, depth_bracket - 1)
+                top_chars.append(" ")
+            elif ch == "(":
+                depth_paren += 1
+                top_chars.append(" ")
+            elif ch == ")":
+                depth_paren = max(0, depth_paren - 1)
+                top_chars.append(" ")
+            else:
+                if depth_brace == 0 and depth_bracket == 0 and depth_paren == 0:
+                    top_chars.append(ch)
+        idx += 1
+    flat = "".join(top_chars)
+    m = re.search(r"""(?:^|[,{\s])['"]?id['"]?\s*:\s*['"]([^'"]+)['"]""", flat)
+    return m.group(1).strip() if m else None
+
+
+def _extract_command_palette_ids(html_text: str) -> Tuple[List[str], List[str]]:
+    """Extracts unique Command Palette IDs from V216_HUD_COMMANDS and registerHudCommand() calls
+    using balanced-brace/bracket scanning.
+
+    Flags duplicate IDs within ``V216_HUD_COMMANDS`` AND duplicate IDs across ``registerHudCommand()``
+    calls while permitting intentional single idempotent runtime upserts between the two sources.
+    Returns ``(unique_ids, duplicate_ids)``.
+    """
+    unique_ids: List[str] = []
+    seen_all: set[str] = set()
+    dup_ids: List[str] = []
+
+    # 1. Balanced-bracket scan of const V216_HUD_COMMANDS = [ ... ]
+    arr_start = re.search(r"const\s+V216_HUD_COMMANDS\s*=\s*\[", html_text)
+    if arr_start:
+        arr_body, _ = _scan_js_balanced_block(html_text, arr_start.end() - 1, "[", "]")
+        seen_static: set[str] = set()
+        pos = 0
+        arr_len = len(arr_body)
+        in_quote: Optional[str] = None
+        in_line_comment = False
+        in_block_comment = False
+        escaped = False
+        while pos < arr_len:
+            ch = arr_body[pos]
+            nxt = arr_body[pos + 1] if pos + 1 < arr_len else ""
+            if in_line_comment:
+                if ch == "\n":
+                    in_line_comment = False
+                pos += 1
+                continue
+            if in_block_comment:
+                if ch == "*" and nxt == "/":
+                    in_block_comment = False
+                    pos += 2
+                else:
+                    pos += 1
+                continue
+            if in_quote is not None:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == in_quote:
+                    in_quote = None
+                pos += 1
+                continue
+            if ch == "/" and nxt == "/":
+                in_line_comment = True
+                pos += 2
+                continue
+            if ch == "/" and nxt == "*":
+                in_block_comment = True
+                pos += 2
+                continue
+            if ch in ("'", '"', "`"):
+                in_quote = ch
+                pos += 1
+                continue
+            if ch == "{":
+                obj_body, obj_end = _scan_js_balanced_block(arr_body, pos, "{", "}")
+                if obj_end == -1:
+                    break
+                cid = _extract_top_level_js_id(obj_body)
+                if cid:
+                    if cid in seen_static and cid not in dup_ids:
+                        dup_ids.append(cid)
+                    seen_static.add(cid)
+                    if cid not in seen_all:
+                        seen_all.add(cid)
+                        unique_ids.append(cid)
+                pos = obj_end + 1
+                continue
+            pos += 1
+
+    # 2. Balanced-brace scan of every registerHudCommand({ ... }) call
+    seen_dynamic: set[str] = set()
+    for reg_m in re.finditer(r"registerHudCommand\s*\(\s*\{", html_text):
+        brace_open = reg_m.end() - 1
+        obj_body, obj_end = _scan_js_balanced_block(html_text, brace_open, "{", "}")
+        if obj_end == -1:
+            continue
+        cid = _extract_top_level_js_id(obj_body)
+        if cid:
+            if cid in seen_dynamic and cid not in dup_ids:
+                dup_ids.append(cid)
+            seen_dynamic.add(cid)
+            if cid not in seen_all:
+                seen_all.add(cid)
+                unique_ids.append(cid)
+
+    return unique_ids, dup_ids
 
 
 def _extract_js_function_body(html_text: str, fn_name: str) -> str:
@@ -4148,6 +4995,94 @@ class ProductManagerAgent(BaseAgent):
                     "omni_director/tools/archive_vault.py",
                     "omni_director/tools/html_compiler.py",
                     "omni_director/tools/html_hud_v239.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-079",
+                title="Production Transportation, Fleet Axle/DOT Bridge Weight, FMCSA HOS & Basecamp Swept-Path Engine",
+                problem_statement=(
+                    f"Transportation Captains, Unit Production Managers, Location Managers, and Sustainability Leads{project_ctx} "
+                    "lack deterministic verification of commercial film fleet logistics including Federal Bridge Gross Weight Formula B "
+                    "and single/tandem axle load ceilings, FMCSA 49 CFR Part 395 Hours of Service (11h drive / 14h on-duty / 10h rest / "
+                    "70h rolling 7-day), Ackermann swept-path turning clearances & basecamp curb footprints, unit-move curfews, range "
+                    "reserves, and Tier-4 Diesel/HVO/EV propulsion carbon accounting with RFC 7946 GeoJSON routing."
+                ),
+                proposed_solution=(
+                    "Implement FleetVehicleClassEnum, FleetPropulsionEnum, TransportClearanceEnum, FleetVehicleLoadSpec, "
+                    "DriverHosShiftSpec, BasecampSweptPathSpec, UnitMoveEnergySpec, SceneTransportationFleetSpec, and "
+                    "MasterTransportationFleetManifest schemas (master_transportation_fleet / scene.transportation_fleet_spec); "
+                    "omni_director.tools.transportation_fleet (compute_bridge_weight_limit_kg, compute_vehicle_axle_metrics, "
+                    "evaluate_fmcsa_hos_compliance, compute_swept_path_clearance_m, compute_basecamp_curb_footprint_m, "
+                    "compute_unit_move_and_energy_metrics, evaluate_scene_transportation_fleet, evaluate_transportation_fleet_compliance, "
+                    "heal_transportation_fleet_manifest, compile_transportation_fleet_manifest, export_transportation_fleet_bundle "
+                    "exporting transportation_fleet_manifest.json, basecamp_fleet_route.geojson, fleet_hos_axle_ledger.csv, and "
+                    "transportation_captain_brief.md); 6-domain Mode A/B calibration via get_domain_transportation_fleet_profile() & "
+                    "hydrate_transportation_fleet_and_camera_exposure_specs(); [TRANSPORT_FLEET: ...] prompt stripping & 4 non-healable "
+                    "holds (DOT_BRIDGE_OVERWEIGHT_HOLD, FMCSA_HOS_VIOLATION_HOLD, BASECAMP_ACCESS_BLOCKED_HOLD, UNIT_MOVE_CURFEW_HOLD); "
+                    "OTIO CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON; and Dark-Room Cinema Animatic v2.40.0 HUD "
+                    "(#modal-transportation-fleet, #transportation-fleet-svg, #btn-transportation-fleet-animatic, hotkey 'Alt+Shift+F5')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/transportation_fleet.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v240.py",
+                    "omni_director/agents/agent.py",
+                    "omni_director/agents/council.py",
+                    "omni_director/tools/nle_export.py",
+                    "omni_director/telemetry.py",
+                    "omni_director/cli.py",
+                    "omni_director/__init__.py",
+                ],
+                priority="P0",
+                status="implemented",
+            ),
+            ProductFeatureProposal(
+                feature_id="PM-FEAT-080",
+                title="Camera Exposure, Incident Photometry, Optical ND/IR-Cut Stack, EMVA 1288 SNR & Pan-Judder Engine",
+                problem_statement=(
+                    f"Directors of Photography, 1st ACs, DITs, Gaffers, and Visual Effects Supervisors{project_ctx} "
+                    "lack deterministic verification of ISO 2720 incident lux photometry, highlight clip headroom, Mode B inter-scene "
+                    "EV continuity (<= 0.33 stops), IR pollution contamination at ND >= 1.20 OD, Airy disk diffraction softening, "
+                    "EMVA 1288 sensor SNR (dB) & dynamic range (stops), and ASC 7s/9s critical pan-speed judder physics."
+                ),
+                proposed_solution=(
+                    "Implement CinemaSensorProfileEnum, NdFiltrationTypeEnum, ExposureClearanceEnum, IncidentPhotometrySpec, "
+                    "OpticalNdStackSpec, SensorEmvaSnrSpec, PanJudderMotionSpec, SceneCameraExposureSpec, and "
+                    "MasterCameraExposureManifest schemas (master_camera_exposure / scene.camera_exposure_spec); "
+                    "omni_director.tools.camera_exposure_photometry (compute_photometric_exposure_metrics, "
+                    "compute_ir_pollution_and_diffraction, compute_emva1288_sensor_snr, compute_pan_judder_and_blur, "
+                    "evaluate_scene_camera_exposure, evaluate_camera_exposure_compliance, heal_camera_exposure_manifest, "
+                    "compile_camera_exposure_manifest, export_camera_exposure_bundle exporting camera_exposure_manifest.json, "
+                    "sensor_exposure_snr_ledger.csv, mattebox_filter_pack_order.csv, and dp_exposure_photometry_brief.md); "
+                    "6-domain Mode A/B calibration via get_domain_camera_exposure_profile() & "
+                    "hydrate_transportation_fleet_and_camera_exposure_specs(); [CAMERA_EXPOSURE: ...] prompt stripping & 5 non-healable "
+                    "holds (SENSOR_HIGHLIGHT_CLIP_HOLD, IR_POLLUTION_CONTAMINATION_HOLD, DIFFRACTION_SOFTENING_HOLD, "
+                    "LOW_LIGHT_SNR_COLLAPSE_HOLD, PAN_JUDDER_STROBING_HOLD); OTIO CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR; "
+                    "and Dark-Room Cinema Animatic v2.40.0 HUD (#modal-camera-exposure-photometry, #camera-exposure-snr-svg, "
+                    "#btn-camera-exposure-animatic, hotkey 'Alt+Shift+F6')."
+                ),
+                target_modules=[
+                    "omni_director/schemas.py",
+                    "omni_director/tools/camera_exposure_photometry.py",
+                    "omni_director/presets.py",
+                    "omni_director/tools/prompt_auditor.py",
+                    "omni_director/tools/otio_coherence.py",
+                    "omni_director/tools/archive_vault.py",
+                    "omni_director/tools/html_compiler.py",
+                    "omni_director/tools/html_hud_v240.py",
                     "omni_director/agents/agent.py",
                     "omni_director/agents/council.py",
                     "omni_director/tools/nle_export.py",
@@ -8817,11 +9752,12 @@ class ProductCouncilOrchestrator(BaseAgent):
                         else:
                             bible_sm_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
                             doc_sm_raw = sm_doc.get("storytelling_mode", "")
-                            doc_sm_mode_b = _is_mode_b_str(doc_sm_raw) if doc_sm_raw else bible_sm_mode_b
-                            if bible_sm_mode_b and not doc_sm_mode_b:
+                            doc_sm_str = str(doc_sm_raw or "").strip()
+                            doc_sm_mode_b = _is_mode_b_str(doc_sm_raw) if doc_sm_str else False
+                            if bible_sm_mode_b and (not doc_sm_str or not doc_sm_mode_b):
                                 sm_disk_critical = True
                                 sm_invalid_reasons.append(
-                                    f"set_medic_health_manifest.json storytelling_mode downgraded from Mode B ('{doc_sm_raw}')."
+                                    f"set_medic_health_manifest.json storytelling_mode missing or downgraded from Mode B ('{doc_sm_raw}')."
                                 )
                             sm_doc_mode_b = bible_sm_mode_b or doc_sm_mode_b
                             sm_parsed = MasterSetMedicManifest.model_validate(sm_doc)
@@ -8903,11 +9839,12 @@ class ProductCouncilOrchestrator(BaseAgent):
                         else:
                             bible_oc_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
                             doc_oc_raw = oc_doc.get("storytelling_mode", "")
-                            doc_oc_mode_b = _is_mode_b_str(doc_oc_raw) if doc_oc_raw else bible_oc_mode_b
-                            if bible_oc_mode_b and not doc_oc_mode_b:
+                            doc_oc_str = str(doc_oc_raw or "").strip()
+                            doc_oc_mode_b = _is_mode_b_str(doc_oc_raw) if doc_oc_str else False
+                            if bible_oc_mode_b and (not doc_oc_str or not doc_oc_mode_b):
                                 oc_disk_critical = True
                                 oc_invalid_reasons.append(
-                                    f"ocio_aces_pipeline_manifest.json storytelling_mode downgraded from Mode B ('{doc_oc_raw}')."
+                                    f"ocio_aces_pipeline_manifest.json storytelling_mode missing or downgraded from Mode B ('{doc_oc_raw}')."
                                 )
                             oc_doc_mode_b = bible_oc_mode_b or doc_oc_mode_b
                             oc_parsed = MasterOcioAcesManifest.model_validate(oc_doc)
@@ -8968,6 +9905,199 @@ class ProductCouncilOrchestrator(BaseAgent):
                         message="NLE exports present on disk without PM-FEAT-078 OCIO v2.4 ACES 2.0 deliverables.",
                         suggested_fix="Run export_ocio_aces_bundle() or export_all_nle_artifacts().",
                         details={"missing_artifacts": oc_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Production Transportation, Fleet Axle/HOS & Basecamp deliverables (PM-FEAT-079)
+            tf_candidates = [
+                "transportation_fleet_manifest.json",
+                "basecamp_fleet_route.geojson",
+                "fleet_hos_axle_ledger.csv",
+                "transportation_captain_brief.md",
+            ]
+            tf_items = [name for name in tf_candidates if (eval_dir / name).is_file()]
+            missing_tf = [name for name in tf_candidates if name not in tf_items]
+            if tf_items:
+                tf_invalid_reasons: List[str] = []
+                tf_disk_critical = False
+                if (eval_dir / "transportation_fleet_manifest.json").is_file():
+                    try:
+                        tf_doc = json.loads((eval_dir / "transportation_fleet_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(tf_doc, dict) or not tf_doc.get("scenes"):
+                            tf_disk_critical = True
+                            tf_invalid_reasons.append("transportation_fleet_manifest.json missing or empty scenes (fail-closed).")
+                        else:
+                            bible_tf_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_tf_raw = tf_doc.get("storytelling_mode", "")
+                            doc_tf_str = str(doc_tf_raw or "").strip()
+                            doc_tf_mode_b = _is_mode_b_str(doc_tf_raw) if doc_tf_str else False
+                            if bible_tf_mode_b and (not doc_tf_str or not doc_tf_mode_b):
+                                tf_disk_critical = True
+                                tf_invalid_reasons.append(
+                                    f"transportation_fleet_manifest.json storytelling_mode missing or downgraded from Mode B ('{doc_tf_raw}')."
+                                )
+                            tf_doc_mode_b = bible_tf_mode_b or doc_tf_mode_b
+                            tf_parsed = MasterTransportationFleetManifest.model_validate(tf_doc)
+                            tf_disk_issues, tf_disk_metrics = _audit_v240_transportation_fleet_invariants(tf_parsed, bible, tf_doc_mode_b)
+                            if tf_disk_metrics.get("has_critical_violation"):
+                                tf_disk_critical = True
+                            for d_iss in tf_disk_issues[:5]:
+                                tf_invalid_reasons.append(f"transportation_fleet_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        tf_disk_critical = True
+                        tf_invalid_reasons.append(f"Invalid JSON/schema in transportation_fleet_manifest.json: {exc}")
+                if (eval_dir / "basecamp_fleet_route.geojson").is_file():
+                    try:
+                        gj_doc = json.loads((eval_dir / "basecamp_fleet_route.geojson").read_text(encoding="utf-8"))
+                        if not isinstance(gj_doc, dict) or gj_doc.get("type") != "FeatureCollection" or not isinstance(gj_doc.get("features"), list) or len(gj_doc["features"]) == 0:
+                            tf_disk_critical = True
+                            tf_invalid_reasons.append("basecamp_fleet_route.geojson is not a non-empty RFC 7946 FeatureCollection.")
+                        else:
+                            for f_idx, feat in enumerate(gj_doc["features"]):
+                                if not isinstance(feat, dict) or feat.get("type") != "Feature":
+                                    tf_disk_critical = True
+                                    tf_invalid_reasons.append(f"basecamp_fleet_route.geojson feature[{f_idx}] invalid Feature object.")
+                                    break
+                                ok_geom, geom_err = _validate_rfc7946_geojson_geometry(feat.get("geometry"))
+                                if not ok_geom:
+                                    tf_disk_critical = True
+                                    tf_invalid_reasons.append(f"basecamp_fleet_route.geojson feature[{f_idx}] invalid RFC 7946 geometry: {geom_err}.")
+                                    break
+                    except Exception as exc:
+                        tf_disk_critical = True
+                        tf_invalid_reasons.append(f"Invalid RFC 7946 GeoJSON in basecamp_fleet_route.geojson: {exc}")
+                if (eval_dir / "fleet_hos_axle_ledger.csv").is_file():
+                    csv_txt = (eval_dir / "fleet_hos_axle_ledger.csv").read_text(encoding="utf-8").strip()
+                    if len(csv_txt.splitlines()) < 2:
+                        tf_invalid_reasons.append("fleet_hos_axle_ledger.csv has no data rows.")
+                if (eval_dir / "transportation_captain_brief.md").is_file() and not (eval_dir / "transportation_captain_brief.md").read_text(encoding="utf-8").strip():
+                    tf_invalid_reasons.append("transportation_captain_brief.md is empty.")
+                if tf_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL if tf_disk_critical else CouncilFindingSeverity.HIGH,
+                        category="transportation_fleet_delivery",
+                        message=" ".join(tf_invalid_reasons),
+                        suggested_fix="Regenerate Production Transportation deliverables via export_transportation_fleet_bundle().",
+                    ))
+                    score -= 5.0 if tf_disk_critical else 2.0
+                elif missing_tf and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="transportation_fleet_delivery",
+                        message=f"Partial Transportation Fleet deliverables on disk ({', '.join(tf_items)}); missing: {', '.join(missing_tf)}.",
+                        suggested_fix="Run export_transportation_fleet_bundle() or export_all_nle_artifacts() to export all PM-FEAT-079 artifacts.",
+                        details={"transportation_fleet_artifacts": tf_items, "missing_artifacts": missing_tf},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="transportation_fleet_delivery",
+                        message=f"Production Transportation Fleet & RFC 7946 GeoJSON deliverables verified on disk: {', '.join(tf_items)}.",
+                        details={"transportation_fleet_artifacts": tf_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_tf = any(tok in _nle_src for tok in ("export_transportation_fleet_bundle", "transportation_fleet_manifest.json"))
+                except Exception:
+                    _nle_has_tf = False
+                if _nle_has_tf:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="transportation_fleet_delivery",
+                        message="NLE exports present on disk without PM-FEAT-079 Transportation Fleet deliverables.",
+                        suggested_fix="Run export_transportation_fleet_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": tf_candidates},
+                    ))
+                    score -= 1.0
+
+            # Verify Camera Exposure, Incident Photometry & EMVA 1288 SNR deliverables (PM-FEAT-080)
+            ce_candidates = [
+                "camera_exposure_manifest.json",
+                "sensor_exposure_snr_ledger.csv",
+                "mattebox_filter_pack_order.csv",
+                "dp_exposure_photometry_brief.md",
+            ]
+            ce_items = [name for name in ce_candidates if (eval_dir / name).is_file()]
+            missing_ce = [name for name in ce_candidates if name not in ce_items]
+            if ce_items:
+                ce_invalid_reasons: List[str] = []
+                ce_disk_critical = False
+                if (eval_dir / "camera_exposure_manifest.json").is_file():
+                    try:
+                        ce_doc = json.loads((eval_dir / "camera_exposure_manifest.json").read_text(encoding="utf-8"))
+                        if not isinstance(ce_doc, dict) or not ce_doc.get("scenes"):
+                            ce_disk_critical = True
+                            ce_invalid_reasons.append("camera_exposure_manifest.json missing or empty scenes (fail-closed).")
+                        else:
+                            bible_ce_mode_b = _is_mode_b_str(getattr(bible, "storytelling_mode", "A"))
+                            doc_ce_raw = ce_doc.get("storytelling_mode", "")
+                            doc_ce_str = str(doc_ce_raw or "").strip()
+                            doc_ce_mode_b = _is_mode_b_str(doc_ce_raw) if doc_ce_str else False
+                            if bible_ce_mode_b and (not doc_ce_str or not doc_ce_mode_b):
+                                ce_disk_critical = True
+                                ce_invalid_reasons.append(
+                                    f"camera_exposure_manifest.json storytelling_mode missing or downgraded from Mode B ('{doc_ce_raw}')."
+                                )
+                            ce_doc_mode_b = bible_ce_mode_b or doc_ce_mode_b
+                            ce_parsed = MasterCameraExposureManifest.model_validate(ce_doc)
+                            ce_disk_issues, ce_disk_metrics = _audit_v240_camera_exposure_invariants(ce_parsed, bible, ce_doc_mode_b)
+                            if ce_disk_metrics.get("has_critical_violation"):
+                                ce_disk_critical = True
+                            for d_iss in ce_disk_issues[:5]:
+                                ce_invalid_reasons.append(f"camera_exposure_manifest.json: {d_iss}.")
+                    except Exception as exc:
+                        ce_disk_critical = True
+                        ce_invalid_reasons.append(f"Invalid JSON/schema in camera_exposure_manifest.json: {exc}")
+                for csv_name in ("sensor_exposure_snr_ledger.csv", "mattebox_filter_pack_order.csv"):
+                    if (eval_dir / csv_name).is_file():
+                        csv_txt = (eval_dir / csv_name).read_text(encoding="utf-8").strip()
+                        if len(csv_txt.splitlines()) < 2:
+                            ce_invalid_reasons.append(f"{csv_name} has no data rows.")
+                if (eval_dir / "dp_exposure_photometry_brief.md").is_file() and not (eval_dir / "dp_exposure_photometry_brief.md").read_text(encoding="utf-8").strip():
+                    ce_invalid_reasons.append("dp_exposure_photometry_brief.md is empty.")
+                if ce_invalid_reasons:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.CRITICAL if ce_disk_critical else CouncilFindingSeverity.HIGH,
+                        category="camera_exposure_delivery",
+                        message=" ".join(ce_invalid_reasons),
+                        suggested_fix="Regenerate Camera Exposure Photometry deliverables via export_camera_exposure_bundle().",
+                    ))
+                    score -= 5.0 if ce_disk_critical else 2.0
+                elif missing_ce and has_full_nle_exports:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="camera_exposure_delivery",
+                        message=f"Partial Camera Exposure deliverables on disk ({', '.join(ce_items)}); missing: {', '.join(missing_ce)}.",
+                        suggested_fix="Run export_camera_exposure_bundle() or export_all_nle_artifacts() to export all PM-FEAT-080 artifacts.",
+                        details={"camera_exposure_artifacts": ce_items, "missing_artifacts": missing_ce},
+                    ))
+                    score -= 1.0
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.INFO,
+                        category="camera_exposure_delivery",
+                        message=f"Camera Exposure & EMVA 1288 Photometry deliverables verified on disk: {', '.join(ce_items)}.",
+                        details={"camera_exposure_artifacts": ce_items},
+                    ))
+            elif has_full_nle_exports:
+                try:
+                    import inspect
+                    from omni_director.tools import nle_export as _nle_mod
+                    _nle_src = inspect.getsource(_nle_mod.export_all_nle_artifacts)
+                    _nle_has_ce = any(tok in _nle_src for tok in ("export_camera_exposure_bundle", "camera_exposure_manifest.json"))
+                except Exception:
+                    _nle_has_ce = False
+                if _nle_has_ce:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.MEDIUM,
+                        category="camera_exposure_delivery",
+                        message="NLE exports present on disk without PM-FEAT-080 Camera Exposure Photometry deliverables.",
+                        suggested_fix="Run export_camera_exposure_bundle() or export_all_nle_artifacts().",
+                        details={"missing_artifacts": ce_candidates},
                     ))
                     score -= 1.0
 
@@ -11240,6 +12370,144 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 score -= 2.0
 
+        _has_v239_plus_context_fde = (
+            _has_v238_plus_context_fde
+            or sm_spec_fde is not None
+            or oc_spec_fde is not None
+            or (
+                eval_dir is not None
+                and any(
+                    (eval_dir / fn).is_file()
+                    for fn in (
+                        "transportation_fleet_manifest.json",
+                        "camera_exposure_manifest.json",
+                    )
+                )
+            )
+        )
+
+        tf_spec_fde = getattr(bible, "master_transportation_fleet", None)
+        if tf_spec_fde is not None:
+            tf_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            tf_issues_f, tf_m_f = _audit_v240_transportation_fleet_invariants(tf_spec_fde, bible, tf_mode_b_f)
+            tf_legacy_f = _scan_manifest_for_legacy_models(tf_spec_fde)
+            if tf_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{tf_legacy_f[0]}' detected in master_transportation_fleet.",
+                    suggested_fix="Purge all legacy model strings from master_transportation_fleet per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if tf_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if tf_m_f.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="transportation_fleet_schema",
+                    message=f"MasterTransportationFleetManifest failed raw-physics invariants: {'; '.join(tf_issues_f[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                score -= 5.0 if tf_m_f.get("has_critical_violation") else 2.0
+            elif not tf_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="transportation_fleet_schema",
+                    message=(
+                        f"MasterTransportationFleetManifest verified (veh={tf_m_f['total_vehicles']}, "
+                        f"gvwr={tf_m_f['max_gvwr_utilization_pct']:.1f}%, duty={tf_m_f['max_driver_on_duty_hours']:.1f}h, "
+                        f"curb={tf_m_f['max_curb_utilization_pct']:.1f}%, co2={tf_m_f['total_fleet_co2e_kg']:.1f}kg, "
+                        f"cleared={tf_m_f['transportation_fleet_cleared']})."
+                    ),
+                ))
+        else:
+            _tf_orp_issues_f, _tf_orp_crit_f, _tf_orp_holds_f, _tf_orp_leg_f = _audit_v240_orphan_scene_specs(
+                bible, "transportation_fleet", _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            )
+            if _tf_orp_leg_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{_tf_orp_leg_f[0]}' detected in orphan scene transportation_fleet_spec.",
+                    suggested_fix="Purge all legacy model strings from transportation_fleet_spec per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if _tf_orp_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _tf_orp_crit_f else CouncilFindingSeverity.HIGH,
+                    category="transportation_fleet_schema",
+                    message=f"Orphan scene transportation_fleet_spec failed invariants while master_transportation_fleet is missing: {'; '.join(_tf_orp_issues_f[:4])}.",
+                    suggested_fix="Hydrate master_transportation_fleet via hydrate_transportation_fleet_and_camera_exposure_specs() and resolve DOT/FMCSA/Mode B issues.",
+                ))
+                score -= 5.0 if _tf_orp_crit_f else 2.0
+            if _has_v239_plus_context_fde:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_transportation_fleet_manifest",
+                    message="Full v2.39+ production bundle is missing required master_transportation_fleet (PM-FEAT-079) manifest.",
+                    suggested_fix="Hydrate master_transportation_fleet via hydrate_transportation_fleet_and_camera_exposure_specs(bible).",
+                ))
+                score -= 2.0
+
+        ce_spec_fde = getattr(bible, "master_camera_exposure", None)
+        if ce_spec_fde is not None:
+            ce_mode_b_f = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            ce_issues_f, ce_m_f = _audit_v240_camera_exposure_invariants(ce_spec_fde, bible, ce_mode_b_f)
+            ce_legacy_f = _scan_manifest_for_legacy_models(ce_spec_fde)
+            if ce_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{ce_legacy_f[0]}' detected in master_camera_exposure.",
+                    suggested_fix="Purge all legacy model strings from master_camera_exposure per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if ce_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if ce_m_f.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="camera_exposure_schema",
+                    message=f"MasterCameraExposureManifest failed raw-physics invariants: {'; '.join(ce_issues_f[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                score -= 5.0 if ce_m_f.get("has_critical_violation") else 2.0
+            elif not ce_legacy_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="camera_exposure_schema",
+                    message=(
+                        f"MasterCameraExposureManifest verified (dEV={ce_m_f['max_abs_delta_ev']:.3f}, "
+                        f"snr={ce_m_f['min_snr_18_db']:.1f}dB, dr={ce_m_f['min_dynamic_range_stops']:.1f}st, "
+                        f"airy={ce_m_f['max_airy_to_pitch_ratio']:.2f}x, pan={ce_m_f['max_pan_judder_ratio']:.2f}x, "
+                        f"cleared={ce_m_f['camera_exposure_cleared']})."
+                    ),
+                ))
+        else:
+            _ce_orp_issues_f, _ce_orp_crit_f, _ce_orp_holds_f, _ce_orp_leg_f = _audit_v240_orphan_scene_specs(
+                bible, "camera_exposure", _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            )
+            if _ce_orp_leg_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{_ce_orp_leg_f[0]}' detected in orphan scene camera_exposure_spec.",
+                    suggested_fix="Purge all legacy model strings from camera_exposure_spec per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if _ce_orp_issues_f:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _ce_orp_crit_f else CouncilFindingSeverity.HIGH,
+                    category="camera_exposure_schema",
+                    message=f"Orphan scene camera_exposure_spec failed invariants while master_camera_exposure is missing: {'; '.join(_ce_orp_issues_f[:4])}.",
+                    suggested_fix="Hydrate master_camera_exposure via hydrate_transportation_fleet_and_camera_exposure_specs() and resolve photometry/Mode B issues.",
+                ))
+                score -= 5.0 if _ce_orp_crit_f else 2.0
+            if _has_v239_plus_context_fde:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_camera_exposure_manifest",
+                    message="Full v2.39+ production bundle is missing required master_camera_exposure (PM-FEAT-080) manifest.",
+                    suggested_fix="Hydrate master_camera_exposure via hydrate_transportation_fleet_and_camera_exposure_specs(bible).",
+                ))
+                score -= 2.0
+
         if eval_dir and (eval_dir / "telemetry.json").is_file() and (
             layers_spec_fde is not None
             or post_spec_fde is not None
@@ -11257,6 +12525,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or cs_spec_fde is not None
             or sm_spec_fde is not None
             or oc_spec_fde is not None
+            or tf_spec_fde is not None
+            or ce_spec_fde is not None
         ):
             try:
                 _tel_doc_232 = json.loads((eval_dir / "telemetry.json").read_text(encoding="utf-8"))
@@ -11369,6 +12639,22 @@ class ProductCouncilOrchestrator(BaseAgent):
                     "ocio_min_cv_per_stop",
                     "ocio_aces_version",
                     "ocio_aces_cleared",
+                    "transportation_fleet_token",
+                    "fleet_vehicle_count",
+                    "fleet_max_gvwr_util_pct",
+                    "fleet_max_hos_drive_hr",
+                    "fleet_min_clearance_m",
+                    "fleet_max_unit_move_min",
+                    "fleet_total_co2e_kg",
+                    "transportation_fleet_cleared",
+                    "camera_exposure_token",
+                    "exposure_max_ev_error",
+                    "exposure_min_snr_18_db",
+                    "exposure_min_dr_stops",
+                    "exposure_max_nd_od",
+                    "exposure_max_airy_ratio",
+                    "exposure_max_pan_judder",
+                    "camera_exposure_cleared",
                 ):
                     if isinstance(_tel_meta_232, dict) and _tel_k in _tel_meta_232 and _tel_meta_232[_tel_k] == "[REDACTED]":
                         _redacted_v232.append(f"metadata.{_tel_k}")
@@ -11378,8 +12664,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="v232_telemetry_safe_keys",
-                        message=f"PM-FEAT-063..076 (v2.32-v2.38) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
-                        suggested_fix="Ensure PM-FEAT-063..076 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
+                        message=f"PM-FEAT-063..080 (v2.32-v2.40) telemetry SAFE_KEYS were unexpectedly redacted in telemetry.json: {', '.join(_redacted_v232)}.",
+                        suggested_fix="Ensure PM-FEAT-063..080 telemetry keys are whitelisted in SAFE_KEYS in omni_director/telemetry.py.",
                     ))
                     score -= 1.5
             except Exception:
@@ -15064,6 +16350,187 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 penalty_points += 2.0
 
+        # PM-FEAT-079 & PM-FEAT-080 token strip & raw-physics fail-closed invariant checks
+        v240_strip_failed: List[int] = []
+        for idx, sc in enumerate(list(getattr(bible, "scenes", None) or []), 1):
+            p_raw = str(getattr(sc, "omni_prose_prompt", "") or "")
+            p_clean = compile_clean_omni_prompt(p_raw)
+            if any(
+                tok in p_clean
+                for tok in (
+                    "[TRANSPORT_FLEET:",
+                    "[TRANSPORT_FLEET_MASTER:",
+                    "[CAMERA_EXPOSURE:",
+                    "[CAMERA_EXPOSURE_MASTER:",
+                )
+            ):
+                v240_strip_failed.append(idx)
+        synthetic_v240_probe = compile_clean_omni_prompt(
+            "Hero unit-move basecamp convoy and cinema camera photometry pass. "
+            "[TRANSPORT_FLEET: Fleet [A] Vehicles=4 | MaxGVWR=75.2% | HOS=5.5hDrv/11.5hRest | SweptMargin=2.10m | CO2e=25.9kg | Status=CLEARED] "
+            "[TRANSPORT_FLEET_MASTER: token=TRN-01 Vehicles=16 Status=CLEARED] "
+            "[CAMERA_EXPOSURE: Cam [A/B] T/2.8 EI800 | ND=0.90(fsnd_full_spectrum) | dEV=+0.02 | Airy=0.62x | SNR=38.0dB | Pan=0.51x | Status=CLEARED] "
+            "[CAMERA_EXPOSURE_MASTER: token=EXP-01 MaxEV=0.02 Status=CLEARED]"
+        )
+        if any(
+            tok in synthetic_v240_probe
+            for tok in (
+                "[TRANSPORT_FLEET:",
+                "[TRANSPORT_FLEET_MASTER:",
+                "[CAMERA_EXPOSURE:",
+                "[CAMERA_EXPOSURE_MASTER:",
+                "MaxGVWR=75.2%",
+                "ND=0.90(fsnd_full_spectrum)",
+            )
+        ):
+            if 0 not in v240_strip_failed:
+                v240_strip_failed.append(0)
+        if v240_strip_failed:
+            findings.append(CouncilFinding(
+                severity=CouncilFindingSeverity.HIGH,
+                category="transportation_exposure_token_strip_failed",
+                message=(
+                    f"Scene(s) {v240_strip_failed} failed to cleanly strip "
+                    "[TRANSPORT_FLEET:]/[TRANSPORT_FLEET_MASTER:]/[CAMERA_EXPOSURE:]/[CAMERA_EXPOSURE_MASTER:] tokens in compile_clean_omni_prompt."
+                ),
+                suggested_fix="Ensure v2.40 telemetry tokens match _MACHINE_TELEMETRY_TOKEN_RE and _LEAKED_DOMAIN_TOKEN_RE in prompt_auditor.py.",
+            ))
+            penalty_points += 2.0
+
+        _has_v239_plus_context_ae = _has_v238_plus_context_ae or sm_spec_ae is not None or oc_spec_ae is not None
+
+        tf_spec_ae = getattr(bible, "master_transportation_fleet", None)
+        if tf_spec_ae is not None:
+            tf_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            tf_issues_ae, tf_m_ae = _audit_v240_transportation_fleet_invariants(tf_spec_ae, bible, tf_mode_b_ae)
+            tf_legacy_ae = _scan_manifest_for_legacy_models(tf_spec_ae)
+            if tf_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_transportation_fleet",
+                    message=f"Legacy deprecated model string '{tf_legacy_ae[0]}' detected in master_transportation_fleet.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if tf_issues_ae:
+                is_tf_crit = bool(tf_m_ae.get("has_critical_violation"))
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if is_tf_crit else CouncilFindingSeverity.HIGH,
+                    category="transportation_fleet_compliance_failed",
+                    message=(
+                        f"MasterTransportationFleetManifest failed raw-physics invariants "
+                        f"(holds={tf_m_ae.get('non_healable_holds') or 'NONE'}, tampered={tf_m_ae.get('tampered_cleared', False)}): "
+                        f"{'; '.join(tf_issues_ae[:4])}."
+                    ),
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                if not is_tf_crit:
+                    penalty_points += 2.0
+            elif not v240_strip_failed and not tf_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="transportation_fleet_schema_compliance",
+                    message=(
+                        f"MasterTransportationFleetManifest raw-physics verified (scenes={tf_m_ae['scenes']}, "
+                        f"veh={tf_m_ae['total_vehicles']}, gvwr={tf_m_ae['max_gvwr_utilization_pct']:.1f}%, "
+                        f"duty={tf_m_ae['max_driver_on_duty_hours']:.1f}h, curb={tf_m_ae['max_curb_utilization_pct']:.1f}%, "
+                        f"co2={tf_m_ae['total_fleet_co2e_kg']:.1f}kg)."
+                    ),
+                ))
+        else:
+            _tf_orp_issues_ae, _tf_orp_crit_ae, _tf_orp_holds_ae, _tf_orp_leg_ae = _audit_v240_orphan_scene_specs(
+                bible, "transportation_fleet", _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            )
+            if _tf_orp_leg_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_transportation_fleet",
+                    message=f"Legacy deprecated model string '{_tf_orp_leg_ae[0]}' detected in orphan scene transportation_fleet_spec.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if _tf_orp_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _tf_orp_crit_ae else CouncilFindingSeverity.HIGH,
+                    category="transportation_fleet_compliance_failed",
+                    message=f"Orphan scene transportation_fleet_spec failed invariants while master_transportation_fleet is missing: {'; '.join(_tf_orp_issues_ae[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                if not _tf_orp_crit_ae:
+                    penalty_points += 2.0
+            if _has_v239_plus_context_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_transportation_fleet_manifest",
+                    message="Full v2.39+ production bible is missing master_transportation_fleet (PM-FEAT-079).",
+                    suggested_fix="Hydrate master_transportation_fleet via hydrate_transportation_fleet_and_camera_exposure_specs(bible).",
+                ))
+                penalty_points += 2.0
+
+        ce_spec_ae = getattr(bible, "master_camera_exposure", None)
+        if ce_spec_ae is not None:
+            ce_mode_b_ae = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            ce_issues_ae, ce_m_ae = _audit_v240_camera_exposure_invariants(ce_spec_ae, bible, ce_mode_b_ae)
+            ce_legacy_ae = _scan_manifest_for_legacy_models(ce_spec_ae)
+            if ce_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_camera_exposure",
+                    message=f"Legacy deprecated model string '{ce_legacy_ae[0]}' detected in master_camera_exposure.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if ce_issues_ae:
+                is_ce_crit = bool(ce_m_ae.get("has_critical_violation"))
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if is_ce_crit else CouncilFindingSeverity.HIGH,
+                    category="camera_exposure_compliance_failed",
+                    message=(
+                        f"MasterCameraExposureManifest failed raw-physics invariants "
+                        f"(holds={ce_m_ae.get('non_healable_holds') or 'NONE'}, tampered={ce_m_ae.get('tampered_cleared', False)}): "
+                        f"{'; '.join(ce_issues_ae[:4])}."
+                    ),
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                if not is_ce_crit:
+                    penalty_points += 2.0
+            elif not v240_strip_failed and not ce_legacy_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="camera_exposure_schema_compliance",
+                    message=(
+                        f"MasterCameraExposureManifest raw-physics verified (scenes={ce_m_ae['scenes']}, "
+                        f"dEV={ce_m_ae['max_abs_delta_ev']:.3f}, snr={ce_m_ae['min_snr_18_db']:.1f}dB, "
+                        f"dr={ce_m_ae['min_dynamic_range_stops']:.1f}st, airy={ce_m_ae['max_airy_to_pitch_ratio']:.2f}x, "
+                        f"pan={ce_m_ae['max_pan_judder_ratio']:.2f}x)."
+                    ),
+                ))
+        else:
+            _ce_orp_issues_ae, _ce_orp_crit_ae, _ce_orp_holds_ae, _ce_orp_leg_ae = _audit_v240_orphan_scene_specs(
+                bible, "camera_exposure", _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            )
+            if _ce_orp_leg_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="legacy_model_in_camera_exposure",
+                    message=f"Legacy deprecated model string '{_ce_orp_leg_ae[0]}' detected in orphan scene camera_exposure_spec.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+            if _ce_orp_issues_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _ce_orp_crit_ae else CouncilFindingSeverity.HIGH,
+                    category="camera_exposure_compliance_failed",
+                    message=f"Orphan scene camera_exposure_spec failed invariants while master_camera_exposure is missing: {'; '.join(_ce_orp_issues_ae[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                if not _ce_orp_crit_ae:
+                    penalty_points += 2.0
+            if _has_v239_plus_context_ae:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="missing_camera_exposure_manifest",
+                    message="Full v2.39+ production bible is missing master_camera_exposure (PM-FEAT-080).",
+                    suggested_fix="Hydrate master_camera_exposure via hydrate_transportation_fleet_and_camera_exposure_specs(bible).",
+                ))
+                penalty_points += 2.0
+
         if (
             layers_spec_ae is not None
             or post_spec_ae is not None
@@ -15077,6 +16544,8 @@ class ProductCouncilOrchestrator(BaseAgent):
             or cs_spec_ae is not None
             or sm_spec_ae is not None
             or oc_spec_ae is not None
+            or tf_spec_ae is not None
+            or ce_spec_ae is not None
         ):
             otio_spec_ae_232 = getattr(bible, "master_otio_coherence", None)
             otio_checks_ae_232 = (
@@ -15376,14 +16845,14 @@ class ProductCouncilOrchestrator(BaseAgent):
                         findings.append(CouncilFinding(
                             severity=CouncilFindingSeverity.INFO,
                             category="otio_chk36_set_medic_coherence",
-                            message="OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (37-check OTIO matrix).",
+                            message="OTIO CHK-36-SET-MEDIC-WBGT-NOISE-EMS coherence check passed (39-check OTIO matrix).",
                         ))
                 else:
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="otio_chk36_set_medic_missing",
-                        message="master_otio_coherence is missing required CHK-36-SET-MEDIC-WBGT-NOISE-EMS cross-department check (expected 37 checks).",
-                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 37 checks.",
+                        message="master_otio_coherence is missing required CHK-36-SET-MEDIC-WBGT-NOISE-EMS cross-department check (expected 39 checks).",
+                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 39 checks.",
                     ))
                     penalty_points += 2.0
 
@@ -15412,14 +16881,86 @@ class ProductCouncilOrchestrator(BaseAgent):
                         findings.append(CouncilFinding(
                             severity=CouncilFindingSeverity.INFO,
                             category="otio_chk37_ocio_aces_coherence",
-                            message="OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (37-check OTIO matrix).",
+                            message="OTIO CHK-37-OCIO-ACES-METAMERISM-VFX-HDR coherence check passed (39-check OTIO matrix).",
                         ))
                 else:
                     findings.append(CouncilFinding(
                         severity=CouncilFindingSeverity.HIGH,
                         category="otio_chk37_ocio_aces_missing",
-                        message="master_otio_coherence is missing required CHK-37-OCIO-ACES-METAMERISM-VFX-HDR cross-department check (expected 37 checks).",
-                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 37 checks.",
+                        message="master_otio_coherence is missing required CHK-37-OCIO-ACES-METAMERISM-VFX-HDR cross-department check (expected 39 checks).",
+                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 39 checks.",
+                    ))
+                    penalty_points += 2.0
+
+            if tf_spec_ae is not None:
+                chk38_hits = [
+                    c for c in otio_checks_ae_232
+                    if str(getattr(c, "check_id", "") or "").startswith("CHK-38-")
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "transport_fleet_vs_location_crew_carbon"
+                ]
+                if chk38_hits:
+                    chk38_bad = [
+                        c for c in chk38_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk38_bad:
+                        is_non_rec_38 = not bool(getattr(chk38_bad[0], "auto_reconcilable", True))
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.CRITICAL if is_non_rec_38 else CouncilFindingSeverity.HIGH,
+                            category="otio_chk38_transportation_fleet_conflict",
+                            message=f"OTIO CHK-38 Transportation Fleet conflict: {getattr(chk38_bad[0], 'delta_summary', 'Transportation Fleet DOT bridge / FMCSA HOS / basecamp / carbon conflict')}.",
+                            suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                        ))
+                        if not is_non_rec_38:
+                            penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk38_transportation_fleet_coherence",
+                            message="OTIO CHK-38 Transportation Fleet coherence check passed (39-check OTIO matrix).",
+                        ))
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="otio_chk38_transportation_fleet_missing",
+                        message="master_otio_coherence is missing required CHK-38 Transportation Fleet cross-department check (expected 39 checks).",
+                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 39 checks.",
+                    ))
+                    penalty_points += 2.0
+
+            if ce_spec_ae is not None:
+                chk39_hits = [
+                    c for c in otio_checks_ae_232
+                    if str(getattr(c, "check_id", "") or "").startswith("CHK-39-")
+                    or str(getattr(getattr(c, "pair", None), "value", getattr(c, "pair", "")) or "") == "camera_exposure_vs_lighting_dof_ocio_hdr"
+                ]
+                if chk39_hits:
+                    chk39_bad = [
+                        c for c in chk39_hits
+                        if str(getattr(getattr(c, "status", None), "value", getattr(c, "status", "")) or "").lower() == "conflict"
+                    ]
+                    if chk39_bad:
+                        is_non_rec_39 = not bool(getattr(chk39_bad[0], "auto_reconcilable", True))
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.CRITICAL if is_non_rec_39 else CouncilFindingSeverity.HIGH,
+                            category="otio_chk39_camera_exposure_conflict",
+                            message=f"OTIO CHK-39 Camera Exposure Photometry conflict: {getattr(chk39_bad[0], 'delta_summary', 'Camera Exposure photometry / ND IR-cut / Airy / EMVA SNR / pan-judder conflict')}.",
+                            suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                        ))
+                        if not is_non_rec_39:
+                            penalty_points += 2.0
+                    else:
+                        findings.append(CouncilFinding(
+                            severity=CouncilFindingSeverity.INFO,
+                            category="otio_chk39_camera_exposure_coherence",
+                            message="OTIO CHK-39 Camera Exposure Photometry coherence check passed (39-check OTIO matrix).",
+                        ))
+                else:
+                    findings.append(CouncilFinding(
+                        severity=CouncilFindingSeverity.HIGH,
+                        category="otio_chk39_camera_exposure_missing",
+                        message="master_otio_coherence is missing required CHK-39 Camera Exposure Photometry cross-department check (expected 39 checks).",
+                        suggested_fix="Recompile master_otio_coherence via compile_otio_coherence_manifest() to evaluate all 39 checks.",
                     ))
                     penalty_points += 2.0
 
@@ -16474,6 +18015,45 @@ class ProductCouncilOrchestrator(BaseAgent):
                 ))
                 penalty_points += 2.0
 
+            non_transportation_fleet_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "transportation_fleet_compliant",
+                        (getattr(rep, "details", None) or {}).get("transportation_fleet_compliant", True),
+                    )
+                )
+            ]
+            non_camera_exposure_scenes = [
+                getattr(rep, "scene_index", idx)
+                for idx, rep in enumerate(bundle.audit_reports, 1)
+                if not bool(
+                    getattr(
+                        rep,
+                        "camera_exposure_compliant",
+                        (getattr(rep, "details", None) or {}).get("camera_exposure_compliant", True),
+                    )
+                )
+            ]
+            if non_transportation_fleet_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_transportation_fleet_non_compliant",
+                    message=f"Bundle audit_reports flagged transportation_fleet_compliant=False on scene(s): {non_transportation_fleet_scenes}.",
+                    suggested_fix="Hydrate scene.transportation_fleet_spec, clear DOT/FMCSA/swept-path holds, and compile clean prose prompt without leaking raw [TRANSPORT_FLEET:] tokens.",
+                ))
+                penalty_points += 2.0
+            if non_camera_exposure_scenes:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.HIGH,
+                    category="audit_report_camera_exposure_non_compliant",
+                    message=f"Bundle audit_reports flagged camera_exposure_compliant=False on scene(s): {non_camera_exposure_scenes}.",
+                    suggested_fix="Hydrate scene.camera_exposure_spec, clear photometry/IRND/SNR/pan-judder holds, and compile clean prose prompt without leaking raw [CAMERA_EXPOSURE:] tokens.",
+                ))
+                penalty_points += 2.0
+
             if (
                 not non_layers_scenes and not non_post_cpm_scenes and
                 not non_pic_car_scenes and not non_vol_scan_scenes and
@@ -16483,7 +18063,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                 not non_video_village_scenes and not non_grip_crane_scenes and
                 not non_set_construction_scenes and not non_production_sound_scenes and
                 not non_content_security_scenes and not non_set_medic_scenes and
-                not non_ocio_aces_scenes
+                not non_ocio_aces_scenes and not non_transportation_fleet_scenes and
+                not non_camera_exposure_scenes
             ):
                 findings.append(CouncilFinding(
                     severity=CouncilFindingSeverity.INFO,
@@ -19837,6 +21418,122 @@ class ProductCouncilOrchestrator(BaseAgent):
                     details={"domain": detected_domain, "expected_camera_idt": exp_cam_str, **oc_m_st},
                 ))
 
+        # Verify Production Transportation & Fleet Logistics Domain & Mode A/B Alignment (PM-FEAT-079)
+        tf_st = getattr(bible, "master_transportation_fleet", None)
+        if tf_st is not None:
+            tf_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            expected_tf = get_domain_transportation_fleet_profile(bible, storytelling_mode="B" if tf_mode_b_st else "A")
+            tf_issues_st, tf_m_st = _audit_v240_transportation_fleet_invariants(tf_st, bible, tf_mode_b_st)
+            exp_prop_obj = expected_tf.get("propulsion")
+            exp_prop_str = str(getattr(exp_prop_obj, "value", exp_prop_obj or "")).strip().lower()
+            tf_legacy_st = _scan_manifest_for_legacy_models(tf_st)
+            if tf_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{tf_legacy_st[0]}' detected in master_transportation_fleet for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if tf_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if tf_m_st.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="domain_transportation_fleet_calibration",
+                    message=f"MasterTransportationFleetManifest misaligned for domain '{detected_domain}' (Mode {'B' if tf_mode_b_st else 'A'}): {'; '.join(tf_issues_st[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                score -= 3.0 if tf_m_st.get("has_critical_violation") else 1.5
+            elif not tf_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_transportation_fleet_calibration",
+                    message=(
+                        f"Production Transportation Fleet calibrated for '{detected_domain}' (Mode {'B' if tf_mode_b_st else 'A'}, "
+                        f"veh={tf_m_st['total_vehicles']}, gvwr={tf_m_st['max_gvwr_utilization_pct']:.1f}%, "
+                        f"duty={tf_m_st['max_driver_on_duty_hours']:.1f}h, curb={tf_m_st['max_curb_utilization_pct']:.1f}%, "
+                        f"co2={tf_m_st['total_fleet_co2e_kg']:.1f}kg, cleared={tf_m_st['transportation_fleet_cleared']})."
+                    ),
+                    details={"domain": detected_domain, "expected_propulsion": exp_prop_str, **tf_m_st},
+                ))
+        else:
+            _tf_orp_issues_st, _tf_orp_crit_st, _, _tf_orp_leg_st = _audit_v240_orphan_scene_specs(
+                bible, "transportation_fleet", _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            )
+            if _tf_orp_leg_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{_tf_orp_leg_st[0]}' detected in orphan scene transportation_fleet_spec for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if _tf_orp_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _tf_orp_crit_st else CouncilFindingSeverity.HIGH,
+                    category="domain_transportation_fleet_calibration",
+                    message=f"Orphan scene transportation_fleet_spec misaligned for '{detected_domain}' while master_transportation_fleet is missing: {'; '.join(_tf_orp_issues_st[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                score -= 3.0 if _tf_orp_crit_st else 1.5
+
+        # Verify Camera Exposure, Incident Photometry & EMVA 1288 Domain & Mode A/B Alignment (PM-FEAT-080)
+        ce_st = getattr(bible, "master_camera_exposure", None)
+        if ce_st is not None:
+            ce_mode_b_st = _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            expected_ce = get_domain_camera_exposure_profile(bible, storytelling_mode="B" if ce_mode_b_st else "A")
+            ce_issues_st, ce_m_st = _audit_v240_camera_exposure_invariants(ce_st, bible, ce_mode_b_st)
+            exp_sensor_obj = expected_ce.get("sensor_profile")
+            exp_sensor_str = str(getattr(exp_sensor_obj, "value", exp_sensor_obj or "")).strip().lower()
+            ce_legacy_st = _scan_manifest_for_legacy_models(ce_st)
+            if ce_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{ce_legacy_st[0]}' detected in master_camera_exposure for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if ce_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if ce_m_st.get("has_critical_violation") else CouncilFindingSeverity.HIGH,
+                    category="domain_camera_exposure_calibration",
+                    message=f"MasterCameraExposureManifest misaligned for domain '{detected_domain}' (Mode {'B' if ce_mode_b_st else 'A'}): {'; '.join(ce_issues_st[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                score -= 3.0 if ce_m_st.get("has_critical_violation") else 1.5
+            elif not ce_legacy_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="domain_camera_exposure_calibration",
+                    message=(
+                        f"Camera Exposure & EMVA 1288 Photometry calibrated for '{detected_domain}' (Mode {'B' if ce_mode_b_st else 'A'}, "
+                        f"dEV={ce_m_st['max_abs_delta_ev']:.3f}, snr={ce_m_st['min_snr_18_db']:.1f}dB, "
+                        f"dr={ce_m_st['min_dynamic_range_stops']:.1f}st, airy={ce_m_st['max_airy_to_pitch_ratio']:.2f}x, "
+                        f"pan={ce_m_st['max_pan_judder_ratio']:.2f}x, cleared={ce_m_st['camera_exposure_cleared']})."
+                    ),
+                    details={"domain": detected_domain, "expected_sensor_profile": exp_sensor_str, **ce_m_st},
+                ))
+        else:
+            _ce_orp_issues_st, _ce_orp_crit_st, _, _ce_orp_leg_st = _audit_v240_orphan_scene_specs(
+                bible, "camera_exposure", _is_mode_b_str(getattr(bible, "storytelling_mode", None))
+            )
+            if _ce_orp_leg_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{_ce_orp_leg_st[0]}' detected in orphan scene camera_exposure_spec for '{detected_domain}'.",
+                    suggested_fix="Purge all legacy model strings per 2026 Model Matrix Law.",
+                ))
+                score -= 3.0
+            if _ce_orp_issues_st:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _ce_orp_crit_st else CouncilFindingSeverity.HIGH,
+                    category="domain_camera_exposure_calibration",
+                    message=f"Orphan scene camera_exposure_spec misaligned for '{detected_domain}' while master_camera_exposure is missing: {'; '.join(_ce_orp_issues_st[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                score -= 3.0 if _ce_orp_crit_st else 1.5
+
         # Verify domain cross-alignment across color/optical/reframe/QC specs
         explicit_arch = getattr(bible, "domain_archetype", None)
         if explicit_arch is not None:
@@ -19931,7 +21628,7 @@ class ProductCouncilOrchestrator(BaseAgent):
         else:
             try:
                 with tempfile.TemporaryDirectory() as tmp_compile_dir:
-                    compile_target = bundle.model_copy(deep=True) if bundle is not None else bible
+                    compile_target = bundle.model_copy(deep=True) if bundle is not None else bible.model_copy(deep=True)
                     compiled_path = compile_storyboard_html(compile_target, output_dir=tmp_compile_dir)
                     if compiled_path and Path(compiled_path).is_file():
                         html_content = Path(compiled_path).read_text(encoding="utf-8")
@@ -20408,7 +22105,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             message="Accessibility AD HUD verified (#btn-ad-animatic / #modal-accessibility-ad / #ad-scrubber-ribbon / hotkey '[').",
                         ))
 
-                    # v2.16.0 Unified HUD Command Palette [/] check
+                    # v2.16.0+ Unified HUD Command Palette [/] & 77-command registration check
                     missing_palette_ids = [
                         el_id
                         for el_id in ("modal-hud-command-palette", "btn-command-palette-animatic")
@@ -20423,11 +22120,35 @@ class ProductCouncilOrchestrator(BaseAgent):
                         ))
                         score -= 1.0
                     else:
-                        findings.append(CouncilFinding(
-                            severity=CouncilFindingSeverity.INFO,
-                            category="animatic_command_palette_hud",
-                            message="Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/').",
-                        ))
+                        palette_ids, palette_dups = _extract_command_palette_ids(html_content)
+                        has_v240_palette_ctx = any(
+                            tok in html_content
+                            for tok in ("modal-transportation-fleet", "modal-camera-exposure-photometry", "toggleV240")
+                        )
+                        palette_issues: List[str] = []
+                        if palette_dups:
+                            palette_issues.append(f"duplicate V216_HUD_COMMANDS ID(s): {', '.join(palette_dups)}")
+                        if has_v240_palette_ctx and len(palette_ids) < 77:
+                            palette_issues.append(f"found {len(palette_ids)} unique commands, expected >= 77 for v2.40.0")
+                        if has_v240_palette_ctx:
+                            for req_cid in ("transportationfleet", "cameraexposurephotometry"):
+                                if req_cid not in palette_ids:
+                                    palette_issues.append(f"missing '{req_cid}' command")
+                        if palette_issues:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_command_palette_hud",
+                                message=f"Unified HUD Command Palette registration issue: {'; '.join(palette_issues)}.",
+                                suggested_fix="Ensure V216_HUD_COMMANDS + registerHudCommand() register >= 77 unique commands including 'transportationfleet' and 'cameraexposurephotometry' with zero duplicates.",
+                            ))
+                            score -= 1.0
+                        else:
+                            cnt_note = f" ({len(palette_ids)} unique commands)" if palette_ids else ""
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_command_palette_hud",
+                                message=f"Unified HUD Command Palette verified (#btn-command-palette-animatic / #modal-hud-command-palette / hotkey '/'{cnt_note}).",
+                            ))
 
                     # PM-FEAT-031 Art & Wardrobe Continuity Locker [\] HUD check
                     missing_art_ids = [
@@ -21052,7 +22773,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-temporal-identity-animatic"' in html_content
                             and 'id="temporal-identity-drift-svg"' in html_content
                             and "id: 'temporalidentity'" in html_content
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F8'|"F8")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F8", fn_name="toggleV229TemporalIdentityHUD")
                         )
                         if not has_ti_hud:
                             findings.append(CouncilFinding(
@@ -21076,7 +22797,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-crew-payroll-animatic"' in html_content
                             and 'id="crew-overtime-walkie-svg"' in html_content
                             and "id: 'crewpayroll'" in html_content
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F9'|"F9")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F9", fn_name="toggleV229CrewPayrollHUD")
                         )
                         if not has_crew_hud:
                             findings.append(CouncilFinding(
@@ -21100,7 +22821,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-packshot-lookdev-animatic"' in html_content
                             and 'id="packshot-scale-pbr-svg"' in html_content
                             and "id: 'packshotlookdev'" in html_content
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F2'|"F2")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F2", fn_name="toggleV230PackshotLookdevHUD")
                         )
                         if not has_pk_hud:
                             findings.append(CouncilFinding(
@@ -21124,7 +22845,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-production-finance-animatic"' in html_content
                             and 'id="finance-cashflow-rebate-svg"' in html_content
                             and "id: 'productionfinance'" in html_content
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F4'|"F4")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F4", fn_name="toggleV230ProductionFinanceHUD")
                         )
                         if not has_fin_hud:
                             findings.append(CouncilFinding(
@@ -21148,7 +22869,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-stunt-sfx-animatic"' in html_content
                             and 'id="stunt-sfx-physics-svg"' in html_content
                             and "id: 'stuntsfx'" in html_content
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F6'|"F6")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F6", fn_name="toggleV231StuntSfxHUD")
                         )
                         if not has_stunt_hud:
                             findings.append(CouncilFinding(
@@ -21172,7 +22893,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-attention-saliency-animatic"' in html_content
                             and 'id="attention-saliency-svg"' in html_content
                             and "id: 'attentionsaliency'" in html_content
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F7'|"F7")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F7", fn_name="toggleV231AttentionSaliencyHUD")
                         )
                         if not has_attn_hud:
                             findings.append(CouncilFinding(
@@ -21196,7 +22917,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-storyboard-layers-animatic"' in html_content
                             and 'id="storyboard-layers-parallax-svg"' in html_content
                             and ("id: 'storyboardlayers'" in html_content or "'storyboardlayers'" in html_content or '"storyboardlayers"' in html_content)
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F3'|"F3")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F3", fn_name="toggleV232StoryboardLayersHUD")
                         )
                         if not has_layers_hud:
                             findings.append(CouncilFinding(
@@ -21220,7 +22941,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-post-schedule-cpm-animatic"' in html_content
                             and 'id="post-schedule-cpm-svg"' in html_content
                             and ("id: 'postschedulecpm'" in html_content or "'postschedulecpm'" in html_content or '"postschedulecpm"' in html_content)
-                            and bool(re.search(r"""e\.key\s*===\s*(?:'F10'|"F10")""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F10", fn_name="toggleV232PostScheduleCpmHUD")
                         )
                         if not has_post_cpm_hud:
                             findings.append(CouncilFinding(
@@ -21244,7 +22965,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-underwater-marine-animatic"' in html_content
                             and 'id="underwater-depth-svg"' in html_content
                             and ("id: 'underwatermarine'" in html_content or "'underwatermarine'" in html_content or '"underwatermarine"' in html_content)
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV234UnderwaterMarineHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F5", shift_key=True, fn_name="toggleV234UnderwaterMarineHUD")
                         )
                         if not has_uw_hud:
                             findings.append(CouncilFinding(
@@ -21268,7 +22989,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-meteorological-animatic"' in html_content
                             and 'id="solar-ephemeris-svg"' in html_content
                             and ("id: 'meteorologicalforecast'" in html_content or "'meteorologicalforecast'" in html_content or '"meteorologicalforecast"' in html_content)
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV234MeteorologicalForecastHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F6", shift_key=True, fn_name="toggleV234MeteorologicalForecastHUD")
                         )
                         if not has_meteo_hud:
                             findings.append(CouncilFinding(
@@ -21292,7 +23013,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-rf-spectrum-animatic"' in html_content
                             and 'id="rf-spectrum-imd3-svg"' in html_content
                             and ("id: 'rfspectrumsync'" in html_content or "'rfspectrumsync'" in html_content or '"rfspectrumsync"' in html_content)
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV235RfSpectrumHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F7", shift_key=True, fn_name="toggleV235RfSpectrumHUD")
                         )
                         if not has_rf_hud:
                             findings.append(CouncilFinding(
@@ -21316,7 +23037,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'id="btn-mocap-volume-animatic"' in html_content
                             and 'id="mocap-volume-svg"' in html_content
                             and ("id: 'mocapvolume'" in html_content or "'mocapvolume'" in html_content or '"mocapvolume"' in html_content)
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV235MocapVolumeHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F8", shift_key=True, fn_name="toggleV235MocapVolumeHUD")
                         )
                         if not has_mc_hud:
                             findings.append(CouncilFinding(
@@ -21341,7 +23062,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             bool(hs_modal_m)
                             and 'role="dialog"' in hs_modal_tag
                             and 'aria-modal="true"' in hs_modal_tag
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV236HighSpeedTabletopHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F3", shift_key=True, fn_name="toggleV236HighSpeedTabletopHUD")
                         )
                         if not has_hs_hud:
                             findings.append(CouncilFinding(
@@ -21366,7 +23087,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             bool(vv_modal_m)
                             and 'role="dialog"' in vv_modal_tag
                             and 'aria-modal="true"' in vv_modal_tag
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV236VideoVillageSignalHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F9", shift_key=True, fn_name="toggleV236VideoVillageSignalHUD")
                         )
                         if not has_vv_hud:
                             findings.append(CouncilFinding(
@@ -21393,7 +23114,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'aria-modal="true"' in gc_modal_tag
                             and 'id="grip-crane-stability-svg"' in html_content
                             and 'id="btn-grip-crane-animatic"' in html_content
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV237GripCraneHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F10", shift_key=True, fn_name="toggleV237GripCraneHUD")
                         )
                         if not has_gc_hud:
                             findings.append(CouncilFinding(
@@ -21420,7 +23141,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                             and 'aria-modal="true"' in sc_modal_tag
                             and 'id="set-construction-hvac-svg"' in html_content
                             and 'id="btn-set-construction-animatic"' in html_content
-                            and bool(re.search(r"""e\.shiftKey[\s\S]{0,160}toggleV237SetConstructionHUD""", html_content))
+                            and _has_registered_hud_hotkey(html_content, "F1", shift_key=True, fn_name="toggleV237SetConstructionHUD")
                         )
                         if not has_sc_hud:
                             findings.append(CouncilFinding(
@@ -21577,6 +23298,78 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 severity=CouncilFindingSeverity.INFO,
                                 category="animatic_ocio_aces_pipeline_hud",
                                 message="OpenColorIO OCIO v2.4 ACES 2.0 Pipeline HUD verified (#modal-ocio-aces-pipeline WCAG dialog / #ocio-aces-gamut-svg / #btn-ocio-aces-animatic / 'ocioacespipeline' / [Alt+Shift+F4]).",
+                            ))
+
+                    # PM-FEAT-079 Production Transportation, Fleet Axle/HOS & Basecamp HUD [Alt+Shift+F5] WCAG, SVG & hotkey check
+                    if 'id="modal-transportation-fleet"' in html_content or "toggleV240TransportationFleetHUD" in html_content:
+                        tf_modal_m = re.search(r'<[^>]*id="modal-transportation-fleet"[^>]*>', html_content)
+                        tf_modal_tag = tf_modal_m.group(0) if tf_modal_m else ""
+                        has_tf_hk = _has_registered_hud_hotkey(
+                            html_content,
+                            "F5",
+                            shift_key=True,
+                            alt_key=True,
+                            fn_name="toggleV240TransportationFleetHUD",
+                        )
+                        has_tf_hud = (
+                            bool(tf_modal_m)
+                            and 'role="dialog"' in tf_modal_tag
+                            and 'aria-modal="true"' in tf_modal_tag
+                            and 'id="transportation-fleet-svg"' in html_content
+                            and 'id="btn-transportation-fleet-animatic"' in html_content
+                            and "Alt+Shift+F5" in html_content
+                            and ("'transportationfleet'" in html_content or '"transportationfleet"' in html_content)
+                            and has_tf_hk
+                        )
+                        if not has_tf_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_transportation_fleet_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Transportation Fleet HUD controls (#modal-transportation-fleet, #transportation-fleet-svg, #btn-transportation-fleet-animatic, 'Alt+Shift+F5', 'transportationfleet', toggleV240TransportationFleetHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-transportation-fleet with role='dialog', aria-modal='true', #transportation-fleet-svg, #btn-transportation-fleet-animatic, 'transportationfleet' palette entry, and [Alt+Shift+F5] registerHudHotkey for toggleV240TransportationFleetHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_transportation_fleet_hud",
+                                message="Production Transportation Fleet HUD verified (#modal-transportation-fleet WCAG dialog / #transportation-fleet-svg / #btn-transportation-fleet-animatic / 'transportationfleet' / [Alt+Shift+F5]).",
+                            ))
+
+                    # PM-FEAT-080 Camera Exposure, Incident Photometry & EMVA 1288 SNR HUD [Alt+Shift+F6] WCAG, SVG & hotkey check
+                    if 'id="modal-camera-exposure-photometry"' in html_content or "toggleV240CameraExposureHUD" in html_content:
+                        ce_modal_m = re.search(r'<[^>]*id="modal-camera-exposure-photometry"[^>]*>', html_content)
+                        ce_modal_tag = ce_modal_m.group(0) if ce_modal_m else ""
+                        has_ce_hk = _has_registered_hud_hotkey(
+                            html_content,
+                            "F6",
+                            shift_key=True,
+                            alt_key=True,
+                            fn_name="toggleV240CameraExposureHUD",
+                        )
+                        has_ce_hud = (
+                            bool(ce_modal_m)
+                            and 'role="dialog"' in ce_modal_tag
+                            and 'aria-modal="true"' in ce_modal_tag
+                            and 'id="camera-exposure-snr-svg"' in html_content
+                            and 'id="btn-camera-exposure-animatic"' in html_content
+                            and "Alt+Shift+F6" in html_content
+                            and ("'cameraexposurephotometry'" in html_content or '"cameraexposurephotometry"' in html_content)
+                            and has_ce_hk
+                        )
+                        if not has_ce_hud:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.LOW,
+                                category="animatic_camera_exposure_hud",
+                                message="Compiled storyboard HTML lacks complete WCAG 2.2 AA Camera Exposure Photometry HUD controls (#modal-camera-exposure-photometry, #camera-exposure-snr-svg, #btn-camera-exposure-animatic, 'Alt+Shift+F6', 'cameraexposurephotometry', toggleV240CameraExposureHUD).",
+                                suggested_fix="Ensure compile_storyboard_html renders #modal-camera-exposure-photometry with role='dialog', aria-modal='true', #camera-exposure-snr-svg, #btn-camera-exposure-animatic, 'cameraexposurephotometry' palette entry, and [Alt+Shift+F6] registerHudHotkey for toggleV240CameraExposureHUD.",
+                            ))
+                            score -= 1.0
+                        else:
+                            findings.append(CouncilFinding(
+                                severity=CouncilFindingSeverity.INFO,
+                                category="animatic_camera_exposure_hud",
+                                message="Camera Exposure & EMVA 1288 Photometry HUD verified (#modal-camera-exposure-photometry WCAG dialog / #camera-exposure-snr-svg / #btn-camera-exposure-animatic / 'cameraexposurephotometry' / [Alt+Shift+F6]).",
                             ))
 
                     if "window.__OMNI_HOTKEY_REGISTRY__" in html_content:
@@ -21834,6 +23627,8 @@ class ProductCouncilOrchestrator(BaseAgent):
                             ("modal-content-security-tpn", ("_closeRegisteredHudModals", "v238ContentSecurityOpen", "toggleV238ContentSecurityHUD", "modal-content-security-tpn")),
                             ("modal-set-medic-health", ("_closeRegisteredHudModals", "closeAllV239HUDs", "v239SetMedicOpen", "toggleV239SetMedicHUD", "modal-set-medic-health")),
                             ("modal-ocio-aces-pipeline", ("_closeRegisteredHudModals", "closeAllV239HUDs", "v239OcioAcesOpen", "toggleV239OcioAcesHUD", "modal-ocio-aces-pipeline")),
+                            ("modal-transportation-fleet", ("_closeRegisteredHudModals", "closeAllV240HUDs", "v240TransportationFleetOpen", "toggleV240TransportationFleetHUD", "modal-transportation-fleet")),
+                            ("modal-camera-exposure-photometry", ("_closeRegisteredHudModals", "closeAllV240HUDs", "v240CameraExposureOpen", "toggleV240CameraExposureHUD", "modal-camera-exposure-photometry")),
                         )
                         missing_esc: list[str] = [
                             panel_id
@@ -21845,7 +23640,7 @@ class ProductCouncilOrchestrator(BaseAgent):
                                 severity=CouncilFindingSeverity.LOW,
                                 category="animatic_escape_dismissal",
                                 message=f"Escape key handler does not dismiss open panels: {', '.join(missing_esc)}.",
-                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.38 HUDs and modals in global keydown handler.",
+                                suggested_fix="Add Escape dismissal logic for all v2.12-v2.40 HUDs and modals in global keydown handler.",
                             ))
                             score -= 0.5
 
@@ -22008,6 +23803,38 @@ class ProductCouncilOrchestrator(BaseAgent):
                                     severity=CouncilFindingSeverity.INFO,
                                     category="animatic_v239_modal_registration",
                                     message="Explicit registerHudModal() isolation verified for v2.39 HUD modals (#modal-set-medic-health, #modal-ocio-aces-pipeline).",
+                                ))
+
+                            # Explicit modal-registration check for v2.40 modals (#modal-transportation-fleet, #modal-camera-exposure-photometry)
+                            v240_init_body = _extract_js_function_body(html_content, "initV240HUDs") or ""
+                            unregistered_v240: list[str] = []
+                            for v240_modal_id in ("modal-transportation-fleet", "modal-camera-exposure-photometry"):
+                                if f'id="{v240_modal_id}"' in html_content:
+                                    in_init_reg = (
+                                        (f"'{v240_modal_id}'" in v240_init_body or f'"{v240_modal_id}"' in v240_init_body)
+                                        and "registerHudModal(" in v240_init_body
+                                    )
+                                    in_direct_reg = bool(
+                                        re.search(
+                                            rf"registerHudModal\s*\([\s\S]{{0,240}}['\"]{re.escape(v240_modal_id)}['\"]",
+                                            html_content,
+                                        )
+                                    )
+                                    if not (in_init_reg or in_direct_reg):
+                                        unregistered_v240.append(v240_modal_id)
+                            if unregistered_v240:
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.LOW,
+                                    category="animatic_v240_modal_registration",
+                                    message=f"v2.40 HUD modal(s) rendered in DOM without explicit registerHudModal() registration: {', '.join(unregistered_v240)}.",
+                                    suggested_fix="Register #modal-transportation-fleet and #modal-camera-exposure-photometry via window.registerHudModal() inside initV240HUDs() for modal isolation & Escape dismissal.",
+                                ))
+                                score -= 0.5
+                            elif any(f'id="{mid}"' in html_content for mid in ("modal-transportation-fleet", "modal-camera-exposure-photometry")):
+                                findings.append(CouncilFinding(
+                                    severity=CouncilFindingSeverity.INFO,
+                                    category="animatic_v240_modal_registration",
+                                    message="Explicit registerHudModal() isolation verified for v2.40 HUD modals (#modal-transportation-fleet, #modal-camera-exposure-photometry).",
                                 ))
 
                     # Verify real AICP bid values in HUD match bible.master_aicp_bid
@@ -23029,6 +24856,92 @@ class ProductCouncilOrchestrator(BaseAgent):
                         f"cleared={oc_m_ux['ocio_aces_cleared']})."
                     ),
                 ))
+
+        tf_ux = getattr(bible, "master_transportation_fleet", None)
+        if tf_ux is not None:
+            tf_issues_ux, tf_m_ux = _audit_v240_transportation_fleet_invariants(tf_ux, bible, ux_mode_b)
+            if tf_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_transportation_fleet_readiness",
+                    message=f"Production Transportation Fleet UX telemetry flagged issue: {'; '.join(tf_issues_ux[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_transportation_fleet_readiness",
+                    message=(
+                        f"Production Transportation Fleet UX telemetry verified (veh={tf_m_ux['total_vehicles']}, "
+                        f"gvwr={tf_m_ux['max_gvwr_utilization_pct']:.1f}%, duty={tf_m_ux['max_driver_on_duty_hours']:.1f}h, "
+                        f"curb={tf_m_ux['max_curb_utilization_pct']:.1f}%, co2={tf_m_ux['total_fleet_co2e_kg']:.1f}kg, "
+                        f"cleared={tf_m_ux['transportation_fleet_cleared']})."
+                    ),
+                ))
+        else:
+            _tf_orp_issues_ux, _tf_orp_crit_ux, _, _tf_orp_leg_ux = _audit_v240_orphan_scene_specs(
+                bible, "transportation_fleet", ux_mode_b
+            )
+            if _tf_orp_leg_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{_tf_orp_leg_ux[0]}' detected in orphan scene transportation_fleet_spec.",
+                    suggested_fix="Purge all legacy model strings from transportation_fleet_spec per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if _tf_orp_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _tf_orp_crit_ux else CouncilFindingSeverity.HIGH,
+                    category="ux_transportation_fleet_readiness",
+                    message=f"Orphan scene transportation_fleet_spec UX telemetry flagged issue while master_transportation_fleet is missing: {'; '.join(_tf_orp_issues_ux[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-38-TRANSPORT-FLEET-LOCATION-CREW-CARBON"],
+                ))
+                score -= 2.0 if _tf_orp_crit_ux else 1.0
+
+        ce_ux = getattr(bible, "master_camera_exposure", None)
+        if ce_ux is not None:
+            ce_issues_ux, ce_m_ux = _audit_v240_camera_exposure_invariants(ce_ux, bible, ux_mode_b)
+            if ce_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.MEDIUM,
+                    category="ux_camera_exposure_readiness",
+                    message=f"Camera Exposure & EMVA 1288 Photometry UX telemetry flagged issue: {'; '.join(ce_issues_ux[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                score -= 1.0
+            else:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.INFO,
+                    category="ux_camera_exposure_readiness",
+                    message=(
+                        f"Camera Exposure & EMVA 1288 Photometry UX telemetry verified (dEV={ce_m_ux['max_abs_delta_ev']:.3f}, "
+                        f"snr={ce_m_ux['min_snr_18_db']:.1f}dB, dr={ce_m_ux['min_dynamic_range_stops']:.1f}st, "
+                        f"airy={ce_m_ux['max_airy_to_pitch_ratio']:.2f}x, pan={ce_m_ux['max_pan_judder_ratio']:.2f}x, "
+                        f"cleared={ce_m_ux['camera_exposure_cleared']})."
+                    ),
+                ))
+        else:
+            _ce_orp_issues_ux, _ce_orp_crit_ux, _, _ce_orp_leg_ux = _audit_v240_orphan_scene_specs(
+                bible, "camera_exposure", ux_mode_b
+            )
+            if _ce_orp_leg_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL,
+                    category="model_matrix_violation",
+                    message=f"Legacy deprecated model string '{_ce_orp_leg_ux[0]}' detected in orphan scene camera_exposure_spec.",
+                    suggested_fix="Purge all legacy model strings from camera_exposure_spec per 2026 Model Matrix Law.",
+                ))
+                score -= 5.0
+            if _ce_orp_issues_ux:
+                findings.append(CouncilFinding(
+                    severity=CouncilFindingSeverity.CRITICAL if _ce_orp_crit_ux else CouncilFindingSeverity.HIGH,
+                    category="ux_camera_exposure_readiness",
+                    message=f"Orphan scene camera_exposure_spec UX telemetry flagged issue while master_camera_exposure is missing: {'; '.join(_ce_orp_issues_ux[:4])}.",
+                    suggested_fix=_V240_OTIO_SUGGESTED_FIXES["CHK-39-CAMERA-EXPOSURE-LIGHTING-DOF-OCIO-HDR"],
+                ))
+                score -= 2.0 if _ce_orp_crit_ux else 1.0
 
         score = max(0.0, min(25.0, round(score, 2)))
         summary = f"UX Designer review completed with score {score}/25.0."

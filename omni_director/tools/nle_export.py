@@ -865,6 +865,167 @@ def export_all_nle_artifacts(
             "ocio_aces_cleared": bool(_first_attr(manifest, ("cleared", "ocio_aces_cleared"), False)),
         }
 
+    def _extract_transportation_fleet_metrics(manifest: Any) -> Dict[str, Any]:
+        raw_metrics: Dict[str, Any] = {}
+        try:
+            from omni_director.tools.transportation_fleet import get_transportation_fleet_telemetry_metrics
+            cand = get_transportation_fleet_telemetry_metrics(manifest)
+            if isinstance(cand, dict):
+                raw_metrics = cand
+        except Exception:
+            raw_metrics = {}
+        scenes_list = list(getattr(manifest, "scenes", None) or [])
+        drive_hrs: list[float] = []
+        for _sc in scenes_list:
+            _dh = getattr(_sc, "driver_hos", None)
+            _val = getattr(_dh, "driving_hours_today", None) if _dh is not None else None
+            if _val is not None:
+                try:
+                    drive_hrs.append(float(_val))
+                except (TypeError, ValueError):
+                    pass
+        max_hos_drive = (
+            max(drive_hrs)
+            if drive_hrs
+            else float(
+                raw_metrics.get(
+                    "fleet_max_hos_drive_hr",
+                    _first_attr(
+                        manifest,
+                        ("max_driver_driving_hours", "max_driver_on_duty_hours", "fleet_max_hos_drive_hr"),
+                        raw_metrics.get("fleet_max_hos_duty_hrs", 0.0),
+                    ),
+                )
+            )
+        )
+        horiz_clr = _first_attr(manifest, ("min_horizontal_clearance_m",), None)
+        vert_clr = _first_attr(manifest, ("min_vertical_clearance_m",), None)
+        clr_candidates = [float(c) for c in (horiz_clr, vert_clr) if c is not None]
+        min_clearance_m = (
+            min(clr_candidates)
+            if clr_candidates
+            else float(
+                raw_metrics.get(
+                    "fleet_min_clearance_m",
+                    raw_metrics.get("fleet_min_swept_margin_m", 0.0),
+                )
+            )
+        )
+        return {
+            "transportation_fleet_token": str(
+                raw_metrics.get("transportation_fleet_token")
+                or _first_attr(manifest, ("transportation_fleet_token",), "")
+                or ""
+            ),
+            "fleet_vehicle_count": int(
+                raw_metrics.get(
+                    "fleet_vehicle_count",
+                    _first_attr(
+                        manifest,
+                        ("total_vehicles", "fleet_vehicle_count"),
+                        raw_metrics.get("fleet_total_vehicles", 0),
+                    ),
+                )
+            ),
+            "fleet_max_gvwr_util_pct": float(
+                raw_metrics.get(
+                    "fleet_max_gvwr_util_pct",
+                    _first_attr(
+                        manifest,
+                        ("max_gvwr_utilization_pct", "fleet_max_gvwr_util_pct"),
+                        raw_metrics.get("fleet_max_gvwr_pct", 0.0),
+                    ),
+                )
+            ),
+            "fleet_max_hos_drive_hr": round(float(max_hos_drive), 3),
+            "fleet_min_clearance_m": round(float(min_clearance_m), 3),
+            "fleet_max_unit_move_min": float(
+                raw_metrics.get(
+                    "fleet_max_unit_move_min",
+                    _first_attr(manifest, ("max_unit_move_min", "fleet_max_unit_move_min"), 0.0),
+                )
+            ),
+            "fleet_total_co2e_kg": float(
+                raw_metrics.get(
+                    "fleet_total_co2e_kg",
+                    _first_attr(manifest, ("total_fleet_co2e_kg", "fleet_total_co2e_kg"), 0.0),
+                )
+            ),
+            "transportation_fleet_cleared": bool(
+                raw_metrics.get(
+                    "transportation_fleet_cleared",
+                    _first_attr(manifest, ("cleared", "transportation_fleet_cleared"), False),
+                )
+            ),
+        }
+
+    def _extract_camera_exposure_metrics(manifest: Any) -> Dict[str, Any]:
+        raw_metrics: Dict[str, Any] = {}
+        try:
+            from omni_director.tools.camera_exposure_photometry import get_camera_exposure_telemetry_metrics
+            cand = get_camera_exposure_telemetry_metrics(manifest)
+            if isinstance(cand, dict):
+                raw_metrics = cand
+        except Exception:
+            raw_metrics = {}
+        return {
+            "camera_exposure_token": str(
+                raw_metrics.get("camera_exposure_token")
+                or _first_attr(manifest, ("camera_exposure_token",), "")
+                or ""
+            ),
+            "exposure_max_ev_error": float(
+                raw_metrics.get(
+                    "exposure_max_ev_error",
+                    _first_attr(
+                        manifest,
+                        ("max_abs_delta_ev", "exposure_max_ev_error"),
+                        raw_metrics.get("exposure_max_abs_delta_ev", 0.0),
+                    ),
+                )
+            ),
+            "exposure_min_snr_18_db": float(
+                raw_metrics.get(
+                    "exposure_min_snr_18_db",
+                    _first_attr(
+                        manifest,
+                        ("min_snr_18_db", "exposure_min_snr_18_db"),
+                        raw_metrics.get("exposure_min_snr_db", 0.0),
+                    ),
+                )
+            ),
+            "exposure_min_dr_stops": float(
+                raw_metrics.get(
+                    "exposure_min_dr_stops",
+                    _first_attr(manifest, ("min_dynamic_range_stops", "exposure_min_dr_stops"), 0.0),
+                )
+            ),
+            "exposure_max_nd_od": float(
+                raw_metrics.get(
+                    "exposure_max_nd_od",
+                    _first_attr(manifest, ("max_nd_optical_density", "exposure_max_nd_od"), 0.0),
+                )
+            ),
+            "exposure_max_airy_ratio": float(
+                raw_metrics.get(
+                    "exposure_max_airy_ratio",
+                    _first_attr(manifest, ("max_airy_to_pitch_ratio", "exposure_max_airy_ratio"), 0.0),
+                )
+            ),
+            "exposure_max_pan_judder": float(
+                raw_metrics.get(
+                    "exposure_max_pan_judder",
+                    _first_attr(manifest, ("max_pan_judder_ratio", "exposure_max_pan_judder"), 0.0),
+                )
+            ),
+            "camera_exposure_cleared": bool(
+                raw_metrics.get(
+                    "camera_exposure_cleared",
+                    _first_attr(manifest, ("cleared", "camera_exposure_cleared"), False),
+                )
+            ),
+        }
+
     _subsystem_telemetry_hooks: Dict[str, Dict[str, Any]] = {
         "omni_director.tools.picture_car_logistics": {
             "compiler": "compile_picture_car_manifest",
@@ -950,6 +1111,18 @@ def export_all_nle_artifacts(
             "manifest_attrs": ("master_ocio_aces", "ocio_aces_manifest", "ocio_pipeline", "ocio_aces"),
             "extractor": _extract_ocio_aces_metrics,
         },
+        "omni_director.tools.transportation_fleet": {
+            "compiler": "compile_transportation_fleet_manifest",
+            "profile_getter": "get_domain_transportation_fleet_profile",
+            "manifest_attrs": ("master_transportation_fleet", "transportation_fleet_manifest", "transportation_fleet"),
+            "extractor": _extract_transportation_fleet_metrics,
+        },
+        "omni_director.tools.camera_exposure_photometry": {
+            "compiler": "compile_camera_exposure_manifest",
+            "profile_getter": "get_domain_camera_exposure_profile",
+            "manifest_attrs": ("master_camera_exposure", "camera_exposure_manifest", "camera_exposure"),
+            "extractor": _extract_camera_exposure_metrics,
+        },
     }
 
     for _mod_path, _fn_name, _label in (
@@ -1020,6 +1193,8 @@ def export_all_nle_artifacts(
         ("omni_director.tools.content_security_tpn", "export_content_security_bundle", "MPA TPN content security, forensic watermarking & sightline audit bundle"),
         ("omni_director.tools.set_medic_health", "export_all_set_medic_artifacts", "Set Medic & occupational physiology WBGT, wind chill, NIOSH noise & EMS trauma bundle"),
         ("omni_director.tools.ocio_aces_pipeline", "export_all_ocio_aces_artifacts", "OpenColorIO OCIO v2.4 ACES 2.0 pipeline, IDT matrix & AP1 gamut compression bundle"),
+        ("omni_director.tools.transportation_fleet", "export_all_transportation_fleet_artifacts", "Transportation, Basecamp Fleet Logistics, DOT HOS & Axle-Load Routing bundle"),
+        ("omni_director.tools.camera_exposure_photometry", "export_all_camera_exposure_artifacts", "Camera Exposure, Sensor Photometry, EMVA 1288 SNR, Mattebox ND & Shutter-Angle Judder bundle"),
     ):
         try:
             _mod = importlib.import_module(_mod_path)
@@ -1032,7 +1207,7 @@ def export_all_nle_artifacts(
                 _sub_profile = None
                 try:
                     _presets_mod = importlib.import_module("omni_director.presets")
-                    _getter = getattr(_presets_mod, _hook["profile_getter"], None)
+                    _getter = getattr(_presets_mod, _hook["profile_getter"], None) or getattr(_mod, _hook["profile_getter"], None)
                     if callable(_getter):
                         _sub_profile = _getter(bible)
                 except Exception as _prof_exc:
